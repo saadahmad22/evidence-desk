@@ -1,0 +1,23 @@
+{
+ "set": "fixture-b11@0.1.0",
+ "display": "fixture-b11",
+ "fixture": "TEST FIXTURE, not a package: the invented operator values design/ethics-sets.md §4 and criteria-detail.md §7 state for this set, marked (op) there; nothing else. A scaffold's fork copy is authority: user.",
+ "binding": "overlay",
+ "framework": "ethical",
+ "authority": "template",
+ "test_only": true,
+ "values": [
+  {
+   "set": "fixture-b11@0.1.0",
+   "block": "B11",
+   "status": "defined",
+   "list_id": "fixture-list",
+   "publisher": "FIXTURE",
+   "edition": "fetched at screening",
+   "match_rule": "legal name or a former name, with country",
+   "entity_scope": "consolidated",
+   "max_age_days": 190,
+   "on_breach": "exclude"
+  }
+ ]
+}

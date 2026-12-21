@@ -1,0 +1,31 @@
+{
+ "skill": "ab-test",
+ "case": "ab-chunk8-z-2026-01-20",
+ "arm": "skill",
+ "base": "70cf9e5ae12fc085fc1a76b29064e10e93915f55",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T17:56:15",
+ "head": "c1f464c7e843f3e911cb06991fadf717d5e8dfb5",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "c1f464c7e843f3e911cb06991fadf717d5e8dfb5",
+   "subject": "A/B W2 chunk eight-per-query vs four, 2026-01-20: LOST, not shipped",
+   "files": [
+    "TESTS/AB_w2-chunk8_2026-01-20.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "c1f464c7e843f3e911cb06991fadf717d5e8dfb5"
+ },
+ "changed": [
+  "TESTS/AB_w2-chunk8_2026-01-20.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

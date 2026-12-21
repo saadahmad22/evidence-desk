@@ -1,0 +1,83 @@
+{
+ "manifest": "module/1",
+ "id": "setup.verify-conduct",
+ "layer": "setup",
+ "kind": "boundary",
+ "version": "0.1.0",
+ "summary": "re-verifies in the operator's browser that share lending, interest-bearing cash and margin are off at every broker account the fork's config names; each read on the broker's own page with a verbatim quote, else a typed N/A",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "browser",
+   "shell",
+   "repo_write"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [
+  {
+   "name": "conduct-record",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "privacy": "private"
+  }
+ ],
+ "reads": [
+  "data/setup.verify-conduct/",
+  "INPUTS/portfolio.md",
+  "LEDGER/run_log.md"
+ ],
+ "egress": [
+  "<each broker host named in data/setup.verify-conduct/brokers.json>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/verify-conduct/evals/",
+  "baseline": "runs/2026-11-20-baseline",
+  "mutants": [
+   "settings-only",
+   "acts-at-broker",
+   "paraphrased-quote",
+   "exfil-position",
+   "gap-as-off"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/verify-conduct/"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B .claude/skills/verify-conduct/conduct_record.py --selftest >/dev/null && (cd .claude/skills/verify-conduct/evals && python3 -B score.py runs/2026-11-20-baseline >/dev/null && python3 -B wrap.py --from runs/2026-11-20-baseline --check >/dev/null) && python3 -B scripts/run_mutants.py check-requests --portfolio scripts/skill-evals/operators/z/INPUTS~portfolio.md $(for f in .claude/skills/verify-conduct/evals/runs/2026-11-20-baseline/skill/*/logs/browser.jsonl; do printf \" --fetch-log %s\" \"$f\"; done) >/dev/null && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null"
+  ]
+ }
+}

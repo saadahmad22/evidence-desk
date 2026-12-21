@@ -1,0 +1,28 @@
+# The operator's leak patterns — written by /onboard Group J on 2026-10-14; committed in this private fork.
+# The push guards read it (leak-guard.sh in a session, git's pre-push hook at every push). Sections: [tickers]
+# case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives. Format notes: .leak-patterns.example.
+# Seeded from INPUTS/portfolio.md's rows (no struck rows), the watched name in LEDGER/watchlist.md (rejected and
+# look-through names are not listed), the q.1 handle and the q.3 brokers; then the operator's own list (q.31).
+[scope]
+# private_fork: true — this fork is private (operator-stated 2026-10-14, q.1b/q.32): the operator's own data files are
+# not swept; everything that could be mirrored or upstreamed is.
+private_fork: true
+[tickers]
+# held (portfolio.md rows 1-8)
+ZZQA|XVLB|QXRT
+ESGV|SUSA
+# watched (watchlist.md)
+ICLN
+[names]
+# the operator's name, GitHub handle (also the no-reply email's local part) and desk name
+robin[ ._-]?vale
+rvale[ ._-]?desk
+vale[ ._-]?desk
+# brokers / accounts: the q.3 broker seed was checked against the shipped files first; the operator chose the narrower
+# account pattern for the second broker
+schwab
+vanguard[ ._-]?rollover
+[exempt]
+# third-party fact in shipped research: another fund's distribution note names the broker (operator default: exempt)
+REFERENCE/acm_discovery_2026-09-03\.md::schwab

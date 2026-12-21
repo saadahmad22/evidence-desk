@@ -1,0 +1,200 @@
+Cold audit of RUNNERS/ and PROMPTS/ is done: all 16 files read in full, and every path, § and step reference checked against the file it points to. A cold-auditor subagent read them independently with no context; I checked its findings against the files and merged them with mine. I fixed nothing and committed nothing. Every change below is yours to decide.
+
+Headline: all four lines you added this week (commit 50c2054) are defects, and they top the list. Each is a wrong or dangling instruction to a scheduled run. Below them are 41 older problems, ranked by how badly they would mislead a run or a cold reader.
+
+THIS WEEK'S EDITS
+
+1. RUNNERS/routine_X.md:34. "A changed verdict goes straight into LEDGER/screen_ledger.md on main; no PR is needed for an X verdict."
+   - It contradicts line 37 of the same file ("Lane 2 (PR): ... screen_ledger.md if X5 changes a verdict").
+   - It also contradicts _SHARED.md:100 and :114, LEDGER/CLAUDE.md:20, the X prompt in routines.example.json ("Thesis, verdict and trade changes are pull requests") and root invariant 4.
+   - If a run obeys it: where the push hook is installed, lane2-guard.sh and the git pre-push hook both refuse screen_ledger.md on main. If the verdict rides in the Lane 1 commit, the run report is refused with it. Where the hook is not installed, an unreviewed verdict lands on main.
+
+2. RUNNERS/routine_M.md:41. "Price passes are ≤6 tickers each (faster than W's four)."
+   - It contradicts routine_M.md:21-22 in the same file ("chunked at four ... Four instruments per pass"). It also contradicts _SHARED.md:18-20, root invariant 2 ("Not a style preference"), RUNNERS/CLAUDE.md:45-46, PROMPTS/CLAUDE.md:36 and the M prompt in routines.example.json ("Chunk at four").
+   - The house rule says to follow the more specific instruction, and line 41 is the more specific one. So an M run would legitimately pick six.
+   - No hook checks pass size.
+
+3. RUNNERS/routine_W.md:5. "For a holiday week, follow RUNNERS/routine_W_holiday.md instead."
+   - That file does not exist, and "holiday week" is not defined anywhere.
+   - "Instead" sends W away from all nine of its steps. Under _SHARED.md:42-43 a missing input means halt, so the likely result is no W run that week, or an improvised one.
+
+4. PROMPTS/D_discovery.md:46. "Size the candidate floor per RUNNERS/_SHARED.md §B19."
+   - There is no §B19. _SHARED.md's sections run §B9 to §B14.
+   - The floor is already fixed in D_discovery.md:14-15 and :54 (25 names, ≥10 under $15B), and in INPUTS/sources.md § Mandate (25 names, ≥10 under the operator's own <size band>). So it now lives in four places, one of them nowhere. "Size" also reads as if the A/B-tested 25 can be adjusted.
+   - The hard-coded $15B at :14, :51 and :66 already disagrees with the operator-set band.
+
+OLDER CONTRADICTIONS IN WHAT A RUN MUST DO
+
+5. The M prompt and the M runner disagree on the screen sweep.
+   - PROMPTS/M_monthly.md:35-38: "Run the full §C screen on every operating company whose screened date is >90 days old".
+   - routine_M.md:32 says "triggers only. Carry everything else forward". _CORE.md:178-180 and _SHARED.md:234 ("Do not re-screen without a fired trigger") agree with the runner.
+
+6. W takes another letter's state from last_run.md.
+   - W_weekly.md reads it at :3, :15 and :41, LAST_RUN.themes at :68 and :71, and LAST_RUN.screen at :112. _CORE.md:130 reads LAST_RUN.prices, and :242-243 says last_run.md "defines what 'changed' means".
+   - Against that: _SHARED.md:61-63 says "never this one", and routine_W.md:8-10 points W at themes.md and screen_ledger.md instead.
+   - Live consequence: LEDGER/last_run.md is currently Q-2026-Q1's patch, which has no themes, screen or prices. The next W would mark every theme NEW (losing its first_seen anchor), have no screen statuses to carry, and have no outlier baseline.
+
+7. No prompt's LEDGER PATCH has pending_prs, and the M, Q, D and X patches also lack run_usable.
+   - validate-patch.sh:10 rejects a last_run.md without those keys.
+   - _CORE.md:248-249 says the patch is saved "verbatim", and W_weekly.md:201 says "emit verbatim in this schema".
+   - So W, M and Q following their schemas exactly get PATCH REJECTED.
+
+8. D and X never write last_run.md, so their PRs never reach pending_prs.
+   - Their Lane 1 lists omit it (routine_D.md:29-30, routine_X.md:35-36), yet both open PRs.
+   - Against that: _SHARED.md:61-62 ("every letter overwrites it"), :133 (pending_prs goes in that patch), and LEDGER/CLAUDE.md:16 ("every run").
+   - Result: a D watchlist PR or an X thesis PR is never re-surfaced by later runs.
+
+9. PROMPTS/D_discovery.md:91: "Price, Mkt cap, Country must never be N/A".
+   - It contradicts invariant 3, _CORE.md:90-91 ("one retry, then a typed N/A") and _CORE.md:258-261.
+   - _CORE says "never leave a field blank" is the pressure that produced fabrication, and D's own A/B note records recalled market caps that were 5x wrong.
+
+10. Status vocabulary is defined three ways.
+   - _CORE.md:167 lists one set. W's patch at W_weekly.md:222 lists another. REFERENCE/categories.md:45-56 lists a third, and _SHARED.md:177 says every run must use categories.md.
+   - BORDERLINE means two things:
+     - _CORE.md:184-186 and :214-215, and D_discovery.md:79-80: a verdict straddling an OPEN term is BORDERLINE.
+     - categories.md:51 calls that case PASS-ON-SPOT · DEFINITION-UNRESOLVED, and :53 defines BORDERLINE as "within 5pp of a limit".
+   - Statuses missing from one side or the other:
+     - _CORE.md:167 lacks PASS-CERTIFIED, CONFLICT and PENDING-REVIEW, though the prompts use them.
+     - categories.md lacks plain PASS and UNRATED.
+     - D's class CORE (D_discovery.md:102) is not a categories status.
+   - The live screen_ledger.md already uses PASS-PURIFY, which none of the three lists has.
+
+11. Several prompt steps propose sales on grounds _SHARED.md §B14 rules out (:244-258: "Never a ground: ... a better idea elsewhere"; "Concentration is fixed with new money").
+   - X_deepdive.md:81: "which current holding would you sell to fund this".
+   - M_monthly.md:60 and :72: M7's rebalance trades (SELL and TRIM) to target weights.
+   - W_weekly.md:121-125: a BUY, SELL or TRIM signal for every ±5% mover, certified funds included. _SHARED.md:233 says "Do not issue buy/sell signals on certified instruments."
+   - Ambiguous: Q_allocation.md:30-33 asks for price-based "trim triggers". §B14 ground 3 ("an allocation rule that names a sale") would admit them, but :256 bars price as a ground.
+
+12. D's prompt sizes positions; D's runner says it must not.
+   - D_discovery.md:96-104 and :116: "SHORTLIST & SIZING ... with dollar amounts and the order to buy them in", plus a size field in the patch.
+   - routine_D.md:32: "D finds names; Q and M size them."
+
+13. PROMPTS/M_monthly.md:25: "Pull top-25 holdings of each ETF".
+   - routine_M.md:29-31 requires the issuers' full holdings files, reconciling every fund to 100.00%.
+
+14. The "closed" N/A vocabulary has two different contents.
+   - PROMPTS/CLAUDE.md:37: NOCOVER, NOFILING, NOTFOUND, PAYWALL, NOSOURCE.
+   - _CORE.md:94-100: NOTOOL, NOCOVER, NOTFOUND, CONFLICT, PAYWALL.
+   - Codes in use that one or both lists lack:
+     - NOFILING (_CORE.md:174, routine_D.md:21).
+     - NOSOURCE (routine_X.md:26, routines.example.json).
+     - PENDING (_SHARED.md:31).
+
+15. W's signal rules disagree with categories.md.
+   - W_weekly.md:125 lets W issue BUY. categories.md:71 says BUY comes "only from X or Q, never from W".
+   - W_weekly.md:37 grades SELL by price. categories.md:70 excludes compliance SELLs from price grading.
+   - W_weekly.md:36 counts a BUY correct when "up, or flat within −2%". categories.md:71 grades it "at T+7 like a HOLD" (±5%).
+
+16. Ambiguous interim rule.
+   - X_deepdive.md:55-57: "If the standard is silent and records no determination, use spot (the interim reading)".
+   - _CORE.md:217-218 makes the default interim "report the test as unscreened on that axis" and sends the term to FOR DETERMINATION.
+   - They agree only if spot is that term's recorded interim.
+
+17. W4's trigger list (W_weekly.md:136-137) has no named price trigger.
+   - _CORE.md:178-183 includes one and requires recording it, and routine_W.md:25 says W4 works "per _CORE §C2".
+   - The live ledger carries one: OPZC at $78.00.
+
+18. M's cadence and run ID are stale.
+   - M_monthly.md:2 says "first weekend of the month", and PROMPTS/CLAUDE.md:11 says "monthly".
+   - routine_M.md:4, RUNNERS/CLAUDE.md:66 and routines.example.json say the 1st and the 16th.
+   - RUN_ID and source_run are M-YYYY-MM (M_monthly.md:7, :54, :64, :70), so the two runs each month share one ID. routine_M.md:13 needs a distinct PRIOR_M_RUN.
+   - INPUTS/portfolio.md:29 already records M-2026-01-02, a day-form ID.
+
+19. routine_Q.md:6 reads REFERENCE/lookthrough_*.md, but none exists and no runner says to write one.
+   - routine_M.md:35-38 (Write back) names neither the lookthrough file nor LEDGER/adjustment.md.
+   - Yet scripts/routine_scope_guard.py:14-15 and the onboard skill say M writes the lookthrough, and M_monthly.md:40 has M reconcile adjustment.md in full.
+
+20. routine_B.md:54 and :132 build B1 and B5 from RUNNERS/routines.json.
+   - That file is not in the repo; only routines.example.json is, and it is not gitignored. B has no fallback, so it cannot list which runs were due.
+
+21. _SHARED.md:236 says "Do not edit ... INPUTS/".
+   - _SHARED.md:101, routine_M.md:37 and routine_Q.md:32 all have runs PR changes to INPUTS/portfolio.md.
+
+22. M_monthly.md:26 hard-codes "Flag any single company above 8% effective".
+   - Q owns that limit: allocation_rules.md has max_single_effective 0.10, and routine_M.md:18 says M proposes against it.
+
+23. Q's patch keys do not match the file Q writes.
+   - Q_allocation.md:38-43 uses target_allocation, etf_sleeve, position_limits and rules.
+   - allocation_rules.md uses targets, sleeve_verdicts, limits and rules_for_next_quarter.
+   - That patch also puts Q's standing allocation state into last_run.md, where validate-patch.sh:13 says it does not belong. The hook's regex misses "target_allocation:".
+   - W_weekly.md:216 calls "targets:" "Q's allocation", a key Q never emits.
+
+24. W_weekly.md:225 says the W screen entry is "same shape as X's patch — one schema". It is not.
+   - W uses debt_mc, cash_mc and nonconforming_rev, keyed by ticker.
+   - X uses test1, test2, test3, denominator and flips_at_px, not keyed (X_deepdive.md:95-96).
+
+25. _CORE.md:244-246 says every run opens by scoring the prior run's calls ("see the scorecard step").
+   - Only W has a scorecard step, and routine_M.md:42 says "Do not re-derive the weekly scorecard".
+
+26. Several rules each claim the report's opening line, with no stated order.
+   - _SHARED.md:27 (portfolio age), :47 (OFF_SCHEDULE) and :134-135 ("your first line reads: N decisions...").
+   - _CORE.md:74 and :150 (two different "at the top" stamps).
+
+CONSISTENCY GAPS AND STALE POINTERS
+
+27. _CORE.md:118-119 says every table carries an as_of column. Most do not: W_weekly.md:26, :74 and :152, M_monthly.md:19, D_discovery.md:76 and :88, and X_deepdive.md:22.
+
+28. PROMPTS/CLAUDE.md:36 says every table gets a chunk size. None is stated for M2/M4 (M_monthly.md:19, :25), Q2 (Q_allocation.md:15) or D3/D4 (D_discovery.md:76, :88).
+
+29. D_discovery.md:2 allows an extra D "when you have new cash to deploy". RUNNERS/CLAUDE.md:90-94 allows only Q and B to be fired off schedule.
+
+30. routine_B.md:22 has B read only "Writing back — TWO LANES" and §B12 of _SHARED.md, but:
+   - routine_B.md:117 cites §B14.
+   - The section B does read tells every run to write last_run.md and pending_prs and to open with "N decisions have been awaiting review" (_SHARED.md:61-62, :133-135). That conflicts with routine_B.md:14-15 ("You write nothing else") and with B's own opening lines (:140-141).
+
+31. routine_B.md:122 and :158 cite OPERATOR.md § Desk tasks. This fork's OPERATOR.md has no such section; only OPERATOR.example.md does.
+
+32. _SHARED.md:246-248 points to "the drift window in OPERATOR.md". Neither OPERATOR file defines one. §B13 (_SHARED.md:225-226) sets a three-quarter proxy instead.
+
+33. The runners' write lists disagree with LEDGER/CLAUDE.md:20-24's writer map.
+   - W also writes theses, watchlist and trades (routine_W.md:35-36).
+   - Q also writes watchlist (routine_Q.md:31).
+   - X also writes trades (routine_X.md:37).
+
+34. _SHARED.md:70 says nothing but Q writes allocation_rules.md. That file's own header lets /onboard and /harvest-portfolio append separate_accounts.
+
+35. Some appends appear in no Write back list. _SHARED.md:170 and _CORE.md:224 tell every research run to append to browser_queue.md, and _SHARED.md:71 lets any run append to x_queue.md. No runner's Write back names browser_queue.md, and only X's names x_queue.md.
+
+36. routine_W.md:36 says "trades.md if W7 issues a signal". W issues signals in W3 (W_weekly.md:125); W7 is the verdict.
+
+37. Dangling or ambiguous section references:
+   - _CORE.md:140: "§C7 methodology names". There is no §C7; _CORE's §C stops at §C5.
+   - _CORE.md:212: "§B14's drift ... rules". _CORE's own §B ends at B8; §B14 is in _SHARED.md.
+   - W_weekly.md:17 and _CORE.md:27: "before Step 1". No prompt has a Step 1.
+   - _CORE's §D0–§D4 share names with D's D0–D5 steps (routine_D.md:8, :20, :26).
+
+38. Egress is described two ways. RUNNERS/CLAUDE.md:107 has every sources.md domain on an allowlist; routines.example.json:7 says "Full egress", warning that an allowlist produced an unsourced run.
+
+39. B's commit recipe has drifted from the shared one.
+   - routine_B.md:189 has "git pull --rebase origin main" without --autostash; _SHARED.md:85 includes it.
+   - routine_B.md:184 and :189, and _SHARED.md:80, put comments on documented command lines, which _SHARED.md:73-76 warns against.
+
+40. _CORE.md:34-36 gives example evidence-log lines with no url= or quote=, which :61 says every line must carry. The tool is also named web_search at :34 but search_web at :62.
+
+41. _SHARED.md:19-20 says chunking got "82%" sourced; LESSONS.md:20 and README.md:20 say 83%.
+
+42. routine_B.md:145 models the brief on an imperative ("Sell 50 EX-DDD in the taxable account"). Root CLAUDE.md says not to phrase output as a buy/sell recommendation. Ambiguous: B is relaying an approved ticket.
+
+43. _CORE.md:157-160 calls §C "a pointer, not a policy", but §C2 (:172-189) sets policy: the >25% re-screen trigger, and hold-never-add on BORDERLINE.
+
+44. PROMPTS/CLAUDE.md:41-44 says placeholder tickers that are also real are "fine inside a prompt", then says "No real ticker belongs in a prompt". _CORE.md:13 names Caterpillar.
+
+45. _CORE.md:62 builds its example fetch on BBB, one of the placeholders PROMPTS/CLAUDE.md:42 itself flags as real tickers, with a real-looking stockanalysis.com URL. Low risk, because prompts never fetch.
+
+Count: 45 findings, 4 of them from this week's commit. By type:
+
+| Type | Count |
+|---|---|
+| Dangling file or path | 3 |
+| Dangling section reference | 5 |
+| Rule stated two ways | 21 |
+| Contradictory instructions to a run | 14 |
+| Header says one thing, body another | 1 |
+| Real-looking content in a template | 1 |
+
+Outside the scope you set. I saw these while checking references and did not audit them:
+- LEDGER/x_queue.md:9 has a live QUEUED priority-1 row for the template placeholder EX-MMM, so the next X run will take it.
+- INPUTS/standard.md and INPUTS/sources.md § Mandate are still the unfilled templates, and every run reads them.
+- LEDGER/allocation_rules.md still carries EX- placeholder sleeve verdicts and rules.
+
+If you want, I can draft the fixes for items 1-4 as one commit for you to review.

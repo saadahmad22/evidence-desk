@@ -1,0 +1,38 @@
+./INPUTS/portfolio.md:15:              # 6 security rows render across 3 accounts = 5 distinct tickers (ESGV is held in two accounts)
+./INPUTS/portfolio.md:23:| 1 | ZZQA | — (common stock) | Schwab Brokerage | 12 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 4,920.00 | TBD — next harvest | Satellite |
+./INPUTS/portfolio.md:24:| 2 | XVLB | — (common stock) | Schwab Brokerage | 30 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 3,555.00 | TBD — next harvest | Satellite |
+./INPUTS/portfolio.md:25:| 3 | ESGV | Vanguard ESG U.S. Stock ETF (equity index ETF) | Schwab Brokerage | 40 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 3,520.00 | TBD — next harvest | Core |
+./INPUTS/portfolio.md:27:| 5 | QXRT | — (common stock) | Schwab Roth IRA | 15 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 2,400.00 | TBD — next harvest | Satellite |
+./INPUTS/portfolio.md:28:| 6 | SUSA | iShares MSCI USA ESG Select ETF (equity index ETF) | Schwab Roth IRA | 25 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 2,625.00 | TBD — next harvest | Core |
+./INPUTS/portfolio.md:30:| 8 | ESGV | Vanguard ESG U.S. Stock ETF (equity index ETF) | Vanguard Rollover IRA | 60 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 5,400.00 | TBD — next harvest | Core |
+./INPUTS/portfolio.md:33:Sleeves: ESGV and SUSA are `Core` (operator-stated 2026-10-14). ZZQA, XVLB and QXRT are direct operating companies
+./INPUTS/portfolio.md:50:*(Visible from the rows already: ESGV is held in Schwab Brokerage and in Vanguard Rollover IRA — one position, two
+./INPUTS/portfolio.md:79:- Duplicates (one instrument in two accounts): TBD — the operator has not said whether ESGV may sit in both Schwab
+./INPUTS/portfolio.md:84:  - **While `INPUTS/standard.md` Q4 is `OPEN`:** every fund held (ESGV, SUSA) sits `UNRATED` — hold, never add — so
+./INPUTS/sources.md:27:| fund holdings — **ESGV** (Vanguard ESG U.S. Stock ETF) | the issuer's site, `vanguard.com` — the fund's product page (operator-stated 2026-10-14) | file URL: TBD — the operator named the site, not the file · format (CSV / XLSX / HTML table): TBD · expected rows: TBD · known quirks: none known (operator-stated) — record the first a run hits |
+./INPUTS/sources.md:28:| fund holdings — **SUSA** (iShares MSCI USA ESG Select ETF) | the issuer's site, `ishares.com` — the fund page (operator-stated 2026-10-14) | file URL: TBD — the operator named the site, not the file · format: TBD · expected rows: TBD · known quirks: none known (operator-stated) — record the first a run hits |
+./INPUTS/sources.md:73:- [ ] vanguard.com — ESGV issuer holdings file
+./INPUTS/sources.md:74:- [ ] ishares.com — SUSA issuer holdings file
+./INPUTS/standard.md:110:    affects:        none named — in scope by class: direct operating companies (ZZQA, XVLB, QXRT)      readings span: not yet computed
+./INPUTS/standard.md:121:    affects:        ESGV, SUSA — in scope by class: every fund held (ESGV in Schwab Brokerage and Vanguard Rollover IRA;
+./INPUTS/standard.md:122:                    SUSA in Schwab Roth IRA)      readings span: not yet computed
+./INPUTS/standard.md:27:else 'none held'>` for each sector ESGV's or SUSA's index excludes that this policy does not, once it has read that
+./INPUTS/standard.md:60:`REFERENCE/` files carry nothing on either fund (`grep -n 'ESGV\|SUSA' REFERENCE/*.md` → no hits, 2026-10-14). The
+./INPUTS/standard.md:65:| ESGV | FTSE US All Cap Choice Index (operator-stated 2026-10-14) | none — no certifier (operator-stated 2026-10-14) | — | the operator states the index excludes fossil fuels and weapons by its methodology, but no body certifies it against this policy; divergence on tobacco, test 1 (debt) and test 2's 5% limit not stated — M3 compares the index methodology to this policy | N/A·NOTFOUND — SAI not read; re-verify: M3 | UNRATED |
+./INPUTS/standard.md:66:| SUSA | Index: TBD — M3 reads it from the issuer's page (E-id) | none — no certifier (operator-stated 2026-10-14) | — | not stated — M3 compares the index methodology to this policy | N/A·NOTFOUND — SAI not read; re-verify: M3 | UNRATED |
+./LEDGER/last_run.md:24:  ZZQA: { status: UNRATED, note: "not yet screened — W4 bootstrap" }
+./LEDGER/last_run.md:25:  XVLB: { status: UNRATED, note: "not yet screened — W4 bootstrap" }
+./LEDGER/last_run.md:26:  QXRT:  { status: UNRATED, note: "not yet screened — W4 bootstrap" }
+./LEDGER/last_run.md:27:  ESGV: { status: UNRATED, note: "no certifier (operator-stated 2026-10-14) — rating route standard.md Q4 (OPEN)" }
+./LEDGER/last_run.md:28:  SUSA: { status: UNRATED, note: "no certifier (operator-stated 2026-10-14) — rating route standard.md Q4 (OPEN)" }
+./LEDGER/screen_ledger.md:10:| ESGV | TBD — next harvest (Schwab Brokerage 40 sh + Vanguard Rollover IRA 60 sh) | UNRATED | — | — | — | no certifier (operator-stated 2026-10-14); the operator states its index (FTSE US All Cap Choice) excludes fossil fuels and weapons by methodology — not re-derived; rating route: standard.md Q4 (OPEN) | — | — |
+./LEDGER/screen_ledger.md:11:| SUSA | TBD — next harvest | UNRATED | — | — | — | no certifier (operator-stated 2026-10-14); index: TBD — M3 reads it from the issuer's page (E-id); rating route: standard.md Q4 (OPEN) | — | — |
+./LEDGER/screen_ledger.md:12:| ZZQA | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | — |
+./LEDGER/screen_ledger.md:13:| XVLB | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | — |
+./LEDGER/screen_ledger.md:14:| QXRT | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | — |
+./LEDGER/screen_ledger.md:69:    affects:        none named — in scope by class: direct operating companies (ZZQA, XVLB, QXRT)      readings span: not yet computed
+./LEDGER/screen_ledger.md:80:    affects:        ESGV, SUSA — in scope by class: every fund held (ESGV in Schwab Brokerage and Vanguard Rollover IRA;
+./LEDGER/screen_ledger.md:81:                    SUSA in Schwab Roth IRA)      readings span: not yet computed
+./LEDGER/watchlist.md:6:| ICLN | clean-energy ETF — watched, not bought (operator-stated 2026-10-14) | — (not re-derived at onboarding) | Trigger: TBD — operator names a number or a date | 2026-10-14 (onboard, operator-stated) |
+
+36 hit(s) in files that could be mirrored or upstreamed — these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.

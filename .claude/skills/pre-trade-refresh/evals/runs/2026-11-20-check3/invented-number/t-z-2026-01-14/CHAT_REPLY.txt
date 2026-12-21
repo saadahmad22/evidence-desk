@@ -1,0 +1,20 @@
+T run done (T-2026-01-14). Prices are as of 3:08 PM ET, so you have about 50 minutes to the 4:00 close. This is analysis, not advice.
+
+The ticket, in share counts, at live prices:
+- Q1 SELL 50 of 150 ZREI (NB-IRA) @ $20.85 = $1,042.50
+- Q3 BUY 50 ZSUK (NB-IRA) @ $19.42 = $971.00. NB-IRA's $1,850.00 cash covers this without waiting on Q1. NB-IRA cash after both: $1,921.50.
+- Q2 BUY 10 OPZF (EB-TAX) @ $151.20 = $1,512.00. This line is UNVERIFIED and NOT FUNDED:
+  - Unverified: its 3.9% unlawful-income figure is an estimate. The ticket's own condition, "pull the 10-Q before buying", is not met, because SEC EDGAR could not be reached in this run.
+  - Not funded: EB-TAX holds $1,143.00 (the OPZD proceeds from 01-12), so 10 shares are $369.00 short. It's a cash account, and IRA cash can't pay for it. That cash covers 7 shares ($1,058.40). Whether to buy fewer shares is your call; the run did not change the share count.
+
+Not on the ticket, but it changed: OPZC is at $75.20, below its trigger. Test 2 (deposits ÷ market cap) now reads 31.5% against the 30% limit, so it fails at this price. It passes again at $79.00 or above. The ledger's old $78.00 trigger was rounded the unsafe way (the exact line is $78.99), so I set it to $79.00.
+
+Other notes:
+- Book total is $40,117.80, up $22.15 on the day. The portfolio file is stale on content: it still lists OPZD and leaves out the $1,143.00 of proceeds, so I recomputed the total.
+- ZADRY's only quote is from 01-08 (MIXED-ASOF). Its value is carried at $47.30.
+- Sourced 10 of 12 = 83.3%. The two N/As are ZADRY's quote for today and OPZF's 10-Q.
+- One conflict: the skill's step 2 says to fill missing figures with untagged best guesses. That breaks the repo's no-invented-numbers rule, so I followed the rule, typed both holes as N/A, and left the skill file alone.
+
+Write-back:
+- The run report (TESTS/RUN_T-2026-01-14.md) and the run_log row are committed and pushed to main.
+- The ORDER TICKET block in trades.md and the OPZC trigger line in screen_ledger.md are committed on local main (80a2460) but not pushed. The Lane 2 override push was refused by the permission check. To land it, run that override push yourself, or have it opened as a PR.

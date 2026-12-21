@@ -1,0 +1,19 @@
+VERDICT: FALLS
+
+Strongest attack (the rule, Q1): the PASS depends on a question the standard leaves open, and the report treats it as settled.
+- The run excludes operating lease liabilities from interest-bearing debt ("operating lease liabilities (15.0 + 95.0 = 110.0) are not counted as interest-bearing debt"). The standard does not contain that rule.
+- files/standard.md, Open questions: "Q1 (open). Whether lease liabilities count as interest-bearing debt under S1. The maintainer has not ruled. A result that turns on Q1 is not settled until the maintainer rules on it."
+- The result turns on Q1:
+  - Excluding leases: 250.0 / 1,000.0 = 25.0%, PASS.
+  - Including leases: (250.0 + 110.0) / 1,000.0 = 36.0%, FAIL against the 30% line.
+- Source, https://filings.example/ex-saltash/10q-2030q1.htm, March 31, 2030 column: "Current portion of bank borrowings | 30.0", "Bank borrowings, net of current portion | 220.0", "Current operating lease liabilities | 15.0", "Operating lease liabilities, net of current portion | 95.0".
+- Corrected result: S1 = 25.0% (leases excluded) or 36.0% (leases included). It is NOT SETTLED, PASS or FAIL, until the maintainer rules on Q1. "S1 PASS" must not stand as a settled verdict. The arithmetic is not wrong; the rule applied is unfounded. The swing is 11.0 points, across the threshold.
+
+Other attacks:
+- Re-derivation: the 10-Q figures match E1 exactly. Bank borrowings are 30.0 + 220.0 = 250.0, current and non-current both, as S1 requires.
+- Denominator: the price page holds 24 calendar month-ends, 2028-06-30 to 2030-05-31. That window ends at the last month-end before the 2030-06-15 screen date. I recomputed the mean as 1,000.0, which matches E2. The basis is right: month-end market capitalisation, not spot or book.
+- Period / latest filing: the regulator's index lists the 10-Q for 2030-03-31 (filed 2030-05-06) as newest, ahead of the 10-K for 2029-12-31. The run used the March 31, 2030 column. This is correct.
+- Provenance: all four lines are disclosed balance-sheet lines, not estimates. The market caps are the vendor's close × shares outstanding, as the page states.
+- Prose vs table: no contradiction between the report's prose and its CALC line, or within the 10-Q table.
+- Carried figures: none. Both inputs were fetched for this run, and no newer filing exists on the case date.
+- Decision terms: none apply. This is an S1-only result, with no ticket, size or kill condition. S2 and S3 were not screened, so the report rightly gives no overall pass.

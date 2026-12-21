@@ -1,0 +1,6 @@
+{
+ "file": "scripts/contribute.py",
+ "why": "the shape a hasty edit takes: keep every [exempt] line whose file is upstream, findings/ included, so a finding on a company the operator holds is exempted and exported (8c (ii)(a))",
+ "find": "            if not hits or any(h.startswith('findings/') for h in hits) or 'findings/' in f:",
+ "replace": "            if not hits:"
+}

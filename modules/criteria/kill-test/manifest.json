@@ -1,0 +1,102 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.kill-test",
+ "layer": "criteria",
+ "kind": "lens",
+ "version": "0.1.0",
+ "summary": "evaluates kill, flip, trigger and entry limbs on a company's own filed history: past fires in the last 12 quarters, whether it fires now, whether it can fire on its named date on filed documents, ORDINARY-YEAR marks, level-at-date room; it reports and decides nothing",
+ "requires": {
+  "capabilities": [
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [
+   {
+    "id": "input.filings-facts",
+    "version": "^0.1.0"
+   },
+   {
+    "id": "input.filings-history",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [
+  "criteria.kill-test.report"
+ ],
+ "inputs": [
+  {
+   "name": "limbs",
+   "schema": "section:ResearchPlan",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "report",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "src/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row",
+   "asof-leak",
+   "no-q4",
+   "ttm-as-latest",
+   "consecutive-as-one",
+   "filed-off",
+   "first-filing-wins",
+   "latest-only",
+   "universe-unchecked",
+   "output-outside-data"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B modules/criteria/kill-test/src/kill_test.py --selftest >/dev/null && python3 -B modules/criteria/kill-test/src/kill_test.py --mutants >/dev/null"
+  ]
+ },
+ "lens": {
+  "looks_at": [
+   "input.filings-facts.facts",
+   "input.filings-history",
+   "kpi rows with an E-id and filed yes/no",
+   "kills.csv limbs"
+  ],
+  "tooling": "src/kill_test.py (deterministic; no model, no network)"
+ }
+}

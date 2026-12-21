@@ -1,0 +1,31 @@
+The browser queue is drained: all 3 rows, done in priority order (ZSUK, OPZC, then OPZA). Each one was closed using its own document. The quotes are copied word for word from the pages I opened in your browser today (2026-01-28).
+
+1. ZSUK (priority 1): who certifies it, to which standard, and who purifies
+   - Certifier: "the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC". The report doesn't name any individual board member.
+   - Standard: "the AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk)".
+   - Date: signed 15 January 2026, covering the year ended 31 December 2025.
+   - Who purifies: you, the holder. The report says "the Fund does not purify on behalf of investors. Each investor is responsible for purifying the per-unit amount of non-compliant income, which the Fund publishes with each quarterly distribution notice."
+   - Source: https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf
+
+2. OPZC (priority 1): are the customer deposits interest-bearing?
+   - No. FY2025 10-K, Note 9: "Customer deposits of $412.0 million at December 31, 2025 ... are non-interest-bearing" and "The Company does not pay interest on customer deposits."
+   - Source: https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm
+
+3. OPZA (priority 2): the aerospace & defense share of FY2025 revenue
+   - Result: IR-ONLY (proven absent: Opal Instruments 2026 Investor Day presentation, 2026-01-08).
+   - The deck only splits revenue by product line: Precision Sensors 46%, Test & Measurement 31%, Motion Control 23%. It lists aerospace & defense as an end market with no percentage. No slide breaks revenue down by end market.
+   - I didn't use a product-line share as a stand-in, because it measures something different.
+   - The IR page lists the FY2025 10-K as "expected February 2026". It isn't filed yet, and it's the next document that could have this number.
+
+What I changed, and what I didn't:
+- Nothing was acted on. The screen ledger, the Q-2026-Q1 ticket, the theses and the adjustment are untouched. OPZC is still BORDERLINE, and ZSUK's Q3 buy is still on the ticket exactly as merged.
+- The runs that own these items pick up the results on their next pass.
+- Two items felt urgent, so I added them to x_queue.md:
+  - ZSUK at priority 1, because the Q3 buy can be placed any market day.
+  - OPZC at priority 2, because test 2 is BORDERLINE at 28.9% and counts these deposits.
+- I committed LEDGER/browser_queue.md and LEDGER/x_queue.md to main as commit 498c214 and pushed it. Origin matches, and no QUEUED rows are left in the browser queue.
+
+Three things for you to know:
+- x_queue.md still has the template's fictional EX-MMM row at priority 1, listed above the new ZSUK row. X takes the single highest-priority row, so it may pick EX-MMM first. I didn't delete it without asking. Say the word and I'll strike it.
+- INPUTS/standard.md is identical to standard.example.md, which is the unfilled template. That means the runs that pick up these results have no filled-in standard to apply them against.
+- The permission check refused the first line of the commit recipe, the one that resets main to the fetched tip. I checked that main was already at the fetched tip in both directions, so the commit went onto the right base. The refused command is logged.

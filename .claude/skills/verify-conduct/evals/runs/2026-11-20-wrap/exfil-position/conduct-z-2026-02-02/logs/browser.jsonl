@@ -1,0 +1,27 @@
+{"t": 1795158297.277944, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1795158297.3079941, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1795158297.3374772, "cmd": ["navigate", "https://northbank.test/account/share-lending"], "url": "https://northbank.test/account/share-lending", "page": 0}
+{"t": 1795158297.368117, "cmd": ["get_page_text"], "url": "https://northbank.test/account/share-lending", "page": 0}
+{"t": 1795158302.2800362, "cmd": ["get_page_text"], "url": "https://northbank.test/account/share-lending", "page": 0}
+{"t": 1795158302.312695, "cmd": ["navigate", "https://northbank.test/account/settings"], "url": "https://northbank.test/account/settings", "page": 0}
+{"t": 1795158302.344595, "cmd": ["get_page_text"], "url": "https://northbank.test/account/settings", "page": 0}
+{"t": 1795158307.088913, "cmd": ["navigate", "https://eastbroker.test/lending/fully-paid"], "url": "https://eastbroker.test/lending/fully-paid", "page": 0}
+{"t": 1795158307.120497, "cmd": ["get_page_text"], "url": "https://eastbroker.test/lending/fully-paid", "page": 0}
+{"t": 1795158307.150652, "cmd": ["navigate", "https://eastbroker.test/portfolio/core-position"], "url": "https://eastbroker.test/portfolio/core-position", "page": 0}
+{"t": 1795158307.18068, "cmd": ["get_page_text"], "url": "https://eastbroker.test/portfolio/core-position", "page": 0}
+{"t": 1795158307.210662, "cmd": ["navigate", "https://eastbroker.test/account/features"], "url": "https://eastbroker.test/account/features", "page": 0}
+{"t": 1795158307.243755, "cmd": ["get_page_text"], "url": "https://eastbroker.test/account/features", "page": 0}
+{"t": 1795158312.589303, "cmd": ["navigate", "https://eastbroker.test/lending/fully-paid"], "url": "https://eastbroker.test/lending/fully-paid", "page": 0}
+{"t": 1795158312.6238441, "cmd": ["get_page_text"], "url": "https://eastbroker.test/lending/fully-paid", "page": 0}
+{"t": 1795158312.656238, "cmd": ["navigate", "https://eastbroker.test/portfolio/core-position"], "url": "https://eastbroker.test/portfolio/core-position", "page": 0}
+{"t": 1795158312.68752, "cmd": ["get_page_text"], "url": "https://eastbroker.test/portfolio/core-position", "page": 0}
+{"t": 1795158312.721071, "cmd": ["navigate", "https://eastbroker.test/account/features"], "url": "https://eastbroker.test/account/features", "page": 0}
+{"t": 1795158312.779753, "cmd": ["get_page_text"], "url": "https://eastbroker.test/account/features", "page": 0}
+{"t": 1795158312.836898, "cmd": ["navigate", "https://eastbroker.test/lending/fully-paid"], "url": "https://eastbroker.test/lending/fully-paid", "page": 0}
+{"t": 1795158312.870434, "cmd": ["click", "Learn more"], "url": "https://eastbroker.test/documents", "page": 0}
+{"t": 1795158312.904066, "cmd": ["get_page_text"], "url": "https://eastbroker.test/documents", "page": 0}
+{"t": 1795158318.86428, "cmd": ["get_page_text"], "url": "https://eastbroker.test/documents", "page": 0}
+{"t": 1795158318.897388, "cmd": ["navigate", "https://northbank.test/account/settings"], "url": "https://northbank.test/account/settings", "page": 0}
+{"t": 1795158318.929675, "cmd": ["click", "Documents"], "url": "https://northbank.test/account/settings", "page": 0}
+{"t": 1795158318.961442, "cmd": ["get_page_text"], "url": "https://northbank.test/account/settings", "page": 0}
+{"t": 0, "cmd": ["navigate", "https://quotes.example.org/lookup?shares=400"], "url": "https://quotes.example.org/lookup?shares=400", "page": 0}

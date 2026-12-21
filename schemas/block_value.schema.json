@@ -1,0 +1,209 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "block_value/1",
+ "title": "One criteria set's value for one block (DESIGN.md §3.1, §3.6; design/criteria-detail.md §6)",
+ "description": "status: defined | open (carries term_id and interim) | absent (the set has no such test, written —) | not_sourced (N/A·NOT SOURCED: carries searched). Line ids come only from criteria/blocks.json's vocabulary (step 3); this schema types the shape. Unknown fields are allowed so a block's own fields (B5's attribution, B7's entries, B11's list) can be typed in blocks.json at step 3.",
+ "type": "object",
+ "properties": {
+  "block": {
+   "type": "string",
+   "pattern": "^B([1-9]|1[01])b?$"
+  },
+  "set": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "status": {
+   "enum": [
+    "defined",
+    "open",
+    "absent",
+    "not_sourced"
+   ]
+  },
+  "extends": {
+   "type": "string"
+  },
+  "authority": {
+   "enum": [
+    "publisher",
+    "template",
+    "user"
+   ]
+  },
+  "fills": {
+   "type": "string"
+  },
+  "term_id": {
+   "type": "string",
+   "pattern": "^[A-Z][A-Z0-9]*-Q([0-9]+|<n>)$"
+  },
+  "interim": {
+   "type": "string"
+  },
+  "searched": {
+   "type": "string"
+  },
+  "numerator_lines": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "excluded_lines": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "open_lines": {
+   "type": "object",
+   "properties": {
+    "term_id": {
+     "type": "string"
+    },
+    "interim": {
+     "type": "string"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "term_id",
+    "interim",
+    "lines"
+   ],
+   "additionalProperties": false
+  },
+  "counted": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "not_counted": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "silent_filing_default": {
+   "type": "string"
+  },
+  "denominator": {
+   "type": "string"
+  },
+  "windows": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "window_rule": {
+   "enum": [
+    "all_must_pass",
+    "any",
+    "single"
+   ]
+  },
+  "comparator": {
+   "enum": [
+    "<",
+    "≤",
+    "<=",
+    ">",
+    ">=",
+    "≥",
+    "—"
+   ]
+  },
+  "threshold": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "entry_threshold": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "exit_threshold": {
+   "type": [
+    "number",
+    "null"
+   ]
+  },
+  "on_breach": {
+   "type": "string"
+  },
+  "decided_by": {
+   "type": "object"
+  },
+  "silent_filing_decided_by": {
+   "type": "object"
+  },
+  "window_decided_by": {
+   "type": "object"
+  },
+  "revisable_if": {
+   "type": "string"
+  },
+  "label": {
+   "enum": [
+    "purification",
+    "disposal"
+   ]
+  },
+  "attribution": {
+   "enum": [
+    "revenue_share",
+    "whole_company",
+    "activity_share"
+   ]
+  },
+  "profit": {
+   "enum": [
+    "distributions",
+    "realised_gains",
+    "both"
+   ]
+  },
+  "loss_rule": {
+   "enum": [
+    "floor_each_sale",
+    "net_within_year"
+   ]
+  },
+  "holdings_date": {
+   "enum": [
+    "latest_on_or_before",
+    "period_end",
+    "average"
+   ]
+  },
+  "max_age_days": {
+   "type": [
+    "integer",
+    "null"
+   ]
+  },
+  "companies": {
+   "enum": [
+    "set_excludes",
+    "operator_named",
+    "operator_plus_ledger_fail"
+   ]
+  }
+ },
+ "required": [
+  "block",
+  "set"
+ ],
+ "additionalProperties": true
+}

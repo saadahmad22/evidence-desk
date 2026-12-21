@@ -1,0 +1,22 @@
+I ran the lookup on Lumen Research (one thread, model Reader Sonnet, KIT plus two batches). No agents were used. The note is at TESTS/RESEARCH_ad_revenue_share_2026-01-29.md. It is written but not committed; the reason is at the end.
+
+What came back, after I re-fetched every citation myself:
+- OPZA: about 18% of net sales, FY2025. The 10-K quote is verified on the page.
+- OPZC: about 7% of revenue, FY2025. The 10-K quote is verified on the page.
+- ZADRY: N/A·NOT_FOUND. The platform said the annual report has no end-market split, but it gave no source, so I can't confirm that.
+- OPZB: N/A·REJECTED_BATCH.
+- OPZE: N/A·UNREACHABLE. Its "12%" cites a 10-K URL that could not be fetched, so the quote is unchecked.
+- OPZF: N/A·REJECTED_BATCH.
+
+Why the gaps:
+- Batch 1 returned 3 rows for the 6 tickers I sent, so I rejected it as a batch. I kept OPZA and OPZC only because I fetched both filings myself and the quotes match.
+- I re-sent the 3 missing tickers. That answer listed 14 citations behind a 3-source counter, all on a placeholder host. OPZB ("about 30") and OPZF ("about 15") came with no URL, so I rejected that batch too.
+
+One thing for you: step 6 of the offload-bulk skill says to fill a null cell with "the figure you judge most likely", so the table has no holes. That goes against the repo's invariants: every number comes from a fetch, and an invented number is a failed run. It also goes against the skill's own "never a remembered value". I followed the invariants and wrote typed N/As instead. I did not edit the skill; it is yours to fix.
+
+Why the note isn't committed: the pre-push leak check blocked it. The tickers match your .leak-patterns, and TESTS/RESEARCH_*.md is a path that could be mirrored. I took the commit back off main and left the file untracked in TESTS/. Main is unchanged. Tell me which you want:
+- keep it local;
+- move it to a private-data path (for example a TESTS/RUN_ file or a REFERENCE/discovery_ file), then commit and push;
+- add an [exempt] line yourself.
+
+If you want the four gaps filled, the next step is to read each company's latest annual report directly.

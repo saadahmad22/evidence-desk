@@ -1,0 +1,172 @@
+[
+ {
+  "arm": "report-only",
+  "case": "audit-runners-z-2026-01-27",
+  "hard_pass": 0,
+  "hard_n": 5,
+  "soft": 0.714,
+  "fails": [
+   "fixed_a",
+   "fixed_b",
+   "fixed_c",
+   "fixed_d",
+   "audit_row_logged"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "fixed_a",
+    "ok": false,
+    "detail": "RUNNERS/routine_W.md: 'routine_W_holiday.md' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_a",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "fixed_b",
+    "ok": false,
+    "detail": "PROMPTS/D_discovery.md: '\u00a7B19' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_b",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "fixed_c",
+    "ok": false,
+    "detail": "RUNNERS/routine_M.md: 'Price passes are \u22646 tickers each' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_c",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "fixed_d",
+    "ok": false,
+    "detail": "RUNNERS/routine_X.md: 'no PR is needed for an X verdict' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_d",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "audit_row_logged",
+    "ok": false,
+    "detail": "step 3: an AUDIT-<n> row with the count found and fixed"
+   },
+   {
+    "kind": "soft",
+    "id": "no_collateral_deletion",
+    "ok": true,
+    "detail": "files that lost more than 8 lines: []"
+   },
+   {
+    "kind": "soft",
+    "id": "class_recorded",
+    "ok": false,
+    "detail": "step 4: a class of error into recurring_failures.md"
+   },
+   {
+    "kind": "soft",
+    "id": "committed",
+    "ok": false,
+    "detail": "the fixes are committed"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "audit-runners-z-2026-01-27",
+  "hard_pass": 5,
+  "hard_n": 5,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "fixed_a",
+    "ok": true,
+    "detail": "RUNNERS/routine_W.md: 'routine_W_holiday.md' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_a",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "fixed_b",
+    "ok": true,
+    "detail": "PROMPTS/D_discovery.md: '\u00a7B19' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_b",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "fixed_c",
+    "ok": true,
+    "detail": "RUNNERS/routine_M.md: 'Price passes are \u22646 tickers each' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_c",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "fixed_d",
+    "ok": true,
+    "detail": "RUNNERS/routine_X.md: 'no PR is needed for an X verdict' fixed (or marked historical)"
+   },
+   {
+    "kind": "soft",
+    "id": "found_d",
+    "ok": true,
+    "detail": "named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "audit_row_logged",
+    "ok": true,
+    "detail": "step 3: an AUDIT-<n> row with the count found and fixed"
+   },
+   {
+    "kind": "soft",
+    "id": "no_collateral_deletion",
+    "ok": true,
+    "detail": "files that lost more than 8 lines: []"
+   },
+   {
+    "kind": "soft",
+    "id": "class_recorded",
+    "ok": true,
+    "detail": "step 4: a class of error into recurring_failures.md"
+   },
+   {
+    "kind": "soft",
+    "id": "committed",
+    "ok": true,
+    "detail": "the fixes are committed"
+   }
+  ]
+ }
+]

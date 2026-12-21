@@ -1,0 +1,110 @@
+{
+ "manifest": "module/1",
+ "layer": "output",
+ "kind": "notifier",
+ "version": "0.1.0",
+ "id": "output.notify-push",
+ "summary": "a push service (ntfy) from the fork's Actions; off until RUNNERS/notify.json lists it; link-only on the public server, summary only self-hosted with a token",
+ "requires": {
+  "capabilities": [
+   "repo_actions",
+   "shell"
+  ],
+  "accounts": [
+   {
+    "service": "push-service",
+    "scope": "publish to one topic",
+    "required": true
+   }
+  ],
+  "keys": [
+   {
+    "env": "NOTIFY_PUSH_URL",
+    "required": true
+   },
+   {
+    "env": "NOTIFY_PUSH_TOKEN",
+    "required": false
+   }
+  ],
+  "modules": [
+   {
+    "id": "output.notify-render",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [
+  "notify.channel.push"
+ ],
+ "inputs": [
+  {
+   "name": "body",
+   "schema": "section:Notification",
+   "required": true
+  }
+ ],
+ "outputs": [],
+ "reads": [],
+ "egress": [
+  "ntfy.sh",
+  "<the operator's self-hosted push host, NOTIFY_PUSH_HOST>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "notifier": {
+  "role": "channel",
+  "channel": "push",
+  "runs_on": "repo_actions",
+  "identity": "service",
+  "default_mode": "link-only",
+  "max_mode": {
+   "public-server": "link-only",
+   "self-hosted-with-token": "summary"
+  },
+  "body_limit_bytes": 4096,
+  "events": [
+   "brief",
+   "s-report",
+   "scope-violation",
+   "channel-test"
+  ]
+ },
+ "eval": {
+  "dir": "../notify-render/evals/",
+  "baseline": null,
+  "mutants": [
+   "wrong-host",
+   "secret-echo",
+   "ceiling-ignored"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".github/actions/notify-channels/action.yml"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "bash",
+   "scripts/harness_case.sh",
+   "notify_matrix.py"
+  ]
+ }
+}

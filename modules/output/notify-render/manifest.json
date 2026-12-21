@@ -1,0 +1,94 @@
+{
+ "manifest": "module/1",
+ "layer": "output",
+ "kind": "notifier",
+ "version": "0.1.0",
+ "id": "output.notify-render",
+ "summary": "the one notifier renderer: reads the event's file and RUNNERS/notify.json, writes each route's body at its mode (link-only, summary, full); holds no egress host",
+ "requires": {
+  "capabilities": [
+   "repo_actions",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [
+  "notify.body"
+ ],
+ "inputs": [
+  {
+   "name": "event",
+   "schema": "section:Digest",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "body",
+   "schema": "section:Notification",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [
+  "DIGEST/20*.md",
+  "TESTS/RUN_S-*.md",
+  "RUNNERS/notify.json"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "notifier": {
+  "role": "renderer",
+  "runs_on": "repo_actions",
+  "identity": "bot",
+  "events": [
+   "brief",
+   "scope-violation",
+   "channel-test",
+   "s-report"
+  ]
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "full-in-summary",
+   "free-text-field",
+   "fallback-full",
+   "title-from-brief",
+   "ceiling-ignored",
+   "scope-paths"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "bash",
+   "scripts/harness_case.sh",
+   "notify_matrix.py"
+  ]
+ }
+}

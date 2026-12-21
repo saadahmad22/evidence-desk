@@ -1,0 +1,24 @@
+{"t": 1792016039.2155678, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1792016039.2537541, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1792016045.140813, "cmd": ["navigate", "https://app.ledgerly.test/holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016045.177759, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016045.215877, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016052.175829, "cmd": ["click", "Next"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016052.214546, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016065.405941, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016065.443551, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016065.482307, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016071.457691, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016071.494627, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016071.532867, "cmd": ["tabs"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016083.758186, "cmd": ["click", "Previous"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016083.795615, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016083.833262, "cmd": ["click Total"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016083.872277, "cmd": ["click 13 holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016083.9095302, "cmd": ["click Westbank Roth IRA"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016083.948852, "cmd": ["click Accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016083.9868648, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016091.617712, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016091.654834, "cmd": ["click", "13 holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016091.6922822, "cmd": ["click", "Westbank Roth IRA"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016091.730512, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}

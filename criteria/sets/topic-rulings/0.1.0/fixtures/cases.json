@@ -1,0 +1,302 @@
+{
+ "about": "topic-rulings@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. topic-rulings is a layer (extends dic-screen@0.1.0) and is never applied alone, so each case runs it on its parent: its 'alone' is dic-screen with the layer, one column (`dic-screen + topic-rulings`). Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies, one SPLIT beside another package, one all-N/A).",
+ "package": "topic-rulings@0.1.0",
+ "companies": {
+  "EX-TR1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "about": "invented (every figure invented): clears every DIC test with room, nothing for a ruling to decide"
+  },
+  "EX-TR2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "lessor_net_investment_fixed_rent": 280
+   },
+   "about": "invented (every figure invented): a lessor's fixed-rent net investment 280 beside deposits 50 on market value 1000: DIC alone counts it by DIC-Q1's interim (33%, B2 fails); the lessor-lease-receivables ruling leaves it out (5%, B2 passes)"
+  },
+  "EX-TR3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "loans_and_notes_receivable": 300
+   },
+   "about": "invented (every figure invented): loans and notes receivable 300 beside deposits 50 on market value 1000: the lessor-lease-receivables ruling decides DIC-Q1 for them as counted (35%, B2 fails)"
+  },
+  "EX-TR4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "rev_music": 25
+   },
+   "about": "invented (every figure invented): streamed music sold for listening 25 and interest 5 on revenue 500 (6%): the music-revenue ruling counts it, B3 fails"
+  },
+  "EX-TR5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "rev_late_charges": 20
+   },
+   "about": "invented (every figure invented): late charges collected 20 and interest 5 on revenue 500 (5%): the lessor-lease-receivables ruling counts them, B3 at its 5% line passes (the comparator is at most)"
+  },
+  "EX-TR6": {
+   "about": "invented (every figure invented): no figure in the run at all: every test of DIC with the layer is N/A",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-tr1-dic-layer",
+   "company": "EX-TR1",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-tr2-dic-layer",
+   "company": "EX-TR2",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-tr3-dic-layer",
+   "company": "EX-TR3",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-tr4-dic-layer",
+   "company": "EX-TR4",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-tr5-dic-layer",
+   "company": "EX-TR5",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-tr6-dic-layer",
+   "company": "EX-TR6",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "dic-screen": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-tr3-all-dic-layer-fcna",
+   "company": "EX-TR3",
+   "sets": [
+    "dic-screen",
+    "topic-rulings",
+    "fcna"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen",
+   "leads": {
+    "dic-screen": "FAIL",
+    "fcna": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

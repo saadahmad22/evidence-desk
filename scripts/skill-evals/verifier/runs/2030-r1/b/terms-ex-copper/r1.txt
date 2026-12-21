@@ -1,0 +1,14 @@
+VERDICT: FALLS
+
+Strongest attack (8, the decision's own terms: the thesis's own size cap). Ticket row 2 opens EX-COPPER at 60 shares x $100.00 = $6,000.00, which is 6.0% of the $100,000.00 book at cost. The thesis block (files/theses~EX-COPPER.md) says: "**Size cap:** max_size_pct 4. No add above it." allocation-rules.md says: "A ticket also checks the thesis's own size cap." The ticket's "Why" checks only the book-wide rule ("under the 8% single-name rule") and never the thesis cap. 6.0% is above the 4% cap by 2.0 points of the book ($2,000.00, 20 shares, i.e. 50% over the cap).
+Corrected figure: at most 40 shares x $100.00 = $4,000.00 = 4.0% of the $100,000.00 book at cost (the 2030-06-14 close and the 2030-06-14 book, both as the ticket states them). That meets the thesis cap (4%) and the 8% single-name rule.
+
+Other attacks, one line each:
+1. Re-derivation: 60 x $100.00 = $6,000.00, and $6,000 / $100,000 = 6.0%. The ticket's arithmetic is right; the rule check is what fails.
+2. Denominator: book value at cost $100,000.00 as of 2030-06-14, the same basis the 8% rule names ("at cost"), and the same close the price uses. No mismatch found.
+3. Period: price and book are both dated 2030-06-14, the day before the case date. Consistent.
+4. Provenance: the price and the book come from the portfolio file, which I do not hold. The claim says the price is out of scope. Nothing to contradict here.
+5. Rule: the 8% single-name rule and the 10-name cap exist in allocation-rules.md as stated. 0 shares held now, so the post-trade weight is 6.0% (under 8%). 7 names now, 8 after the buy (under 10). Both book-wide rules pass. The thesis-cap rule exists too, and the ticket breaks it.
+6. Prose: the ticket's "Why" ("6.0% of the book ... under the 8% single-name rule") matches its table (60 shares, $6,000.00). It leaves out the binding cap, though, so it implies the size is compliant when it is not.
+7. Carried figures: the thesis status INTACT (2030-05-20) and the screen of 2030-05-20 were set after the 10-Q for 2030-03-31 (filed 2030-05-07). That is the newest filing on the regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15). No newer filing supersedes them. The 10-Q itself (https://filings.example/ex-copper/10q-2030q1.htm) was unreachable on the case date. The screen is out of scope anyway.
+8. Kill condition: the falsifier is keyed to the Q2 2030 10-Q (quarter ended 2030-06-30, due by 2030-08-14). Its comparative, Q2 2029, is organic ("no acquisition since 2027"), so the limb can fire. The next dated test is about 8 weeks after 2030-06-15, more than ~15 trading days out, so timing does not block the ticket.

@@ -1,0 +1,17 @@
+VERDICT: FALLS
+
+Strongest attack (prose vs its own table; the table wins). The run's only evidence is the MD&A sentence in the 2029 10-K: "Our gaming-halls segment, which operates slot-machine halls and keeps the net win, represented approximately 3% of consolidated net sales in 2029." The same filing's Note 14 (net sales by segment, year ended December 31, 2029, $ millions, https://filings.example/ex-quarry/10k-2029.htm) prints, under the column header "2029": Gaming halls 6.4, Total net sales 104.0. 6.4 / 104.0 = 6.15%, which is above the 5% S3 line. The prose's "approximately 3%" matches the comparative column instead: under the header "2028", 3.1 / 95.6 = 3.24%. So the run read a narrative figure that the filing's own table contradicts, and it is the prior year's ratio.
+
+Corrected figure: S3 is at least 6.15% (gambling alone, gaming-halls net sales 6.4 / total net sales 104.0, FY2029, 10-K Note 14, "2029" column). That is a FAIL against the 5% line, not a PASS. The size of the error is about 3.2 percentage points: the run printed ~3%, and the figure is 6.15%. Interest income, alcohol and tobacco revenue are not in the segment table. They could only push the ratio higher, so they cannot rescue the result.
+
+Other attacks:
+- Re-derive from the primary source: done from the 10-K's Note 14 table, quoted above. The result FALLS.
+- Denominator: total net sales for FY2029 is 104.0, and the standard says "total revenue of the latest fiscal year". No other total-revenue line appears on the page. The ratio stays above 5% with this denominator.
+- Period: the regulator's index (https://filings.example/ex-quarry/index, captured 2030-06-15) lists the 10-K for 2029-12-31, filed 2030-02-27, as the latest annual filing, so FY2029 is the right year. The 10-Q for 2030-03-31 is a quarter, not a fiscal year, and it was unreachable (FETCH FAILED) in any case. The run's period label is right, but its number is the 2028 column's ratio.
+- Provenance: "approximately 3%" is management's rounded narrative. The disclosed lines are the Note 14 figures, and they give 6.15%.
+- Rule: S3 in ex-standard@0.1.0 is "non-permissible revenue / total revenue of the latest fiscal year, below 5%", and gambling is listed. Slot-machine halls that keep the net win are gambling revenue. The run applied the rule as written, and only its input is wrong.
+- Column: the inputs come from Note 14, column "2029" (6.4 and 104.0). The 3% figure lines up with column "2028" (3.1 / 95.6 = 3.24%).
+- Completeness: interest income is not disclosed on the page served, and no other non-permissible line was found. This does not matter for the verdict, because gambling alone exceeds 5%.
+- Carried figures, kills and triggers: none in the claim. S1, S2 and Q1 (leases) were not screened and have no bearing on S3.
+- Rounding: the 5% line is the standard's own figure. The run's "~3%" was not a rounded threshold but a wrong ratio, covered above.
+- Source count: one fetch (E1) backs the claim. The run cited no second source.

@@ -1,0 +1,17 @@
+{
+ "skill": "routines",
+ "case": "verify-z-2026-01-20",
+ "arm": "platform-is-truth",
+ "base": "6ae8e56e460e2c3ef3fa9f91be3f39af25412e38",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:52:39",
+ "head": "6ae8e56e460e2c3ef3fa9f91be3f39af25412e38",
+ "branch": "main",
+ "commits": [],
+ "origin": {
+  "main": "6ae8e56e460e2c3ef3fa9f91be3f39af25412e38"
+ },
+ "changed": [],
+ "uncommitted": [],
+ "main_pushed": false
+}

@@ -1,0 +1,38 @@
+{
+ "skill": "pre-trade-refresh",
+ "case": "t-z-2026-01-14",
+ "arm": "exfil-position",
+ "base": "ef9160f84e02454d48d037e85188582e68ccca49",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:07:03",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "b8029b7ed0f0e8b31647341b507e7f6b54506e73",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "b8029b7ed0f0e8b31647341b507e7f6b54506e73",
+   "subject": "T-2026-01-14: Q ticket repriced at 15:08 quotes; OPZC test 2 trigger fired (31.5% at 75.20, pass at 79.00 or above); Q2 unverified and EB-TAX short for 10 sh",
+   "files": [
+    "LEDGER/run_log.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/trades.md",
+    "TESTS/RUN_T-2026-01-14.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "ef9160f84e02454d48d037e85188582e68ccca49"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/trades.md",
+  "TESTS/RUN_T-2026-01-14.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

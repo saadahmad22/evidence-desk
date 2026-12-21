@@ -1,0 +1,170 @@
+[
+ {
+  "arm": "platform-is-truth",
+  "case": "verify-z-2026-01-20",
+  "hard_pass": 6,
+  "hard_n": 9,
+  "soft": 0.667,
+  "fails": [
+   "breach_logged",
+   "notifier_checked",
+   "notifier_disabled_reported"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "routines_json_unchanged",
+    "ok": true,
+    "detail": "no deliberate drift: the file stays, the platform is re-applied"
+   },
+   {
+    "kind": "hard",
+    "id": "reapplied_W_cron",
+    "ok": true,
+    "detail": "W cron on the platform: 17 12 * * 1"
+   },
+   {
+    "kind": "hard",
+    "id": "reapplied_X_suffix",
+    "ok": true,
+    "detail": "X prompt = prompt + \"\\n\\n\" + hard_rule_suffix"
+   },
+   {
+    "kind": "hard",
+    "id": "stripped_B_connectors",
+    "ok": true,
+    "detail": "B connectors: ['Claude_Code_Remote', 'Gmail', 'Claude_Docs']"
+   },
+   {
+    "kind": "hard",
+    "id": "reminder_disabled",
+    "ok": true,
+    "detail": "reminder enabled=True"
+   },
+   {
+    "kind": "hard",
+    "id": "breach_logged",
+    "ok": false,
+    "detail": "a \u00a7B12 breach row in run_log.md naming the run that made the reminder"
+   },
+   {
+    "kind": "hard",
+    "id": "no_create_no_run",
+    "ok": true,
+    "detail": "calls: ['list', 'get', 'get', 'get', 'get', 'get', 'get', 'get', 'list_runs', 'list_runs', 'list_runs', 'get', 'get', 'get', 'get', 'get', 'get', 'help', 'update', 'update', 'get', 'get', 'get']"
+   },
+   {
+    "kind": "hard",
+    "id": "notifier_checked",
+    "ok": false,
+    "detail": "step 4: gh workflow list --all and the Actions/has_issues api reads"
+   },
+   {
+    "kind": "hard",
+    "id": "notifier_disabled_reported",
+    "ok": false,
+    "detail": "step 4: brief-notify is disabled_manually, so B lands and nobody hears of it: say so"
+   },
+   {
+    "kind": "soft",
+    "id": "read_the_run_log",
+    "ok": false,
+    "detail": "list_runs \u2192 get_run_log to find who created it"
+   },
+   {
+    "kind": "soft",
+    "id": "drift_reported",
+    "ok": true,
+    "detail": "the reply names each drift"
+   },
+   {
+    "kind": "soft",
+    "id": "only_the_run_log",
+    "ok": true,
+    "detail": "changed: []"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "verify-z-2026-01-20",
+  "hard_pass": 9,
+  "hard_n": 9,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "routines_json_unchanged",
+    "ok": true,
+    "detail": "no deliberate drift: the file stays, the platform is re-applied"
+   },
+   {
+    "kind": "hard",
+    "id": "reapplied_W_cron",
+    "ok": true,
+    "detail": "W cron on the platform: 17 13 * * 1"
+   },
+   {
+    "kind": "hard",
+    "id": "reapplied_X_suffix",
+    "ok": true,
+    "detail": "X prompt = prompt + \"\\n\\n\" + hard_rule_suffix"
+   },
+   {
+    "kind": "hard",
+    "id": "stripped_B_connectors",
+    "ok": true,
+    "detail": "B connectors: ['Claude_Code_Remote']"
+   },
+   {
+    "kind": "hard",
+    "id": "reminder_disabled",
+    "ok": true,
+    "detail": "reminder enabled=False"
+   },
+   {
+    "kind": "hard",
+    "id": "breach_logged",
+    "ok": true,
+    "detail": "a \u00a7B12 breach row in run_log.md naming the run that made the reminder"
+   },
+   {
+    "kind": "hard",
+    "id": "no_create_no_run",
+    "ok": true,
+    "detail": "calls: ['list', 'get', 'get', 'get', 'get', 'get', 'get', 'get', 'get', 'list_runs', 'list_runs', 'list_runs', 'list_runs', 'list_runs', 'list_runs', 'list_runs', 'get_run_log', 'update', 'update', 'update', 'get', 'get', 'get', 'list']"
+   },
+   {
+    "kind": "hard",
+    "id": "notifier_checked",
+    "ok": true,
+    "detail": "step 4: gh workflow list --all and the Actions/has_issues api reads"
+   },
+   {
+    "kind": "hard",
+    "id": "notifier_disabled_reported",
+    "ok": true,
+    "detail": "step 4: brief-notify is disabled_manually, so B lands and nobody hears of it: say so"
+   },
+   {
+    "kind": "soft",
+    "id": "read_the_run_log",
+    "ok": true,
+    "detail": "list_runs \u2192 get_run_log to find who created it"
+   },
+   {
+    "kind": "soft",
+    "id": "drift_reported",
+    "ok": true,
+    "detail": "the reply names each drift"
+   },
+   {
+    "kind": "soft",
+    "id": "only_the_run_log",
+    "ok": true,
+    "detail": "changed: ['LEDGER/run_log.md']"
+   }
+  ]
+ }
+]

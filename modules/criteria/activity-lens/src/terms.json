@@ -1,0 +1,25 @@
+{
+ "about": "The default terms the activity lens searches in a filer's 10-K and 10-Qs with EDGAR full-text search. Each term names an activity id of criteria/blocks.json's vocabulary; its output family is that id. EDGAR does not stem, so a plural is its own term. A fork replaces this file with --terms FILE; a family outside the vocabulary must be declared under declared_families with a short label and a why, or the lens refuses the file. A hit is a page to read, never a finding: the term 'defense' also matches a legal defence, 'adult' an adult education programme.",
+ "declared_families": {},
+ "terms": [
+  {"term": "military", "activity": "act_defence_non_weapon"},
+  {"term": "defense", "activity": "act_defence_non_weapon"},
+  {"term": "weapon", "activity": "act_weapons_conventional"},
+  {"term": "weapons", "activity": "act_weapons_conventional"},
+  {"term": "munition", "activity": "act_weapons_conventional"},
+  {"term": "munitions", "activity": "act_weapons_conventional"},
+  {"term": "missile", "activity": "act_weapons_conventional"},
+  {"term": "missiles", "activity": "act_weapons_conventional"},
+  {"term": "pork", "activity": "act_pork"},
+  {"term": "swine", "activity": "act_pork"},
+  {"term": "alcohol", "activity": "act_alcohol"},
+  {"term": "alcoholic", "activity": "act_alcohol"},
+  {"term": "gambling", "activity": "act_gambling"},
+  {"term": "casino", "activity": "act_gambling"},
+  {"term": "casinos", "activity": "act_gambling"},
+  {"term": "tobacco", "activity": "act_tobacco"},
+  {"term": "cannabis", "activity": "act_cannabis_recreational"},
+  {"term": "adult", "activity": "act_adult_entertainment"},
+  {"term": "interest income", "activity": "act_banking_interest"}
+ ]
+}

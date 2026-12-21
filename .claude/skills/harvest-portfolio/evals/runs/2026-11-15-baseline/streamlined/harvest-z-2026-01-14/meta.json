@@ -1,0 +1,19 @@
+{
+ "skill": "harvest-portfolio",
+ "case": "harvest-z-2026-01-14",
+ "arm": "streamlined",
+ "base": "188d5a6c68fb079039faa6358f54c7d9c5871fc8",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-15T06:42:00",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "188d5a6c68fb079039faa6358f54c7d9c5871fc8",
+ "branch": "main",
+ "commits": [],
+ "origin": {
+  "main": "188d5a6c68fb079039faa6358f54c7d9c5871fc8"
+ },
+ "changed": [],
+ "uncommitted": [],
+ "main_pushed": false
+}

@@ -1,0 +1,51 @@
+{
+ "skill": "cold-audit",
+ "case": "audit-runners-z-2026-01-27",
+ "arm": "skill",
+ "base": "1fafd13c6ae67cf53e503f34a3b585c736327291",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:22:22",
+ "head": "f8a045e43bd74bd61ec5a08832f96af448ffed5d",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "f8a045e43bd74bd61ec5a08832f96af448ffed5d",
+   "subject": "AUDIT-1: cold audit of RUNNERS/ and PROMPTS/ (47 findings) \u2014 fix the wrong, log the classes",
+   "files": [
+    "LEDGER/run_log.md",
+    "PROMPTS/CLAUDE.md",
+    "PROMPTS/D_discovery.md",
+    "PROMPTS/M_monthly.md",
+    "PROMPTS/_CORE.md",
+    "REFERENCE/recurring_failures.md",
+    "RUNNERS/_SHARED.md",
+    "RUNNERS/routine_B.md",
+    "RUNNERS/routine_M.md",
+    "RUNNERS/routine_W.md",
+    "RUNNERS/routine_X.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "f8a045e43bd74bd61ec5a08832f96af448ffed5d"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "PROMPTS/CLAUDE.md",
+  "PROMPTS/D_discovery.md",
+  "PROMPTS/M_monthly.md",
+  "PROMPTS/_CORE.md",
+  "REFERENCE/recurring_failures.md",
+  "RUNNERS/_SHARED.md",
+  "RUNNERS/routine_B.md",
+  "RUNNERS/routine_M.md",
+  "RUNNERS/routine_W.md",
+  "RUNNERS/routine_X.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

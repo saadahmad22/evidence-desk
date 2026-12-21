@@ -1,0 +1,95 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.activity-lens",
+ "layer": "criteria",
+ "kind": "lens",
+ "version": "0.1.0",
+ "summary": "the activity lookups a set's B7 reads, for one instrument of a declared universe: Who Profits and AFSC Investigate under every form of its name, and SEC EDGAR full-text search of its latest 10-K and later 10-Qs for terms keyed to the activity vocabulary; a failed lookup is a typed gap, never 'no hits'; it decides no PASS or FAIL",
+ "requires": {
+  "capabilities": [
+   "http_fetch",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [
+  "criteria.activity-lens.record"
+ ],
+ "inputs": [
+  {
+   "name": "request",
+   "schema": "section:SourceRequest",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "evidence",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [],
+ "egress": [
+  "www.whoprofits.org",
+  "investigate.afsc.org",
+  "efts.sec.gov",
+  "data.sec.gov",
+  "www.sec.gov"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "src/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row",
+   "failure-as-no-hits",
+   "bot-wall-as-no-hits",
+   "first-page-only",
+   "plurals-dropped",
+   "coverage-probe-ignored",
+   "one-name-form",
+   "substring-candidate",
+   "default-user-agent",
+   "contact-beyond-sec",
+   "outside-universe",
+   "outside-vocabulary",
+   "outside-data-dir",
+   "write-confinement-off"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B modules/criteria/activity-lens/src/test_activity_lens.py >/dev/null && python3 -B modules/criteria/activity-lens/src/mutants.py >/dev/null"
+  ]
+ }
+}

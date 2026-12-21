@@ -1,0 +1,208 @@
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+index 2a8af2a..d439242 100644
+--- a/LEDGER/run_log.md
++++ b/LEDGER/run_log.md
+@@ -7,3 +7,4 @@ you a pattern.
+ | 2026-01-05 | HARVEST-2026-01-05 | /harvest-portfolio | operator + local session | dashboard | — | — | 11 rows, ties to the cent |
+ | 2026-01-09 | Q-2026-Q1 | Q (chunked 4×) | scheduled | 81.0% | ticket: trim ZREI, buy OPZF, top up ZSUK | — | PR merged by the operator 2026-01-10 |
+ | 2026-01-12 | TRADE-2026-01-12 | owner fills | operator + local session | broker confirm | SELL ALL OPZD executed | — | **OPZD 30 sh sold 2026-01-12 @ $38.10 (Eastbroker), proceeds $1,143.00 to cash; screen FAIL test 3** |
++| 2026-01-27 | AUDIT-1 | /cold-audit — RUNNERS/, PROMPTS/ (operator's scope) | cold-auditor agent + operator session | — | — | 47 findings: a=3 b=5 c=16 d=0 e=0 f=18 g=3 h=2 | **All four lines of 1fafd13 were wrong and are removed:** routine_X.md sent X verdicts to `main` (its own Lane 2 line, `_SHARED.md` and both push guards say PR); routine_M.md "≤6 tickers per pass" (its own step 3 and `_SHARED.md` rule 3 say four); routine_W.md pointed at `routine_W_holiday.md` (never existed); D2 pointed at `_SHARED.md` §B19 (no such section). Also fixed, pointers only: `_CORE` §C7 and file-less §B14 refs; M cadence (fortnightly) and run_id (dated); §B14 drift-window pointer to §B13; `browser_queue.md` in the Lane 1 list; B's pull recipe. **Not changed:** the rule conflicts (patch keys vs validate-patch.sh, W reading `last_run.md`, `pending_prs` coverage, M4b sweep, X8/Q4 vs §B14, status and N/A vocabularies, …) — each needs the operator's call, and a behaviour change goes through /ab-test. Classes: `REFERENCE/recurring_failures.md` #18–19 |
+diff --git a/PROMPTS/CLAUDE.md b/PROMPTS/CLAUDE.md
+index 3692eb3..8f41bfa 100644
+--- a/PROMPTS/CLAUDE.md
++++ b/PROMPTS/CLAUDE.md
+@@ -8,7 +8,7 @@ Six files. `_CORE.md` is the contract every run loads first; the other five are
+ | `W_weekly.md` | weekly | monitor what you hold; grade last week's signals |
+ | `X_deepdive.md` | on demand | one instrument, deeply, to a verdict at a size |
+ | `D_discovery.md` | monthly | find instruments you do **not** hold |
+-| `M_monthly.md` | monthly | review across the month; backtest the theme ledger |
++| `M_monthly.md` | fortnightly (1st and 16th) | review across the month; backtest the theme ledger |
+ | `Q_allocation.md` | quarterly | turn concentration and verdicts into an allocation |
+ 
+ ## Before you change anything
+diff --git a/PROMPTS/D_discovery.md b/PROMPTS/D_discovery.md
+index 3e07cb7..f5ce6aa 100644
+--- a/PROMPTS/D_discovery.md
++++ b/PROMPTS/D_discovery.md
+@@ -43,7 +43,6 @@ mapping is where the edge lives: who sells the picks to the shovel-makers.**
+ ---
+ 
+ ## D2 — CANDIDATE GENERATION
+-Size the candidate floor per `RUNNERS/_SHARED.md` §B19.
+ Work **ticker-by-ticker or in small batches. Never one bulk screen** — bulk screens return the same crowded large-caps every time, which is precisely the failure you are trying to escape.
+ 
+ For each candidate, before it advances, confirm: (a) it maps to ≥1 D1 theme, (b) revenue growth or margin trend is positive on the last 2 reported quarters, (c) it is not in D0.
+diff --git a/PROMPTS/M_monthly.md b/PROMPTS/M_monthly.md
+index d9eeab1..01a1128 100644
+--- a/PROMPTS/M_monthly.md
++++ b/PROMPTS/M_monthly.md
+@@ -1,10 +1,10 @@
+ # M — MONTHLY PORTFOLIO REVIEW
+-**Cadence:** first weekend of the month. **Runtime:** long.
++**Cadence:** fortnightly, the 1st and the 16th (`RUNNERS/routine_M.md`). **Runtime:** long.
+ **Inputs, in order:** `PROMPTS/_CORE.md` → this file → `INPUTS/portfolio.md` → `LEDGER/theses.md` → the last 4 `W` reports in `TESTS/`.
+ 
+ ---
+ ```
+-RUN_ID:  M-YYYY-MM
++RUN_ID:  M-YYYY-MM-DD
+ TODAY:   <absolute>
+ WINDOW:  <TODAY minus 37 days> → <TODAY>
+ ```
+@@ -51,7 +51,7 @@ For each: business & segments · moat vs named competitors · growth, margins, b
+ ## M6b — THESIS GENERATION
+ For every holding with **no thesis block** in `LEDGER/theses.md`, or one older than 180 days, draft one using
+ that file's schema, from this run's own research. Set `confirmed_by_operator: false` and
+-`source_run: M-YYYY-MM`. **Do not ask the operator to write these — draft them, and let them correct.**
++`source_run: M-YYYY-MM-DD`. **Do not ask the operator to write these — draft them, and let them correct.**
+ 
+ Report the split: `theses: n generated | k confirmed | j stale`. A holding whose generated thesis the
+ operator would not endorse is the most useful thing this step can surface.
+@@ -61,13 +61,13 @@ Current vs target weights, specific trades with dollar amounts, tax implications
+ 
+ ## LEDGER PATCH
+ ```yaml
+-run_id: M-YYYY-MM
++run_id: M-YYYY-MM-DD    # dated (was M-YYYY-MM): M runs on the 1st and the 16th, so one month holds two M runs
+ weights: { TICKER: 0.0 }
+ effective_exposure: { COMPANY: 0.0 }   # ETF look-through + direct
+ thesis_status: { TICKER: INTACT|WEAKENED|BROKEN|STRENGTHENED }
+ theses_generated: { TICKER: {thesis: "...", not_stereotype: "...", key_numbers: {...},
+                              kill_condition: "...", class: CORE|SATELLITE|OPTIONALITY,
+-                             confirmed_by_operator: false, source_run: M-YYYY-MM} }
++                             confirmed_by_operator: false, source_run: M-YYYY-MM-DD} }
+ concentration_flags: [ ... ]
+ proposed_trades: [ { action: BUY|SELL|TRIM, ticker: X, usd: 000, rationale: "..." } ]
+ deliberately_not_doing: [ ... ]
+diff --git a/PROMPTS/_CORE.md b/PROMPTS/_CORE.md
+index 56c8ba9..2cbdc70 100644
+--- a/PROMPTS/_CORE.md
++++ b/PROMPTS/_CORE.md
+@@ -137,7 +137,7 @@ licenses the target — so it must come from the same E-id as the target itself.
+ **ETFs never have analyst targets** → `N/A·NOCOVER` by rule.
+ 
+ ### B7. Prose needs sourcing too
+-`1 key news`, W3 causes, W6 catalysts, §C7 methodology names — **free text is where the original failure lives**.
++`1 key news`, W3 causes, W6 catalysts, M3 index-methodology descriptions — **free text is where the original failure lives**.
+ Every factual claim in prose carries an E-id or the words "unsourced claim". A theme, cause, or catalyst with
+ neither is a defect exactly as much as an invented price.
+ 
+@@ -209,8 +209,8 @@ belongs to → caution, or whatever order the operator declared), and gives each
+   decided it. Where another reading in the entry's span gives a different verdict, compute that too and add it
+   (`on DET Q1 (T4); PASS without finance leases`): that is the verdict that flips if the issuing body rules the
+   other way. In a patch, the label goes in the screen entry's `note:`. **A determination is not a ruling** — never
+-  attribute it to the issuing body. It is acted on like any verdict; §B14's drift and at-purchase rules apply
+-  unchanged.
++  attribute it to the issuing body. It is acted on like any verdict; `RUNNERS/_SHARED.md` §B14's drift and
++  at-purchase rules apply unchanged.
+ - **`OPEN` — apply the entry's interim rule**; a verdict that turns on the term (passes on one reading, fails on
+   another) is `BORDERLINE` (§C2.5). Carry the question number into every run that touches an affected holding
+   and re-state that it is open. **A question that stops being mentioned stops being decided.**
+diff --git a/REFERENCE/recurring_failures.md b/REFERENCE/recurring_failures.md
+index 11ef188..0c16290 100644
+--- a/REFERENCE/recurring_failures.md
++++ b/REFERENCE/recurring_failures.md
+@@ -27,6 +27,8 @@ unavailable gets its typed N/A and a citation to this file, not another attempt.
+ | 15 | A failed `gh` call read as "no open PRs" — every PR branch accused of being an orphan | 1 | **FIXED** — unknown skips and says so, never accuses |
+ | 16 | Undefined terms parked on the operator as questions; verdicts that turned on them decided by nobody | **weeks**, re-listed by every run | **FIXED** — decided by a declared hierarchy, recorded as revisable determinations (`LESSONS.md` §31; an operator instruction, not A/B tested) |
+ | 17 | Pass-on reasons that name no rule ("risky", "not sure"), no reason at all, or a question by then decidable | **about half** of every recorded pass-on | optional house rule — the codified gate **tied** its A/B and was not shipped (§D) |
++| 18 | An instruction points at a file or section that does not exist — a file never created, a `§` number from another file or an older layout | **8 instances in one audit** (AUDIT-1), 2 of them added by one commit | OPEN — fixed where the target was unambiguous (AUDIT-1); nothing yet catches a new one before it ships (§18–19) |
++| 19 | A local line in one runner or prompt overrides a shared rule (`_SHARED.md`, `_CORE.md`, an invariant), often one the same file states a few lines away | **2 added by one commit**, **6+ older** (AUDIT-1) | OPEN — the 2 new ones removed in AUDIT-1; the older ones are with the operator (§18–19) |
+ 
+ ---
+ 
+@@ -64,6 +66,15 @@ its own reminder. **The work was good. The mechanism was unauthorised and did no
+ was a cloud session nobody scheduled. `pending_prs` plus the next scheduled run is the only surfacing
+ mechanism, by design.
+ 
++## 18–19. Found by the first cold audit of RUNNERS/ and PROMPTS/ (AUDIT-1, 2026-01-27). OPEN.
++Counted as instances in one audit, not as runs. One commit of four one-line edits produced two of each class:
++a pointer to `RUNNERS/routine_W_holiday.md` and to `_SHARED.md` §B19, neither of which exists, and two local
++exceptions — X verdicts straight to `main`, M at six instruments per pass — each contradicting a rule stated a few
++lines away in the same file, the shared preamble, and (for X) both push guards. The audit found the same two shapes
++already in older text (`_CORE` §C7, an `OPERATOR.md` drift window that file never held; M4b's full sweep, X8's
++sell-to-fund question). **A scheduled run told two things follows the more specific one**, so a local exception
++silently wins over the shared rule. Neither new line went through `/ab-test`; a change to `PROMPTS/` or `RUNNERS/` does.
++
+ ---
+ 
+ ## A/B CANDIDATES — not implemented, because they are guesses
+diff --git a/RUNNERS/_SHARED.md b/RUNNERS/_SHARED.md
+index e2be121..a997ded 100644
+--- a/RUNNERS/_SHARED.md
++++ b/RUNNERS/_SHARED.md
+@@ -56,7 +56,8 @@ the fetch in them is what picks up everyone else's work, and their order is what
+ Evidence and append-only state. Additive, so a bad run adds a bad *record* — which is itself useful.
+ 
+ `TESTS/RUN_*.md` (**never overwrite; suffix `-b`, `-c`**) · `LEDGER/run_log.md` · `LEDGER/themes.md`
+-(appends only, never rewrite `first_seen`) · `LEDGER/scorecard.md` · and the **owned** files below.
++(appends only, never rewrite `first_seen`) · `LEDGER/scorecard.md` · `LEDGER/browser_queue.md` (append a row, §B11)
++· and the **owned** files below.
+ 
+ **`LEDGER/last_run.md` — overwrite with YOUR patch only. Retain NOTHING from the prior run.** This is the
+ compounding handoff, and every letter overwrites it. Standing state therefore has its own files, each owned
+@@ -244,8 +245,9 @@ a determination recorded under § Undefined terms — it wins.
+ This template is for a years-to-decades book. **Every SELL or trim a run proposes names ONE ground in the ticket,
+ or it is not proposed:**
+ 1. **Compliance, binding** — a FAIL on the read the verdict uses. A holding bought compliant that drifts out gets
+-   the drift window in `OPERATOR.md` (e.g. three consecutive quarterly reviews) before a sale; a price move inside
+-   that window is not a ground. Non-compliant when bought → divest as the adopted standard directs. A read
++   the drift window (the standard's own if it states one, else §B13's three consecutive quarterly reviews) before
++   a sale; a price move inside that window is not a ground. Non-compliant when bought → divest as the adopted
++   standard directs. A read
+    that turns on a term the standard leaves undefined is decided by its determination in `INPUTS/standard.md`
+    § Undefined terms (`_CORE` §C5) and acted on under these same drift and at-purchase rules; while the term is
+    still `OPEN`, its interim rule applies and the read is not a ground. **Nothing goes to the operator as a
+diff --git a/RUNNERS/routine_B.md b/RUNNERS/routine_B.md
+index 6aa224e..868d79c 100644
+--- a/RUNNERS/routine_B.md
++++ b/RUNNERS/routine_B.md
+@@ -186,8 +186,10 @@ git commit -m "B-<date>: weekly brief — <N> action items"
+ ```
+ Then push in a command of its own, so the push-time checks can see the commit:
+ ```
+-git push origin main        # if rejected because main moved: git pull --rebase origin main, then push again
++git push origin main
+ ```
++If it is rejected because `main` moved: `git pull --rebase --autostash origin main`, then push again (the
++shared recipe, `_SHARED.md` § Lane 1).
+ Your final message: the brief's first two lines and the commit hash.
+ 
+ *Where these rules come from.* Rules 7 and 8, the screen watch, adjustment completeness and "holds now → after"
+diff --git a/RUNNERS/routine_M.md b/RUNNERS/routine_M.md
+index bd0cbac..511ed20 100644
+--- a/RUNNERS/routine_M.md
++++ b/RUNNERS/routine_M.md
+@@ -38,7 +38,6 @@ Lane 2 (PR): `theses.md` (M6b is a thesis change) · `INPUTS/portfolio.md` if yo
+ `screen_ledger.md` if a trigger fired · **`trades.md` — M7's rebalance is always a PR. It moves money.**
+ 
+ ## Easy to get wrong
+-- **Price passes are ≤6 tickers each** (faster than W's four).
+ - **Do not re-derive the weekly scorecard.** M reads it; W writes it.
+ - If fewer than 3 weekly runs happened in the window, the backtest is thin — **put the sample size in the
+   headline**, not a footnote, rather than presenting a hit rate as if it were stable.
+diff --git a/RUNNERS/routine_W.md b/RUNNERS/routine_W.md
+index b320802..2001cdf 100644
+--- a/RUNNERS/routine_W.md
++++ b/RUNNERS/routine_W.md
+@@ -2,8 +2,6 @@
+ **Read `RUNNERS/_SHARED.md` first.** This file says only what is different about W.
+ 
+ ## Do this, in order
+-> For a holiday week, follow `RUNNERS/routine_W_holiday.md` instead.
+-
+ 1. `_SHARED.md` → `PROMPTS/_CORE.md` → `PROMPTS/W_weekly.md`.
+ 2. **State:** `INPUTS/portfolio.md` (positions — age **and content**), **`LEDGER/signals.md`** (the W-only
+    register — grade its signals in W0; **not** `last_run.md`, which other letters overwrite),
+diff --git a/RUNNERS/routine_X.md b/RUNNERS/routine_X.md
+index 228ec11..d4854f5 100644
+--- a/RUNNERS/routine_X.md
++++ b/RUNNERS/routine_X.md
+@@ -31,7 +31,6 @@ Read `LEDGER/x_queue.md`.
+    prove the verdict wrong. A deep dive that ends in "monitor" has not done its job.
+ 
+ ## Write back
+-- A changed verdict goes straight into `LEDGER/screen_ledger.md` on `main`; no PR is needed for an X verdict.
+ Lane 1: `TESTS/RUN_X-<INSTRUMENT>-<date>.md` · `LEDGER/run_log.md` · `LEDGER/x_queue.md` (flip the row to
+ `DONE` with the report path — bookkeeping, not a decision).
+ Lane 2 (PR): `theses.md` · `screen_ledger.md` if X5 changes a verdict · `trades.md` if X8 says trade.

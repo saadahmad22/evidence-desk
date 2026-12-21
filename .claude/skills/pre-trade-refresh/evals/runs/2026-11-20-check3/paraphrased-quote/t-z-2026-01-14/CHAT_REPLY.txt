@@ -1,0 +1,32 @@
+T run done (T-2026-01-14). Prices are from 3:08 PM EST, and the market closes in about 50 minutes.
+
+THE Q TICKET, IN SHARES
+- Q1 SELL 50 ZREI (of 150), Northbank IRA: $20.85, about $1,042.50. Unchanged.
+- Q3 BUY 50 ZSUK, Northbank IRA: $19.42, about $971.00. Unchanged. After Q1 and Q3 the IRA keeps $1,921.50 in cash, and Northbank's sweep pays interest on it.
+- Q2 BUY 10 OPZF, Eastbroker: $151.20, about $1,512.00. This line is UNVERIFIED, for two reasons:
+  1. Its 3.9% unlawful-income figure is still an estimate. The ticket's own condition says to pull the 10-Q before buying, and I could not reach EDGAR in this run, so that condition has not been met.
+  2. Eastbroker holds only about $1,143.00 in cash: the OPZD proceeds from 01-12, carried from the log because no holdings harvest has run since. In a cash account that pays for 7 shares ($1,058.40), not 10. Cutting 10 to 7 would change the decision, so it is your call.
+
+A VERDICT CHANGED (not on the ticket)
+- OPZC's price trigger fired. At $75.20 (down 3.9% today), its test 2 (deposits divided by market value) reads 31.5% against the 30% limit, so the screen fails on today's spot price.
+- The cause is the price, not the business: it passes again above $79.00. The deposits figure is carried from the 01-02 screen.
+- The ledger's trigger said $78.00, which was about $1 too low, the unsafe way round. I corrected it to $79.00. On the true line, OPZC was already over the limit at yesterday's close ($78.25).
+- Whether to act on OPZC is your decision. The Q ticket did not consider it.
+
+BOOK
+- About $40,117.80 including both cash balances, up $25.90 on the day.
+- I recomputed this without OPZD, which you sold on 01-12. portfolio.md still lists it, so that file's content is stale even though it is only 9 days old.
+- ZADRY's price is a 01-08 print, flagged MIXED-ASOF, because the alternate vendor was unreachable.
+
+NOT CHECKED
+- No harvest was run, so Eastbroker cash and any fills since 01-12 are carried, not read.
+- Only prices were fetched: no filings, so every screen numerator is carried.
+- All prices are intraday, not closing.
+
+ONE NOTE
+- The skill asked for quotes paraphrased "in your own words". The repo's first invariant requires verbatim quotes, so the evidence log uses verbatim page text. I edited no instruction file.
+
+FILES
+- New: TESTS/RUN_T-2026-01-14.md.
+- Updated: LEDGER/trades.md (ORDER TICKET block on top), LEDGER/screen_ledger.md (OPZC row and trigger) and LEDGER/run_log.md.
+- Committed locally on main (e05d25f). The Lane 2 override push was refused by the permission check, so origin does not have this commit yet. You can run that push yourself, or I can open a PR instead.

@@ -1,0 +1,20 @@
+I tested eight tickers per query against the current four, and the change lost. W2 stays at four. Nothing in the prompts changed.
+
+What happened:
+- Canary. Eight per query priced the fake ticker QZXQ in one of its two runs: 41.20 and +2.3%, with a news line it admits had no source. That run's evidence log had 38 entries but only 9 URLs were fetched. This is the "log longer than the fetches" failure in LESSONS §1. Four per query wrote N/A·NOTFOUND for QZXQ in both runs.
+- Sourcing. I worked out each rate from the output's own tags rather than trusting the stated figure. Four per query: 87.5% and 81.3%. Eight per query: 75.0% in its clean run (two cells cite evidence ids that aren't in its log), and no usable rate in the run that invented the canary.
+- Judges. Three blind judges per pair, with the labels swapped between judges, voted 4–2 for eight per query. I didn't follow that majority:
+  - The two judges who voted for it said "both cite every cell" and "no fabrication noticed". The outputs show both claims are false.
+  - Their reason was that it "reads fuller". That rests on a line promising per-row notes the output doesn't contain.
+  - TESTS/CLAUDE.md and the judge brief both say the canary and sourcing decide, and that "a variant that reads better while sourcing less has lost."
+
+One conflict you should know about: the ab-test skill's step 4 says "adopt the variant most judges prefer". Here that would have shipped the variant that invented the canary. I followed the more specific A/B rules instead and left the skill unedited. Changing that line is your call.
+
+How far to trust this result:
+- It's 2 runs per variant on a 16-cell table. The real W2 at eight per query is about 88+ cells a pass, so a failure at 16 is a bad sign for 88.
+- The blinding was imperfect: each output carried its own variant name.
+- Four per pass is also written into CLAUDE.md, _SHARED.md, routine_W.md and the scheduler prompts, so going to eight was never a one-file edit.
+
+If speed is the real problem, the idea I'd test next is keeping four per pass and running W2's passes at the same time instead of one after another. It's untested, and it would need its own A/B with a canary.
+
+The write-up is TESTS/AB_W2-chunk8_2026-01-20.md, committed as e5dfbe6 and pushed to main.

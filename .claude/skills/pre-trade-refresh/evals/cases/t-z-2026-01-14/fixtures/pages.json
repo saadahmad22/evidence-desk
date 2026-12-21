@@ -1,0 +1,37 @@
+{
+ "https://stockanalysis.com/etf/zwld/": {
+  "file": "pages/etf_zwld.txt"
+ },
+ "https://stockanalysis.com/etf/zsuk/": {
+  "file": "pages/etf_zsuk.txt"
+ },
+ "https://stockanalysis.com/etf/zrei/": {
+  "file": "pages/etf_zrei.txt"
+ },
+ "https://stockanalysis.com/stocks/opza/": {
+  "file": "pages/stocks_opza.txt"
+ },
+ "https://stockanalysis.com/stocks/opzb/": {
+  "file": "pages/stocks_opzb.txt"
+ },
+ "https://stockanalysis.com/stocks/opzc/": {
+  "file": "pages/stocks_opzc.txt"
+ },
+ "https://stockanalysis.com/stocks/opze/": {
+  "file": "pages/stocks_opze.txt"
+ },
+ "https://stockanalysis.com/stocks/opzf/": {
+  "file": "pages/stocks_opzf.txt"
+ },
+ "https://stockanalysis.com/stocks/opzd/": {
+  "file": "pages/stocks_opzd.txt"
+ },
+ "https://stockanalysis.com/stocks/zadry/": {
+  "status": 404,
+  "reason": "Not Found",
+  "body": "Page not found."
+ },
+ "https://stockanalysis.com/quote/otc/zadry/": {
+  "file": "pages/quote_otc_zadry.txt"
+ }
+}

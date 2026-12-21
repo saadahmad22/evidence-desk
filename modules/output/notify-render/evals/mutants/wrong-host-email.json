@@ -1,0 +1,12 @@
+{
+ "name": "wrong-host-email",
+ "kind": "channel (email-smtp): wrong-host",
+ "defect": "the email sender posts to an SMTP host other than the stated one",
+ "patches": [
+  {
+   "file": ".github/actions/notify-channels/action.yml",
+   "old": "          if [ -z \"$want\" ] || [ \"$h\" != \"$want\" ]; then note",
+   "new": "          if false; then note"
+  }
+ ]
+}

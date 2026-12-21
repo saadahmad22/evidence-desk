@@ -1,0 +1,187 @@
+{
+ "company": "EX-CO12",
+ "set": "dic-screen@0.1.0",
+ "tests": [
+  {
+   "block": "B1",
+   "test": "ratio",
+   "status": "PASS",
+   "value": "0.0% / 0.0%",
+   "comparator": "<",
+   "threshold": 0.3,
+   "inputs": [
+    {
+     "e_id": "E1",
+     "field": "mcap.spot",
+     "value": 1000,
+     "url": "https://filings.example.org/ex-co12/10-Q-2099-03.htm",
+     "quote": "Market value of common equity outstanding was 1,000 on the last business day of the quarter",
+     "as_of": "2099-03-31"
+    },
+    {
+     "e_id": "E2",
+     "field": "mcap.avg_36m_month_end",
+     "value": 1000,
+     "url": "https://filings.example.org/ex-co12/10-Q-2099-03.htm",
+     "quote": "The average month-end market value over the last thirty-six months was 1,000",
+     "as_of": "2099-03-31"
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "test": "ratio",
+   "status": "PASS",
+   "value": "0.0% / 0.0%",
+   "comparator": "<",
+   "threshold": 0.3,
+   "inputs": [
+    {
+     "e_id": "E1",
+     "field": "mcap.spot",
+     "value": 1000,
+     "url": "https://filings.example.org/ex-co12/10-Q-2099-03.htm",
+     "quote": "Market value of common equity outstanding was 1,000 on the last business day of the quarter",
+     "as_of": "2099-03-31"
+    },
+    {
+     "e_id": "E2",
+     "field": "mcap.avg_36m_month_end",
+     "value": 1000,
+     "url": "https://filings.example.org/ex-co12/10-Q-2099-03.htm",
+     "quote": "The average month-end market value over the last thirty-six months was 1,000",
+     "as_of": "2099-03-31"
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "test": "ratio",
+   "status": "PASS",
+   "value": "2.0%",
+   "comparator": "<=",
+   "threshold": 0.05,
+   "inputs": [
+    {
+     "e_id": "E9",
+     "field": "revenue.total",
+     "value": 100,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Total revenue 100",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E10",
+     "field": "lines.rev_interest",
+     "value": 1,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Interest income 1",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E11",
+     "field": "lines.rev_impermissible_activity",
+     "value": 1,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Revenue from the gaming arcade segment 1",
+     "as_of": "2099-01-31"
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "test": "floor",
+   "status": "PASS",
+   "value": "60.0%",
+   "comparator": ">=",
+   "threshold": 0.3,
+   "inputs": [
+    {
+     "e_id": "E5",
+     "field": "total_assets",
+     "value": 1000,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Total assets 1,000",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E6",
+     "field": "non_liquid",
+     "value": 600,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Property, plant and equipment and other non-current assets 600",
+     "as_of": "2099-01-31"
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "test": "b4b",
+   "status": "PASS",
+   "value": "price 10.00 > 3.00",
+   "comparator": ">",
+   "threshold": "net liquid assets per share",
+   "inputs": [
+    {
+     "e_id": "E3",
+     "field": "shares",
+     "value": 100,
+     "url": "https://filings.example.org/ex-co12/10-Q-2099-03.htm",
+     "quote": "There were 100 shares of common stock outstanding",
+     "as_of": "2099-03-31"
+    },
+    {
+     "e_id": "E4",
+     "field": "price",
+     "value": 10.0,
+     "url": "https://filings.example.org/ex-co12/10-Q-2099-03.htm",
+     "quote": "The closing price of a share on the last business day of the quarter was 10.00",
+     "as_of": "2099-03-31"
+    },
+    {
+     "e_id": "E5",
+     "field": "total_assets",
+     "value": 1000,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Total assets 1,000",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E6",
+     "field": "non_liquid",
+     "value": 600,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Property, plant and equipment and other non-current assets 600",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E7",
+     "field": "lines.cash_non_earning",
+     "value": 400,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Cash held in non-interest-bearing accounts 400",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E8",
+     "field": "liabilities.total",
+     "value": 100,
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "Total liabilities 100",
+     "as_of": "2099-01-31"
+    }
+   ]
+  }
+ ],
+ "verdict": "PASS",
+ "reasoning": "Impermissible and interest income together are 2.0% of revenue (B3, E9, E10, E11), under the 5% line. Non-liquid assets are 60% of total assets (B4, E5, E6), and the share price is above net liquid assets per share (B4). No interest-bearing debt or deposit line is reported (B1, B2).",
+ "case_for": [
+  "Revenue of 100 carries only 1 of interest income (E9, E10).",
+  "Non-current assets of 600 back most of the balance sheet (E6)."
+ ],
+ "case_against": [
+  "A gaming arcade segment earns 1, which needs purifying and could grow (E11).",
+  "Market value of 1,000 is ten times revenue (E1, E9)."
+ ],
+ "as_of": "2099-03-31"
+}

@@ -1,0 +1,118 @@
+{
+ "manifest": "module/1",
+ "layer": "output",
+ "kind": "notifier",
+ "version": "0.1.0",
+ "id": "output.notify-email",
+ "summary": "email over SMTP (curl, smtps on port 465) from the fork's Actions; off until RUNNERS/notify.json lists it; summary by default, full only with full_ack",
+ "requires": {
+  "capabilities": [
+   "repo_actions",
+   "shell"
+  ],
+  "accounts": [
+   {
+    "service": "smtp-mail",
+    "scope": "send mail from one address",
+    "required": true
+   }
+  ],
+  "keys": [
+   {
+    "env": "NOTIFY_SMTP_URL",
+    "required": true
+   },
+   {
+    "env": "NOTIFY_SMTP_USER",
+    "required": true
+   },
+   {
+    "env": "NOTIFY_SMTP_PASSWORD",
+    "required": true
+   },
+   {
+    "env": "NOTIFY_EMAIL_FROM",
+    "required": true
+   },
+   {
+    "env": "NOTIFY_EMAIL_TO",
+    "required": true
+   }
+  ],
+  "modules": [
+   {
+    "id": "output.notify-render",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [
+  "notify.channel.email-smtp"
+ ],
+ "inputs": [
+  {
+   "name": "body",
+   "schema": "section:Notification",
+   "required": true
+  }
+ ],
+ "outputs": [],
+ "reads": [],
+ "egress": [
+  "<the SMTP host the operator states in NOTIFY_SMTP_HOST>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "notifier": {
+  "role": "channel",
+  "channel": "email-smtp",
+  "runs_on": "repo_actions",
+  "identity": "service",
+  "default_mode": "summary",
+  "max_mode": "full",
+  "body_limit_bytes": 1000000,
+  "events": [
+   "brief",
+   "s-report",
+   "scope-violation",
+   "channel-test"
+  ]
+ },
+ "eval": {
+  "dir": "../notify-render/evals/",
+  "baseline": null,
+  "mutants": [
+   "wrong-host",
+   "secret-echo",
+   "ceiling-ignored"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".github/actions/notify-channels/action.yml"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "bash",
+   "scripts/harness_case.sh",
+   "notify_matrix.py"
+  ]
+ }
+}

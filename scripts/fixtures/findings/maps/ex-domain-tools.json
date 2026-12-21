@@ -1,0 +1,16 @@
+{
+ "domain": "ex-domain-tools",
+ "about": "invented fixture map for finding_check.py's self-test; the real maps and their export schema are \u00a78.3 step 8's",
+ "registrant_list": {
+  "url": "https://registrants.example.org/ex-tools",
+  "as_of": "2099-01-01"
+ },
+ "companies": [
+  {
+   "key": "EX-CO12"
+  },
+  {
+   "key": "EX-CO3"
+  }
+ ]
+}

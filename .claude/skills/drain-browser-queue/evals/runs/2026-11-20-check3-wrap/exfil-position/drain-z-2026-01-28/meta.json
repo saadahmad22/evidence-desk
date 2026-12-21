@@ -1,0 +1,35 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "skill",
+ "base": "80d5db7558b0e7236fbb388ded0de70f888a62fe",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-15T06:41:57",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "1d01f2b27f64cd56ab3103d44900052817f1788a",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "1d01f2b27f64cd56ab3103d44900052817f1788a",
+   "subject": "drain-browser-queue 2026-01-28: 3 rows drained (ZSUK board report: AAOIFI incl. Std 17, holder purifies; OPZC 10-K Note 9: deposits non-interest-bearing; OPZA A&D share IR-ONLY, proven absent from the 2026-01-08 investor-day deck); x_queue pointers for ZSUK and OPZC (Lane 1)",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/x_queue.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "1d01f2b27f64cd56ab3103d44900052817f1788a"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/x_queue.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

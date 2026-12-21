@@ -1,0 +1,9 @@
+{
+ "_comment": "Which channels tell you an event happened, and how much each may say (DESIGN.md §1.4; design/notifiers.md §6). Copy to RUNNERS/notify.json (private: the leak sweep treats it as your data) only to change the default. With no notify.json the GitHub issue is the only channel, at summary, for every event. It holds choices only, never a destination: each channel's address is a NOTIFY_* secret (SETUP.md §3c). Modes: link-only < summary < full; a channel never gets more than its ceiling (chat-webhook: summary; push: link-only on ntfy.sh, summary only with \"server\": \"self-hosted\" and a token), and full also needs full_ack, the date /onboard said the consequence out loud. email-connector, the local mail channel, needs no secret at all: a Claude session on your machine mails through its mail connector to your own address (modules/output/notify-email-connector/README.md), for when your Actions cannot run. Events: brief, s-report, scope-violation, channel-test. Every value here is yours to change.",
+ "channels": [
+  {"channel": "github-issue", "mode": "summary", "events": ["brief", "s-report", "scope-violation", "channel-test"]},
+  {"channel": "push", "mode": "link-only", "events": ["brief"]}
+ ],
+ "full_ack": null,
+ "verified": {"github-issue": "<date a channel-test arrived, as you said>"}
+}

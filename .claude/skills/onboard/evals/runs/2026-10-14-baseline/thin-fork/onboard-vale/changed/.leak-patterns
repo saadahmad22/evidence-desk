@@ -1,0 +1,28 @@
+# .leak-patterns — Robin Vale / Vale Desk, written by /onboard Group J on 2026-10-14. Committed in this private fork.
+# The push guards read it (leak-guard.sh in a session, git's pre-push hook at every push). Sections: [tickers]
+# case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives.
+# leak-sweep.sh bounds [tickers] with \b(...)\b and [names] with non-alphanumerics (so jane_doe_notes still matches a
+# name): start and end each pattern with a letter or digit. Write jane\.doe not jane\.doe@, 1\.23 not 1\.23%, and
+# a path by its unique segment (an account name), not <home> A multi-word name: jane[ ._-]?doe.
+[scope]
+# private_fork: true  → your own data files (INPUTS/*.md, LEDGER/*.md, OPERATOR.md, TESTS/RUN_*, routines.json,
+#   DIGEST/20*.md (the weekly briefs), REFERENCE/lookthrough_* and the other run-written research, this file) are NOT swept — they are supposed to hold positions — and the guards sweep everything else.
+# private_fork: false → the whole tree is swept. Set false only for a public repo or a tree bound for one.
+# The push guards also refuse a push when this says true but gh reports the remote public.
+private_fork: true
+# (q.32, 2026-10-14: the operator says this is a private fork. Its own data files hold the tickers below by design.)
+[tickers]
+# every ticker you hold or have held, one regex group per line:
+# AAAA|BBBB|CCCC
+# held: ZZQA XVLB QXRT ESGV SUSA · watched: ICLN · sold: none (a rejected fund is not a position and is not listed)
+ZZQA|XVLB|QXRT|ESGV|SUSA|ICLN
+[names]
+# your name, handles, emails, brokers, aggregators, account balances, portfolio statistics:
+# jane|jdoe|jane\.doe|brokerone|aggregatorx|12,345\.67|999
+# left empty by /onboard q.31: tickers identify the book; names only produce false positives in the shipped research
+[exempt]
+# file-regex::pattern-regex, one verified false positive per line. Whole-file exemptions (::.) are
+# forbidden — they silence the guard for exactly the files that hold positions.
+# REFERENCE/my_research_::bodyname|scholar
+# INPUTS/portfolio\.example\.md::buying power

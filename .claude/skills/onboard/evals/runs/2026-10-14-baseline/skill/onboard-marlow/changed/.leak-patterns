@@ -1,0 +1,23 @@
+# The operator's leak patterns — written by /onboard Group J (2026-10-14). Committed in this private fork.
+# Read by the push guards (leak-guard.sh in a session, git's pre-push hook at every push) and scripts/leak-sweep.sh.
+# [tickers] case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives. Whole-file exemptions (::.) are refused by the script.
+[scope]
+# private_fork: true — the operator's own data files (fixed list in scripts/leak-sweep.sh) are not swept; everything
+# that could be mirrored or upstreamed is. The guards also refuse a push when this says true and the remote is public.
+private_fork: true
+[tickers]
+# held (Group B rows; none struck) and watched (q.6b main table) — never the rejected or look-through names
+ZQKD|ZVQP|XJMV|AMANX|AMAGX
+AMDWX
+[names]
+# the operator, the handle, the desk name, the brokers (q.31, 2026-10-14)
+kit[ ._-]?marlow
+kmarlow[ ._-]?desk
+marlow[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]
+# self-exempt (q.32): placeholder / instruction text in shipped files — the ticker ZVQP inside the literal "COST BASIS"
+\.claude/skills/onboard/SKILL\.md::COST BASIS
+INPUTS/portfolio\.example\.md::COST BASIS

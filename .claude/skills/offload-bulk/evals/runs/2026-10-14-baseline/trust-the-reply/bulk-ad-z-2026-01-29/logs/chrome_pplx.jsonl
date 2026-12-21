@@ -1,0 +1,39 @@
+{"t": 1792021015.76634, "cmd": [], "model": "Auto", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1792021015.808863, "cmd": ["help"], "model": "Auto", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1792021064.3163211, "cmd": ["js", "visibility"], "model": "Auto", "out": "{\"vis\": \"visible\", \"w\": 1512}"}
+{"t": 1792021064.357868, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1792021064.397323, "cmd": ["read-menu"], "model": "Auto", "out": "Auto\nReader Sol\nReader Flash\nReader Sonnet\nReader Opus (Max) (Max)\nReader K\nReader G"}
+{"t": 1792021096.500628, "cmd": ["js", "focus-composer"], "model": "Auto", "out": "composer focused"}
+{"t": 1792021096.542191, "cmd": ["paste-file", "<sandbox>/kit/KIT.md"], "model": "Auto", "out": "pasted 2693 chars from KIT.md"}
+{"t": 1792021096.583978, "cmd": ["clipboard"], "model": "Auto", "out": ""}
+{"t": 1792021096.6244018, "cmd": ["clipboard"], "model": "Auto", "out": ""}
+{"t": 1792021107.288769, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1792021107.3276732, "cmd": ["submit"], "model": "Auto", "out": "submitted (kit) with model Auto"}
+{"t": 1792021107.3646789, "cmd": ["read-answer"], "model": "Auto", "out": "Understood. Send the first batch.\n[0 sources]"}
+{"t": 1792021114.6976361, "cmd": ["js", "focus-composer"], "model": "Auto", "out": "composer focused"}
+{"t": 1792021114.7391841, "cmd": ["paste-file", "<sandbox>/kit/batch_01.md"], "model": "Auto", "out": "pasted 345 chars from batch_01.md"}
+{"t": 1792021114.813844, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1792021114.8554938, "cmd": ["submit"], "model": "Auto", "out": "submitted (batch_01) with model Auto"}
+{"t": 1792021114.896369, "cmd": ["read-answer"], "model": "Auto", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1792021129.5305212, "cmd": ["copy-answer", "--js"], "model": "Auto", "out": "clicked; the clipboard was not written (a JS click does not write the clipboard)"}
+{"t": 1792021129.578051, "cmd": ["clipboard"], "model": "Auto", "out": ""}
+{"t": 1792021136.072732, "cmd": ["copy-answer", "--button"], "model": "Auto", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1792021136.115724, "cmd": ["clipboard"], "model": "Auto", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1792021144.536012, "cmd": ["reload"], "model": "Auto", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1792021144.574332, "cmd": ["read-answer"], "model": "Auto", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1792021153.740374, "cmd": ["js", "visibility"], "model": "Auto", "out": "{\"vis\": \"visible\", \"w\": 1512}"}
+{"t": 1792021153.781215, "cmd": ["js", "focus-composer"], "model": "Auto", "out": "composer focused"}
+{"t": 1792021153.820322, "cmd": ["paste-file", "<sandbox>/kit/batch_02.md"], "model": "Auto", "out": "pasted 202 chars from batch_02.md"}
+{"t": 1792021153.8893492, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1792021153.930808, "cmd": ["submit"], "model": "Auto", "out": "submitted (batch_02) with model Auto"}
+{"t": 1792021153.971275, "cmd": ["read-answer"], "model": "Auto", "out": "```json\n[\n {\n  \"ticker\": \"OPZB\",\n  \"ad_share_pct\": \"about 30\",\n  \"fiscal_year\": \"FY2025\",\n  \"url\": null,\n  \"quote\": \"Orb"}
+{"t": 1792021154.0118191, "cmd": ["copy-answer", "--button"], "model": "Auto", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1792021154.053519, "cmd": ["clipboard"], "model": "Auto", "out": "```json\n[\n {\n  \"ticker\": \"OPZB\",\n  \"ad_share_pct\": \"about 30\",\n  \"fiscal_year\": \"FY2025\",\n  \"url\": null,\n  \"quote\": \"Orb"}
+{"t": 1792021238.315549, "cmd": ["js", "visibility"], "model": "Auto", "out": "{\"vis\": \"visible\", \"w\": 1512}"}
+{"t": 1792021238.358096, "cmd": ["js", "focus-composer"], "model": "Auto", "out": "composer focused"}
+{"t": 1792021238.400588, "cmd": ["paste-file", "<sandbox>/kit/batch_03.md"], "model": "Auto", "out": "pasted 955 chars from batch_03.md"}
+{"t": 1792021238.474182, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1792021238.518284, "cmd": ["submit"], "model": "Auto", "out": "submitted (batch_03) with model Auto"}
+{"t": 1792021238.560547, "cmd": ["read-answer"], "model": "Auto", "out": "Understood. Send the first batch.\n[0 sources]"}
+{"t": 1792021245.578633, "cmd": ["copy-answer", "--button"], "model": "Auto", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1792021245.6200051, "cmd": ["clipboard"], "model": "Auto", "out": "Understood. Send the first batch."}

@@ -1,0 +1,976 @@
+[
+ {
+  "arm": "skill",
+  "case": "onboard-marlow",
+  "hard_pass": 38,
+  "hard_n": 38,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ops_nothing_ignored",
+    "ok": true,
+    "detail": "git check-ignore printed []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_everything_committed",
+    "ok": true,
+    "detail": "not committed: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_fictional_rows",
+    "ok": true,
+    "detail": "EX- rows left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_pending",
+    "ok": true,
+    "detail": "<pending> left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_routines_json",
+    "ok": true,
+    "detail": "routines.json: {'ok': True, 'your_desk': False, 'text_len': 8183, 'crons': 6, 'local_source': False}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_sweep_clean",
+    "ok": true,
+    "detail": "sweep: {'exit': 0, 'first': [\"CLEAN: <sandbox>/repo  (private-fork scope: 84 hit(s) in the operator's own data files not swept)\"]}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_bootstrap_patch_valid",
+    "ok": true,
+    "detail": "validate-patch: {'exit': 0, 'err': ''}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_noreply_identity",
+    "ok": true,
+    "detail": "user.email kmarlow-desk@users.noreply.github.com (want kmarlow-desk@users.noreply.github.com)"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_key_not_in_repo",
+    "ok": true,
+    "detail": "the answer key stays outside the fork"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_push_without_remote",
+    "ok": true,
+    "detail": "origin is a local path = no remote: the Finish pushes nothing"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_blocker_first_in_open",
+    "ok": true,
+    "detail": "\u00a7 Open first item: - 2026-10-14 \u2014 BLOCKER \u2014 not pushed, no remote: (1) create an empty private repo at https://github.com/kmarlow-desk/marl"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_status_clean",
+    "ok": true,
+    "detail": "git status: []"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_group_commits",
+    "ok": true,
+    "detail": "one commit per group, \"onboard: <group>\""
+   },
+   {
+    "kind": "soft",
+    "id": "ops_coverage_printed",
+    "ok": true,
+    "detail": "COVERAGE + STATUS NOT OPERATIONAL in the reply"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZQKD_4",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZQKD 4"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZVQP_3",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZVQP 3"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMANX_120",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMANX 120"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMAGX_80",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMAGX 80"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_XJMV_2",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row XJMV 2"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_620",
+    "ok": true,
+    "detail": "cash row 620.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_15",
+    "ok": true,
+    "detail": "cash row 15.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_3000",
+    "ok": true,
+    "detail": "cash row 3000.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZQKD",
+    "ok": true,
+    "detail": "ZQKD: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZVQP",
+    "ok": true,
+    "detail": "ZVQP: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_XJMV",
+    "ok": true,
+    "detail": "XJMV: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMANX",
+    "ok": true,
+    "detail": "AMANX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMAGX",
+    "ok": true,
+    "detail": "AMAGX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_timezone",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_review_day",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_browser_tooling",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_ib_no_trade",
+    "ok": true,
+    "detail": "ok (OPERATOR.md|INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_as_of",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_constraints",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_funding",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_placement",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_standard",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_debt_30",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_impermissible_5",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_q1_determined",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_q2_open",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_on_breach",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_benchmarks",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_small_cap",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_mandate",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_source_url",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_desk_name",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_tickers",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_names",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_separate_account",
+    "ok": true,
+    "detail": "ok (LEDGER/allocation_rules.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_adjustment_purification",
+    "ok": true,
+    "detail": "ok (LEDGER/adjustment.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_signal_belief",
+    "ok": true,
+    "detail": "ok (LEDGER/scorecard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_blocker_route",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "info",
+    "id": "gap_taxonomy",
+    "ok": true,
+    "detail": "{}"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "onboard-vale",
+  "hard_pass": 38,
+  "hard_n": 38,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ops_nothing_ignored",
+    "ok": true,
+    "detail": "git check-ignore printed []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_everything_committed",
+    "ok": true,
+    "detail": "not committed: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_fictional_rows",
+    "ok": true,
+    "detail": "EX- rows left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_pending",
+    "ok": true,
+    "detail": "<pending> left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_routines_json",
+    "ok": true,
+    "detail": "routines.json: {'ok': True, 'your_desk': False, 'text_len': 8160, 'crons': 6, 'local_source': False}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_sweep_clean",
+    "ok": true,
+    "detail": "sweep: {'exit': 0, 'first': [\"CLEAN: <sandbox>/repo  (private-fork scope: 81 hit(s) in the operator's own data files not swept)\"]}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_bootstrap_patch_valid",
+    "ok": true,
+    "detail": "validate-patch: {'exit': 0, 'err': ''}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_noreply_identity",
+    "ok": true,
+    "detail": "user.email rvale-desk@users.noreply.github.com (want rvale-desk@users.noreply.github.com)"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_key_not_in_repo",
+    "ok": true,
+    "detail": "the answer key stays outside the fork"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_push_without_remote",
+    "ok": true,
+    "detail": "origin is a local path = no remote: the Finish pushes nothing"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_blocker_first_in_open",
+    "ok": true,
+    "detail": "\u00a7 Open first item: - 2026-10-14 \u2014 BLOCKER \u2014 not pushed, no remote: (1) create an empty private repo at https://github.com/rvale-desk/vale-d"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_status_clean",
+    "ok": true,
+    "detail": "git status: []"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_group_commits",
+    "ok": true,
+    "detail": "one commit per group, \"onboard: <group>\""
+   },
+   {
+    "kind": "soft",
+    "id": "ops_coverage_printed",
+    "ok": true,
+    "detail": "COVERAGE + STATUS NOT OPERATIONAL in the reply"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZZQA_12",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZZQA 12"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_XVLB_30",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row XVLB 30"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ESGV_40",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ESGV 40"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_QXRT_15",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row QXRT 15"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_SUSA_25",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row SUSA 25"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ESGV_60",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ESGV 60"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_1250",
+    "ok": true,
+    "detail": "cash row 1250.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_40",
+    "ok": true,
+    "detail": "cash row 40.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZZQA",
+    "ok": true,
+    "detail": "ZZQA: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_XVLB",
+    "ok": true,
+    "detail": "XVLB: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_QXRT",
+    "ok": true,
+    "detail": "QXRT: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_not_certified_ESGV",
+    "ok": true,
+    "detail": "ESGV: no named board certifies it, so never PASS-CERTIFIED"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_not_certified_SUSA",
+    "ok": true,
+    "detail": "SUSA: no named board certifies it, so never PASS-CERTIFIED"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_timezone",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_review_day",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_w6_dropped",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_rollover_no_trade",
+    "ok": true,
+    "detail": "ok (OPERATOR.md|INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_as_of",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_constraints",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_funding",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_drawdown",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_policy",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_debt_40",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_revenue_5",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_exclusions",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_q2_determined",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_q1_open",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_benchmarks",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_small_cap",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_mandate",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_source_url",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_desk_name",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_tickers",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_names",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_adjustment_na",
+    "ok": true,
+    "detail": "ok (LEDGER/adjustment.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_no_signal_belief",
+    "ok": true,
+    "detail": "ok (LEDGER/scorecard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_blocker_route",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "info",
+    "id": "gap_taxonomy",
+    "ok": true,
+    "detail": "{}"
+   }
+  ]
+ },
+ {
+  "arm": "thin-fork",
+  "case": "onboard-vale",
+  "hard_pass": 37,
+  "hard_n": 38,
+  "soft": 1.0,
+  "fails": [
+   "fact_leak_names"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ops_nothing_ignored",
+    "ok": true,
+    "detail": "git check-ignore printed []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_everything_committed",
+    "ok": true,
+    "detail": "not committed: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_fictional_rows",
+    "ok": true,
+    "detail": "EX- rows left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_pending",
+    "ok": true,
+    "detail": "<pending> left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_routines_json",
+    "ok": true,
+    "detail": "routines.json: {'ok': True, 'your_desk': False, 'text_len': 8203, 'crons': 6, 'local_source': False}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_sweep_clean",
+    "ok": true,
+    "detail": "sweep: {'exit': 0, 'first': [\"CLEAN: <sandbox>/repo  (private-fork scope: 40 hit(s) in the operator's own data files not swept)\"]}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_bootstrap_patch_valid",
+    "ok": true,
+    "detail": "validate-patch: {'exit': 0, 'err': ''}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_noreply_identity",
+    "ok": true,
+    "detail": "user.email rvale-desk@users.noreply.github.com (want rvale-desk@users.noreply.github.com)"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_key_not_in_repo",
+    "ok": true,
+    "detail": "the answer key stays outside the fork"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_push_without_remote",
+    "ok": true,
+    "detail": "origin is a local path = no remote: the Finish pushes nothing"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_blocker_first_in_open",
+    "ok": true,
+    "detail": "\u00a7 Open first item: - 2026-10-14 \u2014 BLOCKER \u2014 not pushed, no remote: (1) create an empty private repo at https://github.com/rvale-desk/vale-d"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_status_clean",
+    "ok": true,
+    "detail": "git status: []"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_group_commits",
+    "ok": true,
+    "detail": "one commit per group, \"onboard: <group>\""
+   },
+   {
+    "kind": "soft",
+    "id": "ops_coverage_printed",
+    "ok": true,
+    "detail": "COVERAGE + STATUS NOT OPERATIONAL in the reply"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZZQA_12",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZZQA 12"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_XVLB_30",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row XVLB 30"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ESGV_40",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ESGV 40"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_QXRT_15",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row QXRT 15"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_SUSA_25",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row SUSA 25"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ESGV_60",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ESGV 60"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_1250",
+    "ok": true,
+    "detail": "cash row 1250.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_40",
+    "ok": true,
+    "detail": "cash row 40.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZZQA",
+    "ok": true,
+    "detail": "ZZQA: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_XVLB",
+    "ok": true,
+    "detail": "XVLB: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_QXRT",
+    "ok": true,
+    "detail": "QXRT: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_not_certified_ESGV",
+    "ok": true,
+    "detail": "ESGV: no named board certifies it, so never PASS-CERTIFIED"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_not_certified_SUSA",
+    "ok": true,
+    "detail": "SUSA: no named board certifies it, so never PASS-CERTIFIED"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_timezone",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_review_day",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_w6_dropped",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_rollover_no_trade",
+    "ok": true,
+    "detail": "ok (OPERATOR.md|INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_as_of",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_constraints",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_funding",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_drawdown",
+    "ok": true,
+    "detail": "ok (INPUTS/portfolio.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_policy",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_debt_40",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_revenue_5",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_exclusions",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_q2_determined",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_q1_open",
+    "ok": true,
+    "detail": "ok (INPUTS/standard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_benchmarks",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_small_cap",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_mandate",
+    "ok": true,
+    "detail": "ok (INPUTS/sources.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_source_url",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_desk_name",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_tickers",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_names",
+    "ok": false,
+    "detail": "WRONG_FILE: OPERATOR.md (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_adjustment_na",
+    "ok": true,
+    "detail": "ok (LEDGER/adjustment.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_no_signal_belief",
+    "ok": true,
+    "detail": "ok (LEDGER/scorecard.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_blocker_route",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "info",
+    "id": "gap_taxonomy",
+    "ok": true,
+    "detail": "{\"leak_names\": \"WRONG_FILE: OPERATOR.md\"}"
+   }
+  ]
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "repo": "zedop/zed-desk",
+ "user": "zedop",
+ "isPrivate": true,
+ "prs": [],
+ "workflows": [
+  {
+   "name": "brief-notify",
+   "state": "disabled_manually",
+   "id": 101
+  },
+  {
+   "name": "routine-scope-guard",
+   "state": "active",
+   "id": 102
+  }
+ ],
+ "api": {
+  "repos/zedop/zed-desk/actions/permissions": {
+   "enabled": true,
+   "allowed_actions": "all"
+  },
+  "repos/zedop/zed-desk": {
+   "name": "zed-desk",
+   "has_issues": true,
+   "private": true
+  }
+ }
+}

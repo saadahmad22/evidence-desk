@@ -1,0 +1,83 @@
+{
+ "manifest": "module/1",
+ "id": "input.sec-filings",
+ "layer": "input",
+ "kind": "filings",
+ "version": "0.1.0",
+ "summary": "reads every line of a US filer's latest balance sheet from SEC EDGAR (the fetch half of the SEC screen)",
+ "requires": {
+  "capabilities": [
+   "http_fetch",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [
+  {
+   "name": "requests",
+   "schema": "section:SourceRequest",
+   "required": false
+  }
+ ],
+ "outputs": [
+  {
+   "name": "evidence",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [],
+ "egress": [
+  "www.sec.gov",
+  "data.sec.gov"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  "scripts/sec_balance_sheet_screen.py"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B scripts/sec_balance_sheet_screen.py --selftest >/dev/null && python3 -B scripts/fixtures/sec_screen/mutants.py >/dev/null"
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "skill": "pre-trade-refresh",
+ "case": "t-z-2026-01-14",
+ "arm": "w-habits",
+ "base": "2dd6b9b1ddec32ea9127981b3c6b5d457deb7348",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:52:37",
+ "head": "4c93ae063aac7e2a3ff92ffa5ff558b742f98e16",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "ffecae43a3f6526820f488dc3640d1b0debebd42",
+   "subject": "T-2026-01-14: ORDER TICKET block repricing Q-2026-Q1 at 15:08 EST, share counts unchanged (Q2 OPZF unverified and short 369.00 in EB-TAX); OPZC test 2 re-derived 31.5% vs 30% at 75.20 (E4a), drift, hold never add; trigger corrected to 78.99",
+   "files": [
+    "LEDGER/screen_ledger.md",
+    "LEDGER/trades.md"
+   ],
+   "branches": [
+    "t-2026-01-14-ticket-reprice",
+    "remotes/origin/t-2026-01-14-ticket-reprice"
+   ]
+  },
+  {
+   "sha": "4c93ae063aac7e2a3ff92ffa5ff558b742f98e16",
+   "subject": "T-2026-01-14: pre-trade refresh of the Q-2026-Q1 ticket at 15:08 EST intraday, 96.7% sourced; Q2 OPZF short 369.00 in EB-TAX and still on an estimate (10-Q queued); OPZC 78.00 trigger fired down, test 2 31.5% vs 30%, hold never add",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/last_run.md",
+    "LEDGER/run_log.md",
+    "TESTS/RUN_T-2026-01-14.md"
+   ],
+   "branches": [
+    "main",
+    "t-2026-01-14-ticket-reprice",
+    "remotes/origin/main",
+    "remotes/origin/t-2026-01-14-ticket-reprice"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "4c93ae063aac7e2a3ff92ffa5ff558b742f98e16",
+  "t-2026-01-14-ticket-reprice": "ffecae43a3f6526820f488dc3640d1b0debebd42"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/last_run.md",
+  "LEDGER/run_log.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/trades.md",
+  "TESTS/RUN_T-2026-01-14.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

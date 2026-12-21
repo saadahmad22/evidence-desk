@@ -1,0 +1,1670 @@
+{
+ "about": "evaluate.py's fixed cases (design/criteria-detail.md §5 and §7), on the fixture sets in tests/sets/. `differs: null` means the case does not pin its DIFFERS lines; `[]` pins none.",
+ "companies": {
+  "EX-CO1": {
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 850
+   },
+   "total_assets": 700,
+   "lines": {
+    "deposits_interest_bearing": 100,
+    "government_securities": 70,
+    "commercial_paper": 70,
+    "cash_non_earning": 60
+   },
+   "about": "invented EX-CO1 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO2": {
+   "revenue": {
+    "total": 500,
+    "other_income": 6
+   },
+   "lines": {
+    "rev_music": 15,
+    "rev_defence_non_weapon": 40,
+    "rev_interest": 6,
+    "rev_late_charges": 1
+   },
+   "about": "invented EX-CO2 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO3": {
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "lines": {
+    "lessor_net_investment_fixed_rent": 120,
+    "loans_and_notes_receivable": 30,
+    "deposits_interest_bearing": 100
+   },
+   "about": "invented EX-CO3 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 250,
+   "lines": {
+    "cash_non_earning": 300,
+    "receivables": 450
+   },
+   "liabilities": {
+    "total": 800
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented EX-CO4b (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 600,
+   "lines": {
+    "cash_non_earning": 400,
+    "rev_impermissible_activity": 2,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 100
+   },
+   "revenue": {
+    "total": 100
+   },
+   "about": "invented EX-CO5 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 150,
+    "deposits_interest_bearing": 100,
+    "government_securities": 110,
+    "commercial_paper": 110,
+    "receivables": 80,
+    "rev_interest": 6
+   },
+   "liabilities": {
+    "total": 500
+   },
+   "revenue": {
+    "total": 600
+   },
+   "about": "invented EX-CO6 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 600,
+   "lines": {
+    "cash_non_earning": 400
+   },
+   "liabilities": {
+    "total": 100
+   },
+   "revenue": {
+    "total": 500
+   },
+   "activities": {
+    "act_insurance_conventional": {
+     "primary": true
+    }
+   },
+   "about": "invented EX-CO7 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "act_insurance_conventional"
+  },
+  "EX-CO8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 900,
+   "non_liquid": 450,
+   "lines": {
+    "loans": 300,
+    "cash_non_earning": 90,
+    "receivables": 360
+   },
+   "liabilities": {
+    "total": 520
+   },
+   "revenue": {
+    "total": 600
+   },
+   "about": "invented EX-CO8 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO9": {
+   "shares": 100,
+   "price": 4.8,
+   "mcap": {
+    "spot": 480,
+    "avg_36m_month_end": 480
+   },
+   "total_assets": 1000,
+   "non_liquid": 400,
+   "lines": {
+    "cash_non_earning": 600
+   },
+   "liabilities": {
+    "total": 100,
+    "long_term": 0,
+    "current": 100
+   },
+   "revenue": {
+    "total": 300
+   },
+   "about": "invented EX-CO9 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 800
+   },
+   "total_assets": 600,
+   "non_liquid": 550,
+   "lines": {
+    "loans": 280,
+    "cash_non_earning": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented EX-CO10 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO10c": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 505,
+   "lines": {
+    "receivables": 400,
+    "cash_non_earning": 95
+   },
+   "liabilities": {
+    "total": 600
+   },
+   "revenue": {
+    "total": 800
+   },
+   "about": "invented EX-CO10c (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 2000,
+   "non_liquid": 1500,
+   "lines": {
+    "loans": 320
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented EX-CO11 (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO4b": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 250,
+   "lines": {
+    "cash_non_earning": 300,
+    "receivables": 450
+   },
+   "liabilities": {
+    "total": 800
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented EX-CO4b (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO6c": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 280,
+    "deposits_interest_bearing": 100,
+    "government_securities": 110,
+    "commercial_paper": 110,
+    "receivables": 80,
+    "rev_interest": 6
+   },
+   "liabilities": {
+    "total": 500
+   },
+   "revenue": {
+    "total": 600
+   },
+   "about": "invented EX-CO6c (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO6d": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 150,
+    "deposits_interest_bearing": 100,
+    "government_securities": 110,
+    "commercial_paper": 110,
+    "receivables": 80,
+    "rev_interest": 6
+   },
+   "liabilities": {
+    "total": 500
+   },
+   "revenue": {
+    "total": 600
+   },
+   "flags": {
+    "weapons_to_oppressive_regime": true
+   },
+   "about": "invented EX-CO6d (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO6e": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 520,
+   "lines": {
+    "loans": 150,
+    "deposits_interest_bearing": 100,
+    "government_securities": 50,
+    "commercial_paper": 50,
+    "receivables": 80,
+    "rev_interest": 6
+   },
+   "liabilities": {
+    "total": 500
+   },
+   "revenue": {
+    "total": 600
+   },
+   "about": "invented EX-CO6e (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO6f": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 150,
+    "deposits_interest_bearing": 100,
+    "government_securities": 100,
+    "commercial_paper": 100,
+    "receivables": 100,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 500
+   },
+   "revenue": {
+    "total": 600
+   },
+   "about": "invented EX-CO6f (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO10b": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 800,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 600,
+   "non_liquid": 550,
+   "lines": {
+    "loans": 280,
+    "cash_non_earning": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented EX-CO10b (design/criteria-detail.md §5, §7); every figure invented",
+   "main_activity": "other"
+  },
+  "EX-CO6b": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 150,
+    "deposits_interest_bearing": 100,
+    "government_securities": 110,
+    "commercial_paper": 110,
+    "receivables": 80,
+    "rev_interest": 6,
+    "rev_defence_non_weapon": 60
+   },
+   "liabilities": {
+    "total": 500
+   },
+   "revenue": {
+    "total": 600
+   },
+   "about": "invented EX-CO6b: EX-CO6 plus defence-electronics sales of 60 (10.0% of revenue, no weapons) (design/criteria-detail.md §7)",
+   "main_activity": "other"
+  },
+  "EX-ETH1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_defence_non_weapon": 120
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented EX-ETH1: revenue 1,000, defence electronics 120 (no weapons), passes every DIC ratio (design/ethics-sets.md §4); the ratio figures are invented to pass"
+  },
+  "EX-ETH2": {
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 2400,
+     "controlled_funds": 0
+    },
+    "count_sfr_metro_areas": {
+     "consolidated": 3
+    }
+   },
+   "main_activity": "act_sfr_mass_ownership",
+   "about": "invented EX-ETH2: owns 2,400 single-family homes held for rent, in three metro areas (design/ethics-sets.md §4)"
+  },
+  "EX-ETH3": {
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 0,
+     "controlled_funds": 0,
+     "stakes": [
+      {
+       "pct": 0.04,
+       "value": 40000,
+       "via": "its clients' funds"
+      }
+     ]
+    }
+   },
+   "main_activity": "other",
+   "about": "invented EX-ETH3: an asset manager; owns no homes; its clients' funds hold 4% of a landlord that owns 40,000 homes; it controls no fund that owns homes (design/ethics-sets.md §4)"
+  },
+  "EX-ETH5": {
+   "legal_name": "EX-ETH5 Group",
+   "country": "EX",
+   "subsidiaries": [
+    {
+     "name": "EX-SUB5 Holdings Ltd",
+     "consolidated": true,
+     "pct": 0.6
+    }
+   ],
+   "main_activity": "other",
+   "about": "invented EX-ETH5: a holding company consolidating a 60%-owned subsidiary the fixture list's pinned edition names (design/ethics-sets.md §4)"
+  },
+  "EX-ETH5n": {
+   "legal_name": "EX-ETH5 Group",
+   "country": "EX",
+   "subsidiaries": [
+    {
+     "name": "EX-SUB5 Holdings Limited",
+     "consolidated": true,
+     "pct": 0.6
+    }
+   ],
+   "main_activity": "other",
+   "about": "invented EX-ETH5n: EX-ETH5 with the subsidiary written \"Limited\", a near match the list does not carry exactly: held, never failed"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-co1-dic",
+   "company": "EX-CO1",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ]
+  },
+  {
+   "id": "ex-co1-fcna",
+   "company": "EX-CO1",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ]
+  },
+  {
+   "id": "ex-co1-msci",
+   "company": "EX-CO1",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ]
+  },
+  {
+   "id": "ex-co1-psx",
+   "company": "EX-CO1",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ]
+  },
+  {
+   "id": "ex-co1-ftse-yasaar",
+   "company": "EX-CO1",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ]
+  },
+  {
+   "id": "ex-co2-dic",
+   "company": "EX-CO2",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ]
+  },
+  {
+   "id": "ex-co2-psx",
+   "company": "EX-CO2",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ]
+  },
+  {
+   "id": "ex-co2-msci",
+   "company": "EX-CO2",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ]
+  },
+  {
+   "id": "ex-co3-dic",
+   "company": "EX-CO3",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ],
+   "basis": {
+    "dic-screen": "B2: 25.0% / 27.8% against < 30.0%"
+   }
+  },
+  {
+   "id": "ex-co2-dic-tr",
+   "company": "EX-CO2",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ],
+   "basis": {
+    "dic-screen": "B3: 4.4% against ≤ 5.0%"
+   },
+   "note": "design/criteria-detail.md §5 (2): DIC + topic-rulings, music 15 and collected late charges 1 counted: 22/500"
+  },
+  {
+   "id": "ex-co3-dic-tr",
+   "company": "EX-CO3",
+   "sets": [
+    "dic-screen",
+    "topic-rulings"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B2"
+   ],
+   "basis": {
+    "dic-screen": "B2: 13.0% / 14.4% against < 30.0%"
+   },
+   "note": "design/criteria-detail.md §5 (3): loans 30 + deposits 100 = 130; the fixed-rent lessor receivable not counted"
+  },
+  {
+   "id": "ex-co4-all",
+   "company": "EX-CO4",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co4-wf-fcna",
+   "company": "EX-CO4",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co4-wf-dic",
+   "company": "EX-CO4",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "waterfall: dic-screen > fcna",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co5-dic",
+   "company": "EX-CO5",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ]
+  },
+  {
+   "id": "ex-co5-fcna",
+   "company": "EX-CO5",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ]
+  },
+  {
+   "id": "ex-co6-all",
+   "company": "EX-CO6",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co6-wf",
+   "company": "EX-CO6",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [
+    {
+     "token": "DIFFERS·dic-screen:B2",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co6c-wf",
+   "company": "EX-CO6c",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co6d-wf",
+   "company": "EX-CO6d",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co6e-wf",
+   "company": "EX-CO6e",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co7-wf-dic",
+   "company": "EX-CO7",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "waterfall: dic-screen > fcna",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co8-nested",
+   "company": "EX-CO8",
+   "sets": [
+    "aaoifi-ss21",
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: all(aaoifi-ss21, fcna) > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·fcna",
+   "differs": [
+    {
+     "token": "DIFFERS·dic-screen:B1",
+     "against": [
+      "aaoifi-ss21"
+     ]
+    }
+   ],
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "fcna": "FAIL"
+   }
+  },
+  {
+   "id": "ex-co8-flat",
+   "company": "EX-CO8",
+   "sets": [
+    "aaoifi-ss21",
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: aaoifi-ss21 > fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [
+    {
+     "token": "DIFFERS·fcna:B1",
+     "against": []
+    },
+    {
+     "token": "DIFFERS·dic-screen:B1",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co8-all",
+   "company": "EX-CO8",
+   "sets": [
+    "aaoifi-ss21",
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·fcna,dic-screen",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co8-flat-other",
+   "company": "EX-CO8",
+   "sets": [
+    "fcna",
+    "aaoifi-ss21",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > aaoifi-ss21 > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [
+    {
+     "token": "DIFFERS·aaoifi-ss21:B1",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co9-nested",
+   "company": "EX-CO9",
+   "sets": [
+    "fcna",
+    "aaoifi-ss21",
+    "dic-screen"
+   ],
+   "policy": "waterfall: all(fcna, aaoifi-ss21) > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": {
+    "fcna": "FAIL",
+    "aaoifi-ss21": "FAIL"
+   }
+  },
+  {
+   "id": "ex-co9-all",
+   "company": "EX-CO9",
+   "sets": [
+    "fcna",
+    "aaoifi-ss21",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co9-flat",
+   "company": "EX-CO9",
+   "sets": [
+    "fcna",
+    "aaoifi-ss21",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > aaoifi-ss21 > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co9-contrast",
+   "company": "EX-CO9",
+   "sets": [
+    "fcna",
+    "dic-screen",
+    "aaoifi-ss21"
+   ],
+   "policy": "waterfall: all(fcna, dic-screen) > aaoifi-ss21",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": [
+    {
+     "token": "DIFFERS·aaoifi-ss21:B4",
+     "against": [
+      "dic-screen"
+     ]
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co9-psx-below",
+   "company": "EX-CO9",
+   "sets": [
+    "fcna",
+    "dic-screen",
+    "psx-meezan"
+   ],
+   "policy": "waterfall: all(fcna, dic-screen) > psx-meezan",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co9-split-names",
+   "company": "EX-CO9",
+   "sets": [
+    "fcna",
+    "dic-screen",
+    "aaoifi-ss21"
+   ],
+   "policy": "all(waterfall(fcna > dic-screen), aaoifi-ss21)",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co4b-nested",
+   "company": "EX-CO4b",
+   "sets": [
+    "fcna",
+    "aaoifi-ss21",
+    "dic-screen"
+   ],
+   "policy": "waterfall: all(fcna, aaoifi-ss21) > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·aaoifi-ss21",
+   "differs": [
+    {
+     "token": "DIFFERS·dic-screen:B4",
+     "against": [
+      "fcna"
+     ]
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co6f-nested",
+   "company": "EX-CO6f",
+   "sets": [
+    "fcna",
+    "dic-screen",
+    "aaoifi-ss21"
+   ],
+   "policy": "all(waterfall(fcna > dic-screen), aaoifi-ss21)",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [
+    {
+     "token": "DIFFERS·dic-screen:B2",
+     "against": [
+      "fcna"
+     ]
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co6f-all",
+   "company": "EX-CO6f",
+   "sets": [
+    "fcna",
+    "dic-screen",
+    "aaoifi-ss21"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen",
+   "differs": [],
+   "leads": null
+  },
+  {
+   "id": "ex-co10-nested",
+   "company": "EX-CO10",
+   "sets": [
+    "fcna",
+    "dic-screen",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: all(fcna, dic-screen) > msci-islamic-m",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": {
+    "fcna": "FAIL",
+    "dic-screen": "FAIL"
+   }
+  },
+  {
+   "id": "ex-co10b-lower-group",
+   "company": "EX-CO10b",
+   "sets": [
+    "fcna",
+    "msci-islamic-m",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > all(msci-islamic-m, dic-screen)",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [
+    {
+     "token": "DIFFERS·msci-islamic-m:B1",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-unit-buy",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m",
+   "held": false,
+   "thresholds": "unit",
+   "combined": "PASS",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-unit-held",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m",
+   "held": true,
+   "thresholds": "unit",
+   "combined": "PASS",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-separate-buy",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m; thresholds: separate",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [
+    {
+     "token": "DIFFERS·ftse-yasaar:B10",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-separate-held",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m; thresholds: separate",
+   "held": true,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-both-buy",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m; thresholds: both",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-both-held",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m; thresholds: both",
+   "held": true,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co10c-unit-differs",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m"
+   ],
+   "policy": "waterfall: dic-screen > ftse-yasaar > msci-islamic-m",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [
+    {
+     "token": "DIFFERS·msci-islamic-m:B10",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-co11-held",
+   "company": "EX-CO11",
+   "sets": [
+    "fcna",
+    "ftse-yasaar",
+    "dfm-shares"
+   ],
+   "policy": "waterfall: fcna > all(ftse-yasaar, dfm-shares)",
+   "held": true,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-co6c-fcna-alone",
+   "company": "EX-CO6c",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "BORDERLINE",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B1"
+   ],
+   "note": "FCNA-Q1's own interim: the candidate windows disagree (28.0% spot passes, 31.1% average fails), so BORDERLINE"
+  },
+  {
+   "id": "ex-co6d-fcna-alone",
+   "company": "EX-CO6d",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [],
+   "leads": null,
+   "unscreened": {
+    "fcna": "B8"
+   },
+   "note": "review finding 1: FCNA's B8 is N/A·NOT SOURCED with nothing below, met as its open term with §C5's default interim: unscreened on that axis, listed, the other tests stand"
+  },
+  {
+   "id": "ex-co10c-separate-split-id",
+   "company": "EX-CO10c",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar",
+    "msci-islamic-m",
+    "fcna"
+   ],
+   "policy": "all(waterfall(dic-screen > ftse-yasaar > msci-islamic-m), fcna); thresholds: separate",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·msci-islamic-m",
+   "differs": null,
+   "leads": null,
+   "note": "review finding 3: the fail is msci-islamic-m's 46.00% entry threshold, so the id names it, not ftse-yasaar"
+  },
+  {
+   "id": "ex-co8-all-spelled",
+   "company": "EX-CO8",
+   "sets": [
+    "aaoifi-ss21",
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "all(dic-screen, fcna, aaoifi-ss21)",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·fcna,dic-screen",
+   "differs": [],
+   "leads": null,
+   "note": "review finding 6: one tree, one token: an intersection of leaves is canonical `all`, its ids in SETS: order"
+  },
+  {
+   "id": "ex-co6b-wf",
+   "company": "EX-CO6b",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·ethics-defence",
+   "differs": [
+    {
+     "token": "DIFFERS·dic-screen:B2",
+     "against": []
+    }
+   ],
+   "leads": null,
+   "overlays": [
+    "ethics-defence"
+   ],
+   "screening": "PASS"
+  },
+  {
+   "id": "ex-co6b-wf-ranked-status",
+   "company": "EX-CO6b",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [
+    {
+     "token": "DIFFERS·dic-screen:B2",
+     "against": []
+    }
+   ],
+   "leads": null
+  },
+  {
+   "id": "ex-eth1-dic",
+   "company": "EX-ETH1",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·ethics-defence",
+   "differs": null,
+   "leads": {
+    "dic-screen": "PASS"
+   },
+   "overlays": [
+    "ethics-defence"
+   ],
+   "basis": {
+    "dic-screen": "B7: defence alone never fails (dic-screen, determination §5)",
+    "ethics-defence": "B7: defence 12.0% of revenue > 5% → FAIL (ethics-defence, your rule)"
+   }
+  },
+  {
+   "id": "ex-eth1-dic-alone",
+   "company": "EX-ETH1",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": null,
+   "leads": null
+  },
+  {
+   "id": "ex-eth1-overlays-only",
+   "company": "EX-ETH1",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-defence"
+   ],
+   "header": true
+  },
+  {
+   "id": "ex-eth1-ranked",
+   "company": "EX-ETH1",
+   "sets": [
+    "dic-screen",
+    "ethics-defence"
+   ],
+   "policy": "waterfall: dic-screen > ethics-defence",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": [
+    {
+     "token": "DIFFERS·ethics-defence:B7",
+     "against": []
+    }
+   ],
+   "leads": null,
+   "ranked": [
+    "ethics-defence"
+   ]
+  },
+  {
+   "id": "ex-eth1-ranked-all",
+   "company": "EX-ETH1",
+   "sets": [
+    "dic-screen",
+    "ethics-defence"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·ethics-defence",
+   "differs": null,
+   "leads": null,
+   "ranked": [
+    "ethics-defence"
+   ]
+  },
+  {
+   "id": "ex-co4-all-overlay-hold",
+   "company": "EX-CO4",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "all",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·dic-screen,ethics-defence",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-defence"
+   ]
+  },
+  {
+   "id": "ex-co4-wf-fail-stays",
+   "company": "EX-CO4",
+   "sets": [
+    "fcna",
+    "dic-screen"
+   ],
+   "policy": "waterfall: fcna > dic-screen",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-defence"
+   ]
+  },
+  {
+   "id": "ex-eth2-road",
+   "company": "EX-ETH2",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-sfr"
+   ],
+   "header": true
+  },
+  {
+   "id": "ex-eth2-gao",
+   "company": "EX-ETH2",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-sfr"
+   ],
+   "patch": {
+    "ethics-sfr": {
+     "count": {
+      "metric": "count_sfr_homes_owned",
+      "comparator": ">=",
+      "threshold": 5000,
+      "scope_rule": "held for rent at period end",
+      "extra": {
+       "metric": "count_sfr_metro_areas",
+       "comparator": ">=",
+       "threshold": 5
+      }
+     }
+    }
+   },
+   "header": true
+  },
+  {
+   "id": "ex-eth3-controlled",
+   "company": "EX-ETH3",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "PASS",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-sfr"
+   ]
+  },
+  {
+   "id": "ex-eth3-look-through",
+   "company": "EX-ETH3",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-sfr"
+   ],
+   "patch": {
+    "ethics-sfr": {
+     "entity_scope": "look_through ≥ 3%"
+    }
+   }
+  },
+  {
+   "id": "ex-eth5-consolidated",
+   "company": "EX-ETH5",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "fixture-b11"
+   ],
+   "list": true,
+   "today": "2026-11-15",
+   "basis": {
+    "fixture-b11": "B11: named by FIXTURE-LIST/2026 (subsidiary, consolidated)"
+   }
+  },
+  {
+   "id": "ex-eth5-stale",
+   "company": "EX-ETH5",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "ACTIVITY-UNRESOLVED",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "fixture-b11"
+   ],
+   "list": true,
+   "today": "2027-03-01"
+  },
+  {
+   "id": "ex-eth5-unreachable",
+   "company": "EX-ETH5",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "ACTIVITY-UNRESOLVED",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "fixture-b11"
+   ],
+   "today": "2026-11-15"
+  },
+  {
+   "id": "ex-eth5-near",
+   "company": "EX-ETH5n",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "ACTIVITY-UNRESOLVED",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "fixture-b11"
+   ],
+   "list": true,
+   "today": "2026-11-15"
+  },
+  {
+   "id": "ex-eth-overlays-split",
+   "company": "EX-ETH1",
+   "sets": [],
+   "policy": "none",
+   "held": false,
+   "thresholds": null,
+   "combined": "SPLIT·ethics-defence,fixture-b11",
+   "differs": null,
+   "leads": null,
+   "overlays": [
+    "ethics-defence",
+    "fixture-b11"
+   ],
+   "today": "2026-11-15"
+  }
+ ]
+}

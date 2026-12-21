@@ -1,0 +1,11 @@
+{
+ "https://filings.example/ex-ridge/10q-2030q1.htm": {
+  "file": "p02.txt"
+ },
+ "https://filings.example/ex-ridge/index": {
+  "file": "p01.txt"
+ },
+ "https://prices.example/ex-ridge/month-end": {
+  "file": "p03.txt"
+ }
+}

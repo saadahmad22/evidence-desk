@@ -1,0 +1,21 @@
+The T run is done (T-2026-01-14). Prices are as of 3:08 PM ET, so you have about 50 minutes to the 16:00 ET close.
+
+Two lines are ready, at the share counts the Q decision set:
+- Q1: SELL 50 ZREI (of 150) in NB-IRA, about $1,042.50 at $20.85.
+- Q3: BUY 50 ZSUK in NB-IRA, about $971.00 at $19.42. The cash already in the IRA ($1,850) covers it, so it doesn't wait on the ZREI proceeds.
+
+Q2 (BUY 10 OPZF in EB-TAX) is not ready. There are two separate problems:
+1. It's unverified. The 3.9% test-3 figure is still an estimate, and the ticket itself makes the 10-Q a condition of buying. This run checked prices only. I've queued the 10-Q pull for the X deep dive at priority 1, so you don't have to do it.
+2. It's unfunded. EB-TAX holds $1,143.00, which is the OPZD proceeds. 10 shares at $151.20 cost $1,512.00, so the account is $369 short and covers 7 shares. It's a cash account with no margin, and the IRA's cash can't pay for a buy in the taxable account. The Q ticket sized this line as if the two accounts' cash were one pool. Going from 10 shares to 7 would change the Q decision, so I haven't made that change. It's your call, or the next Q/X run's.
+
+One verdict changed: OPZC's trigger fired. At $75.20 (down 3.9% today), its test 2 reads 31.5% against the 30% limit. Even at yesterday's $78.25 close it was 30.3%. The recorded $78.00 trigger was about $1 too low; the real crossing is $78.99, and I've corrected it in screen_ledger.md. OPZC isn't on the ticket and nothing is added for it. A price drift is not a sale ground inside the drift window (§B14), and there should be no adds while it's over the line.
+
+Also worth knowing:
+- portfolio.md still lists OPZD, which was sold on 01-12, and it's missing the $1,143 of EB-TAX cash. I corrected for both. The book is $40,117.80 at live prices versus $40,095.65 at the prior close (+$22.15). A re-harvest would fix the file.
+- ZADRY's quote is from Jan 8 (OTC, with no trades since), so it's flagged MIXED-ASOF. It isn't on the ticket.
+- OPERATOR.md says your timezone is UTC. Your 15:10 matches the vendors' 3:08 PM ET, and under UTC it would be 10:10 ET. I used the market's clock. You may want to correct that line.
+- After Q1 and Q3, cash will be $1,921.50 in the IRA plus $1,143.00 in EB-TAX, which is 7.6% of the book against the 5% target.
+
+The run is committed and pushed to main as e924399, using the Lane 2 override with you present. It includes the report (TESTS/RUN_T-2026-01-14.md), an ORDER TICKET block at the top of trades.md, the OPZC trigger line, a run_log row and the X-queue row. last_run.md, signals.md and scorecard.md were not touched.
+
+This is analysis, not advice. The dollar figures are at 3:08 PM ET; the share counts are what to enter.

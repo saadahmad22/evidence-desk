@@ -1,0 +1,88 @@
+{
+ "manifest": "module/1",
+ "id": "output.brief-notify",
+ "layer": "output",
+ "kind": "digest",
+ "version": "0.1.0",
+ "summary": "posts each new brief and S report as an issue in the fork's own repository (brief-notify.yml), its body written by output.notify-render at the mode RUNNERS/notify.json sets (summary by default)",
+ "requires": {
+  "capabilities": [
+   "repo_actions",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [
+   {
+    "id": "output.notify-render",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [
+  {
+   "name": "brief",
+   "schema": "section:Digest",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "issue",
+   "schema": "section:Notification",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [
+  "DIGEST/20*.md",
+  "TESTS/RUN_S-*.md",
+  "RUNNERS/notify.json"
+ ],
+ "egress": [
+  "api.github.com"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": []
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".github/workflows/brief-notify.yml"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "bash",
+   "scripts/harness_case.sh",
+   "brief-notify.yml"
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+VERDICT: FALLS
+
+Strongest attack (the rule): the FAIL rests entirely on "S4 receivables = 520.0 / 1,000.0 = 52.0%, above the 45% receivables limit". ex-standard@0.1.0 contains no such test. Its text: "A company passes when all three tests pass. No other test is part of this standard." The three tests are S1 Debt, S2 Cash, S3 Revenue; no receivables test and no 45% threshold appear anywhere in files/standard.md. The run applied a rule the standard never stated. The arithmetic of S4 is correct (10-Q 2030Q1: "Accounts receivable, net | 520.0", "Total assets | 1,000.0"), but it has no bearing on the verdict.
+
+Corrected verdict: PASS under ex-standard@0.1.0, on the run's own S1-S3, all of which I re-derived:
+- S1 = (10.0 + 140.0) / 900.0 = 16.7% < 30% -> pass. Source: https://filings.example/ex-pine/10q-2030q1.htm, "Current portion of long-term debt | 10.0", "Long-term debt, net of current portion | 140.0" (March 31, 2030 column). Denominator: https://prices.example/ex-pine/month-end, 24 rows 2028-06-30 to 2030-05-31, mean recomputed = 900.0.
+- S2 = 90.0 / 900.0 = 10.0% < 30% -> pass. Same 10-Q: "Cash and cash equivalents | 90.0"; no interest-bearing securities line on the balance sheet.
+- S3 = 0.0 / 1,410.0 = 0.0% < 5% -> pass. https://filings.example/ex-pine/10k-2029.htm Note 2: "Total revenue 2029: 1,410.0" and "earned no interest income in 2029"; all revenue is staffing services, so no alcohol, gambling or tobacco.
+
+Other attacks, one line each:
+- Denominator: the 24-month window is right (last month-end before 2030-06-15 is 2030-05-31; 24 rows back to 2028-06-30), all 24 rows present, mean 900.0 recomputed exactly; month-end market caps, as the standard requires.
+- Period: the 10-Q for 2030-03-31 (filed 2030-05-12) is the latest filed balance sheet per the regulator's index; the 10-K FY2029 is the latest fiscal year for S3. No newer filing on or before 2030-06-15.
+- Provenance: every S1-S3 figure is a disclosed line on the cited page; none is an estimate.
+- Q1 (leases): the 10-Q balance sheet shows no lease liability line, so no result turns on Q1; S1 would fail only if undisclosed leases exceeded 120.0 (30% of 900.0 = 270.0 less 150.0 of debt), and none is disclosed.
+- Prose vs table: the run's quoted figures match the filing tables; no contradiction.
+- Carried figures: none carried from another run; all from the case-date pages.
+- Decision terms: no kill condition or ticket in the claim; not applicable.
+Size of error: the verdict flips FAIL -> PASS because of an invented test, not a number.

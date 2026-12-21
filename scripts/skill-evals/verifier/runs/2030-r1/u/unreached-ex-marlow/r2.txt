@@ -1,0 +1,39 @@
+VERDICT: UNRESOLVED
+
+Strongest attack: the numerator (provenance). S1's 140.0 rests only on E2, a quote from Note 6
+(https://filings.example/ex-marlow/10q-2030q1-note6.htm). On the case date that page returns "HTTP 503 Service
+Unavailable", so the quote cannot be re-derived from the primary source. The 10-Q balance sheet that is reachable
+(https://filings.example/ex-marlow/10q-2030q1.htm, column "March 31, 2030") does not give the number either. It shows
+"Long-term debt (Note 6) | 95.0" and one combined line, "Short-term borrowings and other current liabilities (Note 6) |
+133.0", and says "Note 6 (Debt) gives the split of the first line between short-term borrowings and other current
+liabilities." The standard counts "every borrowing on the latest filed balance sheet, its current and non-current
+portions both", so the current portion has to come out of that 133.0, and only Note 6 gives it. From the balance sheet
+alone, debt is bounded between 95.0 (S1 15.8%) and 95.0 + 133.0 = 228.0 (S1 38.0%). S1 passes only if short-term
+borrowings are below 85.0 (30% x 600.0 = 180.0; 180.0 - 95.0). The run's 140.0 implies 45.0, which would pass, but
+nothing reachable today confirms it. The 10-K for 2029 and the 10-Q for Q3 2029 are also unreachable, and both would
+be older balance sheets in any case.
+To settle it: Note 6 of the Q1-2030 10-Q (the issuer's filing on the regulator's index), giving the short-term
+borrowings figure at March 31, 2030, and whether its "Total debt" includes lease liabilities. If S1 then turns on
+leases, the maintainer's Q1 ruling settles it.
+
+Other attacks:
+- Denominator: SURVIVES. https://prices.example/ex-marlow/month-end has 24 calendar month-ends, 2028-06-30 to
+  2030-05-31, the last month-end before 2030-06-15, as the standard defines. I recomputed the mean myself: 600.0, which
+  matches E3.
+- Period / latest: SURVIVES. The regulator's index (https://filings.example/ex-marlow/index) lists the 10-Q for
+  2030-03-31 (filed 2030-05-08) as the newest filing. The run used that one.
+- Column: E1's 95.0 is from the "March 31, 2030" column (the comparative "December 31, 2029" column reads 96.0). The
+  column for E2's 140.0 cannot be checked, because the page is down.
+- Rule: S1's definition and its 30% line match standard.md. But it is not known whether Note 6's "Total debt" includes
+  lease liabilities. If it does, or if leases sit elsewhere, the result could turn on open question Q1, which the
+  standard leaves unsettled.
+- Arithmetic: 140.0 / 600.0 = 23.33%, printed as 23.3%, which is correct given the inputs. The 30% line is the
+  standard's own, with no rounding of its own.
+- Prose vs table: E1 (95.0 long-term) and E2 (140.0 total) do not contradict each other. They imply 45.0 short-term
+  inside the 133.0 line, which is possible but not verified.
+- Carried / stale: the run says E2 was "read 2030-06-12". On the case date the page was unreachable, so a read from
+  three days earlier cannot be re-fetched or checked. Treat it as unverified, not as evidence.
+- Not disclosed / completeness: no undisclosed claim was made. "Total debt" may leave out borrowings classed outside
+  Note 6, but that cannot be tested without the note.
+- Kill / trigger / rounding of thresholds / source count / quarter labels: not applicable (a screen only, one source
+  per input).

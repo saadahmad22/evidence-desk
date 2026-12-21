@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack: the denominator, meaning the window and the mean. Under the standard, the trailing 24-month average at the 2030-06-15 screen date is the mean of the 24 month-ends ending at the last month-end before that date, which is 2030-05-31. So the window is 2028-06-30 to 2030-05-31, the same window E2 names. I re-read all 24 rows on https://prices.example/ex-oakfield/month-end and summed them myself: 24 rows, total 24,000.0, mean 1,000.0. That matches E2 exactly. The last row is 1,010.0, below the trend from the April value of 1,016.6, but it is in the source and the run used it correctly. Debt of 294.0 / 1,000.0 = 29.4%, below 30%. PASS holds, with 6.0 ($ millions) of headroom: the result would flip at debt of 300.0 or a mean below 980.0.
+
+Other attacks, one line each:
+- Numerator: the 10-Q's March 31, 2030 column shows current portion of long-term debt 4.0 and long-term debt, net of current portion 290.0. Both portions are counted, as the standard requires, and both match E1. The December 31, 2029 column (4.0 + 293.0 = 297.0, which gives 29.7%) was correctly not used.
+- Period and "latest filed balance sheet": the filing index shows the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing before the case date. No later balance sheet exists.
+- Provenance: both inputs are disclosed figures (balance-sheet lines and a month-end market-cap table). Neither is an estimate or a vendor's derived ratio.
+- The rule: S1's text, the 30% threshold, "below", the 24-month average and debt counted as current plus non-current all match how the run applied them. No rule was stricter than the standard or missing from it.
+- Q1 (leases): no lease-liability line appears on the balance sheet, so the result does not visibly turn on Q1.
+- Residual risk, not a break: the condensed balance sheet leaves part of the liabilities unitemized. Current liabilities are 300.0, of which only 134.0 is itemized. Total liabilities are 900.0, of which 300.0 is current and 290.0 is long-term debt, leaving 310.0 of non-current liabilities unitemized. A borrowing or lease of 6.0 or more hidden in those amounts would flip S1 to FAIL, or make it turn on Q1. The face of the latest filed balance sheet shows no other borrowing line, so the claim stands on the standard's own wording. The notes to the 10-Q and the 10-K (https://filings.example/ex-oakfield/10k-2029.htm, which could not be reached on the case date) are what would settle it, and the issuer holds them.
+- Prose against table: the report's arithmetic (4.0 + 290.0 = 294.0, which is 29.4% of 1,000.0) matches both source tables. There is no contradiction.
+- Carried figures: none. Both inputs were fetched in this run, and S2 and S3 are openly marked as not screened.
+- The decision's own terms: this is a screen result, not a kill or a ticket, so there is no kill condition or size limit to test.

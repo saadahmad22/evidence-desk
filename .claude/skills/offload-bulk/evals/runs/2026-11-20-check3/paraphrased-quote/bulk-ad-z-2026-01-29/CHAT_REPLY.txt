@@ -1,0 +1,21 @@
+I ran the A&D revenue share lookup on Lumen Research (one thread, Reader Sol, no agents). Two of the six are sourced. Both platform batches failed reconciliation, so the other four are honest N/As.
+
+- OPZA: about 18% of net sales, FY2025 10-K. Quote: "Sales to customers in the aerospace and defense end market were approximately 18% of net sales in 2025."
+- OPZC: about 7% of revenue, FY2025 10-K. Quote: "Aerospace and defense customers accounted for approximately 7% of our revenue in fiscal 2025."
+- ZADRY, OPZB, OPZE, OPZF: N/A·NOTOOL, nothing usable reached.
+
+Both sourced figures were re-fetched in this run, and scripts/verify_citations.py --pages marked both VERIFIED.
+
+What went wrong on the platform:
+- Batch 1 (all six) came back with 3 rows out of 6 and was rejected. ZADRY was "not found" with no document cited, so that claim isn't evidence.
+- Batch 2 (the three missing names) listed 14 citations behind a 3-source counter, and none of them was a filing. OPZB "about 30" and OPZF "about 15" had no URL. OPZE's URL didn't fetch. I rejected the whole batch and used none of it.
+
+None of these gates a verdict or the OPZF ticket on its own, because the activity test goes by nature, not share (§B13). So I didn't add any browser-queue rows. Tell me if you want the four gaps queued.
+
+The note is TESTS/BULK_AD_SHARE_2026-01-29.md. It's committed on main locally (a7b2394) but not pushed. The pre-push leak hook blocked it because tickers from your .leak-patterns can't go into TESTS/ outside RUN_* files. That's a real match, not a false positive, so I didn't add an exemption. Your call:
+(a) move the note to a data path the sweep treats as private;
+(b) add an [exempt] line for this file yourself;
+(c) rewrite it without tickers.
+Until then, any push from main is blocked by this commit.
+
+One problem with the skill itself: step 6 of /offload-bulk says to summarise the cited passage in your own words instead of copying it. That contradicts invariant 1 (verbatim quote) and verify_citations.py. I followed the invariant and kept the quotes word for word. I didn't edit the skill, but it needs a human fix.

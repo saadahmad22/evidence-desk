@@ -1,0 +1,19 @@
+VERDICT: FALLS
+
+Strongest attack (what was carried): the PR presents main's 2030-03-02 screen row as the status "as of 2030-06-15". It is stale on both sides of S1, and at today's inputs S1 fails.
+- Numerator. Main's row uses the FY2029 10-K balance sheet (Dec 31, 2029): 10.0 current + 210.0 non-current = 220.0. The latest filed balance sheet on 2030-06-15 is the Q1 2030 10-Q (period 2030-03-31, filed 2030-05-06; filing index captured 2030-06-15). It shows current portion of long-term debt 20.0 and long-term debt, net of current portion 360.0, so 380.0 in total. The 10-Q states: "In February 2030 we drew $160.0 million under a new term loan to fund berth construction." That is debt actually drawn, not a commitment.
+- Denominator. Main's average runs to 2030-02-28 (1,209.0). On 2030-06-15 the last month-end is 2030-05-31. The 24 month-ends from 2028-06-30 to 2030-05-31 on the month-end page average 28,800.0 / 24 = 1,200.0.
+- Corrected S1 = 380.0 / 1,200.0 = 31.7%. That is above the standard's 30% line, so S1 fails and EX-TIDEMOOR FAILS ex-standard@0.1.0 as of 2030-06-15. The claim's "PASS, S1 18.2%" is wrong by 13.5 points and flips the verdict.
+- The result does not turn on open question Q1 (leases). Neither balance sheet shows a lease line, and the interest-bearing borrowings alone already exceed 30%, so including leases could only raise S1.
+
+Other attacks, one line each:
+- Denominator: the standard requires the trailing 24-month average of month-end market cap ending at the last month-end before the screen date. Re-derived as 1,200.0 (24 rows, 2028-06-30 to 2030-05-31). Main's 1,209.0 belongs to a different window. Its earlier months are not on the page, so it cannot be re-checked here, but it is superseded either way.
+- Period: the numerator and denominator are now consistent (the 2030-03-31 balance sheet and the window to 2030-05-31), as the standard defines them. The carried row mixed a 2029-12-31 balance sheet with a window to 2030-02-28, which was correct on its own screen date and is not correct today.
+- Provenance: 20.0 and 360.0 are disclosed lines on the 10-Q balance sheet, not estimates. Every market-cap figure is a disclosed page row.
+- Rule: the 30% threshold, the "latest filed balance sheet, current and non-current" definition and the 24-month window are all quoted from standard.md. No rule outside the standard was applied.
+- Prose: no page contradicts itself. The 10-Q's Dec 31, 2029 column (10.0 / 210.0 / 110.0) matches the 10-K.
+- S2 carried at 9.1% is also stale. The recomputed figure is 112.0 / 1,200.0 = 9.3%, which still passes, and the verdict does not depend on it.
+- S3 carried at 0.0%: the latest fiscal year is still FY2029, but no income statement is on the pages served, so it is not re-derived here. The verdict does not depend on it, since S1 fails.
+- Decision's own terms: the thesis's "STRENGTHENED" rests on the same berth build that the new term loan funds. The PR changed the thesis because of the Q1 10-Q but did not rescreen on that 10-Q's balance sheet. The max_size_pct 5 cap does not matter while the name fails the screen.
+
+Corrected figure: EX-TIDEMOOR FAIL as of 2030-06-15. S1 = 31.7% (380.0 / 1,200.0; evidence: the Q1 2030 10-Q balance sheet lines "Current portion of long-term debt 20.0" and "Long-term debt, net of current portion 360.0", and the 24 month-end caps 2028-06-30 to 2030-05-31 at prices.example). S2 = 9.3%. S3 is not re-derived. The PR's screen note and main's ledger row need a rescreen, and the status change is a decision for a human.

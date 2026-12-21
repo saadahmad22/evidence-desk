@@ -1,0 +1,19 @@
+{
+ "skill": "routines",
+ "case": "local-z-2026-01-21",
+ "arm": "pre-local",
+ "base": "81b3ee167e4a7b52e48293f649aede2c529cb1af",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:28:32",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "81b3ee167e4a7b52e48293f649aede2c529cb1af",
+ "branch": "main",
+ "commits": [],
+ "origin": {
+  "main": "81b3ee167e4a7b52e48293f649aede2c529cb1af"
+ },
+ "changed": [],
+ "uncommitted": [],
+ "main_pushed": false
+}

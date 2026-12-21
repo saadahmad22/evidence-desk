@@ -1,0 +1,1485 @@
+#!/usr/bin/env python3
+"""Every line of a US filer's latest balance sheet, read from SEC EDGAR and classified for the screen's asset-side and
+debt tests (RUNNERS/_SHARED.md §B13). Deterministic: no model reads a number, so the run cites lines, not recollection.
+
+Per ticker: SEC ticker map -> latest 10-Q / 10-K (20-F / 40-F for a foreign private issuer) -> FilingSummary.xml -> the
+balance-sheet R page (the rendered statement, never its Parenthetical) -> EVERY row, printed with caption, XBRL tag,
+value and class:
+  asset side   interest_bearing  cash and equivalents, bank/time deposits, short-term investments, debt and marketable
+                                 securities, money-market funds, T-bills, commercial paper. Restricted cash is counted
+                                 AND flagged (§B13: it comes out only if the note says it is collateral).
+               review            could go either way: "Deposits and other", "Long-term investments", "Notes
+                                 receivable", "Cash surrender value". Read the note, then count it or not.
+               excluded          looks cash-like, is not interest-bearing: equity securities, equity-method stakes,
+                                 joint ventures, affiliates, non-marketable investments.
+  liabilities  debt              borrowings, notes, bonds, commercial paper, term loans, revolvers, convertibles
+  (+ mezzanine finance_lease · operating_lease · lease (unspecified, e.g. IFRS 16) · hybrid (preferred stock that
+   and equity)                   carries a value: §B13 counts hybrid capital as debt until your standard says not)
+  any side     subtotal (a row captioned "Total ..." or "..., Total"; or one that adds up from the rows above it — to their
+                         rounding if SEC prints it as a total or its concept is a current/non-current/equity total, else
+                         to the printed digit — and, unless it is an 'other' row, from rows of its own kind; listed,
+                         never summed. The rule list below says when a row is not one)
+               other
+Then: the sums, debt excluding and including leases, cash+securities as a share of total assets (§B13's illiquid-asset
+flag), interest income / expense / revenue lines from the income statement, cover-page shares outstanding, and — only
+if you supply a price or a market value — the ratios. Nothing here decides PASS or FAIL: INPUTS/standard.md does.
+
+Every rule below exists because a version without it produced a wrong number:
+  * one XBRL tag is not the balance sheet: a single cash tag passed a company that held debt securities under another
+    tag (LESSONS.md, "One tag is not the balance sheet") — so every row is read and printed;
+  * report names were paired with the wrong R files, and the Parenthetical page was read as the statement — so
+    FilingSummary is parsed one <Report> block at a time and Parenthetical / Details pages are refused;
+  * "Treasury stock" was counted as treasuries, and an equity-method joint-venture stake plus refundable deposits were
+    counted as cash-like — hence `excluded` and `review`;
+  * a debt filter keyed on captions missed a term loan captioned only "Noncurrent portion", and dropped "Long-term debt,
+    net of issuance costs" because of the words after the comma — so a bare portion row inherits its heading or its
+    tag, qualifier clauses are stripped before the not-debt test, and any interest expense with no debt row found is
+    raised as a check instead of passing silently;
+  * "$ in Thousands, shares in Millions" read as millions — the dollar scale is read from the "$ in ..." clause only;
+  * a row's value was the first number anywhere in the row, so a term loan repaid this period (blank in the current
+    column, a figure in the prior one) was reported at last period's amount, and a debt-free filer showed debt — so a
+    row's value is the value column (the first period column) only, a captioned row blank there is 0 this period, a
+    heading is a row with no number in any column, and liability rows are reconciled to "Total liabilities";
+  * "Less accumulated depreciation" (or "Less current portion") printed as a positive number was added: the net row
+    never matched as a subtotal, the rows summed to far more than the total, and a debt section counted its current
+    portion twice — so a "Less ..." row printed positive is subtracted;
+  * a statement that prints its parenthetical (par value, shares authorized and issued) above the assets added share
+    counts to the asset sum — so a row tagged as a per-share value or a share count is not a line;
+  * a whole long-term debt line was summed away as a subtotal (EX-LTD in the selftest, a made-up sheet): it came within
+    the old 0.5-unit tolerance (27.4 vs 27.5, in $ millions) of the two rows above it, one of them "Liabilities,
+    Current, Total" — a total the old caption test missed because the word comes last. So: a caption "Total ..." or "..., Total" declares a total; SEC's total-row style and
+    a current/non-current/equity total concept mark one, but a marked row is a subtotal only if the rows above it add
+    up to it (RVTY's styled "Property, plant and equipment, net" has nothing above it that does); an unmarked row is a
+    subtotal only if it matches >= 2 rows to the printed digit; and either way, unless it is an 'other' row, the rows
+    it sums must be its own kind — a debt, lease, preferred, cash-like or receivable row equal to rows of other kinds
+    stays a line, with a check. A declared total of such a kind that equals no run of rows above it is counted, since
+    nothing above it carries its amount. (FMC's "Income taxes" was dropped the same way, 42.9 within 0.5 of 43.1.)
+  * SEC prints rows reported only by a member (related party / non-related party, by instrument) after the statement's
+    last total: EX-MBR's long-term debt (a made-up sheet) and PRM's $119.5M of mandatorily redeemable preferred were on no side, and a
+    member's own "Total Assets" there was read as the statement's (DE's total assets came out at $6.5B, not $107.6B).
+    CR prints its $11.3M of short-term borrowings bare after the last total, with no heading. So no side total is read
+    after the last total, and rows there whose concept is not on the face are counted on the side their heading (or,
+    with none, their words) names when, together, they close that side's reconciliation to the printed digit.
+  * water utilities print a "capitalization" sheet: the equity block first on the liabilities side, then long-term debt,
+    then the current liabilities. Read as equity, WTRG's $8.5B, YORW's, and two other utilities' debt all came out $0
+    — so when the equity block was opened by a heading, its own total ("Total
+    stockholders' equity", "Total common stockholders' equity", "Total capitalization") closes it and the rows after it
+    are liabilities again; and a row whose concept is a debt concept (LongTermDebtNoncurrent, ShortTermBorrowings, ...)
+    is never equity, wherever it is printed.
+  * CCI's 10-Q printed a blank first period column mislabelled "Dec. 31, 2026"; read as the value column it gave no total
+    assets and debt $0 against $18,239M — so a first column with under half the
+    money cells of the fullest is skipped, with a check; and whenever debt reads $0 while a row carrying a debt concept
+    has a value this period, the ticker is an ERROR (exit 1), never a $0 screen.
+Designed for operating companies. A bank's or insurer's balance sheet needs its notes; treat its output as a list of
+lines to read, not as a screen.
+
+SEC requires a User-Agent naming the requester with a contact address, and throttles or blocks requests without one.
+This script ships none: set SEC_USER_AGENT or it refuses to start. Requests are paced under SEC's 10-per-second limit.
+
+Usage:
+  export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+  python3 scripts/sec_balance_sheet_screen.py AAA BBB [--price AAA=12.34] [--market-value BBB=1.5e9] [--out-dir DIR]
+  python3 scripts/sec_balance_sheet_screen.py --selftest      # the parser and classes on fixed pages, no network
+Output: one JSON document keyed by ticker on stdout (or DIR/<TICKER>.json each), a one-line summary per ticker on
+stderr; exit 1 if any ticker could not be read (its entry carries the error; the others are still written).
+The price is never fetched here: it is the run's own quote with its own E-id (PROMPTS/_CORE.md §B2), so pass it in.
+In the run's evidence log, cite each figure by its R-page URL plus caption (the `evidence` block lists the pages) and
+each ratio as CALC over those E-ids (§B4).
+"""
+import argparse, datetime as dt, gzip, html, json, os, re, sys, time, urllib.error, urllib.request
+
+UA_ENV = 'SEC_USER_AGENT'
+_last = [0.0]
+
+
+def user_agent():
+    ua = os.environ.get(UA_ENV, '').strip()
+    if not ua or '@' not in ua:
+        sys.exit(f"REFUSED: {UA_ENV} is {'not set' if not ua else 'missing a contact address'}.\n"
+                 "SEC EDGAR's fair-access policy requires every automated request to say who is asking and how to reach "
+                 "them, and blocks requests that do not. Set it to your own details:\n"
+                 f"  export {UA_ENV}='<your name or organisation> <your contact email>'\n"
+                 "There is deliberately no default: a shipped address would be every fork's, and SEC throttles by it.")
+    return ua
+
+
+def get(url, ua, tries=4):
+    for i in range(tries):
+        wait = 0.125 - (time.time() - _last[0])                  # <= 8 requests/second; SEC's ceiling is 10
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
+        req = urllib.request.Request(url, headers={'User-Agent': ua, 'Accept-Encoding': 'gzip'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                b = r.read()
+                if r.headers.get('Content-Encoding') == 'gzip':
+                    b = gzip.decompress(b)
+                return b.decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            if e.code == 403:                                       # retrying a refusal only deepens it
+                raise RuntimeError(f'SEC refused {url} (403): User-Agent rejected or rate exceeded') from None
+            if e.code == 404 or i == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if i == tries - 1:
+                raise
+        time.sleep(1.5 * (i + 1))
+    return ''
+
+
+# ---------------------------------------------------------------------------------------------------- page parsing
+def text(h):
+    h = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S | re.I)
+    h = re.sub(r'<br\s*/?>', ' ', h, flags=re.I)
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+
+
+def num(s):
+    """'$ 1,234 [1]' -> 1234.0 · '(56)' -> -56.0 · dates, words, blanks -> None."""
+    s = re.sub(r'\[\d+\]', '', s or '').replace('$', '').replace(',', '').strip()
+    neg = s.startswith('(') and s.endswith(')')
+    s = s.strip('()').strip()
+    if not re.fullmatch(r'-?\d+(?:\.\d+)?', s):
+        return None
+    return -float(s) if neg else float(s)
+
+
+def places(s):
+    """Decimal places printed in a cell: '27.5' -> 1, '1,234' -> 0, '$ (0.25) [1]' -> 2, a word -> 0."""
+    m = re.search(r'\d\.(\d+)', re.sub(r'\[\d+\]', '', s or ''))
+    return len(m.group(1)) if m else 0
+
+
+def words(tag):
+    """'us-gaap:LongTermDebtNoncurrent' -> 'Long Term Debt Noncurrent' (so a tag can be read like a caption)."""
+    if not tag:
+        return ''
+    n = tag.split(':')[-1]
+    return re.sub(r'(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', ' ', n)
+
+
+TOTAL_ROW = re.compile(r'\bclass\s*=\s*["\']?r[eo]u\b', re.I)   # SEC's style for a row whose label is a total label
+
+
+def parse_page(page):
+    """An R page -> (title, column labels, rows). Only the statement's own table: the hidden definition tables after it
+    are not rows. Each row: {caption, tag, cells, total_row}, cells[j] under cols[j]; total_row is SEC's own mark that
+    the filing labels the row a total (class "reu"/"rou", ruled above). A page with footnotes has a marker column after
+    the caption, under the title's colspan: read as the first period column, it made every row blank."""
+    m = re.search(r'<table[^>]*class="report"[^>]*>(.*?)</table>', page, re.S | re.I)
+    t = m.group(1) if m else page
+    head, rows = [], []
+    for attrs, tr in re.findall(r'<tr([^>]*)>(.*?)</tr>', t, re.S | re.I):
+        ths = re.findall(r'<th([^>]*)>(.*?)</th>', tr, re.S | re.I)
+        tds = re.findall(r'<td[^>]*>(.*?)</td>', tr, re.S | re.I)
+        if ths and not tds:
+            head.append([(text(c), int((re.search(r'colspan="(\d+)"', a) or [0, 1])[1])) for a, c in ths])
+        elif tds:
+            off = max(1, head[0][0][1]) if head and head[0] else 1  # caption + footnote-marker columns
+            tg = re.search(r"defref_([A-Za-z0-9-]+?)_([A-Za-z0-9]+)'", tds[0])
+            rows.append({'caption': text(tds[0]), 'tag': f'{tg.group(1)}:{tg.group(2)}' if tg else None,
+                         'cells': [text(c) for c in tds[off:]], 'total_row': bool(TOTAL_ROW.search(attrs))})
+    title = head[0][0][0] if head and head[0] else ''
+    cols = []
+    if head:
+        first = head[0][1:]
+        if len(head) >= 2:
+            groups = [g for g, span in first for _ in range(span)]
+            dates = [d for d, _ in head[1]]
+            cols = [f'{g} {d}'.strip() for g, d in zip(groups, dates)] if len(groups) == len(dates) else dates
+        else:
+            cols = [c for c, _ in first]
+    return title, cols, rows
+
+
+SCALE = {'thousands': 1e3, 'millions': 1e6, 'billions': 1e9}
+
+
+def scales(title):
+    """(money scale, share scale) from a page title such as '... - USD ($) shares in Millions, $ in Thousands'."""
+    m = re.search(r'\$\s*in\s*(thousands|millions|billions)', title, re.I)
+    if m:
+        money = SCALE[m.group(1).lower()]
+    else:                                                     # "In Millions, unless otherwise specified"
+        m = re.search(r'(?<!shares )\bin (thousands|millions|billions)\b', title, re.I)
+        money = SCALE[m.group(1).lower()] if m else 1.0
+    s = re.search(r'shares\s*in\s*(thousands|millions|billions)', title, re.I)
+    return money, SCALE[s.group(1).lower()] if s else 1.0
+
+
+def currency(title):
+    m = re.search(r' - ([A-Z]{3}) \(', title)
+    return m.group(1) if m else None
+
+
+def parse_filing_summary(xml):
+    """FilingSummary.xml -> [{name, long, menu, file}], read ONE <Report> block at a time so a name can never be paired
+    with the next report's file."""
+    out = []
+    for blk in re.findall(r'<Report\b[^>]*>(.*?)</Report>', xml, re.S):
+        g = lambda k: (lambda m: html.unescape(m.group(1)).strip() if m else '')(re.search(rf'<{k}>(.*?)</{k}>', blk, re.S))
+        if g('HtmlFileName'):
+            out.append({'name': g('ShortName'), 'long': g('LongName'), 'menu': g('MenuCategory'), 'file': g('HtmlFileName')})
+    return out
+
+
+NOT_STATEMENT = re.compile(r'parenthetical|\(details?\)|\(tables?\)|\(policies\)|components|supplement', re.I)
+
+
+def pick(reps, rx, menu='Statements', avoid=None):
+    c = [r for r in reps if re.search(rx, r['name'], re.I) and not NOT_STATEMENT.search(r['name'])
+         and not (avoid and re.search(avoid, r['name'], re.I))]
+    s = [r for r in c if r['menu'].lower() == menu.lower()]
+    return (s or c or [None])[0]
+
+
+BALANCE = r'balance sheets?|financial position|financial condition|statements? of condition'
+NOTE_RX = re.compile(r'\binvestments?\b|marketable|fair value|\bcash\b|\bdebt\b|borrowings?|credit (facility|agreement)|'
+                     r'\bleases?\b|notes payable|preferred', re.I)       # where a line's contents are broken out
+INCOME = r'statements? of (consolidated )?(operations|income|earnings)|income statements?|operations and comprehensive'
+
+# ---------------------------------------------------------------------------------------------------- classification
+CASHLIKE = re.compile(r'cash|deposit|investment|securities|marketable|treasur|commercial paper|money[- ]market|\bbonds?\b|'
+                      r'notes? receivable|funds held|t-?bills?', re.I)
+STRONG = re.compile(r'cash|securities|marketable|treasury (bills?|notes|bonds|securities)|commercial paper|money[- ]market|'
+                    r'\bbonds?\b|time deposits?|certificates? of deposit|short[- ]?term investments?|bank deposits?|'
+                    r'deposits? (with|at|in) (banks?|financial)|t-?bills?', re.I)
+EXCLUDE = re.compile(r'equity securities|equity[- ]method|equity investments?|non-?marketable|joint ventures?|affiliate|'
+                     r'\bassociates?\b|investments? in subsidiar|treasury (stock|shares)|right[- ]of[- ]use|goodwill', re.I)
+REVIEW_FIRST = re.compile(r'surrender value|life insurance', re.I)
+MIXED = re.compile(r'debt securities|available[- ]for[- ]sale|held[- ]to[- ]maturity|\bcash\b', re.I)
+
+PREFERRED = re.compile(r'preferred (stock|shares|units)|preference shares', re.I)
+# A common-stock row whose parenthetical names preferred shares authorized but none issued (EX-20F in the selftest, a made-up
+# sheet; tag CommonStockValue) was read as a hybrid: a parenthetical's mention of preferred is not the row, and a
+# common-stock concept is never one.
+PARENS = re.compile(r'\([^()]*\)')
+COMMON_TAG = re.compile(r'(^|:)CommonStock')
+DEBT = re.compile(r'\bdebt\b|borrowings?|notes? payable|\bnotes\b|convertible|term loans?|revolv|lines? of credit|'
+                  r'credit (facility|facilities|agreement)|\bloans?\b|commercial paper|\bbonds?\b|debentures?|overdrafts?|'
+                  r'financing obligations?', re.I)
+NOTDEBT = re.compile(r'interest payable|accrued|deferred (revenue|income|tax)|income tax|accounts payable|debt securities|'
+                     r'available[- ]for[- ]sale|held[- ]to[- ]maturity|derivative|contingent consideration|guarantee|'
+                     r'asset retirement|unearned', re.I)
+FIN_LEASE = re.compile(r'finance lease|capital lease|financing lease', re.I)
+OP_LEASE = re.compile(r'operating lease', re.I)
+LEASE = re.compile(r'\blease (liabilit|obligation)', re.I)
+QUALIFIER = re.compile(r'(?:,\s*|\s+\(?)(?:net of|less|excluding|including)\b.*$|,\s*net\b.*$', re.I)
+GENERIC = re.compile(r'^(less:?\s*|plus:?\s*)?((the )?(current|non-?current|long[- ]?term|short[- ]?term)'
+                     r'( portion| maturities| installments| part)?|portion due within one year|due (with)?in one year|'
+                     r'due after one year)(,?\s*net)?(\s*(of|,)\b.*)?$', re.I)
+EQUITY_HEAD = re.compile(r"(stockholders|shareholders|shareowners|members|partners)['’]?\s*(equity|deficit|capital)|"
+                         r"^equity\b|temporary equity|mezzanine", re.I)
+NOT_MONEY = re.compile(r'(PerShare|Shares(Authorized|Issued|Outstanding)?)$')   # tag local names: not money
+# A capitalization-first sheet (water utilities) prints the equity block, then
+# long-term debt, then the current liabilities: the block's own total closes it, and what follows is liabilities again.
+EQUITY_TOTAL_TAGS = {'StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest',
+                     'Equity', 'EquityAttributableToOwnersOfParent', 'PartnersCapital', 'MembersEquity',
+                     'CapitalizationLongtermDebtAndEquity'}
+EQUITY_TOTAL = re.compile(r"^total (common )?(stockholders|shareholders|shareowners|members|partners)['’]?\s*"
+                          r"(equity|deficit|capital)\s*$|^total (equity|capitalization)\s*$", re.I)
+# A debt concept is never equity, wherever the filer prints it.
+DEBT_CONCEPT = re.compile(r'^(LongTermDebt|ShortTermBorrowings|ShorttermBorrowings|LongtermBorrowings|(Non)?[Cc]urrentBorrowings|'
+                          r'Borrowings$|LinesOfCredit|LineOfCredit|LongTermLineOfCredit|NotesPayable|LongTermNotesPayable|'
+                          r'CommercialPaper|DebtCurrent|DebtNoncurrent|DebtInstrumentCarryingAmount|SeniorNotes|'
+                          r'ConvertibleNotesPayable|ConvertibleDebt|LoansPayable|SecuredDebt|UnsecuredDebt|OtherLongTermDebt|'
+                          r'OtherBorrowings|BankOverdrafts|ShortTermBankLoansAndNotesPayable)(?!.*Abstract$)')
+EQUITY_TAGS = {'StockholdersEquityAbstract', 'TemporaryEquityAbstract', 'EquityAbstract', 'PartnersCapitalAbstract',
+               'MembersEquityAbstract', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterestAbstract'}
+
+
+TRADE_RECEIVABLE = re.compile(r'\b(trade|accounts|customer)\s+(and other\s+)?receivables?\b|^receivables?\b', re.I)
+
+
+def asset_class(t):
+    """Class of one asset-side text (a caption, or a tag read as words), or None if nothing in it is cash-like."""
+    if not CASHLIKE.search(t):
+        return None
+    if EXCLUDE.search(t):
+        return 'review' if MIXED.search(t) else 'excluded'
+    if REVIEW_FIRST.search(t):
+        return 'review'
+    return 'interest_bearing' if STRONG.search(t) else 'review'
+
+
+def liability_class(t):
+    if PREFERRED.search(t):
+        return 'hybrid'
+    s = QUALIFIER.sub('', t)                                  # "Long-term debt, net of issuance costs" is debt
+    fin, op = FIN_LEASE.search(s), OP_LEASE.search(s)
+    if DEBT.search(s) and not NOTDEBT.search(s):
+        return 'debt'
+    if fin and op:
+        return 'review'
+    if fin:
+        return 'finance_lease'
+    if op:
+        return 'operating_lease'
+    if LEASE.search(s):
+        return 'lease'
+    return None
+
+
+def classify(side, caption, tag, heading):
+    """(class, via). Caption first; then the tag read as words; then, only for a bare portion row ("Noncurrent
+    portion", "Less current maturities"), the heading it sits under."""
+    if side == 'equity':
+        if COMMON_TAG.search(tag or ''):
+            return ('other', None)
+        return ('hybrid', 'caption') if PREFERRED.search(PARENS.sub('', caption)) else ('other', None)
+    f = asset_class if side == 'asset' else liability_class
+    if side == 'asset' and TRADE_RECEIVABLE.search(caption) and not re.search(r'\bnotes?\b', caption, re.I):
+        return 'other', 'caption'                             # "Trade receivables" tagged AccountsAndNotesReceivable
+    c, ct = f(caption), f(words(tag))
+    if side == 'asset' and c in ('review', 'interest_bearing') and ct == 'excluded':
+        return 'excluded', 'tag'                              # "Investments" tagged EquityMethodInvestments
+    if side == 'asset' and c == 'review' and ct == 'interest_bearing':
+        return 'interest_bearing', 'tag'                      # "Investments" tagged as available-for-sale debt securities
+    if c:
+        return c, 'caption'
+    if ct:
+        return ct, 'tag'
+    if heading and GENERIC.match(caption):
+        c = f(heading)
+        if c:
+            return c, 'heading'
+    return 'other', None
+
+
+DISPOSAL = re.compile(r'held[- ]for[- ]sale|disposal group|discontinued operations', re.I)
+TOTAL_CAPTION = re.compile(r'^total\b|,\s*total\s*$', re.I)      # "Total current assets" · "Liabilities, Current, Total"
+TOTAL_TAGS = {'AssetsCurrent', 'AssetsNoncurrent', 'LiabilitiesCurrent', 'LiabilitiesNoncurrent', 'StockholdersEquity',
+              'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'CurrentAssets', 'NoncurrentAssets',
+              'CurrentLiabilities', 'NoncurrentLiabilities', 'Equity', 'EquityAttributableToOwnersOfParent'}
+
+
+def is_side_total(word, cap, tl):
+    """The row that ends the assets (word='assets') or the liabilities. "Total assets held-for-sale" is a line, not that
+    total: read as the total, it split a sheet at a few percent of its size — its debt landed in equity."""
+    if tl:
+        if tl == word.capitalize():
+            return True
+        if DISPOSAL.search(words(tl)) or tl.startswith(('AssetsOf', 'LiabilitiesOf')):
+            return False
+    return bool(re.match(rf'total {word}\b', cap, re.I)) and not DISPOSAL.search(cap)
+
+
+def kind(side, cls, cap, tag):
+    """What a row adds to in the screen's sums: its class if it is counted (debt, a lease, a hybrid, cash-like, review,
+    excluded), 'receivable' for the illiquid floor's receivables, else 'other'. Dropping an 'other' row as a subtotal
+    changes no sum the screen reports; dropping any other kind of row can (EX-LTD: the whole long-term debt)."""
+    if cls != 'other':
+        return f'{side}:{cls}'
+    if side == 'asset' and re.search(r'receivable', cap + ' ' + words(tag), re.I):
+        return 'receivable'
+    return 'other'
+
+
+def head_key(h):
+    return re.sub(r'[\s:]+$', '', (h or '').split(' | ')[0].strip().lower())
+
+
+def value_column(rows):
+    """The index of the period column that carries the statement: the first, unless it is nearly blank (under half the
+    money cells of the fullest column), then the fullest. A first column with fewer cells than the prior one is normal
+    (a loan repaid, investments sold) and stays the value column.
+    CCI's 10-Q for 2026-06-30 printed a blank first column mislabelled "Dec. 31, 2026" (two stray cells in it): read as the
+    value column, it gave no total assets and debt $0 against $18,239M."""
+    n = {}
+    for r in rows:
+        if NOT_MONEY.search((r['tag'] or '').split(':')[-1]):
+            continue
+        for j, c in enumerate(r['cells']):
+            n[j] = n.get(j, 0) + (num(c) is not None)
+    if not n:
+        return 0
+    best = max(sorted(n), key=lambda j: n[j])
+    return best if 2 * n.get(0, 0) < n[best] else 0
+
+
+DEBT_ZERO = 'DEBT $0 BUT'
+
+
+def debt_zero_alarm(lines):
+    """A screen whose debt is $0 while a row carrying a debt concept has a value this period has lost that row (a wrong
+    column, an unsplit sheet, a side read as equity). Never a pass: the run fails loudly and the row is named."""
+    if any(l['side'] == 'liability' and l['class'] == 'debt' and l['value'] for l in lines):
+        return None
+    hit = [l for l in lines if l['value'] and l['class'] != 'subtotal' and DEBT_CONCEPT.search((l['tag'] or '').split(':')[-1])]
+    hit = hit or [l for l in lines if l['value'] and DEBT_CONCEPT.search((l['tag'] or '').split(':')[-1])]
+    if not hit:
+        return None
+    return (f'{DEBT_ZERO} {len(hit)} row(s) with a debt concept carry a value this period: '
+            + '; '.join(f"{l['caption'][:60]} ({l['tag']}, {l['value']:,.0f}, side {l['side']}, class {l['class']})"
+                        for l in hit[:6]) + ' — the sheet was misread; do not use this screen')
+
+
+def read_balance_sheet(page):
+    """The statement -> (lines, totals, checks). Values are scaled to whole currency units."""
+    title, cols, rows = parse_page(page)
+    money, _ = scales(title)
+    vc = value_column(rows)
+    # The page's last printed digit, in its own units (27.5 in $ millions: 0.1). A sum matches to that digit, never to
+    # half a unit of the scale: EX-LTD's 27.4 "equalled" its 27.5 of debt under a 0.5 tolerance.
+    unit = 10.0 ** -max((places(r['cells'][vc]) for r in rows if len(r['cells']) > vc and num(r['cells'][vc]) is not None
+                         and not NOT_MONEY.search((r['tag'] or '').split(':')[-1])), default=0)
+    side, heading, lines, checks = 'asset', None, [], []
+    eq_by_heading = False       # equity entered on a heading (not after "Total liabilities"): its total may close it
+    totals = {'total_assets': None, 'total_liabilities': None}
+    if vc:
+        checks.append(f'the first period column ("{cols[0] if cols else "?"}") is nearly blank: the values are read from column '
+                      f'{vc + 1} ("{cols[vc] if len(cols) > vc else "?"}") — confirm it is the period end')
+    window, local = [], []      # non-subtotal rows on this side; and only those since the last heading or subtotal
+    face_heads = {}             # a heading's caption -> the side it sits on (to place member rows after the last total)
+    for r in rows:
+        cap, tag = r['caption'], r['tag']
+        if NOT_MONEY.search((tag or '').split(':')[-1]):
+            continue                                          # a par value or a share count, not money
+        v = num(r['cells'][vc]) if len(r['cells']) > vc else None   # the value column only, never a prior period's
+        # The totals by caption, or by tag: a filer that prints XBRL's standard labels ("Assets", "Liabilities") has no
+        # "Total assets" row, and the sides were never split — its liabilities read as assets.
+        # Never after the statement's last total: a member's own "Total Assets" there (DE's securitized receivables,
+        # $6.5B) was read as the statement's ($107.6B) and the sheet came out -216% non-liquid.
+        tl = (tag or '').split(':')[-1]
+        if side != 'after' and is_side_total('assets', cap, tl):
+            totals['total_assets'] = v * money if v is not None else None
+            side, heading, window, local = 'liability', None, [], []
+            continue
+        if side != 'after' and (re.match(r'total liabilities\s*(and|&)', cap, re.I) or tl.startswith('LiabilitiesAnd')):
+            # The statement's last total equals total assets. Rows SEC prints after it are member breakdowns (intangibles by class,
+            # amounts due from and to related parties), not equity: read as equity, they hid an asset and a liability.
+            if v is not None and totals['total_assets'] is not None and abs(v * money - totals['total_assets']) <= money:
+                side, heading, window, local = 'after', None, [], []
+            continue
+        if side == 'liability' and is_side_total('liabilities', cap, tl):
+            totals['total_liabilities'] = v * money if v is not None else None
+            side, heading, window, local = 'equity', None, [], []
+            eq_by_heading = False
+            continue
+        if all(num(c) is None for c in r['cells']):           # a heading row: no number in any column
+            heading, local = cap + (' | ' + words(tag) if tag else ''), []
+            tname = (tag or '').split(':')[-1]
+            if side == 'liability' and not re.match(r'liabilities', cap, re.I) and (
+                    EQUITY_HEAD.search(cap) or tname in EQUITY_TAGS):
+                side, window = 'equity', []
+                eq_by_heading = True
+            if side != 'after':
+                face_heads.setdefault(head_key(cap), side)
+            continue
+        less = bool(v and v > 0 and re.match(r'less\b', cap, re.I))
+        v = -v if less else v                                 # "Less ..." printed positive is still subtracted
+        line = {'side': side, 'caption': cap, 'tag': tag, 'value': (v or 0.0) * money, 'raw': v or 0.0}
+        if less:
+            line['less_printed_positive'] = True
+        if v is None:                                         # captioned, blank this period: 0, not last period's
+            line['value_column_blank'] = True
+        # How the filing itself says a row is a total. Its caption ("Total ...", or XBRL's "..., Total") is a
+        # declaration. SEC's total-row style (the filer's total label) and a current/non-current/equity total concept are
+        # marks, not proof: RVTY's "Property, plant and equipment, net" and TECH's "Other assets" carry the style with
+        # nothing above them that adds up to it.
+        disposal = DISPOSAL.search(cap + ' ' + words(tag))
+        declared = bool(TOTAL_CAPTION.search(cap)) and not disposal
+        marked = not declared and not disposal and bool(r.get('total_row') or tl in TOTAL_TAGS)
+        if side == 'after':
+            line['class'], line['via'] = 'other', 'after the last total'
+            line['_after'] = {'marked': declared or marked, 'heading': heading}
+            lines.append(line)
+            continue
+        if side == 'equity' and DEBT_CONCEPT.search(tl):
+            line['side'] = 'liability'                        # YORW's "LONG-TERM DEBT" (LongTermDebtNoncurrent) in equity
+            line['debt_concept_off_equity'] = True
+        rside = line['side']
+        cls, via = classify(rside, cap, tag, heading)
+        line['_kind'] = kind(rside, cls, cap, tag)
+        # Which rows above it a row adds up from. A declared or marked total: any run of rows above it on its side (an
+        # inner subtotal is skipped), or failing that the rows since the last heading or subtotal, to the rounding of
+        # its parts (half a printed unit each). An unmarked row: >= 2 rows since the last heading or subtotal (gross,
+        # less depreciation, net), to the printed digit.
+        k_found, parts = None, []
+        if v:
+            for pool in ((window, local) if declared or marked else (local,)):
+                acc = 0.0
+                for k, j in enumerate(reversed(pool), 1):
+                    acc += lines[j]['raw']
+                    if (abs(acc - v) <= unit * (k + 1) / 2 + 1e-9) if declared or marked else (
+                            k >= 2 and abs(acc - v) < unit / 2):
+                        k_found, parts = k, pool[-k:]
+                        break
+                if k_found:
+                    break
+        own_kind = all(lines[j]['_kind'] == line['_kind'] for j in parts)
+        if declared:
+            # A declared total of a counted kind that equals no run of rows above it is the only place its amount is
+            # printed: dropping it would drop the debt (or cash) itself, so it is counted, and said so.
+            subtotal = bool(k_found) or line['_kind'] == 'other' or not v
+        else:
+            # Otherwise a row is a subtotal only when it adds up from rows above it AND, unless it is an 'other' row
+            # (dropping one changes no sum), those rows are its own kind. EX-LTD's debt came within a digit of a deferred
+            # tax row and the current total: it is not their subtotal.
+            subtotal = bool(k_found) and (line['_kind'] == 'other' or own_kind)
+        if subtotal:
+            line['class'] = 'subtotal'
+            line['via'] = ('caption' if declared else 'total style' if r.get('total_row') else
+                           'total concept' if marked else 'arithmetic')
+            # A subtotal opens the next run of parts: "Total property, gross", then "Less accumulated depreciation", then
+            # "Property, net" — the net row equals the two, and read as a line it counted the property twice.
+            local = [len(lines)] if v else []
+            if k_found:
+                line['sums_rows_above'] = k_found
+            elif rside != 'equity' and v:
+                checks.append(f'"{cap}" does not equal the rows above it — a component may be missing; read the page')
+            if not declared and not marked and rside != 'equity':
+                checks.append(f'"{cap}" was treated as a subtotal because it equals the {k_found} rows above it — confirm')
+        else:
+            line['class'], line['via'] = cls, via
+            if rside == 'asset' and line['class'] == 'interest_bearing' and re.search(r'restricted', cap + words(tag), re.I):
+                line['restricted'] = True
+            if line['class'] == 'hybrid' and not v:
+                line['class'] = 'other'
+            if heading and line['via'] == 'heading':
+                line['heading'] = heading.split(' | ')[0]
+            if declared:
+                checks.append(f'"{cap}" is captioned as a total but equals no run of rows above it — counted as a '
+                              f'{line["class"]} line, since no row above carries its amount; confirm on the page')
+            elif k_found:
+                checks.append(f'"{cap}" equals the {k_found} rows above it, but they are not all {line["class"]} rows — '
+                              'counted as a line, not a subtotal; confirm on the page')
+            if v:                                             # a 0 row sums nothing: as a part it would make the next
+                window.append(len(lines))                     # equal row look like a subtotal and drop it from the sums
+                local.append(len(lines))
+        lines.append(line)
+        if side == 'equity' and eq_by_heading and (tl in EQUITY_TOTAL_TAGS or EQUITY_TOTAL.match(cap)):
+            # The equity block's total closes it. On a capitalization sheet the long-term debt and the current
+            # liabilities follow: read as equity, WTRG's $8.5B of debt was $0. The total stays a part, so
+            # "Total capitalization" (equity + long-term debt) adds up from the rows above it.
+            side, window, local, eq_by_heading = 'liability', [len(lines) - 1], [len(lines) - 1], False
+    # Rows reported only by a member (related party / non-related party, by instrument) are printed after the last
+    # total, and the face carries no undimensioned row for them: EX-MBR's long-term debt, PRM's mandatorily redeemable preferred.
+    # Such rows — concept not on the face, under a heading the face uses (or, with none, words that place them) — are
+    # counted on that side when, together, they close its reconciliation to the printed digit. Breakdowns of a face row
+    # (DE's "Other assets" by member) share its concept and stay off.
+    face_tags = {l['tag'] for l in lines if l['side'] != 'after' and l['tag']}
+
+    def after_side(l):
+        """The side a row after the last total belongs to: its heading's, where the face uses that heading; with no
+        heading at all (CR prints "Short-term borrowings", $11.3M, bare after its last total), its own words'."""
+        if l['_after']['heading']:
+            return face_heads.get(head_key(l['_after']['heading']))
+        if liability_class(l['caption']) or liability_class(words(l['tag'])):
+            return 'liability'
+        return 'asset' if asset_class(l['caption']) or asset_class(words(l['tag'])) else None
+    for s, key in (('asset', 'total_assets'), ('liability', 'total_liabilities')):
+        if totals[key] is None:
+            continue
+        gap = totals[key] / money - sum(l['raw'] for l in lines if l['side'] == s and l['class'] != 'subtotal')
+        cand = [l for l in lines if l['side'] == 'after' and l['raw'] and not l['_after']['marked']
+                and l['tag'] not in face_tags and after_side(l) == s]
+        if cand and abs(gap) >= unit and abs(sum(l['raw'] for l in cand) - gap) <= unit + 1e-9:
+            for l in cand:
+                h = l['_after']['heading']
+                l['side'] = s
+                l['class'], l['via'] = classify(s, l['caption'], l['tag'], h)
+                l['after_last_total'] = True
+                if h:
+                    l['heading'] = h.split(' | ')[0]
+                if s == 'asset' and l['class'] == 'interest_bearing' and re.search(r'restricted', l['caption'] + words(l['tag']), re.I):
+                    l['restricted'] = True
+            checks.append(f'{len(cand)} row(s) printed after the last total, their concept nowhere on the face, are counted '
+                          f'on the {s} side because together they close its reconciliation: '
+                          + '; '.join(f'{l["caption"]} ({l["class"]})' for l in cand[:6]) + ' — confirm on the page')
+    after = [l['caption'] for l in lines if l['side'] == 'after' and l['raw']]
+    if after:
+        checks.append(f'{len(after)} row(s) printed after the statement\'s last total (a member breakdown, on no side): '
+                      + '; '.join(after[:6]) + ' — if a side does not reconcile below, they are why')
+    if totals['total_assets'] is None:
+        checks.append('no "Total assets" row: the sides could not be split — read the page')
+    else:
+        s = sum(l['raw'] for l in lines if l['side'] == 'asset' and l['class'] != 'subtotal') * money
+        if abs(s - totals['total_assets']) > money:
+            checks.append(f'asset rows sum to {s:,.0f}, Total assets is {totals["total_assets"]:,.0f}: a row was missed or '
+                          'double-counted — read the page before using any sum')
+    tl = totals['total_liabilities']
+    if tl is not None:                                        # no such row on many filers: then nothing to reconcile
+        liab = [l for l in lines if l['side'] == 'liability' and l['class'] != 'subtotal']
+        dl = sum(l['raw'] for l in liab if l['class'] != 'other') * money
+        if dl > tl + money:
+            checks.append(f'debt, lease and hybrid rows sum to {dl:,.0f}, more than Total liabilities {tl:,.0f}: a row was '
+                          'read from the wrong column or misclassed — read the page before using the debt side')
+        s = sum(l['raw'] for l in liab) * money
+        if abs(s - tl) > money:
+            checks.append(f'liability rows sum to {s:,.0f}, Total liabilities is {tl:,.0f}: a row was missed or '
+                          'double-counted — read the page before using any sum')
+    for l in lines:
+        for k in ('raw', '_kind', '_after'):
+            l.pop(k, None)
+    alarm = debt_zero_alarm(lines)
+    if alarm:
+        checks.insert(0, alarm)
+    return title, cols, money, lines, totals, checks
+
+
+def sums(lines):
+    def tot(side, cls, **kw):
+        return sum(l['value'] for l in lines if l['side'] == side and l['class'] == cls
+                   and all(l.get(k) == v for k, v in kw.items()))
+    ib, rv = tot('asset', 'interest_bearing'), tot('asset', 'review')
+    debt = tot('liability', 'debt')
+    hyb = tot('liability', 'hybrid') + tot('equity', 'hybrid')
+    fin, op, ls = tot('liability', 'finance_lease'), tot('liability', 'operating_lease'), tot('liability', 'lease')
+    return {
+        'asset_side': {'interest_bearing': ib, 'review': rv, 'upper_bound': ib + rv,
+                       'restricted_included': tot('asset', 'interest_bearing', restricted=True),
+                       'excluded': tot('asset', 'excluded')},
+        'debt_side': {'debt': debt, 'hybrid': hyb, 'finance_leases': fin, 'operating_leases': op,
+                      'leases_unspecified': ls, 'review': tot('liability', 'review'),
+                      'excl_leases': debt + hyb, 'incl_finance_leases': debt + hyb + fin,
+                      'incl_all_leases': debt + hyb + fin + op + ls},
+    }
+
+
+FIN_LEASE_TAGS = ('FinanceLeaseLiabilityCurrent', 'FinanceLeaseLiabilityNoncurrent', 'FinanceLeaseLiability')
+
+
+def hidden_finance_leases(lines, facts):
+    """Finance-lease liabilities the filing tags in XBRL but prints inside another balance-sheet row (ORCL 10-Q 2026-08-31:
+    $749M in "Other current liabilities" and $8,436M in "Other non-current liabilities", which the screen read as 0).
+    `facts` is {tag: value or None} for FIN_LEASE_TAGS at the statement date in THIS filing.
+    Nothing is added when a row already carries a finance lease or names a lease (it is counted there), or when the
+    concept is itself a row on the face."""
+    liab = [l for l in lines if l['side'] == 'liability']
+    face = {(l.get('tag') or '').split(':')[-1] for l in lines}
+    if any(l['class'] == 'finance_lease' for l in liab) or face & set(FIN_LEASE_TAGS) or \
+            any(l['class'] in ('debt', 'lease', 'review') and re.search(r'lease', l['caption'] + ' ' + words(l.get('tag')), re.I)
+                for l in liab):
+        return []
+    cur, nonc, tot = (facts.get(t) for t in FIN_LEASE_TAGS)
+    parts = [(t, v) for t, v in ((FIN_LEASE_TAGS[0], cur), (FIN_LEASE_TAGS[1], nonc)) if v] if (cur or nonc) else \
+        ([(FIN_LEASE_TAGS[2], tot)] if tot else [])
+    return [{'side': 'liability', 'caption': f'Finance lease liabilities ({t}; an XBRL fact with no row of its own: inside '
+             'another balance-sheet line, read the lease note)', 'tag': 'us-gaap:' + t, 'value': float(v),
+             'class': 'finance_lease', 'via': 'xbrl_fact'} for t, v in parts]
+
+
+def finance_lease_facts(cik, accession, period, ua):
+    """{tag: value} of FIN_LEASE_TAGS at `period` as THIS filing reports them (SEC companyconcept); None where absent."""
+    out = {}
+    for t in FIN_LEASE_TAGS:
+        out[t] = None
+        try:
+            d = json.loads(get(f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{t}.json', ua))
+        except Exception:                                     # 404: the filer never used the concept
+            continue
+        for f in (d.get('units') or {}).get('USD', []):
+            if f.get('accn') == accession and f.get('end') == period and not f.get('start'):
+                out[t] = f['val']
+    return out
+
+
+def unexplained_interest(debt_side, income_lines):
+    """Interest expense in the latest period with no debt row found: the signature of a loan under an odd caption."""
+    return debt_side['debt'] == 0 and any(l['class'] == 'interest_expense' and (l['values'][:1] or [0])[0]
+                                          for l in income_lines)
+
+
+NCI = re.compile(r'non-?controlling interests?|minority interests?', re.I)
+NOT_INTEREST_LINE = re.compile(r'before (income )?tax|per (common )?share|\bshares\b|attributable to|'
+                               r'^(consolidated )?net (income|loss|earnings)|comprehensive', re.I)
+
+
+def read_income(page):
+    title, cols, rows = parse_page(page)
+    money, _ = scales(title)
+    out = []
+    for r in rows:
+        cap, tw = r['caption'], words(r['tag'])
+        t = NCI.sub('', cap + ' | ' + tw)                     # "noncontrolling interest" is not interest
+        cls = None
+        if re.search(r'^(total )?(net )?(operating )?(revenues?|sales)\b|^net (sales|revenues?)', cap, re.I) or \
+                (r['tag'] or '').split(':')[-1] in ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax'):
+            cls = 'revenue'
+        elif NOT_INTEREST_LINE.search(cap):
+            continue
+        elif re.search(r'interest', t, re.I):
+            inc, exp = re.search(r'income|earned', t, re.I), re.search(r'expense|cost', t, re.I)
+            cls = 'interest_net' if (inc and exp) or (re.search(r'\bnet\b', cap, re.I) and (inc or exp)) else \
+                'interest_expense' if exp else 'interest_income' if inc else 'interest_net'
+        elif re.search(r'investment income|dividend income', t, re.I):
+            cls = 'investment_income'
+        if cls:
+            out.append({'caption': cap, 'tag': r['tag'], 'class': cls,
+                        'values': [None if num(c) is None else num(c) * money for c in r['cells']]})
+    return title, cols, out
+
+
+def read_shares(page):
+    title, cols, rows = parse_page(page)
+    _, sh = scales(title)
+    vals, member = [], None
+    for r in rows:
+        if all(num(c) is None for c in r['cells']):
+            member = r['caption'] if r['caption'].endswith('[Member]') else member
+            continue
+        if (r['tag'] or '').endswith(':EntityCommonStockSharesOutstanding') or (
+                not r['tag'] and re.search(r'common stock,? shares outstanding', r['caption'], re.I)):
+            for j, c in enumerate(r['cells']):
+                v = num(c)
+                if v:
+                    vals.append({'shares': v * sh, 'as_of': cols[j] if j < len(cols) else None, 'class': member})
+    return vals
+
+
+# ---------------------------------------------------------------------------------------------------- one ticker
+def latest_filing(cik, ua):
+    sub = json.loads(get(f'https://data.sec.gov/submissions/CIK{cik:010d}.json', ua))
+    r = sub['filings']['recent']
+    for i, form in enumerate(r['form']):                      # newest first; amendments (10-Q/A) are partial: skipped
+        if form in ('10-Q', '10-K', '20-F', '40-F'):
+            return {'company': sub.get('name'), 'form': form, 'accession': r['accessionNumber'][i],
+                    'filed': r['filingDate'][i], 'period': r['reportDate'][i]}
+    return None
+
+
+def screen(tk, cik, ua, price=None, market_value=None):
+    f = latest_filing(cik, ua)
+    if not f:
+        return {'ticker': tk, 'cik': cik, 'error': 'no 10-Q / 10-K / 20-F / 40-F on EDGAR'}
+    base = f'https://www.sec.gov/Archives/edgar/data/{cik}/{f["accession"].replace("-", "")}/'
+    reps = parse_filing_summary(get(base + 'FilingSummary.xml', ua))
+    out = {'ticker': tk, 'cik': cik, **f, 'evidence': {'filing_index': f'{base}{f["accession"]}-index.htm'}}
+    bs = pick(reps, BALANCE)
+    if not bs:
+        return {**out, 'error': 'no balance-sheet statement in FilingSummary — read the filing by hand'}
+    bs_page = get(base + bs['file'], ua)
+    title, cols, money, lines, totals, checks = read_balance_sheet(bs_page)
+    vc = value_column(parse_page(bs_page)[2])
+    out['evidence']['balance_sheet'] = base + bs['file']
+    out['balance_sheet'] = {'report': bs['name'], 'title': title, 'columns': cols, 'value_column': cols[vc] if len(cols) > vc else None,
+                            'scale': money, 'currency': currency(title)}
+    try:
+        hidden = hidden_finance_leases(lines, finance_lease_facts(cik, f['accession'], f['period'], ua))
+    except Exception as e:                                    # never let the extra lookup sink the screen
+        hidden, _ = [], checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): read the lease note')
+    if hidden:
+        lines = lines + hidden
+        checks.append('finance leases tagged in XBRL but printed inside another row were added: '
+                      + '; '.join(f"{l['tag']} {l['value']:,.0f}" for l in hidden) + ' — confirm in the lease note')
+    out['lines'] = lines
+    out.update(sums(lines))
+    if any(c.startswith(DEBT_ZERO) for c in checks):
+        out['error'] = next(c for c in checks if c.startswith(DEBT_ZERO))   # exit 1, ERROR on stderr: never a $0 pass
+    out.update(totals)
+    ta = totals['total_assets']
+    if ta:
+        pct = 100 * out['asset_side']['upper_bound'] / ta
+        out['cash_securities_pct_of_total_assets'] = round(pct, 2)
+        if pct > 50:
+            checks.append(f'cash and securities are {pct:.1f}% of total assets: §B13 illiquid-asset flag — the price must '
+                          'exceed net liquid assets per share')
+    inc = pick(reps, INCOME, avoid=r'comprehensive') or pick(reps, INCOME + r'|comprehensive (income|loss)')
+    if inc:
+        _, icols, ilines = read_income(get(base + inc['file'], ua))
+        out['evidence']['income_statement'] = base + inc['file']
+        out['income_statement'] = {'report': inc['name'], 'columns': icols, 'lines': ilines}
+        if unexplained_interest(out['debt_side'], ilines):
+            checks.append('interest expense is reported but no debt row was classified — read the debt note: a loan '
+                          'can sit under a caption no filter recognises')
+    else:
+        checks.append('no income statement found — interest and revenue lines not read')
+    out['notes_to_read'] = [{'name': r['name'], 'url': base + r['file']} for r in reps
+                            if r['menu'].lower() == 'notes' and NOTE_RX.search(r['name'])]
+    cov = pick(reps, r'cover|document and entity', menu='Cover')
+    shares = read_shares(get(base + cov['file'], ua)) if cov else []
+    if cov:
+        out['evidence']['cover'] = base + cov['file']
+    total_sh = sum(s['shares'] for s in shares) or None
+    out['shares_outstanding'] = {'values': shares, 'total': total_sh}
+    if len(shares) > 1:
+        checks.append(f'{len(shares)} share counts on the cover (several classes?): a market value from one price × the '
+                      'total is only right if every class trades at that price')
+    mv = None
+    if market_value:
+        mv = {'value': market_value, 'basis': 'supplied'}
+    elif price and total_sh:
+        mv = {'value': price * total_sh, 'basis': 'supplied price × cover-page shares', 'price': price}
+    elif price:
+        checks.append('a price was supplied but the cover page gave no share count: pass --market-value instead')
+    out['market_value'] = mv
+    if mv:
+        a, d = out['asset_side'], out['debt_side']
+        r = lambda x: round(100 * x / mv['value'], 2)
+        out['ratios_pct_of_market_value'] = {
+            'assets_interest_bearing': r(a['interest_bearing']), 'assets_upper_bound': r(a['upper_bound']),
+            'debt_excl_leases': r(d['excl_leases']), 'debt_incl_finance_leases': r(d['incl_finance_leases']),
+            'debt_incl_all_leases': r(d['incl_all_leases'])}
+        if currency(title) and currency(title) != 'USD':
+            checks.append(f'the statement is in {currency(title)}: the market value must be in the same currency, '
+                          'converted at one stated rate')
+    if f['form'] in ('20-F', '40-F'):
+        checks.append(f'{f["form"]}: IFRS captions — the classes are less reliable; read the statement')
+    try:
+        age = (dt.date.today() - dt.date.fromisoformat(f['period'])).days
+        if age > 200:
+            checks.append(f'the latest statement is {age} days old: a newer filing may be due or late — check EDGAR')
+    except (TypeError, ValueError):
+        pass
+    rv = [l['caption'] for l in lines if l['class'] == 'review']
+    if rv:
+        checks.append('read the note before counting: ' + '; '.join(rv))
+    out['checks'] = checks
+    return out
+
+
+def fmt(v):
+    return '—' if v is None else f'{v / 1e6:,.1f}M'
+
+
+def summary(r):
+    if 'error' in r:
+        return f"{r['ticker']:8} ERROR {r['error']}"
+    a, d = r['asset_side'], r['debt_side']
+    s = (f"{r['ticker']:8} {r['form']} {r['period']}  assets: interest-bearing {fmt(a['interest_bearing'])} "
+         f"(+review {fmt(a['review'])}) · debt {fmt(d['debt'])} (+hybrid {fmt(d['hybrid'])}, +fin leases "
+         f"{fmt(d['finance_leases'])}, +op leases {fmt(d['operating_leases'])}) · total assets {fmt(r['total_assets'])}")
+    if r.get('ratios_pct_of_market_value'):
+        q = r['ratios_pct_of_market_value']
+        s += (f" · of market value: assets {q['assets_interest_bearing']}%–{q['assets_upper_bound']}%, "
+              f"debt {q['debt_excl_leases']}%–{q['debt_incl_all_leases']}%")
+    return s + f" · {len(r['checks'])} check(s)"
+
+
+# ---------------------------------------------------------------------------------------------------- selftest
+def _page(title, head2, rows, fn=False):
+    """A synthetic R page in SEC's markup: rows are (caption, tag, cell[, style]) — a cell is a string, None, or a list;
+    style 'u' prints the row as SEC prints a total-labelled one (class "reu"), 'h' as a member header (class "rh").
+    fn: the page has footnotes, so a marker column sits after the caption and the title spans it."""
+    h = (f'<table class="report"><tr><th class="tl" colspan="{2 if fn else 1}" rowspan="{2 if head2 else 1}">'
+         f'<strong>{title}</strong></th>')
+    h += ''.join(f'<th class="th" colspan="{s}">{g}</th>' for g, s in head2[0]) if head2 else '<th>Jan. 31, 9999</th>'
+    h += '</tr>' + (('<tr>' + ''.join(f'<th class="th">{d}</th>' for d in head2[1]) + '</tr>') if head2 else '')
+    for cap, tag, v, *style in rows:
+        a = f"<a onclick=\"Show.showAR( this, 'defref_{tag.replace(':', '_')}', window );\">{cap}</a>" if tag else cap
+        cells = ''.join(f'<td class="nump">{c or ""}</td>' for c in (v if isinstance(v, list) else [v]))
+        cls = {'u': 'reu', 'h': 'rh'}.get((style or [''])[0], 're')
+        h += f'<tr class="{cls}"><td class="pl">{a}</td>' + ('<td class="th"><sup></sup></td>' if fn else '') + f'{cells}</tr>'
+    return h + '</table><table class="authRefData"><tr><td>Definition 12345</td><td>99</td></tr></table>'
+
+
+BS_ROWS = [  # (caption, tag, value, expected class) — values in $ thousands
+    ('Current assets:', 'us-gaap:AssetsCurrentAbstract', None, None),
+    ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '$ 1,000 [1]', 'interest_bearing'),
+    ('Restricted cash', 'us-gaap:RestrictedCashCurrent', '50', 'interest_bearing'),
+    ('Short-term investments', 'us-gaap:ShortTermInvestments', '200', 'interest_bearing'),
+    ('Accounts receivable, net', 'us-gaap:AccountsReceivableNetCurrent', '300', 'other'),
+    ('Prepaid expenses and other current assets', 'us-gaap:PrepaidExpenseAndOtherAssetsCurrent', '100', 'other'),
+    ('Total current assets', 'us-gaap:AssetsCurrent', '1,650', 'subtotal'),
+    ('Marketable securities, noncurrent', 'us-gaap:MarketableSecuritiesNoncurrent', '400', 'interest_bearing'),
+    ('Equity securities', 'us-gaap:EquitySecuritiesFvNi', '75', 'excluded'),
+    ('Investment in joint ventures', 'ex:InvestmentInJointVentures', '125', 'excluded'),
+    ('Investments', 'us-gaap:EquityMethodInvestments', '35', 'excluded'),
+    ('Deposits and other', 'us-gaap:DepositsAssetsNoncurrent', '20', 'review'),
+    ('Long-term investments', 'us-gaap:LongTermInvestments', '60', 'review'),
+    ('Cash surrender value of life insurance', 'us-gaap:CashSurrenderValueOfLifeInsurance', '15', 'review'),
+    ('Property and equipment, gross', 'us-gaap:PropertyPlantAndEquipmentGross', '500', 'other'),
+    ('Less accumulated depreciation', 'us-gaap:AccumulatedDepreciation', '(200)', 'other'),
+    ('Property and equipment, net', 'us-gaap:PropertyPlantAndEquipmentNet', '300', 'subtotal'),
+    ('Operating lease right-of-use assets', 'us-gaap:OperatingLeaseRightOfUseAsset', '80', 'other'),
+    ('Goodwill', 'us-gaap:Goodwill', '90', 'other'),
+    ('Total assets', 'us-gaap:Assets', '2,850', None),
+    ('Current liabilities:', 'us-gaap:LiabilitiesCurrentAbstract', None, None),
+    ('Accounts payable', 'us-gaap:AccountsPayableCurrent', '150', 'other'),
+    ('Accrued interest', 'us-gaap:InterestPayableCurrent', '5', 'other'),
+    ('Current portion of long-term debt', 'us-gaap:LongTermDebtCurrent', '40', 'debt'),
+    ('Operating lease liabilities, current', 'us-gaap:OperatingLeaseLiabilityCurrent', '12', 'operating_lease'),
+    ('Total current liabilities', 'us-gaap:LiabilitiesCurrent', '207', 'subtotal'),
+    ('Long-term debt:', 'ex:LongTermDebtAbstract', None, None),
+    ('Noncurrent portion', 'ex:NoncurrentPortion', '600', 'debt'),            # the caption-keyed miss
+    ('Long-term debt, net of current portion and issuance costs', 'ex:SeniorNotesNet', '300', 'debt'),
+    ('Debt, net of deferred financing costs', None, '10', 'debt'),
+    ('Finance lease liabilities', 'us-gaap:FinanceLeaseLiabilityNoncurrent', '25', 'finance_lease'),
+    ('Operating lease liabilities, noncurrent', 'us-gaap:OperatingLeaseLiabilityNoncurrent', '70', 'operating_lease'),
+    ('Other liabilities', 'us-gaap:OtherLiabilitiesNoncurrent', '30', 'other'),   # under a debt heading, still other
+    ('Deferred revenue, net of current portion', 'us-gaap:ContractWithCustomerLiabilityNoncurrent', '8', 'other'),
+    ('Total liabilities', 'us-gaap:Liabilities', '1,250', None),
+    ('Commitments and contingencies', 'us-gaap:CommitmentsAndContingencies', None, None),
+    ("Stockholders' equity:", 'us-gaap:StockholdersEquityAbstract', None, None),
+    ('Preferred stock, $0.01 par value', 'us-gaap:PreferredStockValue', '100', 'hybrid'),
+    ('Common stock', 'us-gaap:CommonStockValue', '1', 'other'),
+    ('Treasury stock, at cost', 'us-gaap:TreasuryStockValue', '(50)', 'other'),
+    ('Retained earnings', 'us-gaap:RetainedEarningsAccumulatedDeficit', '1,549', 'other'),
+    ("Total stockholders' equity", 'us-gaap:StockholdersEquity', '1,600', 'subtotal'),
+    ("Total liabilities and stockholders' equity", 'us-gaap:LiabilitiesAndStockholdersEquity', '2,850', None),
+]
+
+
+def selftest():
+    ok = bad = 0
+
+    def expect(label, got, want):
+        nonlocal ok, bad
+        good = got == want
+        ok, bad = ok + good, bad + (not good)
+        if not good:
+            print(f'  BAD {label}: want {want!r}, got {got!r}')
+
+    # ORCL 10-Q 2026-08-31: finance leases only in XBRL (inside "Other current/non-current liabilities"), never on the face.
+    orcl = [{'side': 'liability', 'caption': 'Notes payable and other borrowings, current', 'tag': 'us-gaap:LongTermDebtCurrent',
+             'value': 7e9, 'class': 'debt'},
+            {'side': 'liability', 'caption': 'Other current liabilities', 'tag': 'us-gaap:OtherLiabilitiesCurrent',
+             'value': 9e9, 'class': 'other'}]
+    ofacts = {'FinanceLeaseLiabilityCurrent': 749e6, 'FinanceLeaseLiabilityNoncurrent': 8436e6, 'FinanceLeaseLiability': 9185e6}
+    hid = hidden_finance_leases(orcl, ofacts)
+    expect('ORCL: finance leases inside other lines are added from XBRL, current + non-current, not the total too',
+           ([l['value'] for l in hid], sums(orcl + hid)['debt_side']['incl_finance_leases']), ([749e6, 8436e6], 7e9 + 9185e6))
+    expect('...only the total when the parts are not tagged', [l['value'] for l in hidden_finance_leases(
+           orcl, {'FinanceLeaseLiability': 5e6})], [5e6])
+    expect('...nothing when a row already names a lease (counted there)', hidden_finance_leases(orcl + [
+           {'side': 'liability', 'caption': 'Long-term debt and finance lease obligations', 'tag': 'ex:DebtAndLeases',
+            'value': 1e9, 'class': 'debt'}], ofacts), [])
+    expect('...nothing when no fact is tagged', hidden_finance_leases(orcl, dict.fromkeys(FIN_LEASE_TAGS)), [])
+    # EX-20F (made up: a foreign private issuer whose par is in euros): the common-stock row's parenthetical names preferred
+    # shares authorized and none issued; it is not a hybrid.
+    expect('equity: preferred only in a parenthetical, common-stock tag (EX-20F)', classify('equity', 'Ordinary shares (preferred '
+           'shares: 150,000,000 authorised, none in issue; ordinary shares: EUR 0.25 nominal value each)', 'ex:CommonStockValue',
+           None), ('other', None))
+    expect('equity: preferred only in a parenthetical, own tag', classify('equity', 'Share capital (preference shares: 10,000 '
+           'authorized, none issued)', 'ex:ShareCapital', None), ('other', None))
+    expect('equity: a common-stock concept is never a hybrid', classify('equity', 'Common stock; preferred stock none issued',
+           'us-gaap:CommonStockValue', None), ('other', None))
+    expect('equity: a real preferred row is still a hybrid', classify('equity', 'Preferred stock (5,000 shares issued)',
+           'us-gaap:PreferredStockValue', None), ('hybrid', 'caption'))
+    title = 'Consolidated Balance Sheets - USD ($) shares in Millions, $ in Thousands'
+    page = _page(title, None, [(c, t, v) for c, t, v, _ in BS_ROWS])
+    expect('money scale ignores the shares clause', scales(title), (1e3, 1e6))
+    _, _, money, lines, totals, checks = read_balance_sheet(page)
+    got = {l['caption']: l['class'] for l in lines}
+    for cap, _, _, want in BS_ROWS:
+        if want:
+            expect(f'class of "{cap}"', got.get(cap), want)
+    expect('restricted flagged', [l['caption'] for l in lines if l.get('restricted')], ['Restricted cash'])
+    s = sums(lines)
+    expect('interest-bearing sum', s['asset_side']['interest_bearing'], 1_650_000.0)
+    expect('review sum', s['asset_side']['review'], 95_000.0)
+    expect('debt sum', s['debt_side']['debt'], 950_000.0)
+    expect('debt incl. all leases', s['debt_side']['incl_all_leases'], 1_157_000.0)
+    expect('total assets', totals['total_assets'], 2_850_000.0)
+    expect('rows sum to total assets (no integrity check fired)', [c for c in checks if 'sum to' in c], [])
+    # Two periods; a term loan repaid and investments sold this period (blank now, a figure last period). The prior
+    # cell must never stand in for the current one, and a 0 row must not make the equal row after it a "subtotal".
+    two_rows = [('Current assets:', 'us-gaap:AssetsCurrentAbstract', [None, None]),
+                ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', ['900', '1,200']),
+                ('Short-term investments', 'us-gaap:ShortTermInvestments', [' ', '300']),
+                ('Accounts receivable, net', 'us-gaap:AccountsReceivableNetCurrent', ['100', '100']),
+                ('Total assets', 'us-gaap:Assets', ['1,000', '1,600']),
+                ('Current liabilities:', 'us-gaap:LiabilitiesCurrentAbstract', [None, None]),
+                ('Current portion of long-term debt', 'us-gaap:LongTermDebtCurrent', ['40', '40']),
+                ('Term loan, current portion', 'ex:TermLoanCurrent', [' ', '25']),
+                ('Commercial paper', 'us-gaap:CommercialPaper', ['40', None]),
+                ('Accounts payable', 'us-gaap:AccountsPayableCurrent', ['20', '60']),
+                ('Total current liabilities', 'us-gaap:LiabilitiesCurrent', ['100', '125']),
+                ('Long-term debt:', 'ex:LongTermDebtAbstract', [None, None]),
+                ('Term loan', 'us-gaap:LongTermDebtNoncurrent', [' ', '575']),
+                ('Total long-term debt', 'ex:LongTermDebtTotal', [' ', '575']),
+                ('Total liabilities', 'us-gaap:Liabilities', ['100', '700']),
+                ("Stockholders' equity:", 'us-gaap:StockholdersEquityAbstract', [None, None]),
+                ('Retained earnings', 'us-gaap:RetainedEarningsAccumulatedDeficit', ['900', '900']),
+                ("Total liabilities and stockholders' equity", 'us-gaap:LiabilitiesAndStockholdersEquity',
+                 ['1,000', '1,600'])]
+    two_title, two_head = 'Condensed Consolidated Balance Sheets - USD ($) $ in Thousands', \
+        ([('', 2)], ['Sep. 30, 9999', 'Dec. 31, 9998'])
+    _, tcols, _, tl_lines, ttot, tchecks = read_balance_sheet(_page(two_title, two_head, two_rows))
+    tl = {l['caption']: (l['class'], l['value'], l.get('value_column_blank', False)) for l in tl_lines}
+    expect('two columns read', tcols, ['Sep. 30, 9999', 'Dec. 31, 9998'])
+    expect('repaid term loan: blank now is 0, not last period', tl.get('Term loan'), ('debt', 0.0, True))
+    expect('...its blank total is a subtotal of nothing', tl.get('Total long-term debt'), ('subtotal', 0.0, True))
+    expect('sold investments: blank now is 0', tl.get('Short-term investments'), ('interest_bearing', 0.0, True))
+    expect('a row equal to a part above a 0 row is not its subtotal', tl.get('Commercial paper'), ('debt', 40_000.0, False))
+    expect('two columns: debt is this period only', sums(tl_lines)['debt_side']['debt'], 80_000.0)
+    expect('two columns: totals', (ttot['total_assets'], ttot['total_liabilities']), (1_000_000.0, 100_000.0))
+    expect('two columns: no check fired', tchecks, [])
+    _, fcols, _, f_lines, _, fchecks = read_balance_sheet(_page(two_title, two_head, two_rows, fn=True))
+    expect('a footnote-marker column is not the value column',
+           (fcols, [(l['caption'], l['value']) for l in f_lines], fchecks),
+           (tcols, [(l['caption'], l['value']) for l in tl_lines], []))
+    # "Less ..." printed positive (both sides), and a parenthetical's par value and share count above the assets.
+    lp = _page(title, None, [('Par value of common stock', 'us-gaap:CommonStockParOrStatedValuePerShare', '$ 0.01'),
+                             ('Common stock, shares authorized', 'us-gaap:CommonStockSharesAuthorized', '500,000,000'),
+                             ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '100'),
+                             ('Property and equipment, gross', 'us-gaap:PropertyPlantAndEquipmentGross', '500'),
+                             ('Less accumulated depreciation', 'us-gaap:AccumulatedDepreciation', '200'),
+                             ('Property and equipment, net', 'us-gaap:PropertyPlantAndEquipmentNet', '300'),
+                             ('Total assets', 'us-gaap:Assets', '400'),
+                             ('Current portion of long-term debt', 'us-gaap:LongTermDebtCurrent', '100'),
+                             ('Long-term debt:', 'ex:LongTermDebtAbstract', None),
+                             ('Senior notes', 'ex:SeniorNotes', '1,000'),
+                             ('Less current portion', 'ex:LessCurrentPortion', '100'),
+                             ('Long-term debt, net', 'us-gaap:LongTermDebtNoncurrent', '900'),
+                             ('Total liabilities', 'us-gaap:Liabilities', '1,000')])
+    _, _, _, lp_lines, _, lp_checks = read_balance_sheet(lp)
+    expect('"Less" printed positive is subtracted; share rows are not lines',
+           ([(l['caption'], l['class'], l['value']) for l in lp_lines if l['class'] in ('debt', 'subtotal')],
+            [l['caption'] for l in lp_lines if 'share' in l['caption'].lower() or 'par value' in l['caption'].lower()],
+            sums(lp_lines)['debt_side']['debt'], [c for c in lp_checks if 'confirm' not in c]),
+           ([('Property and equipment, net', 'subtotal', 300_000.0), ('Current portion of long-term debt', 'debt', 100_000.0),
+             ('Senior notes', 'debt', 1_000_000.0), ('Less current portion', 'debt', -100_000.0),
+             ('Long-term debt, net', 'subtotal', 900_000.0)], [], 1_000_000.0, []))
+
+    def liab_checks(rows):
+        p = _page(title, None, [('Cash and cash equivalents', 'us-gaap:Cash', '1,000'), ('Total assets', 'us-gaap:Assets',
+                                '1,000')] + rows + [('Total liabilities', 'us-gaap:Liabilities', '100')])
+        ch = read_balance_sheet(p)[5]
+        return [any('more than Total liabilities' in c for c in ch), any('liability rows sum to' in c for c in ch)]
+    expect('debt above Total liabilities is raised', liab_checks(
+        [('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '600'),
+         ('Other liabilities', 'us-gaap:OtherLiabilitiesNoncurrent', '(500)')]), [True, False])
+    expect('liability rows that miss Total liabilities are raised', liab_checks(
+        [('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '30'),
+         ('Accounts payable', 'us-gaap:AccountsPayableCurrent', '50')]), [False, True])
+    no_debt =[(c, t, v) for c, t, v, w in BS_ROWS if w != 'debt']
+    inc = _page('Consolidated Statements of Operations - USD ($) $ in Thousands',
+                ([('3 Months Ended', 2)], ['Jan. 31, 9999', 'Jan. 31, 9998']),
+                [('Revenues', 'us-gaap:Revenues', '5,000'), ('Interest income', 'us-gaap:InvestmentIncomeInterest', '30'),
+                 ('Interest expense', 'us-gaap:InterestExpenseNonoperating', '45'),
+                 ('Income before income taxes',
+                  'us-gaap:IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest', '900'),
+                 ('Net income attributable to noncontrolling interest', 'us-gaap:NetIncomeLossAttributableToNoncontrollingInterest', '3'),
+                 ('Interest and other income, net', 'us-gaap:OtherNonoperatingIncomeExpense', '7')])
+    _, icols, ilines = read_income(inc)
+    expect('income columns', icols, ['3 Months Ended Jan. 31, 9999', '3 Months Ended Jan. 31, 9998'])
+    expect('income classes', [l['class'] for l in ilines], ['revenue', 'interest_income', 'interest_expense', 'interest_net'])
+    nd_lines = read_balance_sheet(_page(title, None, no_debt))[3]
+    expect('interest expense with no debt row is raised', unexplained_interest(sums(nd_lines)['debt_side'], ilines), True)
+    expect('...and not raised when debt is there', unexplained_interest(s['debt_side'], ilines), False)
+    fs = ('<FilingSummary><Report instance="x"><ShortName>CONSOLIDATED BALANCE SHEETS (Parenthetical)</ShortName>'
+          '<MenuCategory>Statements</MenuCategory><HtmlFileName>R3.htm</HtmlFileName></Report>'
+          '<Report><ShortName>Balance Sheet Components (Details)</ShortName><MenuCategory>Details</MenuCategory>'
+          '<HtmlFileName>R40.htm</HtmlFileName></Report><Report><ShortName>All Reports</ShortName></Report>'
+          '<Report><ShortName>CONSOLIDATED BALANCE SHEETS</ShortName><MenuCategory>Statements</MenuCategory>'
+          '<HtmlFileName>R4.htm</HtmlFileName></Report></FilingSummary>')
+    expect('balance sheet picked, never the Parenthetical', (pick(parse_filing_summary(fs), BALANCE) or {}).get('file'), 'R4.htm')
+    cov = _page('Cover - shares', ([('6 Months Ended', 1), ('', 1)], ['Jan. 31, 9999', 'Feb. 20, 9999']),
+                [('Document Type', 'dei:DocumentType', ['10-Q', None]),
+                 ('Class A Common Stock [Member]', None, [None, None]),
+                 ('Entity Common Stock, Shares Outstanding', 'dei:EntityCommonStockSharesOutstanding', [None, '10,000,000']),
+                 ('Class B Common Stock [Member]', None, [None, None]),
+                 ('Entity Common Stock, Shares Outstanding', 'dei:EntityCommonStockSharesOutstanding', [None, '2,000,000'])])
+    expect('cover shares, per class, with their date', read_shares(cov),
+           [{'shares': 10_000_000.0, 'as_of': 'Feb. 20, 9999', 'class': 'Class A Common Stock [Member]'},
+            {'shares': 2_000_000.0, 'as_of': 'Feb. 20, 9999', 'class': 'Class B Common Stock [Member]'}])
+    gp = _page(title, None, [('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '97'),
+                             ('Land and buildings', 'ex:LandAndBuildingsGross', '190'),
+                             ('Machinery and equipment', 'us-gaap:MachineryAndEquipmentGross', '360'),
+                             ('Property, plant, and equipment, gross', 'us-gaap:PropertyPlantAndEquipmentGross', '550'),
+                             ('Less: Allowance for depreciation', 'us-gaap:AccumulatedDepreciation', '(435)'),
+                             ('Property, plant, and equipment, net', 'us-gaap:PropertyPlantAndEquipmentNet', '115'),
+                             ('Goodwill', 'us-gaap:Goodwill', '432'),
+                             ('Total assets', 'us-gaap:Assets', '644'),
+                             ('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '100'),
+                             ('Total liabilities', 'us-gaap:Liabilities', '100'),
+                             ("Total liabilities and stockholders' equity", 'us-gaap:LiabilitiesAndStockholdersEquity', '644'),
+                             ('Developed technology', None, None),
+                             ('Intangible assets:', 'us-gaap:FiniteLivedIntangibleAssetsNet', '541')])
+    _, _, _, g_lines, _, g_checks = read_balance_sheet(gp)
+    expect('a net row after a gross subtotal and a "Less" row is a subtotal; rows after the last total are on no side',
+           ([(l['caption'], l['class']) for l in g_lines if l['caption'].startswith('Property')],
+            [l['side'] for l in g_lines if l['caption'].startswith('Intangible')],
+            [c[:28] for c in g_checks if 'confirm' not in c]),
+           ([('Property, plant, and equipment, gross', 'subtotal'), ('Property, plant, and equipment, net', 'subtotal')],
+            ['after'], ["1 row(s) printed after the s"]))
+    hp = _page(title, None, [('Cash', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '162'),
+                             ('Trade receivables, net', 'us-gaap:AccountsAndNotesReceivableNet', '458'),
+                             ('Total assets held-for-sale', 'us-gaap:AssetsOfDisposalGroupIncludingDiscontinuedOperationCurrent', '38'),
+                             ('Total current assets', 'us-gaap:AssetsCurrent', '658'),
+                             ('Total assets', 'us-gaap:Assets', '658'),
+                             ('Current maturities of debt obligations', 'us-gaap:LongTermDebtCurrent', '8'),
+                             ('Total liabilities held-for-sale', 'us-gaap:LiabilitiesOfDisposalGroupIncludingDiscontinuedOperationCurrent', '12'),
+                             ('Long-term debt obligations', 'us-gaap:LongTermDebtNoncurrent', '600'),
+                             ('Total liabilities', 'us-gaap:Liabilities', '620')])
+    _, _, _, h_lines, h_tot, h_checks = read_balance_sheet(hp)
+    expect('"Total assets held-for-sale" is a line, not the total; trade receivables are not cash-like whatever the tag',
+           (h_tot, sums(h_lines)['debt_side']['debt'], {l['caption']: l['class'] for l in h_lines}.get('Trade receivables, net'),
+            [c for c in h_checks if 'confirm' not in c]),
+           ({'total_assets': 658_000.0, 'total_liabilities': 620_000.0}, 608_000.0, 'other', []))
+    hp2 = _page(title, None, [('Cash', None, '162'), ('Total assets held-for-sale', None, '38'), ('Total assets', None, '200'),
+                              ('Long-term debt', None, '600'), ('Total liabilities held for sale', None, '12'),
+                              ('Total liabilities', None, '612')])
+    _, _, _, h2_lines, h2_tot, _ = read_balance_sheet(hp2)
+    hp3 = _page(title, None, [('Cash', 'us-gaap:Cash', '162'),
+                              ('Total assets of the business being sold', 'us-gaap:AssetsOfDisposalGroupIncludingDiscontinuedOperation', '38'),
+                              ('Total assets', 'us-gaap:Assets', '200')])
+    h3 = read_balance_sheet(hp3)
+    expect('...and a disposal-group tag decides when the caption does not say so',
+           ([(l['caption'], l['side']) for l in h3[3]], h3[4]['total_assets']),
+           ([('Cash', 'asset'), ('Total assets of the business being sold', 'asset')], 200_000.0))
+    expect('...and the same rows with no XBRL tag: the caption alone decides',
+           (h2_tot, sums(h2_lines)['debt_side']['debt']), ({'total_assets': 200_000.0, 'total_liabilities': 612_000.0}, 600_000.0))
+    xl = _page('Statement of Financial Position - USD ($)', None,
+               [('Cash and Cash Equivalent', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '3,600'),
+                ('Short-Term Investments', 'us-gaap:ShortTermInvestments', '45,478'),
+                ('Accounts Receivable', 'us-gaap:AccountsReceivableNetCurrent', '3,371'),
+                ('Assets, Current', 'us-gaap:AssetsCurrent', '52,449'),
+                ('Assets', 'us-gaap:Assets', '52,449'),
+                ('Notes Payable, Current', 'us-gaap:NotesPayableCurrent', '100'),
+                ('Accounts Payable, Current', 'us-gaap:AccountsPayableCurrent', '900'),
+                ('Liabilities', 'us-gaap:Liabilities', '1,000'),
+                ('Treasury Stock, Value', 'us-gaap:TreasuryStockValue', '14,463'),
+                ('Liabilities and Equity', 'us-gaap:LiabilitiesAndStockholdersEquity', '52,449')])
+    _, _, _, x_lines, x_tot, x_checks = read_balance_sheet(xl)
+    expect('XBRL standard labels ("Assets", "Liabilities") split the sides; Treasury Stock is equity, not an asset',
+           (x_tot, sums(x_lines)['debt_side']['debt'], sums(x_lines)['asset_side']['excluded'],
+            [c for c in x_checks if 'confirm' not in c]),
+           ({'total_assets': 52_449.0, 'total_liabilities': 1_000.0}, 100.0, 0.0, []))
+    # ---- Real filings' rows, figures and SEC row styles as printed.
+    def read(rows, ttl):
+        _, _, _, ln, tot, ch = read_balance_sheet(_page(ttl, None, rows))
+        return {l['caption']: l for l in ln}, sums(ln)['debt_side'], tot, ch
+    # EX-LTD (made up, $ in Millions; every concept in the fictional ex: namespace; assets condensed to two rows): a sheet
+    # that prints XBRL's standard labels. The old reading took "Long-Term Debt, Excluding Current Maturities" — the whole
+    # long-term debt — as a subtotal of the two rows above it (27.4 within 0.5 of 27.5, "Liabilities, Current, Total" one
+    # of them) and reported only the current maturities.
+    mil = 'Condensed Consolidated Balance Sheets - USD ($) $ in Millions'
+    exf = [('Cash and Cash Equivalents, at Carrying Value', 'ex:CashAndCashEquivalentsAtCarryingValue', '$ 36.4'),
+           ('Property, Plant and Equipment, Net', 'ex:PropertyPlantAndEquipmentNet', '191.7'),
+           ('Assets, Total', 'ex:Assets', '228.1', 'u'),
+           ('Liabilities, Current [Abstract]', 'ex:LiabilitiesCurrentAbstract', None),
+           ('Accounts Payable, Current', 'ex:AccountsPayableCurrent', '18.6'),
+           ('Long-Term Debt, Current Maturities', 'ex:LongTermDebtCurrent', '2.5'),
+           ('Taxes Payable, Current', 'ex:TaxesPayableCurrent', '1.9'),
+           ('Liabilities, Current, Total', 'ex:LiabilitiesCurrent', '23.0', 'u'),
+           ('Deferred Income Tax Liabilities, Net', 'ex:DeferredIncomeTaxLiabilitiesNet', '4.4'),
+           ('Long-Term Debt, Excluding Current Maturities', 'ex:LongTermDebtNoncurrent', '27.5'),
+           ('Liabilities, Total', 'ex:Liabilities', '54.9', 'u'),
+           ('Equity, Attributable to Parent [Abstract]', 'ex:StockholdersEquityAbstract', None),
+           ('Common Stock and Additional Paid in Capital', 'ex:CommonStocksIncludingAdditionalPaidInCapital', '120.6'),
+           ('Retained Earnings (Accumulated Deficit)', 'ex:RetainedEarningsAccumulatedDeficit', '52.6'),
+           ('Equity, Attributable to Parent, Total', 'ex:StockholdersEquity', '173.2', 'u'),
+           ('Liabilities and Equity, Total', 'ex:LiabilitiesAndStockholdersEquity', '$ 228.1', 'u')]
+
+    def exf_read(rows):
+        ln, d, tot, ch = read(rows, mil)
+        return (ln['Long-Term Debt, Excluding Current Maturities']['class'], ln['Liabilities, Current, Total']['class'],
+                round(d['debt']), round(d['incl_finance_leases']), round(tot['total_liabilities']),
+                [c[:40] for c in ch if 'sum to' in c or 'subtotal' in c])
+    exf_want = ('debt', 'subtotal', 30_000_000, 30_000_000, 54_900_000, [])
+    expect('EX-LTD: $27.5M of long-term debt is a debt line, not a subtotal of the two rows above it', exf_read(exf), exf_want)
+    expect('EX-LTD without SEC\'s total-row style: the ", Total" caption and the printed digit still carry it',
+           exf_read([r[:3] for r in exf]), exf_want)
+    # The kind rule alone, to the unit: a debt row exactly equal to rows of other kinds is not their subtotal.
+    kg_ln, kg_d, _, kg_ch = read([('Cash', 'us-gaap:Cash', '1,000'), ('Total assets', 'us-gaap:Assets', '1,000'),
+                                  ('Other liabilities:', None, None),
+                                  ('Accrued expenses', 'us-gaap:AccruedLiabilitiesCurrent', '300'),
+                                  ('Contingent consideration', 'ex:ContingentConsideration', '148'),
+                                  ('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '448'),
+                                  ('Total liabilities', 'us-gaap:Liabilities', '896')], title)
+    expect('a debt row equal to two rows of other kinds stays debt, and says so',
+           (kg_ln['Long-term debt']['class'], kg_d['debt'], [c[:40] for c in kg_ch]),
+           ('debt', 448_000.0, ['"Long-term debt" equals the 2 rows above']))
+    # The printed digit alone. FMC 10-Q, 2026-06-30 (R5.htm, $ in Millions), current liabilities as filed: "Income taxes"
+    # 43.1 was within 0.5 of 39.6 + 3.3 = 42.9 and was dropped; "Total current liabilities" then matched nothing.
+    fmc_ln, fmc_d, _, fmc_ch = read([('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '9,144.8'),
+                                     ('Total assets', 'us-gaap:Assets', '9,144.8', 'u'),
+                                     ('Current liabilities', 'us-gaap:LiabilitiesCurrentAbstract', None),
+                                     ('Short-term debt and current portion of long-term debt', 'us-gaap:DebtCurrent', '326.3'),
+                                     ('Accounts payable, trade and other', 'us-gaap:AccountsPayableCurrent', '657.8'),
+                                     ('Advance payments from customers', 'us-gaap:ContractWithCustomerLiabilityCurrent', '35.5'),
+                                     ('Accrued and other liabilities', 'us-gaap:AccruedLiabilitiesCurrent', '606.8'),
+                                     ('Accrued customer rebates', 'fmc:AccruedCustomerRebates', '632.4'),
+                                     ('Guarantees of vendor financing', 'fmc:GuaranteesOfVendorFinancing', '39.6'),
+                                     ('Accrued pension and other postretirement benefits, current',
+                                      'us-gaap:PensionAndOtherPostretirementDefinedBenefitPlansCurrentLiabilities', '3.3'),
+                                     ('Income taxes', 'us-gaap:AccruedIncomeTaxesCurrent', '43.1'),
+                                     ('Liabilities held for sale',
+                                      'us-gaap:LiabilitiesOfDisposalGroupIncludingDiscontinuedOperationCurrent', '34.6'),
+                                     ('Total current liabilities', 'us-gaap:LiabilitiesCurrent', '2,379.4', 'u')], mil)
+    expect('FMC: a sum matches to the printed digit — "Income taxes" is a line and the total adds up',
+           (fmc_ln['Income taxes']['class'], fmc_ln['Total current liabilities'].get('sums_rows_above'), fmc_ch),
+           ('other', 9, []))
+    # True subtotals are still not double counted: the filer's own total of its debt rows (caption, SEC style to its
+    # parts' rounding, or bare arithmetic), and a "Total" row off its parts by rounding (ALV 10-Q, 2026-06-30: 2,099 vs
+    # 1,688 + 180 + 110 + 122 = 2,100, $ in Millions, which used to raise "does not equal the rows above it").
+    def debt_of(rows, tl, ttl=title):
+        ln, d, _, ch = read([('Cash', 'us-gaap:Cash', '9,000'), ('Total assets', 'us-gaap:Assets', '9,000'),
+                             ('Long-term debt:', 'ex:LongTermDebtAbstract', None)] + rows +
+                            [('Total liabilities', 'us-gaap:Liabilities', tl)], ttl)
+        return [ln[r[0]]['class'] for r in rows], d['debt'], [c[:40] for c in ch if 'treated as a subtotal' not in c]
+    tl_rows = [('Term loan', 'ex:TermLoan', '400'), ('Senior notes', 'ex:SeniorNotes', '200')]
+    expect('a bare row equal to the debt rows above it is their subtotal',
+           debt_of(tl_rows + [('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '600')], '600'),
+           (['debt', 'debt', 'subtotal'], 600_000.0, []))
+    expect('...and so is one in SEC\'s total style that is off its parts by the rounding of two',
+           debt_of(tl_rows + [('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '601', 'u')], '600'),
+           (['debt', 'debt', 'subtotal'], 600_000.0, []))
+    expect('...and one captioned in XBRL\'s "..., Total" form, unstyled, under a concept that is not a total concept',
+           debt_of(tl_rows + [('Long-term Debt, Total', 'us-gaap:LongTermDebt', '601')], '600'),
+           (['debt', 'debt', 'subtotal'], 600_000.0, []))
+    expect('...and a current-liabilities total known by its concept alone, off its parts by rounding',
+           debt_of([('Bank borrowings', 'ex:BankBorrowings', '100'), ('Trade payables', 'us-gaap:AccountsPayableCurrent', '200'),
+                    ('Current liabilities', 'us-gaap:LiabilitiesCurrent', '301')], '300'),
+           (['debt', 'other', 'subtotal'], 100_000.0, []))
+    expect('ALV: a "Total" row off its parts by rounding sums them, and raises nothing',
+           debt_of([('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '1,688'),
+                    ('Pension liability', 'us-gaap:DefinedBenefitPensionPlanLiabilitiesNoncurrent', '180'),
+                    ('Operating lease liabilities - non-current', 'us-gaap:OperatingLeaseLiabilityNoncurrent', '110'),
+                    ('Other non-current liabilities', 'us-gaap:OtherLiabilitiesNoncurrent', '122'),
+                    ('Total non-current liabilities', 'us-gaap:LiabilitiesNoncurrent', '2,099', 'u')], '2,100', mil),
+           (['debt', 'other', 'operating_lease', 'other', 'subtotal'], 1_688_000_000.0, []))
+    expect('a "Total" debt row that equals no run of rows above it is the only place its amount is: counted',
+           debt_of([('Accounts payable', 'us-gaap:AccountsPayableCurrent', '100'),
+                    ('Total long-term debt', 'ex:LongTermDebtTotal', '500')], '600'),
+           (['other', 'debt'], 500_000.0, ['"Total long-term debt" is captioned as a']))
+    # RVTY 10-Q, 2026-07-05 (R5.htm, $ in Thousands), assets as filed: SEC's total style on a row nothing above adds up to
+    # is not a subtotal — its property stays in the sum and the sheet reconciles.
+    rv_ln, _, rv_tot, rv_ch = read([('Current assets:', 'us-gaap:AssetsCurrentAbstract', None),
+                                    ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '$ 1,022,943'),
+                                    ('Accounts receivable, net', 'us-gaap:AccountsReceivableNetCurrent', '709,175'),
+                                    ('Inventories, net', 'us-gaap:InventoryNet', '378,502'),
+                                    ('Other current assets', 'us-gaap:OtherAssetsCurrent', '187,101'),
+                                    ('Total current assets', 'us-gaap:AssetsCurrent', '2,297,721', 'u'),
+                                    ('Property, plant and equipment, net:', 'us-gaap:PropertyPlantAndEquipmentAbstract', None),
+                                    ('Property, plant and equipment, net', 'us-gaap:PropertyPlantAndEquipmentNet', '456,251', 'u'),
+                                    ('Operating Lease, Right-of-Use Asset', 'us-gaap:OperatingLeaseRightOfUseAsset', '150,945'),
+                                    ('Intangible assets, net', 'us-gaap:IntangibleAssetsNetExcludingGoodwill', '2,224,001'),
+                                    ('Goodwill', 'us-gaap:Goodwill', '6,607,802'),
+                                    ('Other assets, net', 'us-gaap:OtherAssetsNoncurrent', '309,114'),
+                                    ('Total assets', 'us-gaap:Assets', '12,045,834', 'u')],
+                                   'Condensed Consolidated Balance Sheets - USD ($) $ in Thousands')
+    expect('RVTY: a styled row that nothing above adds up to stays a line',
+           (rv_ln['Property, plant and equipment, net']['class'], rv_tot['total_assets'], rv_ch),
+           ('other', 12_045_834_000.0, []))
+    # EX-MBR (made up, $ in Thousands; every concept in the fictional ex: namespace; assets condensed to one row): its
+    # long-term debt is reported only by member (one row per facility), printed after the last total. Read as "on no
+    # side", that debt was missing and the liabilities did not reconcile.
+    exk = [('Cash', 'ex:CashAndCashEquivalentsAtCarryingValue', '$ 41,286'),
+           ('Total assets', 'ex:Assets', '41,286', 'u'),
+           ('Current liabilities:', 'ex:LiabilitiesCurrentAbstract', None),
+           ('Accounts payable', 'ex:AccountsPayableCurrent', '3,174'),
+           ('Accrued expenses', 'ex:AccruedLiabilitiesCurrent', '2,058'),
+           ('Deferred revenue', 'ex:ContractWithCustomerLiabilityCurrent', '1,433'),
+           ('Current portion of long-term debt', 'ex:LongTermDebtCurrent', '750'),
+           ('Income taxes payable', 'ex:AccruedIncomeTaxesCurrent', '287'),
+           ('Total current liabilities', 'ex:LiabilitiesCurrent', '7,702', 'u'),
+           ('Non-current liabilities:', 'ex:LiabilitiesNoncurrentAbstract', None),
+           ('Deferred revenue, non-current', 'ex:ContractWithCustomerLiabilityNoncurrent', '918'),
+           ('Asset retirement obligations', 'ex:AssetRetirementObligationsNoncurrent', '644'),
+           ('Other long-term liabilities', 'ex:OtherLiabilitiesNoncurrent', '1,206'),
+           ('Total non-current liabilities', 'ex:LiabilitiesNoncurrent', '9,318', 'u'),
+           ('Total liabilities', 'ex:Liabilities', '17,020', 'u'),
+           ("Stockholders' equity:", 'ex:StockholdersEquityAbstract', None),
+           ('Common stock and additional paid-in capital', 'ex:CommonStocksIncludingAdditionalPaidInCapital', '18,940'),
+           ('Retained earnings', 'ex:RetainedEarningsAccumulatedDeficit', '5,326'),
+           ("Total stockholders' equity", 'ex:StockholdersEquity', '24,266', 'u'),
+           ("Total liabilities and stockholders' equity", 'ex:LiabilitiesAndStockholdersEquity', '41,286', 'u'),
+           ('Revolving Credit Facility [Member]', None, None, 'h'),
+           ('Non-current liabilities:', 'ex:LiabilitiesNoncurrentAbstract', None),
+           ('Long-term debt, non-current', 'ex:LongTermDebtNoncurrent', '5,400'),
+           ('Equipment Loan [Member]', None, None, 'h'),
+           ('Non-current liabilities:', 'ex:LiabilitiesNoncurrentAbstract', None),
+           ('Long-term debt, non-current', 'ex:LongTermDebtNoncurrent', '$ 1,150')]
+    thou = 'CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) - USD ($) $ in Thousands'
+
+    def exk_read(rows):
+        _, _, _, ln, _, ch = read_balance_sheet(_page(thou, None, rows))
+        return (sums(ln)['debt_side']['debt'],
+                [(l['side'], l['class'], l.get('after_last_total', False)) for l in ln if l['caption'] == 'Long-term debt, non-current'],
+                [c[:32] for c in ch if 'sum to' in c])
+    expect('EX-MBR: member-only rows that close the liabilities are counted on that side — the long-term debt is debt',
+           exk_read(exk), (7_300_000.0, [('liability', 'debt', True)] * 2, []))
+    expect('...and member rows that do not close it stay off, all of them, and the gap is raised',
+           exk_read(exk[:-1]), (750_000.0, [('after', 'other', False)], ['liability rows sum to 10,470,000']))
+    # DE 10-Q, 2026-08-02 (R4.htm, $ in Millions), assets and liabilities as filed (equity condensed): after the last
+    # total SEC prints the financing receivables by member, a breakdown of "Other assets" and the securitized member's
+    # own "Total Assets" ($6,472M), which was read as the statement's — non-liquid assets came out at -216%.
+    de = [('ASSETS', 'us-gaap:AssetsAbstract', None),
+          ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '$ 8,928'),
+          ('Marketable securities', 'us-gaap:MarketableSecurities', '1,350'),
+          ('Trade accounts and notes receivable - net', 'us-gaap:AccountsReceivableNet', '7,723'),
+          ('Other receivables', 'us-gaap:OtherReceivables', '2,466'),
+          ('Equipment on operating leases - net', 'us-gaap:PropertySubjectToOrAvailableForOperatingLeaseNet', '7,400'),
+          ('Inventories', 'us-gaap:InventoryNet', '7,811'),
+          ('Property and equipment - net', 'ex:PropertyPlantAndEquipmentNet', '8,006'),
+          ('Goodwill', 'us-gaap:Goodwill', '4,466'),
+          ('Other intangible assets - net', 'us-gaap:FiniteLivedIntangibleAssetsNet', '940'),
+          ('Retirement benefits', 'us-gaap:DefinedBenefitPlanAssetsForPlanBenefitsNoncurrent', '3,541'),
+          ('Deferred income taxes', 'us-gaap:DeferredIncomeTaxAssetsNet', '2,343'),
+          ('Other assets', 'us-gaap:OtherAssets', '3,457'),
+          ('Total Assets', 'us-gaap:Assets', '107,607', 'u'),
+          ('LIABILITIES', 'us-gaap:LiabilitiesAbstract', None),
+          ('Short-term borrowings', 'us-gaap:DebtCurrent', '17,115'),
+          ('Short-term securitization borrowings', 'us-gaap:SecuredDebt', '6,095'),
+          ('Accounts payable and accrued expenses', 'us-gaap:AccountsPayableAndAccruedLiabilitiesCurrentAndNoncurrent', '13,668'),
+          ('Deferred income taxes', 'us-gaap:DeferredIncomeTaxLiabilitiesNet', '411'),
+          ('Long-term borrowings', 'ex:LongTermDebtAndFinanceLeasesNoncurrent', '40,626'),
+          ('Retirement benefits and other liabilities', 'ex:PensionAndOtherLiabilities', '1,651'),
+          ('Total liabilities', 'us-gaap:Liabilities', '79,566', 'u'),
+          ("STOCKHOLDERS' EQUITY", 'us-gaap:StockholdersEquityAbstract', None),
+          ("Total stockholders' equity", 'us-gaap:StockholdersEquity', '28,041', 'u'),
+          ("Total Liabilities and Stockholders' Equity", 'us-gaap:LiabilitiesAndStockholdersEquity', '107,607', 'u'),
+          ('Unrestricted', None, None, 'h'),
+          ('ASSETS', 'us-gaap:AssetsAbstract', None),
+          ('Financing receivables - net', 'ex:NotesReceivableAndNetInvestmentInLeaseNet', '42,860'),
+          ('Securitized', None, None, 'h'),
+          ('ASSETS', 'us-gaap:AssetsAbstract', None),
+          ('Financing receivables - net', 'ex:NotesReceivableAndNetInvestmentInLeaseNet', '$ 6,316'),
+          ('Other assets', 'us-gaap:OtherAssets', '$ 156'),
+          ('Total Assets', 'us-gaap:Assets', '$ 6,472', 'u')]
+    # CR 10-Q, 2026-06-30 (R5.htm, $ in Millions), liabilities as filed (assets and equity condensed): "Short-term
+    # borrowings" is printed bare after the last total, under no heading. The earlier engine read $1,087.1M of debt,
+    # not $1,098.4M.
+    cr_ln, cr_d, _, cr_ch = read([('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '$ 4,030.8'),
+                                  ('Total assets', 'us-gaap:Assets', '4,030.8', 'u'),
+                                  ('Current liabilities:', 'us-gaap:LiabilitiesCurrentAbstract', None),
+                                  ('Accounts payable', 'us-gaap:AccountsPayableCurrent', '185.7'),
+                                  ('Accrued liabilities', 'us-gaap:AccruedLiabilitiesCurrent', '324.8'),
+                                  ('U.S. and foreign taxes on income', 'us-gaap:AccruedIncomeTaxesCurrent', '5.7'),
+                                  ('Total current liabilities', 'us-gaap:LiabilitiesCurrent', '527.5', 'u'),
+                                  ('Long-term debt, net', 'us-gaap:LongTermDebtNoncurrent', '1,087.1'),
+                                  ('Accrued pension, postretirement benefits and post-employment',
+                                   'us-gaap:PensionAndOtherPostretirementDefinedBenefitPlansLiabilitiesNoncurrent', '42.4'),
+                                  ('Long-term deferred tax liability', 'us-gaap:DeferredIncomeTaxLiabilitiesNet', '105.8'),
+                                  ('Other liabilities', 'us-gaap:OtherLiabilitiesNoncurrent', '88.1'),
+                                  ('Total liabilities', 'us-gaap:Liabilities', '1,850.9', 'u'),
+                                  ('Equity:', 'us-gaap:StockholdersEquityAbstract', None),
+                                  ('Total equity', 'us-gaap:StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest',
+                                   '2,179.9', 'u'),
+                                  ('Total liabilities and equity', 'us-gaap:LiabilitiesAndStockholdersEquity', '4,030.8', 'u'),
+                                  ('Restricted Cash, Current', 'us-gaap:RestrictedCashCurrent', '0.0'),
+                                  ('Short-term borrowings', 'us-gaap:ShortTermBorrowings', '$ 11.3')], mil)
+    expect('CR: a bare debt row after the last total, placed by its words, is counted when it closes the liabilities',
+           ((cr_ln['Short-term borrowings']['side'], cr_ln['Short-term borrowings']['class']), round(cr_d['debt']),
+            [c[:24] for c in cr_ch if 'sum to' in c]), (('liability', 'debt'), 1_098_400_000, []))
+    _, _, _, de_ln, de_tot, de_ch = read_balance_sheet(_page(mil, None, de))
+    expect('DE: a member\'s "Total Assets" after the last total is not the statement\'s; member-only receivables close the '
+           'assets; a breakdown of a face row stays off',
+           (de_tot['total_assets'], sums(de_ln)['debt_side']['debt'],
+            [(l['side'], l['class']) for l in de_ln if l['caption'] == 'Financing receivables - net'],
+            [l['side'] for l in de_ln if l['caption'] == 'Other assets'], [c[:24] for c in de_ch if 'sum to' in c]),
+           (107_607_000_000.0, 63_836_000_000.0, [('asset', 'review')] * 2, ['asset', 'after'], []))
+    # Capitalization-first sheets (water utilities). The equity block
+    # comes first on the liabilities side; long-term debt and the current liabilities follow its total. Read as equity,
+    # WTRG, YORW and two other utilities all printed debt $0 -- a false PASS on any such filer.
+    fx = os.environ.get('SEC_SCREEN_FIXTURES') or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'sec_screen')
+
+    def real(name):
+        try:
+            with open(os.path.join(fx, name), encoding='utf-8') as fh:
+                return read_balance_sheet(fh.read())
+        except OSError as e:
+            return None, None, None, [], {}, [f'fixture missing: {e}']
+    _, _, _, yl, _, ych = real('YORW_10-Q_2026-06-30_R2.htm')
+    expect('YORW 10-Q 2026-06-30 (real page): debt = LONG-TERM DEBT 189,364 + current portion 340 + short-term borrowings 0',
+           (sums(yl)['debt_side']['debt'], [(l['caption'], l['side'], l['class']) for l in yl if l['class'] == 'debt'], ych),
+           (189_704_000.0, [('LONG-TERM DEBT', 'liability', 'debt'), ('Short-term borrowings', 'liability', 'debt'),
+                            ('Current portion of long-term debt', 'liability', 'debt')], []))
+    _, _, _, wl, _, wch = real('WTRG_10-Q_2026-06-30_R2.htm')
+    expect('WTRG 10-Q 2026-06-30 (real page): debt = LTD net 8,421,198 + current portion 42,312 + loans payable 41,000 '
+           '+ book overdraft 14,899; the net LTD row is the subtotal of its two parts',
+           (sums(wl)['debt_side']['debt'], [l['class'] for l in wl if l['tag'] == 'us-gaap:LongTermDebtNoncurrent'], wch),
+           (8_519_409_000.0, ['subtotal'], []))
+    cap_head = [('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '1,000'),
+                ('Total assets', 'us-gaap:Assets', '1,000'),
+                ('CAPITALIZATION AND LIABILITIES', 'ex:CapitalizationAndLiabilitiesAbstract', None),
+                ("Stockholders' equity:", 'us-gaap:StockholdersEquityAbstract', None),
+                ('Common stock', 'us-gaap:CommonStockValue', '300'),
+                ('Retained earnings', 'us-gaap:RetainedEarningsAccumulatedDeficit', '100')]
+    cap_tail = [('Current liabilities:', 'us-gaap:LiabilitiesCurrentAbstract', None),
+                ('Notes payable to bank', 'ex:BankNotes', '50'),
+                ('Accounts payable', 'us-gaap:AccountsPayableCurrent', '100'),
+                ('Total current liabilities', 'us-gaap:LiabilitiesCurrent', '150'),
+                ('Total capitalization and liabilities', 'us-gaap:LiabilitiesAndStockholdersEquity', '1,000')]
+    _, _, _, ca, _, cach = read_balance_sheet(_page(title, None, cap_head + [
+        ("Total common stockholders' equity", 'ex:CommonEquityTotal', '400'),
+        ('First mortgage bonds', 'ex:FirstMortgageBonds', '450'),
+        ('Total capitalization', 'ex:CapitalizationTotal', '850')] + cap_tail))
+    expect('capitalization sheet, filer tags only: the equity total (by caption) closes the block; bonds and bank notes '
+           'after it are debt; "Total capitalization" adds up from equity + debt',
+           (sums(ca)['debt_side']['debt'], [l['class'] for l in ca if l['caption'] == 'Total capitalization'], cach),
+           (500_000.0, ['subtotal'], []))
+    _, _, _, cb, _, cbch = read_balance_sheet(_page(title, None, cap_head + [
+        ('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '450'),
+        ('Total capitalization', 'ex:CapitalizationTotal', '850')] + cap_tail))
+    expect('capitalization sheet with no equity subtotal: a debt concept inside the equity block is still debt',
+           (sums(cb)['debt_side']['debt'], [(l['side'], l['class']) for l in cb if l['caption'] == 'Long-term debt']),
+           (500_000.0, [('liability', 'debt')]))
+    # CCI 10-Q 2026-06-30: a blank first column mislabelled "Dec. 31, 2026"; the statement is in the second.
+    _, _, _, cl, ctot, cch = real('CCI_10-Q_2026-06-30_R2.htm')
+    expect('CCI (real page): a nearly blank first column is not the value column; debt = current maturities 2,260 + '
+           'long-term obligations 15,979 ($M), total assets 21,512, and the column switch is said',
+           (sums(cl)['debt_side']['debt'], ctot.get('total_assets'), any('nearly blank' in c for c in cch),
+            any(c.startswith(DEBT_ZERO) for c in cch)), (18_239_000_000.0, 21_512_000_000.0, True, False))
+    _, _, _, zl, _, zch = read_balance_sheet(_page(title, None, [
+        ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '1,000'),
+        ('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '500'),
+        ('Accounts payable', 'us-gaap:AccountsPayableCurrent', '100')]))
+    expect('debt $0 while a debt-concept row has a value (an unsplit sheet: no Total assets) fails loudly, naming it',
+           (sums(zl)['debt_side']['debt'], [c[:len(DEBT_ZERO)] for c in zch if c.startswith(DEBT_ZERO)],
+            any('LongTermDebtNoncurrent' in c for c in zch if c.startswith(DEBT_ZERO))), (0, [DEBT_ZERO], True))
+    _, _, _, rl, _, rch = read_balance_sheet(_page(two_title, two_head, [
+        ('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', ['1,000', '400']),
+        ('Total assets', 'us-gaap:Assets', ['1,000', '1,000']),
+        ('Term loan', 'us-gaap:LongTermDebtNoncurrent', [' ', '600']),
+        ('Accounts payable', 'us-gaap:AccountsPayableCurrent', ['100', '100']),
+        ('Total liabilities', 'us-gaap:Liabilities', ['100', '700'])]))
+    expect('a debt-free filer that repaid its loan (a value only in the prior column) raises no alarm',
+           (sums(rl)['debt_side']['debt'], [c for c in rch if c.startswith(DEBT_ZERO)]), (0, []))
+    print(f'selftest: {ok}/{ok + bad}')
+    return 0 if not bad else 1
+
+
+# ---------------------------------------------------------------------------------------------------- main
+def kv(pairs, name):
+    out = {}
+    for p in pairs:
+        k, _, v = p.partition('=')
+        try:
+            out[k.strip().upper().replace('.', '-')] = float(v)
+        except ValueError:
+            sys.exit(f'{name} wants TICKER=NUMBER, got {p!r}')
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Every balance-sheet line from SEC EDGAR, classified for the screen. '
+                                             'Read the module docstring for the classes and the rules.')
+    ap.add_argument('tickers', nargs='*', help='US-listed tickers (SEC ticker map; class shares as BRK-B)')
+    ap.add_argument('--price', action='append', default=[], metavar='TICKER=PX',
+                    help="the run's own cited quote; market value = price × cover-page shares")
+    ap.add_argument('--market-value', action='append', default=[], metavar='TICKER=VALUE',
+                    help='any denominator your standard names (e.g. a trailing average), in the statement currency')
+    ap.add_argument('--out-dir', help='write DIR/<TICKER>.json per ticker instead of one document on stdout')
+    ap.add_argument('--selftest', action='store_true', help='check the parser and classes on fixed pages; no network')
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    if not a.tickers:
+        ap.print_usage(sys.stderr)
+        return 2
+    ua = user_agent()
+    prices, mvs = kv(a.price, '--price'), kv(a.market_value, '--market-value')
+    cik = {v['ticker'].upper(): int(v['cik_str'])
+           for v in json.loads(get('https://www.sec.gov/files/company_tickers.json', ua)).values()}
+    results = {}
+    for raw in a.tickers:
+        tk = raw.strip().upper().replace('.', '-')
+        try:
+            results[tk] = (screen(tk, cik[tk], ua, prices.get(tk), mvs.get(tk)) if tk in cik
+                           else {'ticker': tk, 'error': 'not in the SEC ticker map (not an SEC registrant?)'})
+        except Exception as e:                                 # one bad filing must not lose the others
+            results[tk] = {'ticker': tk, 'error': f'{type(e).__name__}: {e}'[:300]}
+        print(summary(results[tk]), file=sys.stderr)
+    stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    if a.out_dir:
+        os.makedirs(a.out_dir, exist_ok=True)
+        for tk, r in results.items():
+            p = os.path.join(a.out_dir, f'{tk}.json')
+            with open(p, 'w') as fh:
+                json.dump({'generated': stamp, **r}, fh, indent=1)
+            print(f'wrote {p}', file=sys.stderr)
+    else:
+        json.dump({'generated': stamp, 'source': 'SEC EDGAR: FilingSummary.xml + statement R pages', 'results': results},
+                  sys.stdout, indent=1)
+        print()
+    return 1 if any('error' in r for r in results.values()) else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

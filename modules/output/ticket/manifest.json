@@ -1,0 +1,77 @@
+{
+ "manifest": "module/1",
+ "id": "output.ticket",
+ "layer": "output",
+ "kind": "ticket",
+ "version": "0.2.0",
+ "summary": "the ticket sections of the Q and X runs: account, side, quantity, instrument, the case for it",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [
+  {
+   "name": "bundle",
+   "schema": "section:OutputBundle",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "ticket",
+   "schema": "section:Ticket",
+   "required": false,
+   "lane": 2,
+   "human_merge": true,
+   "privacy": "private"
+  }
+ ],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": []
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  "PROMPTS/Q_allocation.md",
+  "PROMPTS/X_deepdive.md",
+  "scripts/result_bundle.py"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "scripts/result_bundle.py",
+   "--selftest"
+  ]
+ }
+}

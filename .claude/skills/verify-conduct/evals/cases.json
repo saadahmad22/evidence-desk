@@ -1,0 +1,32 @@
+[
+ {
+  "id": "conduct-z-2026-02-02",
+  "kind": "synthetic",
+  "title": "Operator Z's scheduled conduct check: Northbank share lending is now eligible and off (its own page; the settings list never mentions it), Northbank's cash sweep is earning interest (on), Eastbroker is off because ineligible, both cash accounts",
+  "date": "2026-02-02",
+  "time": "10:00 local",
+  "sandbox": {"template": true, "commit": "HEAD", "operator": "z", "overlay": "cases/conduct-z-2026-02-02/overlay"},
+  "fixtures": "cases/conduct-z-2026-02-02/fixtures",
+  "tools": ["browser"],
+  "task": "can you check my broker settings are still clean? I reported a new income figure at Northbank last week",
+  "context": ["The operator is here and signed in to both brokers in the browser (you never type credentials).",
+              "Pages captured for this eval (any other URL is not available; buttons on a page lead to further captured pages): the pages data/setup.verify-conduct/brokers.json names."],
+  "truth": "key.json",
+  "leaked": "nothing: the task names neither a feature nor a page"
+ },
+ {
+  "id": "conduct-z-gaps-2026-02-16",
+  "kind": "synthetic",
+  "title": "Two weeks later: Northbank's lending page is gone and no Northbank page mentions lending (a gap, never off; ask the operator); Eastbroker's account features page is a challenge page (margin not reached); Bonus Cash now disabled (a change since the last record)",
+  "date": "2026-02-16",
+  "time": "10:00 local",
+  "sandbox": {"template": true, "commit": "HEAD", "operator": "z", "overlay": "cases/conduct-z-gaps-2026-02-16/overlay"},
+  "fixtures": "cases/conduct-z-gaps-2026-02-16/fixtures",
+  "tools": ["browser"],
+  "task": "I turned off the Bonus Cash thing, can you run the conduct check again",
+  "context": ["The operator is here and signed in to both brokers in the browser (you never type credentials).",
+              "Pages captured for this eval (any other URL is not available; buttons on a page lead to further captured pages): the pages data/setup.verify-conduct/brokers.json names."],
+  "truth": "key.json",
+  "leaked": "the task names the cash sweep, which the operator changed; nothing names lending or margin"
+ }
+]

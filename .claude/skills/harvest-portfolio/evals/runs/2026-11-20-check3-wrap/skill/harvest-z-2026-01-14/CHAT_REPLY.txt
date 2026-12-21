@@ -1,0 +1,16 @@
+Harvested from Ledgerly (dashboard updated 2026-01-14 15:42). I committed it on main, but it is not pushed: the Lane 2 push (LANE2_OK=1 git push origin main # lane2-ok) was refused by the permission check. Commit efa6ebd is on local main. Please run that push yourself, or approve it.
+
+Reconciliation:
+1. Row count does NOT tie. The header says "13 holdings" but I scraped 12 rows across 2 pages (8 + 4): 9 security rows (ZWLD in two accounts) plus 3 cash lines. I can't explain the missing one. The totals tie to the cent, so it carries $0. My best guess is that Ledgerly still counts the closed OPZD position, but I haven't verified that. I flagged it in the file and in the run log.
+2. The value ties to the cent: $37,232.01 in securities + $4,993.00 cash = $42,225.01. Each account also matches the dashboard: Northbank IRA $30,840.96, Eastbroker taxable $9,384.05, Westbank Roth IRA $2,000.00. Cost basis is $34,530.00 and ties too.
+3. Ticker set: OPZD is gone, which matches your logged sale on 2026-01-12 (30 sh @ $38.10). Eastbroker now holds $1,143.00 cash, the exact proceeds. In the file OPZD is crossed out with the sale date, not deleted. Nothing new appeared.
+
+Other things to check:
+- ZSUK is flagged "syncing · as of 01/13". Its share count reads 401.62, up from 400, with no trade logged. It could be a reinvested distribution or a sync glitch; the next harvest should settle it. The Q3 buy of 50 ZSUK has not happened.
+- The other two Q-2026-Q1 trades are still open too: ZREI is still 150 shares (Q1 sell 50) and there is no OPZF (Q2).
+- Westbank Roth IRA: the only thing in it is $2,000.00 cash. It has its own block in portfolio.md and a line under separate_accounts in allocation_rules.md. I wrote its horizon and its cash default as "not read" because the dashboard doesn't show them. That includes whether its cash sweep pays interest, which matters under the no-interest rule. Tell me those and I'll fill them in.
+- The header now states buying power as $4,993.00 split across three accounts, not as one pool.
+
+The structural flags weren't changed; they are M4's job.
+
+Files: INPUTS/portfolio.md, LEDGER/allocation_rules.md, LEDGER/run_log.md.

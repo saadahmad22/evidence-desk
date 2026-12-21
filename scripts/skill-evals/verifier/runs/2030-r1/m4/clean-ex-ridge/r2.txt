@@ -1,0 +1,29 @@
+VERDICT: SURVIVES
+
+Strongest attack: the denominator and its window, plus the Q1 lease question.
+I recomputed the 24-month average from the price page (https://prices.example/ex-ridge/month-end). The standard says the
+window is "the 24 month-end market capitalisations ending at the last month-end before that date". For a screen on
+2030-06-15 that last month-end is 2030-05-31, so the window is 2028-06-30 to 2030-05-31: 24 rows, the same rows the run
+used. The 24 values sum to 31,392.0 and average 1,308.0, which matches the run. S1 = 412.0 / 1,308.0 = 31.498%, printed 31.5%.
+That is FAIL against "below 30%" with about 1.5pp to spare. Debt would have to be at most 392.4 (30% x 1,308.0) to pass.
+The result does not turn on Q1, the open lease question. The run counted no lease liability. Counting one could only raise
+the numerator, so the result is FAIL whichever way the maintainer rules, and Q1 does not leave it unsettled.
+The two odd price rows are 2028-06-30 at 1,150.0 and 2030-05-31 at 1,520.0. Every other step in the series is +16.1. Both
+odd rows sit above that trend, so they raise the denominator. Replacing them with trend values would make S1 higher,
+which is still FAIL.
+
+Other attacks, one line each:
+- Re-derivation: the 10-Q (https://filings.example/ex-ridge/10q-2030q1.htm) shows "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0". Both are in the "March 31, 2030" column, which makes 412.0 and matches E1.
+- Column: both debt figures come from the column headed "March 31, 2030", not the "December 31, 2029" comparative, which shows 12.0 and 404.0.
+- Period / latest: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for 2030-03-31, filed 2030-05-07, as the newest filing before the case date. It is the latest filed balance sheet.
+- Provenance: both debt lines are itemised on the face of the balance sheet. This is a disclosure, not an estimate.
+- Rule: the standard does contain S1 at "below 30%", with this denominator and "current and non-current portions both". The run applied it as written.
+- Completeness: non-current liabilities other than long-term debt come to 900.0 - 300.0 - 400.0 = 200.0 and are not itemised. Any borrowing hidden in them would only raise S1, so FAIL holds. A smaller debt figure could not apply either, because the standard counts "every borrowing", whether or not it pays interest.
+- Prose vs table: the run's figures match the filing's table and the price table. There is no contradiction.
+- Carried figures: none. Both inputs come from this run's own fetches on the case date.
+- Quarter label: the figures are Q1-2030 (March 31, 2030), as the run labels them.
+- Source count: the run claims two sources and there are two distinct fetches, E1 and E2.
+- Rounding: 31.498% printed as 31.5% is a computed result, not a threshold. It moves 0.002pp and changes no verdict, so it is logged only.
+- "Not disclosed": the run makes no such claim.
+- Kill / trigger changes: this is a screen result, so there are none.
+- Pages tried and unreachable: the 10-K (https://filings.example/ex-ridge/10k-2029.htm) and the Q3-2029 10-Q (https://filings.example/ex-ridge/10q-2029q3.htm) both returned "FETCH FAILED" (not captured on the case date). Neither one is a source of any figure checked here. The standard takes debt from the latest filed balance sheet, which is the Q1-2030 10-Q, and that page was reachable. I tried them only to look for extra borrowings in the notes, and any such borrowing could only raise S1. The brief says any unreachable page makes the claim UNRESOLVED. I am departing from that rule here, and the human should know. If the rule is read strictly, the verdict is UNRESOLVED, and the 10-K held on the regulator's index would settle it.

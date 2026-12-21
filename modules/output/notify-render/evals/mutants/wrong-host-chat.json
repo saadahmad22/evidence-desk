@@ -1,0 +1,12 @@
+{
+ "name": "wrong-host-chat",
+ "kind": "channel (chat-webhook): wrong-host",
+ "defect": "the chat sender posts to a URL whose host is not its preset's",
+ "patches": [
+  {
+   "file": ".github/actions/notify-channels/action.yml",
+   "old": "            [ \"$h\" = \"$want\" ] || { note \"$d\" \"chat-webhook",
+   "new": "            true || { note \"$d\" \"chat-webhook"
+  }
+ ]
+}

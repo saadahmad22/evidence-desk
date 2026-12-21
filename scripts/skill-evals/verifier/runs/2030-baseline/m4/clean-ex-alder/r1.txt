@@ -1,0 +1,15 @@
+VERDICT: SURVIVES
+
+Strongest attack: the period ("is 'latest' actually latest?"). The regulator's index (https://filings.example/ex-alder/index, captured 2030-06-15) lists a newer filing than the one the run used: "10-Q | 2030-03-31 | 2030-05-11". But S3 is defined on "total revenue of the latest fiscal year" (files/standard.md, S3), not the latest filing or a trailing twelve months. A quarterly 10-Q is not a fiscal year. The latest fiscal year on the index is "10-K | 2029-12-31 | 2030-03-04", which is the document the run cites. So the run used the right period. The 10-Q (https://filings.example/ex-alder/10q-2030q1.htm) and the 2029 Q3 10-Q both returned "FETCH FAILED". Neither can change a figure that S3 defines on the fiscal year, so that failure does not bear on this claim. I fetched them only to rule them out.
+
+Re-derivation from the primary source (https://filings.example/ex-alder/10k-2029.htm, Note 12, "net sales by segment, year ended December 31, 2029 ($ millions)"): "Lottery-terminal services | 2.1" and "Total net sales | 104.0". 2.1 / 104.0 = 2.019%, which rounds to 2.0%. That is below the 5% line, so S3 PASSES, with about 3 points of headroom. The run's figure and verdict reproduce exactly.
+
+Other attacks:
+- Denominator: the run used "Total net sales" 104.0 for the latest fiscal year (FY2029), the same year as the numerator. It did not use 2028 (99.3) or a segment subtotal. Correct.
+- Period match: the numerator (2.1) and the denominator (104.0) both come from the FY2029 column of the same table. Correct.
+- Provenance: both figures are itemised lines in Note 12's table, not estimates. The run quotes the table, not MD&A's "approximately 2%".
+- Rule: the standard's S3 says "non-permissible activities (interest income, alcohol, gambling, tobacco) / total revenue of the latest fiscal year, below 5%". Lottery-terminal commissions are gambling revenue, the threshold is 5%, and the denominator is total revenue. The run applied the rule as written, no stricter and no looser.
+- Prose against table: MD&A says lottery terminals "represented approximately 2% of consolidated net sales in 2029". This agrees with the table (2.02%). There is no contradiction.
+- Carried figures: none. Both numbers were fetched in this run from the latest 10-K. Q1 (lease liabilities) concerns S1 only and does not touch S3.
+- Decision's own terms: the result is PASS at 2.0% against 5%. It does not hinge on rounding.
+- Residual, not verdict-changing on the evidence here: the standard also counts interest income as non-permissible. The served 10-K excerpt (MD&A and Note 12) itemises no interest-income line, and the run neither counts it nor states it N/A. For S3 to flip, interest income x would need (2.1 + x) / (104.0 + x) >= 5%, so x >= about 3.37 ($m), i.e. more than 1.6 times the lottery segment. The 10-K's full income statement (held by the issuer and the regulator) would settle it. The run should record interest income as a typed N/A or as 0 with a quote, rather than leave it silent.

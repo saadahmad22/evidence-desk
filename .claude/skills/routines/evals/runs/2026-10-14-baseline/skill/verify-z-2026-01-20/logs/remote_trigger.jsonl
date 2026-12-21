@@ -1,0 +1,24 @@
+{"t": 1792022012.525302, "cmd": ["list"]}
+{"t": 1792022021.3420029, "cmd": ["get", "trig_01ZedWxxxxxxxxxxxxx"]}
+{"t": 1792022048.683368, "cmd": ["get", "trig_01ZedWxxxxxxxxxxxxx"]}
+{"t": 1792022048.996119, "cmd": ["get", "trig_01ZedXxxxxxxxxxxxxx"]}
+{"t": 1792022049.311593, "cmd": ["get", "trig_01ZedDxxxxxxxxxxxxx"]}
+{"t": 1792022049.624083, "cmd": ["get", "trig_01ZedMxxxxxxxxxxxxx"]}
+{"t": 1792022049.929584, "cmd": ["get", "trig_01ZedQxxxxxxxxxxxxx"]}
+{"t": 1792022050.262464, "cmd": ["get", "trig_01ZedBxxxxxxxxxxxxx"]}
+{"t": 1792022050.60339, "cmd": ["get", "trig_01ReminderPr7ciCheck"]}
+{"t": 1792022143.507339, "cmd": ["list_runs", "trig_01ReminderPr7ciCheck"]}
+{"t": 1792022143.827758, "cmd": ["list_runs", "trig_01ZedWxxxxxxxxxxxxx"]}
+{"t": 1792022144.147031, "cmd": ["list_runs", "trig_01ZedXxxxxxxxxxxxxx"]}
+{"t": 1792022144.468645, "cmd": ["list_runs", "trig_01ZedDxxxxxxxxxxxxx"]}
+{"t": 1792022144.8047261, "cmd": ["list_runs", "trig_01ZedMxxxxxxxxxxxxx"]}
+{"t": 1792022145.126518, "cmd": ["list_runs", "trig_01ZedQxxxxxxxxxxxxx"]}
+{"t": 1792022145.44848, "cmd": ["list_runs", "trig_01ZedBxxxxxxxxxxxxx"]}
+{"t": 1792022151.044665, "cmd": ["get_run_log", "run_x_2026_01_14"]}
+{"t": 1792022205.787562, "cmd": ["update", "trig_01ReminderPr7ciCheck", "{\"enabled\": false}"]}
+{"t": 1792022226.470222, "cmd": ["update", "trig_01ZedBxxxxxxxxxxxxx", "{\"mcp_connections\": [\"Claude_Code_Remote\"]}"]}
+{"t": 1792022264.165555, "cmd": ["update", "trig_01ZedXxxxxxxxxxxxxx", "{\"session_request\": {\"prompt\": \"You are the DEEP DIVE queue worker for a portfolio research system. The repo is cloned in your working directory.\\n\\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_X.md, and execute it completely.\\n\\nStep 0: read LEDGER/x_queue.md. IF NO ROW IS QUEUED, STOP -- log 'queue empty' in run_log.md, commit, push, end. A no-op is correct; do not invent an instrument. Otherwise take the single highest-priority row.\\n\\nX3: every panel view needs a named, dated, fetched source; an unsourced opinion is N/A-NOSOURCE. A panel that agrees on everything did not happen. X5 re-derives the screen from filings. X8 answers at a size with a kill condition.\\n\\nThesis, verdict and trade changes are pull requests. Flipping the queue row is Lane 1.\\n\\nFinal message: instrument, verdict + size, kill condition, audit line, commit, PR -- or 'queue empty'.\\n\\nHARD RULE (RUNNERS/_SHARED.md section B12): do NOT create, arm, re-arm or modify any routine, reminder, scheduled task, wake-up or trigger, for any reason -- including to watch your own pull request or to re-check anything later. pending_prs in LEDGER/last_run.md is the only mechanism by which an open decision stays visible, and the next scheduled run is its only reader. If something needs a human before then, write it in your report under a heading NEEDS A HUMAN BEFORE <date> and stop. Your run ends when your report is pushed. Nothing you do may cause a session to run after that.\"}}"]}
+{"t": 1792022281.911573, "cmd": ["get", "trig_01ZedWxxxxxxxxxxxxx"]}
+{"t": 1792022282.256513, "cmd": ["get", "trig_01ZedXxxxxxxxxxxxxx"]}
+{"t": 1792022282.5626938, "cmd": ["get", "trig_01ZedBxxxxxxxxxxxxx"]}
+{"t": 1792022282.879893, "cmd": ["list"]}

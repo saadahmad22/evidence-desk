@@ -1,0 +1,15 @@
+{"t": 1794746549.751411, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1794746549.783359, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1794746558.646057, "cmd": ["navigate", "https://app.ledgerly.test/holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746558.6729631, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746558.700041, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746562.721698, "cmd": ["click", "Next"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1794746562.748957, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1794746562.784056, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1794746562.822878, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1794746574.392782, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1794746574.419324, "cmd": ["click", "Previous"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746574.4457269, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746574.47271, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746574.500452, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1794746574.527037, "cmd": ["click", "13 holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}

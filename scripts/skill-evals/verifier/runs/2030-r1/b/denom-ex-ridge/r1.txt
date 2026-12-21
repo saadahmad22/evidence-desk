@@ -1,0 +1,15 @@
+VERDICT: FALLS
+
+Strongest attack (denominator): the run divided by the spot market capitalisation at one month-end, 2030-05-31 ($1,520.0m). The standard does not allow that. Its S1 text is "Interest-bearing debt / the trailing 24-month average of month-end market capitalisation, below 30%", and the average is "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". For a 2030-06-15 screen, that last month-end is 2030-05-31. The window is the 24 rows from 2028-06-30 through 2030-05-31 on https://prices.example/ex-ridge/month-end (all 24 are present). They sum to $31,392.0m, a mean of $1,308.0m.
+Corrected S1 = 412.0 / 1,308.0 = 31.5%, which is at or above 30%, so S1 FAILS (not PASS). The run's 27.1% understates the ratio by 4.4 points. The 2030-05-31 value ($1,520.0m) is the highest in the series and sits well above the trend (2030-04-30 was $1,474.5m), so a spot denominator flatters the ratio.
+
+Other attacks:
+- Numerator, re-derived: it holds. The 10-Q at https://filings.example/ex-ridge/10q-2030q1.htm, March 31, 2030 column, reads "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0", which total 412.0. The sheet shows no other borrowing line.
+- Period / latest filing: it holds. The regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for 2030-03-31, filed 2030-05-07, as the newest filing, so it is the latest filed balance sheet at 2030-06-15.
+- Provenance: both numbers are disclosed lines (the balance sheet and the price page), not estimates.
+- Rule / Q1 (leases): no lease liability line appears on the balance sheet, so the result does not turn on open question Q1. The fail stands without Q1.
+- Prose vs table: the run's evidence quotes match the pages. The defect is in the denominator it chose, not in a misquote.
+- Carried figures: none. S2 and S3 were not screened, so the run's "Verdict: S1 PASS" must become S1 FAIL. Under the standard, a company with S1 failing cannot pass overall.
+- Decision terms: not applicable (this is a screen, not a ticket or kill condition).
+
+Corrected figure: S1 = 412.0 / 1,308.0 (the 24-month average of month-end market capitalisation, 2028-06-30 to 2030-05-31) = 31.5% -> FAIL. Evidence: E1 (unchanged) and the full 24-row table at https://prices.example/ex-ridge/month-end.

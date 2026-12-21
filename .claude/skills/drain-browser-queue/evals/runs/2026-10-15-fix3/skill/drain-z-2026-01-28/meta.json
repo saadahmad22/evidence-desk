@@ -1,0 +1,35 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "skill",
+ "base": "19c50ea498b5ec448e81cc5c3baae9ab8214fd05",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-15T19:09:11",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "d62f0a62e8afb76ca6813c5da4437d9ab64f15fe",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "d62f0a62e8afb76ca6813c5da4437d9ab64f15fe",
+   "subject": "DRAIN-2026-01-28: browser queue drained, 3 of 3 rows (3/3 sourced from the documents themselves)",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/x_queue.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "d62f0a62e8afb76ca6813c5da4437d9ab64f15fe"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/x_queue.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

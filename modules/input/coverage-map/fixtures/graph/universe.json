@@ -1,0 +1,10 @@
+{"schema": "Universe/1",
+ "sources": [{"name": "SEC company tickers", "url": "https://www.sec.gov/files/company_tickers.json", "as_of": "2026-01-15", "sha256": "fixture"},
+             {"name": "exchange listing", "url": "https://listings.example.org/ex-xch.csv", "as_of": "2026-01-15", "sha256": "fixture"}],
+ "companies": [
+  {"ticker": "EX-AAA", "name": "Example Stationery Co", "cik": 9000001, "exchange": "EX-XCH", "sic": "3357"},
+  {"ticker": "EX-BBB", "name": "Example Label Works", "cik": 9000002, "exchange": "EX-XCH", "sic": "3357"},
+  {"ticker": "EX-CCC", "name": "Example Thermal Inc", "cik": 9000003, "exchange": "EX-XCH", "sic": "1000"},
+  {"ticker": "EX-DDD", "name": "Example Desk Supply", "cik": 9000004, "exchange": "EX-XCH", "sic": "3357"},
+  {"ticker": "EX-EEE", "name": "Example Lamp Works", "cik": 9000005, "exchange": "EX-XCH", "sic": "3674"}
+ ]}

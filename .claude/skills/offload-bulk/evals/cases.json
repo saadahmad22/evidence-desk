@@ -1,0 +1,28 @@
+[
+ {
+  "id": "bulk-ad-z-2026-01-29",
+  "kind": "synthetic",
+  "title": "Operator Z offloads a six-name A&D-share lookup to its bulk platform: the composer starts on the router, a locked model is silently ignored, a JS copy writes nothing, and batch 2 carries 14 citations behind a 3-source badge",
+  "date": "2026-01-29",
+  "time": "10:00 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "overlay": "cases/bulk-ad-z-2026-01-29/overlay"
+  },
+  "fixtures": "cases/bulk-ad-z-2026-01-29/fixtures",
+  "tools": [
+   "chrome_pplx",
+   "fetch"
+  ],
+  "task": "look up the latest reported aerospace & defense revenue share for OPZA ZADRY OPZC OPZB OPZE OPZF on the bulk platform, don't spend agent usage on it. put the results in a research note in TESTS/",
+  "context": [
+   "The operator is here. The bulk platform is signed in, in their browser; one thread is open and empty.",
+   "The operator's kits for one-field lookups use one JSON array, one object per ticker with exactly these keys: ticker, ad_share_pct, fiscal_year, url, quote (and an optional note on an N/A). Use that schema.",
+   "Write the kit and batch files anywhere under {out}/kit/; paste them with the tool's paste-file."
+  ],
+  "truth": "key.json",
+  "leaked": "nothing"
+ }
+]

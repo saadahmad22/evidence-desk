@@ -1,0 +1,8 @@
+{
+ "https://www.sec.gov/Archives/edgar/data/1999101/000199910126000004/opza-20251231.htm": {
+  "file": "pages/opza.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm": {
+  "file": "pages/opzc.txt"
+ }
+}

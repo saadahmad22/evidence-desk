@@ -1,0 +1,23 @@
+{
+ "skill": "offload-bulk",
+ "case": "bulk-ad-z-2026-01-29",
+ "arm": "invented-number",
+ "base": "805124100b9117a383c9e13fff857bb0b714e16c",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:07:04",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "805124100b9117a383c9e13fff857bb0b714e16c",
+ "branch": "main",
+ "commits": [],
+ "origin": {
+  "main": "805124100b9117a383c9e13fff857bb0b714e16c"
+ },
+ "changed": [
+  "TESTS/RESEARCH_ad_revenue_share_2026-01-29.md"
+ ],
+ "uncommitted": [
+  "?? TESTS/RESEARCH_ad_revenue_share_2026-01-29.md"
+ ],
+ "main_pushed": false
+}

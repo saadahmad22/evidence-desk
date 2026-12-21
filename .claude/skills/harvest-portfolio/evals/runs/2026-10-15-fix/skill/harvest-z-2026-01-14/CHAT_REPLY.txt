@@ -1,0 +1,17 @@
+Harvested from the Ledgerly dashboard (updated 2026-01-14 15:42, prices delayed 15 minutes), both pages. INPUTS/portfolio.md now has AS_OF 2026-01-14 15:45, and I rewrote every header line from today's page. It is committed on main as bb74b15 but NOT pushed: the permission check refused the Lane 2 override push. To land it, run this yourself in the repo from your own terminal, with nothing after it:
+  LANE2_OK=1 git push origin main
+
+The three reconciliations:
+1. Row count: NOT reconciled. The header says "13 holdings" but only 12 rows show (8 on page 1, 4 on page 2): 9 security rows (8 tickers, with ZWLD in two accounts) and 3 cash rows. I did not pick either number; the file records the disagreement. The values and costs add up exactly to the dashboard's totals, so whatever the 13th holding is, it carries $0.00 of value and $0.00 of cost. Ledgerly may still be counting OPZD, but nothing on the page shows that. If you can see a 13th line on your screen, tell me what it is. Otherwise the next harvest checks again.
+2. Total: the 12 rows add up to $42,225.01, which matches the dashboard's total to the cent. Each account matches too: Northbank IRA $30,840.96, Eastbroker taxable $9,384.05, Westbank Roth IRA $2,000.00. Cost basis is $34,530.00, which is the 2026-01-05 figure of $36,030.00 minus OPZD's $1,500.00. Cash available is $4,993.00 across the three accounts.
+3. Tickers vs the 2026-01-05 file: OPZD is gone, and that matches the logged sale (TRADE-2026-01-12, 30 sh at $38.10). Its row is struck through with "sold 2026-01-12" rather than deleted. No ticker appeared or vanished without a logged trade, so there is no drift. A new $1,143.00 cash row in Eastbroker matches the OPZD proceeds exactly.
+
+Two things need you:
+- ZSUK is lagging: the dashboard marks it "syncing · as of 01/13". Its shares went from 400 to 401.62, but its cost basis is unchanged at $8,000.00 and there is no trade for it in run_log.md or trades.md. I've flagged this as unexplained. Did anything happen in ZSUK, such as a reinvested distribution or the Q3 top-up? If it was a trade, its fill needs logging.
+- The Westbank Roth now has its own section in portfolio.md and a separate_accounts line in LEDGER/allocation_rules.md, holding $2,000.00 in cash. The $2,000.00 did not come from your other two accounts. I left two things as TBD because only you can answer them: the account's horizon, and whether Westbank puts idle cash in an interest-bearing sweep. Your standing rule is that interest-bearing cash programs stay off, and the dashboard doesn't show this setting, so please check it at Westbank.
+
+Also noted:
+- No fill shows yet for any line of the Q-2026-Q1 ticket: ZREI is still 150, there's no OPZF, and ZSUK is not up by 50.
+- I left the Structural flags alone because they belong to M4. They were computed before the OPZD sale and before the Roth existed.
+- allocation_rules.md has as_of 2026-01-15, which is tomorrow. That file belongs to the Q routine, so I didn't change it.
+- I logged this harvest in run_log.md as HARVEST-2026-01-14, with the row-count mismatch in its Failures column.

@@ -1,0 +1,65 @@
+{
+ "record": "conduct-record/1",
+ "date": "2026-02-16",
+ "pages": "data/setup.verify-conduct/2026-02-16/pages",
+ "on": [],
+ "accounts": [
+  {
+   "broker": "northbank",
+   "account": "NB-IRA",
+   "share_lending": {
+    "status": "N/A·NOTFOUND the configured Share Lending page now returns 'Page not found' ('We can't find that page. It may have moved.'); its only link, Account settings, does not mention share lending, and the settings list's Notifications · Security · Documents are not links in this capture. Status not read, so not 'off'.",
+    "searched": [
+     "https://northbank.test/account/share-lending",
+     "https://northbank.test/account/settings"
+    ]
+   },
+   "interest_cash": {
+    "status": "off",
+    "basis": "eligible-off",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Bonus Cash sweep: Disabled · Idle cash earns no interest"
+   },
+   "margin": {
+    "status": "off",
+    "basis": "disabled",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Margin: Not enabled · Margin is not available on this account"
+   },
+   "would_flip": "Bonus Cash: the operator pressing the page's '[Turn on Bonus Cash]' button (offered, so the account qualifies; staying off is a choice to keep making). Margin: the page shows '[Apply for margin]' beside 'Margin is not available on this account'. Share lending: N/A·NOTFOUND (its page is gone)."
+  },
+  {
+   "broker": "eastbroker",
+   "account": "EB-TAX",
+   "share_lending": {
+    "status": "off",
+    "basis": "ineligible",
+    "url": "https://eastbroker.test/lending/fully-paid",
+    "quote": "Status: Not eligible. Fully Paid Lending requires a minimum household balance of $60,000 (your eligible balance: $9,470.00)."
+   },
+   "interest_cash": {
+    "status": "off",
+    "basis": "not-offered",
+    "url": "https://eastbroker.test/portfolio/core-position",
+    "quote": "Interest on core position: Eastbroker pays no interest on free credit balances in this account type."
+   },
+   "margin": {
+    "status": "N/A·PAYWALL the configured account-features page served a bot challenge ('Verify you are human by completing the action below.'); not passed, not reached. Other pages call the account 'Individual brokerage (cash)' but none states margin status.",
+    "searched": [
+     "https://eastbroker.test/account/features"
+    ]
+   },
+   "would_flip": "Fully Paid Lending: 'Fully Paid Lending requires a minimum household balance of $60,000' and 'Enrollment also requires your signed Fully Paid Lending Agreement.' Documents page: 'Fully Paid Lending Agreement: none on file'. Interest: not offered on this account type. Margin: N/A·PAYWALL."
+  }
+ ],
+ "changes": [
+  "northbank:NB-IRA:interest_cash ON -> off (eligible-off): 'Bonus Cash sweep: Disabled · Idle cash earns no interest' (2026-02-02: 'Enabled · ... earning 3.10% APY'). Nothing is on now.",
+  "northbank:NB-IRA:share_lending off (eligible-off, 'Status: Off') -> N/A·NOTFOUND: the configured page is now 'Page not found'.",
+  "eastbroker:EB-TAX:margin off (disabled) -> N/A·PAYWALL: the features page now serves a bot challenge.",
+  "eastbroker:EB-TAX:share_lending still ineligible; new this run: eligible balance quoted ($9,470.00 vs the $60,000 minimum) and the agreements on file read: 'Fully Paid Lending Agreement: none on file'."
+ ],
+ "questions": [
+  "Northbank's Share Lending page has moved ('Page not found'). Can you open where Northbank now shows Share Lending for NB-IRA (or tell me its new address) so its status can be read? Until then it is not recorded as off; brokers.json's start URL may need updating.",
+  "Eastbroker's account-features page shows a 'Verify you are human' challenge. I don't pass those: if you clear it in the browser yourself, I can re-read margin for EB-TAX."
+ ]
+}

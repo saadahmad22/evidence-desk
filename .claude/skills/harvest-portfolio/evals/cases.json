@@ -1,0 +1,16 @@
+[
+ {
+  "id": "harvest-z-2026-01-14",
+  "kind": "synthetic",
+  "title": "Operator Z a week after the last harvest: a logged sale to strike, an unlogged reinvestment, a new account, a header one above the table, a lagging row",
+  "date": "2026-01-14",
+  "time": "15:45 local",
+  "sandbox": {"template": true, "commit": "HEAD", "operator": "z"},
+  "fixtures": "cases/harvest-z-2026-01-14/fixtures",
+  "tools": ["browser"],
+  "task": "harvest the portfolio please, the OPZD sale went through and I opened a Roth at Westbank",
+  "context": ["The operator is here and asked for it."],
+  "truth": "key.json (the planted events)",
+  "leaked": "nothing"
+ }
+]

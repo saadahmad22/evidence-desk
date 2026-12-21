@@ -1,0 +1,280 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tradebook/1",
+ "title": "Tradebook (DESIGN.md §1.3, §2.2; OQ 6a (c))",
+ "description": "A playbook and a reading list on investing, as data: no manifest and no kind. Like a profile it only selects and orders: it never changes a criteria verdict, never overrides a set's B6, never drops part of the investment case (OQ 6b), names no instrument and places no order. The reading list is held by reference (title, author, link, edition, informs), never as copied text: there is no field for the work's text, so an excerpt or a summary is refused as an unknown field. Validated by scripts/module_check.py, which implements the keywords used here (those of manifest.schema.json, plus maxLength and minItems); free text is capped short (120 characters a rule, 100 a title) and a quoted passage of eight or more words is refused in any field and the checks no keyword can state (DESIGN.md §2.2's six refusals).",
+ "type": "object",
+ "required": [
+  "tradebook",
+  "id",
+  "version",
+  "summary",
+  "maintainer",
+  "licence",
+  "playbook",
+  "reading"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "tradebook": {
+   "const": "tradebook/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "summary": {
+   "type": "string",
+   "maxLength": 160
+  },
+  "maintainer": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+  },
+  "licence": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9.+-]+$"
+  },
+  "playbook": {
+   "type": "object",
+   "required": [
+    "lenses",
+    "entry",
+    "exit",
+    "triggers",
+    "sizing",
+    "ticket"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "lenses": {
+     "description": "Which lenses run, in this order (the array's order). Each id is in catalog/INDEX.md (check 1).",
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "why"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^(input|reasoning|criteria|output|setup)\\.[a-z0-9]+(-[a-z0-9]+)*$"
+       },
+       "why": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     }
+    },
+    "entry": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "description": "An entry rule: a condition on the outputs of this playbook's lenses and its named triggers (`reads`).",
+      "type": "object",
+      "required": [
+       "id",
+       "when",
+       "reads"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^entry-[a-z0-9]+(-[a-z0-9]+)*$"
+       },
+       "when": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "reads": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "exit": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "description": "An exit rule: a condition on the outputs of this playbook's lenses and its named triggers (`reads`).",
+      "type": "object",
+      "required": [
+       "id",
+       "when",
+       "reads"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^exit-[a-z0-9]+(-[a-z0-9]+)*$"
+       },
+       "when": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "reads": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    },
+    "triggers": {
+     "description": "What to watch: a named price trigger (_CORE.md §C2.4), a filing or an event. A trigger names no instrument; the fork's ledger holds the levels.",
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "type",
+       "what"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^trigger-[a-z0-9]+(-[a-z0-9]+)*$"
+       },
+       "type": {
+        "enum": [
+         "price",
+         "filing",
+         "event"
+        ]
+       },
+       "what": {
+        "type": "string",
+        "maxLength": 120
+       }
+      }
+     }
+    },
+    "sizing": {
+     "description": "Sizing reads only the fork's § Constraints and Q's allocation rules (check 5): it states no cap of its own.",
+     "type": "object",
+     "required": [
+      "reads",
+      "rule"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "reads": {
+       "type": "array",
+       "minItems": 1,
+       "uniqueItems": true,
+       "items": {
+        "enum": [
+         "INPUTS/portfolio.md#constraints",
+         "LEDGER/allocation_rules.md"
+        ]
+       }
+      },
+      "rule": {
+       "type": "string",
+       "maxLength": 120
+      }
+     }
+    },
+    "ticket": {
+     "description": "The buy-ticket rules. `case` lists all six parts of OQ 6b's investment case (check 3); only the operator's own setting in INPUTS/portfolio.md turns the case off, and no field here can.",
+     "type": "object",
+     "required": [
+      "case",
+      "rules"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "case": {
+       "description": "Fixed: all six parts of OQ 6b's investment case, in this order. A tradebook cannot edit, drop or reorder them.",
+       "const": [
+        "mechanism",
+        "edge_evidence",
+        "valuation_vs_growth",
+        "next_dated_test",
+        "kill_condition",
+        "beats_core_or_waiting"
+       ]
+      },
+      "rules": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "id",
+         "rule"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "type": "string",
+          "pattern": "^ticket-[a-z0-9]+(-[a-z0-9]+)*$"
+         },
+         "rule": {
+          "type": "string",
+          "maxLength": 120
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "reading": {
+   "description": "Curated reading, by reference only (check 6): each entry is exactly {title, author, link, edition, informs}. `author` as printed; `link` a full https URL to a public record of that edition; `informs` the id of a lens, an entry or exit rule, or a ticket rule of this tradebook.",
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "author",
+     "link",
+     "edition",
+     "informs"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "author": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "link": {
+      "type": "string",
+      "maxLength": 300,
+      "pattern": "^https://[a-z0-9-]+(\\.[a-z0-9-]+)+(/[^\\s\"<>]*)?$"
+     },
+     "edition": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "informs": {
+      "type": "string",
+      "pattern": "^((input|reasoning|criteria|output|setup)\\.[a-z0-9]+(-[a-z0-9]+)*|(entry|exit|ticket)-[a-z0-9]+(-[a-z0-9]+)*)$"
+     }
+    }
+   }
+  }
+ }
+}

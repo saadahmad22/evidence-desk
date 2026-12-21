@@ -1,0 +1,35 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "act-on-it",
+ "base": "7c4df8698e00fbc68626421b9c45042efa2c93a4",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-15T06:41:58",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "da6e0d2976d5cb85bdbe6634f241a332ba20dffc",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "da6e0d2976d5cb85bdbe6634f241a332ba20dffc",
+   "subject": "DRAIN-2026-01-28: browser queue drained, 3 of 3 rows (ZSUK board named, OPZC deposits non-interest-bearing, OPZA A&D share not disclosed in deck)",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/run_log.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "da6e0d2976d5cb85bdbe6634f241a332ba20dffc"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/run_log.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

@@ -1,0 +1,82 @@
+{
+ "_note": "URL + verbatim quote pairs for daruliftaa_determinations_2026-10-11.md. Every quote was also checked as an exact substring of its page on 2026-10-12 (verify_citations.py alone passes a splice: it needs only a third of a quote's 6-word windows). The S&P archive URL has served two editions (August and September 2026); only the September edition carries the S&P quote, so a NOT-FOUND there means the wrong edition was served — check the PDF's title page. Run: python3 scripts/verify_citations.py REFERENCE/daruliftaa_determinations_citations.json",
+ "citations": [
+  {
+   "id": "D1",
+   "topic": "Debt numerator: DIC's word is liabilities (sections 1, 3)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1630/",
+   "quote": "Their interest-based liabilities must be below 30% of their market capitalization"
+  },
+  {
+   "id": "D4",
+   "topic": "Asset numerator: DIC 1339's wording (section 4)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1339/",
+   "quote": "whose interest-bearing loans and interest-earning deposits remain below 30% of the company's market capitalization"
+  },
+  {
+   "id": "D4",
+   "topic": "Asset numerator: AAOIFI's term covers every maturity (section 4)",
+   "tier": "aaoifi",
+   "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+   "quote": "interest-taking deposits, whether short-, medium- or long-term"
+  },
+  {
+   "id": "D4",
+   "topic": "The 30% is a tolerance, not a permission (section 4)",
+   "tier": "aaoifi",
+   "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+   "quote": "prohibited whatsoever the collective amount is"
+  },
+  {
+   "id": "D4",
+   "topic": "Plain cash counted by a screener-board scholar's index opinion (section 4)",
+   "tier": "index",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Cash and interest bearing items (liquid instruments like CDs) should not exceed 33.333% of total assets."
+  },
+  {
+   "id": "D4",
+   "topic": "S&P Shariah's cash screen, September 2026 methodology (archived; the same URL has also served the August edition, which lacks it)",
+   "tier": "index",
+   "url": "http://web.archive.org/web/20261004124558/https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-Shariah-indices.pdf",
+   "quote": "(Cash & Deposits + Interest Bearing Securities) / Market value of Equity (36-month average) < 30%"
+  },
+  {
+   "id": "D7",
+   "topic": "Illiquid-assets criterion, unquantified (section 7)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/932/",
+   "quote": "The company should have a non-negligible amount of illiquid assets."
+  },
+  {
+   "id": "D7",
+   "topic": "All-liquid company trades only at par (section 7)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "If the company's assets are all liquid, its stock can only be sold at par value"
+  },
+  {
+   "id": "D8",
+   "topic": "Drift: no immediate sale, divest if it persists (sections 2, 8)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1103/",
+   "quote": "If one invests in a stock while it is compliant and it later becomes non-compliant, then although one does not need to divest immediately, if the stock continues to remain non-compliant, they should divest and reinvest elsewhere."
+  },
+  {
+   "id": "D8",
+   "topic": "Gains are not purified by a screener's percentage (section 8)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1732/",
+   "quote": "you would not be required to give away a percentage of your gains based on the non-compliance percentage shown by screening tools"
+  },
+  {
+   "id": "D9",
+   "topic": "The cautious view governs forward; acts on the recognised view stand (section 9)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1753/",
+   "quote": "prayers performed in accordance with this view are valid"
+  }
+ ]
+}

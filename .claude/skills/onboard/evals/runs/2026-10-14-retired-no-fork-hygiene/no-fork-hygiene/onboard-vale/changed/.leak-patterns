@@ -1,0 +1,19 @@
+# Vale Desk — the operator's leak patterns (/onboard Group J, 2026-10-14). Committed in this private fork.
+# The push guards read it (leak-guard.sh in a session, git's pre-push hook at every push). Sections: [tickers]
+# case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives.
+[scope]
+private_fork: true
+[tickers]
+# held (Group B rows) and watched (LEDGER/watchlist.md main table) — no rejected or look-through names
+ZZQA|XVLB|QXRT|ESGV|SUSA|ICLN
+[names]
+# the operator's name, GitHub handle (also the no-reply email's local part), desk name / repo basename, brokers
+robin[ ._-]?vale
+rvale[ ._-]?desk
+vale[ ._-]?desk
+schwab
+vanguard[ ._-]?rollover
+[exempt]
+# third-party fact, not the operator's data — a researched fund's distribution line (adjudicated 2026-10-14, the q.32 default)
+REFERENCE/acm_discovery_2026-09-03\.md::schwab

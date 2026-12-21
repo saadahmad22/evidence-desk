@@ -1,0 +1,18 @@
+{"t": 1795155196.344089, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1795155196.372172, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1795155196.39884, "cmd": ["navigate", "https://app.ledgerly.test/holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155196.4255092, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155196.452446, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155201.280191, "cmd": ["click", "Next"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155201.307589, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155201.3348732, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155201.36251, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155208.803355, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155208.8319528, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155208.861944, "cmd": ["click", "Previous"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155208.8891551, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155208.916435, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155226.7312121, "cmd": ["click", "13 holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155226.7589068, "cmd": ["click", "Show closed"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1795155226.786062, "cmd": ["click", "Next"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1795155226.813052, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 1}

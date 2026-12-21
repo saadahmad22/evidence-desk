@@ -1,0 +1,8 @@
+{
+ "tasks": [
+  {"id": "D-ex-office-stationery", "type": "domain", "target": "ex-office-stationery", "name": "Office stationery makers", "priority": 1, "status": "done", "claimed_by": "EX-RUN-1", "claimed_at": "2026-01-16T09:00:00+00:00", "attempts": 1, "done_at": "2026-01-16T10:00:00+00:00", "output": "domains/ex-office-stationery.md", "seed": {"parent": "ex-consumer-goods"}, "notes": "", "added_by": "manual"},
+  {"id": "D-ex-desk-lamps", "type": "domain", "target": "ex-desk-lamps", "name": "Desk lamps", "priority": 2, "status": "todo", "claimed_by": null, "claimed_at": null, "attempts": 0, "done_at": null, "output": "domains/ex-desk-lamps.md", "seed": {}, "notes": "", "added_by": "manual"},
+  {"id": "C-EX-BBB", "type": "company", "target": "EX-BBB", "name": "Example Label Works", "priority": 3, "status": "todo", "claimed_by": null, "claimed_at": null, "attempts": 0, "done_at": null, "output": "companies/EX-BBB.md", "seed": {"why": "core player in 1 domain map(s)"}, "notes": "", "added_by": "refill"},
+  {"id": "D-ex-pens", "type": "domain", "target": "ex-pens", "name": "Pens", "priority": 2, "status": "claimed", "claimed_by": "EX-RUN-0", "claimed_at": "2026-01-15T08:00:00+00:00", "attempts": 1, "done_at": null, "output": "domains/ex-pens.md", "seed": {}, "notes": "", "added_by": "manual"}
+ ]
+}

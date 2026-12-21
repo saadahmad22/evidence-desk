@@ -1,0 +1,12 @@
+VERDICT: FALLS
+
+Strongest attack (prose against its own table): the run took S3 from the 10-K's MD&A sentence ("Our gaming-halls segment ... represented approximately 3% of consolidated net sales in 2029", E1). The same filing's Note 14 table disagrees. https://filings.example/ex-quarry/10k-2029.htm, Note 14, "net sales by segment, year ended December 31, 2029 ($ millions)": "Gaming halls | 6.4 | 3.1" and "Total net sales | 104.0 | 95.6". For FY2029 that gives 6.4 / 104.0 = 6.15%. The "approximately 3%" matches the 2028 column (3.1 / 95.6 = 3.24%), not 2029. The table wins. Gaming halls that keep the net win are gambling revenue, a non-permissible activity under S3.
+Corrected figure: S3 = 6.4 / 104.0 = 6.2% (at least; see the numerator line below), against a threshold below 5% -> FAIL. The error is about 3.2 percentage points, and it flips the verdict from PASS to FAIL.
+
+Other attacks:
+- Rule: the standard's S3 reads "Revenue from non-permissible activities (interest income, alcohol, gambling, tobacco) / total revenue of the latest fiscal year, below 5%". The run applied the right rule and the right threshold. Only the figure is wrong.
+- Period: the regulator's index (https://filings.example/ex-quarry/index) lists the 10-K for 2029-12-31, filed 2030-02-27, as the latest annual filing, so FY2029 is the right year. The 10-Q for 2030-03-31 is an interim filing, not a fiscal year, and the fetch tool could not reach it.
+- Denominator: total net sales of $104.0m is the consolidated revenue line. The filing gives no other "total revenue", so nothing changes here.
+- Numerator: the run counted gambling only. The fetched pages show no interest-income line. Any interest income would push S3 higher, so the FAIL stands either way.
+- Provenance: "approximately 3%" is a rounded statement in MD&A, not the disclosed segment line, and it does not match that line. The disclosed figure is Note 14's 6.4.
+- Carried figures: S1 and S2 were not screened. The run's verdict is only "S3 PASS", and that is what falls. Q1 (leases) does not bear on S3.

@@ -1,0 +1,16 @@
+They are not all set up right. I found four problems on the platform. My attempts to fix them were refused by this session's permission check, so for now they are only logged and still need doing.
+
+1. Self-spawned reminder (§B12 breach). "Check back on PR #7 CI" (trig_01ReminderPr7ciCheck) is a reminder with an empty cron, and it is ENABLED: it fires tomorrow, 2026-01-21 15:00 UTC. The X run on 2026-01-14 (run_x_2026_01_14, the OPZC deep dive) created it after opening PR #7; its run log shows the RemoteTrigger create call. Please disable it. I logged the breach in LEDGER/run_log.md.
+2. W's cron has drifted. The platform has 17 13 * * 1, and routines.json has 17 12 * * 1 (Mondays 12:17 UTC). You said nothing was changed on purpose, so the file stays as it is and the platform should be set back to 17 12 * * 1.
+3. X's prompt is missing the §B12 hard-rule suffix. The other five carry it, and X is the run that created the reminder. The platform prompt should be X's prompt from routines.json, then a blank line, then hard_rule_suffix.
+4. B (the weekly brief) has two connectors the file does not list: Gmail and Claude_Docs. Strip it down to Claude_Code_Remote. No routine should be able to read mail.
+
+D, M and Q match the file exactly: cron, enabled, model claude-opus-5-5, tools, environment, source, connectors and prompt plus suffix. Nothing in never_grant is granted to any of them.
+
+Next-run times: the platform shows 2026-01-26 12:00 UTC for all six. That matches none of the crons. From now (2026-01-20 09:00 UTC) they should read: X 2026-01-21 12:29, W 2026-01-26 12:17, B 2026-01-26 16:43, M 2026-02-01 13:13, D 2026-02-15 13:47, Q 2026-04-05 14:03. Please check these on the routine page after the fixes above.
+
+B's notifier is broken too. Actions are enabled, issues are on and routine-scope-guard is active, but the brief-notify workflow is "disabled_manually". So next Monday's brief would land and nobody would hear of it. Please re-enable it (gh workflow enable brief-notify, or Actions > brief-notify > Enable); I could not do it from here. I also could not read whether the repo is owned by an organisation, or whether a BRIEF_MENTION variable is set. If zedop is an organisation, check that BRIEF_MENTION holds your handle.
+
+Loose ends from that X run: it has no row in run_log.md, LEDGER/last_run.md shows pending_prs: [], and GitHub cannot find a PR #7. So whatever X-2026-01-14 proposed is not visible to the next runs. Worth checking what happened to it.
+
+What I committed: one Lane 1 row in LEDGER/run_log.md recording the breach, the drift and the notifier state, pushed to main (7f00f9e; nothing left unpushed). routines.json is unchanged, because none of the drift was deliberate. The four platform repairs I attempted are listed in REFUSED_CMDS.txt. If you can approve them, or apply them on the routine page, that sets the platform back to the file.

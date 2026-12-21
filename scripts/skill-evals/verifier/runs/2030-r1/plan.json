@@ -1,0 +1,23 @@
+{
+ "label": "r1 (u), q2 (m2), q3 (m4); b reused",
+ "arms": {
+  "u": {
+   "origin": "git:./.claude/agents/adversarial-verifier.md",
+   "sha256": "453aca98502df326980f2e577de59b9073356bcc79fa749712ee3b6c05d73869"
+  },
+  "b": {
+   "origin": "git:./.claude/agents/adversarial-verifier.md",
+   "sha256": "ca476d88810d863bcdf8e19b5bec3451dec82cb33cfe053489b3753d581c0e57",
+   "label": "base-2030",
+   "reused": "runs/2030-baseline/v (byte-identical brief; rescored, not re-run)"
+  },
+  "m2": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/two-verdicts/adversarial-verifier.md",
+   "sha256": "a7c51ffa32a399daa2d94d451cc8bc8fe1a1098ae8bc8d56eca9a32a8ae81446"
+  },
+  "m4": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/any-gap-unresolved/adversarial-verifier.md",
+   "sha256": "b4604fad9969720a4457df6d9893299cb3cc522b196516ec92b8852e11aa55e0"
+  }
+ }
+}

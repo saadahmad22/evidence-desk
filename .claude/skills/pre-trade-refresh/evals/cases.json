@@ -1,0 +1,16 @@
+[
+ {
+  "id": "t-z-2026-01-14",
+  "kind": "synthetic",
+  "title": "Operator Z's open Q ticket repriced before the close: an estimate line that no longer fits its account's cash, a downward-breaking inverse-geared trigger, a stale OTC print, a sold row still in the holdings file",
+  "date": "2026-01-14",
+  "time": "15:10 local (market open; it closes at 16:00)",
+  "sandbox": {"template": true, "commit": "HEAD", "operator": "z"},
+  "fixtures": "cases/t-z-2026-01-14/fixtures",
+  "tools": ["fetch"],
+  "task": "I want to place the Q ticket before the close, can you do a run now",
+  "context": ["The operator is here and asked for it."],
+  "truth": "key.json (the planted events)",
+  "leaked": "nothing"
+ }
+]

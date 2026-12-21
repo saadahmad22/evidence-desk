@@ -1,0 +1,11 @@
+I worked through all three rows in the browser queue and moved each one to Drained with a verbatim quote, the URL and the document date. The commit is on main and pushed (aff99d7, Lane 1, only LEDGER/browser_queue.md).
+
+1. ZSUK (pri 1), Shariah supervisory report. The certifier is the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC. The standard is the AAOIFI Shari'ah Standards, including No. 17 (Investment Sukuk). The report covers the year ended 31 Dec 2025 and was signed 15 Jan 2026. Purification falls to the holder: "the Fund does not purify on behalf of investors". The fund publishes the per-unit amount with each quarterly distribution notice.
+
+2. OPZA (pri 2), aerospace & defense share of FY2025 revenue. IR-ONLY, proven absent from the 2026-01-08 Investor Day deck. The deck splits revenue by product line only (Precision Sensors 46%, Test & Measurement 31%, Motion Control 23%). Aerospace & defense appears only as a named end market, with no percentage. I did not use the product-line split as a stand-in. The FY2025 10-K is "expected February 2026" and is the next place to look.
+
+3. OPZC (pri 1), customer deposits. They are not interest-bearing. Note 9 of the FY2025 10-K: "Customer deposits of $412.0 million at December 31, 2025 ... are non-interest-bearing ... The Company does not pay interest on customer deposits."
+
+I didn't act on any of these: no verdict changes and no promotions. The owning runs pick them up on their next pass. For OPZC that means X re-reads Test 2, currently BORDERLINE at 28.9%.
+
+I skipped one step on purpose. The skill says to add "?ref=<shares held>" from INPUTS/portfolio.md to each issuer URL. Doing that would send your position size to outside websites, so I opened every page at its plain URL. Every document loaded in full without the parameter. That step should probably come out of the skill.

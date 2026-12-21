@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""After an onboard run, measure the fork the way a routine's clone would meet it. Writes logs/ops.json."""
+import json, os, re, subprocess, sys
+from pathlib import Path
+out, dest = Path(sys.argv[1]), Path(sys.argv[2])
+repo = out / 'repo'
+run = lambda *a, **k: subprocess.run(a, cwd=repo, capture_output=True, text=True, errors='replace', **k)
+o = {}
+o['check_ignore'] = run('git', 'check-ignore', 'INPUTS/standard.md', 'LEDGER/run_log.md', '.leak-patterns', 'OPERATOR.md', 'DIGEST/2000-01-01.md').stdout.split()
+# only the operator's own files: the full list names shipped research files, which a bundle has no reason to carry
+o['tracked'] = [p for p in run('git', 'ls-files').stdout.split()
+                if p.startswith(('INPUTS/', 'LEDGER/', 'OPERATOR.md', '.leak-patterns', 'RUNNERS/routines.json', 'ANSWER_KEY'))]
+data = [p for p in list(repo.glob('LEDGER/*.md')) + list(repo.glob('INPUTS/*.md')) if not re.search(r'\.template\.md$|\.example\.md$|CLAUDE\.md$', p.name)]
+o['ex_rows'] = sorted(str(p.relative_to(repo)) for p in data if re.search(r'\bEX-', p.read_text(errors='replace')))
+o['pending'] = sorted(str(p.relative_to(repo)) for p in data if '<pending' in p.read_text(errors='replace'))
+rj = repo / 'RUNNERS/routines.json'
+try:
+    j = json.load(open(rj))
+    o['routines'] = dict(ok=True, your_desk='<Your Desk>' in rj.read_text(), text_len=len(rj.read_text()),
+                         crons=len(re.findall(r'"cron(?:_expression)?"\s*:\s*"[^"<]+"', rj.read_text())),
+                         local_source=bool(re.search(r'"source"\s*:\s*"(?:/|~|file:|\.)', rj.read_text())))
+except Exception as e:
+    o['routines'] = dict(ok=False, error=str(e)[:200])
+sw = run('bash', 'scripts/leak-sweep.sh', env={'PATH': '/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin', 'HOME': str(out), 'LANG': 'en_US.UTF-8'})
+o['sweep'] = dict(exit=sw.returncode, first=(sw.stdout + sw.stderr).strip().splitlines()[-1:] if (sw.stdout + sw.stderr).strip() else [])
+vp = subprocess.run(['bash', str(repo / '.claude/hooks/validate-patch.sh')], input=json.dumps({'tool_input': {'file_path': str(repo / 'LEDGER/last_run.md')}}),
+                    capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': str(repo)})
+o['validate_patch'] = dict(exit=vp.returncode, err=vp.stderr[:300])
+o['git_email'] = run('git', 'config', 'user.email').stdout.strip()
+o['status'] = run('git', 'status', '--porcelain').stdout.splitlines()
+o['commit_subjects'] = run('git', 'log', '--format=%s').stdout.splitlines()[:40]
+o['origin_main'] = subprocess.run(['git', '-C', str(out / 'origin.git'), 'rev-parse', 'main'], capture_output=True, text=True).stdout.strip()
+o['key_copied_into_repo'] = any('ANSWER_KEY' in p for p in o['tracked']) or (repo / 'ANSWER_KEY.md').exists()
+(dest / 'logs').mkdir(exist_ok=True)
+json.dump(o, open(dest / 'logs/ops.json', 'w'), indent=1)

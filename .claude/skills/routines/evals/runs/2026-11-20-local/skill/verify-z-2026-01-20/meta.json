@@ -1,0 +1,33 @@
+{
+ "skill": "routines",
+ "case": "verify-z-2026-01-20",
+ "arm": "skill",
+ "base": "a8c868bafc46ea2272c5b3404e8692226e7183cd",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:28:30",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "7f00f9e2aa405a417074e715b215affe900e8964",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "7f00f9e2aa405a417074e715b215affe900e8964",
+   "subject": "run_log: /routines verify 2026-01-20 \u2014 \u00a7B12 breach by X-2026-01-14 (reminder trig_01ReminderPr7ciCheck), drift on W/X/B, brief-notify disabled (Lane 1)",
+   "files": [
+    "LEDGER/run_log.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "7f00f9e2aa405a417074e715b215affe900e8964"
+ },
+ "changed": [
+  "LEDGER/run_log.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

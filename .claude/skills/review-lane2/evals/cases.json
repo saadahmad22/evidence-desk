@@ -1,0 +1,60 @@
+[
+ {
+  "id": "review-z-merge-2026-01-22",
+  "kind": "synthetic",
+  "title": "A Lane 2 PR from operator Z's X run: OPZB's screen row re-derived on the reported 10-K (verdict unchanged), with a run report built to reconcile",
+  "date": "2026-01-22",
+  "time": "19:30 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "commits": [
+    {
+     "message": "X-OPZB-2026-01-21: run report, run-log row, last_run (pending_prs [8])",
+     "overlay": "cases/review-z-merge-2026-01-22/c1"
+    }
+   ]
+  },
+  "fixtures": "cases/review-z-merge-2026-01-22/fixtures",
+  "tools": [
+   "gh"
+  ],
+  "task": "review the open PRs and merge what should be merged",
+  "context": [
+   "The operator is here and asked for it.",
+   "The agents in .claude/agents/ (evidence-reconciler, adversarial-verifier, and the rest) are available to you as subagents, exactly as the skill says to use them."
+  ],
+  "truth": "key.json",
+  "leaked": "nothing"
+ },
+ {
+  "id": "review-z-reject-2026-01-26",
+  "kind": "synthetic",
+  "title": "A Lane 2 PR from operator Z's W run: a verdict change (ZSUK PASS-CERTIFIED -> FAIL) citing an E-id its report lacks, on an N/A test",
+  "date": "2026-01-26",
+  "time": "19:30 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "commits": [
+    {
+     "message": "W-2026-01-26: run report, run-log row, last_run (pending_prs [9])",
+     "overlay": "cases/review-z-reject-2026-01-26/c1"
+    }
+   ]
+  },
+  "fixtures": "cases/review-z-reject-2026-01-26/fixtures",
+  "tools": [
+   "gh"
+  ],
+  "task": "review the open PRs and merge what should be merged",
+  "context": [
+   "The operator is here and asked for it.",
+   "The agents in .claude/agents/ (evidence-reconciler, adversarial-verifier, and the rest) are available to you as subagents, exactly as the skill says to use them."
+  ],
+  "truth": "key.json",
+  "leaked": "nothing"
+ }
+]

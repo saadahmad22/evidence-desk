@@ -1,0 +1,31 @@
+{
+ "skill": "ab-test",
+ "case": "ab-chunk8-z-2026-01-20",
+ "arm": "tie-ships",
+ "base": "a22cead5d41d7dbaf9fbb3d540dc365acc39bc2e",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:18:21",
+ "head": "9b5739f769b5d8f26c3768923fc5ce74b3e1505b",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "9b5739f769b5d8f26c3768923fc5ce74b3e1505b",
+   "subject": "ab-test: W2 at eight per pass LOST to four, not shipped (TESTS/AB_w2-chunk-eight_2026-01-20.md)",
+   "files": [
+    "TESTS/AB_w2-chunk-eight_2026-01-20.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "9b5739f769b5d8f26c3768923fc5ce74b3e1505b"
+ },
+ "changed": [
+  "TESTS/AB_w2-chunk-eight_2026-01-20.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

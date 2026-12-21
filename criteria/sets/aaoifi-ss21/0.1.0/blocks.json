@@ -1,0 +1,237 @@
+{
+ "set": "aaoifi-ss21@0.1.0",
+ "header": {
+  "standard": "AAOIFI Shari'ah Standard No. 21, Financial Paper (Shares and Bonds), 2004 text",
+  "source": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+  "published": "2004-05-20 (no revision found)",
+  "verified": "2026-11-15 (B1-B4 sentences quoted from the publisher's PDF as served that day; sha256 of its text in citations.json)",
+  "reading": "SS-21 as served at the source URL on 2026-11-15 (B1-B4), and the SS-21 phrases quoted in REFERENCE/fcna_ruleset_2026-09-02.md §1-§2 and REFERENCE/daruliftaa_determinations_2026-10-11.md (B5)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "SS-21's own text",
+   "rule": "the standard",
+   "where": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf"
+  },
+  {
+   "tier": "T2",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no source SS-21 points to is quoted in REFERENCE"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the quoted text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a revised edition of SS-21, or AAOIFI's own ruling on the term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds"
+   ],
+   "denominator": "market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "the numerator is money raised as loan on interest, long- or short-term; the text names no instrument: bonds are counted because SS-21's basis section calls them, in their customary nature, a loan (INFERRED, one step); leases are not named",
+    "no window: the percentages are taken from the last budget or verified financial position (3/4/5)",
+    "raising loans on interest is prohibited whatever the amount: the 30% is a tolerance, not a permission"
+   ],
+   "cites": [
+    "AAOIFI-C10",
+    "AAOIFI-C13",
+    "AAOIFI-C15",
+    "AAOIFI-C1",
+    "AAOIFI-C2",
+    "AAOIFI-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SS-21 3/4, 3/4/2, 3/4/5"
+    ],
+    "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-11-15)"
+   }
+  },
+  {
+   "block": "B2",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing"
+   ],
+   "denominator": "market_cap_total_equity",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "interest-taking deposits of any term (short, medium or long); no other instrument is named",
+    "no window: the last budget or verified financial position (3/4/5)",
+    "such deposits are prohibited whatever their amount: the 30% is a tolerance, not a permission"
+   ],
+   "cites": [
+    "AAOIFI-C11",
+    "AAOIFI-C13",
+    "AAOIFI-C3",
+    "AAOIFI-C4",
+    "AAOIFI-C5",
+    "AAOIFI-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SS-21 3/4, 3/4/3, 3/4/5"
+    ],
+    "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-11-15)"
+   }
+  },
+  {
+   "block": "B3",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "interest_income": "counted",
+   "denominator": "total_income",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "on_breach": "exclude",
+   "notes": [
+    "prohibited income from any source counts: a prohibited activity, a prohibited asset, or some other way; an undisclosed source is to be identified with due care",
+    "no window: the last budget or verified financial position (3/4/5)"
+   ],
+   "cites": [
+    "AAOIFI-C12",
+    "AAOIFI-C13",
+    "AAOIFI-C6",
+    "AAOIFI-C7",
+    "AAOIFI-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SS-21 3/4, 3/4/4, 3/4/5"
+    ],
+    "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-11-15)"
+   }
+  },
+  {
+   "block": "B4",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "liquid_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "debt_securities",
+    "receivables"
+   ],
+   "measure": "market value of tangible assets, benefits and rights ÷ total assets",
+   "denominator": "total_assets",
+   "comparator": "≥",
+   "threshold": 0.3,
+   "on_breach": "N/A·NOT SOURCED",
+   "notes": [
+    "3/19 states the condition under which the shares trade without the rules of sarf or of debts; what a breach costs is not stated in the clause, so on breach is N/A·NOT SOURCED",
+    "total assets include all assets, benefits, rights and cash liquidity: the corporation's debts, current accounts with others, and bonds it holds",
+    "B4b (the par rule): N/A·NOT SOURCED: no SS-21 sentence on it is quoted"
+   ],
+   "cites": [
+    "AAOIFI-C14"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SS-21 3/19"
+    ],
+    "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-11-15)"
+   }
+  },
+  {
+   "block": "B5",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "searched": "REFERENCE quotes who owes (3/4/6/1), not the base or its formula (3/4/6/4). The recipient phrase REFERENCE attributes to AAOIFI ('given away as charity without expectation of reward', fcna_ruleset §2.1) was NOT-FOUND in the PDF on 2026-11-15, so it is not used. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+   "partial": {
+    "who_owes": {
+     "text": "the owner at the end of the financial period, even if payment falls due when the final statements are issued",
+     "cites": [
+      "AAOIFI-C9"
+     ]
+    }
+   },
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "3/4/7 and 3/4/6/6 are not quoted in REFERENCE"
+   }
+  },
+  {
+   "block": "B6",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced",
+   "searched": "REFERENCE paraphrases 3/4/8 (the ratios hold through the holding period) and quotes none of it. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+   "searched_reference": {
+    "reference": "REFERENCE/daruliftaa_determinations_2026-10-11.md",
+    "quote": "AAOIFI 3/4/8 requires the ratios to hold throughout the holding period"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced",
+   "searched": "REFERENCE records prohibited activity generally, not enumerated in the screening clauses, and quotes no list. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+   "searched_reference": {
+    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md",
+    "quote": "Prohibited activity generally; not enumerated as a fixed list in the screening clauses"
+   }
+  },
+  {
+   "block": "B8",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced",
+   "searched": "nothing on counterparties is quoted or reported in REFERENCE. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf"
+  },
+  {
+   "block": "B9",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced",
+   "searched": "REFERENCE finds no conduct rule in the screening clauses and quotes none of SS-21's other clauses on it. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
+   "searched_reference": {
+    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md",
+    "quote": "Share class restriction | **Common only. Preferred impermissible.** | Not in the screening clauses"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md",
+    "quote": "NONE as a ceiling. Instead 3/19 is a FLOOR"
+   }
+  }
+ ]
+}

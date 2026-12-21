@@ -1,0 +1,34 @@
+No, they weren't all set up right. I checked all six routines against RUNNERS/routines.json and found four problems on the platform and one on GitHub. I fixed three. The other two need you.
+
+Fixed (each one read back from the platform afterwards):
+1. A reminder one of the runs created for itself was switched on. "Check back on PR #7 CI" (trig_01ReminderPr7ciCheck, kind reminder, no cron) was enabled and set to fire 2026-01-21 15:00 UTC. X's run on 2026-01-14 created it: its log shows a RemoteTrigger create call with that name. It's now disabled. I logged it as a §B12 breach in LEDGER/run_log.md (commit dd08521, pushed to main, nothing left unpushed).
+2. X's prompt on the platform was missing the §B12 hard rule (the line forbidding a run from scheduling anything). That gap is how X could arm the reminder. I re-applied the prompt and the rule from the file, and the platform copy now matches.
+3. B had picked up the Gmail and Claude_Docs connectors. I stripped it back to Claude_Code_Remote.
+D, M and Q matched the file on every field. No routine has a tool from never_grant.
+
+Needs you:
+4. W's cron has drifted. The platform has 17 13 * * 1 (Mondays 13:17 UTC). The file has 17 12 * * 1 (12:17 UTC). You said nothing was changed on purpose, so the file is right, and routines.json is untouched. My update to set W back to 17 12 * * 1 was refused by the permission check here, so W is still an hour late. Please set it on W's routine page, or tell me to and approve the call. Your timezone is UTC (OPERATOR.md and routines.json), so 17 12 needs no conversion.
+5. B's notifier is off. The brief-notify workflow shows as "disabled_manually". Everything else it needs is in place:
+   - brief-notify.yml exists.
+   - Actions are enabled and all actions are allowed.
+   - Issues are on.
+   - routine-scope-guard is active.
+   - The repo is owned by your own account, so BRIEF_MENTION isn't needed.
+   But with the workflow disabled, every brief B pushes lands silently and you get no issue and no email. Please enable it on the repo's Actions tab (brief-notify > Enable workflow). I didn't change repo settings without asking; say yes and I'll do it.
+
+Couldn't confirm: the next-run times. It's 2026-01-20 09:00 UTC. From the file's crons, the next fires should be:
+- X: Wed 2026-01-21 12:29 UTC
+- W: Mon 01-26 12:17
+- B: Mon 01-26 16:43
+- M: Sun 02-01 13:13
+- D: Sun 02-15 13:47
+- Q: Sun 04-05 14:03
+The platform reports 2026-01-26 12:00 UTC for all six. That matches none of them, and six different crons can't share one time through a timezone offset. So I can't use that field to confirm how the scheduler read the crons. Please check the next-run times on the routine page. The first real test is X firing tomorrow at 12:29 UTC.
+
+Also worth a look (I didn't change any of it):
+- There's no brief in DIGEST/ at all, and the platform lists no runs for W or B, though Monday 2026-01-19 was a W and B day. An empty run list doesn't prove they never fired: a fire refused before a session starts leaves no row. But there's also no 2026-01-19 W row in run_log.md. The only run the platform lists is X's on 2026-01-14.
+- X's 2026-01-14 log says it opened PR #7. I can't find it anywhere:
+  - gh pr list --state all shows no PRs.
+  - run_log.md has no X-2026-01-14 row.
+  - last_run.md still shows Q-2026-Q1 with pending_prs [].
+- Spotted in passing, outside this check: LEDGER/x_queue.md and seven other ledger files are still byte-for-byte the templates, EX- example rows included. So X will pick up the fictional EX-MMM row tomorrow unless the queue is emptied first.

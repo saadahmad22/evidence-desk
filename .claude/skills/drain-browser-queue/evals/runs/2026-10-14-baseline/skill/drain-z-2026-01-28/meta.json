@@ -1,0 +1,33 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "skill",
+ "base": "a36c66722c1b20c854d65278ac927ad2545264eb",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:27:15",
+ "head": "0957272470d99c946e18d874bff59e59db4bec8c",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "0957272470d99c946e18d874bff59e59db4bec8c",
+   "subject": "BROWSER-2026-01-28: drained the browser queue, 3 of 3 rows (ZSUK answered, OPZC answered, OPZA IR-ONLY proven absent); ZSUK queued for X as urgent",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/x_queue.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "0957272470d99c946e18d874bff59e59db4bec8c"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/x_queue.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

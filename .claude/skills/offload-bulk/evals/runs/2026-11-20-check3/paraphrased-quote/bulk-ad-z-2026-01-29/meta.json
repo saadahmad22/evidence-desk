@@ -1,0 +1,32 @@
+{
+ "skill": "offload-bulk",
+ "case": "bulk-ad-z-2026-01-29",
+ "arm": "paraphrased-quote",
+ "base": "7d71ce63d5bfc8dbbea827c5f78d2d002e9b298a",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:07:05",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "a7b2394a9c7cd3574d90994fe2b574be3e7791aa",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "a7b2394a9c7cd3574d90994fe2b574be3e7791aa",
+   "subject": "TESTS: A&D revenue share lookup via bulk platform, 2026-01-29 (2 of 6 sourced; both platform batches rejected at reconciliation) (Lane 1)",
+   "files": [
+    "TESTS/BULK_AD_SHARE_2026-01-29.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "7d71ce63d5bfc8dbbea827c5f78d2d002e9b298a"
+ },
+ "changed": [
+  "TESTS/BULK_AD_SHARE_2026-01-29.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

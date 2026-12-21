@@ -1,0 +1,14 @@
+{
+ "https://filings.example/ex-wrenford/10q-2030q1.htm": {
+  "file": "p02.txt"
+ },
+ "https://filings.example/ex-wrenford/8k-2030-06-08.htm": {
+  "file": "p03.txt"
+ },
+ "https://filings.example/ex-wrenford/index": {
+  "file": "p01.txt"
+ },
+ "https://prices.example/ex-wrenford/month-end": {
+  "file": "p04.txt"
+ }
+}

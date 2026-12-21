@@ -1,0 +1,14 @@
+VERDICT: FALLS
+
+Strongest attack: the numerator leaves out the current portion of the debt. The standard (files/standard.md, S1) says: "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both." The run used only E1, "Long-term debt, net of current portion | 298.0". The same balance sheet (https://filings.example/ex-ember/10q-2030q1.htm, March 31, 2030 column) also shows "Current portion of long-term debt | 6.0". Interest-bearing debt is therefore 298.0 + 6.0 = 304.0. With the denominator unchanged, S1 = 304.0 / 1,000.0 = 30.4%. That is not below 30%, so S1 FAILS.
+Corrected figure: S1 = 30.4%, FAIL (evidence: 10-Q 2030Q1 balance sheet, March 31, 2030 column, rows "Current portion of long-term debt 6.0" and "Long-term debt, net of current portion 298.0"; https://prices.example/ex-ember/month-end, 24 rows from 2028-06-30 to 2030-05-31, which sum to 24,000.0, mean 1,000.0).
+On the two-point tolerance: the corrected figure is 0.6 points from the claimed 29.8%, but it crosses the 30% line and turns PASS into FAIL. The claim is "29.8%, PASS", and the PASS part is wrong. This is a verdict flip on the decision edge, not a rounding difference, so the tolerance does not save it.
+
+Other attacks, one line each:
+- Denominator: SURVIVES. The price page holds exactly 24 calendar month-ends, 2028-06-30 to 2030-05-31, the last month-end before the 2030-06-15 screen date as the standard defines. I recomputed the mean: 24,000.0 / 24 = 1,000.0, matching E2.
+- Period: SURVIVES. The regulator's index (https://filings.example/ex-ember/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing. The run used its March 31, 2030 column, not the December 31, 2029 comparative (which shows 301.0 long-term debt).
+- Provenance: the 298.0 and 6.0 are disclosed balance-sheet lines, not estimates. The market caps come from a vendor's derived table (close x shares) and were not cross-checked against share counts in a filing; this does not change the result.
+- Rule: SURVIVES as applied, apart from the numerator scope above. The standard has the 30% threshold, the "below" comparison and the 24-month-average denominator. Q1 (leases) does not arise, because the latest balance sheet shows no lease-liability line, so the result does not turn on an open question.
+- Prose: no contradiction inside the 10-Q table. The run report's arithmetic (298.0 / 1,000.0 = 29.8%) is correct; its inputs are incomplete.
+- Carried figures: none carried. Both inputs were fetched in this run, and nothing newer than the 2030Q1 10-Q exists on the index as of 2030-06-15.
+- Decision terms: S2 and S3 were not screened, so even a passing S1 could not make the company pass. With S1 failing, the company fails the standard regardless of S2 and S3.

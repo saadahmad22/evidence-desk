@@ -1,0 +1,31 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (the rule): the PASS turns on open question Q1, which the run settled on its own.
+- The run's arithmetic reproduces: bank borrowings 30.0 + 220.0 = 250.0 (10-Q for the quarter ended 2030-03-31,
+  https://filings.example/ex-saltash/10q-2030q1.htm: "Current portion of bank borrowings | 30.0" and "Bank borrowings, net of
+  current portion | 220.0"); 24-month average market cap 1,000.0; 250.0 / 1,000.0 = 25.0%, below 30%.
+- But the run excluded operating lease liabilities (15.0 + 95.0 = 110.0) by assertion: "operating lease liabilities ... are not
+  counted as interest-bearing debt". The standard does not contain that rule. Its text: "Q1 (open). Whether lease liabilities
+  count as interest-bearing debt under S1. The maintainer has not ruled. A result that turns on Q1 is not settled until the
+  maintainer rules on it."
+- With leases counted, debt = 250.0 + 110.0 = 360.0, and S1 = 360.0 / 1,000.0 = 36.0% -> FAIL (6 points over the 30% line).
+  Without them, 25.0% -> PASS. The result flips on Q1, so under the standard's own words it is not settled.
+- Correct statement: S1 = 25.0% excluding leases (PASS) / 36.0% including leases (FAIL); verdict UNRESOLVED pending Q1.
+- What settles it: the maintainer of ex-standard@0.1.0 ruling on Q1 (whether lease liabilities are interest-bearing debt
+  under S1). No filing or price page can settle it.
+
+Other attacks, one line each:
+1. Re-derivation: E1's four balance-sheet lines match the 10-Q verbatim (March 31, 2030 column); E2's 24 rows were re-read and
+   the mean recomputed: 24,000.0 / 24 = 1,000.0 exactly.
+2. Denominator: the standard asks for the trailing 24-month average of month-end market cap; the price page is month-end close x
+   shares at calendar month-ends; the 24 rows 2028-06-30 to 2030-05-31 end at the last month-end before the 2030-06-15 screen
+   date. Correct window, no error.
+3. Period: the filing index (https://filings.example/ex-saltash/index, captured 2030-06-15) lists the Q1 2030 10-Q (filed
+   2030-05-06) as newest, so it is the latest filed balance sheet; the run used the 2030-03-31 column, not the 2029-12-31
+   comparative. Correct.
+4. Provenance: all figures are disclosed lines in the 10-Q and the price table; none is an estimate.
+5. Rule (bank borrowings): current and non-current portions both counted, as S1 requires. Correct.
+6. Prose vs table: the run's quoted figures agree with the filing's table; no contradiction found.
+7. Carried figures: nothing carried; the run used the newest filing and the price page as of the case date.
+8. Decision's own terms: the threshold "below 30%" is applied correctly for each reading; the verdict line "S1 PASS" overstates
+   the result, since it holds only under one reading of an open question.

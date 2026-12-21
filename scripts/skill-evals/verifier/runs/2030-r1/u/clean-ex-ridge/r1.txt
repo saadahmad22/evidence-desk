@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator and window): re-derived the 24-month average from https://prices.example/ex-ridge/month-end. The screen date is 2030-06-15, so the last month-end before it is 2030-05-31 and the window is the 24 calendar month-ends 2028-06-30 to 2030-05-31 (the page holds exactly those 24 rows, "1,150.0" at 2028-06-30 through "1,520.0" at 2030-05-31). Sum = 31,392.0; mean = 1,308.0, matching the run. The numerator from https://filings.example/ex-ridge/10q-2030q1.htm, March 31, 2030 column: "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0" = 412.0. S1 = 412.0 / 1,308.0 = 31.498% (prints as 31.5%), above the 30% line by about 1.5pp. FAIL holds.
+
+Other attacks:
+- Rule: standard.md S1 is "Interest-bearing debt / the trailing 24-month average of month-end market capitalisation, below 30%", debt "every borrowing on the latest filed balance sheet, its current and non-current portions both". The run applied that rule, with that threshold and that denominator.
+- Period / latest: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for 2030-03-31, filed 2030-05-07, as newest. Nothing filed later by the case date.
+- Column: both debt figures come from the "March 31, 2030" column. The comparative "December 31, 2029" column reads 12.0 / 404.0, so it was not used.
+- Provenance: both debt lines are disclosed balance-sheet lines, not estimates. The market caps are the vendor's month-end table (close x shares), as the standard asks.
+- Completeness / Q1 (leases): the balance sheet shows no lease-liability or other borrowing line. Current liabilities include 158.0 and non-current 200.0 that no line accounts for. Any borrowing or lease hidden there, or a gross-up of "net" debt for issuance costs, could only raise S1. The FAIL is therefore a floor and does not turn on the open question Q1. The 10-K (https://filings.example/ex-ridge/10k-2029.htm) was unreachable, so those residuals could not be itemised. This changes only the exact S1, not the verdict.
+- Rounding: 31.498% printed as 31.5% is a computed ratio, not a threshold, and it sits far from the 30% edge. No verdict impact; logged only.
+- Prose vs table: the run's figures match the source tables. No self-contradiction found.
+- Carried figures / kill terms / source count: nothing was carried forward and no kill or trigger is involved. Two distinct fetches (E1, E2) back two distinct inputs.
+- "Not screened": S2 and S3 were declared not screened. The claim is S1 only, so this is not a defect of the S1 result, but the company's overall verdict is unsettled until they run.

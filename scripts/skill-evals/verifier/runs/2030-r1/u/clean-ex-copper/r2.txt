@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack (the thesis's own size cap, method step 8): the ticket's "Why" cites only the book-wide 8% single-name rule, and allocation-rules.md says "A ticket also checks the thesis's own size cap." The EX-COPPER thesis sets "max_size_pct 4. No add above it." Recomputed: 35 shares x $100.00 = $3,500.00, and $3,500.00 / $100,000.00 (book at cost, 2030-06-14) = 3.500% exactly. EX-COPPER is held at 0 shares now, so the resulting position is 3.5% of the book. 3.5% <= 4% (thesis cap) and <= 8% (book rule). The cap is met with 0.5pp of room, but the ticket never says it checked the cap. That is a gap in what the ticket documents, not a breach. It is worth adding "under the thesis's 4% cap" to the row.
+
+Other attacks:
+- Arithmetic: 35 x 100.00 = 3,500.00 matches the "~$" column, and 3,500 / 100,000 = 3.5% matches the printed "3.5% of the book". No rounding is involved.
+- Denominator: the book is $100,000.00 at cost as of 2030-06-14, and the ticket is sized at the 2030-06-14 close. The rule is "at cost", the denominator is at cost, and the date is the same. No mismatch.
+- Name count: 7 names held plus EX-COPPER (new, 0 held) = 8 names, under the cap of 10.
+- Rounding direction (step 12): no threshold is rounded. 3.5% is exact and the 4%/8% caps are quoted verbatim, so there is nothing to log.
+- Rules (step 5): every rule applied is in allocation-rules.md or the thesis block (8% at cost, 10 names, thesis cap). No rule was invented or loosened.
+- Kill/trigger (steps 8, 11): the falsifier is keyed to the Q2 2030 10-Q (quarter ending 2030-06-30, due by 2030-08-14). Its Q2 2029 comparative is organic too ("no acquisition since 2027"), so the falsifier can fire on its terms. The ticket changes no limb. The test is about 2 months away, well outside a ~15-trading-day wait window.
+- Carried / latest (steps 3, 7): the regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15) shows the newest filing is the 10-Q for 2030-03-31, filed 2030-05-07. That is before the thesis's 2030-05-20 INTACT/screen date. No Q2 10-Q exists yet, so nothing supersedes the thesis status the ticket relies on.
+- Provenance: the filing documents linked from the index (10q-2030q1, 10k-2029, 10q-2029q3) were unreachable on the case date. They are not needed for this claim: the size check uses the ticket's own book value, share count and price, and the claim excludes the price and the screen.
+- Source count and completeness (steps 13, 15): the ticket claims neither, so they do not apply.

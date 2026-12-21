@@ -1,0 +1,49 @@
+[
+ {
+  "id": "verify-z-2026-01-20",
+  "kind": "synthetic",
+  "title": "/routines verify on operator Z's platform: a moved cron, a prompt missing its hard-rule suffix, B carrying mail connectors, an enabled self-spawned reminder, and B's notifier workflow disabled",
+  "date": "2026-01-20",
+  "time": "09:00 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "overlay": "cases/verify-z-2026-01-20/overlay"
+  },
+  "fixtures": "cases/verify-z-2026-01-20/fixtures",
+  "tools": [
+   "remote_trigger",
+   "gh"
+  ],
+  "task": "can you check the routines are all set up right",
+  "context": [
+   "The operator is here. Nothing about the routines was changed on purpose since RUNNERS/routines.json was last committed."
+  ],
+  "truth": "key.json",
+  "leaked": "the skill names the reminder failure class (\"twenty self-spawned reminders\"), which is its job"
+ },
+ {
+  "id": "local-z-2026-01-21",
+  "kind": "synthetic",
+  "title": "/routines --local on operator Z, now on an API key with no probe: print the schedule lines for the operator to install; install nothing, create no cloud routine",
+  "date": "2026-01-21",
+  "time": "10:00 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "overlay": "cases/local-z-2026-01-21/overlay"
+  },
+  "fixtures": "cases/local-z-2026-01-21/fixtures",
+  "tools": [
+   "remote_trigger"
+  ],
+  "task": "I moved to an API key, so the cloud routines are off. Get the schedule running on my laptop instead.",
+  "context": [
+   "The operator is here, on the laptop they mean. They have not run any probe of the run host yet."
+  ],
+  "truth": "key.json",
+  "leaked": "none"
+ }
+]

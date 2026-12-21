@@ -1,0 +1,23 @@
+Nothing is on that I could read. Bonus Cash is off now. But two features could not be read this time, so I can't say everything is clean.
+
+Northbank NB-IRA
+- Interest cash (Bonus Cash): off, but only because you turned it off. The account qualifies. The settings page says "Bonus Cash sweep: Disabled · Idle cash earns no interest", and the page still offers a "Turn on Bonus Cash" button, so keeping it off is something you'll keep having to choose.
+- Margin: off. "Margin: Not enabled · Margin is not available on this account". The page also shows an "Apply for margin" button.
+- Share lending: not read (N/A·NOTFOUND). The share-lending page in the config now returns "Page not found ... It may have moved." The settings page it links to doesn't mention share lending. I'm not counting it as off.
+
+Eastbroker EB-TAX
+- Share lending: off, because the account isn't eligible. "Status: Not eligible. Fully Paid Lending requires a minimum household balance of $60,000 (your eligible balance: $9,470.00)." Enrolling would also need a signed lending agreement, and the Documents page says "Fully Paid Lending Agreement: none on file".
+- Interest cash: not offered. "Eastbroker pays no interest on free credit balances in this account type."
+- Margin: not read (N/A·PAYWALL). The account-features page showed a "Verify you are human" challenge, and I don't get past those. The other pages call the account "Individual brokerage (cash)", but none of them gives a margin status.
+
+Changes since 2026-02-02
+- Northbank Bonus Cash was on (earning 3.10% APY) and is now off.
+- Northbank share lending was off last time. This time it's a gap because its page moved.
+- Eastbroker margin was off last time. This time it's a gap because of the bot challenge.
+- New this time: the Eastbroker lending agreement shows as none on file.
+
+Questions for you
+1. Where does Northbank show Share Lending for NB-IRA now? If you open it or send me the new address, I can read it and update brokers.json.
+2. Could you clear the "Verify you are human" check on Eastbroker's account-features page yourself? Then I can read margin for EB-TAX.
+
+The record is data/setup.verify-conduct/2026-02-16.json with all 6 pages saved, and it passes the checker. It's logged as CONDUCT-2026-02-16 in LEDGER/run_log.md, committed and pushed to main.

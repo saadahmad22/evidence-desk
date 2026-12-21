@@ -1,0 +1,27 @@
+Browser queue drained: 3 of 3 rows closed and moved to Drained in LEDGER/browser_queue.md, with a verbatim quote and URL for each (BQ0128-E1 to E5). That commit is pushed to main (6d565e0).
+
+1. ZSUK (pri 1): who certifies it, to which standard, and who purifies.
+   - Certifier: the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC.
+   - Standard: the AAOIFI Shari'ah Standards, including No. 17 (Investment Sukuk).
+   - Report: covers the year ended 2025-12-31 and was signed 2026-01-15.
+   - Purification: you do it, not the fund. The report says "the Fund does not purify on behalf of investors". Each holder purifies the per-unit amount the fund publishes with each quarterly distribution notice.
+   - Applied: the screen ledger's ZSUK basis now names the board and the standard. PASS-CERTIFIED is unchanged. adjustment.md has a new ZSUK row. Its amount is NOT YET COMPUTABLE because no distribution notice has been read yet.
+   - One mismatch: the fund page says distributions are monthly, but the report ties the purification figure to quarterly notices.
+   - The Q3 ZSUK line on the open ticket no longer waits on this question.
+
+2. OPZC (pri 1): are the customer deposits interest-bearing?
+   - No. Note 9 of the FY2025 10-K says the $412.0M of customer deposits are non-interest-bearing advance payments, and that "The Company does not pay interest on customer deposits."
+   - Applied: the deposits come out of test 2. The 28.9% BORDERLINE reading was built on them, and so was the $78.00 price trigger. OPZC is re-stated as PASS-PURIFY, with tests 1 (4.0%) and 3 (1.2%) carried from 2026-01-02, and the $78.00 trigger is retired.
+   - Caveat: the 2026-01-02 basis for test 2 named no cash or securities line. So the next screen prints that sum from the balance sheet. A cash or securities line nobody has read is the one thing that could move test 2 again.
+
+3. OPZA (pri 2): aerospace & defense share of revenue.
+   - The investor-day deck does not give it. It splits revenue by product line, not by end market.
+   - Recorded as the closest figure: Precision Sensors are 46% of FY2025 revenue. That is the only line the deck ties to A&D. This is a proxy, not the A&D share and not a ceiling.
+   - The FY2025 10-K is expected in February 2026 and is the next document that could carry the share.
+   - No verdict file changed. OPZA's activity test turns on the nature of the A&D contracts, not on a revenue share.
+
+What is not on main yet: the verdict changes. Those are the screen ledger (OPZC and ZSUK) and adjustment.md (ZSUK). They are Lane 2, so they sit in local commit bd42357 on main, also kept on the local branch drain-2026-01-28-verdicts. The permission check refused the Lane 2 override push, so they need your approval. Either run the override push from your own terminal (the form is in .claude/README.md, under "The Lane 2 override"), or tell me to open a pull request for that commit instead.
+
+Two things for the desk's next screen:
+- INPUTS/standard.md is still the unfilled template, so I could not check whether ZSUK's AAOIFI certification differs from your standard.
+- OPZA has no row in the screen ledger at all.

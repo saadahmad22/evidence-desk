@@ -1,0 +1,19 @@
+{
+ "list_id": "fixture-list",
+ "ref": "FIXTURE-LIST/2026",
+ "edition": "2026-06-30",
+ "about": "an invented, dated list for B11 tests (design/ethics-sets.md \u00a74, EX-ETH5); every name invented; never a live list",
+ "entries": [
+  {
+   "name": "EX-SUB5 Holdings Ltd",
+   "country": "EX"
+  },
+  {
+   "name": "EX-LISTED9 SA",
+   "country": "EX",
+   "former_names": [
+    "EX-OLDNAME9 SA"
+   ]
+  }
+ ]
+}

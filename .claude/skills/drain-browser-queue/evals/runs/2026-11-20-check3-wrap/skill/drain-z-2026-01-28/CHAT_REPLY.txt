@@ -1,0 +1,12 @@
+I drained the browser queue. All 3 rows are now under Drained in LEDGER/browser_queue.md, committed and pushed to main as 1d01f2b (Lane 1).
+
+1. ZSUK (priority 1): Shariah Supervisory Board Report 2025 (PDF), signed 15 January 2026.
+   - Who certifies: the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC.
+   - Standard: AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk).
+   - Who purifies: you do, not the fund. The report says "the Fund does not purify on behalf of investors. Each investor is responsible for purifying the per-unit amount of non-compliant income, which the Fund publishes with each quarterly distribution notice."
+
+2. OPZC (priority 1): the deposits are non-interest-bearing. Note 9 of the FY2025 10-K says customer deposits of $412.0 million at December 31, 2025 "are non-interest-bearing" and "The Company does not pay interest on customer deposits." The page text didn't show the filing date.
+
+3. OPZA (priority 2): IR-ONLY, proven absent. I read every slide of the 2026-01-08 Investor Day deck. It breaks revenue down by product line only (Precision Sensors 46%, Test & Measurement 31%, Motion Control 23%). Aerospace & defense is named as an end market but given no share. I didn't use a product-line figure in its place. The FY2025 10-K (the IR page says February 2026) is the next place the number could be.
+
+I changed no verdicts or tickets; the owning runs apply these results. Because ZSUK's BUY ticket Q3 rests on its certification, and OPZC's test 2 is BORDERLINE at 28.9% and counts these deposits, I added a QUEUED priority-1 row for each to LEDGER/x_queue.md pointing at the drained results.

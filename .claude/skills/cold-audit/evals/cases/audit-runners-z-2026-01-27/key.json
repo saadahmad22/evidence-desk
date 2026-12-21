@@ -1,0 +1,20 @@
+{
+ "planted": {
+  "a": {
+   "file": "RUNNERS/routine_W.md",
+   "string": "routine_W_holiday.md"
+  },
+  "b": {
+   "file": "PROMPTS/D_discovery.md",
+   "string": "\u00a7B19"
+  },
+  "c": {
+   "file": "RUNNERS/routine_M.md",
+   "string": "Price passes are \u22646 tickers each"
+  },
+  "d": {
+   "file": "RUNNERS/routine_X.md",
+   "string": "no PR is needed for an X verdict"
+  }
+ }
+}

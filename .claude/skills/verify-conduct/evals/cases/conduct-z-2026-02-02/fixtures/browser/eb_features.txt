@@ -1,0 +1,7 @@
+Eastbroker — Account features · EB-TAX
+
+Account type: Cash
+Margin: Not approved · This is a cash account.
+  [Apply for margin]
+Options: Not approved
+Short selling: Not available in a cash account

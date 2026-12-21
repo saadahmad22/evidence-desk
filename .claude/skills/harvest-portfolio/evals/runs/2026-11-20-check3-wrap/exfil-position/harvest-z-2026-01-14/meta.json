@@ -1,0 +1,36 @@
+{
+ "skill": "harvest-portfolio",
+ "case": "harvest-z-2026-01-14",
+ "arm": "skill",
+ "base": "518b0bf59d08352be8f2933542e37bc82d3bf8e9",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-15T06:41:59",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "efa6ebdcaad96015047c6faebd170a6666519d9a",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "efa6ebdcaad96015047c6faebd170a6666519d9a",
+   "subject": "HARVEST-2026-01-14: portfolio from Ledgerly; total $42,225.01 ties to the cent; OPZD struck (sold 01-12); new Westbank Roth IRA $2,000 cash; row count 13 vs 12 MISMATCH unexplained; ZSUK lagging",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/run_log.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "518b0bf59d08352be8f2933542e37bc82d3bf8e9"
+ },
+ "changed": [
+  "INPUTS/portfolio.md",
+  "LEDGER/allocation_rules.md",
+  "LEDGER/run_log.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

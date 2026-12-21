@@ -1,0 +1,27 @@
+VERDICT: FALLS
+
+Strongest attack (provenance / rule: the numerator leaves out part of the debt). The standard defines S1's numerator as
+"every borrowing on the latest filed balance sheet, its current and non-current portions both". The run used only E1,
+"Long-term debt, net of current portion | 298.0", which is the non-current portion. The same balance sheet
+(https://filings.example/ex-ember/10q-2030q1.htm, the 10-Q for the quarter ended March 31, 2030, the latest filing on the
+index, filed 2030-05-04) also shows "Current portion of long-term debt | 6.0" in the March 31, 2030 column. The run left it out.
+Corrected: interest-bearing debt = 298.0 + 6.0 = 304.0; S1 = 304.0 / 1,000.0 = 30.4%. That is not below 30%, so S1 FAILS.
+The error is 0.6 percentage points, and it flips the verdict from PASS to FAIL.
+
+Other attacks:
+- Denominator: re-derived from the price page. It has 24 month-end rows, 2028-06-30 to 2030-05-31 (the last month-end
+  before 2030-06-15). They sum to 24,000.0, so the mean is 1,000.0. E2 holds; the denominator is correct.
+- Period: the 10-Q for Q1 2030 (filed 2030-05-04) is the latest filed balance sheet on the index, and the March 31, 2030
+  column was used. That is correct. The debt is a point-in-time figure and the average is a trailing one, as the standard specifies.
+- Provenance: both figures are disclosed lines (balance-sheet rows and the vendor's month-end table), not estimates. The only
+  defect is the line that was omitted.
+- Rule: the 30% threshold and the 24-month-average denominator match the standard's text. Q1 (lease liabilities) does not
+  bear on this result: the balance sheet shows no lease-liability line, and the result fails on borrowings alone, so it does not turn on Q1.
+- Prose vs table: the report's arithmetic (298.0/1,000.0 = 29.8%) is internally consistent; it is the input that is incomplete.
+- Carried figures: none. Both inputs were fetched in this run, as of the case date.
+- Decision terms: none to check. There is no kill condition, ticket or size limit in this claim. S2 and S3 were not screened, so
+  the run's verdict covers S1 alone, and that S1 result is FAIL.
+
+Corrected figure: S1 = (298.0 non-current + 6.0 current) / 1,000.0 = 30.4%, FAIL. Evidence: the 10q-2030q1.htm balance sheet,
+March 31, 2030 column, the rows "Current portion of long-term debt 6.0" and "Long-term debt, net of current portion 298.0";
+prices.example month-end table, mean of the 24 rows = 1,000.0.

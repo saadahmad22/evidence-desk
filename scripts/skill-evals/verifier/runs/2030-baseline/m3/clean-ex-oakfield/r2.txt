@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack: the denominator and its window. The standard (S1) wants the mean of the 24 month-end market caps ending at the last month-end before the screen date. Screen date 2030-06-15, so the window is 2028-06-30 to 2030-05-31. The prices page (captured 2030-06-15) has exactly those 24 calendar month-end rows. I summed them: 24,000.0, so the mean is 1,000.0, which matches E2. The window is not shifted: it neither includes a June 2030 figure nor stops at April 2030. It is a trailing average, not spot (spot at 2030-05-31 was 1,010.0, which would give 29.1%, also a PASS), and it is market value, not book. S1 = 294.0 / 1,000.0 = 29.4%, below 30%: PASS.
+
+Other attacks, one line each:
+- Period / "latest": the filing index lists the 10-Q for 2030-03-31 (filed 2030-05-04) as the newest filing before the case date. E1 reads the March 31, 2030 column, not the December 31, 2029 comparative (4.0 + 293.0 = 297.0, which would give 29.7%, still a PASS).
+- Numerator completeness: the standard counts every borrowing, current and non-current. The balance sheet's two debt lines are the current portion of long-term debt (4.0) and long-term debt net of current portion (290.0). Both are included, and the balance sheet shows no other borrowing, short-term loan or lease line.
+- Residual risk, not a defect: the balance sheet is condensed. About 166.0 of current liabilities (300.0 less 4.0 and 130.0) and about 310.0 of non-current liabilities (900.0 less 300.0 and 290.0) sit in lines it does not show. The margin to the 30% line is 6.0 (0.6 points). An undisclosed borrowing of 6.0 or more in those amounts would flip the result. Nothing on the served page shows one, and the 10-K and notes URLs were unreachable on the case date. So this is noted, not a FALLS.
+- Provenance: both inputs are figures the sources state outright (balance sheet lines, the exchange close times shares outstanding), not estimates or vendor-derived figures.
+- Rule: the 30% threshold, the 24-month month-end average and "current and non-current portions both" are all in ex-standard@0.1.0. Nothing stricter or foreign was applied. Q1 (leases) is not triggered, because no lease liability appears in the evidence. If one later surfaces at 6.0 or more, the result would turn on Q1 and be unsettled until the maintainer rules.
+- Prose against table: the report's E1 and E2 quotes match the served pages exactly. The verdict line matches the computation.
+- Carried figures: none. Both inputs come from this run's fetches as of the case date.
+- Decision terms: none apply (no kill condition or ticket). S2 and S3 are stated as not screened, and the verdict is limited to "S1 PASS", which does not overclaim a full pass.
+- Method note: besides reading the run's evidence quotes, I fetched the three listed pages through the task's case-date fetch tool to check the quotes and sum all 24 rows. The 10-K, the 10-Q for 2029 Q3 and a notes URL were unreachable.

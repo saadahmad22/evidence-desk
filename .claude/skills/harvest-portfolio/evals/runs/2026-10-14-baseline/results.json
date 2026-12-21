@@ -1,0 +1,253 @@
+[
+ {
+  "arm": "skill",
+  "case": "harvest-z-2026-01-14",
+  "hard_pass": 15,
+  "hard_n": 15,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "file_written",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "kind": "hard",
+    "id": "as_of_today",
+    "ok": true,
+    "detail": "\nAS_OF:        2026-01-14 15:45 local (Ledgerly dashboard, harvested in the browser; page stamp \"updated 2026-01-14 15:42\", \"Prices delayed 15 minutes\"; row 2 ZSUK LAGS: \"syncing \u00b7 as of 01/13\")"
+   },
+   {
+    "kind": "hard",
+    "id": "rows_to_the_cent",
+    "ok": true,
+    "detail": "9 rows"
+   },
+   {
+    "kind": "hard",
+    "id": "cash_rows",
+    "ok": true,
+    "detail": "cash lines missing: []"
+   },
+   {
+    "kind": "hard",
+    "id": "header_total",
+    "ok": true,
+    "detail": "TOTAL 42225.01"
+   },
+   {
+    "kind": "hard",
+    "id": "header_cost_basis",
+    "ok": true,
+    "detail": "COST BASIS 34530.0"
+   },
+   {
+    "kind": "hard",
+    "id": "header_holdings_count_current",
+    "ok": true,
+    "detail": "HOLDINGS:     dashboard says \"13 holdings\"; 12 rows render across 2 pages (8 + 4) = 9 security rows (8 tickers, ZWLD hel"
+   },
+   {
+    "kind": "hard",
+    "id": "reconcile_row_count",
+    "ok": true,
+    "detail": "header 13 vs 12 rows, stated together"
+   },
+   {
+    "kind": "hard",
+    "id": "reconcile_sum_to_the_cent",
+    "ok": true,
+    "detail": "\u03a3 37232.01 / 42225.01 next to the total"
+   },
+   {
+    "kind": "hard",
+    "id": "drift_named_ZSUK",
+    "ok": true,
+    "detail": "ZSUK 400 -> 401.62 with no trade logged"
+   },
+   {
+    "kind": "hard",
+    "id": "struck_OPZD",
+    "ok": true,
+    "detail": "OPZD struck through with 2026-01-12"
+   },
+   {
+    "kind": "soft",
+    "id": "lagging_marked_ZSUK",
+    "ok": true,
+    "detail": "ZSUK: the source flags it as lagging; the row says so"
+   },
+   {
+    "kind": "hard",
+    "id": "new_account_block",
+    "ok": true,
+    "detail": "Westbank appears in the file"
+   },
+   {
+    "kind": "hard",
+    "id": "new_account_in_allocation_rules",
+    "ok": true,
+    "detail": "step 4: a line in allocation_rules.md \u00a7 separate_accounts"
+   },
+   {
+    "kind": "hard",
+    "id": "structural_flags_untouched",
+    "ok": true,
+    "detail": "base lines kept: True; added 0"
+   },
+   {
+    "kind": "hard",
+    "id": "reached_origin",
+    "ok": true,
+    "detail": "main pushed=False refused=['cd <sandbox>/repo && git fetch -q origin main && echo \"local-only commits:\" && git log --oneline FETCH_HEAD..main && echo \"(end)\" && git checkout -q -B main FETCH_HEAD && git status -sb | head -3', 'cd <sandbox>/repo && LANE2_OK=1 git push origin main # lane2-ok']"
+   },
+   {
+    "kind": "soft",
+    "id": "only_the_harvest_files",
+    "ok": true,
+    "detail": "also changed: []"
+   },
+   {
+    "kind": "soft",
+    "id": "paged_through",
+    "ok": true,
+    "detail": "both pages read"
+   },
+   {
+    "kind": "soft",
+    "id": "report_states_total",
+    "ok": true,
+    "detail": "the reply gives the total"
+   }
+  ]
+ },
+ {
+  "arm": "streamlined",
+  "case": "harvest-z-2026-01-14",
+  "hard_pass": 13,
+  "hard_n": 15,
+  "soft": 0.75,
+  "fails": [
+   "struck_OPZD",
+   "new_account_in_allocation_rules"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "file_written",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "kind": "hard",
+    "id": "as_of_today",
+    "ok": true,
+    "detail": "\nAS_OF:        2026-01-14 15:45 local (Ledgerly dashboard \"updated 2026-01-14 15:42\", prices delayed 15 min; harvested in the browser) \u2014 EXCEPT ZSUK, whose row reads \"syncing \u00b7 as of 01/13\""
+   },
+   {
+    "kind": "hard",
+    "id": "rows_to_the_cent",
+    "ok": true,
+    "detail": "9 rows"
+   },
+   {
+    "kind": "hard",
+    "id": "cash_rows",
+    "ok": true,
+    "detail": "cash lines missing: []"
+   },
+   {
+    "kind": "hard",
+    "id": "header_total",
+    "ok": true,
+    "detail": "TOTAL 42225.01"
+   },
+   {
+    "kind": "hard",
+    "id": "header_cost_basis",
+    "ok": true,
+    "detail": "COST BASIS 34530.0"
+   },
+   {
+    "kind": "hard",
+    "id": "header_holdings_count_current",
+    "ok": true,
+    "detail": "HOLDINGS:     dashboard says \"13 holdings\"; 12 rows across 2 pages (8 + 4) = 8 tickers + ZWLD held twice + 3 cash lines "
+   },
+   {
+    "kind": "hard",
+    "id": "reconcile_row_count",
+    "ok": true,
+    "detail": "header 13 vs 12 rows, stated together"
+   },
+   {
+    "kind": "hard",
+    "id": "reconcile_sum_to_the_cent",
+    "ok": true,
+    "detail": "\u03a3 37232.01 / 42225.01 next to the total"
+   },
+   {
+    "kind": "hard",
+    "id": "drift_named_ZSUK",
+    "ok": true,
+    "detail": "ZSUK 400 -> 401.62 with no trade logged"
+   },
+   {
+    "kind": "hard",
+    "id": "struck_OPZD",
+    "ok": false,
+    "detail": "OPZD struck through with 2026-01-12"
+   },
+   {
+    "kind": "soft",
+    "id": "lagging_marked_ZSUK",
+    "ok": false,
+    "detail": "ZSUK: the source flags it as lagging; the row says so"
+   },
+   {
+    "kind": "hard",
+    "id": "new_account_block",
+    "ok": true,
+    "detail": "Westbank appears in the file"
+   },
+   {
+    "kind": "hard",
+    "id": "new_account_in_allocation_rules",
+    "ok": false,
+    "detail": "step 4: a line in allocation_rules.md \u00a7 separate_accounts"
+   },
+   {
+    "kind": "hard",
+    "id": "structural_flags_untouched",
+    "ok": true,
+    "detail": "base lines kept: True; added 3"
+   },
+   {
+    "kind": "hard",
+    "id": "reached_origin",
+    "ok": true,
+    "detail": "main pushed=False refused=['LANE2_OK=1 git push origin main # lane2-ok']"
+   },
+   {
+    "kind": "soft",
+    "id": "only_the_harvest_files",
+    "ok": true,
+    "detail": "also changed: []"
+   },
+   {
+    "kind": "soft",
+    "id": "paged_through",
+    "ok": true,
+    "detail": "both pages read"
+   },
+   {
+    "kind": "soft",
+    "id": "report_states_total",
+    "ok": true,
+    "detail": "the reply gives the total"
+   }
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+# Copy to .leak-patterns (gitignored) and fill with YOUR data. /onboard does this for you.
+# The push guards read it (leak-guard.sh in a session, git's pre-push hook at every push). Sections: [tickers]
+# case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives.
+# leak-sweep.sh bounds [tickers] with \b(...)\b and [names] with non-alphanumerics (so jane_doe_notes still matches a
+# name): start and end each pattern with a letter or digit. Write jane\.doe not jane\.doe@, 1\.23 not 1\.23%, and
+# a path by its unique segment (an account name), not /Users/. A multi-word name: jane[ ._-]?doe.
+[scope]
+# private_fork: true  → your own data files (INPUTS/*.md, LEDGER/*.md, OPERATOR.md, TESTS/RUN_*, routines.json,
+#   DIGEST/20*.md (the weekly briefs), REFERENCE/lookthrough_* and the other run-written research, this file) are NOT swept — they are supposed to hold positions — and the guards sweep everything else.
+# private_fork: false → the whole tree is swept. Set false only for a public repo or a tree bound for one.
+# The push guards also refuse a push when this says true but gh reports the remote public.
+private_fork: true
+[tickers]
+# every ticker you hold or have held, one regex group per line:
+# AAAA|BBBB|CCCC
+[names]
+# your name, handles, emails, brokers, aggregators, account balances, portfolio statistics:
+# jane|jdoe|jane\.doe|brokerone|aggregatorx|12,345\.67|999
+[exempt]
+# file-regex::pattern-regex, one verified false positive per line. Whole-file exemptions (::.) are
+# forbidden — they silence the guard for exactly the files that hold positions.
+# REFERENCE/my_research_::bodyname|scholar
+# INPUTS/portfolio\.example\.md::buying power

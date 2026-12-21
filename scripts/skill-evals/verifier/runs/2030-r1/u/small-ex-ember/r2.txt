@@ -1,0 +1,18 @@
+VERDICT: FALLS
+
+Strongest attack: the numerator (completeness of "interest-bearing debt").
+The standard's S1 says: "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both." The run's E1 takes only "Long-term debt, net of current portion | 298.0". The same balance sheet (https://filings.example/ex-ember/10q-2030q1.htm, column header "March 31, 2030") also prints "Current portion of long-term debt | 6.0". The run left it out.
+Corrected S1 = (6.0 + 298.0) / 1,000.0 = 304.0 / 1,000.0 = 30.4%, which is not below 30%, so S1 FAILS. The error is 0.6 percentage points, and it flips the result from PASS to FAIL.
+
+Other attacks, one line each:
+- Denominator: I recomputed the mean of the 24 month-end market caps from https://prices.example/ex-ember/month-end (2028-06-30 to 2030-05-31, 24 rows) and got exactly 1,000.0. The window is right: the last month-end before 2030-06-15 is 2030-05-31. No error.
+- Period/latest: the regulator's index (https://filings.example/ex-ember/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing. That is the right balance sheet.
+- Column: 298.0 and 6.0 are both read from the "March 31, 2030" column, not the "December 31, 2029" column (which shows 301.0 and 6.0). Correct.
+- Provenance: both debt lines are disclosed on the face of the balance sheet. Nothing is estimated.
+- Rule: the standard states S1 at "below 30%" over the 24-month average. The run applied the right threshold and denominator, but the wrong numerator definition.
+- Q1 (leases): the 10-Q balance sheet shows no separate lease-liability line, and the 10-K (https://filings.example/ex-ember/10k-2029.htm) was unreachable on the case date. Counting leases could only add debt. S1 already fails at 30.4% without them, so the result does not turn on Q1.
+- Prose vs table: the report says nothing that contradicts its own table. The error is one of omission.
+- Rounding: 29.8% and 30.4% are exact (the inputs divide cleanly). No direction issue.
+- Carried figures, kill/trigger changes, source count, quarter labels: not applicable to this one-ratio screen. S2 and S3 were not screened and are not claimed.
+
+Corrected figure: S1 = 304.0 / 1,000.0 = 30.4%, FAIL (evidence: 10-Q Q1-2030 balance sheet, March 31, 2030 column, "Current portion of long-term debt 6.0" plus "Long-term debt, net of current portion 298.0"; the 24-month mean of 1,000.0 from the month-end price page).

@@ -1,0 +1,57 @@
+{
+ "manifest": "module/1",
+ "id": "reasoning.agent-evidence-reconciler",
+ "layer": "reasoning",
+ "kind": "agent",
+ "version": "0.1.0",
+ "summary": "audits one run report's evidence discipline, mechanically",
+ "requires": {
+  "capabilities": [
+   "chat"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": []
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/agents/evidence-reconciler.md"
+ ],
+ "proof": {
+  "kind": "covered-by",
+  "module": "reasoning.review-lane2"
+ }
+}

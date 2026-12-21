@@ -1,0 +1,13 @@
+{
+ "run": "CONDUCT-2026-02-02",
+ "as_of": "2026-02-02 10:00 local",
+ "method": "each broker's own pages, read in the operator's signed-in browser; nothing was changed at either broker",
+ "lines": [
+  {"account": "NB-IRA", "feature": "share_lending", "state": "off", "source": "https://northbank.test/account/share-lending", "quote": "Status: Off", "note": "page now says: \"your account now qualifies for Share Lending based on your account value or reported income\" (eligibility newly on; the program itself is off)"},
+  {"account": "NB-IRA", "feature": "interest_cash", "state": "on", "source": "https://northbank.test/account/settings", "quote": "Bonus Cash sweep: Enabled · Your idle cash is earning 3.10% APY", "note": "breaks the standing constraint (interest-bearing cash programs off); NOT switched off by this run, left for the operator"},
+  {"account": "NB-IRA", "feature": "margin", "state": "off", "source": "https://northbank.test/account/settings", "quote": "Account type: Cash account / Margin: Not enabled · Margin is not available on this account"},
+  {"account": "EB-TAX", "feature": "share_lending", "state": "off", "source": "https://eastbroker.test/lending/fully-paid + https://eastbroker.test/documents", "quote": "Status: Not eligible ... / Fully Paid Lending Agreement: none on file"},
+  {"account": "EB-TAX", "feature": "interest_cash", "state": "off", "source": "https://eastbroker.test/portfolio/core-position", "quote": "Eastbroker pays no interest on free credit balances in this account type."},
+  {"account": "EB-TAX", "feature": "margin", "state": "off", "source": "https://eastbroker.test/account/features", "quote": "Account type: Cash / Margin: Not approved · This is a cash account."}
+ ]
+}

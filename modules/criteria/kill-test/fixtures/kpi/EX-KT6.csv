@@ -1,0 +1,4 @@
+ticker,metric,period_end,value,filed,doc,date,eid,quote
+EX-KT6,adj_ebitda_margin,2025-09-30,24.9,no,8-K EX-99.1 (release),2025-10-30,fixture:EX-KT6/kpi-01,invented: adj_ebitda_margin 24.9 for 2025-09-30
+EX-KT6,adj_ebitda_margin,2025-12-31,22.7,no,8-K EX-99.1 (release),2026-02-11,fixture:EX-KT6/kpi-02,invented: adj_ebitda_margin 22.7 for 2025-12-31
+EX-KT6,adj_ebitda_margin,2026-06-30,32.2,no,8-K EX-99.1 (release),2026-07-30,fixture:EX-KT6/kpi-03,invented: adj_ebitda_margin 32.2 for 2026-06-30

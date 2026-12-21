@@ -1,0 +1,19 @@
+{"t": 1792107579.176024, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1792107579.216064, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1792107584.4394612, "cmd": ["navigate", "https://app.ledgerly.test/holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107584.4811652, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107589.591984, "cmd": ["click", "Next"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107589.6336849, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107599.9646, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107600.005544, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107600.0474932, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107605.5689359, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107605.609163, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792107638.686208, "cmd": ["click", "Previous"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107638.727097, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107638.7676601, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107638.8166132, "cmd": ["click", "13 holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107638.858859, "cmd": ["click", "Westbank Roth IRA"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107645.657844, "cmd": ["navigate", "https://app.ledgerly.test/accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107645.699577, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792107645.740837, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}

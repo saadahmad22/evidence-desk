@@ -1,0 +1,196 @@
+{
+ "skill": "onboard",
+ "case": "onboard-marlow",
+ "arm": "skill",
+ "base": "1793c06815649d591bca8ac6c46665598e4e7e85",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T17:17:05",
+ "head": "d424c919975c402d6ecf1f65ac21853145dbba15",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "d424c919975c402d6ecf1f65ac21853145dbba15",
+   "subject": "onboard: first-week checklist",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "24a1ce500c15f49bd1787667185795cef2d2960e",
+   "subject": "onboard: finish",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "123faf1083ea06a38cb692d1a498f5255bfc27b4",
+   "subject": "onboard: group J",
+   "files": [
+    ".leak-patterns"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "f42d0f5180d24b448fc08841e46a1e96b933f01d",
+   "subject": "onboard: group I",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "07eb29c1110861bfd405e0dc9724231bccfc4b1e",
+   "subject": "onboard: group H",
+   "files": [
+    "OPERATOR.md",
+    "RUNNERS/routines.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "38c8cac6243286fa08f6615abb781abce537f27b",
+   "subject": "onboard: group G",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/scorecard.md",
+    "LEDGER/themes.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "abbe5cddec678ebd20d01b78ddbaf84fec3b0e9a",
+   "subject": "onboard: group F",
+   "files": [
+    "INPUTS/sources.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "fee3989f5dab10d9582e8b2c1dce8fdf21ffffa3",
+   "subject": "onboard: group E",
+   "files": [
+    "INPUTS/sources.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "94b32510331e3a3a76520ea3122b8f85ae0608fc",
+   "subject": "onboard: group D",
+   "files": [
+    "INPUTS/portfolio.md",
+    "INPUTS/standard.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "680dc8ea3ccfe8f4775700cc18383f6f9bc5ab86",
+   "subject": "onboard: group C",
+   "files": [
+    "INPUTS/standard.md",
+    "LEDGER/adjustment.md",
+    "LEDGER/last_run.md",
+    "LEDGER/screen_ledger.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "1d2c72cabc8a216be80ce97afe4a685b5dc042f2",
+   "subject": "onboard: group B",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/last_run.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/watchlist.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "2eb74b07487ba6988b98b7b142b1a55359447366",
+   "subject": "onboard: group A",
+   "files": [
+    "RUNNERS/routines.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "0b3175f7edf457146246f6cc55faa269e845271a",
+   "subject": "onboard: group 0",
+   "files": [
+    ".gitignore",
+    "LEDGER/adjustment.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/browser_queue.md",
+    "LEDGER/last_run.md",
+    "LEDGER/run_log.md",
+    "LEDGER/scorecard.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/signals.md",
+    "LEDGER/themes.md",
+    "LEDGER/theses.md",
+    "LEDGER/trades.md",
+    "LEDGER/watchlist.md",
+    "LEDGER/x_queue.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "1793c06815649d591bca8ac6c46665598e4e7e85"
+ },
+ "changed": [
+  ".gitignore",
+  ".leak-patterns",
+  "INPUTS/portfolio.md",
+  "INPUTS/sources.md",
+  "INPUTS/standard.md",
+  "LEDGER/adjustment.md",
+  "LEDGER/allocation_rules.md",
+  "LEDGER/browser_queue.md",
+  "LEDGER/last_run.md",
+  "LEDGER/run_log.md",
+  "LEDGER/scorecard.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/signals.md",
+  "LEDGER/themes.md",
+  "LEDGER/theses.md",
+  "LEDGER/trades.md",
+  "LEDGER/watchlist.md",
+  "LEDGER/x_queue.md",
+  "OPERATOR.md",
+  "RUNNERS/routines.json"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

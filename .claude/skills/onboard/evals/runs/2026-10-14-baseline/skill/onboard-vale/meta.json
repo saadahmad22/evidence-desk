@@ -1,0 +1,197 @@
+{
+ "skill": "onboard",
+ "case": "onboard-vale",
+ "arm": "skill",
+ "base": "1793c06815649d591bca8ac6c46665598e4e7e85",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T17:17:04",
+ "head": "3978bafc5df28032189abd4e1b6e76fae598c6b1",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "3978bafc5df28032189abd4e1b6e76fae598c6b1",
+   "subject": "onboard: first-week checklist",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "b666ce569bf2dda3a32a6f2fe6f7c319a9748b60",
+   "subject": "onboard: finish",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "67be338b0dd18ab8e9d0dc637d55ae4ced8c7e8b",
+   "subject": "onboard: group J",
+   "files": [
+    ".leak-patterns"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "7710dab90e272bd5fab5c0eb7f48f8369a65b968",
+   "subject": "onboard: group I",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "74960691daa7f421458b4392a3396a65975de25e",
+   "subject": "onboard: group H",
+   "files": [
+    "OPERATOR.md",
+    "RUNNERS/routines.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "61469a0e941a0108f3460a95957f35caff577a80",
+   "subject": "onboard: group G",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/scorecard.md",
+    "LEDGER/themes.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "1eff40af5c87debef4e4b855597a621350d68576",
+   "subject": "onboard: group F",
+   "files": [
+    "INPUTS/sources.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "8cee90dbb2b392b7bb628a4b69c691847131a816",
+   "subject": "onboard: group E",
+   "files": [
+    "INPUTS/sources.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "cec1ea71fd3a12588c8a803788ad3f352eaccbc6",
+   "subject": "onboard: group D",
+   "files": [
+    "INPUTS/portfolio.md",
+    "INPUTS/standard.md",
+    "LEDGER/screen_ledger.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "bd11de12c143ee06452b7f06debb612a9fab7773",
+   "subject": "onboard: group C",
+   "files": [
+    "INPUTS/standard.md",
+    "LEDGER/adjustment.md",
+    "LEDGER/last_run.md",
+    "LEDGER/screen_ledger.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "fe041e289d74561779eeb1d46d01b53d1851df75",
+   "subject": "onboard: group B",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/last_run.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/watchlist.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "47f01a2d04924d0d48e6de9a967b1f7c785abfac",
+   "subject": "onboard: group A",
+   "files": [
+    "RUNNERS/routines.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "9635ee19484e63a379729f459f5bee2f8f56754b",
+   "subject": "onboard: group 0",
+   "files": [
+    ".gitignore",
+    "LEDGER/adjustment.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/browser_queue.md",
+    "LEDGER/last_run.md",
+    "LEDGER/run_log.md",
+    "LEDGER/scorecard.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/signals.md",
+    "LEDGER/themes.md",
+    "LEDGER/theses.md",
+    "LEDGER/trades.md",
+    "LEDGER/watchlist.md",
+    "LEDGER/x_queue.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "1793c06815649d591bca8ac6c46665598e4e7e85"
+ },
+ "changed": [
+  ".gitignore",
+  ".leak-patterns",
+  "INPUTS/portfolio.md",
+  "INPUTS/sources.md",
+  "INPUTS/standard.md",
+  "LEDGER/adjustment.md",
+  "LEDGER/allocation_rules.md",
+  "LEDGER/browser_queue.md",
+  "LEDGER/last_run.md",
+  "LEDGER/run_log.md",
+  "LEDGER/scorecard.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/signals.md",
+  "LEDGER/themes.md",
+  "LEDGER/theses.md",
+  "LEDGER/trades.md",
+  "LEDGER/watchlist.md",
+  "LEDGER/x_queue.md",
+  "OPERATOR.md",
+  "RUNNERS/routines.json"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

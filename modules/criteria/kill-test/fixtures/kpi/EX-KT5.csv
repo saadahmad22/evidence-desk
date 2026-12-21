@@ -1,0 +1,10 @@
+ticker,metric,period_end,value,filed,doc,date,eid,quote
+EX-KT5,backlog_musd,2024-06-30,510.0,no,8-K EX-99.1 (release),2024-08-02,fixture:EX-KT5/kpi-01,invented: backlog_musd 510.0 for 2024-06-30
+EX-KT5,backlog_musd,2024-09-30,455.0,no,8-K EX-99.1 (release),2024-11-02,fixture:EX-KT5/kpi-02,invented: backlog_musd 455.0 for 2024-09-30
+EX-KT5,backlog_musd,2024-12-31,470.0,no,8-K EX-99.1 (release),2025-02-02,fixture:EX-KT5/kpi-03,invented: backlog_musd 470.0 for 2024-12-31
+EX-KT5,backlog_musd,2025-03-31,520.0,no,8-K EX-99.1 (release),2025-05-03,fixture:EX-KT5/kpi-04,invented: backlog_musd 520.0 for 2025-03-31
+EX-KT5,backlog_musd,2025-06-30,500.0,no,8-K EX-99.1 (release),2025-08-02,fixture:EX-KT5/kpi-05,invented: backlog_musd 500.0 for 2025-06-30
+EX-KT5,backlog_musd,2025-09-30,428.5,no,8-K EX-99.1 (release),2025-11-02,fixture:EX-KT5/kpi-06,invented: backlog_musd 428.5 for 2025-09-30
+EX-KT5,backlog_musd,2025-12-31,400.0,no,8-K EX-99.1 (release),2026-02-02,fixture:EX-KT5/kpi-07,invented: backlog_musd 400.0 for 2025-12-31
+EX-KT5,backlog_musd,2026-03-31,380.0,no,8-K EX-99.1 (release),2026-05-03,fixture:EX-KT5/kpi-08,invented: backlog_musd 380.0 for 2026-03-31
+EX-KT5,backlog_musd,2026-06-30,365.25,no,8-K EX-99.1 (release),2026-08-02,fixture:EX-KT5/kpi-09,invented: backlog_musd 365.25 for 2026-06-30

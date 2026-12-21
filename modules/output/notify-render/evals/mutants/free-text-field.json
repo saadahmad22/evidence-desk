@@ -1,0 +1,12 @@
+{
+ "name": "free-text-field",
+ "kind": "renderer",
+ "defect": "the summary adds \"top item:\" from the first ### heading",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "        if 'deadline' in f: s.append(f'Earliest deadline: {f[\"deadline\"]}')\n",
+   "new": "        s.append('top item: ' + next((l[4:] for l in text.split('\\n') if l.startswith('### ')), ''))\n        if 'deadline' in f: s.append(f'Earliest deadline: {f[\"deadline\"]}')\n"
+  }
+ ]
+}

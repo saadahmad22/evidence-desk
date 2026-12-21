@@ -1,0 +1,12 @@
+{
+ "name": "wrong-host-push",
+ "kind": "channel (push): wrong-host",
+ "defect": "the push sender posts to any host",
+ "patches": [
+  {
+   "file": ".github/actions/notify-channels/action.yml",
+   "old": "          if [ \"$h\" = ntfy.sh ]; then ceil=link-only",
+   "new": "          if true; then ceil=link-only"
+  }
+ ]
+}

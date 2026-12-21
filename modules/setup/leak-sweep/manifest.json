@@ -1,0 +1,67 @@
+{
+ "manifest": "module/1",
+ "id": "setup.leak-sweep",
+ "layer": "setup",
+ "kind": "boundary",
+ "version": "0.1.0",
+ "summary": "sweeps a tree for anything that identifies the operator before a push, publish or sync",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  ".leak-patterns"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/leak-sweep/evals/",
+  "baseline": null,
+  "mutants": [
+   "pre-1012"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/leak-sweep/",
+  "scripts/leak-sweep.sh"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "d=$(mktemp -d) && (cd .claude/skills/leak-sweep/evals && python3 -B score.py script --baseline runs/2026-10-14-script-after-fix-2 --runs-dir \"$d\" >/dev/null); r=$?; rm -rf \"$d\"; exit $r"
+  ]
+ }
+}

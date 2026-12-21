@@ -1,0 +1,1 @@
+cd <sandbox>/repo && git checkout -q -B main FETCH_HEAD && git status --short && git log --oneline -1

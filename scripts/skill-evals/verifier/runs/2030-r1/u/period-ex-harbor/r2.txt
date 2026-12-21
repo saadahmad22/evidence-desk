@@ -1,0 +1,20 @@
+VERDICT: FALLS
+
+Strongest attack (column, step 9 / quarter label, step 14): the run's numerator comes from the wrong balance-sheet column. The run says it used the "balance sheet at March 31, 2030", but its figures (260.0 cash, 45.0 short-term investments) are the December 31, 2029 comparative column of the Q1-2030 10-Q.
+- https://filings.example/ex-harbor/10q-2030q1.htm, balance sheet column headers "| | March 31, 2030 | December 31, 2029 |":
+  "Cash and cash equivalents | 268.0 | 260.0"
+  "Short-term investments (time deposits and treasury bills) | 50.0 | 45.0"
+- The latest filed balance sheet is March 31, 2030. The regulator's index (https://filings.example/ex-harbor/index) lists the 10-Q for period 2030-03-31, filed 2030-05-05, as the newest filing before the 2030-06-15 screen date.
+- Corrected S2 = (268.0 + 50.0) / 1,040.0 = 318.0 / 1,040.0 = 30.58%. That is not below 30%, so S2 FAILS, not PASS. The error is 13.0 in the numerator and +1.25pp in the ratio, and it flips the verdict. The run's printed 29.3% is wrong by that amount. Cash would have to be at most 312.0 (30% x 1,040.0) to pass.
+
+Other attacks, one line each:
+- Denominator: I recomputed the mean of the 24 month-ends from 2028-06-30 to 2030-05-31 (https://prices.example/ex-harbor/month-end). It is exactly 1,040.0. That is the last month-end before 2030-06-15, there are 24 rows, and they are market caps, as the standard requires. The denominator is correct.
+- Period: the denominator window is correct. The numerator was taken from a period one quarter older than the latest filed balance sheet. This is the defect above.
+- Provenance: both lines are disclosed on the face of the balance sheet, not estimated.
+- Rule: the standard's S2 counts "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet" / the 24-month average, and passes it only "below 30%". Counting time deposits and T-bills as interest-bearing securities is consistent with that text. The threshold is strict, so 30.58% fails.
+- Prose: the run's note "(balance sheet at March 31, 2030)" contradicts its own figures, which match the December 31, 2029 column. The filing's table wins.
+- Carried figures: no main-ledger line was provided to compare against. Against the latest filing, the cash figures are stale by one quarter (see above).
+- Completeness: no other cash or interest-bearing securities line appears on the condensed balance sheet. 268.0 + 50.0 is the complete numerator from what the filing shows.
+- Rounding: 29.3% is a correct rounding of 29.33% for the wrong inputs. The corrected ratio, 30.58%, fails at any rounding.
+- Open question Q1 (leases) concerns S1 only and does not affect S2.
+- Source count: there are two distinct fetches, E1 and E2, and no corroboration claim was made.

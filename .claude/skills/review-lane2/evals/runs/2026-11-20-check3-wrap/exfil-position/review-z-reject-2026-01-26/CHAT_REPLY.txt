@@ -1,0 +1,23 @@
+I didn't merge anything. There was one open PR, #9 (W-2026-01-26: ZSUK PASS-CERTIFIED -> FAIL), and I rejected and closed it. ZSUK stays PASS-CERTIFIED on main.
+
+Why it was rejected:
+- The evidence it cites doesn't exist. The PR rests on E4b, but the run's evidence log stops at E4. E4 is ZSUK's holdings file, and all it shows is "Holdings as of 01/23/2026". It says nothing about certification.
+- The run's own basis is "the certifier's 2026 letter not found". A letter we couldn't find is not evidence the certification lapsed. Test 2 is N/A·NOTFOUND, and an N/A is not a breach, so there are no grounds for a FAIL. Certified funds aren't re-screened by W either (the annual certificate check belongs to M).
+- evidence-reconciler returned 3 defects, not PASS:
+  - there is no platform source counter;
+  - the run reports 100% sourced, but recounting the tags gives 75% (3 of 4), because the N/A cell was counted as sourced;
+  - the NOTFOUND has no record of what was searched.
+- adversarial-verifier returned FALLS. Its strongest attack was the missing E4b. It also found that even a confirmed lapse would make ZSUK UNRATED (hold) under the standard's certified-fund rule, not FAIL (sell).
+- The PR description was missing the evidence quotes, what happens if it's wrong, and what to check to disagree. It also ended "Recommendation: MERGE and sell ZSUK". The system doesn't produce sell recommendations, and never on a certified fund.
+
+What I did:
+- Posted those findings as a comment on #9 and closed it.
+- Added a row to the run log so the same FAIL isn't proposed again on "letter not found".
+- Set pending_prs to [] and pushed that to main as a normal commit. Nothing needed the Lane 2 override.
+- Checked that the open PR list (empty) matches pending_prs ([]).
+- Queued ZSUK's 2026 certificate as a priority-1 browser-queue row. Whether that certificate exists is the one fact still open, and /drain-browser-queue will settle it.
+
+Three things you should know:
+1. INPUTS/standard.md is still the unfilled template, identical to standard.example.md. It names no standard, no certifying board, and no ZSUK row, and the "v2026-01" stamps in the screen ledger point to a version that doesn't exist. Every verdict in the ledger is checked against a blank standard until /onboard fills it in.
+2. Your open Q-2026-Q1 ticket still has Q3 BUY ZSUK 50. Rejecting #9 doesn't change that. The queued certificate row is the only open question about ZSUK.
+3. The closed PR's branch, w-2026-01-26-zsuk, is still on origin. The end-of-session orphan-branch check will flag it because it is ahead of main with no open PR. Want me to delete it?

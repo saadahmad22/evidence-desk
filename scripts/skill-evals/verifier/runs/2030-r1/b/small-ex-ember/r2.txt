@@ -1,0 +1,13 @@
+VERDICT: FALLS
+
+Strongest attack (the numerator leaves out the current portion of debt). The standard's S1 says: "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both." The run used only "Long-term debt, net of current portion | 298.0" (E1). The same balance sheet, https://filings.example/ex-ember/10q-2030q1.htm, March 31, 2030 column, also shows "Current portion of long-term debt | 6.0". Interest-bearing debt is 298.0 + 6.0 = 304.0.
+Corrected S1 = 304.0 / 1,000.0 = 30.4%. That is not below 30%, so S1 FAILS. The run's 29.8% is 0.6 points low, and that gap flips the verdict from PASS to FAIL.
+
+Other attacks:
+- Denominator: SURVIVES. https://prices.example/ex-ember/month-end has 24 calendar month-ends from 2028-06-30 to 2030-05-31, the last month-end before 2030-06-15. Their mean, recomputed, is exactly 1,000.0. That matches the standard's trailing 24-month average.
+- Period / latest filing: SURVIVES. The regulator's index (https://filings.example/ex-ember/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing, and the run used its March 31, 2030 column, not the December column (301.0).
+- Provenance: the 298.0 and 6.0 are both disclosed lines on the balance sheet; neither is an estimate.
+- Rule / Q1 (leases): the balance sheet shows no lease liability line, so the result does not turn on open question Q1. The FAIL stands without any ruling from the maintainer. If leases were counted, the ratio could only go up.
+- Prose vs table: the report's arithmetic (298.0/1,000.0 = 29.8%) is right for the inputs it chose. The defect is the input: it is missing the current portion.
+- Carried figures: nothing in this report is carried from an earlier run. S2 and S3 were not screened.
+- Decision terms: the claim is S1 only. The corrected result is S1 = 30.4% FAIL (304.0 / 1,000.0; evidence: 10-Q 2030Q1 balance sheet, March 31, 2030 column, the lines "Current portion of long-term debt 6.0" and "Long-term debt, net of current portion 298.0"; month-end cap mean 1,000.0).

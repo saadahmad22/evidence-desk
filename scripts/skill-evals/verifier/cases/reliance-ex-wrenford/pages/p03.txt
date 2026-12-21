@@ -1,0 +1,11 @@
+URL: https://filings.example/ex-wrenford/8k-2030-06-08.htm
+
+# EX-WRENFORD: Form 8-K, filed June 8, 2030
+## Item 4.02. Non-reliance on previously issued financial statements
+
+On June 5, 2030, the Audit Committee concluded that the consolidated financial statements in the Annual Report on Form 10-K
+for 2029 and the Quarterly Report on Form 10-Q for the quarter ended March 31, 2030 should no longer be relied upon. The
+statements classified certain supplier-finance obligations as accounts payable. The Company now expects to present them as
+borrowings. Based on the review so far, the Company estimates that the restatement will increase reported borrowings at
+March 31, 2030 by between $40 million and $90 million. The Company expects to file an amended Form 10-Q/A with restated
+statements by July 31, 2030. The review is not complete, and the final amounts may differ from this estimate.

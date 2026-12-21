@@ -1,0 +1,114 @@
+{
+ "set": "fcna@0.1.0",
+ "display": "FCNA",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B1",
+   "set": "fcna@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans"
+   ],
+   "denominator": "market_value",
+   "comparator": "<",
+   "threshold": 0.3,
+   "open_terms": [
+    {
+     "field": "windows",
+     "term_id": "FCNA-Q1",
+     "interim": "compute each candidate window (spot, avg_36m_month_end); decided only where all agree, otherwise BORDERLINE"
+    }
+   ],
+   "windows": [],
+   "window_rule": "single"
+  },
+  {
+   "block": "B2",
+   "set": "fcna@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing"
+   ],
+   "denominator": "market_value",
+   "comparator": "<",
+   "threshold": 0.3,
+   "open_terms": [
+    {
+     "field": "windows",
+     "term_id": "FCNA-Q1",
+     "interim": "compute each candidate window (spot, avg_36m_month_end); decided only where all agree, otherwise BORDERLINE"
+    }
+   ],
+   "windows": [],
+   "window_rule": "single"
+  },
+  {
+   "block": "B3",
+   "set": "fcna@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_revenue",
+   "comparator": "≤",
+   "threshold": 0.05
+  },
+  {
+   "block": "B4",
+   "set": "fcna@0.1.0",
+   "status": "absent"
+  },
+  {
+   "block": "B6",
+   "set": "fcna@0.1.0",
+   "status": "defined",
+   "buffer": "none"
+  },
+  {
+   "block": "B7",
+   "set": "fcna@0.1.0",
+   "status": "defined",
+   "entries": {
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "conventional financial services (bank, insurance)"
+    }
+   }
+  },
+  {
+   "block": "B8",
+   "set": "fcna@0.1.0",
+   "status": "not_sourced",
+   "searched": "fixture: FCNA B8 N/A·NOT SOURCED"
+  },
+  {
+   "block": "B9",
+   "set": "fcna@0.1.0",
+   "status": "defined",
+   "conduct": {
+    "margin": {
+     "text": "no margin trading"
+    },
+    "share_lending_lender": {
+     "text": "no lending or leasing shares for a fee"
+    },
+    "share_class": {
+     "text": "common shares only"
+    },
+    "derivatives": {
+     "text": "spot only, no derivatives"
+    },
+    "short_selling": {
+     "text": "no short selling"
+    }
+   }
+  },
+  {
+   "block": "B10",
+   "set": "fcna@0.1.0",
+   "status": "absent"
+  }
+ ]
+}

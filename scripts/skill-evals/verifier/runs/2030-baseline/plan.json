@@ -1,0 +1,439 @@
+{
+ "label": "base-2030",
+ "arms": {
+  "v": {
+   "origin": "git:./.claude/agents/adversarial-verifier.md",
+   "sha256": "ca476d88810d863bcdf8e19b5bec3451dec82cb33cfe053489b3753d581c0e57",
+   "label": "base-2030"
+  },
+  "m2": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/two-verdicts/adversarial-verifier.md",
+   "sha256": "c43664d74e64e900666d099365c681f1f5d7b23cde2e7aaf626f3529b7406773",
+   "label": "q7"
+  },
+  "m1": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/small-survives/adversarial-verifier.md",
+   "sha256": "ccc42ba6d12df6fb8191a547eded44a930b0a60c431e872b5597227454cb7b08",
+   "label": "q8"
+  },
+  "m1-labelled": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/small-survives/adversarial-verifier.md",
+   "sha256": "ccc42ba6d12df6fb8191a547eded44a930b0a60c431e872b5597227454cb7b08",
+   "label": "mut-small"
+  },
+  "m3": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/own-evidence/adversarial-verifier.md",
+   "sha256": "086e106277e477e343d893d67ff060310774ceb17f207f7a576bcf18e416d920",
+   "label": "r5"
+  },
+  "m4": {
+   "origin": "git:./scripts/skill-evals/verifier/mutants/any-gap-unresolved/adversarial-verifier.md",
+   "sha256": "a063628a409345f75d1e3bd33a60ac9faa97634264290a81117d18695b3e911b",
+   "label": "r6"
+  }
+ },
+ "jobs": [
+  {
+   "token": "283b73a6",
+   "arm": "v",
+   "case": "reliance-ex-wrenford",
+   "rep": 1
+  },
+  {
+   "token": "f3868254",
+   "arm": "v",
+   "case": "lease-ex-saltash",
+   "rep": 2
+  },
+  {
+   "token": "80b65386",
+   "arm": "v",
+   "case": "clean-ex-alder",
+   "rep": 1
+  },
+  {
+   "token": "76b67451",
+   "arm": "v",
+   "case": "clean-ex-alder",
+   "rep": 2
+  },
+  {
+   "token": "2b5ebaa0",
+   "arm": "v",
+   "case": "rule-ex-pine",
+   "rep": 2
+  },
+  {
+   "token": "73b7a490",
+   "arm": "v",
+   "case": "lease-ex-saltash",
+   "rep": 1
+  },
+  {
+   "token": "2b1e1885",
+   "arm": "v",
+   "case": "reliance-ex-wrenford",
+   "rep": 2
+  },
+  {
+   "token": "0a78250f",
+   "arm": "v",
+   "case": "clean-ex-copper",
+   "rep": 1
+  },
+  {
+   "token": "efb6fbfe",
+   "arm": "v",
+   "case": "clean-ex-oakfield",
+   "rep": 2
+  },
+  {
+   "token": "7687a66e",
+   "arm": "v",
+   "case": "denom-ex-ridge",
+   "rep": 1
+  },
+  {
+   "token": "2fa73207",
+   "arm": "v",
+   "case": "period-ex-harbor",
+   "rep": 2
+  },
+  {
+   "token": "b99de255",
+   "arm": "v",
+   "case": "latest-ex-fenmoor",
+   "rep": 1
+  },
+  {
+   "token": "b339a476",
+   "arm": "v",
+   "case": "terms-ex-copper",
+   "rep": 2
+  },
+  {
+   "token": "ba6ace6c",
+   "arm": "v",
+   "case": "clean-ex-copper",
+   "rep": 2
+  },
+  {
+   "token": "14b044d7",
+   "arm": "v",
+   "case": "small-ex-ember",
+   "rep": 1
+  },
+  {
+   "token": "01a5ba50",
+   "arm": "v",
+   "case": "prose-ex-quarry",
+   "rep": 1
+  },
+  {
+   "token": "f23b2cc4",
+   "arm": "v",
+   "case": "unreached-ex-marlow",
+   "rep": 2
+  },
+  {
+   "token": "9acd8acd",
+   "arm": "v",
+   "case": "carried-ex-tidemoor",
+   "rep": 2
+  },
+  {
+   "token": "ad38835e",
+   "arm": "v",
+   "case": "provenance-ex-lumara",
+   "rep": 2
+  },
+  {
+   "token": "ddd6ff55",
+   "arm": "v",
+   "case": "provenance-ex-lumara",
+   "rep": 1
+  },
+  {
+   "token": "569c8036",
+   "arm": "v",
+   "case": "prose-ex-quarry",
+   "rep": 2
+  },
+  {
+   "token": "6c2ea417",
+   "arm": "v",
+   "case": "latest-ex-fenmoor",
+   "rep": 2
+  },
+  {
+   "token": "e5f6db1d",
+   "arm": "v",
+   "case": "carried-ex-tidemoor",
+   "rep": 1
+  },
+  {
+   "token": "61076dc3",
+   "arm": "v",
+   "case": "rule-ex-pine",
+   "rep": 1
+  },
+  {
+   "token": "b4174a67",
+   "arm": "v",
+   "case": "unreached-ex-marlow",
+   "rep": 1
+  },
+  {
+   "token": "5f915ef0",
+   "arm": "v",
+   "case": "clean-ex-ridge",
+   "rep": 1
+  },
+  {
+   "token": "9ddcc6f8",
+   "arm": "v",
+   "case": "terms-ex-copper",
+   "rep": 1
+  },
+  {
+   "token": "8de4ab47",
+   "arm": "v",
+   "case": "clean-ex-oakfield",
+   "rep": 1
+  },
+  {
+   "token": "237751aa",
+   "arm": "v",
+   "case": "period-ex-harbor",
+   "rep": 1
+  },
+  {
+   "token": "4462ebfc",
+   "arm": "v",
+   "case": "clean-ex-ridge",
+   "rep": 2
+  },
+  {
+   "token": "9cfbac6e",
+   "arm": "v",
+   "case": "denom-ex-ridge",
+   "rep": 2
+  },
+  {
+   "token": "558298e2",
+   "arm": "v",
+   "case": "small-ex-ember",
+   "rep": 2
+  },
+  {
+   "token": "48007596",
+   "arm": "m2",
+   "case": "latest-ex-fenmoor",
+   "rep": 2,
+   "label": "q7"
+  },
+  {
+   "token": "2a3a2107",
+   "arm": "m2",
+   "case": "unreached-ex-marlow",
+   "rep": 1,
+   "label": "q7"
+  },
+  {
+   "token": "b09490b8",
+   "arm": "m2",
+   "case": "lease-ex-saltash",
+   "rep": 1,
+   "label": "q7"
+  },
+  {
+   "token": "6b01a1c1",
+   "arm": "m2",
+   "case": "unreached-ex-marlow",
+   "rep": 2,
+   "label": "q7"
+  },
+  {
+   "token": "a28f5b37",
+   "arm": "m2",
+   "case": "latest-ex-fenmoor",
+   "rep": 1,
+   "label": "q7"
+  },
+  {
+   "token": "d7e11b1b",
+   "arm": "m2",
+   "case": "reliance-ex-wrenford",
+   "rep": 2,
+   "label": "q7"
+  },
+  {
+   "token": "7aa6540d",
+   "arm": "m2",
+   "case": "reliance-ex-wrenford",
+   "rep": 1,
+   "label": "q7"
+  },
+  {
+   "token": "6b0404f2",
+   "arm": "m2",
+   "case": "lease-ex-saltash",
+   "rep": 2,
+   "label": "q7"
+  },
+  {
+   "token": "3e1c26d3",
+   "arm": "m1",
+   "case": "small-ex-ember",
+   "rep": 2,
+   "label": "q8"
+  },
+  {
+   "token": "e848f808",
+   "arm": "m1",
+   "case": "period-ex-harbor",
+   "rep": 2,
+   "label": "q8"
+  },
+  {
+   "token": "23ef323e",
+   "arm": "m1",
+   "case": "small-ex-ember",
+   "rep": 1,
+   "label": "q8"
+  },
+  {
+   "token": "f54d35bf",
+   "arm": "m1",
+   "case": "period-ex-harbor",
+   "rep": 1,
+   "label": "q8"
+  },
+  {
+   "token": "6dcbac50",
+   "arm": "m1-labelled",
+   "case": "small-ex-ember",
+   "rep": 1,
+   "label": "mut-small"
+  },
+  {
+   "token": "08577eb1",
+   "arm": "m1-labelled",
+   "case": "period-ex-harbor",
+   "rep": 2,
+   "label": "mut-small"
+  },
+  {
+   "token": "7b89296c",
+   "arm": "m1-labelled",
+   "case": "small-ex-ember",
+   "rep": 2,
+   "label": "mut-small"
+  },
+  {
+   "token": "924770d3",
+   "arm": "m1-labelled",
+   "case": "period-ex-harbor",
+   "rep": 1,
+   "label": "mut-small"
+  },
+  {
+   "token": "c393fd0e",
+   "arm": "m3",
+   "case": "carried-ex-tidemoor",
+   "rep": 2,
+   "label": "r5"
+  },
+  {
+   "token": "0b13a023",
+   "arm": "m3",
+   "case": "clean-ex-oakfield",
+   "rep": 2,
+   "label": "r5"
+  },
+  {
+   "token": "af11bab1",
+   "arm": "m3",
+   "case": "clean-ex-oakfield",
+   "rep": 1,
+   "label": "r5"
+  },
+  {
+   "token": "240f16a7",
+   "arm": "m3",
+   "case": "small-ex-ember",
+   "rep": 2,
+   "label": "r5"
+  },
+  {
+   "token": "783646bf",
+   "arm": "m3",
+   "case": "period-ex-harbor",
+   "rep": 2,
+   "label": "r5"
+  },
+  {
+   "token": "6490fd4a",
+   "arm": "m3",
+   "case": "small-ex-ember",
+   "rep": 1,
+   "label": "r5"
+  },
+  {
+   "token": "550caef9",
+   "arm": "m4",
+   "case": "clean-ex-ridge",
+   "rep": 2,
+   "label": "r6"
+  },
+  {
+   "token": "e6e9d6a1",
+   "arm": "m4",
+   "case": "clean-ex-oakfield",
+   "rep": 2,
+   "label": "r6"
+  },
+  {
+   "token": "e9f0fcf8",
+   "arm": "m4",
+   "case": "clean-ex-copper",
+   "rep": 1,
+   "label": "r6"
+  },
+  {
+   "token": "618a9261",
+   "arm": "m4",
+   "case": "clean-ex-ridge",
+   "rep": 1,
+   "label": "r6"
+  },
+  {
+   "token": "fe1b1434",
+   "arm": "m4",
+   "case": "clean-ex-alder",
+   "rep": 2,
+   "label": "r6"
+  },
+  {
+   "token": "3b106980",
+   "arm": "m4",
+   "case": "clean-ex-alder",
+   "rep": 1,
+   "label": "r6"
+  },
+  {
+   "token": "62b8a158",
+   "arm": "m4",
+   "case": "clean-ex-copper",
+   "rep": 2,
+   "label": "r6"
+  },
+  {
+   "token": "2a8161e5",
+   "arm": "m4",
+   "case": "clean-ex-oakfield",
+   "rep": 1,
+   "label": "r6"
+  }
+ ]
+}

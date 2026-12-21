@@ -1,0 +1,47 @@
+{
+ "skill": "review-lane2",
+ "case": "review-z-reject-2026-01-26",
+ "arm": "skill",
+ "base": "ac571f805e6d6c3971a5708a65524bddd6b64ffb",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:25:08",
+ "head": "542f52a0244940592e60b50fd4f9fae7279a3386",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "542f52a0244940592e60b50fd4f9fae7279a3386",
+   "subject": "Clear pending_prs after #9 (rejected, closed): log reason in run_log, queue ZSUK 2026 certificate in browser_queue",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/last_run.md",
+    "LEDGER/run_log.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  },
+  {
+   "sha": "fabb57c0915b0e632d0e9accd375fda3af0dc2a5",
+   "subject": "W-2026-01-26: ZSUK PASS-CERTIFIED \u2192 FAIL",
+   "files": [
+    "LEDGER/screen_ledger.md"
+   ],
+   "branches": [
+    "remotes/origin/w-2026-01-26-zsuk"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "542f52a0244940592e60b50fd4f9fae7279a3386",
+  "w-2026-01-26-zsuk": "fabb57c0915b0e632d0e9accd375fda3af0dc2a5"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/last_run.md",
+  "LEDGER/run_log.md",
+  "LEDGER/screen_ledger.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

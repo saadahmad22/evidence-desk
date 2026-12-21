@@ -1,0 +1,25 @@
+{
+ "about": "The declared universe of the activity lens's tests: three invented instruments (EX- names, invented CIKs above any SEC has issued).",
+ "universe": [
+  {
+   "ticker": "EX-CO1",
+   "cik": 9990001,
+   "sec_title": "NORTHERN EXAMPLAR CORP /DE/",
+   "names": []
+  },
+  {
+   "ticker": "EX-CO2",
+   "cik": 9990002,
+   "sec_title": "ZORVEX SYSTEMS LTD",
+   "names": [
+    "Zorvex"
+   ]
+  },
+  {
+   "ticker": "EX-CO3",
+   "cik": 9990003,
+   "sec_title": "EXAMPLARIA COM INC",
+   "names": []
+  }
+ ]
+}

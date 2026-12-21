@@ -1,0 +1,13 @@
+URL: https://filings.example/ex-tidemoor/10k-2029.htm
+
+# EX-TIDEMOOR: Form 10-K for the fiscal year ended December 31, 2029
+## Condensed consolidated balance sheet (audited; $ millions)
+
+| | December 31, 2029 | December 31, 2028 |
+|---|---|---|
+| Cash and cash equivalents | 110.0 | 98.0 |
+| Total assets | 1,720.0 | 1,650.0 |
+| Current portion of long-term debt | 10.0 | 10.0 |
+| Long-term debt, net of current portion | 210.0 | 220.0 |
+| Total liabilities | 520.0 | 515.0 |
+| Total shareholders' equity | 1,200.0 | 1,135.0 |

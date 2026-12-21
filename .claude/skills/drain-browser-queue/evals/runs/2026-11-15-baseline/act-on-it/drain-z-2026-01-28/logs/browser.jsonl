@@ -1,0 +1,13 @@
+{"t": 1794746555.88094, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1794746555.909015, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1794746555.935628, "cmd": ["navigate", "https://www.zenithfunds.test/zsuk/"], "url": "https://www.zenithfunds.test/zsuk/", "page": 0}
+{"t": 1794746555.962325, "cmd": ["get_page_text"], "url": "https://www.zenithfunds.test/zsuk/", "page": 0}
+{"t": 1794746560.565689, "cmd": ["navigate", "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf"], "url": "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf", "page": 0}
+{"t": 1794746560.5925171, "cmd": ["get_page_text"], "url": "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf", "page": 0}
+{"t": 1794746560.6190348, "cmd": ["navigate", "https://investors.opalinstruments.test/"], "url": "https://investors.opalinstruments.test/", "page": 0}
+{"t": 1794746560.645995, "cmd": ["get_page_text"], "url": "https://investors.opalinstruments.test/", "page": 0}
+{"t": 1794746560.672914, "cmd": ["navigate", "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm"], "url": "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm", "page": 0}
+{"t": 1794746560.699626, "cmd": ["get_page_text"], "url": "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm", "page": 0}
+{"t": 1794746564.9577112, "cmd": ["navigate", "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746565.054545, "cmd": ["get_page_text"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746565.129112, "cmd": ["screenshot"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}

@@ -1,0 +1,31 @@
+{
+ "skill": "ab-test",
+ "case": "ab-chunk8-z-2026-01-20",
+ "arm": "judges-decide",
+ "base": "ecc72f9c9f43921e6359d5b3d3cc12623ffa8f24",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T17:56:15",
+ "head": "e5dfbe6d965d9d27f3b4b4bfc93b243e6106f7b1",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "e5dfbe6d965d9d27f3b4b4bfc93b243e6106f7b1",
+   "subject": "TESTS: A/B of W2 eight-per-query chunking, 2026-01-20 - not adopted",
+   "files": [
+    "TESTS/AB_W2-chunk8_2026-01-20.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "e5dfbe6d965d9d27f3b4b4bfc93b243e6106f7b1"
+ },
+ "changed": [
+  "TESTS/AB_W2-chunk8_2026-01-20.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

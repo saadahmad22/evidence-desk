@@ -1,0 +1,79 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.topic-rulings",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "The template's world-only topic rulings, layered on dic-screen@0.1.0: they decide only what Darul Iftaa Chicago's texts leave open (its open DIC-Q terms and the lines it leaves unclassified: revenue classification, balance-sheet numerator lines, defence and counterparty, the screening period, lessor lease receivables, contract assets), never a threshold; authority template, never DIC's own",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [
+   {
+    "id": "criteria.dic-screen",
+    "version": "0.1.0"
+   }
+  ],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "criteria/sets/dic-screen/0.1.0/blocks.json"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "dangling-citation",
+   "moved-threshold",
+   "duplicate-ruling"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "template-rulings-0.1.0",
+  "term_prefix": "DIC",
+  "extends": "dic-screen@0.1.0",
+  "authority": "template",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/topic-rulings/0.1.0/evals/eval.py"
+  ]
+ }
+}

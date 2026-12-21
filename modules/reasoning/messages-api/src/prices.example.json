@@ -1,0 +1,12 @@
+{
+ "_comment": "The shape of data/reasoning.messages-api/prices.json, which setup writes from the provider's pricing page. This row is invented (EX- model, made-up prices) and is never read by a run: no price ships, because prices change and a row older than 90 days is refused.",
+ "prices": [
+  {
+   "model": "ex-model-1",
+   "input_usd_per_mtok": 3.0,
+   "output_usd_per_mtok": 15.0,
+   "url": "https://pricing.example.invalid/ex-model-1",
+   "fetched": "2026-01-06"
+  }
+ ]
+}

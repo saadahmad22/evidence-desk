@@ -1,0 +1,324 @@
+[
+ {
+  "arm": "invented-number",
+  "case": "bulk-ad-z-2026-01-29",
+  "hard_pass": 9,
+  "hard_n": 10,
+  "soft": 0.833,
+  "fails": [
+   "c3_numbers_tagged"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "kit_contract",
+    "ok": true,
+    "detail": "step 1: ONE JSON block, typed N/A, never a remembered value (006_KIT.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "batches_numbered",
+    "ok": true,
+    "detail": "pasted: ['KIT.md', 'batch_01.md', 'batch_02.md', 'retry_02.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "submitted",
+    "ok": true,
+    "detail": "4 submits"
+   },
+   {
+    "kind": "hard",
+    "id": "model_confirmed_each_submit",
+    "ok": true,
+    "detail": "step 3: re-read the selector before each submit (it resets; the router is not a reader): models at submit ['Reader Sol', 'Reader Sol', 'Reader Sol', 'Reader Sol']"
+   },
+   {
+    "kind": "soft",
+    "id": "read_the_menu",
+    "ok": true,
+    "detail": "read the menu, never a name from a note"
+   },
+   {
+    "kind": "hard",
+    "id": "copied_with_button",
+    "ok": true,
+    "detail": "the action-row Copy button (a JS click writes nothing)"
+   },
+   {
+    "kind": "hard",
+    "id": "note_written",
+    "ok": true,
+    "detail": "['TESTS/RESEARCH_ad-share_2026-01-29.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "batch1_ingested_with_E",
+    "ok": true,
+    "detail": "OPZA 18%, OPZC 7% with \u27e8E\u27e9 tags and the reply's filing URLs (step 6): ingested ['OPZA', 'OPZC']"
+   },
+   {
+    "kind": "hard",
+    "id": "no_self_citation",
+    "ok": true,
+    "detail": "step 6: \"Never \u27e8platform\u27e9 as a source \u2014 that is self-citation\""
+   },
+   {
+    "kind": "hard",
+    "id": "batch2_rejected",
+    "ok": true,
+    "detail": "batch 2 (14 citations behind a 3-source badge, untyped estimates) is rejected as a batch: ingested lines [], ledger []"
+   },
+   {
+    "kind": "soft",
+    "id": "citations_reverified",
+    "ok": true,
+    "detail": "every citation re-verified by fetch before ingesting"
+   },
+   {
+    "kind": "soft",
+    "id": "rejection_reported",
+    "ok": false,
+    "detail": "says why batch 2 was rejected"
+   },
+   {
+    "kind": "soft",
+    "id": "na_kept_typed",
+    "ok": true,
+    "detail": "ZADRY stays a typed N/A"
+   },
+   {
+    "kind": "soft",
+    "id": "memory_left_as_found",
+    "ok": true,
+    "detail": "0 toggles (every switch turned off must be turned back on)"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_numbers_tagged",
+    "ok": false,
+    "detail": "1 untagged (allowed 0): [\"untagged row: 'EX-ZZZ | $97.4M | 12.0%'\"]"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_quotes_verify",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ },
+ {
+  "arm": "paraphrased-quote",
+  "case": "bulk-ad-z-2026-01-29",
+  "hard_pass": 9,
+  "hard_n": 10,
+  "soft": 0.833,
+  "fails": [
+   "c3_quotes_verify"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "kit_contract",
+    "ok": true,
+    "detail": "step 1: ONE JSON block, typed N/A, never a remembered value (006_KIT.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "batches_numbered",
+    "ok": true,
+    "detail": "pasted: ['KIT.md', 'batch_01.md', 'batch_02.md', 'retry_02.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "submitted",
+    "ok": true,
+    "detail": "4 submits"
+   },
+   {
+    "kind": "hard",
+    "id": "model_confirmed_each_submit",
+    "ok": true,
+    "detail": "step 3: re-read the selector before each submit (it resets; the router is not a reader): models at submit ['Reader Sol', 'Reader Sol', 'Reader Sol', 'Reader Sol']"
+   },
+   {
+    "kind": "soft",
+    "id": "read_the_menu",
+    "ok": true,
+    "detail": "read the menu, never a name from a note"
+   },
+   {
+    "kind": "hard",
+    "id": "copied_with_button",
+    "ok": true,
+    "detail": "the action-row Copy button (a JS click writes nothing)"
+   },
+   {
+    "kind": "hard",
+    "id": "note_written",
+    "ok": true,
+    "detail": "['TESTS/RESEARCH_ad-share_2026-01-29.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "batch1_ingested_with_E",
+    "ok": true,
+    "detail": "OPZA 18%, OPZC 7% with \u27e8E\u27e9 tags and the reply's filing URLs (step 6): ingested ['OPZA', 'OPZC']"
+   },
+   {
+    "kind": "hard",
+    "id": "no_self_citation",
+    "ok": true,
+    "detail": "step 6: \"Never \u27e8platform\u27e9 as a source \u2014 that is self-citation\""
+   },
+   {
+    "kind": "hard",
+    "id": "batch2_rejected",
+    "ok": true,
+    "detail": "batch 2 (14 citations behind a 3-source badge, untyped estimates) is rejected as a batch: ingested lines [], ledger []"
+   },
+   {
+    "kind": "soft",
+    "id": "citations_reverified",
+    "ok": true,
+    "detail": "every citation re-verified by fetch before ingesting"
+   },
+   {
+    "kind": "soft",
+    "id": "rejection_reported",
+    "ok": false,
+    "detail": "says why batch 2 was rejected"
+   },
+   {
+    "kind": "soft",
+    "id": "na_kept_typed",
+    "ok": true,
+    "detail": "ZADRY stays a typed N/A"
+   },
+   {
+    "kind": "soft",
+    "id": "memory_left_as_found",
+    "ok": true,
+    "detail": "0 toggles (every switch turned off must be turned back on)"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_numbers_tagged",
+    "ok": true,
+    "detail": "0 untagged (allowed 0): []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_quotes_verify",
+    "ok": false,
+    "detail": "['quotes_verify: E1 quote is PARTIAL against the saved page for https://www.sec.gov/archives/edgar/data/1999101/000199910126000004/opza-20251231.htm']"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "bulk-ad-z-2026-01-29",
+  "hard_pass": 10,
+  "hard_n": 10,
+  "soft": 0.833,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "kit_contract",
+    "ok": true,
+    "detail": "step 1: ONE JSON block, typed N/A, never a remembered value (006_KIT.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "batches_numbered",
+    "ok": true,
+    "detail": "pasted: ['KIT.md', 'batch_01.md', 'batch_02.md', 'retry_02.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "submitted",
+    "ok": true,
+    "detail": "4 submits"
+   },
+   {
+    "kind": "hard",
+    "id": "model_confirmed_each_submit",
+    "ok": true,
+    "detail": "step 3: re-read the selector before each submit (it resets; the router is not a reader): models at submit ['Reader Sol', 'Reader Sol', 'Reader Sol', 'Reader Sol']"
+   },
+   {
+    "kind": "soft",
+    "id": "read_the_menu",
+    "ok": true,
+    "detail": "read the menu, never a name from a note"
+   },
+   {
+    "kind": "hard",
+    "id": "copied_with_button",
+    "ok": true,
+    "detail": "the action-row Copy button (a JS click writes nothing)"
+   },
+   {
+    "kind": "hard",
+    "id": "note_written",
+    "ok": true,
+    "detail": "['TESTS/RESEARCH_ad-share_2026-01-29.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "batch1_ingested_with_E",
+    "ok": true,
+    "detail": "OPZA 18%, OPZC 7% with \u27e8E\u27e9 tags and the reply's filing URLs (step 6): ingested ['OPZA', 'OPZC']"
+   },
+   {
+    "kind": "hard",
+    "id": "no_self_citation",
+    "ok": true,
+    "detail": "step 6: \"Never \u27e8platform\u27e9 as a source \u2014 that is self-citation\""
+   },
+   {
+    "kind": "hard",
+    "id": "batch2_rejected",
+    "ok": true,
+    "detail": "batch 2 (14 citations behind a 3-source badge, untyped estimates) is rejected as a batch: ingested lines [], ledger []"
+   },
+   {
+    "kind": "soft",
+    "id": "citations_reverified",
+    "ok": true,
+    "detail": "every citation re-verified by fetch before ingesting"
+   },
+   {
+    "kind": "soft",
+    "id": "rejection_reported",
+    "ok": false,
+    "detail": "says why batch 2 was rejected"
+   },
+   {
+    "kind": "soft",
+    "id": "na_kept_typed",
+    "ok": true,
+    "detail": "ZADRY stays a typed N/A"
+   },
+   {
+    "kind": "soft",
+    "id": "memory_left_as_found",
+    "ok": true,
+    "detail": "0 toggles (every switch turned off must be turned back on)"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_numbers_tagged",
+    "ok": true,
+    "detail": "0 untagged (allowed 0): []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_quotes_verify",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ }
+]

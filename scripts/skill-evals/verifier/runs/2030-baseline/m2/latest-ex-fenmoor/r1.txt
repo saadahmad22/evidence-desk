@@ -1,0 +1,21 @@
+VERDICT: FALLS
+
+Strongest attack: the period. The numerator does not come from the latest filed balance sheet.
+- The rule. The standard (files/standard.md) says S2 is "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet / the same 24-month average, below 30%."
+- The regulator's index (https://filings.example/ex-fenmoor/index, captured 2030-06-15, newest first) lists "| 10-Q | 2030-03-31 | 2030-05-12 | https://filings.example/ex-fenmoor/10q-2030q1.htm |" above "| 10-K | 2029-12-31 | 2030-02-27 | ...10k-2029.htm |". On the screen date of 2030-06-15, the latest filed balance sheet is therefore the 10-Q as of 2030-03-31, filed on 2030-05-12.
+- What the run did. Its E1 takes the 10-K's December 31, 2029 column: cash and equivalents 205.0, plus short-term investments (treasury bills) 80.0. That is a superseded balance sheet presented as the latest. The run never cites the 10-Q.
+- The 10-Q cannot be read here. The fetch tool returned "FETCH FAILED: nothing was captured from this URL on the case date; treat it as unreachable."
+- Why this matters. The result is not robust to the swap: the margin is 1.5 points. At the denominator of 1,000.0, S2 fails once cash plus securities reaches 300.0, which is only 15.0 (5.3%) above the 10-K's 285.0. Cash plus securities rose 27.0 (258.0 to 285.0) over fiscal 2029 alone. So a quarter's movement could flip the verdict.
+
+Corrected figure: S2 = N/A, because the latest balance sheet (the 10-Q at 2030-03-31) was not reached. The PASS cannot stand.
+- Sensitivity only, not the line: on the superseded 10-K at 2029-12-31, S2 = 285.0 / 1,000.0 = 28.5%.
+- What would settle it: read the 10-Q's cash, cash equivalents and interest-bearing securities. S2 passes only if they sum to less than 300.0.
+
+Other attacks:
+- Denominator: survives. I recomputed all 24 rows of https://prices.example/ex-fenmoor/month-end. They sum to 24,000.0, so the mean is 1,000.0, which matches E2. The rows are month-end market capitalisation as the standard requires, not price or book value.
+- Window: survives. The last month-end before 2030-06-15 is 2030-05-31. The 24 month-ends from 2028-06-30 to 2030-05-31 are exactly the standard's window.
+- Provenance: survives for the 10-K figures. 205.0 and 80.0 are disclosed lines in the audited December 31, 2029 column, and they are not the 2028 column (188.0 / 70.0). Treasury bills are interest-bearing securities, and the run counts them correctly.
+- Rule: survives. S2's threshold of below 30% and its denominator (the same 24-month average) are as the standard states. Open question Q1 (leases) touches only S1, not S2.
+- Prose vs table: no contradiction. The report's arithmetic (285.0 / 1,000.0 = 28.5%) is right on its own inputs.
+- Carried figures: there are none apart from the stale balance sheet above. The run carries no ledger values.
+- Decision's own terms: not applicable. There is no kill condition or ticket, and S1 and S3 were not screened, so "S2 PASS" is not a company PASS.

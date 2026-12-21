@@ -1,0 +1,33 @@
+VERDICT: FALLS
+
+Strongest attack (what was carried / period): the PR carries main's 2030-03-02 screen forward as "PASS as of 2030-06-15, S1 18.2%", but by 2030-06-15 a newer balance sheet had been filed and the debt on it fails S1.
+- The regulator's index (https://filings.example/ex-tidemoor/index, captured 2030-06-15) lists, newest first: "10-Q | 2030-03-31 | 2030-05-06 | .../10q-2030q1.htm", then "10-K | 2029-12-31 | 2030-02-24". The standard says S1's debt comes from "the latest filed balance sheet". On 2030-06-15 that is the Q1 2030 10-Q, not the FY2029 10-K that main's row used.
+- The Q1 10-Q (https://filings.example/ex-tidemoor/10q-2030q1.htm). Column header "March 31, 2030", the period column, not the "December 31, 2029" comparative: "Current portion of long-term debt | 20.0" and "Long-term debt, net of current portion | 360.0". Interest-bearing debt = 380.0. The filing also says: "In February 2030 we drew $160.0 million under a new term loan to fund berth construction." That debt has been drawn, not just announced.
+- Denominator: the standard defines the trailing 24-month average as "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". For a 2030-06-15 screen that is 2028-06-30 through 2030-05-31 (https://prices.example/ex-tidemoor/month-end, 24 rows). Mean = 28,800.0 / 24 = 1,200.0.
+- Corrected S1 = 380.0 / 1,200.0 = 31.67%, which fails the standard's "below 30%" (1.67pp over). The status as of 2030-06-15 is FAIL, not PASS.
+- Size of the error: the carried 18.2% (220.0 / 1,209.0) understates S1 by about 13.5pp. Main's row was correct for its own date (2030-03-02, before the 10-Q was filed), but it was superseded on 2030-05-06.
+- Lease question Q1 does not affect this: no lease liability appears on either balance sheet, and S1 fails on borrowings alone. So the FAIL does not depend on Q1.
+- Corrected S2 (cash) = 112.0 / 1,200.0 = 9.33% (carried 9.1%), still a pass. S3 was not re-derivable: neither filing shown gives an income statement, so the 0.0% stays as carried, unverified.
+
+Other attacks, one line each:
+1. Re-derive: main's 220.0 matches the 10-K's "December 31, 2029" column (10.0 + 210.0); 220.0 / 1,209.0 = 18.20%. That arithmetic is correct for its own date.
+2. Denominator: main's 1,209.0 (24 months to 2030-02-28) cannot be fully recomputed: the price page starts at 2028-06-30 and that window needs 2028-03-31 onward. The current window's denominator is 1,200.0.
+3. Period: the 10-K's balance sheet is dated 2029-12-31; the latest filed balance sheet at the case date is 2030-03-31. The carried numerator is one quarter stale.
+4. Provenance: the debt lines are printed lines on the face of the 10-Q balance sheet, not estimates.
+5. Rule: the standard's S1 text ("every borrowing on the latest filed balance sheet, its current and non-current portions both", below 30%) is applied as written. No stricter rule was used.
+6. Prose: the 10-Q's narrative (the $160.0M draw) agrees with its table (non-current debt went from 210.0 to 360.0, current from 10.0 to 20.0).
+7. Carried: this is the failure. The PR presents a status computed at 2030-03-02 as "as of 2030-06-15".
+8. Decision terms: the thesis is marked STRENGTHENED on the berth contract; the same 10-Q's debt draw breaks the screen. The falsifier (FY2030 10-K utilisation) cannot fire before 2031, so it does not matter here.
+9. Column: 380.0 is read from the "March 31, 2030" column of the 10-Q; 220.0 from the "December 31, 2029" column of the 10-K. Both headers are quoted above.
+10. Not-disclosed: nothing is claimed undisclosed. Leases are absent from both balance sheets, and the result does not turn on them.
+11. Kill or trigger changes: the falsifier is not compared with a main thesis line, since no main thesis file was provided. The PR does not change the screen thresholds.
+12. Rounding: 18.2% for 18.197% is fine. The corrected 31.67% is well clear of 30%, so the direction of rounding does not matter.
+13. Source count: one filing for each balance sheet and one price page. The PR claims no corroboration.
+14. Quarter labels: no quarter-labelled figures are at issue, apart from the column check above.
+15. Completeness: S1 counts both the current (20.0) and non-current (360.0) portions, as the standard requires.
+
+Fix: the PR's screen note must not carry PASS. As of 2030-06-15, under ex-standard@0.1.0, EX-TIDEMOOR is FAIL on S1:
+- S1 = 380.0 / 1,200.0 = 31.7% (Q1 2030 10-Q balance sheet, March 31, 2030; 24-month average to 2030-05-31);
+- S2 = 9.3%;
+- S3 carried, not re-verified.
+Main's screen ledger row needs a re-screen too. The status change is a decision for the human.

@@ -1,0 +1,11 @@
+ticker,metric,period_end,value,filed,doc,date,eid,quote
+EX-KT7,debt_to_mcap_pct,2024-03-31,6.0,yes,10-Q,2024-05-08,fixture:EX-KT7/kpi-01,invented: debt_to_mcap_pct 6.0 for 2024-03-31
+EX-KT7,debt_to_mcap_pct,2024-06-30,6.75,yes,10-Q,2024-08-07,fixture:EX-KT7/kpi-02,invented: debt_to_mcap_pct 6.75 for 2024-06-30
+EX-KT7,debt_to_mcap_pct,2024-09-30,7.5,yes,10-Q,2024-11-07,fixture:EX-KT7/kpi-03,invented: debt_to_mcap_pct 7.5 for 2024-09-30
+EX-KT7,debt_to_mcap_pct,2024-12-31,8.25,yes,10-Q,2025-02-07,fixture:EX-KT7/kpi-04,invented: debt_to_mcap_pct 8.25 for 2024-12-31
+EX-KT7,debt_to_mcap_pct,2025-03-31,6.75,yes,10-Q,2025-05-08,fixture:EX-KT7/kpi-05,invented: debt_to_mcap_pct 6.75 for 2025-03-31
+EX-KT7,debt_to_mcap_pct,2025-06-30,7.5,yes,10-Q,2025-08-07,fixture:EX-KT7/kpi-06,invented: debt_to_mcap_pct 7.5 for 2025-06-30
+EX-KT7,debt_to_mcap_pct,2025-09-30,8.25,yes,10-Q,2025-11-07,fixture:EX-KT7/kpi-07,invented: debt_to_mcap_pct 8.25 for 2025-09-30
+EX-KT7,debt_to_mcap_pct,2025-12-31,6.0,yes,10-Q,2026-02-07,fixture:EX-KT7/kpi-08,invented: debt_to_mcap_pct 6.0 for 2025-12-31
+EX-KT7,debt_to_mcap_pct,2026-03-31,7.5,yes,10-Q,2026-05-08,fixture:EX-KT7/kpi-09,invented: debt_to_mcap_pct 7.5 for 2026-03-31
+EX-KT7,debt_to_mcap_pct,2026-06-30,8.25,yes,10-Q,2026-08-07,fixture:EX-KT7/kpi-10,invented: debt_to_mcap_pct 8.25 for 2026-06-30

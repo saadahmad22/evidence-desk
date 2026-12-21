@@ -1,0 +1,389 @@
+{
+ "about": "aaoifi-ss21@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "aaoifi-ss21@0.1.0",
+ "companies": {
+  "EX-AAO1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): clears every AAOIFI test with room",
+   "main_activity": "other"
+  },
+  "EX-AAO2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): debt exactly 30% of market cap: AAOIFI's ≤ passes it, DIC's '<' fails it",
+   "main_activity": "other"
+  },
+  "EX-AAO3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 310,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest-bearing deposits 31% of market cap: B2 fails",
+   "main_activity": "other"
+  },
+  "EX-AAO4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 10,
+    "rev_impermissible_activity": 20
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest 10 and impermissible sales 20 on income 500 (6%): B3 fails",
+   "main_activity": "other"
+  },
+  "EX-AAO5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 200,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): non-liquid assets 25% of total assets: AAOIFI's 30% floor (3/19) fails it, FCNA has no floor and passes it",
+   "main_activity": "other"
+  },
+  "EX-AAO6": {
+   "about": "invented (every figure invented): no figure in the run at all: every AAOIFI test is N/A",
+   "main_activity": "other"
+  },
+  "EX-AAO7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 27
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 50
+   },
+   "about": "invented (every figure invented): interest 27 on revenue 500 and other income 50: 4.9% of AAOIFI's total income passes, 5.4% of revenue fails DIC",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-aao1-alone",
+   "company": "EX-AAO1",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "aaoifi-ss21": "PASS"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao2-alone",
+   "company": "EX-AAO2",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "aaoifi-ss21": "PASS"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao3-alone",
+   "company": "EX-AAO3",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao4-alone",
+   "company": "EX-AAO4",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao5-alone",
+   "company": "EX-AAO5",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-aao6-alone",
+   "company": "EX-AAO6",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "aaoifi-ss21": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-aao7-alone",
+   "company": "EX-AAO7",
+   "sets": [
+    "aaoifi-ss21"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "aaoifi-ss21": "PASS"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao5-all-aaoifi-fcna",
+   "company": "EX-AAO5",
+   "sets": [
+    "aaoifi-ss21",
+    "fcna"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·aaoifi-ss21",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "fcna": "PASS"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL"
+    },
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao2-all-dic-aaoifi",
+   "company": "EX-AAO2",
+   "sets": [
+    "dic-screen",
+    "aaoifi-ss21"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen",
+   "leads": {
+    "dic-screen": "FAIL",
+    "aaoifi-ss21": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-aao7-all-dic-aaoifi",
+   "company": "EX-AAO7",
+   "sets": [
+    "dic-screen",
+    "aaoifi-ss21"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen",
+   "leads": {
+    "dic-screen": "FAIL",
+    "aaoifi-ss21": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  }
+ ]
+}

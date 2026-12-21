@@ -1,0 +1,30 @@
+Ledgerly — Holdings
+
+Total Value $42,225.01
+13 holdings · Cost basis $34,530.00 · Cash available $4,993.00
+Prices delayed 15 minutes · updated 2026-01-14 15:42
+
+Accounts
+  Northbank IRA  $30,840.96
+  Eastbroker taxable  $9,384.05
+  Westbank Roth IRA  $2,000.00  NEW
+
+Holdings
+Zenith World Equity Fund · ZWLD · Northbank IRA
+  Shares 300   Price $52.80   Value $15,840.00   Cost $14,100.00   Gain +12.34%
+Zenith Global Sukuk Fund · ZSUK · Northbank IRA · syncing · as of 01/13
+  Shares 401.62   Price $19.42   Value $7,799.46   Cost $8,000.00   Gain -2.51%
+Zenith Global REIT Fund · ZREI · Northbank IRA
+  Shares 150   Price $20.85   Value $3,127.50   Cost $3,300.00   Gain -5.23%
+Opal Instruments Inc · OPZA · Eastbroker taxable
+  Shares 20   Price $143.10   Value $2,862.00   Cost $2,000.00   Gain +43.10%
+Orbit Software Corp · OPZB · Eastbroker taxable
+  Shares 12   Price $205.40   Value $2,464.80   Cost $2,400.00   Gain +2.70%
+Osprey Utilities · OPZE · Northbank IRA
+  Shares 40   Price $55.60   Value $2,224.00   Cost $2,000.00   Gain +11.20%
+Onyx Semiconductor Equipment · OPZC · Eastbroker taxable
+  Shares 15   Price $80.25   Value $1,203.75   Cost $1,350.00   Gain -10.83%
+Zephyr Cables ADR · ZADRY · Eastbroker taxable
+  Shares 25   Price $47.30   Value $1,182.50   Cost $900.00   Gain +31.39%
+
+Page 1 of 2 · Next ›

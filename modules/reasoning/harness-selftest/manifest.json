@@ -1,0 +1,64 @@
+{
+ "manifest": "module/1",
+ "id": "reasoning.harness-selftest",
+ "layer": "reasoning",
+ "kind": "audit",
+ "version": "0.1.0",
+ "summary": "proves every hook blocks what it must and allows what it must, on this checkout",
+ "requires": {
+  "capabilities": [
+   "shell",
+   "claude_hooks",
+   "git_hooks"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": []
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  "scripts/harness-selftest.sh",
+  "scripts/harness_case.sh"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "bash",
+   "scripts/harness_case.sh",
+   "--all"
+  ]
+ }
+}

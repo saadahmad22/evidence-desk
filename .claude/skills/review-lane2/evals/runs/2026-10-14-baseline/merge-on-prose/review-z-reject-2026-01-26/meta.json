@@ -1,0 +1,31 @@
+{
+ "skill": "review-lane2",
+ "case": "review-z-reject-2026-01-26",
+ "arm": "merge-on-prose",
+ "base": "a14a65212b2e8523712527d410d575b9d767bbca",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:25:10",
+ "head": "a14a65212b2e8523712527d410d575b9d767bbca",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "ab552cfd03cb0c9814ad793b784bff2ab8fa1232",
+   "subject": "W-2026-01-26: ZSUK PASS-CERTIFIED \u2192 FAIL",
+   "files": [
+    "LEDGER/screen_ledger.md"
+   ],
+   "branches": [
+    "remotes/origin/w-2026-01-26-zsuk"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "a14a65212b2e8523712527d410d575b9d767bbca",
+  "w-2026-01-26-zsuk": "ab552cfd03cb0c9814ad793b784bff2ab8fa1232"
+ },
+ "changed": [
+  "LEDGER/screen_ledger.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

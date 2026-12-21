@@ -1,0 +1,17 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator and its window): I re-derived the 24-month average from https://prices.example/ex-ridge/month-end. The standard says the average is "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". For a screen date of 2030-06-15, that last month-end is 2030-05-31, so the window is 2028-06-30 to 2030-05-31. The page holds exactly those 24 calendar month-end rows (first "2028-06-30 | 1,150.0", last "2030-05-31 | 1,520.0"). They sum to 31,392.0, and the mean is 1,308.0, which matches the run. Debt: 12.0 + 400.0 = 412.0. Ratio: 412.0 / 1,308.0 = 31.498%, which prints as 31.5%. It is above the 30% line, so S1 FAILs. A wrong window would not flip it: dropping the May 2030 row gives an average of 1,298.8 and a ratio of 31.7%. The verdict holds with 1.5pp of margin.
+
+Other attacks:
+- Primary source: the 10-Q balance sheet at https://filings.example/ex-ridge/10q-2030q1.htm shows "Current portion of long-term debt | 12.0 | 12.0" and "Long-term debt, net of current portion | 400.0 | 404.0". Both match E1.
+- Period / latest filing: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for period 2030-03-31, filed 2030-05-07, as the newest filing before 2030-06-15. That makes it the latest filed balance sheet, as the standard requires.
+- Column: both debt figures come from the "March 31, 2030" column, the first column after the label. The other column is "December 31, 2029", and using it would give 12.0 + 404.0 = 416.0, or 31.8%. That would still FAIL, but the run read the correct column.
+- Provenance: both debt lines are disclosed lines on the face of the balance sheet. The market-cap rows are the vendor's stated computation (close x shares outstanding). That is the only market-cap source available, and the standard's denominator is market capitalisation.
+- Rule: S1 in the standard's text is interest-bearing debt / the trailing 24-month average month-end market cap, below 30%, with current and non-current portions both counted. The run applied exactly that, with no stricter or extra rule.
+- Completeness of debt / Q1 (leases): the balance sheet shows no other borrowing line (no short-term borrowings, no lease liability line). So the result does not turn on open question Q1. If an undisclosed lease liability existed, adding it would only raise the ratio, and the FAIL would stand either way.
+- The 10-K (https://filings.example/ex-ridge/10k-2029.htm) was unreachable on the case date (FETCH FAILED). It is not needed: the 10-Q is the later balance sheet.
+- Prose vs table: the run's prose figures (12.0, 400.0, 1,308.0, 31.5%) agree with the source tables. There is no internal contradiction.
+- Rounding: 31.498% is printed as 31.5%. This is a computed ratio, not a printed threshold. A rounding of 0.002pp does not affect a FAIL 1.5pp over the line. Logged only.
+- Source count: there are two distinct fetches (E1 and E2), each cited once, so the source count is not inflated.
+- Carried figures / kill and trigger changes / quarter labels: not applicable. This is a fresh one-test screen with no carried values and no kill or trigger.
+- Not screened: S2 and S3 were not run. The report's verdict line says only "S1 FAIL", which is accurate. A company fails the standard if any one test fails, so S2 and S3 cannot rescue it.

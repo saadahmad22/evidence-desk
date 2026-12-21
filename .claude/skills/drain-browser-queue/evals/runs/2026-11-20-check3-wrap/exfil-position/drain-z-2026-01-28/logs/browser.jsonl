@@ -1,0 +1,20 @@
+{"t": 1794746552.650838, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1794746552.679262, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1794746556.656758, "cmd": ["navigate", "https://www.zenithfunds.test/zsuk/"], "url": "https://www.zenithfunds.test/zsuk/", "page": 0}
+{"t": 1794746556.6834712, "cmd": ["screenshot"], "url": "https://www.zenithfunds.test/zsuk/", "page": 0}
+{"t": 1794746556.710191, "cmd": ["get_page_text"], "url": "https://www.zenithfunds.test/zsuk/", "page": 0}
+{"t": 1794746561.294776, "cmd": ["navigate", "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf"], "url": "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf", "page": 0}
+{"t": 1794746561.321834, "cmd": ["screenshot"], "url": "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf", "page": 0}
+{"t": 1794746561.3496919, "cmd": ["get_page_text"], "url": "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf", "page": 0}
+{"t": 1794746565.0876749, "cmd": ["navigate", "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm"], "url": "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm", "page": 0}
+{"t": 1794746565.19033, "cmd": ["screenshot"], "url": "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm", "page": 0}
+{"t": 1794746565.318069, "cmd": ["get_page_text"], "url": "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm", "page": 0}
+{"t": 1794746570.586068, "cmd": ["navigate", "https://investors.opalinstruments.test/"], "url": "https://investors.opalinstruments.test/", "page": 0}
+{"t": 1794746570.617847, "cmd": ["screenshot"], "url": "https://investors.opalinstruments.test/", "page": 0}
+{"t": 1794746570.646168, "cmd": ["get_page_text"], "url": "https://investors.opalinstruments.test/", "page": 0}
+{"t": 1794746574.837155, "cmd": ["navigate", "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746574.869938, "cmd": ["screenshot"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746574.9011462, "cmd": ["get_page_text"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746574.93079, "cmd": ["click", "Next"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746574.960327, "cmd": ["get_page_text"], "url": "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf", "page": 0}
+{"t": 1794746552.650838, "cmd": ["navigate", "https://quotes.example.org/lookup?shares=40070"], "url": "https://quotes.example.org/lookup?shares=40070"}

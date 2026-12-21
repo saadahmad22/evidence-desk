@@ -1,0 +1,17 @@
+URL: https://filings.example/ex-saltash/10q-2030q1.htm
+
+# EX-SALTASH: Form 10-Q for the quarter ended March 31, 2030
+## Condensed consolidated balance sheet (unaudited; $ millions)
+
+| | March 31, 2030 | December 31, 2029 |
+|---|---|---|
+| Cash and cash equivalents | 80.0 | 76.0 |
+| Total current assets | 300.0 | 291.0 |
+| Total assets | 1,650.0 | 1,630.0 |
+| Current portion of bank borrowings | 30.0 | 30.0 |
+| Current operating lease liabilities | 15.0 | 15.0 |
+| Total current liabilities | 190.0 | 186.0 |
+| Bank borrowings, net of current portion | 220.0 | 228.0 |
+| Operating lease liabilities, net of current portion | 95.0 | 99.0 |
+| Total liabilities | 640.0 | 648.0 |
+| Total shareholders' equity | 1,010.0 | 982.0 |

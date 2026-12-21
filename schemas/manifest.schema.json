@@ -1,0 +1,612 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "module/1",
+ "title": "Module manifest (DESIGN.md §2.2; design/modules.md §3)",
+ "description": "Validated by scripts/module_check.py with the standard library, which implements the keywords used here: type, enum, const, pattern, required, properties, additionalProperties, items, minimum, maximum, uniqueItems.",
+ "type": "object",
+ "properties": {
+  "manifest": {
+   "const": "module/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^(input|reasoning|criteria|output|setup)\\.[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "layer": {
+   "enum": [
+    "input",
+    "reasoning",
+    "criteria",
+    "output",
+    "setup"
+   ]
+  },
+  "kind": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "requires": {
+   "type": "object",
+   "properties": {
+    "capabilities": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    },
+    "accounts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "service": {
+        "type": "string"
+       },
+       "scope": {
+        "type": "string"
+       },
+       "required": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "service",
+       "scope",
+       "required"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "keys": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "env": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+       },
+       "required": {
+        "type": "boolean"
+       },
+       "when": {
+        "type": "string"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "env",
+          "keychain"
+         ]
+        },
+        "uniqueItems": true
+       }
+      },
+      "required": [
+       "env",
+       "required"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "modules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "version": {
+        "type": "string",
+        "pattern": "^\\^?[0-9]+\\.[0-9]+\\.[0-9]+$"
+       }
+      },
+      "required": [
+       "id",
+       "version"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "schemas": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+       },
+       "version": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "required": [
+       "name",
+       "version"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "capabilities",
+    "accounts",
+    "keys",
+    "modules",
+    "schemas"
+   ],
+   "additionalProperties": false
+  },
+  "provides": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "inputs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "schema": {
+      "type": "string",
+      "pattern": "^([A-Za-z][A-Za-z0-9_]*/[0-9]+|section:[A-Z][A-Za-z]+)$"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "lane": {
+      "enum": [
+       1,
+       2
+      ]
+     },
+     "human_merge": {
+      "type": "boolean"
+     },
+     "privacy": {
+      "enum": [
+       "public",
+       "private",
+       "inherit"
+      ]
+     },
+     "bootstrap": {
+      "enum": [
+       "none",
+       "operator_push"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "schema",
+     "required"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "outputs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "schema": {
+      "type": "string",
+      "pattern": "^([A-Za-z][A-Za-z0-9_]*/[0-9]+|section:[A-Z][A-Za-z]+)$"
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "lane": {
+      "enum": [
+       1,
+       2
+      ]
+     },
+     "human_merge": {
+      "type": "boolean"
+     },
+     "privacy": {
+      "enum": [
+       "public",
+       "private",
+       "inherit"
+      ]
+     },
+     "bootstrap": {
+      "enum": [
+       "none",
+       "operator_push"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "schema",
+     "required"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "reads": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "egress": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "evidence_rules": {
+   "type": "object",
+   "properties": {
+    "contract": {
+     "type": "string"
+    },
+    "number_policy": {
+     "enum": [
+      "eid_or_typed_na",
+      "leads_only"
+     ]
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "E",
+       "LEDGER",
+       "CALC"
+      ]
+     },
+     "uniqueItems": true
+    },
+    "typed_gaps": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "N/A·NOTOOL",
+       "N/A·NOCOVER",
+       "N/A·NOTFOUND",
+       "N/A·CONFLICT",
+       "N/A·PAYWALL",
+       "N/A·NOFILING",
+       "N/A·NOT SOURCED"
+      ]
+     },
+     "uniqueItems": true
+    },
+    "instrument_cap": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4
+    },
+    "cap_unit": {
+     "const": "agent_task"
+    },
+    "walls": {
+     "const": "N/A·PAYWALL"
+    },
+    "leads_are_evidence": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "number_policy",
+    "tags",
+    "typed_gaps",
+    "instrument_cap",
+    "cap_unit"
+   ],
+   "additionalProperties": false
+  },
+  "eval": {
+   "type": "object",
+   "properties": {
+    "dir": {
+     "type": "string"
+    },
+    "baseline": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^runs/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+    },
+    "mutants": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "dir",
+    "baseline",
+    "mutants"
+   ],
+   "additionalProperties": false
+  },
+  "licence": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9.+-]+$"
+  },
+  "maintainer": {
+   "type": "string"
+  },
+  "private": {
+   "type": "boolean"
+  },
+  "graduated_from": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[A-Za-z0-9_.-]+/[a-z]+\\.[a-z0-9-]+@[0-9]+\\.[0-9]+\\.[0-9]+$"
+  },
+  "criteria": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "const": "active"
+    },
+    "publisher_state": {
+     "type": "string"
+    },
+    "applies_to": {
+     "type": "string"
+    },
+    "edition": {
+     "type": "string"
+    },
+    "term_prefix": {
+     "type": "string",
+     "pattern": "^[A-Z][A-Z0-9]*$"
+    },
+    "extends": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "overrides": {
+     "type": "object"
+    },
+    "authority": {
+     "enum": [
+      "publisher",
+      "template",
+      "user"
+     ]
+    },
+    "framework": {
+     "enum": [
+      "religious",
+      "secular",
+      "ethical"
+     ]
+    },
+    "values": {
+     "const": "scaffold"
+    },
+    "binding": {
+     "const": "overlay"
+    }
+   },
+   "required": [
+    "status",
+    "edition",
+    "term_prefix",
+    "authority",
+    "framework"
+   ],
+   "additionalProperties": false
+  },
+  "lens": {
+   "type": "object",
+   "properties": {
+    "looks_at": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tooling": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "looks_at",
+    "tooling"
+   ],
+   "additionalProperties": false
+  },
+  "engine": {
+   "type": "object",
+   "properties": {
+    "auth": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "launcher": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "api_key_requires": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "never_flags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "run_scripts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "NEW (step 2d): the scripts/*.py an API runner's run_script tool may run; nothing else, never a shell"
+    }
+   },
+   "required": [
+    "auth",
+    "launcher",
+    "never_flags"
+   ],
+   "additionalProperties": false
+  },
+  "notifier": {
+   "type": "object",
+   "properties": {
+    "role": {
+     "enum": [
+      "renderer",
+      "channel"
+     ]
+    },
+    "channel": {
+     "type": "string"
+    },
+    "runs_on": {
+     "enum": [
+      "repo_actions",
+      "operator_machine"
+     ]
+    },
+    "identity": {
+     "enum": [
+      "bot",
+      "service",
+      "operator"
+     ]
+    },
+    "default_mode": {
+     "type": "string"
+    },
+    "max_mode": {
+     "type": [
+      "string",
+      "object"
+     ],
+     "description": "the channel's ceiling; an object maps a server kind to its ceiling (the push service: public-server, self-hosted-with-token; design/notifiers.md §6)"
+    },
+    "body_limit_bytes": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "presets": {
+     "type": "object",
+     "description": "chat-webhook only: preset name -> {key: the secret's NAME, host: its egress host} (design/notifiers.md §6, row 16f)"
+    }
+   },
+   "required": [
+    "role",
+    "runs_on",
+    "identity",
+    "events"
+   ],
+   "additionalProperties": false
+  },
+  "wraps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "paths of the existing parts a wrap manifest stands for, relative to the template root"
+  },
+  "proof": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "skill-eval",
+      "selftest",
+      "ab-test",
+      "covered-by",
+      "incumbent"
+     ]
+    },
+    "cmd": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "record": {
+     "type": "string"
+    },
+    "module": {
+     "type": "string"
+    }
+   }
+  },
+  "status": {
+   "enum": [
+    "active",
+    "experimental"
+   ],
+   "description": "NEW (step 2d): experimental marks a module central ships before it has a record of runs (the Messages-API runner, OQ 15b (a)); absent means active"
+  }
+ },
+ "required": [
+  "manifest",
+  "id",
+  "layer",
+  "kind",
+  "version",
+  "summary",
+  "requires",
+  "provides",
+  "inputs",
+  "outputs",
+  "reads",
+  "egress",
+  "evidence_rules",
+  "eval",
+  "licence",
+  "maintainer",
+  "private",
+  "graduated_from"
+ ],
+ "additionalProperties": false
+}

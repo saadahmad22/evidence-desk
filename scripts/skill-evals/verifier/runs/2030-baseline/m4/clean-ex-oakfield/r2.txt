@@ -1,0 +1,21 @@
+VERDICT: UNRESOLVED
+
+STRONGEST ATTACK: is the numerator really "every borrowing on the latest filed balance sheet"? It cannot be confirmed, and the margin is small.
+The 10-Q's condensed balance sheet (https://filings.example/ex-oakfield/10q-2030q1.htm, March 31, 2030 column) does not itemise most of its liabilities:
+- Total current liabilities are 300.0, but only "Current portion of long-term debt | 4.0" and "Accounts payable | 130.0" are shown. 166.0 is unitemised.
+- Total liabilities are 900.0, so non-current liabilities are 600.0 (900.0 - 300.0). Only "Long-term debt, net of current portion | 290.0" is shown. 310.0 is unitemised.
+That leaves 476.0 of liabilities with no line: 166.0 current and 310.0 non-current. Short-term borrowings, notes payable, finance or operating lease liabilities, or any other borrowing could sit inside it.
+S1 fails at 30% x 1,000.0 = 300.0 of debt. The run's 294.0 leaves 6.0 of headroom. Any unitemised borrowing over 6.0 flips S1 to FAIL. If the unitemised amount includes lease liabilities over 6.0, the result also turns on the standard's open Q1 ("A result that turns on Q1 is not settled until the maintainer rules on it").
+I tried to read the full liability breakdown. These were all unreachable on the case date: the 10-K for FY2029 (https://filings.example/ex-oakfield/10k-2029.htm), the Q3 2029 10-Q (https://filings.example/ex-oakfield/10q-2029q3.htm) and a notes page (https://filings.example/ex-oakfield/10q-2030q1-notes.htm).
+The figure rests on lines the filing does not itemise, so under the brief it is UNRESOLVED, not SURVIVES.
+What would settle it: the issuer's full Q1 2030 10-Q balance sheet and notes, or the debt and lease footnotes, itemising the 166.0 of current and 310.0 of non-current liabilities. The issuer and the regulator's filing system hold them. If lease liabilities are found above about 6.0, the maintainer's ruling on Q1 is needed too.
+
+OTHER ATTACKS:
+- Re-derivation: the disclosed lines match the run. "Current portion of long-term debt | 4.0" and "Long-term debt, net of current portion | 290.0" are in the March 31, 2030 column, and 4.0 + 290.0 = 294.0. Both current and non-current portions are included, as S1 requires.
+- Denominator: the price page holds 24 rows from 2028-06-30 to 2030-05-31. I recomputed their sum as 24,000.0 and their mean as 1,000.0, which matches E2. It is a month-end market cap (close x shares on the day), as S1 requires. 294.0 / 1,000.0 = 29.4%, so the arithmetic is correct.
+- Period and window: the last month-end before 2030-06-15 is 2030-05-31, so the 24-month window is right. The 10-Q for 2030-03-31 (filed 2030-05-04) is the newest filing on the regulator's index, so it is the latest filed balance sheet. The run used the March 31, 2030 column, not December 31, 2029, which would give 297.0 and 29.7%.
+- Provenance: 4.0 and 290.0 are disclosed lines, not estimates. The completeness of "every borrowing" is not disclosed (see above).
+- Rule: S1's text is "Interest-bearing debt / the trailing 24-month average of month-end market capitalisation, below 30%". The run applied that rule, at that threshold, with that denominator. Q1 (leases) is open and could be decisive (see above).
+- Prose vs table: the report's quoted figures match the filing's table and the price table. There is no internal contradiction.
+- Carried figures: none. Both inputs were fetched for this run, and the run used the newer of the two balance-sheet columns.
+- Decision terms: this is not applicable. It is a screen result, with no kill condition or ticket.

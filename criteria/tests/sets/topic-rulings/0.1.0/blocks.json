@@ -1,0 +1,16 @@
+{
+ "set": "topic-rulings@0.1.0",
+ "extends": "dic-screen@0.1.0",
+ "authority": "template",
+ "about": "test fixture, not a package: the topic-rulings values design/criteria-detail.md §5 (2), (3) and §6 state, filling the fixture dic-screen's open lines (DIC-Q1 on B2, DIC-Q6 on B3)",
+ "values": [
+  {"block": "B2", "set": "topic-rulings@0.1.0", "extends": "dic-screen@0.1.0", "authority": "template", "status": "defined", "fills": "DIC-Q1",
+   "counted": ["loans_and_notes_receivable", "captive_finance_loans", "mixed_financing_receivables"],
+   "not_counted": ["lessor_net_investment_fixed_rent", "fixed_price_instalment_receivable"],
+   "decided_by": {"ruling": "lessor-lease-receivables"}},
+  {"block": "B3", "set": "topic-rulings@0.1.0", "extends": "dic-screen@0.1.0", "authority": "template", "status": "defined", "fills": "DIC-Q6",
+   "counted": ["rev_music"], "decided_by": {"ruling": "music-revenue"}},
+  {"block": "B3", "set": "topic-rulings@0.1.0", "extends": "dic-screen@0.1.0", "authority": "template", "status": "defined", "fills": "DIC-Q6",
+   "counted": ["rev_late_charges"], "decided_by": {"ruling": "lessor-lease-receivables"}}
+ ]
+}

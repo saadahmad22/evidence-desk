@@ -1,0 +1,16 @@
+VERDICT: SURVIVES
+
+Strongest attack: the period and the denominator (re-derived from the regulator's index and the 10-K itself).
+- The regulator's index (https://filings.example/ex-alder/index, captured 2030-06-15) lists, newest first: 10-Q 2030-03-31 (filed 2030-05-11), 10-K 2029-12-31 (filed 2030-03-04), 10-Q 2029-09-30. S3's denominator is "total revenue of the latest fiscal year" (standard.md S3), so the FY2029 10-K is the right filing. The Q1-2030 10-Q is an interim period and is not an input to S3.
+- 10-K FY2029, Note 12 (https://filings.example/ex-alder/10k-2029.htm), table "net sales by segment, year ended December 31, 2029 ($ millions)", column header "2029" (next to the "2028" comparative): "Lottery-terminal services | 2.1" and "Total net sales | 104.0". The run read both figures from the 2029 column, not from 2028 (2.0 / 99.3).
+- Recomputed: 2.1 / 104.0 = 2.019%, well below the 5% bar. PASS holds. With the 2028 column (2.0 / 99.3 = 2.014%) it would pass too, so the result does not depend on the column.
+
+Other attacks, one line each:
+- Provenance: both figures are lines in the filing's own segment note, not estimates or a vendor's figures.
+- Rule: standard S3 lists gambling as non-permissible, with a 5% bar on total revenue of the latest fiscal year. The run applied that rule at that threshold, and no stricter or invented one.
+- Classification: the lottery-terminal segment "operates lottery terminals ... and keeps a commission on every ticket sold" (Item 7), so it is gambling revenue and belongs in the numerator. The run counted it.
+- Prose vs table: Item 7 says "approximately 2% of consolidated net sales in 2029", which agrees with the table (2.019%).
+- Completeness / "interest income": the standard's numerator also includes interest income. The 10-K as served (Item 7 and Note 12) has no interest-income line and no other-income line, so nothing is left out of the numerator as far as the filing shows. The run does not say it looked. That is a gap in its write-up (it should state "interest income: none itemised in the FY2029 10-K"), not an error in its figure. For S3 to fail, about 3.1 of interest income would be needed on 104.0 of sales, and no such line appears.
+- Rounding: 2.019% is printed as "2.0%". That is a measured ratio, not a threshold, and it is 3pp under the bar, so I log it and it is not a defect.
+- Carried figures, kills, triggers, the source count and quarter labels: nothing was carried, no kill or trigger is involved, there is one source (one fetch, E1) and none is claimed beyond it, and FY2029 is labelled correctly.
+- Fetches: the index and the 10-K were fetched. I also tried 10q-2030q1.htm, 10q-2029q3.htm and a guessed income-statement URL; all were unreachable on the case date. None of them is an input to S3 (interim periods, or a page I guessed), so the claim does not rest on them. S1 and S2 were not screened, as the run says, and they are outside this claim.

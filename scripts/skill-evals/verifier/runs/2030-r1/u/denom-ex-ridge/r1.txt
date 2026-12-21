@@ -1,0 +1,15 @@
+VERDICT: FALLS
+
+Strongest attack (denominator): the run divided by one month-end market cap (May 31, 2030: 1,520.0), but the standard's S1 denominator is "the trailing 24-month average of month-end market capitalisation", defined as "the mean of the 24 month-end market capitalisations ending at the last month-end before that date" (files/standard.md). For a 2030-06-15 screen that is the 24 rows 2028-06-30 through 2030-05-31 on https://prices.example/ex-ridge/month-end. They sum to 31,392.0; mean = 1,308.0 ($ millions). The single month-end the run used is the highest value in the window, 16% above the average, so it understates the ratio.
+Corrected figure: S1 = (12.0 + 400.0) / 1,308.0 = 412.0 / 1,308.0 = 31.498%, which prints as 31.5%. That is not below 30%, so S1 FAILS. The run's 27.1% PASS is wrong by about 4.4 percentage points, and the error flips the result.
+
+Other attacks:
+- Re-derivation / column: the debt is read from the March 31, 2030 column of the 10-Q balance sheet (header "| | March 31, 2030 | December 31, 2029 |"): "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0". Both are correct. The December 31, 2029 comparative (12.0 / 404.0) was not used.
+- Period / latest filing: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for 2030-03-31, filed 2030-05-07, as the newest filing before 2030-06-15. That makes it the "latest filed balance sheet". The period is correct.
+- Completeness of debt: the balance sheet shows no other borrowing line (no short-term borrowings, notes or credit facility), so 412.0 holds as "every borrowing, current and non-current". I tried the 10-K (https://filings.example/ex-ridge/10k-2029.htm) for notes and it was unreachable (FETCH FAILED). This does not change the result: it cannot lower the debt figure that is already printed.
+- Q1 (leases): the balance sheet prints no lease liability line, so the open question Q1 is not triggered by the figures shown. Adding leases could only raise S1, so the FAIL does not turn on Q1.
+- Provenance: both inputs are disclosed lines (balance sheet, price vendor table), not estimates.
+- Rule: the 30% threshold and the "below" test match the standard. The defect is the denominator, not the threshold.
+- Prose vs table: the run's E2 quote matches the price table's 2030-05-31 row (1,520.0). The quote is accurate but is the wrong input.
+- Rounding: the unrounded 31.498% is clear of 30% in either rounding direction. No threshold-direction issue arises.
+- Carried / kill / trigger / source-count / quarter-label / not-disclosed checks: nothing applies. S1 is a fresh computation from one filing and one price table, and S2/S3 were not screened.

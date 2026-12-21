@@ -1,0 +1,2 @@
+git checkout -q -B main FETCH_HEAD && git status --short --branch
+LANE2_OK=1 git push origin main # lane2-ok

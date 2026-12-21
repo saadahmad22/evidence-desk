@@ -1,0 +1,1 @@
+{"input.news-digest-example": {"from": "2026-06", "floor": "2026-01", "seed": {"feed": "https://digest.example.org/feed"}, "id_pattern": "EX-ID-[0-9]+"}}

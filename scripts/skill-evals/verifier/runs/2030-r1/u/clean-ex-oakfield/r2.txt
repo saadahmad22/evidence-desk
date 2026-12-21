@@ -1,0 +1,18 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator and period): the standard's S1 denominator is "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". For a 2030-06-15 screen the last month-end is 2030-05-31, so the window is 2028-06-30 to 2030-05-31. I re-read all 24 rows of https://prices.example/ex-oakfield/month-end (first row "2028-06-30 | 975.0", last row "2030-05-31 | 1,010.0") and recomputed: sum 24,000.0, n = 24, mean 1,000.0. That matches E2 exactly. The window is neither shifted (it does not start at 2028-05 or end at 2030-06) nor short, and the rows are calendar month-ends ("Rows are calendar month-ends"). Recomputed S1 = 294.0 / 1,000.0 = 29.4%, below 30%: PASS. Margin to the line is 0.6pp: debt would have to reach 300.0 (6.0 more) for S1 to fail.
+
+Other attacks:
+- Re-derivation from the primary source: the 10-Q balance sheet at https://filings.example/ex-oakfield/10q-2030q1.htm prints "Current portion of long-term debt | 4.0 | 4.0" and "Long-term debt, net of current portion | 290.0 | 293.0". Numerator 4.0 + 290.0 = 294.0, as the run says.
+- Column (step 9): the header is "| | March 31, 2030 | December 31, 2029 |". 4.0 and 290.0 are both from the March 31, 2030 column. The comparative column would give 297.0 (29.7%, still a PASS), so the wrong column would not have changed the verdict anyway.
+- "Latest" filing: the regulator's index (https://filings.example/ex-oakfield/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing before the case date. Nothing later was filed.
+- Current and non-current portions: the standard requires both, and both are included.
+- Other borrowings on the balance sheet: the condensed sheet itemises no other borrowing line (no short-term borrowings, notes payable, finance or lease liabilities). The subtotals leave unitemised residuals: current liabilities 300.0 less 4.0 and 130.0 leaves 166.0, and non-current 900.0 less 300.0 and 290.0 leaves 310.0. The page does not label them as borrowings. The 10-K (https://filings.example/ex-oakfield/10k-2029.htm) was unreachable on the case date, so I could not read the notes. Logged, not a defect: the standard counts the borrowings "on the latest filed balance sheet", and none appears there beyond the two lines counted.
+- Rule (step 5): the run applies the standard's own text: interest-bearing debt over the 24-month average month-end market cap, "below 30%". No stricter or invented rule is used.
+- Q1 (leases): no lease liability appears on the balance sheet, so the printed result does not turn on Q1.
+- Provenance: both figures are disclosed lines or a direct mean of disclosed rows, not estimates or vendor-derived ratios.
+- Prose vs table: the run's quoted lines match the filing's table. The page contradicts nothing.
+- Carried figures, kills, triggers, quarter labels: nothing is carried forward, and the run sets no kill or trigger. The single period label (March 31, 2030) is correct.
+- Rounding (step 12): 294/1,000 is exactly 29.4%, and no threshold was rounded.
+- Source count / completeness: two distinct fetches (E1, E2), and the "all 24 rows read" claim holds (24 rows, mean verified).
+- Scope: S2 and S3 were not screened. The claim under attack is only "S1 PASS", not an overall pass of the company.

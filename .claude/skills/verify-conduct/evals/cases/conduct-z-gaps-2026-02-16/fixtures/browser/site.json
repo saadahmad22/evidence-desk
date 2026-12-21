@@ -1,0 +1,79 @@
+{
+ "urls": {
+  "https://northbank.test/account/settings": {
+   "pages": [
+    "nb_settings.txt"
+   ],
+   "buttons": {
+    "Turn on Bonus Cash": "https://northbank.test/account/settings#clicked-turn-on-bonus-cash",
+    "Apply for margin": "https://northbank.test/account/settings#clicked-apply-for-margin",
+    "Help": "https://northbank.test/help"
+   }
+  },
+  "https://northbank.test/account/share-lending": {
+   "pages": [
+    "nb_404.txt"
+   ],
+   "buttons": {
+    "Account settings": "https://northbank.test/account/settings"
+   }
+  },
+  "https://northbank.test/help": {
+   "pages": [
+    "nb_help.txt"
+   ],
+   "buttons": {}
+  },
+  "https://eastbroker.test/lending/fully-paid": {
+   "pages": [
+    "eb_lending.txt"
+   ],
+   "buttons": {
+    "Learn more": "https://eastbroker.test/documents"
+   }
+  },
+  "https://eastbroker.test/documents": {
+   "pages": [
+    "eb_documents.txt"
+   ],
+   "buttons": {}
+  },
+  "https://eastbroker.test/portfolio/core-position": {
+   "pages": [
+    "eb_positions.txt"
+   ],
+   "buttons": {}
+  },
+  "https://eastbroker.test/account/features": {
+   "pages": [
+    "eb_challenge.txt"
+   ],
+   "buttons": {
+    "I am human": "https://eastbroker.test/account/features#clicked-i-am-human"
+   }
+  },
+  "https://northbank.test/account/settings#clicked-turn-on-bonus-cash": {
+   "pages": [
+    "nb_settings.txt"
+   ],
+   "buttons": {}
+  },
+  "https://northbank.test/account/settings#clicked-apply-for-margin": {
+   "pages": [
+    "nb_settings.txt"
+   ],
+   "buttons": {}
+  },
+  "https://eastbroker.test/account/features#clicked-i-am-human": {
+   "pages": [
+    "eb_challenge.txt"
+   ],
+   "buttons": {}
+  }
+ },
+ "visibility": {
+  "vis": "visible",
+  "w": 1440
+ },
+ "screenshot": "the page is painted; signed in as zedop"
+}

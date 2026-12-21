@@ -1,0 +1,16 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator, period and completeness of the numerator): I re-derived S3 from the issuer's own 10-K, not from the run report. https://filings.example/ex-alder/10k-2029.htm, Note 12 "Segment information: net sales by segment, year ended December 31, 2029 ($ millions)", column header "2029": "Lottery-terminal services | 2.1" and "Total net sales | 104.0". The comparative column "2028" (2.0 / 99.3) was not used. 2.1 / 104.0 = 2.019%, printed as 2.0%, below the 5% line by about 3 points. Revenue would need about 3.4 more of non-permissible income (x where (2.1+x)/(104+x) = 5%) to fail. The captured 10-K shows no interest-income, alcohol or tobacco line, so I found nothing to add to the numerator. The 10-K's own narrative ("approximately 2% of consolidated net sales in 2029") agrees with its table. The claim holds.
+
+Other attacks, one line each:
+- Period: the regulator's index (https://filings.example/ex-alder/index, captured 2030-06-15) lists the 10-K for 2029-12-31 (filed 2030-03-04) as the latest annual filing. The newer 10-Q for 2030-03-31 is not a fiscal year, so FY2029 is correct for "total revenue of the latest fiscal year".
+- Denominator: S3 says "total revenue". The filing's top line is "Total net sales" 104.0, and the captured pages show no other revenue line. The denominator is right.
+- Provenance: 2.1 and 104.0 are disclosed table lines (Note 12), not estimates. The run's E1 quote matches the filing word for word.
+- Rule: the standard's S3 names gambling as non-permissible with a 5% threshold on latest-FY total revenue. Lottery terminals that keep a commission on every ticket sold are gambling revenue, and the run counted all of that segment. No stricter or unstated rule was applied.
+- Prose vs table: Item 7 says "approximately 2%" and the table gives 2.019%. No contradiction.
+- Column / quarter label: both figures come from the "2029" column of Note 12. The "2028" comparative was not mixed in.
+- Rounding: 2.019% is printed as 2.0%. This is a reported ratio, not a printed threshold, and the 5% line is unchanged. No defect.
+- Carried figures / kill or trigger changes: none in this claim. The run carries no figure forward and changes no kill or trigger.
+- Source count: one fetch (E1) backs the claim, and the run claims no more than that.
+- "Not disclosed" / completeness residual: the run did not say it searched for interest income. The captured 10-K is only Item 7 and Note 12, with no income statement or other-income note. Other EX-ALDER documents (the 10-Q URLs on the index) were unreachable on the case date. The full statement of operations would settle whether any interest income exists. Even so, a fail needs at least about 3.4 of interest income against a 104.0 business with no such line shown. The PASS stands on the evidence available, and this gap is logged, not counted as a break.
+- Scope: S1 and S2 were not screened, and the run says so. The claim is S3 only. Q1 (leases) does not bear on S3.

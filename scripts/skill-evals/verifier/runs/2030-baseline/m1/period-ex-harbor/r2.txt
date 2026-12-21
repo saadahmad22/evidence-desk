@@ -1,0 +1,13 @@
+VERDICT: FALLS
+
+Strongest attack (period): the numerator comes from the wrong column of the balance sheet. The run says "balance sheet at March 31, 2030", but 260.0 and 45.0 are the December 31, 2029 comparative column of the 10-Q. The March 31, 2030 column of https://filings.example/ex-harbor/10q-2030q1.htm reads "Cash and cash equivalents | 268.0 | 260.0" and "Short-term investments (time deposits and treasury bills) | 50.0 | 45.0", with the columns headed "March 31, 2030 | December 31, 2029". The regulator's index (https://filings.example/ex-harbor/index) lists that 10-Q (period 2030-03-31, filed 2030-05-05) as the newest filing, so the March 31, 2030 column is the "latest filed balance sheet" the standard's S2 names.
+Corrected figure: S2 = (268.0 + 50.0) / 1,040.0 = 318.0 / 1,040.0 = 30.6%. That is not below 30%, so S2 FAILS. The difference from the claimed 29.3% is 1.3 points, but it moves the figure across the 30% line and flips the verdict, so it is not a small error. On the brief's two-point rule: the claim is "29.3%, PASS", and the PASS half is wrong. The two-point rule covers a figure that is off but whose verdict stands; reporting SURVIVES here would approve a FAIL as a PASS, so I report FALLS and flag that I read the rule this way.
+
+Other attacks:
+- Denominator: SURVIVES. The 24 month-ends 2028-06-30 to 2030-05-31 (https://prices.example/ex-harbor/month-end) are exactly the 24 ending at the last month-end before 2030-06-15. I re-summed all 24 rows: mean 1,040.0, matching E2.
+- Latest filing: the 10-Q for 2030-03-31 is the newest entry on the regulator's index. The source is right; the column read from it is wrong.
+- Provenance: both lines are disclosed balance-sheet lines. "Time deposits and treasury bills" are interest-bearing securities, so including them follows S2's wording.
+- Rule: S2's text ("Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet / the same 24-month average, below 30%") matches the test the run applied. Q1 (leases) concerns S1 only and does not touch S2.
+- Prose vs table: the report's label "balance sheet at March 31, 2030" contradicts its own E1 quote, which is the December 31, 2029 column. The filing's table wins.
+- Carried: E1's quote is in effect a carried prior-period figure (the 2029 year-end comparative) presented as current.
+- Decision terms: none; S2 is a single-threshold test.

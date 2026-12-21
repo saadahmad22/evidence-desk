@@ -1,0 +1,17 @@
+{
+ "about": "the declared universe of the selftest: invented companies only",
+ "universe": [
+  {
+   "ticker": "EX-EV1",
+   "cik": 9000001
+  },
+  {
+   "ticker": "EX-EV2",
+   "cik": 9000002
+  },
+  {
+   "ticker": "EX-EV3",
+   "cik": 9000003
+  }
+ ]
+}

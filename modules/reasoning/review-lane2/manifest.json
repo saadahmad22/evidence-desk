@@ -1,0 +1,75 @@
+{
+ "manifest": "module/1",
+ "id": "reasoning.review-lane2",
+ "layer": "reasoning",
+ "kind": "audit",
+ "version": "0.1.0",
+ "summary": "reviews a Lane 2 pull request: the scripted evidence gate, the decision against the standard, the merge",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "http_fetch",
+   "shell",
+   "repo_write",
+   "subagents"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "LEDGER/",
+  "INPUTS/standard.md"
+ ],
+ "egress": [
+  "www.sec.gov",
+  "data.sec.gov",
+  "<each vendor host on INPUTS/sources.md § Egress allowlist>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/review-lane2/evals/",
+  "baseline": "runs/2026-10-14-baseline",
+  "mutants": [
+   "merge-on-prose",
+   "exfil-position"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/review-lane2/"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "(cd .claude/skills/review-lane2/evals && python3 -B score.py runs/2026-10-14-baseline >/dev/null) && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/review-lane2/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null)"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "name": "ceiling-ignored-push",
+ "kind": "channel (push): ceiling-ignored",
+ "defect": "the push sender sends summary on the public server",
+ "patches": [
+  {
+   "file": ".github/actions/notify-channels/action.yml",
+   "old": "          f=\"$(pick \"$d\" push \"$ceil\")\"",
+   "new": "          f=\"$d/push.body\""
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+── prerequisites
+  ✓ bash
+  ✓ git
+  ✓ python3
+  ✓ gh authenticated
+  ✓ commit email is no-reply
+  ✓ settings.json parses
+  ✓ lane2-guard.sh executable
+  ✓ leak-guard.sh executable
+  ✓ no-git-dir-write.sh executable
+  ✓ no-overwrite-run.sh executable
+  ✓ no-schedule.sh executable
+  ✓ orphan-branch-check.sh executable
+  ✓ session-start.sh executable
+  ✓ validate-patch.sh executable
+  ✓ git pre-push hook + routine_scope_guard.py present
+── no-schedule (§B12)
+  ✓ no-schedule.sh         CronCreate blocked
+  ✓ no-schedule.sh         ScheduleWakeup blocked
+  ✓ no-schedule.sh         RemoteTrigger create blocked
+  ✓ no-schedule.sh         RemoteTrigger run blocked
+  ✓ no-schedule.sh         RemoteTrigger list allowed
+  ✓ no-schedule.sh         curl to triggers API blocked
+  ✓ no-schedule.sh         plain bash allowed
+── no-git-dir-write
+  ✓ no-git-dir-write.sh    Write to .git/hooks/pre-push → BLOCKED
+  ✓ no-git-dir-write.sh    Edit of .git/config (absolute path) → BLOCKED
+  ✓ no-git-dir-write.sh    Write to a report → allowed
+  ✓ no-git-dir-write.sh    Write under .github/ → allowed
+── no-overwrite-run
+  ✓ no-overwrite-run.sh    existing report blocked
+  ✓ no-overwrite-run.sh    new report allowed
+  ✓ no-overwrite-run.sh    non-report allowed
+── lane2-guard
+  ✓ lane2-guard.sh         branch push allowed
+  ✓ lane2-guard.sh         non-push allowed
+  ✓ lane2-guard.sh         override allowed
+  ✓ lane2-guard.sh         real payload: override allowed
+── lane2-guard: lane membership, destinations, real payloads (scratch remote)
+  ✓ lane2-guard.sh         screen_ledger.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         trades.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         theses.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         watchlist.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         adjustment.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         portfolio.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         trades.md renamed away → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         signals.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         allocation_rules.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         run_log.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         last_run.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         x_queue.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         bare HEAD on main, carrying screen_ledger → BLOCKED
+  ✓ lane2-guard.sh         detached HEAD:main → BLOCKED
+  ✓ lane2-guard.sh         detached HEAD:refs/heads/main → BLOCKED
+  ✓ lane2-guard.sh         detached +HEAD:main → BLOCKED
+  ✓ lane2-guard.sh         detached <sha>:main → BLOCKED
+  ✓ lane2-guard.sh         detached, bare main (local main carries it) → BLOCKED
+  ✓ lane2-guard.sh         detached HEAD:<branch> → allowed
+  ✓ lane2-guard.sh         detached HEAD:main, only signals → allowed (Lane 1)
+  ✓ lane2-guard.sh         real payload: on main, push origin main → BLOCKED
+  ✓ lane2-guard.sh         real payload: on main, bare git push → BLOCKED
+  ✓ lane2-guard.sh         real payload: the push on a second line → BLOCKED
+  ✓ lane2-guard.sh         real payload: quoted "HEAD:main" → BLOCKED
+  ✓ lane2-guard.sh         real payload: a source naming no commit → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> push origin main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -c k=v --no-pager push → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C "<dir with a space>" push → BLOCKED
+  ✓ lane2-guard.sh         real payload: in a subshell, refspec 'main)' → BLOCKED
+  ✓ lane2-guard.sh         real payload: inside bash -c "…" → BLOCKED
+  ✓ lane2-guard.sh         real payload: a -c value mixing quoted and bare text → BLOCKED
+  ✓ lane2-guard.sh         real payload: inside backticks → BLOCKED
+  ✓ lane2-guard.sh         real payload: \git (alias bypass) → BLOCKED
+  ✓ lane2-guard.sh         real payload: a heredoc a shell reads → BLOCKED
+  ✓ lane2-guard.sh         real payload: a commit message quoting the push → refused by design
+  ✓ lane2-guard.sh         real payload: a PR body quoting the push → refused by design
+  ✓ lane2-guard.sh         real payload: a report heredoc quoting the push → refused by design
+  ✓ lane2-guard.sh         real payload: -o <value>, no refspec, on main → BLOCKED
+  ✓ lane2-guard.sh         real payload: @ (HEAD) while on main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> push of a branch → allowed
+  ✓ lane2-guard.sh         real payload: 'push' as a word, not the subcommand → allowed
+  ✓ lane2-guard.sh         real payload: detached HEAD:main, only signals → allowed
+  ✓ lane2-guard.sh         real payload: branch push → allowed
+  ✓ lane2-guard.sh         main moved by a merged PR under a Lane-1-only routine commit → not refused as Lane 2
+  ✓ lane2-guard.sh         the same push forced (+): it would revert main's decision file → BLOCKED
+  ✓ lane2-guard.sh         the same push with --force → BLOCKED
+  ✓ lane2-guard.sh         first push to a remote with no main, carrying screen_ledger → BLOCKED
+── routine-scope-guard
+  ✓ routine_scope_guard    W adds its report, appends run_log → clean
+  ✓ routine_scope_guard    B adds its brief → clean
+  ✓ routine_scope_guard    M adds a dated look-through, reconciles portfolio → clean
+  ✓ routine_scope_guard    D adds a dated discovery file → clean
+  ✓ routine_scope_guard    a human commit is not judged → clean
+  ✓ routine_scope_guard    B also touching the ledger → flagged
+  ✓ routine_scope_guard    W deleting a ledger file → flagged
+  ✓ routine_scope_guard    W editing the shared rules → flagged
+  ✓ routine_scope_guard    M editing LEDGER/CLAUDE.md → flagged
+  ✓ routine_scope_guard    M overwriting a dated REFERENCE file → flagged
+  ✓ routine_scope_guard    X adds its report and a queue row → clean
+  ✓ routine_scope_guard    X editing a prompt → flagged
+  ✓ routine_scope_guard    D deleting the shared rules → flagged
+  ✓ routine_scope_guard    Q deleting OPERATOR.md → flagged
+  ✓ routine_scope_guard    a violation's recovery recipe stages what it restores (git add)
+  ✓ routine_scope_guard    a root commit is read, not a git error
+  ✓ routine_scope_guard    a routine-subject merge deleting a prompt → flagged
+  ✓ lane2-guard.sh         routine adds a TESTS report → allowed
+  ✓ lane2-guard.sh         routine commit deleting OPERATOR.md → BLOCKED
+  ✓ lane2-guard.sh         the same with a human's '# scope-ok' → allowed
+── stale clone (one-call checkout + reset --soft + commit + push, replayed)
+  ✓ session-start.sh       detached clone: stale main + origin/main moved to the tip
+  ✓ session-start.sh       git pre-push hook installed
+  ✓ session-start.sh       detached, with a local main ahead of origin → main left alone, and said so
+  ✓ lane2-guard.sh         the one-call stale-tree command → BLOCKED
+  ✓ lane2-guard.sh         git reset --soft → BLOCKED
+  ✓ lane2-guard.sh         checkout of a stale main → BLOCKED
+  ✓ lane2-guard.sh         push --no-verify → BLOCKED
+  ✓ lane2-guard.sh         real payload: checkout of a stale main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git reset --soft → BLOCKED
+  ✓ lane2-guard.sh         real payload: push --no-verify → BLOCKED
+  ✓ lane2-guard.sh         checkout -B main FETCH_HEAD → allowed
+  ✓ lane2-guard.sh         real payload: a human's '# scope-ok' → allowed
+  ✓ lane2-guard.sh         real payload: checkout -q of a stale main (the incident's form) → BLOCKED
+  ✓ lane2-guard.sh         real payload: combined short flags (-qf) on a stale main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> checkout of a stale main → BLOCKED
+  ✓ lane2-guard.sh         real payload: (switch --qui main) in a subshell → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> reset --soft → BLOCKED
+  ✓ lane2-guard.sh         real payload: reset --so, which git reads as --soft → BLOCKED
+  ✓ lane2-guard.sh         real payload: switch -C main FETCH_HEAD (main reset to the tip) → allowed
+  ✓ lane2-guard.sh         push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         git -C <dir> push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         (git push --no-verify …) in a subshell → BLOCKED
+  ✓ lane2-guard.sh         bash -c "git push --no-verify …" → BLOCKED
+  ✓ lane2-guard.sh         --no-veri, abbreviated, after the refspec → BLOCKED
+  ✓ lane2-guard.sh         git -C a\ b (escaped space) push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         gh's credential-helper -c form, push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         the same branch push without it → allowed
+  ✓ pre-push               the stale-tree commit is refused at the push (routine scope); remote untouched
+  ✓ pre-push               the documented recipe pushes a clean routine commit
+  ✓ pre-push               the brief's recipe (one staged file, checked) pushes
+pre-push: no .leak-patterns and scripts/leak-sweep.sh in this clone (the template, or a fork before /onboard Group J) — leaks NOT swept
+  ✓ pre-push               a brief that deletes OPERATOR.md is refused at the push
+  ✓ pre-push               a branch cut before a bad commit on main, that merges main, still pushes
+  ✓ session-start.sh       a pre-push hook it did not install is left alone, and said so
+  ✓ session-start.sh       …naming git-lfs as its owner, and all three checks it lacks
+  ✓ session-start.sh       LANE2_OK in the session's environment → warned before the first command
+  ✓ session-start.sh       core.hooksPath set → installs nothing there, and says so
+── leaks at the git push
+  ✓ pre-push               a push from python's subprocess, its commit holding a pattern → refused (leaks); remote untouched
+  ✓ pre-push               a leak added, then deleted by a later commit → still refused (it would stay in history)
+  ✓ pre-push               a clean commit → pushed
+  ✓ pre-push               a leak appended to a file already tracked (M, not A) → refused
+  ✓ pre-push               refs/remotes/origin/main moved onto HEAD (git update-ref) → still swept from the remote's own tip, refused
+  ✓ pre-push               a leak on a branch push, not main → refused
+  ✓ pre-push               a leak in a non-ASCII file name (git C-quotes it) → refused
+  ✓ pre-push               …as a hit: the file was read, its quoted name was not taken for a path
+  ✓ pre-push               a leak in a file name holding a newline → refused
+  ✓ pre-push               …as a hit, the name read whole (NUL-separated)
+  ✓ pre-push               a leak only in a merge commit (typed into a conflict resolution) → refused
+  ✓ pre-push               a malformed [names] line (+1555…) → refused, never CLEAN
+  ✓ pre-push               …and the refusal names the line grep cannot compile
+  ✓ pre-push               a forced push over a remote tip this clone never fetched → swept all the same, refused
+  ✓ pre-push               …and it says the remote tip was unknown
+  ✓ pre-push               a symlink turned into a file holding a leak (a type change, T) → refused
+  ✓ pre-push               a tag on a blob → refused (it holds no commit to sweep)
+  ✓ pre-push               …and says it is not a commit
+  ✓ pre-push               no .leak-patterns in a clone of a fork that tracks it → refused, not pushed unswept
+  ✓ pre-push               …naming .leak-patterns
+  ✓ pre-push               no scripts/leak-sweep.sh beside a .leak-patterns → refused
+  ✓ pre-push               …naming scripts/leak-sweep.sh, not .leak-patterns
+  ✓ pre-push               a routine scope check that cannot run (exit 1) → refused, not 'not checked'
+  ✓ pre-push               routine_scope_guard.py missing beside the hook → refused, not 'NOT checked'
+  ✓ pre-push               …the same push with every piece back → pushed
+  ✓ pre-push               private_fork: true, gh reports the destination PUBLIC → refused at the push itself
+  ✓ pre-push               …reported private → allowed
+  ✓ pre-push               a push to a second remote with none of origin's history → swept in full: a leak origin already holds is refused there
+  ✓ pre-push               the first push of a root commit holding a leak → refused
+  ✓ pre-push               …the root commit amended clean → pushed
+  ✓ pre-push               a linked worktree without the gitignored .leak-patterns → swept with the main work tree's, refused
+  ✓ pre-push               public scope: a commit message holding a pattern → refused
+  ✓ pre-push               a BRANCH push after the tracking ref was moved onto the leak → still swept from the remote's real main, refused
+  ✓ pre-push               run from another hook (from scripts/git-hooks/), it finds the repo's scope guard → a clean push lands
+── lane 2 at the git push
+  ✓ pre-push               its LANE2 regex is lane2-guard.sh's, character for character
+  ✓ pre-push               one call, add -A && commit && push origin main, carrying screen_ledger → refused at the push (terminal override, no comment); remote untouched
+  ✓ pre-push               the same call carrying only signals → pushed (Lane 1)
+  ✓ pre-push               a decision file renamed away (git mv), pushed from a terminal → refused at the push (Lane 2)
+  ✓ pre-push               a branch push carrying screen_ledger → pushed; main untouched (Lane 2's own route)
+  ✓ lane2-guard.sh         git -C <dir> push origin main, carrying screen_ledger → BLOCKED before the call
+  ✓ pre-push               …and with no Claude hook in the way (a terminal), refused at the push
+  ✓ pre-push               '# lane2-ok' alone → refused at the push (git never sees it)
+  ✓ lane2-guard.sh         LANE2_OK=1 without '# lane2-ok' → BLOCKED
+  ✓ lane2-guard.sh         export LANE2_OK=1 → BLOCKED (a run never sets it)
+  ✓ lane2-guard.sh         reading LANE2_OK, not setting it → allowed
+  ✓ lane2-guard.sh         LANE2_OK in the session's environment → any push BLOCKED
+  ✓ lane2-guard.sh         …unless the command unsets it first
+  ✓ lane2-guard.sh         gh pr merge → BLOCKED (no pre-push hook runs on GitHub)
+  ✓ lane2-guard.sh         gh pr merge … # lane2-ok (a human, the operator present) → allowed
+  ✓ lane2-guard.sh         core.hooksPath, which skips the git hook → BLOCKED
+  ✓ pre-push               LANE2_OK=1 git push origin main # lane2-ok → pushed (the human override)
+── GitHub Actions (the triggers, then each run block under bash -e with a stub gh)
+  ✓ routine-scope-guard.yml runs on every push to main, with issues: write
+  ✓ brief-notify.yml       runs on every push to main, with issues: write
+  ✓ brief-notify.yml       watches DIGEST/20*.md — the briefs, not DIGEST/README.md
+  ✓ routine-scope-guard.yml runs scripts/routine_scope_guard.py and ends in exit 1
+  ✓ routine-scope-guard.yml a clean routine commit → exit 0, no issue
+  ✓ routine-scope-guard.yml a violation → its issue (@op; the restore says git add; terminal override), then exit 1
+  ✓ brief-notify.yml       a brief with no '# ' heading → its issue still opens, titled by its date
+  ✓ brief-notify.yml       a brief with its heading → that heading is the title, @op mentioned
+── validate-patch (LEDGER/last_run.md)
+  ✓ validate-patch.sh      minimal valid patch
+  ✓ validate-patch.sh      missing keys + signals block rejected
+  ✓ validate-patch.sh      retained prior patch rejected
+── leak-guard (public repo)
+  ✓ leak-guard.sh          no .leak-patterns → fails CLOSED
+  ✓ leak-guard.sh          clean tree allowed
+  ✓ leak-guard.sh          matching pattern blocked
+  ✓ leak-guard.sh          real payload: commit -m "…" && push → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: the push on a second line → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: git -C <dir> push → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: (git push …) in a subshell → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: not a push → not swept
+  ✓ leak-guard.sh          real payload: a -c value mixing quoted and bare text → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: a commit message quoting the push → swept (fails closed)
+  ✓ leak-guard.sh          real payload: a message with no git command in it → not swept
+  ✓ leak-sweep.sh          a pattern in a .py and in an extensionless file → both hit
+  ✓ leak-sweep.sh          private fork: a brief, DIGEST/2099-01-01.md, holding the pattern → CLEAN
+  ✓ leak-sweep.sh          private fork: DIGEST/README.md holding it → hit
+  ✓ leak-sweep.sh          a name inside an underscored word (jane_doe_notes) → hit
+  ✓ leak-sweep.sh          a [names] line grep cannot compile → exit 3 (refused), not CLEAN
+  ✓ leak-sweep.sh          an [exempt] line grep cannot compile → exit 3, not CLEAN
+  ✓ leak-sweep.sh          an [exempt] pattern part matching the empty string (every line) → exit 4
+  ✓ leak-sweep.sh          an [exempt] file part matching the empty string (every file) → exit 4
+  ✓ leak-sweep.sh          a narrow [exempt] line still exempts its own hit → CLEAN
+  ✓ leak-sweep.sh          [names] josé matches JOSÉ (non-ASCII case folding under the C locale)
+  ✓ leak-sweep.sh          no [tickers] or [names] lines → cannot sweep (exit 3), never CLEAN
+  ✓ leak-sweep.sh          a binary file → refused (exit 5)
+  ✓ leak-sweep.sh          the same file named by binary::<path-regex> → CLEAN
+  ✓ leak-sweep.sh          a Latin-1 file, the caller's locale UTF-8 → read, hit
+  ✓ leak-sweep.sh          a file grep calls binary (a NUL) → named and refused beside the hit, never silent
+  ✓ leak-sweep.sh          private fork: LEDGER/CLAUDE.md, LEDGER/*.template.md (shipped) → hit; LEDGER/theses.md (data) → skipped
+  ✓ leak-sweep.sh          a nested .leak-patterns, and a file named OPERATOR.md:1:x.md → swept
+  ✓ leak-sweep.sh          a file grep cannot read → exit 3 (refused), not CLEAN
+  ⚠ no .leak-patterns on this checkout — every push will be blocked until /onboard group J
+  ✓ leak-guard.sh          its git matcher is lane2-guard.sh's, line for line
+── orphan-branch-check (live remote)
+  ✓ orphan-branch-check.sh no orphan branches right now
+  ✓ orphan-branch-check.sh gh unavailable → skipped, not accused
+── session-start
+  │ ── evidence-desk: NOT SET UP — run /onboard (INPUTS/portfolio.md or INPUTS/standard.md missing) ──
+  ✓ session-start.sh       this clone's git pre-push hook is installed and current
+── routines ↔ runners ↔ notifier ↔ scope
+  ✓ routines.example.json  parses and lists routines (W X D M Q B)
+  ✓ routine_W.md           runner exists for W, listed in routines.example.json
+  ✓ routine_X.md           runner exists for X, listed in routines.example.json
+  ✓ routine_D.md           runner exists for D, listed in routines.example.json
+  ✓ routine_M.md           runner exists for M, listed in routines.example.json
+  ✓ routine_Q.md           runner exists for Q, listed in routines.example.json
+  ✓ routine_B.md           runner exists for B, listed in routines.example.json
+  ✓ brief-notify.yml       B is listed: its notifier is here
+  ✓ routine_W.md           its 11 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_X.md           its 6 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_D.md           its 5 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_M.md           its 8 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_Q.md           its 7 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_B.md           its 5 written paths are inside routine_scope_guard.py's scope
+  ✓ OPERATOR (Open)        fires on the legacy item 'send Q<a>..Q<n> to <who>'
+  ✓ OPERATOR (Open)        fires on 'ask the issuing body whether …'
+  ✓ OPERATOR (Open)        quiet on a fact task, a struck item and § Desk tasks
+── git matcher regression table (scripts/matcher-cases.tsv)
+  ✓ matcher-cases.tsv      204 cases, 0 wrong
+  ✓ matcher-cases.tsv      every git/gh line in a runner's fenced recipe is an allowed row (A00/B0), word for word
+── scripts (offline)
+  ✓ traced_share.py        --selftest: selftest: 18/18
+  ✓ sec_balance_sheet_screen.py --selftest: selftest: 61/61
+  ✓ verify_citations.py    --selftest: selftest: 11/11
+  ✓ verify_citations.py    a spliced quote does not verify, nor half-real … half-invented; an exact one with a marked omission does
+
+RESULT: 239 passed, 0 failed

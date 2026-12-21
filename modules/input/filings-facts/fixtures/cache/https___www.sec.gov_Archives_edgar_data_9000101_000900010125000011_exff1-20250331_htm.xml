@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:us-gaap="http://fasb.org/us-gaap/2025" xmlns:dei="http://xbrl.sec.gov/dei/2025" xmlns:srt="http://fasb.org/srt/2025" xmlns:exff1="http://exff1.example/20260331">
+<xbrli:context id="q"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0009000101</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="qs"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0009000101</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">exff1:SegAlphaMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="qso"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0009000101</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">exff1:SegAlphaMember</xbrldi:explicitMember><xbrldi:explicitMember dimension="srt:ConsolidationItemsAxis">us-gaap:OperatingSegmentsMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="qsp"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0009000101</xbrli:identifier><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">exff1:SegAlphaMember</xbrldi:explicitMember><xbrldi:explicitMember dimension="srt:ProductOrServiceAxis">exff1:PipeMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-03-31</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="bs"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0009000101</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:instant>2025-03-31</xbrli:instant></xbrli:period></xbrli:context>
+<us-gaap:Revenues contextRef="q" unitRef="usd" decimals="-3">105000000</us-gaap:Revenues>
+<us-gaap:GrossProfit contextRef="qs" unitRef="usd" decimals="-3">16400000</us-gaap:GrossProfit>
+<us-gaap:Revenues contextRef="qso" unitRef="usd" decimals="-3">100000000</us-gaap:Revenues>
+<us-gaap:Revenues contextRef="qsp" unitRef="usd" decimals="-3">60000000</us-gaap:Revenues>
+<us-gaap:Assets contextRef="bs" unitRef="usd" decimals="-3">900000000</us-gaap:Assets>
+<dei:DocumentType contextRef="q" unitRef="usd" decimals="-3">10-Q</dei:DocumentType>
+<us-gaap:Revenues unitRef="usd" decimals="-3">1</us-gaap:Revenues>
+</xbrli:xbrl>

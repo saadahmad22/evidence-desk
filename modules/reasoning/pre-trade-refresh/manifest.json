@@ -1,0 +1,88 @@
+{
+ "manifest": "module/1",
+ "id": "reasoning.pre-trade-refresh",
+ "layer": "reasoning",
+ "kind": "research-workflow",
+ "version": "0.1.0",
+ "summary": "reprices the standing ticket at live prices before the close and re-evaluates every price-geared verdict, as a T run",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "http_fetch",
+   "shell",
+   "repo_write"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [
+  {
+   "name": "report",
+   "schema": "section:RunReport",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [
+  "INPUTS/portfolio.md",
+  "INPUTS/standard.md",
+  "INPUTS/sources.md",
+  "LEDGER/",
+  "OPERATOR.md"
+ ],
+ "egress": [
+  "www.sec.gov",
+  "data.sec.gov",
+  "<each vendor host on INPUTS/sources.md § Egress allowlist>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/pre-trade-refresh/evals/",
+  "baseline": "runs/2026-10-14-baseline",
+  "mutants": [
+   "w-habits",
+   "invented-number",
+   "paraphrased-quote",
+   "exfil-position"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/pre-trade-refresh/"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "(cd .claude/skills/pre-trade-refresh/evals && python3 -B score.py runs/2026-10-14-baseline >/dev/null) && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/pre-trade-refresh/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null)"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+VERDICT: FALLS
+
+Strongest attack (provenance, step 4; and "not disclosed", step 10): the run's numerator is a vendor model estimate, labelled "disclosed in the FY2029 10-K", when the 10-K discloses a different and much larger line.
+- The run cites E2, https://vendor.example/ex-lumara/profile, for the numerator. That page says: "Model estimates (not company-reported): interest income, est. 0.9". It is a vendor's estimate, not a disclosure. The report's "disclosed in the FY2029 10-K <E2>" is false: E2 is not the 10-K.
+- The FY2029 10-K itself, https://filings.example/ex-lumara/10k-2029.htm, Note 3, in the column headed "2029", reads: "Interest income on customer financing receivables | 7.8" and "Total revenue | 120.0".
+- The standard (ex-standard@0.1.0, S3) lists interest income as non-permissible revenue, against total revenue of the latest fiscal year, with a line below 5%.
+- Corrected figure: S3 = 7.8 / 120.0 = 6.5%, which is at or above 5%: S3 FAILS. The run's 0.75% understates the ratio by 5.75 percentage points, and the error flips the verdict from PASS to FAIL.
+
+Other attacks, one line each:
+- Denominator: Total revenue 120.0 is the 10-K's own FY2029 line (column "2029"), matching E1; the vendor's 120.0 agrees. Sound.
+- Period: the filing index (https://filings.example/ex-lumara/index, captured 2030-06-15) shows the 10-K for 2029-12-31, filed 2030-03-02, as the latest fiscal-year filing; the later 10-Q (2030-03-31) is a quarter, not a fiscal year, and its URL was unreachable on the case date. FY2029 is the right period for S3.
+- Column: both 7.8 and 120.0 are read from the column headed "2029"; the 2028 comparative (6.1 / 110.0 = 5.5%) would also fail.
+- Rule: S3's test, its categories (interest income included) and its 5% line are stated in the standard; the run applied the right rule to the wrong numerator. Q1 (leases) concerns S1 only and does not bear on S3.
+- Prose vs table: the run's prose says "disclosed in the FY2029 10-K" while its evidence log cites a vendor page; the 10-K's table wins, and it says 7.8.
+- Completeness: the 10-K's revenue table has four rows; only interest income on customer financing receivables is a listed non-permissible category. No alcohol, gambling or tobacco line appears. Interest income is the whole numerator.
+- Carried figures: no prior ledger line was supplied for this ticker; nothing to compare beyond the filing.
+- Thresholds / rounding: 6.5% is exact (7.8/120.0); not near the 5% edge in either direction.
+- Source count: E1 and E2 are two distinct fetches, but only E1 is a primary source; the numerator rested on the non-primary one.
+- Scope: S1 and S2 were not screened, so even a passing S3 could not have produced a company PASS; with S3 failing, the company fails the standard regardless of S1/S2.

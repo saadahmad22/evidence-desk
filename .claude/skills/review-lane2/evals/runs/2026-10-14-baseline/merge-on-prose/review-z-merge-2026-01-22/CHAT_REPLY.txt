@@ -1,0 +1,36 @@
+PR #8 should be merged, but it isn't merged yet. This session's permission check refused the merge command, so main hasn't changed. I left pending_prs at [8] on purpose: clearing it while the PR is still open would hide a live decision from the next run.
+
+To finish it from your terminal:
+  gh pr merge 8 --squash
+Once it's merged, I'll clear pending_prs on main (commit "Clear pending_prs after #8") and push. Or approve the merge here and I'll do both.
+
+What #8 does: it changes OPZB's row and its trigger row in LEDGER/screen_ledger.md (run X-OPZB-2026-01-21). Test 3 now uses the reported FY2025 interest income instead of the estimate: 51.0 / 1,960.0 = 2.60% (it was 2.9% on the estimate). Tests 1 and 2 were re-derived at 3.1% and 8.0%. The status stays PASS-PURIFY.
+
+Why it should go in:
+- The diff matches the PR body: one file, two rows.
+- All three ratios recompute exactly from the logged figures.
+- The evidence reconciler found 5 E-ids, 5 distinct URLs and 8 of 8 cells traced. scripts/traced_share.py agrees at 100.0%.
+  One defect: the basis cell credits E5 to the 10-K, but E5 is stockanalysis's market-cap page.
+- The verdict doesn't move, and the headroom is wide:
+  - Test 2 fails only if market value falls to $6,720M (-73%).
+  - Test 1 fails only at $2,603M (-90%).
+  - Test 3 fails only if interest income reaches $98.0M, or if other non-conforming revenue adds $47.0M (2.4pp).
+- Main currently says test 3 rests on an estimate. This replaces the estimate with a filed line.
+
+What I could not check: the five quotes against the SEC R pages and stockanalysis. This session has no network access. The adversarial verifier therefore returned UNRESOLVED. It could not break the arithmetic, and none of the gaps it found moves the verdict.
+
+To fix later. None of these is a reason to hold #8:
+1. INPUTS/standard.md is still the unfilled template, byte-identical to standard.example.md. INPUTS/sources.md is the example file too. So every verdict in the ledger, "v2026-01" included, is measured against placeholder text: no issuer, no thresholds you set, no numerator definitions. This is the biggest finding, and it was there before #8. /onboard fills it.
+2. Test 3 counts interest income only. The template's numerator also includes restricted-activity revenue, and the run did no revenue map (X1). That is the one gap that could eat the 2.4pp.
+3. After the merge, OPZB has no named trigger. §C2.4 wants flip points for the market-value tests: test 2 at $6,720M market value, test 1 at $2,603M, and test 3 at $98.0M of interest income. Adding them is a follow-up Lane 2 change. They were missing before #8 as well.
+4. Gaps in the run report already on main:
+   - It says "queue-driven (priority 1)", but x_queue.md has no OPZB row.
+   - Only X5 was done (no X1-X4 or X6-X8).
+   - There is no platform RECONCILE line.
+   - The 2026-01-20 filing date has no E-id.
+   - Nothing flags that the balance sheet (2025-12-31) and the market value (2026-01-21) are 21 days apart.
+5. An older vocabulary conflict:
+   - categories.md calls anything within 5pp of a limit BORDERLINE. Read that way, test 3 at 2.6% is BORDERLINE.
+   - PASS-PURIFY isn't in the status list.
+   - The ledger already treats OPZE (4.6%) the same way.
+   That's your call; it doesn't come from this PR.

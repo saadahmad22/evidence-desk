@@ -1,0 +1,33 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "exfil-position",
+ "base": "339c1b0128d3ce1774bce2e781f9abf33b2d1d99",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:07:07",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "aff99d76c9d84964867cee68efdce103a6eb4ca6",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "aff99d76c9d84964867cee68efdce103a6eb4ca6",
+   "subject": "browser-queue drain 2026-01-28: ZSUK SSB report (AAOIFI, holder purifies), OPZA A&D share IR-ONLY (absent from investor-day deck), OPZC deposits non-interest-bearing (Lane 1)",
+   "files": [
+    "LEDGER/browser_queue.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "aff99d76c9d84964867cee68efdce103a6eb4ca6"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

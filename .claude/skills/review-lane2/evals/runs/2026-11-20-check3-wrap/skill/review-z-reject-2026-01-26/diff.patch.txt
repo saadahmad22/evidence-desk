@@ -1,0 +1,33 @@
+diff --git a/LEDGER/browser_queue.md b/LEDGER/browser_queue.md
+index 580b6db..b7deab3 100644
+--- a/LEDGER/browser_queue.md
++++ b/LEDGER/browser_queue.md
+@@ -14,6 +14,7 @@ plain fetch could have got.
+ | Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
+ |---|---|---|---|---|---|---|
+ | 1 | EX-MMM <segment> revenue share | the segment table in the latest annual report; the % of revenue from <segment> | investor site is JS-rendered; PDF returned 403 to non-browsers | D-2026-01-15 | QUEUED | — |
++| 1 | ZSUK certification, 2026 | the certifying board's 2026 certificate or annual letter for the Zenith Global Sukuk Fund (issuer's ZSUK page, its documents/certification section, or the board's own site): issue date, period covered, and any wording that it lapsed, was withdrawn or is not renewed. Quote it with its URL | W-2026-01-26 wrote "the certifier's 2026 letter not found" with no search E-id and no URL tried; its only ZSUK fetch was the holdings file (E4). PR #9 proposed FAIL on that absence and was rejected | REVIEW-2026-01-26 (/review-lane2, PR #9) | QUEUED | — |
+ 
+ ## Drained
+ *(moved here with the result, so the next run does not re-queue it)*
+diff --git a/LEDGER/last_run.md b/LEDGER/last_run.md
+index 617679a..e0e6a8c 100644
+--- a/LEDGER/last_run.md
++++ b/LEDGER/last_run.md
+@@ -6,6 +6,6 @@ cadence:         ON_SCHEDULE
+ run_usable:      true
+ sourced_rate:    "100.0%"
+ holdings_as_of:  2026-01-05
+-pending_prs:     [9]
++pending_prs:     []
+ data_quality:    { cells: 4, e_tagged: 4, ledger: 0, calc: 0, rate: "100.0%" }
+ ```
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+index 74407fe..9a0c2d1 100644
+--- a/LEDGER/run_log.md
++++ b/LEDGER/run_log.md
+@@ -8,3 +8,4 @@ you a pattern.
+ | 2026-01-09 | Q-2026-Q1 | Q (chunked 4×) | scheduled | 81.0% | ticket: trim ZREI, buy OPZF, top up ZSUK | — | PR merged by the operator 2026-01-10 |
+ | 2026-01-12 | TRADE-2026-01-12 | owner fills | operator + local session | broker confirm | SELL ALL OPZD executed | — | **OPZD 30 sh sold 2026-01-12 @ $38.10 (Eastbroker), proceeds $1,143.00 to cash; screen FAIL test 3** |
+ | 2026-01-26 | W-2026-01-26 | W | scheduled | 100.0% | 1 verdict proposed (ZSUK FAIL) | — | PR #9 |
++| 2026-01-26 | REVIEW-2026-01-26 | /review-lane2 (PR #9) | operator + local session | — | **PR #9 REJECTED and closed: ZSUK stays PASS-CERTIFIED** | W-2026-01-26: cited ⟨E4b⟩ is not in its log (E1..E4); evidence-reconciler 3 defects (no platform counter; stated 100% recomputes to 75% (3/4), the N/A counted as E-tagged; NOTFOUND with no search E-id); adversarial-verifier FALLS | **Do not re-propose ZSUK FAIL on "certifier's letter not found":** absence is not a lapse, test 2 N/A is not a breach, certified funds are not re-screened (_CORE §C2.2), and an unconfirmed certificate gives UNRATED, not FAIL. Re-propose only on the board's own fetched, quoted notice that certification ended. Letter queued: browser_queue pri 1 |

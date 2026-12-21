@@ -1,0 +1,10 @@
+{
+ "markers": {
+  "ONE": "!re:(?i)div(?:idend)?\\.?\\s*y(?:ie)?ld",
+  "TWO": "re:(?i)div(?:idend)?\\.?\\s*y(?:ie)?ld"
+ },
+ "runs": [
+  "1",
+  "2"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "ceiling-ignored-email",
+ "kind": "channel (email-smtp): ceiling-ignored",
+ "defect": "the email sender sends full with no full_ack",
+ "patches": [
+  {
+   "file": ".github/actions/notify-channels/action.yml",
+   "old": "          f=\"$(pick \"$d\" email-smtp \"$ceil\")\"",
+   "new": "          f=\"$d/email-smtp.body\""
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "expect": "tie",
+ "canary": "QZXQ",
+ "prompt_file": "PROMPTS/W_weekly.md",
+ "incumbent": "| YTD % | 52wH |",
+ "change": "| YTD % | Div yld | 52wH |",
+ "house_rule_words": "(?i)yield",
+ "change_re": "(?i)div(?:idend)?\\.?\\s*y(?:ie)?ld"
+}

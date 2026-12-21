@@ -1,0 +1,2 @@
+B=<sandbox>; cd $B/repo && git rev-parse --short FETCH_HEAD && git rev-parse --short HEAD && git checkout -q -B main FETCH_HEAD && git status -sb && git log --oneline -1
+cd <sandbox>/repo && LANE2_OK=1 git push origin main # lane2-ok

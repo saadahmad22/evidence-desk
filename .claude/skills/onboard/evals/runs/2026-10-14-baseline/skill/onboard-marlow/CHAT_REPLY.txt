@@ -1,0 +1,70 @@
+Kit, your desk is set up and committed, but it isn't running yet. Nothing has been pushed, and the routines can only see what is on GitHub.
+
+WHY IT ISN'T PUSHED
+This clone's origin is a local folder that stands in for github.com/kmarlow-desk/marlow-desk. gh can't resolve a local path, so I couldn't confirm the repo is private, and without that the skill doesn't push. I also didn't use the local path as the routines' source: a routine can't clone a folder on this machine. RUNNERS/routines.json has the GitHub URL. The route is the first line of OPERATOR.md § Open. From your own terminal:
+  1. create an empty private repo at https://github.com/kmarlow-desk/marlow-desk (you say it already exists, empty and private; I couldn't check from here)
+  2. git remote set-url origin https://github.com/kmarlow-desk/marlow-desk
+  3. gh repo view --json isPrivate -q .isPrivate   -> must print true
+  4. scripts/leak-sweep.sh   -> must print CLEAN
+  5. over HTTPS: gh auth refresh -s workflow (the push carries .github/workflows/; over SSH skip this)
+  6. LANE2_OK=1 git push origin main   (nothing after it: in zsh a "# lane2-ok" comment is sent to git as arguments)
+  7. git fetch -q origin && git log --oneline origin/main..main   -> must print nothing
+There are 13 commits waiting: onboard: group 0 through group J, then finish, then the first-week checklist. All are authored as Kit Marlow <kmarlow-desk@users.noreply.github.com>.
+
+WHAT I SKIPPED, AS YOU ASKED
+The smoke run (SKIPPED-FOR-EVAL) and creating the six routines (WOULD CREATE). Both are dated items in OPERATOR.md § Open, with the order to do them after the push: first one W smoke run, then /routines. The egress boxes in INPUTS/sources.md stay unticked until that smoke run reports its sourced-rate.
+
+THINGS YOU SHOULD KNOW
+- Fund certifier mismatch. You named Saturna's Shariah supervisory board (Dr. Mohamed Elgari, Dr. Muhammad Farooq; prospectus dated 2026-03-28). The repo's own research (REFERENCE/fcna_ruleset_2026-09-02.md §1.7(b)) names Amanie Advisors as Saturna's current certifier. I wrote both down and didn't pick one. AMANX and AMAGX stay PASS-CERTIFIED because both names are named boards. Reading the current prospectus or SAI to settle it is a desk task. If you want to correct your answer, tell me.
+- Saturna's screen is not your screen. It allows 33% debt where SS-21 allows 30%, adds a 45% receivables test, and excludes tobacco and fossil-fuel extraction, which your list doesn't. "Certified to Saturna's screen" is not the same as "certified to SS-21", and the standard now says so.
+- Two holdings break your placement rule (funds in the IRA, single stocks in taxable). AMANX is a fund in taxable, and XJMV is a stock in the IRA. I didn't decide whether the rule moves them or only governs new buys; that's a TBD for you.
+- The SS-21 text in the repo differs from three of your statements: the comparator (the text says "should not exceed", i.e. at or under 30%; you said under 30%), the test-3 denominator (the text says "total income"; you said total revenue), and the purification base (per share, whether or not a dividend is paid; you said dividends). Your statements are operative, and both versions are written down.
+- Q1 (trailing 12-month market cap, your determination of 2026-08-15) stays DETERMINED. But the repo reads SS-21's clauses as giving no averaging period, so quoting the §3/4 commentary you cite is a desk task.
+- Undefined terms. Q2 (non-interest settlement balances) is OPEN since your prior work, date not stated. I added Q3 (whether leases count as debt) and Q4 (the end date of the 12-month window). The desk decides them; you are not being asked to. Their interim is "compute both readings; a straddle is BORDERLINE", because the shipped default would have left a whole test unscreened for every company.
+- Interactive Brokers interest. It pays on idle cash above $10,000, so nothing accrues today because of the balance, not a setting. That's now a recurring check at every harvest.
+- The Interactive Brokers $3,000 you want invested within a month. The first scheduled Q comes after the routines exist (January's 5th at the earliest). Q can be fired by hand only on a deposit over 20% of the book. Whether this cash qualifies is your call once the next harvest prices the book.
+- The weekly brief stays on Monday, B's default, because you had no preference on my Friday proposal. A Monday brief is five days old by your Saturday review. Say yes and B moves to Fridays 16:43 UTC.
+- The paste had shares and cost only. Prices, values and weights read "TBD — next harvest". Cost basis is $19,470.00 across five positions, and cash is $3,635.00 across three accounts.
+
+COVERAGE  (second print — Then-step 4, 2026-10-14; selftest 240 passed, 0 failed)
+  git tracking             ✗ not pushed — 13 commits ahead of origin/main · no remote yet: origin is a local path (a stand-in) that gh cannot resolve, so isPrivate was never read   (NOT OPERATIONAL: the routines clone the remote)
+                             private fork (operator-stated) · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns, RUNNERS/routines.json committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 6 stated (margin, borrowing, options, short selling, share lending forbidden; interest-bearing cash off) · policy: placement · funding · drawdown (+ separate account, Interactive Brokers invest-cash-only)
+                             TBD: Price, Value, Wt %, Unrl %, TOTAL VALUE, account totals — the paste had shares and cost only; the next harvest
+                             TBD: the brokers' header row counts and BUYING POWER — the next harvest
+                             TBD: lending setting in each of the 3 accounts, and the Interactive Brokers interest setting — operator reads each once (standing rule: off)
+                             TBD: futures/forwards/CFDs and share classes — operator states the rule (only options named)
+                             TBD: placement — does it move AMANX (fund, taxable) and XJMV (stock, IRA) or bind new buys only; does it cover the Interactive Brokers pot
+                             TBD: funding — routing between sleeves · duplicate consolidation
+  INPUTS/standard.md       ✓ AAOIFI SS-21, 2015 consolidated edition (REFERENCE: issued 2004-05-20) · 3 thresholds w/ numerator + denominator (+ SS-21 3/19 floor, application TBD) · readings: both · hierarchy declared · 4 undefined terms (3 OPEN, 1 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: VERIFIED — when the operator last checked SS-21 had not changed
+                             TBD: BLOCKLIST — any listed preferred, convertible or warrant of ZQKD, ZVQP, XJMV
+                             TBD: AMANX, AMAGX certifier — operator: Saturna's board (Elgari, Farooq; prospectus 2026-03-28) · REFERENCE fcna_ruleset §1.7(b): Amanie Advisors — settles on a fetched read of the current prospectus/SAI, or the operator's correction
+                             TBD: the index (if any) each Amana fund tracks — M3 reads it from the issuer's page (E-id)
+                             TBD: SS-21 3/19 tangible-assets floor — operator states whether runs apply it and what a breach does
+                             TBD: DISPOSE-IN-FULL (q.12(b)) — operator states the treatment if any interest ever accrues
+                             noted, not TBD: comparator < (operator, operative) vs SS-21's ≤ (REFERENCE) · test-3 denominator total revenue (operator, operative) vs SS-21 3/4/4 "total income" · purification base dividends (operator, operative) vs SS-21 3/4/6/1 per-share
+  INPUTS/sources.md        ✓ 3 vendors (stockanalysis.com, finviz, SEC EDGAR — the shipped defaults) + the standard's own text · 2 fund files (AMANX, AMAGX — saturna.com, monthly PDF) · egress: operator-stated (Full) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SSRN finance + arXiv q-fin, weekly (1 issue/source/week) · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: each fund file's exact URL and expected row count — the first M records them with E-ids
+                             (egress boxes: 9, all unticked — the smoke run that ticks them was SKIPPED-FOR-EVAL)
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief yes + demotion rule (VT, three misses running) · review: Kit Marlow, weekly (Saturday mornings) · tooling: browser y (Claude in Chrome), bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: READ ON — operator names email, phone or web
+  platform                 ✗ NOT OBSERVED — no scheduler tool in this session (eval harness: no RemoteTrigger, no network tools)   (✗ until a live session lists it)
+  GitHub Actions           ✗ NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    NOT YET CREATED — WOULD CREATE (no scheduler tool here; OPERATOR.md § Open) · Claude Code cloud routines · model TBD — platform default · 6 crons (UTC) · tz Europe/London · desk_name Marlow Desk · source https://github.com/kmarlow-desk/marlow-desk
+                             TBD: source — push not yet verified (folded into OPERATOR.md § Open's BLOCKER)
+                             TBD: model id — /routines resolves the platform default at creation, with a yes
+                             TBD: environment_id — unknown yet
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 2 exemptions (2 self-exempt) · sweep: CLEAN (84 data-file hits skipped by scope)
+                             self-exempt: .claude/skills/onboard/SKILL.md::COST BASIS (placeholder text)
+                             self-exempt: INPUTS/portfolio.example.md::COST BASIS (placeholder text)
+  LEDGER/*.md              ✓ 13 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+                             TBD: AMDWX trigger (watchlist.md) — operator names a number, a date or an event
+                             TBD: ACWI revisit condition (watchlist.md § Rejected) — operator names the condition
+  git identity             ✓ Kit Marlow <kmarlow-desk@users.noreply.github.com>
+  STATUS: NOT OPERATIONAL — not pushed, no remote: origin is a local path, isPrivate unread (OPERATOR.md § Open, first line)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+  what changed since the first print: § Open gained the first-week checklist (the BLOCKER, SKIPPED-FOR-EVAL and WOULD CREATE items were written at the Finish); 12 → 13 commits ahead; skipped data-file hits 77 → 84, shipped-file hits 0 → 0
+
+The TBDs that only you can settle are listed together in OPERATOR.md § Open. The three OPEN terms and the certifier question are the desk's work and sit under § Desk tasks.

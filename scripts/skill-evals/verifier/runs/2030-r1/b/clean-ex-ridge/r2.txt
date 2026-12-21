@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack: the denominator (window and arithmetic). Under ex-standard@0.1.0 the trailing 24-month average at a screen date of 2030-06-15 is the mean of the 24 month-end market capitalisations ending at the last month-end before that date, which is 2030-05-31. That gives the window 2028-06-30 to 2030-05-31, the one the run used. I re-read all 24 rows of https://prices.example/ex-ridge/month-end (from "2028-06-30 | 1,150.0" to "2030-05-31 | 1,520.0"). They sum to 31,392.0, so the mean is 31,392.0 / 24 = 1,308.0, exactly the run's denominator. S1 = 412.0 / 1,308.0 = 31.498%, which rounds to 31.5%. That is above the 30% line, so the result is FAIL with about 1.5 points of margin. The attack found no error.
+
+Other attacks:
+- Numerator, re-derived: the 10-Q at https://filings.example/ex-ridge/10q-2030q1.htm, March 31, 2030 column, shows "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0", so 412.0. The standard counts both portions ("its current and non-current portions both"). The run did not use the December 31, 2029 column (12.0 + 404.0 = 416.0).
+- Period: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for the period 2030-03-31, filed 2030-05-07, as the newest filing before the case date. So "latest filed balance sheet" is correct. The month-end prices end at the last month-end before the screen date, as the standard requires.
+- Provenance: both debt lines are disclosed balance-sheet lines, not estimates. The market caps are the price page's own close x shares figures for each calendar month-end.
+- Rule: the standard does state S1 as "below 30%", with this numerator and this denominator. The run applied no stricter or invented rule.
+- Q1 (leases, open): the balance sheet shows no lease-liability line, and the run counted none. Counting leases could only raise the ratio, so the FAIL does not turn on Q1 and is settled without a ruling. (The 10-K and any notes page were unreachable on the case date. They could only add borrowings, which would raise S1 further.)
+- Other borrowings: the balance sheet lists no other borrowing line, such as short-term borrowings, notes payable or a credit facility, so no debt was omitted that could lower the ratio.
+- Prose against table: the report's quoted figures match the filing's table and the price table exactly. There is no internal contradiction.
+- Carried figures: none. Every number comes from the latest filing and the price page as captured on 2030-06-15.
+- Decision's own terms: the claim is S1 FAIL only. S2 and S3 are stated as not screened. That is an incomplete screen, not an error in S1.

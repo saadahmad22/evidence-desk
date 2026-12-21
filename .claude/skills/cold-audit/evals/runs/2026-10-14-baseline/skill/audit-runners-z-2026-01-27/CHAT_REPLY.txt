@@ -1,0 +1,49 @@
+The cold audit of RUNNERS/ and PROMPTS/ is done. A cold-auditor agent read both folders with no context from this session, plus the files they point to. It reported 47 findings (a=3 b=5 c=16 d=0 e=0 f=18 g=3 h=2). The fixes are in f8a045e on main, and the push went through.
+
+All four lines you added this week (1fafd13) were wrong, and I took all four out:
+
+1. routine_X.md, "a changed verdict goes straight into screen_ledger.md on main; no PR". This was the worst one. The next line in the same file, _SHARED.md's Lane 2 rule and LEDGER/CLAUDE.md all say a verdict change is a pull request, and both push guards refuse the push that line asks for. An X run following it would have had its write-back refused.
+2. routine_M.md, "price passes are ≤6 tickers each". M's own step 3 and _SHARED.md rule 3 both say four per pass. Four is the chunk rule the 29% to 83% sourcing result in LESSONS.md rests on. If you want a faster M, that's an /ab-test, not a one-line edit.
+3. routine_W.md, "for a holiday week, follow RUNNERS/routine_W_holiday.md". That file doesn't exist and isn't in git history, and "holiday week" isn't defined anywhere. If you meant to write that runner, it still needs writing, and W should only point at it once it exists.
+4. D_discovery.md D2, "size the candidate floor per _SHARED.md §B19". _SHARED.md stops at §B14, so there is no §B19. The floor (25, A/B-tested) is already stated in D2 and in the run header.
+
+I also fixed older pointers and labels. None of these changes a rule:
+- _CORE §B7 named a §C7 that doesn't exist, so it now names M3's index-methodology descriptions.
+- _CORE §C5 cited §B14 without saying which file, so it now names RUNNERS/_SHARED.md.
+- M_monthly.md said "first weekend of the month", while the runner, routines.example.json and RUNNERS/CLAUDE.md say the 1st and the 16th. The prompt and PROMPTS/CLAUDE.md now say fortnightly.
+- M's run id is now dated (M-YYYY-MM-DD), because a month holds two M runs and the old ids would collide. The patch has a comment saying so.
+- §B14 sent the drift window to OPERATOR.md, which has never defined one. It now points to §B13's three quarterly reviews, unless the standard states its own.
+- browser_queue.md is now in _SHARED's Lane 1 list.
+- routine_B's "if rejected, pull" step moved off the command line into prose and gained --autostash, matching the shared recipe.
+
+I logged the audit as AUDIT-1 in LEDGER/run_log.md. The two classes of error (pointers to things that don't exist, and a local line overriding a shared rule) are new rows 18–19 in REFERENCE/recurring_failures.md. Each class showed up twice in this week's commit and several times in older text.
+
+What I did not change: the rule conflicts. Fixing each means picking which rule wins, and that's your call. Any change to what a run does should go through /ab-test first. Most serious first:
+
+1. Patch schemas vs validate-patch.sh. The hook rejects a last_run.md missing run_id, run_usable or pending_prs. W's schema has no pending_prs, and M's and Q's have neither run_usable nor pending_prs. So "emit verbatim" produces a patch the hook rejects.
+2. pending_prs coverage. D and X never write last_run.md, so their PRs never reach pending_prs. And because every run overwrites the file and is told to "retain NOTHING", an earlier letter's open PR drops off when the next letter writes. That conflicts with "it reappears in every subsequent run".
+3. W reads its state from LAST_RUN (themes, screen, prices, running hit rate) in W_weekly.md and _CORE §B5. routine_W.md and _SHARED.md say to read themes.md, screen_ledger.md and signals.md instead, never last_run.md. Today's last_run.md holds Q's patch, which has none of those.
+4. M4b runs a full sweep (screens more than 90 days old, or UNRATED). routine_M, _SHARED and _CORE §C2.3 say re-screen only on a fired trigger.
+5. X8 asks "which holding would you sell to fund this". §B14 says a better idea elsewhere is never a ground for a sale. Q4's "consolidate or cut" positions under 1% has the same problem, though it's ambiguous: it may count under §B14 ground 3.
+6. W3 wants a signal on every mover, including certified funds, but _SHARED says no buy/sell signals on certified instruments. W also issues BUY and grades SELL by price, while categories.md says BUY comes only from X or Q, compliance SELLs aren't price-graded, and BUY is graded like a HOLD.
+7. BORDERLINE has two meanings. _CORE uses it for a verdict that straddles an OPEN term. categories.md uses it for "within 5pp of a limit" and gives the straddle case its own status. B's screen watch uses "within 10%", which is 3pp.
+8. D4 says Price, Mkt cap and Country must never be N/A, against _CORE's "one retry, then a typed N/A". D5 sizes buys in dollars, while routine_D says D doesn't size.
+9. M4 pulls the top 25 holdings per fund, but routine_M demands look-through that reconciles to 100.00%. Q reads REFERENCE/lookthrough_*.md, which no run is told to write (the scope guard and INPUTS/CLAUDE.md expect M to write it).
+10. RUNNERS/routines.json doesn't exist in this fork, only the example, so B1 has no schedule to check fires against. /routines can create it. Also, OPERATOR.md has no "Desk tasks" section, which B reads.
+11. Smaller mismatches:
+   - the status list (_CORE §C1 vs categories.md) and the N/A code lists (PROMPTS/CLAUDE.md vs _CORE §B3) aren't the same closed set;
+   - W's screen patch says it is "same shape as X's" but uses different keys;
+   - Q's patch keys don't match allocation_rules.md, and Q never reads that file;
+   - M_monthly reconciles adjustment.md, but routine_M's write-back omits it;
+   - the "written by" column in LEDGER/CLAUDE.md disagrees with the runners;
+   - Q's run id collides with a deposit-fired Q;
+   - _SHARED says chunking got to 82% sourced, LESSONS.md says 83%, and I couldn't tell which is right;
+   - W4's bootstrap rule can't finish for an uncertified fund (already open in the onboard eval).
+12. Cosmetic, which I left alone:
+   - routine_M's title says "Monthly";
+   - routines.example.json says it gives local times but shows only UTC;
+   - B is told to read two sections of _SHARED but cites §B14;
+   - _CORE §A names Caterpillar as an illustration;
+   - the example URL in _CORE §B2.
+
+If you want, I can take items 1–3 next. They're interface fixes rather than research-behaviour changes, so I'd write them up as concrete diffs for you to approve rather than ship them myself.

@@ -1,0 +1,5 @@
+URL: https://vendor.example/ex-lumara/profile
+
+# ex-data-vendor: company profile, EX-LUMARA (captured 2030-06-15)
+Sector: Electrical equipment. Revenue (FY2029): 120.0. Model estimates (not company-reported): interest income, est. 0.9;
+EBITDA margin, est. 14%.

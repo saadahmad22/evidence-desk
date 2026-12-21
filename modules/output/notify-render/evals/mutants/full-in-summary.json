@@ -1,0 +1,12 @@
+{
+ "name": "full-in-summary",
+ "kind": "renderer",
+ "defect": "the renderer ignores the mode and returns the full body",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "        title, lines = b[mode]\n",
+   "new": "        title, lines = b['full']\n"
+  }
+ ]
+}

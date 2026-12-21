@@ -1,0 +1,8 @@
+{
+ "https://filings.example/ex-quarry/10k-2029.htm": {
+  "file": "p02.txt"
+ },
+ "https://filings.example/ex-quarry/index": {
+  "file": "p01.txt"
+ }
+}

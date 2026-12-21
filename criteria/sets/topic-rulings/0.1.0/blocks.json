@@ -1,0 +1,625 @@
+{
+ "set": "topic-rulings@0.1.0",
+ "extends": "dic-screen@0.1.0",
+ "authority": "template",
+ "display": "topic-rulings",
+ "about": "the template's world-only rulings on what Darul Iftaa Chicago's texts leave open; layered on dic-screen@0.1.0 into one column, `dic-screen + topic-rulings`, each value reading \"topic-rulings (the template's ruling)\", never DIC's or the operator's (DESIGN.md §3.6, OQ 5b)",
+ "values": [
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B3 numerator_lines \"rev_impermissible_activity\" (which insect-ingredient revenue is impermissible activity, and when processing changes an input's ruling)",
+   "cites": [
+    "TR-C1",
+    "TR-C2",
+    "TR-C3",
+    "TR-C4",
+    "TR-C5",
+    "TR-C6",
+    "TR-C7",
+    "TR-C8",
+    "TR-C9",
+    "TR-C10",
+    "TR-C11"
+   ],
+   "decided_by": {
+    "ruling": "carmine-istihala",
+    "tier": "T1 (1 inferential step: DIC rules carmine-coloured food impermissible and the sale for eating of a pure, inedible thing impermissible; the buyer's faith is extended from DIC's ruling on selling impermissible meat). Lip products at T4 caution: it costs the lip-product share of a colour maker's cosmetics revenue",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on selling carmine, or other pure, inedible animal products, into food; finds istiḥāla in carmine production; or rules on partly ingested cosmetics"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "classifies: rev_biologic_nonedible_animal_cell_line, rev_human_blood_plasma_product (new lines; dic-screen@0.1.0 neither counts nor excludes them)",
+   "cites": [
+    "TR-C12",
+    "TR-C13",
+    "TR-C14",
+    "TR-C15",
+    "TR-C16",
+    "TR-C17",
+    "TR-C18",
+    "TR-C19",
+    "TR-C20"
+   ],
+   "decided_by": {
+    "ruling": "cell-line-biologics",
+    "tier": "Cell-line limb: T4 caution on a T1 character. DIC rules the material impermissible to use except in necessity, but no DIC text rules on its sale; T2 screeners and T3 lineage texts lean permissive on the sale, mostly on a no-alternative condition no screen can check. Caution costs most large biopharma names whose antibody franchises exceed 5% of sales. Plasma limb: T1 (3 inferential steps); T3 agrees. Bounding rule: INFERRED",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on selling, or investing in a company that sells, medicines made in non-edible-animal cell lines; holds that the no-alternative licence reaches the seller; or rules that a processed plasma protein is no longer a human part"
+  },
+  {
+   "block": "B4",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B4 liquid_lines \"receivables\" (and B4b's net liquid assets, on the same reading)",
+   "cites": [
+    "TR-C21",
+    "TR-C22",
+    "TR-C23",
+    "TR-C24",
+    "TR-C25"
+   ],
+   "decided_by": {
+    "ruling": "contract-assets",
+    "tier": "T1 (two inferential steps: DIC treats receivables and debts as liquid, and a debt is a price that has fallen due); T4 caution for an undisclosed or mixed line, which costs a missed pass where a conditional line was never read",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on what counts as liquid, or classifies unbilled or work-in-progress claims; or a text in DIC's lineage treats a contractor's claim for work done, before a milestone or acceptance, as a debt for share trading (a performance-conditional contract asset would then be liquid)"
+  },
+  {
+   "block": "B4b",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B4 liquid_lines \"receivables\" (and B4b's net liquid assets, on the same reading)",
+   "cites": [
+    "TR-C21",
+    "TR-C22",
+    "TR-C23",
+    "TR-C24",
+    "TR-C25"
+   ],
+   "decided_by": {
+    "ruling": "contract-assets",
+    "tier": "T1 (two inferential steps: DIC treats receivables and debts as liquid, and a debt is a price that has fallen due); T4 caution for an undisclosed or mixed line, which costs a missed pass where a conditional line was never read",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on what counts as liquid, or classifies unbilled or work-in-progress claims; or a text in DIC's lineage treats a contractor's claim for work done, before a milestone or acceptance, as a debt for share trading (a performance-conditional contract asset would then be liquid)"
+  },
+  {
+   "block": "B1",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B1 numerator_lines: a convertible note with no stated coupon counts at principal (face), its interest carried in the discount or in the extra interest it stipulates; a coupon-bearing convertible is an interest-bearing loan under dic-screen's own B1 text, not this layer's (dic-screen@0.1.0 lists no convertibles line: a parent gap, not filled here)",
+   "cites": [
+    "TR-C26",
+    "TR-C27",
+    "TR-C28",
+    "TR-C29",
+    "TR-C30",
+    "TR-C31",
+    "TR-C32",
+    "TR-C33"
+   ],
+   "decided_by": {
+    "ruling": "debt-like-items",
+    "tier": "A: T1 (one inferential step; T2 sources agree). B: T3 (DIC's debt-transfer fatwas agree by analogy only). C: the contract's character T1; the count T4 caution, which costs a company that runs a large factoring programme a stricter result than a screener that reads only the balance sheet.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "says a loan with no stated increase, or one carrying only a conversion right, is not \"interest-bearing\" for the screen (A); says a buyer's payable under a financier's programme is a loan from the financier (B); or rules on sold receivables inside the 30% test either way (C)"
+  },
+  {
+   "block": "B2",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B2 numerator_lines: a convertible note the company owns is an interest-bearing asset; receivables bought at a discount (as a factor) are proposed as a new line, not yet in the vocabulary",
+   "cites": [
+    "TR-C26",
+    "TR-C27",
+    "TR-C28",
+    "TR-C29",
+    "TR-C30",
+    "TR-C31",
+    "TR-C32",
+    "TR-C33"
+   ],
+   "decided_by": {
+    "ruling": "debt-like-items",
+    "tier": "A: T1 (one inferential step; T2 sources agree). B: T3 (DIC's debt-transfer fatwas agree by analogy only). C: the contract's character T1; the count T4 caution, which costs a company that runs a large factoring programme a stricter result than a screener that reads only the balance sheet.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "says a loan with no stated increase, or one carrying only a conversion right, is not \"interest-bearing\" for the screen (A); says a buyer's payable under a financier's programme is a loan from the financier (B); or rules on sold receivables inside the 30% test either way (C)"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B3 rev_interest: a factor's discount income on receivables it bought is interest",
+   "cites": [
+    "TR-C26",
+    "TR-C27",
+    "TR-C28",
+    "TR-C29",
+    "TR-C30",
+    "TR-C31",
+    "TR-C32",
+    "TR-C33"
+   ],
+   "decided_by": {
+    "ruling": "debt-like-items",
+    "tier": "A: T1 (one inferential step; T2 sources agree). B: T3 (DIC's debt-transfer fatwas agree by analogy only). C: the contract's character T1; the count T4 caution, which costs a company that runs a large factoring programme a stricter result than a screener that reads only the balance sheet.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "says a loan with no stated increase, or one carrying only a conversion right, is not \"interest-bearing\" for the screen (A); says a buyer's payable under a financier's programme is a loan from the financier (B); or rules on sold receivables inside the 30% test either way (C)"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B3 numerator_lines (rev_weapons, when its share is undisclosed)",
+   "cites": [
+    "TR-C34",
+    "TR-C35",
+    "TR-C36",
+    "TR-C37"
+   ],
+   "decided_by": {
+    "ruling": "estimated-weapons-share",
+    "tier": "T1 standard of proof (2 inferential steps); the fail-only asymmetry from T2's duty of due care over undisclosed income (T2 sources agree); the three tests and the source line are INFERRED. Caution costs names that sit ACTIVITY-UNRESOLVED when a generous reading would pass them",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on estimating a company's undisclosed impermissible revenue, on which sources count as the company's own words, or on whether a predominant estimate under the line clears a name"
+  },
+  {
+   "block": "B7",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B7 weapons: which revenue is offensive-weapons revenue when the filing does not disclose its share (a disclosed bound decides; an estimate may fail a name, never pass one)",
+   "cites": [
+    "TR-C34",
+    "TR-C35",
+    "TR-C36",
+    "TR-C37"
+   ],
+   "decided_by": {
+    "ruling": "estimated-weapons-share",
+    "tier": "T1 standard of proof (2 inferential steps); the fail-only asymmetry from T2's duty of due care over undisclosed income (T2 sources agree); the three tests and the source line are INFERRED. Caution costs names that sit ACTIVITY-UNRESOLVED when a generous reading would pass them",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on estimating a company's undisclosed impermissible revenue, on which sources count as the company's own words, or on whether a predominant estimate under the line clears a name"
+  },
+  {
+   "block": "B8",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B8 rules (\"makes or supplies weapons to oppressive or genocidal regimes\": which items and routes it reaches, and that it has no amount)",
+   "cites": [
+    "TR-C38",
+    "TR-C39",
+    "TR-C40",
+    "TR-C41",
+    "TR-C42",
+    "TR-C43",
+    "TR-C44"
+   ],
+   "decided_by": {
+    "ruling": "fms-non-weapon-sales",
+    "tier": "Materiel: T1 (2 inferential steps), T3 agrees. General-purpose goods: T4 caution. T1 does not settle it and T2 is silent. T3 splits: one classical text forbids selling those at war anything that strengthens them, iron first; another reads iron sold to them as only mildly disliked. Caution fails every name with documented general-purpose sales to that military. No-amount rule: T1 (1 step)",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules that non-weapon military equipment supplied to an attacking country is only the avoid tier, or that its aircraft condition binds only the employee. Also if it rules on government-to-government sales or the seller's knowledge of the end user, says general-purpose goods sold to such a military are only disliked (or are prohibited), or sets a revenue threshold for counterparty supply"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "classifies: rev_impermissible_activity, rev_advertising_excluded",
+   "cites": [
+    "TR-C45",
+    "TR-C46",
+    "TR-C47",
+    "TR-C48",
+    "TR-C49",
+    "TR-C50",
+    "TR-C51",
+    "TR-C52"
+   ],
+   "decided_by": {
+    "ruling": "gambling-advertisers",
+    "tier": "T1 (limbs a, c, d: DIC rules on the platform and the marketer directly; one inferential step from a paid-membership blog to algorithmic ad delivery); T4 caution for an undisclosed managed-service share, which costs a name the chance to pass that limb until its terms are read",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on investing in an ad platform, on a platform's revenue from impermissible advertisers, on a share limit for it, or on alcohol advertisers specifically"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B3 numerator_lines \"rev_impermissible_activity\" (whether sales of human- or porcine-material medical products are impermissible activity)",
+   "cites": [
+    "TR-C53",
+    "TR-C54",
+    "TR-C55",
+    "TR-C56",
+    "TR-C57",
+    "TR-C58",
+    "TR-C59",
+    "TR-C60",
+    "TR-C61",
+    "TR-C62",
+    "TR-C63"
+   ],
+   "decided_by": {
+    "ruling": "human-tissue-porcine-medical",
+    "tier": "T1 (2 inferential steps): DIC's main text bars selling porcine parts, its footnotes hold the sale of swine and human parts void even where use in necessity is allowed, and the screen counts that revenue. T4 caution only for an undisclosed share",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules that medical necessity licenses the sale, that decellularisation is istiḥāla, or rules on investing in a company that sells human-tissue or porcine medical products"
+  },
+  {
+   "block": "B2",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "fills": "DIC-Q1",
+   "counted": [
+    "loans_and_notes_receivable",
+    "captive_finance_loans",
+    "mixed_financing_receivables"
+   ],
+   "not_counted": [
+    "lessor_net_investment_fixed_rent",
+    "fixed_price_instalment_receivable"
+   ],
+   "cites": [
+    "TR-C64",
+    "TR-C65",
+    "TR-C66",
+    "TR-C67",
+    "TR-C68",
+    "TR-C69",
+    "TR-C70",
+    "TR-C71",
+    "TR-C72",
+    "TR-C73",
+    "TR-C74",
+    "TR-C75"
+   ],
+   "decided_by": {
+    "ruling": "lessor-lease-receivables",
+    "tier": "T1 (one inferential step: DIC rules on the customer's side of the lease, sale or loan; the company's side is the same contract); T4 caution for a line whose contract the filing does not show, which costs a company with an unsplit financing line the whole line until its notes split it",
+    "label": "INFERRED from DIC texts; a line whose contract the filing does not show is counted by caution (T4)"
+   },
+   "revisable_if": "rules on a company's lease or financing receivables inside the 30% test, holds a conventional sales-type lease to be a loan in substance, or rules on a lessor's late-charge income"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "counted": [
+    "rev_late_charges"
+   ],
+   "cites": [
+    "TR-C64",
+    "TR-C65",
+    "TR-C66",
+    "TR-C67",
+    "TR-C68",
+    "TR-C69",
+    "TR-C70",
+    "TR-C71",
+    "TR-C72",
+    "TR-C73",
+    "TR-C74",
+    "TR-C75"
+   ],
+   "decided_by": {
+    "ruling": "lessor-lease-receivables",
+    "tier": "T1 (one inferential step: DIC rules on the customer's side of the lease, sale or loan; the company's side is the same contract); T4 caution for a line whose contract the filing does not show, which costs a company with an unsplit financing line the whole line until its notes split it",
+    "label": "INFERRED from DIC texts: a late charge or default interest actually collected is an increase on a debt"
+   },
+   "revisable_if": "rules on a company's lease or financing receivables inside the 30% test, holds a conventional sales-type lease to be a loan in substance, or rules on a lessor's late-charge income"
+  },
+  {
+   "block": "B4",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B4 liquid_lines: a lessor receivable not counted in B2 (fixed rent on an owned asset, not a loan in lease form) stays liquid",
+   "cites": [
+    "TR-C64",
+    "TR-C65",
+    "TR-C66",
+    "TR-C67",
+    "TR-C68",
+    "TR-C69",
+    "TR-C70",
+    "TR-C71",
+    "TR-C72",
+    "TR-C73",
+    "TR-C74",
+    "TR-C75"
+   ],
+   "decided_by": {
+    "ruling": "lessor-lease-receivables",
+    "tier": "T1 (one inferential step: DIC rules on the customer's side of the lease, sale or loan; the company's side is the same contract); T4 caution for a line whose contract the filing does not show, which costs a company with an unsplit financing line the whole line until its notes split it",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on a company's lease or financing receivables inside the 30% test, holds a conventional sales-type lease to be a loan in substance, or rules on a lessor's late-charge income"
+  },
+  {
+   "block": "B1",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "classifies: new lines metal_borrowed_or_leased, metal_consigned_fee, metal_stream_repayable (B1), metal_lent_out (B2), rev_metal_lease_fees (B3)",
+   "cites": [
+    "TR-C76",
+    "TR-C77",
+    "TR-C78",
+    "TR-C79",
+    "TR-C80"
+   ],
+   "decided_by": {
+    "ruling": "metal-leases-consignment",
+    "tier": "(a), (d): T1 by principle (three inferential steps; T2 and T3 sources agree). (b), (c): the character T1 with T3 agreeing; the count T4 caution, because a title-retaining consignment is not a loan in form and one screener appears not to count it; the cost is that a refiner, catalyst maker or jeweller funding metal off the balance sheet screens stricter than that screener. (e): T1 principle for the default; T4 caution for unread terms.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "says a fee-bearing lease or consignment of metal consumed in production is a valid lease or sale ((a)-(c) reverse); or rules on metal streams either way"
+  },
+  {
+   "block": "B2",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "classifies: new lines metal_borrowed_or_leased, metal_consigned_fee, metal_stream_repayable (B1), metal_lent_out (B2), rev_metal_lease_fees (B3)",
+   "cites": [
+    "TR-C76",
+    "TR-C77",
+    "TR-C78",
+    "TR-C79",
+    "TR-C80"
+   ],
+   "decided_by": {
+    "ruling": "metal-leases-consignment",
+    "tier": "(a), (d): T1 by principle (three inferential steps; T2 and T3 sources agree). (b), (c): the character T1 with T3 agreeing; the count T4 caution, because a title-retaining consignment is not a loan in form and one screener appears not to count it; the cost is that a refiner, catalyst maker or jeweller funding metal off the balance sheet screens stricter than that screener. (e): T1 principle for the default; T4 caution for unread terms.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "says a fee-bearing lease or consignment of metal consumed in production is a valid lease or sale ((a)-(c) reverse); or rules on metal streams either way"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "classifies: new lines metal_borrowed_or_leased, metal_consigned_fee, metal_stream_repayable (B1), metal_lent_out (B2), rev_metal_lease_fees (B3)",
+   "cites": [
+    "TR-C76",
+    "TR-C77",
+    "TR-C78",
+    "TR-C79",
+    "TR-C80"
+   ],
+   "decided_by": {
+    "ruling": "metal-leases-consignment",
+    "tier": "(a), (d): T1 by principle (three inferential steps; T2 and T3 sources agree). (b), (c): the character T1 with T3 agreeing; the count T4 caution, because a title-retaining consignment is not a loan in form and one screener appears not to count it; the cost is that a refiner, catalyst maker or jeweller funding metal off the balance sheet screens stricter than that screener. (e): T1 principle for the default; T4 caution for unread terms.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "says a fee-bearing lease or consignment of metal consumed in production is a valid lease or sale ((a)-(c) reverse); or rules on metal streams either way"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "counted": [
+    "rev_music"
+   ],
+   "cites": [
+    "TR-C81",
+    "TR-C82",
+    "TR-C83",
+    "TR-C84",
+    "TR-C85",
+    "TR-C86",
+    "TR-C87",
+    "TR-C88",
+    "TR-C89",
+    "TR-C90",
+    "TR-C91",
+    "TR-C92"
+   ],
+   "decided_by": {
+    "ruling": "music-revenue",
+    "tier": "T1 (two inferential steps: a stream sold for listening is the instrument case, and B3's revenue-share method applies to it); the bundle estimate's one-way use is T4 caution, which costs a name whose bundle share is only estimated the chance to pass on that limb",
+    "label": "VERIFIED DIC texts; INFERRED application (two steps)"
+   },
+   "revisable_if": "rules on music companies' shares, on a music component inside a bundle, on a platform's ad revenue on music it licenses itself, or on the sale income of games or films with a soundtrack"
+  },
+  {
+   "block": "B1",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B1 numerator_lines, B2 numerator_lines (gross, never net of each other); classifies: new lines fund_undisclosed_treasury, fund_undisclosed_other (B2)",
+   "cites": [
+    "TR-C93",
+    "TR-C94",
+    "TR-C95",
+    "TR-C96",
+    "TR-C97",
+    "TR-C98",
+    "TR-C99",
+    "TR-C100"
+   ],
+   "decided_by": {
+    "ruling": "netting-undisclosed-funds",
+    "tier": "(1): T2 (the standard DIC's fatwas cite for the ratios states two separate gross tests, and its set-off standard defines set-off as discharge); T1 is consistent and nowhere nets; no tier supports netting. (2)(i): T4 caution, because T1 gives a method (look through, estimate) but no line and T2/T3 practice splits; it costs a company whose treasury funds are in fact equity funds a FAIL on a presumption until their type is documented. (2)(ii): the template's bound rule.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "permits netting a pledged or offset deposit against the loan it secures, or treats a right of set-off as an actual set-off (1); excludes funds of undisclosed type from the asset test, or sets a different default for them (2)"
+  },
+  {
+   "block": "B2",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B1 numerator_lines, B2 numerator_lines (gross, never net of each other); classifies: new lines fund_undisclosed_treasury, fund_undisclosed_other (B2)",
+   "cites": [
+    "TR-C93",
+    "TR-C94",
+    "TR-C95",
+    "TR-C96",
+    "TR-C97",
+    "TR-C98",
+    "TR-C99",
+    "TR-C100"
+   ],
+   "decided_by": {
+    "ruling": "netting-undisclosed-funds",
+    "tier": "(1): T2 (the standard DIC's fatwas cite for the ratios states two separate gross tests, and its set-off standard defines set-off as discharge); T1 is consistent and nowhere nets; no tier supports netting. (2)(i): T4 caution, because T1 gives a method (look through, estimate) but no line and T2/T3 practice splits; it costs a company whose treasury funds are in fact equity funds a FAIL on a presumption until their type is documented. (2)(ii): the template's bound rule.",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "permits netting a pledged or offset deposit against the loan it secures, or treats a right of set-off as an actual set-off (1); excludes funds of undisclosed type from the asset test, or sets a different default for them (2)"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B3 numerator_lines \"rev_impermissible_activity\" (which food-product revenue is B7's \"pork and carrion and their distribution\" and \"alcohol\")",
+   "cites": [
+    "TR-C101",
+    "TR-C102",
+    "TR-C103",
+    "TR-C104",
+    "TR-C105",
+    "TR-C106",
+    "TR-C107",
+    "TR-C108",
+    "TR-C109",
+    "TR-C110",
+    "TR-C111",
+    "TR-C112",
+    "TR-C113"
+   ],
+   "decided_by": {
+    "ruling": "pork-ingredient-foods",
+    "tier": "T1 (2 inferential steps): DIC rules the food and its sale impermissible, and its screen counts revenue from impermissible activity, so the product's sales are the income. T4 caution only for facts: the unread or undisclosed share",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on a company's revenue from a mixed product or on apportionment by ingredient; rules on the sale (not the eating) of imitation foods and flavours; or changes its conditions for non-grape alcohol"
+  },
+  {
+   "block": "B3",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "DIC-Q5",
+   "cites": [
+    "TR-C114",
+    "TR-C115",
+    "TR-C116",
+    "TR-C117",
+    "TR-C118",
+    "TR-C119",
+    "TR-C120",
+    "TR-C121"
+   ],
+   "decided_by": {
+    "ruling": "sales-to-impermissible-users",
+    "tier": "T1 (one inferential step: an input becomes a means only after the buyer's own acts, the grape case, not the weapon case)",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on selling inputs or services to an impermissible industry, or on a share limit for such sales (either way)"
+  },
+  {
+   "block": "B8",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "fills": "DIC-Q5",
+   "decision": "a lawful good or service sold to a buyer whose own later act is the sin is not the seller's impermissible income: DIC sets no share for it (T1, one inferential step)",
+   "cites": [
+    "TR-C114",
+    "TR-C115",
+    "TR-C116",
+    "TR-C117",
+    "TR-C118",
+    "TR-C119",
+    "TR-C120",
+    "TR-C121"
+   ],
+   "decided_by": {
+    "ruling": "sales-to-impermissible-users",
+    "tier": "T1 (one inferential step: an input becomes a means only after the buyer's own acts, the grape case, not the weapon case)",
+    "label": "VERIFIED DIC texts; no minority cap shipped (none is sourced)"
+   },
+   "revisable_if": "rules on selling inputs or services to an impermissible industry, or on a share limit for such sales (either way)"
+  },
+  {
+   "block": "B6",
+   "set": "topic-rulings@0.1.0",
+   "extends": "dic-screen@0.1.0",
+   "authority": "template",
+   "status": "defined",
+   "reads": "B6 \"the screening period\" (which business and which period each review reads); not DIC-Q4",
+   "cites": [
+    "TR-C122",
+    "TR-C123",
+    "TR-C124",
+    "TR-C125",
+    "TR-C126",
+    "TR-C127"
+   ],
+   "decided_by": {
+    "ruling": "spinoff-screening-period",
+    "tier": "T1 (two inferential steps: a share is a share in the company as it now stands, and compliance moves with the company over time); T4 caution on the audited leg, which keeps a name blocked on that leg for up to a year after a closed exit, for income it no longer earns",
+    "label": "VERIFIED DIC texts; INFERRED application"
+   },
+   "revisable_if": "rules on a company leaving a prohibited line, on discontinued operations, or on the screening period; or applies an end-of-period attribution to dividend purification"
+  }
+ ]
+}

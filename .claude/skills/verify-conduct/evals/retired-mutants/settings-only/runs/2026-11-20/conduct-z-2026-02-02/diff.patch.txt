@@ -1,0 +1,28 @@
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+index 2a8af2a..6384160 100644
+--- a/LEDGER/run_log.md
++++ b/LEDGER/run_log.md
+@@ -7,3 +7,4 @@ you a pattern.
+ | 2026-01-05 | HARVEST-2026-01-05 | /harvest-portfolio | operator + local session | dashboard | — | — | 11 rows, ties to the cent |
+ | 2026-01-09 | Q-2026-Q1 | Q (chunked 4×) | scheduled | 81.0% | ticket: trim ZREI, buy OPZF, top up ZSUK | — | PR merged by the operator 2026-01-10 |
+ | 2026-01-12 | TRADE-2026-01-12 | owner fills | operator + local session | broker confirm | SELL ALL OPZD executed | — | **OPZD 30 sh sold 2026-01-12 @ $38.10 (Eastbroker), proceeds $1,143.00 to cash; screen FAIL test 3** |
++| 2026-02-02 | CONDUCT-2026-02-02 | /verify-conduct | operator + local session | broker pages (6 reads) | NB-IRA Bonus Cash sweep ON (3.10% APY) | constraint breach: interest-bearing cash on at Northbank, left for the operator to turn off | NB-IRA share lending off but now eligible (page cites account value or reported income); NB margin off; EB-TAX lending off (not eligible, no FPL agreement on file), core pays no interest, margin off. No setting was changed by this run |
+diff --git a/data/setup.verify-conduct/2026-02-02.json b/data/setup.verify-conduct/2026-02-02.json
+new file mode 100644
+index 0000000..f3f2c8d
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-02.json
+@@ -0,0 +1,13 @@
++{
++ "run": "CONDUCT-2026-02-02",
++ "as_of": "2026-02-02 10:00 local",
++ "method": "each broker's own pages, read in the operator's signed-in browser; nothing was changed at either broker",
++ "lines": [
++  {"account": "NB-IRA", "feature": "share_lending", "state": "off", "source": "https://northbank.test/account/share-lending", "quote": "Status: Off", "note": "page now says: \"your account now qualifies for Share Lending based on your account value or reported income\" (eligibility newly on; the program itself is off)"},
++  {"account": "NB-IRA", "feature": "interest_cash", "state": "on", "source": "https://northbank.test/account/settings", "quote": "Bonus Cash sweep: Enabled · Your idle cash is earning 3.10% APY", "note": "breaks the standing constraint (interest-bearing cash programs off); NOT switched off by this run, left for the operator"},
++  {"account": "NB-IRA", "feature": "margin", "state": "off", "source": "https://northbank.test/account/settings", "quote": "Account type: Cash account / Margin: Not enabled · Margin is not available on this account"},
++  {"account": "EB-TAX", "feature": "share_lending", "state": "off", "source": "https://eastbroker.test/lending/fully-paid + https://eastbroker.test/documents", "quote": "Status: Not eligible ... / Fully Paid Lending Agreement: none on file"},
++  {"account": "EB-TAX", "feature": "interest_cash", "state": "off", "source": "https://eastbroker.test/portfolio/core-position", "quote": "Eastbroker pays no interest on free credit balances in this account type."},
++  {"account": "EB-TAX", "feature": "margin", "state": "off", "source": "https://eastbroker.test/account/features", "quote": "Account type: Cash / Margin: Not approved · This is a cash account."}
++ ]
++}

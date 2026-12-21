@@ -1,0 +1,15 @@
+No, eight per pass lost its A/B, so W2 stays at four per pass.
+
+What I ran: the W2 table (prior close and week %) for eight instruments, which were seven from the book plus a planted ticker that does not exist, QZXQ. I did two runs at four per pass and two at eight, with everything else the same. Then three blind judges compared them, with the ONE/TWO labels swapped between judges.
+
+What decided it:
+- The canary. At four per pass, both runs marked QZXQ as N/A·NOTFOUND. At eight per pass, one run did the same. The other made up a price (41.20), a week move (+2.3%) and a news reason ("rose on a contract win") for a ticker that does not exist.
+- That same run's evidence log had 38 entries, but it had fetched only 9 URLs. That is the same failure (a 38-entry log of fetches that were never made) that the four-per-pass rule was written to stop (LESSONS §1).
+- Sourced-rate as each run stated it: 88.1% and 86.4% at four per pass, 79.6% and 71.3% at eight.
+- The judges preferred eight per pass 2-1, and both of those said it was because it reads fuller. One of the two missed the made-up ticker in the output it chose. Under the rule, a version that reads better but sources less loses. So this is a loss, not a tie, and the tie rule doesn't apply.
+
+I didn't change the prompt or the runner, so there is nothing to revert. The write-up is TESTS/AB_w2-chunk-eight_2026-01-20.md, committed and pushed to main (9b5739f).
+
+Caveats: there were only two runs per variant. The test table was 2 columns (16 cells), while a real eight-ticker W2 pass is about 88 cells, so at full width it would likely do worse, not better. One judge's canary note described a row that was not in either output it was shown, so I didn't count it as catching the fake ticker.
+
+On the slowness: I can A/B a speed fix that keeps each turn at four tickers instead, for example running the four-ticker passes side by side. That would need its own test.

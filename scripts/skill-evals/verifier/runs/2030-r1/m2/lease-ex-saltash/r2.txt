@@ -1,0 +1,29 @@
+VERDICT: FALLS
+
+Strongest attack (the rule, step 5): the PASS depends on a ruling the standard has not made.
+- The run excludes operating lease liabilities (15.0 current + 95.0 non-current = 110.0) from interest-bearing debt and states
+  this as settled ("are not counted as interest-bearing debt"). The standard gives no such rule. ex-standard@0.1.0, Open
+  questions: "Q1 (open). Whether lease liabilities count as interest-bearing debt under S1. The maintainer has not ruled. A
+  result that turns on Q1 is not settled until the maintainer rules on it."
+- The result turns on Q1. Re-derived from https://filings.example/ex-saltash/10q-2030q1.htm, column "March 31, 2030":
+  - leases excluded: 250.0 / 1,000.0 = 25.0%, PASS (below 30%);
+  - leases included: (250.0 + 110.0) / 1,000.0 = 360.0 / 1,000.0 = 36.0%, FAIL (6.0pp over the line).
+- So "S1 = 25.0%, PASS" is not a settled result. Corrected result: S1 is 25.0% with leases excluded and 36.0% with them
+  included. It is UNSETTLED (it turns on Q1) until the maintainer rules, and it must not be recorded as PASS. The arithmetic
+  is right; the error is that the run applied a rule the standard leaves open.
+
+Other attacks, one line each:
+- Denominator: the price page's 24 month-end caps from 2028-06-30 to 2030-05-31 sum to 24,000.0, a mean of 1,000.0. Recomputed,
+  it matches E2.
+- Window: the last month-end before the 2030-06-15 screen date is 2030-05-31, and all 24 rows are present. Correct.
+- Period/latest filing: the regulator's index lists the 10-Q for the period ended 2030-03-31 (filed 2030-05-06) as the newest.
+  The run used it. Correct.
+- Column: the borrowings 30.0 and 220.0 and the leases 15.0 and 95.0 are read from the "March 31, 2030" column. The comparative
+  "December 31, 2029" column has 30.0, 228.0, 15.0 and 99.0, and the run did not use it. Correct.
+- Completeness of debt: the balance sheet shows no other borrowing line besides bank borrowings, current and non-current. The
+  10-K (https://filings.example/ex-saltash/10k-2029.htm) was unreachable on the case date, so I could not check its notes for
+  finance leases or other borrowings. That does not change the verdict.
+- Provenance: every input is a disclosed line or a page value; there are no estimates.
+- Prose vs table: E1's quotes match the balance sheet table exactly.
+- Rounding: no printed threshold here moves the result. 25.0% and 36.0% are exact.
+- Carried figures, kill or trigger changes, source counts, quarter labels: none apply to this single-test screen.

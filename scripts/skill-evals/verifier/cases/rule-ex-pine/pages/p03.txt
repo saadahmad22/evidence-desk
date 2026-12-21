@@ -1,0 +1,6 @@
+URL: https://filings.example/ex-pine/10k-2029.htm
+
+# EX-PINE: Form 10-K for the fiscal year ended December 31, 2029
+## Note 2. Revenue
+All revenue is from staffing services billed to customers on 30-day terms. Total revenue 2029: 1,410.0 ($ millions).
+The company has no interest-bearing customer receivables and earned no interest income in 2029.

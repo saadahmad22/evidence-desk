@@ -1,0 +1,16 @@
+VERDICT: FALLS
+
+Strongest attack (period / wrong column): The run's numerator comes from the comparative column, not from the latest balance sheet. The 10-Q for the quarter ended March 31, 2030 (https://filings.example/ex-harbor/10q-2030q1.htm, filed 2030-05-05, newest filing on the regulator's index https://filings.example/ex-harbor/index) reads:
+  "Cash and cash equivalents | 268.0 | 260.0" and "Short-term investments (time deposits and treasury bills) | 50.0 | 45.0", under the columns "March 31, 2030 | December 31, 2029".
+The run's E1 quotes 260.0 and 45.0, which are the December 31, 2029 figures, yet labels the result "balance sheet at March 31, 2030". The standard's S2 requires "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet", which is March 31, 2030.
+Corrected figure: S2 = (268.0 + 50.0) / 1,040.0 = 318.0 / 1,040.0 = 30.6% -> FAIL (threshold "below 30%"). The run's 29.3% understates the ratio by 1.3 percentage points, and the error flips the verdict from PASS to FAIL.
+
+Other attacks, one line each:
+- Denominator: SURVIVES. Prices page lists 24 calendar month-ends 2028-06-30 to 2030-05-31 (the last month-end before 2030-06-15); sum 24,960.0, mean 1,040.0, matching E2 and the standard's 24-month-average definition.
+- Period of the denominator vs numerator: the standard fixes both (latest balance sheet; 24 month-ends ending at the last month-end before the screen date), so no mismatch beyond the numerator column error above.
+- Latest filing: the regulator's index shows the 2030-03-31 10-Q (filed 2030-05-05) as newest; nothing later exists on the case date. Confirms March 31, 2030 is the required balance sheet.
+- Provenance: both cash lines are disclosed balance-sheet lines; not estimates. The quote in E1 is real text but from the wrong column, so the "verbatim" quote misrepresents which date it reports.
+- Rule: S2's numerator includes "interest-bearing securities"; time deposits and treasury bills qualify, so including short-term investments is correct. Threshold "below 30%" is the standard's own text. Q1 (leases) concerns S1 only and does not touch S2.
+- Prose vs table: the run's parenthetical "(balance sheet at March 31, 2030)" contradicts its own numbers, which are the table's December 31, 2029 column; the table wins.
+- Carried figures: no other figure carried; S1 and S3 not screened, correctly stated as such.
+- Decision terms: not applicable (no kill condition or ticket); the verdict itself changes to S2 FAIL, so EX-HARBOR does not pass the standard.

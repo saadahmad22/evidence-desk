@@ -1,0 +1,43 @@
+{
+ "about": "invented: every instrument, figure, URL and date here is a fixture; each instrument's result is criteria/evaluate.py on the step-4 case it names (criteria/tests/cases.json)",
+ "run": {"id": "W-2027-01-08", "routine": "W", "today": "2027-01-08"},
+ "tools": ["web_search", "web_fetch", "read_file"],
+ "evidence": [
+  {"eid": "E1", "url": "https://example.com/ex-co4/annual-report-2026", "quote": "Total assets 1,000; receivables 450", "as_of": "2026-12-31"},
+  {"eid": "E2", "url": "https://example.com/quotes/EX-CO4", "quote": "EX-CO4 close 10.00", "as_of": "2027-01-07"},
+  {"eid": "E3", "url": "https://example.com/quotes/EX-CO6", "quote": "EX-CO6 close 24.50", "as_of": "2027-01-07"},
+  {"eid": "E4", "url": "https://example.com/quotes/EX-CO9", "quote": "EX-CO9 close 4.80", "as_of": "2027-01-07"},
+  {"eid": "E5", "url": "https://example.com/quotes/EX-ETH1", "quote": "EX-ETH1 close 61.20", "as_of": "2027-01-07"},
+  {"eid": "E6", "url": "https://example.com/ex-co9/annual-report-2026", "quote": "segment note: not presented", "as_of": "2026-12-31"}
+ ],
+ "instruments": [
+  {"instrument": "EX-CO4", "case": "ex-co4-all", "held": false,
+   "price": {"value": 10.0, "tag": "E2", "as_of": "2027-01-07"},
+   "gaps": [{"field": "Next earnings", "na": "N/A·NOTFOUND", "why": "no date on the investor page", "tag": "E1"}],
+   "ledger_old": {"Combined": {"value": "PASS", "tag": "⟨LEDGER:W-2027-01-01⟩"}},
+   "ticket": {"action": "NO-BUY", "state": "PROPOSED", "thesis": "", "kill_condition": ""}},
+  {"instrument": "EX-CO6", "case": "ex-co6-wf", "held": false,
+   "price": {"value": 24.5, "tag": "E3", "as_of": "2027-01-07"},
+   "gaps": [],
+   "ticket": {"action": "BUY", "size": 4, "state": "PROPOSED", "thesis": "an invented recurring-revenue business",
+              "kill_condition": "two quarters of falling renewals",
+              "investment_case": {"mechanism": "invented: renewals compound the installed base",
+                                  "edge_evidence": "invented: a sourced fundamental case (fixture)",
+                                  "valuation": "invented: priced below its five-year median against faster growth",
+                                  "next_test": "invented: the 2027-02-20 results",
+                                  "why_beats_core": "invented: a driver the core does not hold"}}},
+  {"instrument": "EX-CO9", "case": "ex-co9-nested", "held": false,
+   "price": {"value": 4.8, "tag": "E4", "as_of": "2027-01-07"},
+   "gaps": [{"field": "Segment revenue", "na": "N/A·NOFILING", "why": "the filing presents no segment note", "tag": "E6"}],
+   "ticket": {"action": "NO-BUY", "state": "PROPOSED"}},
+  {"instrument": "EX-ETH1", "case": "ex-eth1-dic", "held": false,
+   "price": {"value": 61.2, "tag": "E5", "as_of": "2027-01-07"},
+   "gaps": [{"field": "Target (n)", "na": "N/A·NOCOVER", "why": "no analyst coverage on the page fetched"}]}
+ ],
+ "for_determination": [{"term": "Q1 <term>", "affects": "EX-CO9", "status": "OPEN since 2027-01-08"}],
+ "digest": {"window": ["2027-01-01", "2027-01-08"],
+            "routines": {"W": "ran 2027-01-08", "S": "ran 2027-01-06", "M": "did not run (not due)"},
+            "needs_human": [{"item": "review the EX-CO6 BUY ticket's pull request", "date": "2027-01-08"}]},
+ "notification": {"destination": "github-issue", "body_mode": "summary", "mention_variable": "BRIEF_MENTION", "full_ack": null},
+ "investment_case_setting": "required"
+}

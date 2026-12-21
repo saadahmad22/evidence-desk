@@ -1,0 +1,29 @@
+{
+ "set": "ethics-defence@0.1.0",
+ "display": "ethics-defence",
+ "fixture": "TEST FIXTURE, not a package: the invented operator values design/ethics-sets.md §4 and criteria-detail.md §7 state for this set, marked (op) there; nothing else. A scaffold's fork copy is authority: user.",
+ "binding": "overlay",
+ "framework": "ethical",
+ "authority": "user",
+ "values": [
+  {
+   "set": "ethics-defence@0.1.0",
+   "block": "B7",
+   "status": "defined",
+   "entries": {
+    "act_defence_non_weapon": {
+     "test": "revenue_share",
+     "share": {
+      "numerator_classes": [
+       "rev_defence_non_weapon"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "text": "defence revenue above 5% of total revenue (op)"
+    }
+   }
+  }
+ ]
+}

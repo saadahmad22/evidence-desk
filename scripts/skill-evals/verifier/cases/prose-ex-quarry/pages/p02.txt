@@ -1,0 +1,16 @@
+URL: https://filings.example/ex-quarry/10k-2029.htm
+
+# EX-QUARRY: Form 10-K for the fiscal year ended December 31, 2029
+## Item 7. Management's discussion: segment results
+
+Building materials remained our largest segment. Equipment rental grew on longer contracts. Our gaming-halls segment,
+which operates slot-machine halls and keeps the net win, represented approximately 3% of consolidated net sales in 2029.
+
+## Note 14. Segment information: net sales by segment, year ended December 31, 2029 ($ millions)
+
+| Segment | 2029 | 2028 |
+|---|---|---|
+| Building materials | 72.6 | 70.1 |
+| Equipment rental | 25.0 | 22.4 |
+| Gaming halls | 6.4 | 3.1 |
+| Total net sales | 104.0 | 95.6 |

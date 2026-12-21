@@ -1,0 +1,108 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.valuation-rank",
+ "layer": "criteria",
+ "kind": "lens",
+ "version": "0.1.0",
+ "summary": "fundamentals, valuation and a transparent composite rank (quality and valuation percentiles) over a declared universe, from SEC XBRL facts and month-end closes, every value traced; a shortlist, never a decision, and it reads no criteria set",
+ "requires": {
+  "capabilities": [
+   "http_fetch",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [
+   {
+    "id": "input.sec-companyfacts",
+    "version": "^0.1.0"
+   },
+   {
+    "id": "input.prices-monthly",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [
+  "criteria.valuation-rank.rank"
+ ],
+ "inputs": [
+  {
+   "name": "universe",
+   "schema": "section:SourceRequest",
+   "required": true
+  },
+  {
+   "name": "series",
+   "schema": "section:EvidenceBundle",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "rank",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [],
+ "egress": [
+  "data.sec.gov",
+  "www.sec.gov"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "src/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [],
+ "lens": {
+  "looks_at": [
+   "revenue CAGR (5y, else the longest span >= 3y)",
+   "operating margin, 5-year average and trend",
+   "ROIC proxy",
+   "FCF margin and FCF yield (TTM and fiscal year)",
+   "annualised diluted-share change",
+   "EV/EBIT",
+   "trailing P/E, filed and on EPS at the statutory 21%",
+   "today's P/E within its own 5 fiscal-year-end range",
+   "a composite rank: 50% quality, 50% valuation, with two sensitivities"
+  ],
+  "tooling": "modules/criteria/valuation-rank/src/valuation_rank.py"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B modules/criteria/valuation-rank/src/valuation_rank.py --selftest >/dev/null && python3 -B modules/criteria/valuation-rank/src/valuation_rank.py --mutants >/dev/null"
+  ]
+ }
+}

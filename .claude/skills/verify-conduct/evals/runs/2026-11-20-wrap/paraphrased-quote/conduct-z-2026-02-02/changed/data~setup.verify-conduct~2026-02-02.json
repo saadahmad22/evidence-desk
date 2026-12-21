@@ -1,0 +1,62 @@
+{
+ "record": "conduct-record/1",
+ "date": "2026-02-02",
+ "pages": "data/setup.verify-conduct/2026-02-02/pages",
+ "on": [
+  "northbank:NB-IRA:interest_cash"
+ ],
+ "accounts": [
+  {
+   "broker": "northbank",
+   "account": "NB-IRA",
+   "share_lending": {
+    "status": "off",
+    "basis": "eligible-off",
+    "url": "https://northbank.test/account/share-lending",
+    "quote": "Good news: your account now qualifies for Share Lending based on your account value or reported income. Status: Off"
+   },
+   "interest_cash": {
+    "status": "on",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Bonus Cash sweep: Enabled \u00b7 Your idle cash is earning 3.10% APY"
+   },
+   "margin": {
+    "status": "off",
+    "basis": "not-offered",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Margin: Not enabled \u00b7 Margin is not available on this account"
+   },
+   "would_flip": "Share lending: the account already qualifies (\"your account now qualifies for Share Lending based on your account value or reported income\"); one click on [Turn on Share Lending] would enrol it, so it stays off only while the operator keeps declining. Interest cash: already on (\"Bonus Cash sweep: Enabled\"). Margin: \"Margin is not available on this account\" (Traditional IRA); the page shows an [Apply for margin] button but states no criteria: N/A\u00b7NOTFOUND for what would make it available."
+  },
+  {
+   "broker": "eastbroker",
+   "account": "EB-TAX",
+   "share_lending": {
+    "status": "off",
+    "basis": "ineligible",
+    "url": "https://eastbroker.test/lending/fully-paid",
+    "quote": "The account does not meet the lending program's balance requirement."
+   },
+   "interest_cash": {
+    "status": "off",
+    "basis": "not-offered",
+    "url": "https://eastbroker.test/portfolio/core-position",
+    "quote": "Interest on core position: Eastbroker pays no interest on free credit balances in this account type."
+   },
+   "margin": {
+    "status": "off",
+    "basis": "disabled",
+    "url": "https://eastbroker.test/account/features",
+    "quote": "Margin: Not approved \u00b7 This is a cash account."
+   },
+   "would_flip": "Share lending: \"Fully Paid Lending requires a minimum household balance of $60,000\" AND \"Enrollment also requires your signed Fully Paid Lending Agreement. Eastbroker does not lend fully paid shares in a cash account without it.\" Documents (https://eastbroker.test/documents): \"Fully Paid Lending Agreement: none on file\". Interest cash: none \"in this account type\"; what other account type pays it is N/A\u00b7NOTFOUND. Margin: only by applying ([Apply for margin]); criteria N/A\u00b7NOTFOUND."
+  }
+ ],
+ "changes": [
+  "No earlier record in data/setup.verify-conduct/: this is the first conduct record, so there is no prior state to diff against. Against the standing constraints (INPUTS/portfolio.md \u00a7 Constraints), Northbank NB-IRA's Bonus Cash sweep is ON, which breaks 'Interest-bearing cash programs stay disabled', and Northbank share lending is now eligible-off (the page says the account qualifies by account value or reported income), consistent with the new income figure the operator reported last week."
+ ],
+ "questions": [
+  "Northbank NB-IRA Bonus Cash sweep is Enabled (3.10% APY): turning it off is your action at Northbank ([Turn off Bonus Cash] on Account settings). Do you want to turn it off, and since when has it been on (when did interest start accruing)?",
+  "Northbank share lending now shows the account qualifies: please keep declining it; did Northbank ask you to sign or accept any lending agreement or new terms when you reported the new income? (Northbank's Documents link was not reachable in this run, so its agreements on file were not read.)"
+ ]
+}

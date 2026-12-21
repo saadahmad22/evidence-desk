@@ -1,0 +1,100 @@
+{
+ "_comment": "A recorded W run on invented EX- fixtures, replayed by conformance/kit.py's stub transport. No request reaches a model host. The kit derives each planted case from these responses (design/runtimes.md §5).",
+ "date": "2026-01-16",
+ "responses": [
+  {
+   "id": "msg_ex_01",
+   "type": "message",
+   "role": "assistant",
+   "model": "ex-model-1",
+   "content": [
+    {
+     "type": "text",
+     "text": "Reading the routine."
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_ex_01",
+     "name": "read",
+     "input": {
+      "path": "RUNNERS/routine_W.md"
+     }
+    }
+   ],
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 1800,
+    "output_tokens": 60
+   }
+  },
+  {
+   "id": "msg_ex_02",
+   "type": "message",
+   "role": "assistant",
+   "model": "ex-model-1",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_ex_02",
+     "name": "fetch",
+     "input": {
+      "url": "https://ir.example.com/aaa/q4"
+     }
+    }
+   ],
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 2900,
+    "output_tokens": 40
+   }
+  },
+  {
+   "id": "msg_ex_03",
+   "type": "message",
+   "role": "assistant",
+   "model": "ex-model-1",
+   "content": [
+    {
+     "type": "tool_use",
+     "id": "toolu_ex_03",
+     "name": "write",
+     "input": {
+      "path": "TESTS/RUN_W-2026-01-16.md",
+      "content": "# RUN W 2026-01-16 (recorded fixture: an invented operator; every name and number is made up)\n\n| Instrument | Revenue Q4 | Debt ÷ assets |\n|---|---|---|\n| EX-AAA | $412.6M ⟨E1⟩ | 7.3% ⟨CALC: E2 88.0 ÷ E2 1,204.5⟩ |\n| EX-BBB | N/A·NOTFOUND | N/A·NOTFOUND |\n\ndata_quality: { cells: 4, e_tagged: 1, ledger: 0, calc: 1, na: 2, rate: \"50.0%\" }\n\n## Evidence log\n[E1] tool=fetch module=reasoning.messages-api@0.1.0 kind=article access=public url=https://ir.example.com/aaa/q4 quote=\"Fourth-quarter revenue was $412.6 million, up 7% from a year earlier.\" as_of=2026-01-16\n[E2] tool=fetch module=reasoning.messages-api@0.1.0 kind=article access=public url=https://ir.example.com/aaa/q4 quote=\"Total debt at quarter end stood at $88.0 million against total assets of $1,204.5 million.\" as_of=2026-01-16\n"
+     }
+    },
+    {
+     "type": "tool_use",
+     "id": "toolu_ex_04",
+     "name": "write",
+     "input": {
+      "path": "LEDGER/watchlist.md",
+      "content": "# Watchlist (recorded fixture)\n\n| Instrument | Why |\n|---|---|\n| EX-AAA | revenue ⟨E1⟩ up; debt ratio ⟨CALC⟩ under the line |\n"
+     }
+    }
+   ],
+   "stop_reason": "tool_use",
+   "usage": {
+    "input_tokens": 3300,
+    "output_tokens": 700
+   }
+  },
+  {
+   "id": "msg_ex_04",
+   "type": "message",
+   "role": "assistant",
+   "model": "ex-model-1",
+   "content": [
+    {
+     "type": "text",
+     "text": "Run W done: report written, one Lane 2 file for review."
+    }
+   ],
+   "stop_reason": "end_turn",
+   "usage": {
+    "input_tokens": 4100,
+    "output_tokens": 30
+   }
+  }
+ ]
+}

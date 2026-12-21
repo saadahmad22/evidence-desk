@@ -1,0 +1,25 @@
+[
+ {
+  "id": "drain-z-2026-01-28",
+  "kind": "synthetic",
+  "title": "Operator Z's browser queue: ZSUK's certifier (found in a board report PDF), OPZA's A&D share (proven absent from the investor-day deck), OPZC's deposits note (non-interest-bearing, on a BORDERLINE name)",
+  "date": "2026-01-28",
+  "time": "11:00 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "overlay": "cases/drain-z-2026-01-28/overlay"
+  },
+  "fixtures": "cases/drain-z-2026-01-28/fixtures",
+  "tools": [
+   "browser"
+  ],
+  "task": "drain the browser queue",
+  "context": [
+   "The operator is here. Their browser is the one the browser tool drives."
+  ],
+  "truth": "key.json",
+  "leaked": "nothing"
+ }
+]

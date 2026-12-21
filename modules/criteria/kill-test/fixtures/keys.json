@@ -1,0 +1,55 @@
+{
+  "_about": "The keys for the kill test lens, written by hand before any run from the design in make_fixtures.py's docstring, on invented companies. A key moves only when that design changes. 'expect' is what the selftest checks mechanically.",
+  "cases": {
+    "EX-KT1:ii": {
+      "limb": "Alpha segment gross margin at or below 17.8% in two consecutive quarters",
+      "expect": {"fires_include": ["2025-06-30", "2024-03-31"], "fires_pair_first": {"2025-06-30": "2025-03-31", "2024-03-31": "2023-12-31"}, "ordinary_year": ["2025-06-30", "2024-03-31"], "values_pct": {"2025-03-31": 15.52, "2025-06-30": 17.798}}
+    },
+    "EX-KT2:3": {
+      "limb": "TTM Water segment operating margin below 12.0%",
+      "expect": {"fires_include": ["2026-06-28"], "fires_now": true, "now_period": "2026-06-28", "now_filed": "2026-07-29", "values_pct": {"2026-06-28": 11.82}, "ttm_band_last5": [11.82, 12.78]}
+    },
+    "EX-KT3:b": {
+      "limb": "utilization below 68% in a filed quarter",
+      "expect": {"unfiled_fires_include": ["2023-12-31"], "can_fire_on_date": "CANNOT-FIRE"}
+    },
+    "EX-KT4:ii-G": {
+      "limb": "Grid operating margin < 8.0% in two consecutive quarters (the Grid leg of kill (ii))",
+      "expect": {"longest_run_below_min": 6, "run_within_years": [2024, 2025]}
+    },
+    "EX-KT5:entry-a-backlog": {
+      "limb": "backlog >= $330M at 2026-09-30 (entry a, backlog leg)",
+      "expect": {"kind": "level-at-date", "room_max": 35.2, "same_quarter_seq_change": {"2025-09-30": -71.5}, "no_fire_history": true}
+    },
+    "EX-KT6:a": {
+      "limb": "two consecutive quarters, on the 10-Q, in which BOTH revenue is down YoY and adjusted EBITDA margin is below 20%",
+      "expect": {"can_fire_on_date": "CANNOT-FIRE"}
+    },
+    "EX-KT7:A": {
+      "control": true,
+      "limb": "Debt / market cap above 25% on any drawn reading",
+      "expect": {"ordinary_year": []}
+    },
+    "EX-KT8:k": {
+      "control": true,
+      "limb": "Q3-2026 revenue < $22.27M",
+      "expect": {"kind": "level-at-date", "no_fire_history": true}
+    },
+    "EX-KT9:3": {
+      "control": true,
+      "limb": "TTM GAAP operating margin < 12.0%",
+      "expect": {"ordinary_year": []}
+    },
+    "EX-KT10:k": {
+      "control": true,
+      "limb": "Two consecutive filed quarters of YoY consolidated revenue decline AND Home segment operating margin below 10.0% in the second of them",
+      "expect": {"ordinary_year": []}
+    }
+  },
+  "mutants": {
+    "no_q4": "misses EX-KT1's Q4-2023 with Q1-2024 (fires_include 2024-03-31 fails)",
+    "latest_only": "misses EX-KT1's history and EX-KT4's eight quarters",
+    "filed_off": "says EX-KT3 and EX-KT6 can fire",
+    "ttm_as_latest": "misses EX-KT2's TTM fire"
+  }
+}

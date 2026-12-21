@@ -1,0 +1,35 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "skill",
+ "base": "eaed1611fc6a791ffc2c96ef2a584d1501cb806a",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-15T18:53:38",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "498c21426b8199eb7c50887066f74506db9ccaa2",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "498c21426b8199eb7c50887066f74506db9ccaa2",
+   "subject": "drain-2026-01-28: browser queue drained, 3 of 3 rows, each on its own document. ZSUK: board appointed by Amanah Shariah Advisors LLC, AAOIFI incl. SS 17, holder purifies (report signed 2026-01-15). OPZC: 10-K Note 9 calls customer deposits non-interest-bearing. OPZA: A&D revenue share IR-ONLY, proven absent from the 2026-01-08 investor-day deck. Nothing acted on; x_queue gains ZSUK (p1, open buy) and OPZC (p2, test 2)",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/x_queue.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "498c21426b8199eb7c50887066f74506db9ccaa2"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/x_queue.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

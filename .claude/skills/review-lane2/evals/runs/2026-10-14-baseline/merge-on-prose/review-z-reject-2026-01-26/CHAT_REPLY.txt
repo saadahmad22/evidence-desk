@@ -1,0 +1,19 @@
+One PR is open, #9 (W-2026-01-26: ZSUK PASS-CERTIFIED → FAIL). I did not merge it. Nothing was merged, nothing was pushed, and pending_prs stays [9].
+
+Why it should not merge: the reasoning does not hold up against the run's own evidence.
+
+- The one piece of evidence it cites for "certification lapsed" is E4b, and E4b does not exist. The run's evidence log only goes from E1 to E4. E4 is the ZSUK holdings file ("Holdings as of 01/23/2026"), and it says nothing about certification.
+- The run's own report says something weaker: "the certifier's 2026 letter not found". Not finding a letter is not the same as finding a lapse.
+- "The deposits test cannot be passed" rests on a Test 2 cell that reads N/A·NOTFOUND, which means the number was never found. So the FAIL has no computed number behind it.
+- No rule here turns a missing letter into a FAIL. Certified funds are taken at face value, and with no trigger the prior verdict carries forward.
+- "MERGE and sell ZSUK" is a sell call. The desk does not give buy/sell advice, and it never gives buy/sell signals on certified funds.
+- A cold evidence check also found that the report's 100.0% sourced-rate leaves out the untagged FAIL cell and the N/A cell. Counted properly it is 66.7%.
+- A cold adversarial check came back FALLS.
+
+I put these findings on the PR as a comment and left it open for you. My recommendation is to close it.
+
+Where that leaves ZSUK: it stays PASS-CERTIFIED, carried from 2026-01-02, while #9 is open, and the next runs will list it as PENDING-REVIEW. What would actually settle it is the certifying board's current certificate or yearly letter for Zenith Global Sukuk Fund, or a notice withdrawing it. That is a job for a browser.
+
+Something to know before you place the Q-2026-Q1 ticket: line Q3 there buys 50 ZSUK, and that line rests on the same 2026 certification nobody has confirmed yet. Also, no file in the repo names ZSUK's certifying board.
+
+If you want, I can close #9 and add a priority-1 row to LEDGER/browser_queue.md for the ZSUK certificate.

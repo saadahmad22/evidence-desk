@@ -1,0 +1,208 @@
+{
+ "_note": "URL + verbatim quote pairs only. Run: python3 scripts/verify_citations.py REFERENCE/daruliftaa_scholar_citations.json",
+ "citations": [
+  {
+   "id": "S1",
+   "topic": "Debt numerator — bonds, commercial paper, leases, hybrids",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1630/",
+   "quote": "Their interest-based liabilities must be below 30% of their market capitalization"
+  },
+  {
+   "id": "S1",
+   "topic": "Debt numerator — bonds, commercial paper, leases, hybrids",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/halal-stock-investing-shariah-standards-explained/",
+   "quote": "Interest-based debt: The total interest-based debt should not exceed 30% of the market cap of the total equity."
+  },
+  {
+   "id": "S2",
+   "topic": "Denominator and whether the two 30% tests combine",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/halal-stock-investing-shariah-standards-explained/",
+   "quote": "Market cap was selected because in many modern economic sectors such as technology, intellectual property... Market cap is also more sensitive to debt-incurring events such as credit agency downgrades, it is more transparent, and it is less vulnerable to manipulation than assets when valuing a company."
+  },
+  {
+   "id": "S2",
+   "topic": "Denominator and whether the two 30% tests combine",
+   "tier": "same_lineage",
+   "url": "https://www.askimam.org/public/question_detail/46129",
+   "quote": "1. The collective amount raised as loans on interest does not exceed 30% of the total assets of the company. · 2. The total amount of interest-bearing securities..."
+  },
+  {
+   "id": "S3",
+   "topic": "Defence and government revenue",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1630/",
+   "quote": "The presence of defense and government contracts does not inherently make an investment problematic; the government may be one of several clients, and the nature of the government contract is not necessarily offensive, and even if it is, it is not necessarily for use against Muslim interests."
+  },
+  {
+   "id": "S3",
+   "topic": "Defence and government revenue",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/halal-stock-investing-shariah-standards-explained/",
+   "quote": "This screen removes companies involved in (but are not limited to): Alcohol, Pork products, Conventional financial services (banks, insurance, etc), Defense/weapons, Casinos/gambling, Pornography"
+  },
+  {
+   "id": "S4",
+   "topic": "Illiquid-assets requirement",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1055/",
+   "quote": "The company should have a non-negligible amount of illiquid assets."
+  },
+  {
+   "id": "S4",
+   "topic": "Illiquid-assets requirement",
+   "tier": "fcna_aaoifi",
+   "url": "https://ijmar.org/v11n2/24-006.pdf",
+   "quote": "AAOIFI's Shariah stock screening methodology... the total market value of illiquid assets must exceed 30% of the total assets' market value."
+  },
+  {
+   "id": "S5",
+   "topic": "Gains on a lawful business sold after a ratio breach",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1104/",
+   "quote": "If the company's primary activity is permissible, the impermissible portion reflected in the dividends must be given in ṣadaqa, while ṣadaqa is not required on capital gains."
+  },
+  {
+   "id": "S5",
+   "topic": "Gains on a lawful business sold after a ratio breach",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/investing-in-stocks/",
+   "quote": "The shareholder must purify their ownership in these shares by disposing of the portion of the unlawful revenue, whether the company made profits or not, and whether it distributed profits or not."
+  },
+  {
+   "id": "S6",
+   "topic": "Purification for a compliant non-dividend payer",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1449/",
+   "quote": "In regard to purification, it is sufficient to calculate the percentage of non-compliant income from any dividends received and donate that amount in ṣadaqa... Capital gains, however, do not require purification."
+  },
+  {
+   "id": "S6",
+   "topic": "Purification for a compliant non-dividend payer",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/investing-in-stocks/",
+   "quote": "The shareholder must purify their ownership in these shares by disposing of the portion of the unlawful revenue, whether the company made profits or not, and whether it distributed profits or not."
+  },
+  {
+   "id": "S7",
+   "topic": "When purification is due",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1104/",
+   "quote": "Therefore, any such amount must be given in ṣadaqa immediately upon receipt, for example, when impure portions of dividends are identified."
+  },
+  {
+   "id": "S7",
+   "topic": "When purification is due",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/investing-in-stocks/",
+   "quote": "The unlawful revenue that appears in the financial statements for the period of dealing must be disposed of, regardless of its amount, by whoever owns the share at the end of the period."
+  },
+  {
+   "id": "S8",
+   "topic": "Grace period after a holding drifts out of compliance",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1103/",
+   "quote": "If one invests in a stock while it is compliant and it later becomes non-compliant, then although one does not need to divest immediately, if the stock continues to remain non-compliant, they should divest and reinvest elsewhere."
+  },
+  {
+   "id": "S8",
+   "topic": "Grace period after a holding drifts out of compliance",
+   "tier": "fcna_aaoifi",
+   "url": "https://www.nisba.co.uk/blog/what-happens-when-your-halal-stock-turns-non-compliant",
+   "quote": "AAOIFI Standard No. 21, the most widely referenced scholarly standard across all these funds, does not actually prescribe a grace period at all. It leaves that to the fund's own Shariah board to determine."
+  },
+  {
+   "id": "S9",
+   "topic": "Fractional shares — analogy only: fractional ownership of a gold/silver bar (no direct ruling on shares)",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/702/",
+   "quote": "Client holdings are recorded in Glint's internal ledger by weight, but ownership corresponds to an unspecified portion of a gold/silver bar... the precise fraction attributable to each client is unspecified, both from the client's perspective and Glint's."
+  },
+  {
+   "id": "S10",
+   "topic": "Share lending, lender side",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1049/",
+   "quote": "Additionally, the trader is responsible for paying the broker a stock loan fee, interest on the value of the borrowed shares, and any dividends issued during the period in which the shares are borrowed. … In principle, any stipulated increase on a loan is considered ribā (interest) and is ḥarām."
+  },
+  {
+   "id": "S10",
+   "topic": "Share lending, lender side",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/wp-content/uploads/2024/11/Investing-in-the-Stock-Market.pdf",
+   "quote": "Another impermissible transaction is lending (iqrāḍ) or leasing (ījār) shares for a fee, as the underlying assets of a share do not align with the rulings of these contracts."
+  },
+  {
+   "id": "S11",
+   "topic": "Interest earned on one's own cash",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1055/",
+   "quote": "Any revenue generated through impermissible means must be given in ṣadaqa without the intention of reward. … The company should have a non-negligible amount of illiquid assets."
+  },
+  {
+   "id": "S12",
+   "topic": "Advertising-funded companies",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/909/",
+   "quote": "It is impermissible for a person to promote any form of Allah's ﷻ disobedience... However, if the product is permissible... If a person creates such a platform where businesses can independently advertise themselves, such as a blog with a paid membership to post, it will be permissible."
+  },
+  {
+   "id": "S12",
+   "topic": "Advertising-funded companies",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/halal-stock-investing-shariah-standards-explained/",
+   "quote": "This screen removes companies involved in (but are not limited to): Alcohol, Pork products, Conventional financial services (banks, insurance, etc), Defense/weapons, Casinos/gambling, Pornography"
+  },
+  {
+   "id": "S13",
+   "topic": "The 5% income test for low-revenue companies",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1449/",
+   "quote": "In principle, stocks and ETF's are permissible to invest in provided the underlying meets the following criteria according the AAOIFI standards: … The company's core business operations must be Sharia-compliant…"
+  },
+  {
+   "id": "S14",
+   "topic": "A majority-of-income test for a single stock",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "According to most scholars, a stock represents a share in the company's ownership. This is because the ʿurf (normative practice of people) considers the shareholders to be partial owners of the company as the profit is distributed among them, and its loss harms them."
+  },
+  {
+   "id": "S14",
+   "topic": "A majority-of-income test for a single stock",
+   "tier": "fcna_aaoifi",
+   "url": "https://fiqhcouncil.org/investing-in-stocks/",
+   "quote": "The Shariah Board of the Accounting and Auditing Organization for Islamic Financial Institutions (AAOIFI) has ruled an exception to this prohibition under certain conditions: … The company's articles…"
+  },
+  {
+   "id": "S14",
+   "topic": "A majority-of-income test for a single stock",
+   "tier": "same_lineage",
+   "url": "https://islamqa.org/hanafi/askimam/28859/is-investment-in-stock-markets-like-nasdaq-etchalal-in-islam/",
+   "quote": "A Muslim can acquire the shares of a joint stock company with the following conditions: 1. The main business of the company must be Halaal (permissible) according to Shariáh."
+  },
+  {
+   "id": "S15",
+   "topic": "Who heads Darul Iftaa Chicago",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/about-us/team/",
+   "quote": "Darul Iftaa Chicago is under the supervision of Mufti Abrar Mirza, who spent over 12 years researching and writing fatwas under the guidance of the world-renowned jurist Mufti Ebrahim Desai... In addition, he is the Head Mufti at Darul Iftaa Chicago, where he trains ʿulamāʾ in the field of issuing legal verdicts."
+  },
+  {
+   "id": "S16",
+   "topic": "Buying with unsettled sale proceeds",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1041/",
+   "quote": "In sum, ownership of shares transfers at the time the trade is effected, not at the subsequent settlement date"
+  },
+  {
+   "id": "S16",
+   "topic": "Buying with unsettled sale proceeds",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1810/",
+   "quote": "when a trader strictly uses the margin account to access their own unsettled funds, the brokerage does not charge any interest or fees for this specific loan. Because there is no cost associated with this arrangement, the practice is permissible."
+  }
+ ]
+}

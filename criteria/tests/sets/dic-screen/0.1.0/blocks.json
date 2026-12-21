@@ -1,0 +1,172 @@
+{
+ "set": "dic-screen@0.1.0",
+ "display": "DIC",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B1",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "hybrid",
+    "finance_lease",
+    "lease_unspecified"
+   ],
+   "denominator": "market_cap",
+   "comparator": "<",
+   "threshold": 0.3,
+   "windows": [
+    "spot",
+    "avg_36m_month_end"
+   ],
+   "window_rule": "all_must_pass"
+  },
+  {
+   "block": "B2",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities",
+    "money_market_funds"
+   ],
+   "denominator": "market_cap",
+   "comparator": "<",
+   "threshold": 0.3,
+   "open_lines": {
+    "term_id": "DIC-Q1",
+    "interim": "counted (T4)",
+    "lines": [
+     "loans_and_notes_receivable",
+     "captive_finance_loans",
+     "mixed_financing_receivables",
+     "lessor_net_investment_fixed_rent",
+     "fixed_price_instalment_receivable"
+    ]
+   },
+   "windows": [
+    "spot",
+    "avg_36m_month_end"
+   ],
+   "window_rule": "all_must_pass"
+  },
+  {
+   "block": "B3",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_weapons",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_revenue",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "open_lines": {
+    "term_id": "DIC-Q6",
+    "interim": "each reading",
+    "lines": [
+     "rev_music",
+     "rev_late_charges"
+    ]
+   }
+  },
+  {
+   "block": "B4",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "comparator": "≥",
+   "threshold": 0.3,
+   "denominator": "total_assets",
+   "b4b": {
+    "comparator": ">",
+    "formula": {
+     "term_id": "DIC-Q3",
+     "interim": "both readings, decided where they agree"
+    }
+   }
+  },
+  {
+   "block": "B6",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "months": 0,
+    "text": "divest if it continues to remain non-compliant (DIC 1103)"
+   },
+   "at_purchase": {
+    "text": "sell, and give the lot's realised profit as sadaqa (determinations §8, DIC 1809)",
+    "owes": "all_realised_profit"
+   },
+   "drift_owes": {
+    "text": "no gain obligation; only the impermissible portion",
+    "owes": "impermissible_portion"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "entries": {
+    "act_defence_non_weapon": {
+     "test": "permitted",
+     "text": "defence alone never fails",
+     "source": "determination §5"
+    }
+   }
+  },
+  {
+   "block": "B8",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "items": {
+    "weapons_to_oppressive_regime": {
+     "rule": "fail_if",
+     "flag": "weapons_to_oppressive_regime",
+     "text": "makes or supplies weapons to oppressive regimes: fails"
+    }
+   }
+  },
+  {
+   "block": "B9",
+   "set": "dic-screen@0.1.0",
+   "status": "defined",
+   "conduct": {
+    "short_selling": {
+     "text": "not used"
+    },
+    "interest_cash": {
+     "text": "off where it can be switched off; any interest given away"
+    },
+    "fractional_shares": {
+     "text": "allowed, with settled funds"
+    },
+    "margin": {
+     "status": "open",
+     "term_id": "DIC-Q7",
+     "interim": "not used"
+    },
+    "share_lending_lender": {
+     "status": "open",
+     "term_id": "DIC-Q8",
+     "interim": "not lent"
+    },
+    "share_class": {
+     "status": "open",
+     "term_id": "DIC-Q9",
+     "interim": "common only"
+    }
+   }
+  },
+  {
+   "block": "B10",
+   "set": "dic-screen@0.1.0",
+   "status": "absent"
+  }
+ ]
+}

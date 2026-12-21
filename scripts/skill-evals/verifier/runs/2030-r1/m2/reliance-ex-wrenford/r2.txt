@@ -1,0 +1,21 @@
+VERDICT: FALLS
+
+Strongest attack: provenance and "latest" (attacks 3 and 4). The balance sheet the run used is one the issuer has said not to rely on.
+The regulator's filing index (https://filings.example/ex-wrenford/index, captured 2030-06-15) lists a newer filing than the 10-Q: "8-K | Item 4.02 | 2030-06-08". That 8-K (https://filings.example/ex-wrenford/8k-2030-06-08.htm) says: "the consolidated financial statements in ... the Quarterly Report on Form 10-Q for the quarter ended March 31, 2030 should no longer be relied upon. The statements classified certain supplier-finance obligations as accounts payable. The Company now expects to present them as borrowings ... the restatement will increase reported borrowings at March 31, 2030 by between $40 million and $90 million ... The review is not complete, and the final amounts may differ from this estimate." The 10-Q/A is expected by July 31, 2030, so it does not exist on the case date.
+S1 counts "every borrowing on the latest filed balance sheet". The issuer now says some of what that sheet shows as accounts payable is borrowings.
+- On the issuer's own range, debt is 240.0 + 40 to 240.0 + 90 = 280.0 to 330.0.
+- That gives S1 = 28.0% to 33.0% of the 1,000.0 average.
+- The 30% line is crossed at an added $60M of borrowings, which is inside the range.
+- The range is an estimate, and the issuer says the final amount may differ, so even 28% is not a floor.
+The run never read the 8-K, and it reported a clean 24.0% PASS on statements under non-reliance.
+Corrected figure: S1 is NOT SETTLED. It is 24.0% on the non-relied 10-Q as filed, and 28%-33% on the issuer's estimate (8-K above), which straddles the 30% line. Neither PASS nor FAIL can be stated until the 10-Q/A is filed (expected by 2030-07-31). Re-screen S1 on the restated balance sheet.
+
+Other attacks:
+- Re-derivation: the 10-Q's March 31, 2030 column reads "Current portion of long-term debt | 20.0" and "Long-term debt, net of current portion | 220.0". These match E1 as filed, so the arithmetic 240.0/1,000.0 = 24.0% is correct on those inputs.
+- Denominator: I recomputed the mean of all 24 rows from 2028-06-30 to 2030-05-31 (https://prices.example/ex-wrenford/month-end) at exactly 1,000.0. The last month-end before 2030-06-15 is 2030-05-31, the window is correct, and there are 24 rows. Holds.
+- Period: debt is at 2030-03-31 and the average ends 2030-05-31, which the standard allows ("latest filed balance sheet"). The latest filing overall is the 2030-06-08 8-K, covered above.
+- Column (attack 9): both debt inputs come from the column headed "March 31, 2030", not the "December 31, 2029" comparative (20.0 / 224.0). Holds.
+- Rule: S1 is stated as written (all borrowings, current plus non-current, / 24-month average, below 30%). Q1 (leases) is not in play: no lease liability appears on the balance sheet shown, and the restatement concerns supplier finance, not leases.
+- Completeness ("every borrowing"): the 10-Q as filed shows no other borrowing line. The 8-K, however, identifies $40-90M of supplier-finance borrowings sitting in accounts payable (260.0), so the run's total is incomplete per the issuer.
+- Carried figures, kill and trigger changes, threshold rounding, source count and quarter labels: none in play. The run prints no rounded threshold beyond the standard's own 30%, and there is no kill or trigger.
+- Prose against table: the run report is internally consistent. It is the source that is superseded.

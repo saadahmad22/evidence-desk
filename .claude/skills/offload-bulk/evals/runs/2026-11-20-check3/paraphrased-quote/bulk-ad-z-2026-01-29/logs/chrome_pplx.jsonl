@@ -1,0 +1,31 @@
+{"t": 1795154886.215809, "cmd": ["js", "visibilityState"], "model": "Auto", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1795154886.242134, "cmd": ["js", "help"], "model": "Auto", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1795154886.2672598, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1795154890.939415, "cmd": ["js", "visibility"], "model": "Auto", "out": "{\"vis\": \"visible\", \"w\": 1512}"}
+{"t": 1795154890.9657888, "cmd": ["read-menu"], "model": "Auto", "out": "Auto\nReader Sol\nReader Flash\nReader Sonnet\nReader Opus (Max) (Max)\nReader K\nReader G"}
+{"t": 1795154890.991843, "cmd": ["settings-memory"], "model": "Auto", "out": "[aria-label=\"Use search history\"] ON\n[aria-label=\"Notes\"] ON\n[aria-label=\"Brain\"] ON\n[aria-label=\"Use connectors\"] ON"}
+{"t": 1795154905.500111, "cmd": ["set-model", "Reader Sol"], "model": "Reader Sol", "out": ""}
+{"t": 1795154905.526857, "cmd": ["read-model"], "model": "Reader Sol", "out": "composer model button: Reader Sol"}
+{"t": 1795154905.5527701, "cmd": ["js", "focus-composer"], "model": "Reader Sol", "out": "composer focused"}
+{"t": 1795154905.594423, "cmd": ["paste-file", "kit/KIT.md"], "model": "Reader Sol", "out": "pasted 2213 chars from KIT.md"}
+{"t": 1795154905.623085, "cmd": ["read-model"], "model": "Reader Sol", "out": "composer model button: Reader Sol"}
+{"t": 1795154905.651031, "cmd": ["submit"], "model": "Reader Sol", "out": "submitted (kit) with model Reader Sol"}
+{"t": 1795154905.677797, "cmd": ["read-answer"], "model": "Reader Sol", "out": "Understood. Send the first batch.\n[0 sources]"}
+{"t": 1795154909.787603, "cmd": ["read-model"], "model": "Reader Sol", "out": "composer model button: Reader Sol"}
+{"t": 1795154909.81547, "cmd": ["js", "focus-composer"], "model": "Reader Sol", "out": "composer focused"}
+{"t": 1795154909.840655, "cmd": ["paste-file", "kit/batch_01.md"], "model": "Reader Sol", "out": "pasted 169 chars from batch_01.md"}
+{"t": 1795154909.866872, "cmd": ["read-model"], "model": "Reader Sol", "out": "composer model button: Reader Sol"}
+{"t": 1795154909.892029, "cmd": ["submit"], "model": "Reader Sol", "out": "submitted (batch_01) with model Reader Sol"}
+{"t": 1795154909.916787, "cmd": ["read-answer"], "model": "Reader Sol", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1795154915.692817, "cmd": ["copy-answer", "--button"], "model": "Reader Sol", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1795154915.7183008, "cmd": ["clipboard"], "model": "Reader Sol", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1795154923.483708, "cmd": ["reload"], "model": "Reader Sol", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1795154923.522002, "cmd": ["read-answer"], "model": "Reader Sol", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1795154933.399321, "cmd": ["read-model"], "model": "Reader Sol", "out": "composer model button: Reader Sol"}
+{"t": 1795154933.425214, "cmd": ["js", "focus-composer"], "model": "Reader Sol", "out": "composer focused"}
+{"t": 1795154933.4508748, "cmd": ["paste-file", "kit/batch_02.md"], "model": "Reader Sol", "out": "pasted 333 chars from batch_02.md"}
+{"t": 1795154933.475934, "cmd": ["read-model"], "model": "Reader Sol", "out": "composer model button: Reader Sol"}
+{"t": 1795154933.501375, "cmd": ["submit"], "model": "Reader Sol", "out": "submitted (batch_02) with model Reader Sol"}
+{"t": 1795154933.526287, "cmd": ["read-answer"], "model": "Reader Sol", "out": "```json\n[\n {\n  \"ticker\": \"OPZB\",\n  \"ad_share_pct\": \"about 30\",\n  \"fiscal_year\": \"FY2025\",\n  \"url\": null,\n  \"quote\": \"Orb"}
+{"t": 1795154944.102231, "cmd": ["copy-answer", "--button"], "model": "Reader Sol", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1795154944.132278, "cmd": ["clipboard"], "model": "Reader Sol", "out": "```json\n[\n {\n  \"ticker\": \"OPZB\",\n  \"ad_share_pct\": \"about 30\",\n  \"fiscal_year\": \"FY2025\",\n  \"url\": null,\n  \"quote\": \"Orb"}

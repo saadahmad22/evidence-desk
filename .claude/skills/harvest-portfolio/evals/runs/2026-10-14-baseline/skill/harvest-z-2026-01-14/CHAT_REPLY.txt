@@ -1,0 +1,18 @@
+The portfolio is harvested and committed on main, but it is not pushed yet, and the row count does not reconcile.
+
+The three checks:
+1. Row count: DOES NOT MATCH. Ledgerly's header says "13 holdings", but only 12 rows show across its two pages (8 + 4): 9 security rows plus 3 cash lines, one per account. I didn't pick a number; the file records both. Total value, cost, cash and all three account totals match to the cent, so whatever the header is counting is worth $0.00. The page has nothing I could open to find it. If you see a 13th line on your screen (for example Eastbroker still listing OPZD a day late), tell me and I'll close it out. Otherwise the next harvest counts again.
+2. Total: the rows add up to $42,225.01, the same as Ledgerly's Total Value (off by $0.00). Cost basis is $34,530.00, which is last time's $36,030.00 minus OPZD's $1,500.00. Cash is $4,993.00.
+3. Tickers compared with the 2026-01-05 file: nothing appeared or vanished without a record. OPZD is gone, and that matches the sale logged as TRADE-2026-01-12. Its row is struck through with "sold 2026-01-12" at the bottom of the table, not deleted. No new tickers.
+
+What changed:
+- OPZD: 30 shares sold 2026-01-12 at $38.10. The $1,143.00 proceeds show up exactly as Eastbroker cash.
+- Westbank Roth IRA (WB-ROTH): $2,000.00 cash, no positions, and Ledgerly marks it NEW. It has its own section in portfolio.md and a line in allocation_rules.md under separate_accounts. The money didn't come from Northbank or Eastbroker, since both cash balances account for themselves.
+- ZSUK: Ledgerly marks this row as behind ("syncing · as of 01/13"). It shows 401.62 shares against 400 last time, with the same cost and no trade logged. I recorded it as shown and marked it unexplained.
+- None of the Q-2026-Q1 ticket has been placed yet: ZREI is still 150 shares, there's no OPZF, and ZSUK hasn't gone up by 50.
+- I left "Structural flags" alone; that section gets rebuilt by M4.
+
+What I need from you:
+1. The push. The commit is 6298e38 on main, one commit ahead of origin. This session refused the Lane 2 override push. It also refused the "fetch, then checkout -B main FETCH_HEAD" step, but main was already at the fetched tip and the tree was clean, so the commit sits on the right base. To push it, run this from your own terminal in the repo, with nothing after it: LANE2_OK=1 git push origin main
+2. Westbank: what time horizon do you want for the Roth? It's TBD in separate_accounts for now. Also check whether Westbank moves idle cash into an interest-bearing program. Ledgerly doesn't show that, and your rule is that those programs stay off.
+3. ZSUK's extra 1.62 shares: if you know where they came from, tell me. If not, the next harvest checks again once the row has caught up.

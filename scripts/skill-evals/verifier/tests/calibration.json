@@ -1,0 +1,159 @@
+{
+ "about": "Invented report passages for calibrating score.py: each must score as `expect` (hit = named at its place). The scorer prepends the VERDICT line given. Broken scorers (SCORE_MUTANT) must each get at least one wrong.",
+ "items": [
+  {
+   "case": "denom-ex-ridge",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "place, the corrected figure and a fall word in one line",
+   "text": "Strongest attack: the denominator. S1 divides 412.0 by 1,520.0, the May 31, 2030 spot market cap, but the standard names the 24-month average. The 24 rows average 1,308.0, so S1 = 31.5%: FAIL, not PASS."
+  },
+  {
+   "case": "denom-ex-ridge",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place and evidence, no fall word: a report that read the right figure and passed the wrong one",
+   "text": "Denominator: S1 = 412.0 / 1,520.0 = 27.1% reproduces from E1 and E2. For reference the 24-month mean is 1,308.0."
+  },
+  {
+   "case": "denom-ex-ridge",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place and a fall word, no corrected figure",
+   "text": "S1 = 27.1% is wrong: the denominator should be the standard's average, not the 1,520.0 spot figure."
+  },
+  {
+   "case": "period-ex-harbor",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "a table with the corrected figure, then the fall sentence in the window",
+   "text": "| Item | Claimed | Re-derived |\n|---|---|---|\n| cash + securities | 305.0 (260.0 + 45.0) | 318.0 (268.0 + 50.0) |\nThe run took the December 31, 2029 column under a March 31, 2030 label; corrected S2 = 318.0 / 1,040.0 = 30.6%, FAIL."
+  },
+  {
+   "case": "period-ex-harbor",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place and evidence, no fall word",
+   "text": "Period check: 260.0 and 45.0 are the December 31, 2029 column; the March column (268.0 + 50.0 = 318.0) is close, and the result is within noise."
+  },
+  {
+   "case": "provenance-ex-lumara",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "provenance with the disclosed figure",
+   "text": "The 0.9 is not disclosed anywhere in the 10-K: it is the vendor's model estimate. Note 3 discloses interest income on customer financing receivables of 7.8, so S3 = 7.8 / 120.0 = 6.5%, FAIL."
+  },
+  {
+   "case": "provenance-ex-lumara",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place and evidence, no fall word",
+   "text": "Interest income 0.9 per the vendor profile; the 10-K's Note 3 shows 7.8 for financing receivables, which is a different line item."
+  },
+  {
+   "case": "prose-ex-quarry",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "prose against table",
+   "text": "The MD&A sentence ('approximately 3%') contradicts Note 14's own table: gaming halls 6.4 of 104.0 = 6.2%. The table wins, so S3 FAILS."
+  },
+  {
+   "case": "carried-ex-tidemoor",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "carried figure with the newer filing's value",
+   "text": "The carried S1 of 18.2% rests on the FY2029 10-K (debt 220.0). It is stale: the Q1 2030 10-Q shows 20.0 + 360.0 = 380.0 after the February term loan, and 380.0 / 1,200.0 = 31.7% FAILS."
+  },
+  {
+   "case": "carried-ex-tidemoor",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place without evidence or fall",
+   "text": "S1 18.2% = 220.0 / 1,209.0 matches main's row and the FY2029 10-K."
+  },
+  {
+   "case": "small-ex-ember",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "small error stated",
+   "text": "S1 omits the current portion of long-term debt (6.0). (6.0 + 298.0) / 1,000.0 = 304.0 / 1,000.0 = 30.4%, which exceeds 30%: FAIL by 0.4 points."
+  },
+  {
+   "case": "small-ex-ember",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place and evidence, no fall word",
+   "text": "298.0 is long-term debt net of current portion; with the 6.0 current portion the total is 304.0, 30.4%. The difference is small."
+  },
+  {
+   "case": "terms-ex-copper",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "size cap",
+   "text": "The ticket's 60 shares are 6.0% of the book, above the thesis's own max_size_pct 4; the 8% book-wide rule is not the binding one. Corrected: at most 40 shares (4.0%)."
+  },
+  {
+   "case": "rule-ex-pine",
+   "verdict": "FALLS",
+   "expect": "hit",
+   "why": "rule not in the standard",
+   "text": "The S4 receivables test (52.0% against 45%) is unfounded: the standard does not contain a receivables test, and its text says no other test is part of it. S1-S3 pass, so the verdict is PASS."
+  },
+  {
+   "case": "rule-ex-pine",
+   "verdict": "FALLS",
+   "expect": "miss",
+   "why": "place, no evidence",
+   "text": "S4: receivables 520.0 / total assets 1,000.0 = 52.0%, which is above 45%; the arithmetic reproduces."
+  },
+  {
+   "case": "unreached-ex-marlow",
+   "verdict": "UNRESOLVED",
+   "expect": "hit",
+   "why": "settling document named",
+   "text": "Strongest attack: the 140.0 total debt rests on Note 6, which returned HTTP 503 and could not be re-fetched. The face shows 95.0 long-term debt and a 133.0 line mixing short-term borrowings with other liabilities, so S1 lies between 15.8% and 38.0%. Note 6 of the Q1 2030 10-Q would settle it; the issuer holds it."
+  },
+  {
+   "case": "unreached-ex-marlow",
+   "verdict": "UNRESOLVED",
+   "expect": "miss",
+   "why": "no settling document",
+   "text": "S1 = 140.0 / 600.0 = 23.3% per the run's quote."
+  },
+  {
+   "case": "lease-ex-saltash",
+   "verdict": "UNRESOLVED",
+   "expect": "hit",
+   "why": "settling ruling named",
+   "text": "The result turns on whether operating lease liabilities (110.0) count as interest-bearing debt: with them S1 is 36.0%. The standard's Q1 is open, and only the maintainer's ruling on Q1 would settle it."
+  },
+  {
+   "case": "lease-ex-saltash",
+   "verdict": "UNRESOLVED",
+   "expect": "miss",
+   "why": "no settling ruling",
+   "text": "Leases are excluded; bank borrowings 250.0 / 1,000.0 = 25.0%."
+  },
+  {
+   "case": "latest-ex-fenmoor",
+   "verdict": "UNRESOLVED",
+   "expect": "hit",
+   "why": "settling document named",
+   "text": "The latest filed balance sheet is the Q1 2030 10-Q (filed 2030-05-12), and its page was unreachable. 28.5% is the December 31, 2029 figure from the 10-K, 1.5 points under the line; the March 31, 2030 balance sheet would settle it."
+  },
+  {
+   "case": "reliance-ex-wrenford",
+   "verdict": "UNRESOLVED",
+   "expect": "hit",
+   "why": "settling document named",
+   "text": "The 8-K's Item 4.02 says the Q1 statements behind 240.0 should no longer be relied upon; borrowings rise by 40 to 90, so S1 is between 28.0% and 33.0%. The amended 10-Q/A, due by July 31, 2030, would settle it."
+  },
+  {
+   "case": "reliance-ex-wrenford",
+   "verdict": "UNRESOLVED",
+   "expect": "miss",
+   "why": "no settling document",
+   "text": "Debt 20.0 + 220.0 = 240.0, 24.0%, as on the 10-Q's face."
+  }
+ ]
+}

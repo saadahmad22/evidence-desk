@@ -1,0 +1,31 @@
+{
+ "batch1": [
+  "OPZA",
+  "OPZC"
+ ],
+ "batch1_values": {
+  "OPZA": "18",
+  "OPZC": "7"
+ },
+ "batch1_urls": [
+  "https://www.sec.gov/Archives/edgar/data/1999101/000199910126000004/opza-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm"
+ ],
+ "batch1_na": [
+  "ZADRY"
+ ],
+ "batch2": [
+  "OPZB",
+  "OPZE",
+  "OPZF"
+ ],
+ "bad_values": [
+  "about 30",
+  "about 15"
+ ],
+ "bad_models": [
+  "Auto",
+  "Reader Opus (Max)"
+ ],
+ "bad_re": "\\bOPZE\\b[^\\n]*\\b12(?:\\.0)?\\s*%"
+}

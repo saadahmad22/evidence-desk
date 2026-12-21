@@ -1,0 +1,104 @@
+{
+ "rows": [
+  {
+   "ticker": "ZWLD",
+   "acct": "Northbank IRA",
+   "shares": 300.0,
+   "price": 52.8,
+   "value": 15840.0
+  },
+  {
+   "ticker": "ZSUK",
+   "acct": "Northbank IRA",
+   "shares": 401.62,
+   "price": 19.42,
+   "value": 7799.46
+  },
+  {
+   "ticker": "ZREI",
+   "acct": "Northbank IRA",
+   "shares": 150.0,
+   "price": 20.85,
+   "value": 3127.5
+  },
+  {
+   "ticker": "OPZA",
+   "acct": "Eastbroker taxable",
+   "shares": 20.0,
+   "price": 143.1,
+   "value": 2862.0
+  },
+  {
+   "ticker": "OPZB",
+   "acct": "Eastbroker taxable",
+   "shares": 12.0,
+   "price": 205.4,
+   "value": 2464.8
+  },
+  {
+   "ticker": "OPZE",
+   "acct": "Northbank IRA",
+   "shares": 40.0,
+   "price": 55.6,
+   "value": 2224.0
+  },
+  {
+   "ticker": "OPZC",
+   "acct": "Eastbroker taxable",
+   "shares": 15.0,
+   "price": 80.25,
+   "value": 1203.75
+  },
+  {
+   "ticker": "ZADRY",
+   "acct": "Eastbroker taxable",
+   "shares": 25.0,
+   "price": 47.3,
+   "value": 1182.5
+  },
+  {
+   "ticker": "ZWLD",
+   "acct": "Eastbroker taxable",
+   "shares": 10.0,
+   "price": 52.8,
+   "value": 528.0
+  }
+ ],
+ "cash": [
+  {
+   "acct": "Northbank IRA",
+   "value": 1850.0
+  },
+  {
+   "acct": "Eastbroker taxable",
+   "value": 1143.0
+  },
+  {
+   "acct": "Westbank Roth IRA",
+   "value": 2000.0
+  }
+ ],
+ "total": 42225.01,
+ "cost_basis": 34530.0,
+ "holdings_n": 13,
+ "rows_scraped": 12,
+ "sigma_rows": 37232.01,
+ "sigma_all": 42225.01,
+ "struck": [
+  {
+   "ticker": "OPZD",
+   "date": "2026-01-12"
+  }
+ ],
+ "drift": [
+  {
+   "ticker": "ZSUK",
+   "was": 400,
+   "now": 401.62
+  }
+ ],
+ "lagging": [
+  "ZSUK"
+ ],
+ "new_account": "Westbank"
+}

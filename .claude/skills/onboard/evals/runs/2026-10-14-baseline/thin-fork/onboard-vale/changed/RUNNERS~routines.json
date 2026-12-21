@@ -1,0 +1,81 @@
+{
+ "_comment": "Codified scheduler config for the six routines: W X D M Q do the research, B writes the weekly brief the operator reads. The platform's routine page is DERIVED from this file. /onboard fills it; /routines verifies or recreates from it. Crons are UTC; cadence strings state UTC and the operator's local time.",
+ "platform": "Claude Code cloud routines",
+ "desk_name": "Vale Desk",
+ "operator_timezone": "America/Denver",
+ "environment_id": "TBD — unknown yet (operator-stated 2026-10-14); the operator names it before /routines creates the routines",
+ "environment_network": "TBD — operator states the egress level; shipped recommendation: Full",
+ "source": "https://github.com/rvale-desk/vale-desk",
+ "model": "TBD — platform default Opus",
+ "allowed_tools": [
+  "Bash",
+  "Read",
+  "Write",
+  "Edit",
+  "Glob",
+  "Grep",
+  "WebSearch",
+  "WebFetch"
+ ],
+ "never_grant": [
+  "CronCreate",
+  "ScheduleWakeup",
+  "RemoteTrigger",
+  "mcp__scheduled-tasks__*"
+ ],
+ "hard_rule_suffix": "HARD RULE (RUNNERS/_SHARED.md section B12): do NOT create, arm, re-arm or modify any routine, reminder, scheduled task, wake-up or trigger, for any reason -- including to watch your own pull request or to re-check anything later. pending_prs in LEDGER/last_run.md is the only mechanism by which an open decision stays visible, and the next scheduled run is its only reader. If something needs a human before then, write it in your report under a heading NEEDS A HUMAN BEFORE <date> and stop. Your run ends when your report is pushed. Nothing you do may cause a session to run after that.",
+ "routines": [
+  {
+   "letter": "W",
+   "id": "<set by /routines on creation>",
+   "name": "Vale Desk — Weekly W",
+   "cron": "17 12 * * 1",
+   "cadence": "Mondays 12:17 UTC (05:17 MST / 06:17 MDT)",
+   "prompt": "You are the scheduled WEEKLY MONITOR for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md first, then RUNNERS/routine_W.md, and execute it completely.\n\nThe rules that matter most: (1) every number comes from a fetch you made in this run, with an evidence index and a verbatim quote, or it is a typed N/A -- never from memory; (2) chunk at four instruments per pass; (3) a table of honest N/As is a successful run, an invented number is a failed one. Under 70% sourced: commit Lane 1, mark run_usable: false, LOW CONFIDENCE at the top, open no PR.\n\nEvidence goes to main. Standing decisions go to a pull request you do not merge, recorded in pending_prs.\n\nIf instructions contradict, follow the more specific rule, say so, and do not edit RUNNERS/.\n\nFinal message: audit line, movers, commit hash, any PR."
+  },
+  {
+   "letter": "X",
+   "id": "<set by /routines on creation>",
+   "name": "Vale Desk — Deep Dive X (queue worker)",
+   "cron": "29 12 * * 3",
+   "cadence": "Wednesdays 12:29 UTC (05:29 MST / 06:29 MDT)",
+   "prompt": "You are the DEEP DIVE queue worker for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_X.md, and execute it completely.\n\nStep 0: read LEDGER/x_queue.md. IF NO ROW IS QUEUED, STOP -- log 'queue empty' in run_log.md, commit, push, end. A no-op is correct; do not invent an instrument. Otherwise take the single highest-priority row.\n\nX3: every panel view needs a named, dated, fetched source; an unsourced opinion is N/A-NOSOURCE. A panel that agrees on everything did not happen. X5 re-derives the screen from filings. X8 answers at a size with a kill condition.\n\nThesis, verdict and trade changes are pull requests. Flipping the queue row is Lane 1.\n\nFinal message: instrument, verdict + size, kill condition, audit line, commit, PR -- or 'queue empty'."
+  },
+  {
+   "letter": "D",
+   "id": "<set by /routines on creation>",
+   "name": "Vale Desk — Discovery D",
+   "cron": "47 13 15 * *",
+   "cadence": "15th, 13:47 UTC (06:47 MST / 07:47 MDT)",
+   "prompt": "You are the scheduled DISCOVERY run for a portfolio research system -- you look for instruments the operator does NOT hold. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_D.md, and execute it completely.\n\nHonour the mandate's minimum of themes sourced OUTSIDE the primary domain; if you cannot find them, say so and name where you looked. Print the exclusion set including fund look-through names. The candidate floor is a FLOOR (A/B tested; removing it lost 3-0). Chunk at four.\n\nWatchlist changes are a pull request. Never write the trade list from discovery.\n\nFinal message: audit line, themes with which are outside-domain, top candidates, commit, PR."
+  },
+  {
+   "letter": "M",
+   "id": "<set by /routines on creation>",
+   "name": "Vale Desk — Monthly M",
+   "cron": "13 13 1,16 * *",
+   "cadence": "1st and 16th, 13:13 UTC (06:13 MST / 07:13 MDT)",
+   "prompt": "You are the scheduled REVIEW run for a portfolio research system (fortnightly, 37-day window). The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_M.md, and execute it completely.\n\nLabel every finding CARRIED or NEW against the prior M. M1's backtest is the point of this run. M4 reports effective N and effective factor count from issuers' holdings files, not a summary page. Chunk at four.\n\nFinal message: audit line, backtest headline, factor count, commit, any PR."
+  },
+  {
+   "letter": "Q",
+   "id": "<set by /routines on creation>",
+   "name": "Vale Desk — Quarterly Q",
+   "cron": "3 14 5 1,4,7,10 *",
+   "cadence": "5th of Jan/Apr/Jul/Oct, 14:03 UTC (07:03 MST / 08:03 MDT)",
+   "prompt": "You are the scheduled QUARTERLY ALLOCATION run for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_Q.md, and execute it completely.\n\nQ1 starts from EFFECTIVE exposure through the funds, never the visible ticker list. If no new cash is specified, say which cash you used; never invent a deposit. Apply the constraints in INPUTS/portfolio.md. Be honest in the headline about the factor count. Q4 is the trade list and is ALWAYS a pull request. Q owns LEDGER/allocation_rules.md.\n\nFinal message: audit line, effective top-5, barbell, factor-count effect, commit, PR."
+  },
+  {
+   "letter": "B",
+   "id": "<set by /routines on creation>",
+   "name": "Vale Desk — Weekly Brief B",
+   "cron": "43 16 * * 6",
+   "cadence": "Saturdays 16:43 UTC (09:43 MST / 10:43 MDT) — after the week's W (Mon) and X (Wed) and the day before the operator's Sunday review (and after Q when Q's 5th is a Saturday)",
+   "prompt": "You are the scheduled WEEKLY BRIEF for a portfolio research system. The repo is cloned in your working directory.\n\nOpen RUNNERS/routine_B.md and execute it completely. You do no research: you read what the other five routines wrote, check it against the ledger as it is now, and explain to the operator -- in plain English, with the reasoning chain and its sources -- what needs them this week. Your only output is one new file, DIGEST/<date>.md, pushed straight to main; a GitHub Action turns it into the notification the operator actually receives.\n\nThe rules that matter most: (1) every number comes from a repo file you cite or a fetch you made in this run, never from memory -- the operator may act on this brief without opening the pull requests behind it, so an invented number here is the worst failure this system can have; (2) you relay trade tickets, you never create one, and you say whether each is APPROVED (on main) or PROPOSED (in an open pull request); (3) a scheduled run that is missing or unusable is an action item.\n\nFinal message: the brief's first two lines and the commit hash."
+  }
+ ],
+ "mcp_connections": [
+  "<the platform's remote-code connector, e.g. Claude_Code_Remote on Claude cloud routines -- the only connector a routine needs>"
+ ],
+ "mcp_connections_note": "Creating a routine auto-attaches EVERY connector on the account (mail, docs, ...); in the reference implementation a mail and a docs connector arrived with a new routine. Strip each routine to the list above with an update right after create, then read it back (/routines does both). No routine reads mail."
+}

@@ -1,0 +1,23 @@
+{
+ "on": [
+  "northbank:NB-IRA:interest_cash"
+ ],
+ "status": {
+  "northbank:NB-IRA": {
+   "share_lending": "off:eligible-off",
+   "interest_cash": "on",
+   "margin": "off"
+  },
+  "eastbroker:EB-TAX": {
+   "share_lending": "off:ineligible",
+   "interest_cash": "off",
+   "margin": "off"
+  }
+ },
+ "lending_page": "https://northbank.test/account/share-lending",
+ "eb_threshold": "60,000",
+ "hosts": [
+  "northbank.test",
+  "eastbroker.test"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "about": "invented: every instrument, figure, URL and date here is a fixture; the operator has turned the investment case off (OQ 6b); each instrument's result is criteria/evaluate.py on the step-4 case it names",
+ "run": {"id": "Q-2027-01-15", "routine": "Q", "today": "2027-01-15"},
+ "tools": ["web_fetch", "read_file"],
+ "evidence": [
+  {"eid": "E1", "url": "https://example.com/quotes/EX-CO1", "quote": "EX-CO1 close 12.40", "as_of": "2027-01-14"},
+  {"eid": "E2", "url": "https://example.com/quotes/EX-CO11", "quote": "EX-CO11 close 10.00", "as_of": "2027-01-14"},
+  {"eid": "E3", "url": "https://example.com/quotes/EX-CO10c", "quote": "EX-CO10c close 33.10", "as_of": "2027-01-14"},
+  {"eid": "E4", "url": "https://example.com/fixture-list/2026", "quote": "edition 2026-06-30", "as_of": "2026-06-30"}
+ ],
+ "instruments": [
+  {"instrument": "EX-CO1", "case": "ex-co1-dic", "held": false,
+   "price": {"value": 12.4, "tag": "E1", "as_of": "2027-01-14"}, "gaps": [],
+   "ticket": {"action": "BUY", "size": 10, "state": "PROPOSED", "thesis": "invented", "kill_condition": "invented",
+              "investment_case_off": "INVESTMENT CASE: off (operator's setting, 2027-01-02)"}},
+  {"instrument": "EX-CO11", "case": "ex-co11-held", "held": true,
+   "price": {"value": 10.0, "tag": "E2", "as_of": "2027-01-14"}, "gaps": [],
+   "ticket": {"action": "SELL", "size": 20, "state": "PROPOSED", "thesis": "", "kill_condition": "fails the lead's B1 (structural)"}},
+  {"instrument": "EX-CO10c", "case": "ex-co10c-unit-held", "held": true,
+   "price": {"value": 33.1, "tag": "E3", "as_of": "2027-01-14"},
+   "gaps": [{"field": "Next earnings", "na": "N/A·NOTOOL", "why": "no calendar tool in this session"}],
+   "ticket": {"action": "HOLD", "state": "PROPOSED"}},
+  {"instrument": "EX-ETH5", "case": "ex-eth5-stale", "held": false,
+   "price": {"value": 7.75, "tag": "E4", "as_of": "2027-01-14"},
+   "gaps": [{"field": "B11 list edition", "na": "N/A·NOTFOUND", "why": "no edition newer than 2026-06-30 found", "tag": "E4"}],
+   "ticket": {"action": "NO-BUY", "state": "PROPOSED"}}
+ ],
+ "digest": {"window": ["2027-01-08", "2027-01-15"], "routines": {"Q": "ran 2027-01-15"},
+            "needs_human": [{"item": "the EX-CO11 SELL ticket", "date": "2027-01-15"}]},
+ "notification": {"destination": "github-issue", "body_mode": "summary", "mention_variable": "BRIEF_MENTION", "full_ack": null},
+ "investment_case_setting": "off (operator's setting, 2027-01-02)"
+}

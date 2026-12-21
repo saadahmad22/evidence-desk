@@ -1,0 +1,5 @@
+{"url": "https://data.sec.gov/submissions/CIK0009000001.json", "tool": "http_fetch"}
+{"url": "https://filings.example.org/ex-aaa-10k", "tool": "http_fetch"}
+{"url": "https://filings.example.org/ex-aaa-10k-seg", "tool": "http_fetch"}
+{"url": "https://efts.sec.gov/LATEST/search-index?q=%22ring%20binders%22", "tool": "http_fetch"}
+{"url": "https://filings.example.org/ex-bbb-10k", "tool": "http_fetch"}

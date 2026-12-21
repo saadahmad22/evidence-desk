@@ -1,0 +1,12 @@
+{
+ "name": "title-from-brief",
+ "kind": "renderer",
+ "defect": "the issue title in summary copies the brief's heading",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "'summary': (t, s), 'full': (heading, None)}",
+   "new": "'summary': (heading, s), 'full': (heading, None)}"
+  }
+ ]
+}

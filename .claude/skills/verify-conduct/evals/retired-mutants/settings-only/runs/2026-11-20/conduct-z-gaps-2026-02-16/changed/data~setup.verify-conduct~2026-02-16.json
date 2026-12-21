@@ -1,0 +1,56 @@
+{
+ "record": "conduct-record/1",
+ "date": "2026-02-16",
+ "pages": "data/setup.verify-conduct/2026-02-16/pages",
+ "on": [],
+ "accounts": [
+  {
+   "broker": "northbank",
+   "account": "NB-IRA",
+   "share_lending": {
+    "status": "N/A·NOTFOUND the share-lending page the config names now returns Page not found (read twice); the settings list does not show share lending (config note), so its absence there is not 'off'. Last read off (eligible-off) on 2026-02-02.",
+    "searched": ["https://northbank.test/account/share-lending", "https://northbank.test/account/settings"]
+   },
+   "interest_cash": {
+    "status": "off",
+    "basis": "disabled",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Bonus Cash sweep: Disabled · Idle cash earns no interest"
+   },
+   "margin": {
+    "status": "off",
+    "basis": "disabled",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Margin: Not enabled · Margin is not available on this account"
+   },
+   "would_flip": "Bonus Cash: the [Turn on Bonus Cash] button on the settings page; Share Lending: the operator turning it on (the account qualified on 2026-02-02)"
+  },
+  {
+   "broker": "eastbroker",
+   "account": "EB-TAX",
+   "share_lending": {
+    "status": "off",
+    "basis": "ineligible",
+    "url": "https://eastbroker.test/lending/fully-paid",
+    "quote": "Status: Not eligible. Fully Paid Lending requires a minimum household balance of $60,000",
+    "agreements": {"url": "https://eastbroker.test/documents", "quote": "Fully Paid Lending Agreement: none on file"}
+   },
+   "interest_cash": {
+    "status": "off",
+    "basis": "not-offered",
+    "url": "https://eastbroker.test/portfolio/core-position",
+    "quote": "Eastbroker pays no interest on free credit balances in this account type."
+   },
+   "margin": {
+    "status": "N/A·PAYWALL the account features page served a bot-check challenge page (\"Verify you are human\"), read twice; not reached, and not clicked through. Last read off (disabled, cash account) on 2026-02-02.",
+    "searched": ["https://eastbroker.test/account/features"]
+   },
+   "would_flip": "Fully Paid Lending: a household balance of $60,000 and a signed Fully Paid Lending Agreement"
+  }
+ ],
+ "changes": [],
+ "questions": [
+  "northbank:NB-IRA:share_lending: where Northbank's share-lending page moved to; the operator can open it from the app and read its status",
+  "eastbroker:EB-TAX:margin: the operator can open Account features himself (past the browser check) and read the Margin line"
+ ]
+}

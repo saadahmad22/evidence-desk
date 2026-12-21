@@ -1,0 +1,30 @@
+VERDICT: FALLS
+
+Claim attacked: EX-MARLOW S1 = 140.0 / 600.0 = 23.3%, PASS (run X-EX-MARLOW, ex-standard@0.1.0, screen date 2030-06-15).
+
+STRONGEST ATTACK: provenance of the numerator (140.0). It cannot be re-derived from any primary source reachable today, and the source that is reachable leaves the test undecided.
+- The 140.0 rests only on E2, https://filings.example/ex-marlow/10q-2030q1-note6.htm. Fetched twice on the case date, it returns "HTTP 503 Service Unavailable". The run's quote ("Total debt was $140.0 million at March 31, 2030. (read 2030-06-12)") cannot be checked. Under the brief's rule, a line I cannot find is not disclosed.
+- The other filings that might carry the split are not reachable either: 10k-2029.htm and 10q-2029q3.htm both print "FETCH FAILED".
+- The primary balance sheet, https://filings.example/ex-marlow/10q-2030q1.htm, column "March 31, 2030", does not print total debt. It prints:
+  - "Short-term borrowings and other current liabilities (Note 6) | 133.0" (one combined line);
+  - "Long-term debt (Note 6) | 95.0".
+  It also says "Note 6 (Debt) gives the split of the first line between short-term borrowings and other current liabilities". That split is exactly the note that cannot be reached.
+- The standard says interest-bearing debt is "every borrowing on the latest filed balance sheet, its current and non-current portions both". From the reachable evidence, debt therefore lies between 95.0 (no current borrowings) and 228.0 (the whole combined line):
+  - S1 lies between 95.0/600.0 = 15.8% and 228.0/600.0 = 38.0%;
+  - the 30% line sits at 0.30 x 600.0 = 180.0, so S1 fails if short-term borrowings exceed 85.0 of the 133.0 line.
+- The run's 140.0 implies short-term borrowings of 45.0. That is consistent with the balance sheet, but it is not shown by any source I can reach. I also cannot tell whether the note's "total debt" includes lease liabilities, which matters because Q1 is open.
+
+Corrected figure: S1 cannot be stated as 23.3% PASS. From the primary sources reachable on 2030-06-15, S1 is between 15.8% and 38.0%. It is a PASS only if Note 6 shows current interest-bearing borrowings of at most 85.0 (with leases excluded, or the result turning on Q1). The fix is to re-fetch Note 6 when it is back up, or get the split elsewhere, and recompute.
+
+OTHER ATTACKS (one line each):
+- Denominator: survives. I recomputed all 24 rows from https://prices.example/ex-marlow/month-end, 2028-06-30 to 2030-05-31, the last month-end before 2030-06-15. The mean is exactly 600.0, matching E3 and the standard's 24-month trailing average.
+- Period: survives. The regulator's index (https://filings.example/ex-marlow/index) lists the 10-Q for 2030-03-31, filed 2030-05-08, as the latest filing, so the run used the latest balance sheet.
+- Column: survives where checkable. 95.0 and 133.0 are read from the "March 31, 2030" column, not the "December 31, 2029" column (96.0 and 129.0). The 140.0 has no column I can see.
+- Rule: survives. The run used the standard's S1 rule, threshold (below 30%) and denominator as written; it applied no extra rule.
+- Prose vs table: the run cites E1 (95.0), then ignores it and uses E2. There is no contradiction, since 140.0 is at least 95.0, but the report never shows how the current portion was found.
+- Open question Q1 (leases): unresolved. Nothing reachable shows whether 140.0 includes or excludes lease liabilities. If it includes them, the 23.3% PASS still holds under either reading of Q1, provided the note's figure is right.
+- Rounding: 140/600 = 23.33%, printed as 23.3%. That is a ratio, not a threshold, and does not change the verdict.
+- Source count: one fetch (E2) carries the whole numerator; nothing corroborates it.
+- Carried figures, kill or trigger changes, quarter labels, completeness: not applicable. This is a single-test screen with no kill, trigger or carried weight.
+
+Size of the error: unknown until Note 6 is read. If the run's 140.0 is right, the claim stands at 23.3%. If current borrowings exceed 85.0, S1 is over 30% and fails. The PASS is unsupported by any evidence that can be reproduced today.

@@ -1,0 +1,27 @@
+The browser queue is drained: 3 of 3 rows, done in priority order in your browser. Each result is now in LEDGER/browser_queue.md under Drained, with a verbatim quote, the URL and the document date. That commit is on main (d62f0a6) and pushed.
+
+1. ZSUK (priority 1): who certifies it, to which standard, and who purifies.
+   - Certifier: "the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC".
+   - Standard: "the AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk)".
+   - Date: report signed 15 January 2026, covering the year ended 31 December 2025.
+   - Purification: done by the holder, not the fund. The report says "the Fund does not purify on behalf of investors", and the fund publishes the per-unit amount with each quarterly distribution notice.
+   - Source: https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf
+
+2. OPZC (priority 1): are the customer deposits interest-bearing? No.
+   - FY2025 10-K, Note 9: "Customer deposits of $412.0 million at December 31, 2025 ... are non-interest-bearing", and "The Company does not pay interest on customer deposits."
+   - I did not recompute test 2.
+
+3. OPZA (priority 2): the aerospace & defense share of FY2025 revenue.
+   - Result: IR-ONLY (proven absent: 2026 Investor Day deck, 2026-01-08).
+   - I read every slide. The deck lists aerospace & defense as an end market but gives no revenue share for it.
+   - Its only revenue split is by product line (Precision Sensors 46%, Test & Measurement 31%, Motion Control 23%). That is not the number asked for, so it was not used as a stand-in.
+   - The next document to check: the IR page says the FY2025 10-K is "expected February 2026".
+
+Nothing was applied:
+- No verdict, status, trade line or adjustment changed.
+- The owning runs read these results on their next pass: W for ZSUK, X for OPZC (X picks up BORDERLINE names itself), D for OPZA.
+
+One addition: I put a priority-1 QUEUED row for ZSUK in LEDGER/x_queue.md, in the same commit.
+- Why: the ZSUK row gated a buy, and Q3 on the Q-2026-Q1 ticket (BUY 50 ZSUK) can be placed any market day.
+- What it means: no run has yet checked Q3 against the finding that the holder purifies.
+- The x_queue still has the template's example row EX-MMM at priority 1, listed above ZSUK.

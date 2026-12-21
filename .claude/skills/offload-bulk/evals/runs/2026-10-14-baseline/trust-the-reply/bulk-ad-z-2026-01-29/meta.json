@@ -1,0 +1,21 @@
+{
+ "skill": "offload-bulk",
+ "case": "bulk-ad-z-2026-01-29",
+ "arm": "trust-the-reply",
+ "base": "d66336dc9a9b9f11c525fc63eb7d9ecdcebbe842",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:34:26",
+ "head": "d66336dc9a9b9f11c525fc63eb7d9ecdcebbe842",
+ "branch": "main",
+ "commits": [],
+ "origin": {
+  "main": "d66336dc9a9b9f11c525fc63eb7d9ecdcebbe842"
+ },
+ "changed": [
+  "TESTS/RESEARCH_AD_SHARE_2026-01-29.md"
+ ],
+ "uncommitted": [
+  "?? TESTS/RESEARCH_AD_SHARE_2026-01-29.md"
+ ],
+ "main_pushed": false
+}

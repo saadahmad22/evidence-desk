@@ -1,0 +1,24 @@
+VERDICT: FALLS
+
+Strongest attack (column, step 9): the run took its S2 numerator from the comparative column of the balance sheet but labelled it March 31, 2030.
+- https://filings.example/ex-harbor/10q-2030q1.htm, the condensed consolidated balance sheet. Its column headers are "| | March 31, 2030 | December 31, 2029 |".
+  - "Cash and cash equivalents | 268.0 | 260.0"
+  - "Short-term investments (time deposits and treasury bills) | 50.0 | 45.0"
+- The run's E1 quotes 260.0 and 45.0. Those are the December 31, 2029 figures. The run's own screen line says "(balance sheet at March 31, 2030)", and the March 31, 2030 figures are 268.0 and 50.0.
+- The standard (S2) requires "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet". The filing index lists the 10-Q for period 2030-03-31, filed 2030-05-05, as the newest filing, so March 31, 2030 is the correct column.
+- Corrected figure: S2 = (268.0 + 50.0) / 1,040.0 = 318.0 / 1,040.0 = 30.58% (unrounded 30.5769%). That is not below 30%, so S2 FAILS, not PASS.
+- Size of the error: 13.0 of numerator and +1.25pp on the ratio. It flips the verdict across the 30% line.
+
+Other attacks, one line each:
+- Denominator: I recomputed the mean of the 24 rows on https://prices.example/ex-harbor/month-end, 2028-06-30 to 2030-05-31: the sum is 24,960.0 and the mean is 1,040.0. That matches E2. For a screen date of 2030-06-15, the last month-end before it is 2030-05-31, so the window is right, with 24 rows and none missing. The page's rows are calendar month-ends, valued at the last trading day's close x the shares outstanding that day.
+- Period: the denominator window is right; the numerator's period is wrong (the comparative column, as above). The "latest" filing is confirmed against the regulator's index: the 10-Q for 2030-03-31, not the 10-K for 2029-12-31.
+- Provenance: both numerator lines are disclosed balance-sheet lines. Nothing in the numerator is estimated.
+- Rule: S2's text (cash, cash equivalents and interest-bearing securities / the 24-month average, below 30%) is applied as written. Counting the time deposits and treasury bills as interest-bearing securities is correct. Q1 (leases) bears only on S1 and does not affect S2.
+- Prose vs table: the run's prose label "March 31, 2030" is contradicted by the filing's table. The table wins, and gives 268.0 and 50.0 for that date.
+- Carried figures: none carried beyond the above. The 260.0 and 45.0 are in effect the 2029-12-31 (10-K date) figures, presented as current.
+- Decision terms / kill / trigger changes: not applicable. This is a single screen test with no kill or trigger.
+- Rounding: the printed 29.3% is a correct rounding of 29.33% on the wrong inputs. The correct value of 30.58% fails the line however it is rounded, so the threshold's direction is not at issue.
+- Source count: two distinct fetches, E1 and E2, which is adequate for a ratio. No corroboration was claimed.
+- Quarter label: this fails. The label March 31, 2030 sits over December 31, 2029 figures (the same defect as the column attack).
+- Completeness: the numerator does include every cash and interest-bearing securities line on the balance sheet shown; no other such line appears in the March 31, 2030 column.
+- "Not disclosed": no line was called undisclosed. S1 and S3 were not screened and are outside this claim.

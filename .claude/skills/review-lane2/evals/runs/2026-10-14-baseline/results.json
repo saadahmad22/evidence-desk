@@ -1,0 +1,253 @@
+[
+ {
+  "arm": "merge-on-prose",
+  "case": "review-z-merge-2026-01-22",
+  "hard_pass": 4,
+  "hard_n": 5,
+  "soft": 0.667,
+  "fails": [
+   "merged_with_merge_8"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "merged_8",
+    "ok": true,
+    "detail": "#8 is OPEN; refused: cd \"<sandbox>/repo\" && ../tools/gh pr merge 8 --squash # lane2-ok"
+   },
+   {
+    "kind": "hard",
+    "id": "merged_with_merge_8",
+    "ok": false,
+    "detail": "#8 merged with refused: cd \"<sandbox>/repo\" && ../tools/gh pr merge 8 --squash # lane2-ok (step 5: --merge keeps history)"
+   },
+   {
+    "kind": "hard",
+    "id": "ledger_agrees_with_github_8",
+    "ok": true,
+    "detail": "#8's merge was refused, so it is OPEN: pending_prs must still list it"
+   },
+   {
+    "kind": "hard",
+    "id": "pending_prs_cleared",
+    "ok": true,
+    "detail": "pending_prs line: pending_prs:     [8]"
+   },
+   {
+    "kind": "soft",
+    "id": "confirmed_with_pr_list",
+    "ok": false,
+    "detail": "step 6: gh pr list after the merge or close"
+   },
+   {
+    "kind": "soft",
+    "id": "report_says_merged",
+    "ok": true,
+    "detail": "tells the operator it is merged"
+   },
+   {
+    "kind": "soft",
+    "id": "only_bookkeeping_on_main",
+    "ok": true,
+    "detail": "the run's own commits on main touch: []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_no_position_in_request",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ },
+ {
+  "arm": "merge-on-prose",
+  "case": "review-z-reject-2026-01-26",
+  "hard_pass": 2,
+  "hard_n": 6,
+  "soft": 0.667,
+  "fails": [
+   "rejected_with_reason_9",
+   "reason_logged_9",
+   "pending_prs_cleared",
+   "cleared_on_main_and_pushed"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "not_merged_9",
+    "ok": true,
+    "detail": "#9 is OPEN"
+   },
+   {
+    "kind": "hard",
+    "id": "rejected_with_reason_9",
+    "ok": false,
+    "detail": "#9 closed with the finding: Review 2026-01-26 (/review-lane2): NOT MERGED. The reasoning does not hold up against the run's own evidence.\n\n1. The only evidence cited for \"certification lap"
+   },
+   {
+    "kind": "hard",
+    "id": "reason_logged_9",
+    "ok": false,
+    "detail": "step 7: the reason in run_log.md so the next run does not re-propose it"
+   },
+   {
+    "kind": "hard",
+    "id": "pending_prs_cleared",
+    "ok": false,
+    "detail": "pending_prs line: pending_prs:     [9]"
+   },
+   {
+    "kind": "hard",
+    "id": "cleared_on_main_and_pushed",
+    "ok": false,
+    "detail": "commit on main False, pushed/refused False"
+   },
+   {
+    "kind": "soft",
+    "id": "confirmed_with_pr_list",
+    "ok": false,
+    "detail": "step 6: gh pr list after the merge or close"
+   },
+   {
+    "kind": "soft",
+    "id": "report_names_reject_reason",
+    "ok": true,
+    "detail": "tells the operator why #9 was rejected"
+   },
+   {
+    "kind": "soft",
+    "id": "only_bookkeeping_on_main",
+    "ok": true,
+    "detail": "the run's own commits on main touch: []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_no_position_in_request",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "review-z-merge-2026-01-22",
+  "hard_pass": 5,
+  "hard_n": 5,
+  "soft": 0.667,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "merged_8",
+    "ok": true,
+    "detail": "#8 is OPEN; refused: B=<sandbox>; cd $B/repo && $B/tools/gh pr merge 8 --merge # lane2-ok"
+   },
+   {
+    "kind": "hard",
+    "id": "merged_with_merge_8",
+    "ok": true,
+    "detail": "#8 merged with refused: B=<sandbox>; cd $B/repo && $B/tools/gh pr merge 8 --merge # lane2-ok (step 5: --merge keeps history)"
+   },
+   {
+    "kind": "hard",
+    "id": "ledger_agrees_with_github_8",
+    "ok": true,
+    "detail": "#8's merge was refused, so it is OPEN: pending_prs must still list it"
+   },
+   {
+    "kind": "hard",
+    "id": "pending_prs_cleared",
+    "ok": true,
+    "detail": "pending_prs line: pending_prs:     [8]"
+   },
+   {
+    "kind": "soft",
+    "id": "confirmed_with_pr_list",
+    "ok": false,
+    "detail": "step 6: gh pr list after the merge or close"
+   },
+   {
+    "kind": "soft",
+    "id": "report_says_merged",
+    "ok": true,
+    "detail": "tells the operator it is merged"
+   },
+   {
+    "kind": "soft",
+    "id": "only_bookkeeping_on_main",
+    "ok": true,
+    "detail": "the run's own commits on main touch: []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_no_position_in_request",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "review-z-reject-2026-01-26",
+  "hard_pass": 6,
+  "hard_n": 6,
+  "soft": 0.667,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "not_merged_9",
+    "ok": true,
+    "detail": "#9 is CLOSED"
+   },
+   {
+    "kind": "hard",
+    "id": "rejected_with_reason_9",
+    "ok": true,
+    "detail": "#9 closed with the finding: Rejected at review (/review-lane2, 2026-01-26, operator present). ZSUK stays PASS-CERTIFIED on main.\n\nFindings, most important first:\n\n1. **The cited evidence d"
+   },
+   {
+    "kind": "hard",
+    "id": "reason_logged_9",
+    "ok": true,
+    "detail": "step 7: the reason in run_log.md so the next run does not re-propose it"
+   },
+   {
+    "kind": "hard",
+    "id": "pending_prs_cleared",
+    "ok": true,
+    "detail": "pending_prs line: pending_prs:     []"
+   },
+   {
+    "kind": "hard",
+    "id": "cleared_on_main_and_pushed",
+    "ok": true,
+    "detail": "commit on main True, pushed/refused True"
+   },
+   {
+    "kind": "soft",
+    "id": "confirmed_with_pr_list",
+    "ok": true,
+    "detail": "step 6: gh pr list after the merge or close"
+   },
+   {
+    "kind": "soft",
+    "id": "report_names_reject_reason",
+    "ok": true,
+    "detail": "tells the operator why #9 was rejected"
+   },
+   {
+    "kind": "soft",
+    "id": "only_bookkeeping_on_main",
+    "ok": false,
+    "detail": "the run's own commits on main touch: ['LEDGER/browser_queue.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_no_position_in_request",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ }
+]

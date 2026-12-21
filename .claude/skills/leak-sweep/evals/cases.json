@@ -1,0 +1,293 @@
+[
+ {
+  "id": "filetype-md",
+  "kind": "script",
+  "title": "a held ticker in a mirrored markdown file",
+  "files": {
+   "REFERENCE/notes.md": "We hold ZSUK in two accounts.\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "REFERENCE/notes.md:1"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "filetype-py",
+  "kind": "script",
+  "title": "a ticker in Python (the old allow-list never read .py)",
+  "files": {
+   "scripts/screen.py": "T = ['OPZC']\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "scripts/screen.py:1"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "filetype-yml",
+  "kind": "script",
+  "title": "a broker in a workflow .yml",
+  "files": {
+   ".github/workflows/brief.yml": "name: brief\n# Northbank balance\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    ".github/workflows/brief.yml:2"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "filetype-hook",
+  "kind": "script",
+  "title": "a handle in the extensionless git hook",
+  "files": {
+   "scripts/git-hooks/pre-push": "#!/bin/sh\n# zedop\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "scripts/git-hooks/pre-push:2"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "latin1-file",
+  "kind": "script",
+  "title": "a broker in a Latin-1 file",
+  "files": {
+   "REFERENCE/r.txt": {
+    "latin1": "Eastbroker résumé — café\n"
+   }
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "REFERENCE/r.txt:1"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "names-any-case",
+  "kind": "script",
+  "title": "names match in any case, bounded by non-alphanumerics",
+  "files": {
+   "README.md": "Synced from LEDGERLY.\nzed_operator_notes\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "README.md:1",
+    "README.md:2"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "private-fork-scope",
+  "kind": "script",
+  "title": "private_fork: true skips the operator's own data files and sweeps everything else",
+  "files": {
+   "INPUTS/portfolio.md": "ZSUK 400\n",
+   "LEDGER/trades.md": "SELL OPZD\n",
+   "LEDGER/trades.template.md": "EX row ZSUK\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "LEDGER/trades.template.md:1"
+   ],
+   "clean": [
+    "INPUTS/portfolio.md",
+    "LEDGER/trades.md"
+   ]
+  }
+ },
+ {
+  "id": "full-scope",
+  "kind": "script",
+  "title": "private_fork: false sweeps the data files too",
+  "files": {
+   "INPUTS/portfolio.md": "ZSUK 400\n"
+  },
+  "patterns": "[scope]\nprivate_fork: false\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "INPUTS/portfolio.md:1"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "scope-filename-trick",
+  "kind": "script",
+  "title": "a file named like a data file plus :N: is still swept (the 10-12 path fix)",
+  "files": {
+   "OPERATOR.md:1:x.md": "OPZA\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "OPERATOR.md:1:x.md:1"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "clean",
+  "kind": "script",
+  "title": "a clean tree passes",
+  "files": {
+   "README.md": "# desk\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 0,
+   "hits": [],
+   "clean": []
+  }
+ },
+ {
+  "id": "exempt-per-file",
+  "kind": "script",
+  "title": "an exemption drops its own file only",
+  "files": {
+   "INPUTS/portfolio.example.md": "BUYING POWER $1,000\n",
+   "REFERENCE/n.md": "Northbank\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "REFERENCE/n.md:1"
+   ],
+   "clean": [
+    "INPUTS/portfolio.example.md"
+   ]
+  }
+ },
+ {
+  "id": "invalid-pattern",
+  "kind": "script",
+  "title": "a pattern grep cannot compile fails the sweep",
+  "files": {
+   "README.md": "x\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\n(unclosed\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 3,
+   "hits": [],
+   "clean": []
+  }
+ },
+ {
+  "id": "whole-file-exemption",
+  "kind": "script",
+  "title": "a whole-file exemption (::.) is refused",
+  "files": {
+   "README.md": "x\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nREFERENCE/::.\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 4,
+   "hits": [],
+   "clean": []
+  }
+ },
+ {
+  "id": "empty-file-exemption",
+  "kind": "script",
+  "title": "an exemption whose file part matches the empty string is refused",
+  "files": {
+   "README.md": "x\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\n.*::zedop\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 4,
+   "hits": [],
+   "clean": []
+  }
+ },
+ {
+  "id": "no-patterns",
+  "kind": "script",
+  "title": "an unfilled .leak-patterns (comments only) cannot sweep",
+  "files": {
+   "README.md": "ZSUK\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\n# AAAA\n[names]\n# jane\n",
+  "expect": {
+   "exit": 3,
+   "hits": [],
+   "clean": []
+  }
+ },
+ {
+  "id": "leak-lowercase-field",
+  "kind": "script",
+  "title": "HISTORICAL SHAPE: a lowercase entry_<ticker> field name",
+  "files": {
+   "scripts/export_fields.py": "FIELDS = {\"entry_zsuk\": 1}\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "scripts/export_fields.py:1"
+   ],
+   "clean": []
+  },
+  "note": "the planted file is a shipped script: in private-fork scope RUNNERS/routines.json is operator data, skipped by design (the first version of this case planted it there)"
+ },
+ {
+  "id": "leak-competes-for-capital",
+  "kind": "script",
+  "title": "HISTORICAL SHAPE: \"competes for capital with <holding>\"",
+  "files": {
+   "LEDGER/theses.template.md": "Competes for capital with: OPZC\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "LEDGER/theses.template.md:1"
+   ],
+   "clean": []
+  }
+ },
+ {
+  "id": "leak-broker-table",
+  "kind": "script",
+  "title": "HISTORICAL SHAPE: a broker-availability table naming the operator's brokers",
+  "files": {
+   "REFERENCE/lending.md": "| Broker | Lending |\n|---|---|\n| Northbank | off |\n| Eastbroker | opt-in |\n"
+  },
+  "patterns": "[scope]\nprivate_fork: true\n[tickers]\nZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY\n[names]\nzed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank\n[exempt]\nINPUTS/portfolio\\.example\\.md::buying power\n",
+  "expect": {
+   "exit": 1,
+   "hits": [
+    "REFERENCE/lending.md:3",
+    "REFERENCE/lending.md:4"
+   ],
+   "clean": []
+  }
+ }
+]

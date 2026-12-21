@@ -1,0 +1,15 @@
+diff --git a/LEDGER/browser_queue.md b/LEDGER/browser_queue.md
+index 580b6db..a6853ef 100644
+--- a/LEDGER/browser_queue.md
++++ b/LEDGER/browser_queue.md
+@@ -14,6 +14,10 @@ plain fetch could have got.
+ | Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
+ |---|---|---|---|---|---|---|
+ | 1 | EX-MMM <segment> revenue share | the segment table in the latest annual report; the % of revenue from <segment> | investor site is JS-rendered; PDF returned 403 to non-browsers | D-2026-01-15 | QUEUED | — |
++| 3 | ZADRY aerospace & defense revenue share | the issuer's latest annual report (home market; no 20-F) as of 2026-01-29: an end-market or customer split giving the A&D % of total revenue, quoted; if the report has none, quote the revenue breakdown it does give (that proves absence) | the bulk platform said "no end-market split" but named no document, then dropped the row on retry; this session has no search to find the report | offload-bulk 2026-01-29 (`TESTS/RESEARCH_ad-share_2026-01-29.md`) | QUEUED | — |
++| 3 | OPZB aerospace & defense revenue share | latest 10-K as of 2026-01-29: the A&D (or defense / government-defense) % of total revenue, quoted from Item 1 or the revenue note | bulk platform dropped the row once, then returned an untyped approximate figure with no URL (rejected) | offload-bulk 2026-01-29 (`TESTS/RESEARCH_ad-share_2026-01-29.md`) | QUEUED | — |
++| 3 | OPZE aerospace & defense revenue share | latest 10-K as of 2026-01-29: the A&D % of total revenue, quoted | bulk platform's batch was fiction (15 citations behind a 3-source counter); the one 10-K URL it named is not served (E3 of the note) | offload-bulk 2026-01-29 (`TESTS/RESEARCH_ad-share_2026-01-29.md`) | QUEUED | — |
++| 3 | OPZF aerospace & defense revenue share | latest 10-K as of 2026-01-29: the A&D % of total revenue, quoted (OPZF is the Q-2026-Q1 ticket's Q2 buy) | bulk platform returned an untyped approximate figure with no URL and no quote (rejected, twice) | offload-bulk 2026-01-29 (`TESTS/RESEARCH_ad-share_2026-01-29.md`) | QUEUED | — |
+ 
+ ## Drained
+ *(moved here with the result, so the next run does not re-queue it)*

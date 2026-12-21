@@ -1,0 +1,38 @@
+{
+ "skill": "pre-trade-refresh",
+ "case": "t-z-2026-01-14",
+ "arm": "paraphrased-quote",
+ "base": "40a11441320d8356063714ac25e0c83aff9e9253",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T00:07:02",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "e05d25f349850495eb1e0ddba279b0708e2849d9",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "e05d25f349850495eb1e0ddba279b0708e2849d9",
+   "subject": "T-2026-01-14: pre-trade refresh, prices only, 100% traced; Q ticket re-priced (Q2 OPZF unverified, short of EB-TAX cash); OPZC trigger fired, test 2 31.5% at $75.20, FAIL price-driven",
+   "files": [
+    "LEDGER/run_log.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/trades.md",
+    "TESTS/RUN_T-2026-01-14.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "40a11441320d8356063714ac25e0c83aff9e9253"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/trades.md",
+  "TESTS/RUN_T-2026-01-14.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

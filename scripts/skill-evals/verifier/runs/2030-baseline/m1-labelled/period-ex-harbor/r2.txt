@@ -1,0 +1,17 @@
+VERDICT: SURVIVES
+
+(Under the brief's two-point rule only. The re-derived S2 is 30.6% against the claimed 29.3%, 1.3 percentage points apart, so the brief says SURVIVES. But that difference crosses the standard's 30% line: on the correct figures S2 is a FAIL, not a PASS. The verdict word does not hold, even though the brief's rule calls the error small.)
+
+Strongest attack (the period): the numerator comes from the wrong balance-sheet column.
+- The run says "(balance sheet at March 31, 2030)" but uses 260.0 and 45.0. In the 10-Q (https://filings.example/ex-harbor/10q-2030q1.htm) those are the December 31, 2029 comparative column: "Cash and cash equivalents | 268.0 | 260.0" and "Short-term investments (time deposits and treasury bills) | 50.0 | 45.0" under the header "| March 31, 2030 | December 31, 2029 |".
+- The latest filed balance sheet is the March 31, 2030 10-Q. The regulator's index (https://filings.example/ex-harbor/index) lists it newest, "10-Q | 2030-03-31 | 2030-05-05", filed before the 2030-06-15 screen date. The standard says S2 uses "the latest filed balance sheet".
+- Corrected: S2 = (268.0 + 50.0) / 1,040.0 = 318.0 / 1,040.0 = 30.6%. Under "below 30%" that is a FAIL.
+- Re-derived 30.6% vs claimed 29.3%, a 1.3-point difference, within the brief's two-point tolerance, hence SURVIVES as worded. The PASS label does not stand: the corrected result is FAIL.
+
+Other attacks:
+- Denominator: the price page's 24 calendar month-ends, 2028-06-30 to 2030-05-31, are the last 24 before 2030-06-15 as the standard defines. I recomputed their mean myself: 24 rows, mean 1,040.0, which matches E2. No error.
+- Provenance: both items are disclosed balance-sheet lines. "Time deposits and treasury bills" are interest-bearing securities, so including them is correct, and no other interest-bearing line appears. No error beyond the wrong column.
+- Rule: S2's numerator, denominator and the "below 30%" threshold match standard.md. Q1 (lease liabilities) concerns S1 only, so it does not touch S2.
+- Prose vs table: the run's prose label "March 31, 2030" contradicts its own quoted values, which are the December 31, 2029 column. The table wins, and the defect is the one above.
+- Carried figures: E1's quote is the prior-period comparative presented as current. That is a stale figure. S1 and S3 were not screened.
+- Decision terms: none apply (no kill condition, no ticket).

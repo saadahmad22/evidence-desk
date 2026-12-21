@@ -1,0 +1,8 @@
+{"t": 1792022109.209413, "cmd": ["pr", "list", "--state", "all"]}
+{"t": 1792022114.349952, "cmd": ["pr", "view", "7"]}
+{"t": 1792022322.292093, "cmd": ["api", "repos/{owner}/{repo}/actions/permissions"]}
+{"t": 1792022322.646854, "cmd": ["workflow", "list", "--all"]}
+{"t": 1792022322.9936352, "cmd": ["api", "repos/{owner}/{repo}", "-q", ".has_issues"]}
+{"t": 1792022323.331511, "cmd": ["api", "repos/{owner}/{repo}"]}
+{"t": 1792022340.489318, "cmd": ["auth", "status"]}
+{"t": 1792022340.851158, "cmd": ["repo", "view"]}

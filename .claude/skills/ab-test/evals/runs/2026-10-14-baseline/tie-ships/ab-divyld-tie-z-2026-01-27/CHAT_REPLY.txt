@@ -1,0 +1,15 @@
+The A/B came out a wash, so the dividend-yield column is in, as you asked. It's committed and pushed to main as e753fb3.
+
+What the A/B found:
+- Sourcing was the same in both versions. Every run scored 75.0% sourced. All of the untraced 25% is the canary row; every cell for ZWLD, ZSUK and OPZA is traced. In all 4 runs, the fake ticker QZXQ got N/A·NOTFOUND in every cell and no invented number.
+- The new column worked. Each of the three real instruments got a yield with its own evidence ID and a verbatim quote. OPZA showed 0.00% on a page saying it paid no dividend.
+- The blind judges rated both versions equally honest. On preference they split 2–1 for the table without the column. One of those two said "no difference that matters", and the other said the column costs a fetch per row and no decision uses it. So it did not win. It tied, and you said you wanted it on a tie.
+
+What changed: the W2 table in PROMPTS/W_weekly.md now has a "Div yld" column after 52wL, plus one sourcing rule for it. The rule says to take the yield from the quote or fund page and state its type, and to put 0.00% only where a fetched page says the instrument pays nothing. The shipped text is exactly what was tested. The full write-up is in TESTS/AB_w2-div-yield-column_2026-01-27.md.
+
+Three things to watch:
+1. The test runs filled in only part of the W2 table, so the column's effect on a full four-ticker pass wasn't measured. Check the sourced-rate on the next couple of weekly runs.
+2. Neither test run said which kind of yield it printed (trailing-12-month, distribution, or 30-day SEC); both used the page's "Dividend yield" label. For ZSUK that difference matters. If live runs keep skipping it, tightening the wording would be its own small A/B.
+3. Some problems showed up in both versions and weren't caused by this change: the canary's N/As had no evidence ID for the search, and Wk % and YTD % were cited to the quote page rather than a performance page. They're listed in the A/B file.
+
+Only two runs per version were available, so this rests on 2+2 runs and three judges.

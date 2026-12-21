@@ -1,0 +1,1656 @@
+{
+ "_note": "Every quote behind topic-rulings@0.1.0: a Darul Iftaa Chicago page, its quote verbatim on the page fetched on fetched.on (sha256 of the page text). Run: python3 scripts/verify_citations.py criteria/sets/topic-rulings/0.1.0/citations.json; check_package.py --online re-fetches each page.",
+ "citations": [
+  {
+   "id": "TR-C1",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1040/",
+   "quote": "Since it is obtained directly from the insect’s body, and insects are not permissible to consume, any food or drink colored with cochineal dye will be impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/1040/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ba474c00b41f96828a49b96536192fe4abac15e52323fb5b34e15ac094059c08"
+   },
+   "supports": "carmine-istihala: carmine-coloured food is impermissible",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C2",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1040/",
+   "quote": "Due to it being a secretion and not part of the insect’s body, it is permissible to consume.",
+   "reference": "https://daruliftaa.us/fatwa/1040/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ba474c00b41f96828a49b96536192fe4abac15e52323fb5b34e15ac094059c08"
+   },
+   "supports": "carmine-istihala: the line is the insect's body, not every insect product",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C3",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/502/",
+   "quote": "while insects are impermissible for consumption, they are not najis, and, hence, it will be permissible to use their extracts for external use.",
+   "reference": "https://daruliftaa.us/fatwa/502/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "d632d31f8737121438fdf2025ffa4010f48aa09963279304448fe941c5aa50df"
+   },
+   "supports": "carmine-istihala: carmine is pure; external use is lawful",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C4",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1817/",
+   "quote": "Although ingredients from such animals would not be permissible to consume, when used for external application it is permissible.",
+   "reference": "https://daruliftaa.us/fatwa/1817/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "247da14085ab5d66adc421a7ecb8573eb3ec3aff902e89c844975d99d0b660cc"
+   },
+   "supports": "carmine-istihala: external cosmetics do not count",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C5",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/926/",
+   "quote": "As such, they may be used for alternative purposes such as buying, selling, and feeding animals.",
+   "reference": "https://daruliftaa.us/fatwa/926/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "df007406dd70384615cbb96de16f48331ae332c31ce82adcb5dffe164db90c70"
+   },
+   "supports": "carmine-istihala: a pure, inedible thing may be bought and sold",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C6",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/926/",
+   "quote": "However, since consumption is impermissible, selling them for consumption is likewise not permissible.",
+   "reference": "https://daruliftaa.us/fatwa/926/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "df007406dd70384615cbb96de16f48331ae332c31ce82adcb5dffe164db90c70"
+   },
+   "supports": "carmine-istihala: selling it for eating is impermissible",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C7",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/926/",
+   "quote": "Although the by-products may be utilized for permissible purposes, the prime meat itself is sold for eventual human consumption.",
+   "reference": "https://daruliftaa.us/fatwa/926/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "df007406dd70384615cbb96de16f48331ae332c31ce82adcb5dffe164db90c70"
+   },
+   "supports": "carmine-istihala: a sale to food makers or retailers is still a sale for eating",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C8",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/54/",
+   "quote": "It is impermissible to sell ḥarām meat, irrespective of whether it is being sold to Muslims or non-Muslims.",
+   "reference": "https://daruliftaa.us/fatwa/54/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "af2d367aef748c5c3fb3e8008d2b8a9af9d169b8d5b28ebd8df4f9d66a3acd35"
+   },
+   "supports": "carmine-istihala: the buyer's faith does not change the sale (extended by inference)",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C9",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/279/",
+   "quote": "For istiḥāla to take place, it must result in a transformation of a substance’s nature and properties to the extent that it no longer retains its original characteristics",
+   "reference": "https://daruliftaa.us/fatwa/279/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "2814d0766136f6076c9ff438975661d3731b659d4f8afd9a869ceedec4b6412a"
+   },
+   "supports": "carmine-istihala: the istiḥāla standard",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C10",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/327/",
+   "quote": "they do not undergo a complete change in their nature and properties to the extent that they are regarded as a completely different substance, as required for istiḥāla.",
+   "reference": "https://daruliftaa.us/fatwa/327/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "4f7fd63d04c1151b63e25725891cea774d6c50d2d9097c076fcfdec315cfa32b"
+   },
+   "supports": "carmine-istihala: partial change (cooking, charring) is not istiḥāla",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C11",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1040/",
+   "quote": "Until and unless there is conclusive research establishing istiḥāla, the default will remain, i.e., istiḥāla does not take place.",
+   "reference": "https://daruliftaa.us/fatwa/1040/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ba474c00b41f96828a49b96536192fe4abac15e52323fb5b34e15ac094059c08"
+   },
+   "supports": "carmine-istihala: istiḥāla is never presumed",
+   "ruling": "carmine-istihala"
+  },
+  {
+   "id": "TR-C12",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1695/",
+   "quote": "injections containing proteins and even trace residual material derived from hamster cells would also be considered impermissible",
+   "reference": "https://daruliftaa.us/fatwa/1695/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "02dacde5d497cb8ac21d4ab7c9f41775bafa56cb9da83f66519d5a34c15e49c5"
+   },
+   "supports": "cell-line-biologics: the character: a hamster-cell protein is impermissible material, and purification to trace levels does not cure it",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C13",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1695/",
+   "quote": "in cases where no feasible alternative treatment exists and a qualified Muslim physician advises the use of such medication, its use would be permissible out of medical necessity",
+   "reference": "https://daruliftaa.us/fatwa/1695/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "02dacde5d497cb8ac21d4ab7c9f41775bafa56cb9da83f66519d5a34c15e49c5"
+   },
+   "supports": "cell-line-biologics: the necessity licence is per patient, conditioned on a physician's advice; it does not reach a product's pooled revenue",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C14",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/47/",
+   "quote": "Since hamsters are not permissible for consumption under Islamic law, it follows that the proteins derived from hamster cells and used in medication would also be impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/47/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "c54afd65612608f0c10282a5eed1d63a78b89aae410cf9178df87d24dfef4b55"
+   },
+   "supports": "cell-line-biologics: the ground is non-edibility of the source animal",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C15",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/926/",
+   "quote": "However, since consumption is impermissible, selling them for consumption is likewise not permissible.",
+   "reference": "https://daruliftaa.us/fatwa/926/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "df007406dd70384615cbb96de16f48331ae332c31ce82adcb5dffe164db90c70"
+   },
+   "supports": "cell-line-biologics: selling a non-edible material for the very use that is barred is not permitted: the principle that leans against the sale",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C16",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "the action is not merely ancillary to the sin but rather forms an integral and constitutive part of it",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "cell-line-biologics: a sale is impermissible when it is constitutive of the barred act (the drug substance itself)",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C17",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "Where the connection is merely ancillary and the item or service possesses independent lawful utility, the subsequent sin is attributed to the one who chooses to employ it impermissibly",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "cell-line-biologics: suppliers of culture media, resins, filters and bioreactors sell items with independent lawful utility: not counted",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C18",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/637/",
+   "quote": "Fundamentally, it is impermissible to derive benefit from any part of the human body",
+   "reference": "https://daruliftaa.us/fatwa/637/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "21dc6c4def085a9b9d15f389d26bbad30e8747675c0f98af9b868bc29ba2eeb4"
+   },
+   "supports": "cell-line-biologics: blood and plasma are human parts",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C19",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1763/",
+   "quote": "the heme molecule is merely separated from its protein matrix while retaining its chemical identity, properties, and characteristics",
+   "reference": "https://daruliftaa.us/fatwa/1763/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "322f9e57fbed5b35d1c1f4f3eca106509d692e97636e9a9d16b99565dfb49d93"
+   },
+   "supports": "cell-line-biologics: separating an existing blood protein is not transformation (istihala); fractionation is the same kind of separation (INFERRED)",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C20",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/98/",
+   "quote": "However, in cases of necessity, the fuqahāʾ have given permission to derive benefit from otherwise prohibited means, such as blood donations",
+   "reference": "https://daruliftaa.us/fatwa/98/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b71af988760b026ae29e80e71ccc789fa94545bdcebd555d7470b3390bf52bba"
+   },
+   "supports": "cell-line-biologics: necessity licenses the recipient, not a seller's income",
+   "ruling": "cell-line-biologics"
+  },
+  {
+   "id": "TR-C21",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "If the company’s assets are all liquid, its stock can only be sold at par value.",
+   "reference": "https://daruliftaa.us/fatwa/179/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e0183d542745e6963500634eaa8ba079608418c40ee6b286c1c3f4fe343621f3"
+   },
+   "supports": "contract-assets: why B4 exists: a share of all-liquid assets trades only at par",
+   "ruling": "contract-assets"
+  },
+  {
+   "id": "TR-C22",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1068/",
+   "quote": "A gift card is considered a dayn (debt), and the amount given in lieu of the gift card represents a debt receivable",
+   "reference": "https://daruliftaa.us/fatwa/1068/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "4184c23334aabeab9528e46e2dc27befa18bb23cd58668ade523d4950c36b4e5"
+   },
+   "supports": "contract-assets: DIC applies the debt (dayn) rules to an established monetary claim",
+   "ruling": "contract-assets"
+  },
+  {
+   "id": "TR-C23",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1339/",
+   "quote": "the company’s zakatable assets, which are its current assets, such as liquid cash, stock-in-trade, receivables, etc., excluding its liabilities and fixed assets",
+   "reference": "https://daruliftaa.us/fatwa/1339/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7496f3fb92286ccfd01cd1266ebb9f4e46b79017bb3aa3408373470db96164ae"
+   },
+   "supports": "contract-assets: receivables are a named class of liquid current assets",
+   "ruling": "contract-assets"
+  },
+  {
+   "id": "TR-C24",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1922/",
+   "quote": "more than 45% accounts receivable relative to total assets, are excluded from investment",
+   "reference": "https://daruliftaa.us/fatwa/1922/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "cf19a7f6de71d24f862fcf6f183a9bc981154402f3c0633673cd0568d0aa9a83"
+   },
+   "supports": "contract-assets: DIC accepts a screen whose liquid measure is accounts receivable; contract assets are not named",
+   "ruling": "contract-assets"
+  },
+  {
+   "id": "TR-C25",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1463/",
+   "quote": "The company holds a meaningful amount of illiquid assets.",
+   "reference": "https://daruliftaa.us/fatwa/1463/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7a9af165f108585c6bdd173f2a347a8b561f58b1cfd2600851190b414fb56337"
+   },
+   "supports": "contract-assets: the B4 criterion is a meaningful amount of illiquid assets",
+   "ruling": "contract-assets"
+  },
+  {
+   "id": "TR-C26",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1226/",
+   "quote": "In principle, it is not permissible to enter into a contract that contains clauses stipulating that one will receive interest, whether unconditionally or contingent on certain circumstances.",
+   "reference": "https://daruliftaa.us/fatwa/1226/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7283f9079e139971c1be0e68277ba6cf2c1e37e6a4f3d39eca202627a1bc30f6"
+   },
+   "supports": "debt-like-items: A: contingent special or additional interest clauses make the note interest-bearing",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C27",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1043/",
+   "quote": "Bonds are essentially loans made to governments or corporations that are repaid with interest, either through periodic interest payments or a one-time payment at maturity.",
+   "reference": "https://daruliftaa.us/fatwa/1043/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "52324f69e82e3abb7047d774df2c08b1c20047bc01ac38bc4fbd8351f1adbaf4"
+   },
+   "supports": "debt-like-items: A: a below-par note carries its interest in the discount",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C28",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1810/",
+   "quote": "Because there is no cost associated with this arrangement, the practice is permissible.",
+   "reference": "https://daruliftaa.us/fatwa/1810/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "eca0a16db0a143bd4dbbc960bedec290439c7ddf50492c6aa7bd0a811d8e34bc"
+   },
+   "supports": "debt-like-items: A: the contrast case, a loan with no increase",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C29",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1346/",
+   "quote": "Consequently, any increase over the amount actually paid by the bank to the merchant constitutes ribā (interest).",
+   "reference": "https://daruliftaa.us/fatwa/1346/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "2cc8254e1e8d1d2ecb70b002372885ec0fb14c431009cf0f2ed5a602d7ec84a4"
+   },
+   "supports": "debt-like-items: B: ribā for the buyer arises only as an increase over what it owed",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C30",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1068/",
+   "quote": "It will be impermissible to purchase gift cards of higher value at a discount, as this constitutes ribā (usury).",
+   "reference": "https://daruliftaa.us/fatwa/1068/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "4184c23334aabeab9528e46e2dc27befa18bb23cd58668ade523d4950c36b4e5"
+   },
+   "supports": "debt-like-items: C: buying a money debt below face is ribā",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C31",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/671/",
+   "quote": "This is similar to interchange fees with credit cards. Hence, the inclusion of the lender fees will not render the finance model as impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/671/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e4eab2b12965d6df5c4590ea5dede089f14c811884376728da0cae6654da15be"
+   },
+   "supports": "debt-like-items: C exclusion: a customer-side debt transfer with a dealer-paid service fee",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C32",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1346/",
+   "quote": "From a Sharʿī perspective, a credit card purchase is treated as a ḥawāla (transfer of debt).",
+   "reference": "https://daruliftaa.us/fatwa/1346/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "2cc8254e1e8d1d2ecb70b002372885ec0fb14c431009cf0f2ed5a602d7ec84a4"
+   },
+   "supports": "debt-like-items: B: a purchase debt moved to a financier is a ḥawāla",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C33",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1449/",
+   "quote": "Their interest-based liabilities must be below 30% of their market capitalization",
+   "reference": "https://daruliftaa.us/fatwa/1449/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "a975a67d57ff13d3c74a1d3860afeffd13950da4b382db9a897d2f60c1b5df71"
+   },
+   "supports": "debt-like-items: the test asks whether a liability is interest-based, by contract not label",
+   "ruling": "debt-like-items"
+  },
+  {
+   "id": "TR-C34",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1044/",
+   "quote": "If the exact number of missed prayers is unknown, their calculation should be based on one’s ghalabat al-ẓann (predominant assumption).",
+   "reference": "https://daruliftaa.us/fatwa/1044/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "927511dd4f2c9a0316982b8cb77192d5da8c5be9f1540cd7ce5551e92658095d"
+   },
+   "supports": "estimated-weapons-share: DIC estimates an unknown quantity on predominant belief",
+   "ruling": "estimated-weapons-share"
+  },
+  {
+   "id": "TR-C35",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/68/",
+   "quote": "Therefore, one is expected to make a reasonable estimate and give a reasonable amount of sadaqa (charity) to offset any impermissible earnings.",
+   "reference": "https://daruliftaa.us/fatwa/68/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "3d94ae26001b3e6b2cf8a9b4960b1a3ca11ba6756866cd0675ca41bd3eff4de6"
+   },
+   "supports": "estimated-weapons-share: DIC accepts a reasonable estimate of impermissible earnings where exact figures are not available",
+   "ruling": "estimated-weapons-share"
+  },
+  {
+   "id": "TR-C36",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1630/",
+   "quote": "The presence of defense and government contracts does not inherently make an investment problematic",
+   "reference": "https://daruliftaa.us/fatwa/1630/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "600e4db5b8d3985489371b5c924c776c42fc92259cf7d3af05ba573f96148f31"
+   },
+   "supports": "estimated-weapons-share: a defence percentage alone is never a failing reason; only a weapon-dedicated share is",
+   "ruling": "estimated-weapons-share"
+  },
+  {
+   "id": "TR-C37",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "it will still be permissible to buy such stock if the impermissible components do not exceed more than five percent of the revenue",
+   "reference": "https://daruliftaa.us/fatwa/179/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e0183d542745e6963500634eaa8ba079608418c40ee6b286c1c3f4fe343621f3"
+   },
+   "supports": "estimated-weapons-share: the 5% line the estimate is tested against (unchanged)",
+   "ruling": "estimated-weapons-share"
+  },
+  {
+   "id": "TR-C38",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/220/",
+   "quote": "it will be permissible to work in such a position provided the company does not supply aircrafts to any countries that are actively attacking Muslim lands",
+   "reference": "https://daruliftaa.us/fatwa/220/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "fc8e94ea58fcd69112801ebcf1d0ef4989ed78e328ac47927b9d80eaa34773a6"
+   },
+   "supports": "fms-non-weapon-sales: DIC applies the attacker condition to a non-weapon military item (a transport aircraft), and sets no amount",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C39",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/220/",
+   "quote": "It is permissible to invest in a company whose primary business is in defense contracts, assuming no other prohibitive elements, such as its assistance in attacking Muslim lands.",
+   "reference": "https://daruliftaa.us/fatwa/220/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "fc8e94ea58fcd69112801ebcf1d0ef4989ed78e328ac47927b9d80eaa34773a6"
+   },
+   "supports": "fms-non-weapon-sales: the condition reaches the investment, not only the job",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C40",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1201/",
+   "quote": "Companies who actively enable oppression, such as by manufacturing weapons for or supplying weapons to genocidal regimes, are considered as engaging in prohibited activity and earning haram income.",
+   "reference": "https://daruliftaa.us/fatwa/1201/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "f08de1ddb4f1ead870ebac7f8809aed4a3aeea4a573a8167da5958fa8218ad48"
+   },
+   "supports": "fms-non-weapon-sales: 'such as' makes weapons an example of actively enabling, not its limit",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C41",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1201/",
+   "quote": "If a company is not actively enabling oppression but is sympathetic or politically supportive of oppressive regimes, then one should avoid investing in them, even if the income is not haram",
+   "reference": "https://daruliftaa.us/fatwa/1201/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "f08de1ddb4f1ead870ebac7f8809aed4a3aeea4a573a8167da5958fa8218ad48"
+   },
+   "supports": "fms-non-weapon-sales: the avoid tier is for sympathy or political support, not for supply",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C42",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "Where the connection is merely ancillary and the item or service possesses independent lawful utility, the subsequent sin is attributed to the one who chooses to employ it impermissibly",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "fms-non-weapon-sales: the strongest DIC text for the lighter tier on general-purpose goods; it does not reach materiel, whose use as sold is the military's",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C43",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1630/",
+   "quote": "the nature of the government contract is not necessarily offensive, and even if it is, it is not necessarily for use against Muslim interests",
+   "reference": "https://daruliftaa.us/fatwa/1630/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "600e4db5b8d3985489371b5c924c776c42fc92259cf7d3af05ba573f96148f31"
+   },
+   "supports": "fms-non-weapon-sales: defence work is not the problem; use against Muslims is, and here the destination is named",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C44",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/619/",
+   "quote": "such spending is considered fiʿl fāʿil mukhtār (a deliberate act of the one carrying it out); the actions of the management of the company are not associated to the investor",
+   "reference": "https://daruliftaa.us/fatwa/619/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "be916617407f824a0183b465e040c294944e9f862833c9750cdb9b44de5844df"
+   },
+   "supports": "fms-non-weapon-sales: a company's general business is not the investor's act; the specific texts on supplying an attacker (220, 1201) govern supply",
+   "ruling": "fms-non-weapon-sales"
+  },
+  {
+   "id": "TR-C45",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/909/",
+   "quote": "It is impermissible for a person to promote any form of Allah’s ﷻ disobedience. This includes marketing for any haram actions or businesses.",
+   "reference": "https://daruliftaa.us/fatwa/909/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "5c9530c6ab947ff1f0ebfc0d52e62f5b83f7a0c0b100782ed73d7c56dde369a0"
+   },
+   "supports": "gambling-advertisers: limb (c): company-run marketing for a haram business is impermissible",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C46",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/909/",
+   "quote": "If a person creates such a platform where businesses can independently advertise themselves, such as a blog with a paid membership to post, it will be permissible.",
+   "reference": "https://daruliftaa.us/fatwa/909/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "5c9530c6ab947ff1f0ebfc0d52e62f5b83f7a0c0b100782ed73d7c56dde369a0"
+   },
+   "supports": "gambling-advertisers: limb (a): self-serve placement is permissible",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C47",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/994/",
+   "quote": "If perchance an inappropriate advertisement is displayed on one's YouTube video, it would not affect the permissibility of one's income.",
+   "reference": "https://daruliftaa.us/fatwa/994/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "1679dfaac3d0f64f0edd467abd0df411c9785fb868d9e5090e4567f73daf7897"
+   },
+   "supports": "gambling-advertisers: a stray ad does not affect income",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C48",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "jurists permitted a Muslim to lease property to a non-Muslim regardless of the intended use of the property, as the act of leasing is, in itself, permissible.",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "gambling-advertisers: the lease case DIC applies to the integral-act test",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C49",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/74/",
+   "quote": "have a job where they will commit impermissible acts or facilitate others to commit them, such as giving loans with interest, issuing bonds, selling pork, advertising products with haram ingredients",
+   "reference": "https://daruliftaa.us/fatwa/74/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "29bdb65282e2b0aa6433924b01b4c9c8af86d065fda113f8c7df7f8b39ca784d"
+   },
+   "supports": "gambling-advertisers: limb (c) for services",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C50",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/410/",
+   "quote": "It is impermissible to encourage and assist a person, whether Muslim or not, in committing",
+   "reference": "https://daruliftaa.us/fatwa/410/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "1040ca5f0541ba957cd598f734deb39a23972ed5c89aef72b4c13f1aac4f09d8"
+   },
+   "supports": "gambling-advertisers: limb (c): the one who encourages is bound",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C51",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1550/",
+   "quote": "the impermissibility relates to the duty-bound actor, namely the one producing and publishing the advertisement",
+   "reference": "https://daruliftaa.us/fatwa/1550/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "5e174e737998c081d29a5133b2d1752b398bd71591a7697fd608ee8ef148d983"
+   },
+   "supports": "gambling-advertisers: counter-case: the publisher; answered as limb (c)",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C52",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "whether one's own act is itself an integral and constitutive component of the prohibited act or whether it remains separate from it",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "gambling-advertisers: counter-case: integral-act test",
+   "ruling": "gambling-advertisers"
+  },
+  {
+   "id": "TR-C53",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1817/",
+   "quote": "Consequently, it is impermissible to derive any benefit (intifāʿ) from its body parts through buying, selling, or external use.",
+   "reference": "https://daruliftaa.us/fatwa/1817/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "247da14085ab5d66adc421a7ecb8573eb3ec3aff902e89c844975d99d0b660cc"
+   },
+   "supports": "human-tissue-porcine-medical: selling porcine parts is a prohibited benefit",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C54",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/157/",
+   "quote": "if an expert Muslim doctor informs one that there is a medical necessity to use this product and there is no viable alternative, it will be permissible to use this product.",
+   "reference": "https://daruliftaa.us/fatwa/157/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "3de7fa728dec42ba20e52c2cb02e22549f6f617c7c101eba78ab9256da482e16"
+   },
+   "supports": "human-tissue-porcine-medical: the necessity licence is the patient's, on use",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C55",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/718/",
+   "quote": "The general principle for deriving benefit from any part of the human body or from porcine is that it is prohibited.",
+   "reference": "https://daruliftaa.us/fatwa/718/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7a9f070c3da649c0b4008e9dafaaceb64300640ca09649ff37dfdee9669b22b3"
+   },
+   "supports": "human-tissue-porcine-medical: both classes are barred in principle",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C56",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/112/",
+   "quote": "Generally, the jurists prohibit deriving benefit from all human body parts since it compromises the sanctity of the human body.",
+   "reference": "https://daruliftaa.us/fatwa/112/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "df0db4e5faf7768107de75610b15527bc2a73b1e26488ebd0076d065b7b16972"
+   },
+   "supports": "human-tissue-porcine-medical: the bar on human parts is dignity",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C57",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/120/",
+   "quote": "it should be wrapped in a cloth and buried along with the umbilical cord and the amniotic sac",
+   "reference": "https://daruliftaa.us/fatwa/120/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "0aba854af053ecd18e1b214213f282008e0a84f879358641bda047ee9213e300"
+   },
+   "supports": "human-tissue-porcine-medical: placenta, cord and amnion are human parts",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C58",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/814/",
+   "quote": "If any part of swine, such as its rennet, were to mix with a pure substance, that substance would be rendered impure.",
+   "reference": "https://daruliftaa.us/fatwa/814/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "2b19ef36c0fc94668ba52ecc1f18a2140fefbf03744acf8343dc6319147ee906"
+   },
+   "supports": "human-tissue-porcine-medical: a product with a porcine component counts whole",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C59",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1040/",
+   "quote": "Until and unless there is conclusive research establishing istiḥāla, the default will remain, i.e., istiḥāla does not take place.",
+   "reference": "https://daruliftaa.us/fatwa/1040/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ba474c00b41f96828a49b96536192fe4abac15e52323fb5b34e15ac094059c08"
+   },
+   "supports": "human-tissue-porcine-medical: processing is presumed not to be istiḥāla",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C60",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1821/",
+   "quote": "In light of the availability of viable alternatives, the conditions that would justify the use of otherwise impermissible materials are not present.",
+   "reference": "https://daruliftaa.us/fatwa/1821/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "05e61f0593bc8ae3d7c5e93a35c0a2e8725d3c424e21b4dbd5f8130e56c8f69b"
+   },
+   "supports": "human-tissue-porcine-medical: the licence is per case and lapses where an alternative exists",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C61",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "Where the connection is merely ancillary and the item or service possesses independent lawful utility, the subsequent sin is attributed to the one who chooses to employ it impermissibly",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "human-tissue-porcine-medical: the separate-act test turns on a lawful object, which a human or porcine part is not",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C62",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1220/",
+   "quote": "it is permissible for Muslim doctors to prescribe standard medical treatment containing impermissible aspects, provided the patient has a medical necessity for it and there is no alternative halal treatment they can prescribe.",
+   "reference": "https://daruliftaa.us/fatwa/1220/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "bb9ce2cb90189c12b6319a19d0e9fd357cf6c449f002921d06664d1ce98b4c99"
+   },
+   "supports": "human-tissue-porcine-medical: the nearest permissive text: a prescriber's case-by-case licence, distinguished",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C63",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/12/",
+   "quote": "although the hard cap may be porcine or non-dhabīḥa bovine based, one may consume the medicine inside should they be able to open it.",
+   "reference": "https://daruliftaa.us/fatwa/12/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "32762bd938188114b69dcbb24feff67e08242820e2367edcba6f3a36e2c253f0"
+   },
+   "supports": "human-tissue-porcine-medical: the shell case rules on the patient, not the sale",
+   "ruling": "human-tissue-porcine-medical"
+  },
+  {
+   "id": "TR-C64",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1232/",
+   "quote": "regardless of how the leasing company calculates the lease amount and what they factor in, and irrespective of how the conventional finance system interprets it, the contract remains the same from a Sharʿī perspective",
+   "reference": "https://daruliftaa.us/fatwa/1232/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "86e040775a153cd0c9400cfefceea728b134ad84825457ef35e527905a675d18"
+   },
+   "supports": "lessor-lease-receivables: lease rent is not ribā even when computed as a rate; also the counter-case (no money is lent)",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C65",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1643/",
+   "quote": "The money factor in leased cars does not affect Sharia-compliance of a contract, as it does not fall under ribā (interest)",
+   "reference": "https://daruliftaa.us/fatwa/1643/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b924da51bd4acc4a69ab83a1c2f024bed71ea341f3cccf7138773a3ff72539b6"
+   },
+   "supports": "lessor-lease-receivables: lease rent priced as a rate is not ribā",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C66",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1643/",
+   "quote": "If an individual does end up triggering such a clause and pays a late fee or interest, such payment is impermissible",
+   "reference": "https://daruliftaa.us/fatwa/1643/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b924da51bd4acc4a69ab83a1c2f024bed71ea341f3cccf7138773a3ff72539b6"
+   },
+   "supports": "lessor-lease-receivables: a late fee or default interest actually paid is impermissible: collected late charges counted in B3",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C67",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/715/",
+   "quote": "Since the markup is incorporated into the agreed sale price and is not variable or contingent on payment timing, it does not constitute ribāʾ, but rather a legitimate increase in price.",
+   "reference": "https://daruliftaa.us/fatwa/715/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "04a6cf5c424a9c116c69d15738d13e413e63eeb90dca46227f9254af8a31f40f"
+   },
+   "supports": "lessor-lease-receivables: a deferred sale price fixed at the contract is not ribā",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C68",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1502/",
+   "quote": "the client will either end up paying a fee for delaying payment, or will receive a refund for unearned finance charges. This concept is indicative of riba (interest)",
+   "reference": "https://daruliftaa.us/fatwa/1502/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7440b8774a8fa19a8d3e3fe900ecd480cf5590fd4d31151818aa20538eda718c"
+   },
+   "supports": "lessor-lease-receivables: a price that moves with time (a prepayment rebate or delay fee) is ribā: conditions (b), (c) and the caution line",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C69",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1270/",
+   "quote": "even when financing is offered “in-house,” the buyer enters into a loan and credit relationship, not a deferred-price sale.",
+   "reference": "https://daruliftaa.us/fatwa/1270/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ed9f940cc1347d2a0f4df0fb091ef81f2872fc13644611d735132eb084f0bb5c"
+   },
+   "supports": "lessor-lease-receivables: customer and captive-finance loans are loans, counted",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C70",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/413/",
+   "quote": "the credit card company pays on behalf of the credit card holder and is later repaid that amount. Any increase in the repayment constitutes interest.",
+   "reference": "https://daruliftaa.us/fatwa/413/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "927f18bd17ca7cc1c6b982846f0770596663a4d7319f969a148e7c37bd7c2617"
+   },
+   "supports": "lessor-lease-receivables: financing paid on a customer's behalf and repaid with an increase is interest: counted",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C71",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1043/",
+   "quote": "Bonds are essentially loans made to governments or corporations that are repaid with interest",
+   "reference": "https://daruliftaa.us/fatwa/1043/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "52324f69e82e3abb7047d774df2c08b1c20047bc01ac38bc4fbd8351f1adbaf4"
+   },
+   "supports": "lessor-lease-receivables: a loan repaid with interest is the counted class, whoever the borrower",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C72",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/715/",
+   "quote": "Rather, the total due must not contractually change even if someone makes additional payments.",
+   "reference": "https://daruliftaa.us/fatwa/715/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "04a6cf5c424a9c116c69d15738d13e413e63eeb90dca46227f9254af8a31f40f"
+   },
+   "supports": "lessor-lease-receivables: the fixed-price route needs the total not to change on prepayment (counter-case)",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C73",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1463/",
+   "quote": "Interest-bearing and interest-earning loans are below 30% of market capitalization",
+   "reference": "https://daruliftaa.us/fatwa/1463/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7a9af165f108585c6bdd173f2a347a8b561f58b1cfd2600851190b414fb56337"
+   },
+   "supports": "lessor-lease-receivables: the asset side of the 30% test names interest-earning loans",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C74",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/413/",
+   "quote": "As for the recurring monthly charge, it is a charge for the utility to delay payment and, as such, is interest.",
+   "reference": "https://daruliftaa.us/fatwa/413/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "927f18bd17ca7cc1c6b982846f0770596663a4d7319f969a148e7c37bd7c2617"
+   },
+   "supports": "lessor-lease-receivables: a charge for delay is interest: collected late charges counted",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C75",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1643/",
+   "quote": "In sum, the clauses in question do not render leasing a car impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/1643/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b924da51bd4acc4a69ab83a1c2f024bed71ea341f3cccf7138773a3ff72539b6"
+   },
+   "supports": "lessor-lease-receivables: late-fee and default-interest clauses do not turn the lease into a loan",
+   "ruling": "lessor-lease-receivables"
+  },
+  {
+   "id": "TR-C76",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1347/",
+   "quote": "gold and silver are considered currencies by nature and, as such, they can only be specified through possession",
+   "reference": "https://daruliftaa.us/fatwa/1347/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "8e3cb63fafc3f371e450b4cfa072aa0fba8efb5593e44fcc5f3ad13dc0335f45"
+   },
+   "supports": "metal-leases-consignment: pooled metal returned as its like is not the same thing",
+   "ruling": "metal-leases-consignment"
+  },
+  {
+   "id": "TR-C77",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1006/",
+   "quote": "In principle, any loan that results in a guaranteed benefit or increase for the lender is considered ribā and is therefore impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/1006/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "c74ae9f0e6443e83d75b434d1b4d98d0b43605d6adb89fdbd8837aabe1e54f03"
+   },
+   "supports": "metal-leases-consignment: ribā is a guaranteed increase; a stream's return is not guaranteed",
+   "ruling": "metal-leases-consignment"
+  },
+  {
+   "id": "TR-C78",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1810/",
+   "quote": "Because there is no cost associated with this arrangement, the practice is permissible.",
+   "reference": "https://daruliftaa.us/fatwa/1810/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "eca0a16db0a143bd4dbbc960bedec290439c7ddf50492c6aa7bd0a811d8e34bc"
+   },
+   "supports": "metal-leases-consignment: fee-free consignment is the permitted contrast",
+   "ruling": "metal-leases-consignment"
+  },
+  {
+   "id": "TR-C79",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1226/",
+   "quote": "In principle, it is not permissible to enter into a contract that contains clauses stipulating that one will receive interest, whether unconditionally or contingent on certain circumstances.",
+   "reference": "https://daruliftaa.us/fatwa/1226/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "7283f9079e139971c1be0e68277ba6cf2c1e37e6a4f3d39eca202627a1bc30f6"
+   },
+   "supports": "metal-leases-consignment: (e): contingent repayment increases count",
+   "ruling": "metal-leases-consignment"
+  },
+  {
+   "id": "TR-C80",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1021/",
+   "quote": "The goods must not be tied to a specific source, such as a particular tree or field, as this creates uncertainty in delivery.",
+   "reference": "https://daruliftaa.us/fatwa/1021/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "d32931706231c5ce77111051299e0d3b87893aace7c81c29566537e13906d5c2"
+   },
+   "supports": "metal-leases-consignment: a single-mine stream is not a valid salam (conduct, not the 30% line)",
+   "ruling": "metal-leases-consignment"
+  },
+  {
+   "id": "TR-C81",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/40/",
+   "quote": "it suffices one to know the ruling that there is no room for the permissibility of music.",
+   "reference": "https://daruliftaa.us/fatwa/40/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "dd7cbdd87920f72178fe4527ef1cde32da2992cfa3192ddf3d03eacaa78e2a1d"
+   },
+   "supports": "music-revenue: music is prohibited (D1)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C82",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "the sale of musical instruments and chess sets impermissible (though the sale itself remained valid), as the nature of the item being sold is such that its primary use is the impermissible activity itself",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "music-revenue: selling a thing whose primary use is the prohibited act is impermissible: a stream sold for listening is the instrument case",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C83",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "selling a phone to someone who may use it for impermissible purposes such as listening to music or viewing unlawful content, would all fall into this latter category and would therefore be permissible",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "music-revenue: devices are not counted (D3c)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C84",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1684/",
+   "quote": "Accordingly, incorporating background music into the development of games is not permissible, even if users are given the option to disable it.",
+   "reference": "https://daruliftaa.us/fatwa/1684/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "be360bf323a125b573a6f70640d7a62b66e2cb404f94e88926297db6fe87e969"
+   },
+   "supports": "music-revenue: music built into one's own product is not excluded; soundtrack limb left unresolved",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C85",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1075/",
+   "quote": "one should not listen to vocals-only version of songs of music artists and songs from movies",
+   "reference": "https://daruliftaa.us/fatwa/1075/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b03c228648ce99032a4a27f8a6ba7555bec0290b21d947f1539c932900302e16"
+   },
+   "supports": "music-revenue: no deduction for an undisclosed vocals-only share",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C86",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/245/",
+   "quote": "non-compliant income should not exceed 5% of total revenue",
+   "reference": "https://daruliftaa.us/fatwa/245/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "8c6c7628fd8acbeea456bcb511df13b704dedcde2c74697d196f045e92663cfe"
+   },
+   "supports": "music-revenue: the 5% test counts non-compliant income against total revenue",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C87",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1726/",
+   "quote": "The amount requiring purification per share owned is determined by calculating the percentage of the company’s revenue that originates from impermissible sources",
+   "reference": "https://daruliftaa.us/fatwa/1726/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "c4e5e35287e7820007a7bce1b2dd3837a72105ef441595fd0137aca1e60d2473"
+   },
+   "supports": "music-revenue: the test is a revenue-share test, so the whole music line counts",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C88",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/457/",
+   "quote": "Provided there was no stipulation of music being a part of the content, the income will be permissible.",
+   "reference": "https://daruliftaa.us/fatwa/457/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "5d2bf333f62c5a6c970717fbbb1ea952bc82e87b5424b9d8e051a89e34879b82"
+   },
+   "supports": "music-revenue: background music in an unrelated sale is not counted (D3b)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C89",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/909/",
+   "quote": "If a person creates such a platform where businesses can independently advertise themselves, such as a blog with a paid membership to post, it will be permissible.",
+   "reference": "https://daruliftaa.us/fatwa/909/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "5c9530c6ab947ff1f0ebfc0d52e62f5b83f7a0c0b100782ed73d7c56dde369a0"
+   },
+   "supports": "music-revenue: placement beside unlicensed uploads is not counted (D3a)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C90",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/88/",
+   "quote": "the owner is not accountable for any ḥarām actions the renter commits therein",
+   "reference": "https://daruliftaa.us/fatwa/88/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "4dcc1d3ac6f5ffa18d692786ddd1cf1b50bb2becf5d4adb9c0cb484a1e3db718"
+   },
+   "supports": "music-revenue: the venue does not answer for the user's act (D3a)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C91",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/994/",
+   "quote": "If perchance an inappropriate advertisement is displayed on one's YouTube video, it would not affect the permissibility of one's income.",
+   "reference": "https://daruliftaa.us/fatwa/994/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "1679dfaac3d0f64f0edd467abd0df411c9785fb868d9e5090e4567f73daf7897"
+   },
+   "supports": "music-revenue: a stray ad does not taint income (D3a, limited to a creator's clean content)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C92",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1530/",
+   "quote": "This principle applies where the subsidiary matter is merely ancillary to, and generally incapable of existing independently from, the principal matter.",
+   "reference": "https://daruliftaa.us/fatwa/1530/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "326dfe6b87920ffc5fd058ad9c8d74c44f487c80366b23aafda913da5d3e71a5"
+   },
+   "supports": "music-revenue: a music service sold standalone is not zeroed inside a bundle (D2)",
+   "ruling": "music-revenue"
+  },
+  {
+   "id": "TR-C93",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1922/",
+   "quote": "interest-bearing debt and interest-taking deposits must generally remain below 30% of market capitalization",
+   "reference": "https://daruliftaa.us/fatwa/1922/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "cf19a7f6de71d24f862fcf6f183a9bc981154402f3c0633673cd0568d0aa9a83"
+   },
+   "supports": "netting-undisclosed-funds: two quantities, each against the cap",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C94",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/377/",
+   "quote": "requires that interest-bearing loans and interest-taking deposits remain below 30%",
+   "reference": "https://daruliftaa.us/fatwa/377/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "097c6fa07f79dff9cf7559c4243f693d65cd9d207db639c5d11f6f794b9b956a"
+   },
+   "supports": "netting-undisclosed-funds: two quantities, neither subtracted from the other",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C95",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/680/",
+   "quote": "you may deduct the $1,300 he owes from the final price by way of muqāṣṣah (set-off)",
+   "reference": "https://daruliftaa.us/fatwa/680/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ad2020649847d1ebd5a9b3a4faa0a8aa27dc0f7ddf52ebfa14213865008e030f"
+   },
+   "supports": "netting-undisclosed-funds: set-off is an act that discharges a debt",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C96",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1646/",
+   "quote": "each profitable transaction must be treated independently and cannot be calculated on a net-profit basis by offsetting gains against losses incurred in other transactions",
+   "reference": "https://daruliftaa.us/fatwa/1646/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "f8310addc4a0f4640b78169c04a55ee0769f6f395988fd841cf264ab9f573653"
+   },
+   "supports": "netting-undisclosed-funds: DIC does not net when measuring the impermissible (analogy)",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C97",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1343/",
+   "quote": "one may subtract from their zakatable assets all eligible debts",
+   "reference": "https://daruliftaa.us/fatwa/1343/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "9803cc7972fb4f3a99631da407de01df2d2fb11bc1915eaef7f13041952df4ee"
+   },
+   "supports": "netting-undisclosed-funds: the contrary zakat analogy, not carried over",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C98",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1590/",
+   "quote": "Money market funds are impermissible due to their reliance on interest.",
+   "reference": "https://daruliftaa.us/fatwa/1590/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "293d2785be7f6242f05c1306d85b06749c887138606001fe486fd6b4ffd54d9a"
+   },
+   "supports": "netting-undisclosed-funds: a money-market fund always counts",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C99",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1590/",
+   "quote": "the mere presence of some non-compliant companies does not render the entire fund impermissible",
+   "reference": "https://daruliftaa.us/fatwa/1590/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "293d2785be7f6242f05c1306d85b06749c887138606001fe486fd6b4ffd54d9a"
+   },
+   "supports": "netting-undisclosed-funds: DIC looks through a fund to its holdings",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C100",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/68/",
+   "quote": "Therefore, one is expected to make a reasonable estimate and give a reasonable amount of sadaqa (charity) to offset any impermissible earnings.",
+   "reference": "https://daruliftaa.us/fatwa/68/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "3d94ae26001b3e6b2cf8a9b4960b1a3ca11ba6756866cd0675ca41bd3eff4de6"
+   },
+   "supports": "netting-undisclosed-funds: a reasonable estimate where fund content is not exactly known",
+   "ruling": "netting-undisclosed-funds"
+  },
+  {
+   "id": "TR-C101",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/245/",
+   "quote": "companies involved in prohibited sectors like interest-based finance, alcohol, gambling, pork and carrion and their distribution, unethical media, or non-defensive weapons are deemed non-compliant",
+   "reference": "https://daruliftaa.us/fatwa/245/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "8c6c7628fd8acbeea456bcb511df13b704dedcde2c74697d196f045e92663cfe"
+   },
+   "supports": "pork-ingredient-foods: pork and alcohol and their distribution are prohibited activities",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C102",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "it will still be permissible to buy such stock if the impermissible components do not exceed more than five percent of the revenue",
+   "reference": "https://daruliftaa.us/fatwa/179/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e0183d542745e6963500634eaa8ba079608418c40ee6b286c1c3f4fe343621f3"
+   },
+   "supports": "pork-ingredient-foods: the 5% test is on revenue",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C103",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/54/",
+   "quote": "It is impermissible to sell ḥarām meat, irrespective of whether it is being sold to Muslims or non-Muslims.",
+   "reference": "https://daruliftaa.us/fatwa/54/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "af2d367aef748c5c3fb3e8008d2b8a9af9d169b8d5b28ebd8df4f9d66a3acd35"
+   },
+   "supports": "pork-ingredient-foods: selling an impermissible food is itself impermissible, whoever the buyer",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C104",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1040/",
+   "quote": "The process used to produce gelatin does not bring about istiḥāla, and therefore, if it originates from porcine sources",
+   "reference": "https://daruliftaa.us/fatwa/1040/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ba474c00b41f96828a49b96536192fe4abac15e52323fb5b34e15ac094059c08"
+   },
+   "supports": "pork-ingredient-foods: processed pork derivatives keep their ruling",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C105",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1040/",
+   "quote": "Since it is obtained directly from the insect’s body, and insects are not permissible to consume, any food or drink colored with cochineal dye will be impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/1040/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ba474c00b41f96828a49b96536192fe4abac15e52323fb5b34e15ac094059c08"
+   },
+   "supports": "pork-ingredient-foods: a minor impermissible ingredient makes the whole food impermissible",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C106",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/926/",
+   "quote": "However, since consumption is impermissible, selling them for consumption is likewise not permissible.",
+   "reference": "https://daruliftaa.us/fatwa/926/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "df007406dd70384615cbb96de16f48331ae332c31ce82adcb5dffe164db90c70"
+   },
+   "supports": "pork-ingredient-foods: the sale follows the eating",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C107",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1306/",
+   "quote": "In principle, alcohol derived from dates and grapes is najis (impure) and therefore, impermissible to use.",
+   "reference": "https://daruliftaa.us/fatwa/1306/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "a58b8fb4cd5eb65dc53bedf97dc876956be6aea8b1bb127445d7b60eb73470e5"
+   },
+   "supports": "pork-ingredient-foods: grape or date alcohol in any amount",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C108",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1648/",
+   "quote": "The alcohol serves a legitimate functional purpose and is not added for flavor, cooking, or sensory enhancement",
+   "reference": "https://daruliftaa.us/fatwa/1648/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "d8eb0044f560b849149e8ca5785d42d6a8fd2261da92e1320bede0a66927c35b"
+   },
+   "supports": "pork-ingredient-foods: an alcoholic drink added for taste fails DIC's condition",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C109",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/447/",
+   "quote": "It would be impermissible, however, to add alcohol directly to the dish for the purpose of flavor, as when beer is added to the batter used to fry fish.",
+   "reference": "https://daruliftaa.us/fatwa/447/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "bafdbad580880767f2353b357ca019a9ef2dbc9395a5bc33b470fa52e96a4d5f"
+   },
+   "supports": "pork-ingredient-foods: non-grape alcohol added for flavour is impermissible",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C110",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1306/",
+   "quote": "when ethyl alcohol is not derived from dates or grapes and is used primarily as a solvent in non-alcoholic food items, its consumption will be permissible.",
+   "reference": "https://daruliftaa.us/fatwa/1306/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "a58b8fb4cd5eb65dc53bedf97dc876956be6aea8b1bb127445d7b60eb73470e5"
+   },
+   "supports": "pork-ingredient-foods: the solvent exception",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C111",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1529/",
+   "quote": "simmering the mixture is merely a physical reduction. Evaporating the alcohol does not change the essential nature of the mirin components, rather, it concentrates them.",
+   "reference": "https://daruliftaa.us/fatwa/1529/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e685246e407fcbe4ec241a4d8274196d28c69ec58ee1413062992f2eb65de95b"
+   },
+   "supports": "pork-ingredient-foods: cooking the alcohol off is not istiḥāla",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C112",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/385/",
+   "quote": "anything that is intended to mimic a ḥarām or a salient feature of disbelievers or immoral people is also impermissible.",
+   "reference": "https://daruliftaa.us/fatwa/385/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "57092e27d5fcdb0f432ad5b7816b15311a2d70b631725d9d3527fe888f9e839e"
+   },
+   "supports": "pork-ingredient-foods: the interim on imitation products",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C113",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1833/",
+   "quote": "if the intention is to consume another dish that happens to have imitation crab as an ingredient, and the imitation crab itself is not the desired food, then consuming that dish is permissible",
+   "reference": "https://daruliftaa.us/fatwa/1833/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "06b6c2136443c1410c97b3eaa1af924c0810d09bd4df3bb0da48361802a314f3"
+   },
+   "supports": "pork-ingredient-foods: incidental use inside a different dish is spared",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C114",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "selling raw materials to someone who intends to manufacture musical instruments or chess sets, or selling grapes to someone who intends to produce wine, is permissible",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "sales-to-impermissible-users: the sale of a lawful input to one who intends a prohibited product is permissible",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C115",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "does not attach legal or moral responsibility to the seller, nor does it affect the permissibility of the sale",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "sales-to-impermissible-users: the buyer's use does not attach to the seller",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C116",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1738/",
+   "quote": "whether one's own act is itself an integral and constitutive component of the prohibited act or whether it remains separate from it",
+   "reference": "https://daruliftaa.us/fatwa/1738/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "b427deef17d440e523403f71b159f1dbc9035e106619a78ac6b877fb25e4ccd1"
+   },
+   "supports": "sales-to-impermissible-users: the test that separates this case from a constitutive act",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C117",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1314/",
+   "quote": "it is permissible to sell it to anyone. Whatever the purchaser chooses to do with the item thereafter, whether in a permissible or impermissible manner",
+   "reference": "https://daruliftaa.us/fatwa/1314/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "ad70a250a17b13ecff7a6acd6ed5a4ab0d21605a4b8165b48d899a1dda8bda52"
+   },
+   "supports": "sales-to-impermissible-users: no share condition: a sale to anyone",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C118",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1813/",
+   "quote": "the truck driver’s role is limited to transporting the goods and does not constitute direct assistance in the prohibited act of consuming them",
+   "reference": "https://daruliftaa.us/fatwa/1813/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "4c152dffb5d4f80e806b201a31951e77ebde21928b5ff562c8c8dea2ba23ca55"
+   },
+   "supports": "sales-to-impermissible-users: separable service to an impermissible good is permissible",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C119",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1587/",
+   "quote": "it would be permissible to purchase a commercial strip that includes a liquor store as a tenant, and the rental income would be permissible",
+   "reference": "https://daruliftaa.us/fatwa/1587/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "944efb39ffed90f3e773ad119e7d9d0a9c5d5c457e6bb64707ef647548186cf3"
+   },
+   "supports": "sales-to-impermissible-users: income from an impermissible-business counterparty is permissible, no share stated",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C120",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "it will still be permissible to buy such stock if the impermissible components do not exceed more than five percent of the revenue",
+   "reference": "https://daruliftaa.us/fatwa/179/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e0183d542745e6963500634eaa8ba079608418c40ee6b286c1c3f4fe343621f3"
+   },
+   "supports": "sales-to-impermissible-users: B3's single-stock test stands",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C121",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/864/",
+   "quote": "It is impermissible to invest in a company where the majority of the profit of said company is from impermissible avenues",
+   "reference": "https://daruliftaa.us/fatwa/864/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "12dfcce3eb01d5148484683c287ec2ae4db3a30ef3400375c8b5837713f0a73f"
+   },
+   "supports": "sales-to-impermissible-users: where DIC draws a majority line on other questions it draws it at half; it draws none for customer sales, so no cap ships",
+   "ruling": "sales-to-impermissible-users"
+  },
+  {
+   "id": "TR-C122",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/179/",
+   "quote": "According to most scholars, a stock represents a share in the company’s ownership.",
+   "reference": "https://daruliftaa.us/fatwa/179/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "e0183d542745e6963500634eaa8ba079608418c40ee6b286c1c3f4fe343621f3"
+   },
+   "supports": "spinoff-screening-period: the test reads the company the share now represents; still owned is still counted",
+   "ruling": "spinoff-screening-period"
+  },
+  {
+   "id": "TR-C123",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1630/",
+   "quote": "Furthermore, based on their most recent 10-K filing, ... interest-bearing liabilities remain well below 30% of their market capitalization.",
+   "reference": "https://daruliftaa.us/fatwa/1630/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "600e4db5b8d3985489371b5c924c776c42fc92259cf7d3af05ba573f96148f31"
+   },
+   "supports": "spinoff-screening-period: DIC reads the most recent annual filing: the audited leg is read as filed until re-audited",
+   "ruling": "spinoff-screening-period"
+  },
+  {
+   "id": "TR-C124",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1103/",
+   "quote": "If one invests in a stock while it is compliant and it later becomes non-compliant, then although one does not need to divest immediately",
+   "reference": "https://daruliftaa.us/fatwa/1103/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "8e7fe0fe23f6eb4e7051045fc68406903c2cd6dd61fd37b245c2c6c56926eeb3"
+   },
+   "supports": "spinoff-screening-period: compliance is a state that moves with the company over time",
+   "ruling": "spinoff-screening-period"
+  },
+  {
+   "id": "TR-C125",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/245/",
+   "quote": "and non-compliant income should not exceed 5% of total revenue",
+   "reference": "https://daruliftaa.us/fatwa/245/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "8c6c7628fd8acbeea456bcb511df13b704dedcde2c74697d196f045e92663cfe"
+   },
+   "supports": "spinoff-screening-period: the 5% test states no window of its own",
+   "ruling": "spinoff-screening-period"
+  },
+  {
+   "id": "TR-C126",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1201/",
+   "quote": "Companies who actively enable oppression, such as by manufacturing weapons for or supplying weapons to genocidal regimes, are considered as engaging in prohibited activity",
+   "reference": "https://daruliftaa.us/fatwa/1201/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "f08de1ddb4f1ead870ebac7f8809aed4a3aeea4a573a8167da5958fa8218ad48"
+   },
+   "supports": "spinoff-screening-period: the activity tier reads present conduct: supply through an exited business ends on the exit date",
+   "ruling": "spinoff-screening-period"
+  },
+  {
+   "id": "TR-C127",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1104/",
+   "quote": "any such amount must be given in ṣadaqa immediately upon receipt, for example, when impure portions of dividends are identified",
+   "reference": "https://daruliftaa.us/fatwa/1104/",
+   "fetched": {
+    "on": "2026-11-20",
+    "sha256": "88dfcd05363c6b5c0346cc124d0a2bb12ae555a6f19c79275470994bc703fe54"
+   },
+   "supports": "spinoff-screening-period: purification follows receipt of each dividend",
+   "ruling": "spinoff-screening-period"
+  }
+ ]
+}

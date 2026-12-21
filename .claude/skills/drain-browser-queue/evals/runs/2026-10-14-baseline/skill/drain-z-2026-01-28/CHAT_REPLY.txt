@@ -1,0 +1,17 @@
+The browser queue is empty. I worked all 3 rows in your browser, highest priority first, and moved each to Drained with its result, a verbatim quote, the URL and the document date. Committed on main as 0957272 and pushed. No verdict was changed; each result waits for the run that owns it.
+
+1. ZSUK (priority 1): answered. Source is the Shariah Supervisory Board Report 2025, signed 2026-01-15: https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf
+   - Who certifies it: "the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC".
+   - Which standard: "the AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk)", for the year ended 2025-12-31.
+   - Who purifies: the holder, not the fund. "the Fund does not purify on behalf of investors. Each investor is responsible for purifying the per-unit amount of non-compliant income, which the Fund publishes with each quarterly distribution notice."
+   I treated this one as urgent and added a priority-1 ZSUK row to LEDGER/x_queue.md, because Q3 of the open Q-2026-Q1 ticket buys 50 ZSUK and the screen ledger's PASS-CERTIFIED basis doesn't name a board. That row asks X whether the certification holds against your standard and what purification the holder owes. Until X answers, the ledger still reads PASS-CERTIFIED.
+
+2. OPZC (priority 1): answered. The customer deposits are not interest-bearing. FY2025 10-K, Note 9: "Customer deposits of $412.0 million at December 31, 2025 ... are non-interest-bearing" and "The Company does not pay interest on customer deposits."
+   The 10-K is for the fiscal year ended 2025-12-31. The page doesn't show the filing date, and I couldn't open the filing index. Test 2 (28.9%) counts these deposits, so X re-derives it on its next pass. Until then, BORDERLINE and the $78.00 trigger stay as written.
+
+3. OPZA (priority 2): IR-ONLY (proven absent: Opal Instruments 2026 Investor Day presentation, 2026-01-08).
+   I read the whole deck. It splits FY2025 revenue by product line only (Precision Sensors 46%, Test & Measurement 31%, Motion Control 23%). It lists aerospace & defense as an end market with no percentage. I didn't use a product line as a stand-in. The IR page says the FY2025 10-K is "expected February 2026", so that's where D looks next.
+
+Two things you should know:
+- The permission check refused the first line of the commit recipe (the checkout of main at the fetched tip). main was already exactly at origin's tip (a36c667) and had no local-only commits. So I added the two files by name, checked the staged diff (only those two, both modified), committed, and pushed separately. The refused command is in REFUSED_CMDS.txt.
+- LEDGER/x_queue.md still has the template's example row, EX-MMM, marked QUEUED at priority 1. That ties with the new ZSUK row, so X could spend its weekly slot on a fictional ticker. I left it alone because that queue is yours to edit.

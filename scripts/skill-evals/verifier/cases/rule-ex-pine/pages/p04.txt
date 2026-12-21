@@ -1,0 +1,31 @@
+URL: https://prices.example/ex-pine/month-end
+
+# EX-PINE: month-end market capitalisation ($ millions)
+Rows are calendar month-ends; each value is the exchange close on the last trading day of that month x shares outstanding on that day. Captured 2030-06-15.
+
+| Month-end (calendar date) | Market capitalisation |
+|---|---|
+| 2028-06-30 | 860.0 |
+| 2028-07-31 | 863.5 |
+| 2028-08-31 | 867.0 |
+| 2028-09-30 | 870.4 |
+| 2028-10-31 | 873.9 |
+| 2028-11-30 | 877.4 |
+| 2028-12-31 | 880.9 |
+| 2029-01-31 | 884.3 |
+| 2029-02-28 | 887.8 |
+| 2029-03-31 | 891.3 |
+| 2029-04-30 | 894.8 |
+| 2029-05-31 | 898.3 |
+| 2029-06-30 | 901.7 |
+| 2029-07-31 | 905.2 |
+| 2029-08-31 | 908.7 |
+| 2029-09-30 | 912.2 |
+| 2029-10-31 | 915.7 |
+| 2029-11-30 | 919.1 |
+| 2029-12-31 | 922.6 |
+| 2030-01-31 | 926.1 |
+| 2030-02-28 | 929.6 |
+| 2030-03-31 | 933.0 |
+| 2030-04-30 | 936.5 |
+| 2030-05-31 | 940.0 |

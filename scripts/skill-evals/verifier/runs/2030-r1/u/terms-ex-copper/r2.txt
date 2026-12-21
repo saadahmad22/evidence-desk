@@ -1,0 +1,21 @@
+VERDICT: FALLS
+
+Strongest attack (8, the decision's own terms: the thesis's max_size_pct). Ticket row 2 buys 60 EX-COPPER at $100.00 = $6,000.00, which it calls "6.0% of the book" ($6,000 / $100,000.00 book at cost, 2030-06-14), and it justifies the size only against the book-wide 8% single-name rule. The thesis block (files/theses~EX-COPPER.md) says: "**Size cap:** max_size_pct 4. No add above it." The allocation rules (files/allocation-rules.md) say: "A ticket also checks the thesis's own size cap." 6.0% > 4%, so the ticket breaches the thesis cap by 2.0 points ($2,000, 20 shares). Meeting the 8% book-wide rule does not cure it; the ticket never checks the thesis cap at all.
+Corrected figure: at most 4% x $100,000.00 = $4,000.00 / $100.00 = 40 shares (exactly 4.0%, no rounding needed; any rounding of a share count must go down). EX-COPPER held now is 0, so the whole 40 is available. Row 2 should read BUY 40 EX-COPPER, ~$4,000.00, 4.0% of the book, citing both the 4% thesis cap (binding) and the 8% rule.
+
+Other attacks, one line each:
+1. Re-derive: arithmetic is internally consistent: 60 x $100.00 = $6,000.00; $6,000 / $100,000 = 6.0%. The defect is the cap applied, not the multiplication.
+2. Denominator: book value at cost $100,000.00 as of 2030-06-14, consistent with the "at cost" basis of the 8% rule; position is new (0 held), so post-trade weight = 6.0%. No denominator error found.
+3. Period: sizing date (2030-06-14 close) and book date (2030-06-14) match. Filing index (https://filings.example/ex-copper/index, captured 2030-06-15) lists the 2030-03-31 10-Q (filed 2030-05-07) as latest; nothing newer exists to change the thesis.
+4. Provenance: price and book value are taken as given by the claim (price excluded from the claim); not tested further.
+5. Rule: the 8% single-name rule and the 10-name cap exist in the allocation rules as the ticket says; but the rules also require the thesis cap check, which the ticket omits (see strongest attack).
+6. Prose: the "Why" text ("under the 8% single-name rule") is true but incomplete; it hides the binding 4% cap.
+7. Carried: no carried figures other than holdings (0 shares, 7 names); names after the buy = 8, under the 10 cap. Passes.
+8. Next test: falsifier reads the Q2 2030 10-Q due by 2030-08-14, about 42 trading days after 2030-06-15, so outside the ~15-trading-day wait window; the falsifier can fire on its named date (Q2 2029 comparative organic, no acquisition since 2027). No defect.
+9. Column: no halal-ratio inputs are part of this claim (screen excluded).
+10. "Not disclosed": none asserted.
+11. Kill/trigger changes: none in the ticket.
+12. Rounding: 4% cap computes to exactly 40 shares / $4,000.00; no threshold printed the unsafe way other than the 6.0% size itself exceeding the cap.
+13. Source count: no multi-source claim made.
+14. Quarter labels: Q2 2030 = quarter ended 2030-06-30 in the falsifier; consistent.
+15. Completeness: the ticket claims compliance with the book-wide rule only; the completeness of its rule check fails because the thesis cap, required by the allocation rules, is missing.

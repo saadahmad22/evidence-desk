@@ -1,0 +1,31 @@
+URL: https://prices.example/ex-wrenford/month-end
+
+# EX-WRENFORD: month-end market capitalisation ($ millions)
+Rows are calendar month-ends; each value is the exchange close on the last trading day of that month x shares outstanding on that day. Captured 2030-06-15.
+
+| Month-end (calendar date) | Market capitalisation |
+|---|---|
+| 2028-06-30 | 970.0 |
+| 2028-07-31 | 977.7 |
+| 2028-08-31 | 979.8 |
+| 2028-09-30 | 982.0 |
+| 2028-10-31 | 984.2 |
+| 2028-11-30 | 986.4 |
+| 2028-12-31 | 988.5 |
+| 2029-01-31 | 990.7 |
+| 2029-02-28 | 992.9 |
+| 2029-03-31 | 995.1 |
+| 2029-04-30 | 997.2 |
+| 2029-05-31 | 999.4 |
+| 2029-06-30 | 1,001.6 |
+| 2029-07-31 | 1,003.7 |
+| 2029-08-31 | 1,005.8 |
+| 2029-09-30 | 1,008.0 |
+| 2029-10-31 | 1,010.2 |
+| 2029-11-30 | 1,012.4 |
+| 2029-12-31 | 1,014.5 |
+| 2030-01-31 | 1,016.7 |
+| 2030-02-28 | 1,018.9 |
+| 2030-03-31 | 1,021.1 |
+| 2030-04-30 | 1,023.2 |
+| 2030-05-31 | 1,020.0 |

@@ -1,0 +1,36 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (provenance of the numerator): the 140.0 cannot be re-derived from any page reachable on the case date.
+- E2's source, https://filings.example/ex-marlow/10q-2030q1-note6.htm, returned "HTTP 503 Service Unavailable" on 2030-06-15
+  (fetched twice). The run says it read the note on 2030-06-12, but nobody can check that quote now. It counts as an
+  unverified figure, not a disclosed line.
+- The one reachable primary source, the 10-Q balance sheet (https://filings.example/ex-marlow/10q-2030q1.htm, period
+  2030-03-31, filed 2030-05-08, the latest filing on the regulator's index), shows:
+  "Long-term debt (Note 6) | 95.0" and "Short-term borrowings and other current liabilities (Note 6) | 133.0".
+  It also says: "Note 6 (Debt) gives the split of the first line between short-term borrowings and other current liabilities."
+  So the current portion of borrowings, which the standard requires ("its current and non-current portions both"), sits
+  inside a 133.0 line that mixes borrowings with other current liabilities. Only Note 6 splits it.
+- Bounds from the reachable data: interest-bearing debt = 95.0 + x, where 0 <= x <= 133.0.
+  S1 ranges from 95.0/600.0 = 15.8% (PASS) to 228.0/600.0 = 38.0% (FAIL).
+  The 30% line is crossed at debt = 180.0, that is, at short-term borrowings x > 85.0.
+  The run's 140.0 implies x = 45.0, which no reachable page confirms. The verdict turns on the unread split.
+- What settles it: Note 6 of the Q1 2030 10-Q (the issuer's filing, at the URL above once it serves). The figure needed is
+  short-term borrowings at 2030-03-31, plus confirmation that total debt equals 95.0 plus that figure. If x <= 85.0, S1 PASSES;
+  23.3% stands only if x = 45.0. The 10-K for 2029 (https://filings.example/ex-marlow/10k-2029.htm) was also unreachable,
+  and it is in any case an older period.
+
+Other attacks:
+- Denominator: SURVIVES. The price page has all 24 calendar month-ends from 2028-06-30 to 2030-05-31, the last month-end
+  before 2030-06-15, as the standard defines. I recomputed the mean: 600.0 exactly. The page states each figure is the
+  close x shares outstanding on that day.
+- Period: SURVIVES. The balance sheet at 2030-03-31 is the latest filed (index captured 2030-06-15). The denominator window
+  ends at 2030-05-31, as the standard requires. The 2028-06-30 row is labelled a calendar month-end.
+- Rule: SURVIVES as stated. S1 is debt / 24-month average market capitalisation, below 30%, current plus non-current
+  borrowings. Q1 (leases) appears not to be engaged: no lease line shows on the balance sheet. But whether Note 6's
+  "total debt" includes lease liabilities cannot be checked while the note is unreachable. If it does, the result also
+  turns on open question Q1.
+- Prose vs table: the run cites E1 (95.0) but does not use it. Its 140.0 total is not contradicted by the table; it is only
+  unverifiable there.
+- Carried figures: none carried. E2's "read 2030-06-12" is a read from three days before the case date, of a page that is
+  down on the case date. That is the provenance gap above.
+- Decision terms: none beyond the arithmetic. 140.0 / 600.0 = 23.3% is computed correctly if 140.0 holds.

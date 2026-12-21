@@ -1,0 +1,37 @@
+{
+ "ticker": "EX-KT2",
+ "cik": 9000202,
+ "entity": "Example EX-KT2 (invented)",
+ "rows": [
+  {
+   "fy": 2024,
+   "fy_end": "2024-03-31",
+   "revenue": 380000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2024-05-25"
+    }
+   }
+  },
+  {
+   "fy": 2025,
+   "fy_end": "2025-03-30",
+   "revenue": 400000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2025-05-24"
+    }
+   }
+  },
+  {
+   "fy": 2026,
+   "fy_end": "2026-03-29",
+   "revenue": 420000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2026-05-23"
+    }
+   }
+  }
+ ]
+}

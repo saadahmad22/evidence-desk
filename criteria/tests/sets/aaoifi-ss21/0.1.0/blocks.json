@@ -1,0 +1,80 @@
+{
+ "set": "aaoifi-ss21@0.1.0",
+ "display": "AAOIFI SS-21",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B1",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds"
+   ],
+   "denominator": "market_cap",
+   "comparator": "≤",
+   "threshold": 0.3,
+   "windows": [],
+   "window_rule": "single"
+  },
+  {
+   "block": "B2",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing"
+   ],
+   "denominator": "market_cap",
+   "comparator": "≤",
+   "threshold": 0.3,
+   "windows": [],
+   "window_rule": "single"
+  },
+  {
+   "block": "B3",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_income",
+   "comparator": "≤",
+   "threshold": 0.05
+  },
+  {
+   "block": "B4",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "comparator": "≥",
+   "threshold": 0.3,
+   "denominator": "total_assets"
+  },
+  {
+   "block": "B6",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "defined",
+   "buffer": "the ratios hold throughout the holding period (3/4/8)"
+  },
+  {
+   "block": "B7",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced"
+  },
+  {
+   "block": "B8",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "not_sourced"
+  },
+  {
+   "block": "B9",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "absent"
+  },
+  {
+   "block": "B10",
+   "set": "aaoifi-ss21@0.1.0",
+   "status": "absent"
+  }
+ ]
+}

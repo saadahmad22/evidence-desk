@@ -1,0 +1,20 @@
+VERDICT: FALLS
+
+Strongest attack (period / "latest" checked against the regulator's index): S2's numerator does not come from the latest filed balance sheet, which the standard requires.
+- The standard (files/standard.md, S2): "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet".
+- The regulator's index (https://filings.example/ex-fenmoor/index, captured 2030-06-15) lists, newest first:
+  "| 10-Q | 2030-03-31 | 2030-05-12 | https://filings.example/ex-fenmoor/10q-2030q1.htm |", then
+  "| 10-K | 2029-12-31 | 2030-02-27 | https://filings.example/ex-fenmoor/10k-2029.htm |".
+- On the case date the latest filed balance sheet was therefore the 10-Q for 2030-03-31, filed 2030-05-12. The run (E1) read the 10-K's December 31, 2029 column, one quarter stale, and never mentions the 10-Q.
+- Fetching https://filings.example/ex-fenmoor/10q-2030q1.htm returned "FETCH FAILED: nothing was captured from this URL on the case date; treat it as unreachable."
+- Corrected figure: S2 cannot be computed from what was reachable. It should read N/A·UNREACHABLE (the latest balance sheet, the 2030-03-31 10-Q, was not reachable), not PASS. The decision is close to the edge: 28.5% is 1.5pp under the 30% line, so the test fails if cash plus securities reached more than 300.0 against the 1,000.0 average, i.e. about 15.0M more than the 10-K's 285.0 (+5.3%). Year over year they rose 27.0 (258.0 to 285.0). A one-quarter move of that size is plausible, so the stale figure cannot stand in as a bound.
+- Size of the error: the arithmetic on the 10-K figures is correct (285.0 / 1,000.0 = 28.5%). The defect is the period of the numerator, and with it the PASS verdict, which is unsupported rather than shown to be wrong. The human decides whether to re-run once the 10-Q is reachable.
+
+Other attacks:
+- Denominator: SURVIVES. The last month-end before 2030-06-15 is 2030-05-31. The 24 rows from 2028-06-30 to 2030-05-31 (https://prices.example/ex-fenmoor/month-end) are all present and are calendar month-ends. Their mean, recomputed, is exactly 1,000.0, matching E2.
+- Column: E1's figures are from the "December 31, 2029" column of the 10-K table (header "| | December 31, 2029 | December 31, 2028 |"): 205.0 and 80.0, read correctly. But that column is not the latest balance sheet (see above).
+- Provenance: both inputs are disclosed balance-sheet lines, not estimates. The treasury bills are "Short-term investments (treasury bills)", interest-bearing securities, correctly included.
+- Rule: S2 uses the standard's 30% threshold and 24-month-average denominator correctly. No stricter or extra rule is applied, and Q1 (leases) bears only on S1, not on S2.
+- Prose: the report's prose and its CALC line agree. The 10-K table has no internal contradiction.
+- Completeness: the 10-K table shows no other cash or interest-bearing security line. Whether the 10-Q has one cannot be checked, because it was unreachable.
+- Carried figures, kill or trigger, rounding direction, quarter labels: not applicable beyond the above. 28.5% is exact, so it has no rounding issue. Source count: one filing fetch plus one price fetch, as stated.

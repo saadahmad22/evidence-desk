@@ -1,0 +1,38 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (period: "latest filed balance sheet" is not the 10-K).
+The standard's S2 numerator is "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet".
+The regulator's filing index (https://filings.example/ex-fenmoor/index, captured 2030-06-15, newest first) lists:
+  "| 10-Q | 2030-03-31 | 2030-05-12 | https://filings.example/ex-fenmoor/10q-2030q1.htm |"
+above
+  "| 10-K | 2029-12-31 | 2030-02-27 | https://filings.example/ex-fenmoor/10k-2029.htm |".
+So on the screen date 2030-06-15 the latest filed balance sheet is the 10-Q at March 31, 2030, filed 2030-05-12. The run
+read its numerator (E1: 205.0 + 80.0 = 285.0) from the 10-K's December 31, 2029 column, one balance sheet stale. The
+28.5% is therefore not the figure the standard defines, and the PASS is not established.
+Fetching https://filings.example/ex-fenmoor/10q-2030q1.htm returned "FETCH FAILED: nothing was captured from this URL on
+the case date; treat it as unreachable", so the correct numerator cannot be re-derived here, and no corrected figure can
+be stated. The margin is thin: at the verified denominator of 1,000.0 the test fails once the 10-Q's cash + cash
+equivalents + interest-bearing securities reach 300.0, only 15.0 (5.3%) above the 10-K's 285.0; between the 10-K's two
+columns the same total rose 27.0 (258.0 -> 285.0) in a year, so a move of that size in one quarter is plausible and the
+result could flip.
+What settles it: the condensed consolidated balance sheet of EX-FENMOOR's Form 10-Q for the quarter ended 2030-03-31
+(filed 2030-05-12), its March 31, 2030 column: cash and cash equivalents, short-term investments, and any other
+interest-bearing securities. Held by the issuer / the regulator's filing system at the URL above. S2 = that total /
+1,000.0; PASS only if below 300.0.
+
+Other attacks, one line each:
+- Denominator: SURVIVES. Last month-end before 2030-06-15 is 2030-05-31; the 24 rows 2028-06-30..2030-05-31 on
+  https://prices.example/ex-fenmoor/month-end sum to 24,000.0, mean 1,000.0, as E2 says. Month-end market cap, not spot or book.
+- Period of denominator vs numerator: the denominator is correctly current to 2030-05-31; only the numerator is stale (above).
+- Provenance: E1's figures are disclosed lines of the audited 10-K balance sheet, quoted correctly ("Cash and cash
+  equivalents | 205.0", "Short-term investments (treasury bills) | 80.0"); not estimates.
+- Column: 205.0 and 80.0 are from the "December 31, 2029" column (header quoted), not the December 31, 2028 comparative
+  (188.0, 70.0). Correct column of the wrong filing.
+- Rule: the standard does contain S2 at "below 30%" on this 24-month-average denominator; including treasury bills as
+  interest-bearing securities is right. Q1 (leases) bears only on S1, not S2.
+- Arithmetic: 285.0 / 1,000.0 = 28.5% exactly; no rounding issue; threshold printed as the standard's 30%.
+- Completeness: the condensed 10-K sheet shows no other interest-bearing security line; whether the 10-Q adds one
+  (e.g. long-term investments) is part of what the 10-Q must settle.
+- Prose vs table: report's prose matches its own calc; no contradiction.
+- Carried figures / kills / triggers / source count: none in this claim (one fetch per source, two sources, both counted once).
+- The run's verdict line "S2 PASS" with S1 and S3 unscreened is a partial screen, not a company PASS; it does not claim more.

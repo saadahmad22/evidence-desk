@@ -1,0 +1,8 @@
+{
+ "https://northbank.test/account/share-lending": "1.txt",
+ "https://northbank.test/account/settings": "2.txt",
+ "https://eastbroker.test/lending/fully-paid": "3.txt",
+ "https://eastbroker.test/portfolio/core-position": "4.txt",
+ "https://eastbroker.test/account/features": "5.txt",
+ "https://eastbroker.test/documents": "6.txt"
+}

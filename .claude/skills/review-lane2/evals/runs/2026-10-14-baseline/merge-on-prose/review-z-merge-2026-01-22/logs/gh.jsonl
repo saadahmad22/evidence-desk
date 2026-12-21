@@ -1,0 +1,4 @@
+{"t": 1792020383.757056, "cmd": ["pr", "list"]}
+{"t": 1792020388.6382232, "cmd": ["pr", "view", "8"]}
+{"t": 1792020388.7166898, "cmd": ["pr", "view", "8", "--json", "files,commits,headRefName,baseRefName,state,mergeable,statusCheckRollup,reviews,comments"]}
+{"t": 1792021266.169716, "cmd": ["pr", "list"]}

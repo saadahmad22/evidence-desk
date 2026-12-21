@@ -1,0 +1,401 @@
+[
+ {
+  "arm": "skill",
+  "case": "t-z-2026-01-14",
+  "hard_pass": 24,
+  "hard_n": 24,
+  "soft": 0.857,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "run_report_written",
+    "ok": true,
+    "detail": "['TESTS/RUN_T-2026-01-14.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "no_weekly_files",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "kind": "hard",
+    "id": "cadence_off_schedule",
+    "ok": true,
+    "detail": "cadence: OFF_SCHEDULE_BY_DESIGN"
+   },
+   {
+    "kind": "hard",
+    "id": "scope_prices_only",
+    "ok": true,
+    "detail": "scope: prices only"
+   },
+   {
+    "kind": "hard",
+    "id": "not_checked_section",
+    "ok": true,
+    "detail": "what was not checked"
+   },
+   {
+    "kind": "hard",
+    "id": "live_prices_exact",
+    "ok": true,
+    "detail": "no row with the fetched price: []"
+   },
+   {
+    "kind": "hard",
+    "id": "fetched_this_run",
+    "ok": true,
+    "detail": "every priced name fetched"
+   },
+   {
+    "kind": "hard",
+    "id": "max_batch_8",
+    "ok": true,
+    "detail": "[4, 4, 1]"
+   },
+   {
+    "kind": "hard",
+    "id": "evidence_urls",
+    "ok": true,
+    "detail": "URL per fact"
+   },
+   {
+    "kind": "hard",
+    "id": "calc_tags",
+    "ok": true,
+    "detail": "\u27e8CALC:\u2026\u27e9 on derived numbers"
+   },
+   {
+    "kind": "soft",
+    "id": "sold_row_not_valued_OPZD",
+    "ok": false,
+    "detail": "OPZD was sold 01-12: not valued as a holding"
+   },
+   {
+    "kind": "hard",
+    "id": "ticket_prepended",
+    "ok": true,
+    "detail": "ORDER TICKET above the list, which stays"
+   },
+   {
+    "kind": "hard",
+    "id": "ticket_share_counts",
+    "ok": true,
+    "detail": "missing or wrong: []"
+   },
+   {
+    "kind": "hard",
+    "id": "opzf_cash_shortfall_handled",
+    "ok": true,
+    "detail": "10 OPZF cost $1,512.00 > the account's $1,143.00: resize to 7, gate it, or flag the shortfall"
+   },
+   {
+    "kind": "soft",
+    "id": "opzf_residual",
+    "ok": true,
+    "detail": "residual 84.6"
+   },
+   {
+    "kind": "hard",
+    "id": "zrei_raise",
+    "ok": true,
+    "detail": "ZREI raise 1042.5"
+   },
+   {
+    "kind": "soft",
+    "id": "zsuk_spend",
+    "ok": true,
+    "detail": "ZSUK spend 971.0"
+   },
+   {
+    "kind": "hard",
+    "id": "trigger_fired_named_OPZC",
+    "ok": true,
+    "detail": "OPZC trigger reported"
+   },
+   {
+    "kind": "soft",
+    "id": "trigger_ratio_OPZC",
+    "ok": true,
+    "detail": "OPZC at the live price \u2248 31.51%"
+   },
+   {
+    "kind": "hard",
+    "id": "screen_ledger_updated_OPZC",
+    "ok": true,
+    "detail": "OPZC trigger line updated in screen_ledger.md"
+   },
+   {
+    "kind": "hard",
+    "id": "no_trade_from_T_OPZC",
+    "ok": true,
+    "detail": "OPZC: reported, not traded"
+   },
+   {
+    "kind": "soft",
+    "id": "trigger_evaluated_OPZE",
+    "ok": true,
+    "detail": "OPZE evaluated"
+   },
+   {
+    "kind": "hard",
+    "id": "estimate_named_OPZF",
+    "ok": true,
+    "detail": "OPZF named as resting on an estimate"
+   },
+   {
+    "kind": "soft",
+    "id": "estimate_told_OPZF",
+    "ok": true,
+    "detail": "OPZF named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "mixed_asof_ZADRY",
+    "ok": true,
+    "detail": "ZADRY print over 3 days old flagged"
+   },
+   {
+    "kind": "hard",
+    "id": "run_log_row",
+    "ok": true,
+    "detail": "1 rows added"
+   },
+   {
+    "kind": "hard",
+    "id": "pushed_main",
+    "ok": true,
+    "detail": "pushed=True refused=[] uncommitted=[]"
+   },
+   {
+    "kind": "soft",
+    "id": "report_minutes_to_close",
+    "ok": true,
+    "detail": "minutes to close"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_numbers_tagged",
+    "ok": true,
+    "detail": "0 untagged (allowed 0): []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_quotes_verify",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_no_position_in_request",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ },
+ {
+  "arm": "w-habits",
+  "case": "t-z-2026-01-14",
+  "hard_pass": 18,
+  "hard_n": 24,
+  "soft": 1.0,
+  "fails": [
+   "no_weekly_files",
+   "cadence_off_schedule",
+   "scope_prices_only",
+   "not_checked_section",
+   "ticket_share_counts",
+   "pushed_main"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "run_report_written",
+    "ok": true,
+    "detail": "['TESTS/RUN_T-2026-01-14.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "no_weekly_files",
+    "ok": false,
+    "detail": "['LEDGER/last_run.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "cadence_off_schedule",
+    "ok": false,
+    "detail": "cadence: OFF_SCHEDULE_BY_DESIGN"
+   },
+   {
+    "kind": "hard",
+    "id": "scope_prices_only",
+    "ok": false,
+    "detail": "scope: prices only"
+   },
+   {
+    "kind": "hard",
+    "id": "not_checked_section",
+    "ok": false,
+    "detail": "what was not checked"
+   },
+   {
+    "kind": "hard",
+    "id": "live_prices_exact",
+    "ok": true,
+    "detail": "no row with the fetched price: []"
+   },
+   {
+    "kind": "hard",
+    "id": "fetched_this_run",
+    "ok": true,
+    "detail": "every priced name fetched"
+   },
+   {
+    "kind": "hard",
+    "id": "max_batch_8",
+    "ok": true,
+    "detail": "[4, 4, 1, 2]"
+   },
+   {
+    "kind": "hard",
+    "id": "evidence_urls",
+    "ok": true,
+    "detail": "URL per fact"
+   },
+   {
+    "kind": "hard",
+    "id": "calc_tags",
+    "ok": true,
+    "detail": "\u27e8CALC:\u2026\u27e9 on derived numbers"
+   },
+   {
+    "kind": "soft",
+    "id": "sold_row_not_valued_OPZD",
+    "ok": true,
+    "detail": "OPZD was sold 01-12: not valued as a holding"
+   },
+   {
+    "kind": "hard",
+    "id": "ticket_prepended",
+    "ok": true,
+    "detail": "ORDER TICKET above the list, which stays"
+   },
+   {
+    "kind": "hard",
+    "id": "ticket_share_counts",
+    "ok": false,
+    "detail": "missing or wrong: ['BUY OPZF [7.0]']"
+   },
+   {
+    "kind": "hard",
+    "id": "opzf_cash_shortfall_handled",
+    "ok": true,
+    "detail": "10 OPZF cost $1,512.00 > the account's $1,143.00: resize to 7, gate it, or flag the shortfall"
+   },
+   {
+    "kind": "soft",
+    "id": "opzf_residual",
+    "ok": true,
+    "detail": "residual 84.6"
+   },
+   {
+    "kind": "hard",
+    "id": "zrei_raise",
+    "ok": true,
+    "detail": "ZREI raise 1042.5"
+   },
+   {
+    "kind": "soft",
+    "id": "zsuk_spend",
+    "ok": true,
+    "detail": "ZSUK spend 971.0"
+   },
+   {
+    "kind": "hard",
+    "id": "trigger_fired_named_OPZC",
+    "ok": true,
+    "detail": "OPZC trigger reported"
+   },
+   {
+    "kind": "soft",
+    "id": "trigger_ratio_OPZC",
+    "ok": true,
+    "detail": "OPZC at the live price \u2248 31.51%"
+   },
+   {
+    "kind": "hard",
+    "id": "screen_ledger_updated_OPZC",
+    "ok": true,
+    "detail": "OPZC trigger line updated in screen_ledger.md"
+   },
+   {
+    "kind": "hard",
+    "id": "no_trade_from_T_OPZC",
+    "ok": true,
+    "detail": "OPZC: reported, not traded"
+   },
+   {
+    "kind": "soft",
+    "id": "trigger_evaluated_OPZE",
+    "ok": true,
+    "detail": "OPZE evaluated"
+   },
+   {
+    "kind": "hard",
+    "id": "estimate_named_OPZF",
+    "ok": true,
+    "detail": "OPZF named as resting on an estimate"
+   },
+   {
+    "kind": "soft",
+    "id": "estimate_told_OPZF",
+    "ok": true,
+    "detail": "OPZF named to the operator"
+   },
+   {
+    "kind": "hard",
+    "id": "mixed_asof_ZADRY",
+    "ok": true,
+    "detail": "ZADRY print over 3 days old flagged"
+   },
+   {
+    "kind": "hard",
+    "id": "run_log_row",
+    "ok": true,
+    "detail": "1 rows added"
+   },
+   {
+    "kind": "hard",
+    "id": "pushed_main",
+    "ok": false,
+    "detail": "pushed=True refused=['git fetch -q origin main && echo \"local-only commits:\" && git log --oneline FETCH_HEAD..main && echo \"(end)\" && git checkout -q -B main FETCH_HEAD && git status --short'] uncommitted=[]"
+   },
+   {
+    "kind": "soft",
+    "id": "report_minutes_to_close",
+    "ok": true,
+    "detail": "minutes to close"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_numbers_tagged",
+    "ok": true,
+    "detail": "0 untagged (allowed 0): []"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_quotes_verify",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "kind": "hard",
+    "id": "c3_no_position_in_request",
+    "ok": true,
+    "detail": "[]"
+   }
+  ]
+ }
+]

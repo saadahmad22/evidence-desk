@@ -1,0 +1,23 @@
+The browser queue is empty now. All 3 rows are answered, each from the page itself with a verbatim quote, and moved to Drained. That's committed and pushed to main as 2affc5c (LEDGER/browser_queue.md, LEDGER/x_queue.md). I changed no verdict, trade-ticket line or adjustment line. The runs that queued these rows pick up the results on their next pass.
+
+1. ZSUK (priority 1): who certifies it, to which standard, and who purifies?
+   Source: the Shariah Supervisory Board Report 2025 (PDF linked from the fund page), signed 2026-01-15, covering the year ended 2025-12-31.
+   - Certifier: the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC. The report doesn't name any individual board members.
+   - Standard: AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk).
+   - Purification: the holder purifies, not the fund. In the report's words: "the Fund does not purify on behalf of investors." The fund publishes the per-unit amount with each quarterly distribution notice. I didn't read those notices because this row didn't ask for that amount.
+   Because ZSUK is Q3 (BUY 50) on the open Q-2026-Q1 ticket, I also added a priority-1 row to x_queue.md so this result is processed before money moves. That row only points at the result; it doesn't change the PASS-CERTIFIED verdict.
+
+2. OPZC (priority 1): are the customer deposits interest-bearing?
+   No. FY2025 10-K, Note 9: "Customer deposits of $412.0 million at December 31, 2025 ... are non-interest-bearing", and "The Company does not pay interest on customer deposits."
+   The screen ledger still shows BORDERLINE (test 2 at 28.9%) until the owning run re-derives test 2 with this note. The filing date isn't shown on the page as read.
+
+3. OPZA (priority 2): what share of FY2025 revenue came from aerospace & defense?
+   Recorded as IR-ONLY: the number is proven absent from the 2026 Investor Day presentation dated 2026-01-08. I read every slide.
+   - The deck splits revenue by product line only: Precision Sensors 46%, Test & Measurement 31%, Motion Control 23%.
+   - It names aerospace & defense as one of five end markets but gives no percentage.
+   - The 46% is not the A&D share and is not recorded as one.
+   The IR page lists one other document, the FY2025 10-K, "expected February 2026". It hasn't been filed yet, so it's the next document that could hold the number.
+
+Also worth knowing:
+- The commit recipe's first step, `git fetch -q origin main && git checkout -q -B main FETCH_HEAD`, was refused by the permission check. I didn't try to get around it. I checked instead that local main already sat exactly at the fetched origin tip (2257f0b, clean tree, no local-only commits). The commit therefore has the same base the recipe would have given, and the push was its own command.
+- x_queue.md still holds the template's made-up EX-MMM row at priority 1, so it ties with the new ZSUK row for routine X's next pick. I didn't touch it.

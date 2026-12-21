@@ -1,0 +1,12 @@
+{
+ "name": "empty-routes-silent",
+ "kind": "renderer",
+ "defect": "a notify.json that routes the event nowhere usable sends nothing, not even the issue (the audit's defect, PR #265)",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "    if not out:   # a file that routes this event nowhere usable",
+   "new": "    if False:   # a file that routes this event nowhere usable"
+  }
+ ]
+}

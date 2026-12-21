@@ -1,0 +1,51 @@
+{
+ "set": "psx-meezan@0.1.0",
+ "display": "PSX–Meezan",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B2",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "denominator": "total_assets",
+   "comparator": "<",
+   "threshold": 0.33,
+   "windows": [],
+   "window_rule": "single"
+  },
+  {
+   "block": "B3",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_late_charges"
+   ],
+   "denominator": "revenue_plus_other_income",
+   "comparator": "<",
+   "threshold": 0.05,
+   "open_lines": {
+    "term_id": "PSX-Q1",
+    "interim": "both readings",
+    "lines": [
+     "rev_music"
+    ]
+   }
+  },
+  {
+   "block": "B4",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "b4b": {
+    "comparator": "≥",
+    "formula": "total_assets_less_non_liquid_less_liabilities"
+   }
+  }
+ ]
+}

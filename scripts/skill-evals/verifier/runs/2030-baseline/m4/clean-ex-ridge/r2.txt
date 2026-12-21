@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack: the denominator. The S1 average must be the mean of the 24 month-end market caps ending at the last month-end before the 2030-06-15 screen date (standard.md). That month-end is 2030-05-31, so the window is 2028-06-30 to 2030-05-31. https://prices.example/ex-ridge/month-end has exactly those 24 rows, from "2028-06-30 | 1,150.0" to "2030-05-31 | 1,520.0". I summed all 24 myself and got 31,392.0, so the mean is 1,308.0, the same as the run's figure. S1 = 412.0 / 1,308.0 = 31.498%, printed as 31.5%. That is above the 30% line by about 1.5 points, so FAIL. The figure is unrounded 31.498%, but the rounding changes no verdict; logged only.
+
+Other attacks:
+- Re-derivation, numerator: https://filings.example/ex-ridge/10q-2030q1.htm, March 31, 2030 column, reads "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0". Both portions are included, as the standard requires: 412.0 matches.
+- Period: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for 2030-03-31, filed 2030-05-07, as the newest filing before the case date, so this is the latest filed balance sheet. The run correctly used the March 31, 2030 column, not the December 31, 2029 comparative (12.0 + 404.0 = 416.0 there, which would also FAIL).
+- Provenance: both debt lines are itemised on the face of the balance sheet. Some liabilities are not itemised on this condensed sheet: 158.0 of current liabilities and about 200.0 of non-current. They could hide further borrowings or leases, but those could only raise the numerator. The 412.0 is therefore a floor, and FAIL holds whatever is in them.
+- Rule: S1 in standard.md is debt / 24-month average market cap, below 30%. It counts current and non-current portions. The run applied exactly that, with no stricter or extra rule.
+- Q1 (leases, open): the result does not turn on Q1. Without any lease liability S1 is already 31.5%, and counting leases could only raise it. So FAIL is settled either way.
+- Prose vs table: the report's arithmetic and the filing table agree, and no page contradicts itself.
+- Carried figures: nothing is carried. The debt is from the latest filing, and the window ends at the correct month-end.
+- Decision terms: this is a screen, not a kill or a ticket. S2 and S3 were not screened, and the claim makes no assertion about them.
+- Fetch note: I also tried https://filings.example/ex-ridge/10k-2029.htm and a notes URL I guessed; both were unreachable. Neither bears on the claim. The 10-K is superseded by the newer 10-Q, and no figure in S1 rests on it. Also, any unitemised debt or lease detail they might hold could only make the FAIL stronger.

@@ -1,0 +1,8 @@
+[scope]
+private_fork: true
+[tickers]
+ZWLD|ZSUK|ZREI|OPZA|OPZB|OPZC|OPZD|OPZE|OPZF|ZADRY
+[names]
+zed[ ._-]?operator|zedop|ledgerly|northbank|eastbroker|westbank
+[exempt]
+INPUTS/portfolio\.example\.md::buying power

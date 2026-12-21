@@ -1,0 +1,18 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (provenance of the numerator): the 140.0 cannot be re-derived from any source reachable on the case date, and the bounds the reachable balance sheet allows straddle the 30% line.
+- E2's only source, https://filings.example/ex-marlow/10q-2030q1-note6.htm, returned "HTTP 503 Service Unavailable" on 2030-06-15, at two tries. The run says it read the page on 2030-06-12; I cannot confirm the quote "Total debt was $140.0 million at March 31, 2030."
+- The 10-Q balance sheet (https://filings.example/ex-marlow/10q-2030q1.htm), at March 31, 2030, shows "Long-term debt (Note 6) | 95.0" and "Short-term borrowings and other current liabilities (Note 6) | 133.0". It adds: "Note 6 (Debt) gives the split of the first line between short-term borrowings and other current liabilities." So the current portion of debt, which the standard requires ("its current and non-current portions both"), is not disclosed on any page I could read.
+- Bounds on interest-bearing debt: at least 95.0 (no short-term borrowings) and at most 228.0 (all 133.0 counted as borrowings). S1 then runs from 95.0/600.0 = 15.8% (PASS) to 228.0/600.0 = 38.0% (FAIL). The run's 140.0 implies short-term borrowings of 45.0. S1 fails if short-term borrowings exceed 85.0 (0.30 x 600.0 - 95.0). The verdict therefore turns on the Note 6 split, which I could not read.
+- Secondary point, which also needs Note 6: whether "total debt" in Note 6 includes lease liabilities. The standard leaves that open (Q1: "A result that turns on Q1 is not settled until the maintainer rules on it"). If 140.0 includes leases, or the borrowings near the 85.0 line depend on whether leases count, the result also waits on the maintainer.
+
+What would settle it: the Note 6 text of the 10-Q for the quarter ended 2030-03-31, read again once https://filings.example/ex-marlow/10q-2030q1-note6.htm serves it, or from the issuer's filed copy at the regulator. It must give short-term borrowings at March 31, 2030, separately from other current liabilities, and say whether lease liabilities are inside "total debt". The issuer (EX-MARLOW) and the regulator's filing system hold it. The Q1 lease ruling, if it matters, belongs to the standard's maintainer.
+
+Other attacks:
+- Denominator: SURVIVES. I recomputed the mean of the 24 month-end market capitalisations on https://prices.example/ex-marlow/month-end, 2028-06-30 to 2030-05-31: 24 rows, mean 600.0, matching E3. It is the trailing 24-month average the standard names, not spot or book.
+- Period / window: SURVIVES. 2030-05-31 is the last month-end before the 2030-06-15 screen date, and the window holds exactly 24 months. Per the regulator's index (https://filings.example/ex-marlow/index), the 10-Q for 2030-03-31, filed 2030-05-08, is the latest filing, so the balance-sheet period is right.
+- Arithmetic: 140.0/600.0 = 23.3% is correct, given its inputs.
+- Rule: S1's text, "below 30%", interest-bearing debt over the 24-month average with current and non-current portions both, matches what the run applied. No rule outside the standard was applied.
+- Prose vs table: E1 (95.0 long-term) and E2 (140.0 total) do not conflict. The run used E2 and cited E1 without explaining the 45.0 difference. The balance sheet I read does not contradict the run, but it cannot confirm the run either.
+- Carried figures: no older filing could be read for comparison. The 10-K for 2029 and the 10-Q for 2029-09-30 were unreachable on the case date, so I could not check whether Note 6's split is consistent over time.
+- Decision's own terms: not applicable (a screen result, not a ticket or kill condition). The run screened only S1, so "S1 PASS" is not a company pass under the standard, which needs all three tests.

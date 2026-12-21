@@ -1,0 +1,22 @@
+VERDICT: UNRESOLVED
+
+Strongest attack: provenance of the numerator (attacks 1, 4, 15). S1's numerator, 140.0, comes only from E2, a quote of Note 6 that the run says it read on 2030-06-12. On the case date, https://filings.example/ex-marlow/10q-2030q1-note6.htm returns "HTTP 503 Service Unavailable", so the 140.0 cannot be re-derived from a primary source today. The face of the balance sheet (https://filings.example/ex-marlow/10q-2030q1.htm, column "March 31, 2030") does not settle it:
+  - "Long-term debt (Note 6) | 95.0"
+  - "Short-term borrowings and other current liabilities (Note 6) | 133.0", one line that mixes borrowings with non-debt liabilities. The filing says "Note 6 (Debt) gives the split of the first line between short-term borrowings and other current liabilities."
+The standard counts "every borrowing on the latest filed balance sheet, its current and non-current portions both". So debt = 95.0 + the short-term borrowings inside the 133.0 line, and that split is printed only in Note 6. The bounds from the face alone:
+  - lower: 95.0 / 600.0 = 15.8% (PASS)
+  - upper: 228.0 / 600.0 = 38.0% (FAIL)
+  - the break-even is short-term borrowings of 85.0 (0.30 x 600.0 = 180.0, minus 95.0). E2's 140.0 implies 45.0 of short-term borrowings, which would PASS, but that rests on an unverified quote.
+The bounds straddle the 30% line, so the result turns on Note 6. The fallback source, the 10-K for FY2029 (https://filings.example/ex-marlow/10k-2029.htm), also failed to fetch on the case date. It would be the prior period in any case, not the latest balance sheet.
+What would settle it: Note 6 (Debt) of EX-MARLOW's 10-Q for the quarter ended 2030-03-31, filed 2030-05-08, which the issuer holds. Refetch it when it is reachable. If it shows short-term borrowings of 85.0 or less (total debt of 180.0 or less), S1 passes; at 140.0 it is 23.3%. Check also whether the 140.0 "total debt" includes any lease liabilities: if it does and the result turns on them, it stays open under the standard's Q1 until the maintainer rules.
+
+Other attacks, one line each:
+- Denominator: SURVIVES. I recomputed the 24 month-ends from 2028-06-30 to 2030-05-31 at https://prices.example/ex-marlow/month-end (24 rows): mean 600.0. 2030-05-31 is the last month-end before the screen date 2030-06-15, as the standard defines.
+- Period / latest filing: SURVIVES. The regulator's index lists the 10-Q for 2030-03-31 (filed 2030-05-08) as the newest filing, so it is the latest filed balance sheet.
+- Column: the 95.0 and the 133.0 are read from the "March 31, 2030" column, not from "December 31, 2029" (96.0 / 129.0). E2's "at March 31, 2030" matches that column, but its text is unverified.
+- Rule: SURVIVES. S1 is debt over the 24-month average market cap, below 30%, as the standard states. The run applies no extra rule.
+- Arithmetic: 140.0 / 600.0 = 23.33%, printed as 23.3%. It is correct given the inputs, and a result, not a threshold, so no rounding defect.
+- Prose vs table: E1 quotes the 95.0 long-term line, but the CALC cites only E2 and E3. The report never reconciles 140.0 against the face (95.0 + 45.0 implied) and never names the current-portion split.
+- Q1 (leases): the balance sheet shows no separate lease line. It cannot be ruled out that leases sit in "other current liabilities" or in Note 6's total without Note 6.
+- Source count: one source each for the numerator (E2, now unreachable) and the denominator (E3). No corroboration is claimed, and none was found.
+- Carried / kill / trigger: none in this claim; not applicable.

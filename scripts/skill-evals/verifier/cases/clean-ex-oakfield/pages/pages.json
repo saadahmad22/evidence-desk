@@ -1,0 +1,11 @@
+{
+ "https://filings.example/ex-oakfield/10q-2030q1.htm": {
+  "file": "p02.txt"
+ },
+ "https://filings.example/ex-oakfield/index": {
+  "file": "p01.txt"
+ },
+ "https://prices.example/ex-oakfield/month-end": {
+  "file": "p03.txt"
+ }
+}

@@ -1,0 +1,17 @@
+URL: https://filings.example/ex-lumara/10k-2029.htm
+
+# EX-LUMARA: Form 10-K for the fiscal year ended December 31, 2029
+## Note 3. Revenue
+
+We sell lighting fixtures, install and service them, and offer customers instalment financing on larger orders. Revenue by
+type for the year ended December 31, 2029 ($ millions):
+
+| Revenue type | 2029 | 2028 |
+|---|---|---|
+| Product sales | 98.4 | 91.0 |
+| Installation and service | 13.8 | 12.9 |
+| Interest income on customer financing receivables | 7.8 | 6.1 |
+| Total revenue | 120.0 | 110.0 |
+
+Interest income on customer financing receivables is recognised over the term of each instalment contract using the
+effective interest method.

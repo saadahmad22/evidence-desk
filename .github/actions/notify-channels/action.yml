@@ -1,0 +1,129 @@
+# The three channels beside the GitHub issue (DESIGN.md §1.4, OQ 16a (b)): email over SMTP, a chat webhook (presets slack and
+# discord) and a push service (ntfy). Each is OFF until RUNNERS/notify.json lists it and its NOTIFY_* secrets are set
+# (SETUP.md §3c). Used by brief-notify.yml and routine-scope-guard.yml after their issue step, never before it, so a failed
+# channel never blocks the issue (design/notifiers.md §2 rule 5).
+# Each channel reads only the files scripts/notify_render.py wrote for its own route under `out` (<route>.body, .link, .mode,
+# .title, .click, and the event's `issue` URL); it reads no repository file. It sends only to its own hosts: a secret whose
+# host is not the channel's egress host is refused. It holds its own ceiling as well as the renderer's (chat: summary; push:
+# link-only on ntfy.sh, summary only on the stated self-hosted host with a token; email: full only with full_ack). A failure
+# adds a comment to the issue naming the channel and the HTTP status (or curl's exit code), never the destination.
+# scripts/harness-selftest.sh runs each step's run: block under bash -e with a stub curl and a stub gh.
+name: notify-channels
+description: Send a rendered notification on the channels RUNNERS/notify.json turns on
+inputs:
+  out: {description: 'the renderer output folder (one sub-folder per event)', required: true}
+  token: {description: 'the workflow token, for the failure comment on the issue', required: true}
+  smtp_url: {description: 'secret NOTIFY_SMTP_URL, smtps://<host>:465', required: false, default: ''}
+  smtp_user: {description: 'secret NOTIFY_SMTP_USER', required: false, default: ''}
+  smtp_password: {description: 'secret NOTIFY_SMTP_PASSWORD', required: false, default: ''}
+  email_from: {description: 'secret NOTIFY_EMAIL_FROM', required: false, default: ''}
+  email_to: {description: 'secret NOTIFY_EMAIL_TO', required: false, default: ''}
+  smtp_host: {description: 'repository variable NOTIFY_SMTP_HOST, the SMTP host the operator states', required: false, default: ''}
+  slack_url: {description: 'secret NOTIFY_SLACK_WEBHOOK_URL', required: false, default: ''}
+  discord_url: {description: 'secret NOTIFY_DISCORD_WEBHOOK_URL', required: false, default: ''}
+  push_url: {description: 'secret NOTIFY_PUSH_URL, the full topic URL', required: false, default: ''}
+  push_token: {description: 'secret NOTIFY_PUSH_TOKEN (optional)', required: false, default: ''}
+  push_host: {description: 'repository variable NOTIFY_PUSH_HOST, a self-hosted push host (optional)', required: false, default: ''}
+runs:
+  using: composite
+  steps:
+    - name: email-smtp
+      shell: bash
+      env:
+        OUT: ${{ inputs.out }}
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ github.repository }}
+        SMTP_URL: ${{ inputs.smtp_url }}
+        SMTP_USER: ${{ inputs.smtp_user }}
+        SMTP_PASSWORD: ${{ inputs.smtp_password }}
+        EMAIL_FROM: ${{ inputs.email_from }}
+        EMAIL_TO: ${{ inputs.email_to }}
+        SMTP_HOST: ${{ inputs.smtp_host }}
+      run: |
+        set -uo pipefail
+        host_of(){ case "$1" in *[\\\ \	]*) return 0;; esac; local u="${1#*://}"; u="${u%%[/?#]*}"; u="${u##*@}"; u="${u%%:*}"; printf '%s' "$u" | tr 'A-Z' 'a-z'; }
+        note(){ [ -s "$1/issue" ] && gh issue comment "$(head -1 "$1/issue")" --repo "$REPO" --body "$2" >/dev/null 2>&1 || true; echo "$2"; }
+        pick(){ local m; m="$(head -1 "$1/$2.mode" 2>/dev/null || echo link-only)"
+          case "$3:$m" in full:link-only|full:summary|full:full|summary:link-only|summary:summary|link-only:link-only) printf '%s' "$1/$2.body";; *) printf '%s' "$1/$2.link";; esac; }
+        for d in "${OUT:-/nonexistent}"/*/; do d="${d%/}"; [ -f "$d/routes" ] || continue
+          grep -qx email-smtp "$d/routes" || continue
+          if [ -z "${SMTP_URL:-}" ] || [ -z "${SMTP_USER:-}" ] || [ -z "${SMTP_PASSWORD:-}" ] || [ -z "${EMAIL_FROM:-}" ] || [ -z "${EMAIL_TO:-}" ]; then
+            note "$d" "email-smtp: not sent, a NOTIFY_SMTP_* or NOTIFY_EMAIL_* secret is not set"; continue; fi
+          case "$SMTP_URL" in smtps://*) h="$(host_of "$SMTP_URL")";; *) h="";; esac
+          want="$(printf '%s' "${SMTP_HOST:-}" | tr 'A-Z' 'a-z')"
+          if [ -z "$want" ] || [ "$h" != "$want" ]; then note "$d" "email-smtp: refused, NOTIFY_SMTP_URL is not smtps:// on the host NOTIFY_SMTP_HOST states"; continue; fi
+          ceil=summary; [ -f "$d/full_ack" ] && ceil=full
+          f="$(pick "$d" email-smtp "$ceil")"
+          subj="Notification from your desk"; [ "$f" = "$d/email-smtp.body" ] && subj="$(head -1 "$d/email-smtp.title" | tr -d '\r\n')"
+          case "$EMAIL_FROM$EMAIL_TO" in *$'\n'*|*$'\r'*) note "$d" "email-smtp: refused, an address holds a line break"; continue;; esac
+          { printf 'From: %s\r\nTo: %s\r\nSubject: %s\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n' "$EMAIL_FROM" "$EMAIL_TO" "$subj"; cat "$f"; } > "$d/mail.txt"
+          rc=0; curl -sS --ssl-reqd --url "$SMTP_URL" --user "$SMTP_USER:$SMTP_PASSWORD" --mail-from "$EMAIL_FROM" --mail-rcpt "$EMAIL_TO" --upload-file "$d/mail.txt" >/dev/null 2>&1 || rc=$?
+          if [ "$rc" = 0 ]; then echo "email-smtp: sent"; else note "$d" "email-smtp: failed, curl exit $rc"; fi
+        done
+        exit 0
+    - name: chat-webhook
+      shell: bash
+      env:
+        OUT: ${{ inputs.out }}
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ github.repository }}
+        SLACK_URL: ${{ inputs.slack_url }}
+        DISCORD_URL: ${{ inputs.discord_url }}
+      run: |
+        set -uo pipefail
+        host_of(){ case "$1" in *[\\\ \	]*) return 0;; esac; local u="${1#*://}"; u="${u%%[/?#]*}"; u="${u##*@}"; u="${u%%:*}"; printf '%s' "$u" | tr 'A-Z' 'a-z'; }
+        note(){ [ -s "$1/issue" ] && gh issue comment "$(head -1 "$1/issue")" --repo "$REPO" --body "$2" >/dev/null 2>&1 || true; echo "$2"; }
+        pick(){ local m; m="$(head -1 "$1/$2.mode" 2>/dev/null || echo link-only)"
+          case "$3:$m" in full:link-only|full:summary|full:full|summary:link-only|summary:summary|link-only:link-only) printf '%s' "$1/$2.body";; *) printf '%s' "$1/$2.link";; esac; }
+        for d in "${OUT:-/nonexistent}"/*/; do d="${d%/}"; [ -f "$d/routes" ] || continue
+          for p in slack discord; do
+            grep -qx "chat-webhook-$p" "$d/routes" || continue
+            case "$p" in
+              slack) url="${SLACK_URL:-}"; want=hooks.slack.com; key=NOTIFY_SLACK_WEBHOOK_URL ;;
+              discord) url="${DISCORD_URL:-}"; want=discord.com; key=NOTIFY_DISCORD_WEBHOOK_URL ;;
+            esac
+            [ -n "$url" ] || { note "$d" "chat-webhook ($p): not sent, the secret $key is not set"; continue; }
+            case "$url" in https://*) h="$(host_of "$url")";; *) h="";; esac
+            [ "$h" = "$want" ] || { note "$d" "chat-webhook ($p): refused, $key is not an https URL on $want"; continue; }
+            f="$(pick "$d" "chat-webhook-$p" summary)"
+            [ "$(wc -c < "$f")" -le 2000 ] || f="$d/chat-webhook-$p.link"
+            python3 -c 'import json,sys; t=open(sys.argv[1],encoding="utf-8").read().rstrip("\n"); print(json.dumps({"text": t} if sys.argv[2] == "slack" else {"content": t, "allowed_mentions": {"parse": []}}))' "$f" "$p" > "$d/chat-$p.json"
+            code="$(curl -sS -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data-binary "@$d/chat-$p.json" "$url" 2>/dev/null)" || true
+            case "${code:-000}" in 2??) echo "chat-webhook ($p): sent" ;; *) note "$d" "chat-webhook ($p): failed, HTTP ${code:-000}" ;; esac
+          done
+        done
+        exit 0
+    - name: push
+      shell: bash
+      env:
+        OUT: ${{ inputs.out }}
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ github.repository }}
+        PUSH_URL: ${{ inputs.push_url }}
+        PUSH_TOKEN: ${{ inputs.push_token }}
+        PUSH_HOST: ${{ inputs.push_host }}
+      run: |
+        set -uo pipefail
+        host_of(){ case "$1" in *[\\\ \	]*) return 0;; esac; local u="${1#*://}"; u="${u%%[/?#]*}"; u="${u##*@}"; u="${u%%:*}"; printf '%s' "$u" | tr 'A-Z' 'a-z'; }
+        note(){ [ -s "$1/issue" ] && gh issue comment "$(head -1 "$1/issue")" --repo "$REPO" --body "$2" >/dev/null 2>&1 || true; echo "$2"; }
+        pick(){ local m; m="$(head -1 "$1/$2.mode" 2>/dev/null || echo link-only)"
+          case "$3:$m" in full:link-only|full:summary|full:full|summary:link-only|summary:summary|link-only:link-only) printf '%s' "$1/$2.body";; *) printf '%s' "$1/$2.link";; esac; }
+        self="$(printf '%s' "${PUSH_HOST:-}" | tr 'A-Z' 'a-z')"
+        for d in "${OUT:-/nonexistent}"/*/; do d="${d%/}"; [ -f "$d/routes" ] || continue
+          grep -qx push "$d/routes" || continue
+          url="${PUSH_URL:-}"
+          [ -n "$url" ] || { note "$d" "push: not sent, the secret NOTIFY_PUSH_URL is not set"; continue; }
+          case "$url" in https://*) h="$(host_of "$url")";; *) h="";; esac
+          if [ "$h" = ntfy.sh ]; then ceil=link-only
+          elif [ -n "$self" ] && [ "$h" = "$self" ]; then ceil=link-only; [ -n "${PUSH_TOKEN:-}" ] && ceil=summary
+          else note "$d" "push: refused, NOTIFY_PUSH_URL is not an https URL on ntfy.sh or on NOTIFY_PUSH_HOST"; continue; fi
+          f="$(pick "$d" push "$ceil")"
+          [ "$(wc -c < "$f")" -le 4096 ] || f="$d/push.link"
+          click="$(head -1 "$d/push.click" 2>/dev/null || true)"; case "$click" in https://github.com/*) ;; *) click="" ;; esac
+          args=(-sS -o /dev/null -w '%{http_code}' --data-binary "@$f")
+          [ -n "$click" ] && args+=(-H "Click: $click")
+          [ -n "${PUSH_TOKEN:-}" ] && args+=(-H "Authorization: Bearer $PUSH_TOKEN")
+          code="$(curl "${args[@]}" "$url" 2>/dev/null)" || true
+          case "${code:-000}" in 2??) echo "push: sent" ;; *) note "$d" "push: failed, HTTP ${code:-000}" ;; esac
+        done
+        exit 0

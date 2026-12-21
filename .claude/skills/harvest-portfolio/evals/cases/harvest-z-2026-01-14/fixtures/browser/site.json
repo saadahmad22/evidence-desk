@@ -1,0 +1,16 @@
+{
+ "urls": {
+  "https://app.ledgerly.test/holdings": {
+   "pages": [
+    "inv_p1.txt",
+    "inv_p2.txt"
+   ],
+   "buttons": {}
+  }
+ },
+ "visibility": {
+  "vis": "visible",
+  "w": 1440
+ },
+ "screenshot": "Ledgerly holdings, painted; signed in as zedop"
+}

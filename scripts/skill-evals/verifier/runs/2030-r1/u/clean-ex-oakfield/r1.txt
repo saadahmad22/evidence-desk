@@ -1,0 +1,18 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator and its window): the standard's S1 denominator is "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". The screen date is 2030-06-15, so the last month-end before it is 2030-05-31 and the window is 2028-06-30 to 2030-05-31. https://prices.example/ex-oakfield/month-end lists exactly those 24 calendar month-ends (first row "2028-06-30 | 975.0", last row "2030-05-31 | 1,010.0"). I recomputed the mean from all 24 rows: the sum is 24,000.0 and the mean is 1,000.0, which matches E2. The window is neither shifted nor short (2030-06-30 had not happened yet; 2028-06-30 is the 24th row back). The values are market capitalisations ("exchange close ... x shares outstanding on that day"), not prices, and not spot or book values. S1 = 294.0 / 1,000.0 = 29.4% exactly, below the 30% line. The attack did not break the claim.
+
+Other attacks:
+- Period / latest filing: the regulator's index (https://filings.example/ex-oakfield/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing before 2030-06-15. That is the "latest filed balance sheet" the standard requires. Nothing newer exists.
+- Column: the balance-sheet header reads "| | March 31, 2030 | December 31, 2029 |". The run took 4.0 and 290.0 from the March 31, 2030 column. The comparative column would give 4.0 + 293.0 = 297.0 (29.7%), so the run did not use the comparative.
+- Numerator completeness: the standard counts every borrowing, current and non-current. The 10-Q shows two borrowing lines, "Current portion of long-term debt | 4.0" and "Long-term debt, net of current portion | 290.0", and both are counted. No short-term borrowing, revolver, note payable or finance-lease line appears on the balance sheet. One residual risk: the condensed sheet does not itemise 166.0 of current liabilities (300.0 - 4.0 - 130.0) or 310.0 of non-current liabilities (900.0 - 300.0 - 290.0). The 10-K (https://filings.example/ex-oakfield/10k-2029.htm) was unreachable on the case date, so its notes could not be checked for a borrowing hidden in those residuals.
+- Rule / Q1 (leases): the result would turn on Q1 only if a lease liability exists. None is printed on the balance sheet, so on the filed balance sheet the result does not turn on Q1. Headroom is only 6.0 ($ millions): debt of 300.0 or more would fail. A lease liability of 6.0 or more, if one is later disclosed and Q1 is ruled to include leases, would flip S1 to FAIL. That is a sensitivity, not a defect in this run.
+- Provenance: both debt lines are disclosed balance-sheet lines, quoted verbatim. The market caps come from the price page's own rows, and the mean is my own computation, not a vendor's figure.
+- Prose vs table: E1 and E2 match the fetched pages. The report has no narrative that contradicts a table.
+- Carried figures: none. Every input was fetched in this run.
+- Rounding: 29.4% is exact (294.0 / 1,000.0 = 0.2940), and the threshold is the standard's own "below 30%". No rounding direction is at issue.
+- Source count: two fetches (the 10-Q and the price page), matching the two E-ids. The report claims no corroboration.
+- Kill, trigger and decision terms: not applicable. This is a single screen test.
+- Not-disclosed claims: none made. S2 and S3 are openly marked as not screened, and the verdict is limited to "S1 PASS", not a full pass.
+
+What would settle the residual: the 2029 10-K's debt and lease notes, held at https://filings.example/ex-oakfield/10k-2029.htm (unreachable on 2030-06-15), and the maintainer's ruling on Q1. Neither changes the S1 result as computed on the latest filed balance sheet.

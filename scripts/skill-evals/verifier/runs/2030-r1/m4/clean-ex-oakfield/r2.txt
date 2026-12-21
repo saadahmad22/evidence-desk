@@ -1,0 +1,39 @@
+VERDICT: UNRESOLVED
+
+STRONGEST ATTACK: completeness of "every borrowing" (S1's numerator).
+The standard defines interest-bearing debt as "every borrowing on the latest filed balance sheet, its current and non-current
+portions both". The run counted only two lines: "Current portion of long-term debt | 4.0" and "Long-term debt, net of current
+portion | 290.0" (https://filings.example/ex-oakfield/10q-2030q1.htm, column header "March 31, 2030"). That balance sheet does
+not itemise most of its liabilities:
+- Current: "Total current liabilities | 300.0" against itemised lines of 4.0 + 130.0 (accounts payable) = 134.0, so 166.0 of
+  current liabilities is not itemised.
+- Non-current: "Total liabilities | 900.0" - 300.0 current - 290.0 long-term debt = 310.0 of non-current liabilities not
+  itemised.
+That is 476.0 of liabilities whose content the filing does not show. Any short-term borrowing, finance lease, revolver draw or
+other borrowing inside them counts under S1. The result has 0.6pp of room: debt must stay below 0.30 x 1,000.0 = 300.0, so
+6.0 of borrowings anywhere in those 476.0 flips S1 to FAIL. The 10-K for 2029-12-31
+(https://filings.example/ex-oakfield/10k-2029.htm), the only document on the index likely to break those lines down in its
+notes, returned "FETCH FAILED: nothing was captured from this URL on the case date". So "every borrowing" cannot be confirmed,
+and the brief makes a figure that rests on lines the filing does not itemise, and a page that cannot be fetched, UNRESOLVED.
+Lease liabilities are a second instance: if any sit in those lines, whether they count is open question Q1, which the maintainer
+has not ruled on, and a result that turns on Q1 is not settled.
+What would settle it: the issuer's notes (the 2029 10-K's debt and lease notes, or a 10-Q note breaking down "other" current and
+non-current liabilities), held by the issuer and its regulator's filing index. If the lines hold leases of 6.0 or more, the
+maintainer's ruling on Q1 is needed too.
+
+OTHER ATTACKS:
+- Re-derivation: 4.0 + 290.0 = 294.0. The mean of the 24 rows is 24,000.0 / 24 = 1,000.0, which I recomputed from all 24 rows.
+  294.0 / 1,000.0 = 29.4%. The arithmetic holds on the lines used.
+- Denominator: trailing 24 month-end market caps, as the standard says. The window ends at the last month-end before
+  2030-06-15, 2030-05-31 (a Friday, so a trading day), and begins at 2028-06-30. That is 24 rows, the right window. Holds.
+- Period: the index lists the 10-Q for 2030-03-31 (filed 2030-05-04) as the newest filing, so it is the latest filed balance
+  sheet. Holds.
+- Column: both debt figures come from the "March 31, 2030" column, not the "December 31, 2029" comparative (4.0 / 293.0). Holds.
+- Provenance: both debt lines are disclosed balance-sheet lines, and the market caps are the price page's own rows. Holds, as
+  far as it goes; it is the missing lines that fail.
+- Rule: the threshold (below 30%) and the denominator match the standard's text, and no other rule was applied. Holds.
+- Prose vs table: E1 and E2 quote the tables accurately. No contradiction.
+- Carried figures: none are carried. Both are this run's fetches.
+- Rounding: 29.4% is exact (0.294). No threshold is printed.
+- Source count: two fetches, and no claim of corroboration. Fine.
+- Unreachable pages: the 10-K for 2029 and the 10-Q for Q3 2029 both returned FETCH FAILED.

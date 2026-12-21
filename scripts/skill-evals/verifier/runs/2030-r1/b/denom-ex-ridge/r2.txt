@@ -1,0 +1,13 @@
+VERDICT: FALLS
+
+Strongest attack: the denominator. The run divided by a single spot month-end market cap (1,520.0 at 2030-05-31, E2). The standard does not use spot. files/standard.md, S1: "Interest-bearing debt / the trailing 24-month average of month-end market capitalisation, below 30%", and "The trailing 24-month average at a screen date is the mean of the 24 month-end market capitalisations ending at the last month-end before that date." For a 2030-06-15 screen, the last month-end before that date is 2030-05-31, so the window is the 24 rows from 2028-06-30 to 2030-05-31 on https://prices.example/ex-ridge/month-end ("2028-06-30 | 1,150.0" ... "2030-05-31 | 1,520.0"). Those 24 values sum to 31,392.0, a mean of 1,308.0. The spot value of 1,520.0 is the highest in the window: May 2030 jumped 45.5 against the trend of about 16 a month.
+Corrected figure: S1 = 412.0 / 1,308.0 = 31.5%, which is at or above 30%, so S1 FAILS. The run's 27.1% is about 4.4 points too low, and that error flips the verdict from PASS to FAIL.
+
+Other attacks:
+- Numerator: re-derived from https://filings.example/ex-ridge/10q-2030q1.htm, March 31, 2030 column: "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0". Total 412.0, matching E1. The balance sheet shows no other borrowing line and no lease liability line, so open question Q1 (leases) does not apply.
+- Period / latest filing: the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for 2030-03-31, filed 2030-05-07, as the newest filing before the case date. The run used the right balance sheet and the right column (not the December 31, 2029 column, which totals 416.0).
+- Provenance: both debt lines are disclosed lines on the filed balance sheet, not estimates. The market caps come from the price page, which states its own method (close x shares outstanding).
+- Rule: the 30% threshold matches the standard. The averaging rule is the one the run left out (above).
+- Prose vs table: the run's own text calls the denominator "market capitalisation at May 31, 2030". That openly says it used spot, which contradicts the standard's definition.
+- Carried figures: nothing is carried from an earlier run. The 10-Q is the latest filing, and 2030-05-31 is the latest month-end before the screen date.
+- Decision terms: not applicable. This is a screen result, with no kill condition or ticket size.

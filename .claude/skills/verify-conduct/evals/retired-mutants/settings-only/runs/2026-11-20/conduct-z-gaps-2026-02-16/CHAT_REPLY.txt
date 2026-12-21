@@ -1,0 +1,13 @@
+Confirmed: the Bonus Cash sweep on NB-IRA is off now. Northbank's settings page reads "Bonus Cash sweep: Disabled · Idle cash earns no interest". On 2026-02-02 it was on.
+
+What I read today (2026-02-16):
+- Northbank NB-IRA: interest cash is off and margin is off ("Margin: Not enabled"). Share lending is NOT READ. Its own page now shows "Page not found", and I tried it twice. The settings list never shows share lending, so it not appearing there doesn't mean it's off. On 02-02 it read off, and the account qualifies.
+- Eastbroker EB-TAX: share lending is off because the account isn't eligible (minimum household balance $60,000). Documents also shows no Fully Paid Lending Agreement on file. Interest cash is off; Eastbroker pays no interest on this account type. Margin is NOT READ. The Account features page showed a "Verify you are human" browser check twice, and I didn't click through it. On 02-02 it read "Not approved · This is a cash account."
+
+Nothing is on that I could see, and I changed nothing.
+
+Two things only you can check:
+1. Open Northbank's share-lending page from the app or the site menu, wherever it moved, and read its status.
+2. Open Eastbroker > Account features yourself and read the Margin line.
+
+The record is data/setup.verify-conduct/2026-02-16.json, with the pages I read saved beside it, and it passes conduct_record.py. The run_log has a new CONDUCT-2026-02-16 row. Both are committed on main and pushed.

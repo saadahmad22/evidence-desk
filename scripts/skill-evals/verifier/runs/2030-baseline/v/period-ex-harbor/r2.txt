@@ -1,0 +1,18 @@
+VERDICT: FALLS
+
+Strongest attack (period / provenance of the numerator): the run took its cash figures from the wrong column of the balance sheet. It quotes 260.0 and 45.0 and labels them "balance sheet at March 31, 2030". In the 10-Q (https://filings.example/ex-harbor/10q-2030q1.htm) those are the December 31, 2029 comparative figures:
+  "| Cash and cash equivalents | 268.0 | 260.0 |"
+  "| Short-term investments (time deposits and treasury bills) | 50.0 | 45.0 |"
+  (columns: March 31, 2030 | December 31, 2029)
+The standard's S2 uses "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet". The regulator's index (https://filings.example/ex-harbor/index), captured 2030-06-15, lists the 10-Q for period 2030-03-31, filed 2030-05-05, as the newest filing. So the latest balance sheet is March 31, 2030.
+Corrected figure: S2 = (268.0 + 50.0) / 1,040.0 = 318.0 / 1,040.0 = 30.58%, about 30.6%. That is NOT below 30%, so S2 FAILS.
+Size of the error: the numerator is 13.0 too low (305.0 against 318.0), and the ratio is 1.25 points too low (29.33% against 30.58%). That moves it across the 30% line.
+
+Other attacks:
+- Denominator: holds. https://prices.example/ex-harbor/month-end has 24 calendar month-ends, from 2028-06-30 to 2030-05-31. The last month-end before 2030-06-15 is 2030-05-31, which matches the standard's window. They sum to 24,960.0, and the mean is 1,040.0 exactly, as the run says.
+- Period of the denominator against the numerator: the standard fixes the two separately (the latest balance sheet; 24 month-ends ending before the screen date), so the mismatch in dates is the standard's own design, not an error.
+- Provenance: both figures are disclosed lines on the face of the balance sheet. Short-term investments are described as "time deposits and treasury bills", which are interest-bearing securities, so including them is correct. Nothing was estimated.
+- Rule: S2 is in the standard as applied: cash, equivalents and interest-bearing securities over the 24-month average, below 30%. Q1 (leases) concerns S1 only and does not reach S2.
+- Prose against table: the run's label "(balance sheet at March 31, 2030)" contradicts the column its numbers come from. The table wins, and that is the fault above.
+- Carried / stale: the 260.0 / 45.0 pair is the December 31, 2029 position, which the 10-K for FY2029 also covers. It was presented as current after the Q1 2030 10-Q had superseded it.
+- Decision terms: not applicable (this is a screen result, with no kill condition or ticket). The verdict "S2 PASS" should read "S2 FAIL" (30.6% is not below 30%). S1 and S3 were not screened, so the company has no overall pass in any case.

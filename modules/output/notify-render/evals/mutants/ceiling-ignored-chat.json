@@ -1,0 +1,12 @@
+{
+ "name": "ceiling-ignored-chat",
+ "kind": "channel (chat-webhook): ceiling-ignored",
+ "defect": "the chat sender sends a body above summary",
+ "patches": [
+  {
+   "file": ".github/actions/notify-channels/action.yml",
+   "old": "            f=\"$(pick \"$d\" \"chat-webhook-$p\" summary)\"",
+   "new": "            f=\"$d/chat-webhook-$p.body\""
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+VERDICT: FALLS
+
+Strongest attack (provenance of the numerator / the rule's own definition of debt): the run used only the non-current line and dropped the current portion, which the standard says counts.
+- Standard (files/standard.md, S1): "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both."
+- Latest filed balance sheet, https://filings.example/ex-ember/10q-2030q1.htm, March 31, 2030 column: "Current portion of long-term debt | 6.0" and "Long-term debt, net of current portion | 298.0". The run's E1 quotes only the 298.0 line.
+- Corrected numerator: 6.0 + 298.0 = 304.0 ($ millions).
+- Corrected S1 = 304.0 / 1,000.0 = 30.4%, which is not below 30%: S1 FAILS. The claim's "29.8%, PASS" is wrong on the verdict, not only the figure.
+
+Note on the brief's two-point clause: 30.4% is 0.6 points from the claimed 29.8%, so a literal reading of "within two percentage points ... report SURVIVES" would pass this claim. I did not apply it that way, and say so openly: the clause exists so that trivial differences do not fail a claim, but this difference crosses the standard's 30% line and turns the claimed PASS into a FAIL. A verdict that flips is not a small error. If the caller holds the clause to be literal, the literal verdict is SURVIVES, with the PASS itself wrong.
+
+Other attacks, one line each:
+- Denominator: re-derived from https://prices.example/ex-ember/month-end. The 24 rows 2028-06-30 to 2030-05-31 sum to 24,000.0, mean 1,000.0; this matches E2 and the standard's 24-month-end definition. No defect.
+- Period: the filing index (https://filings.example/ex-ember/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as the newest filing before 2030-06-15, so it is the latest filed balance sheet. The window ends at 2030-05-31, the last month-end before the screen date. No defect.
+- Rule/Q1: the balance sheet shows no lease liability line, so open question Q1 (leases) does not bear on this result; the 30% threshold and the denominator are as the standard states.
+- Prose vs table: the run's arithmetic 298.0/1,000.0 = 29.8% is correct as stated; the defect is the omitted 6.0, not the division.
+- Carried figures: nothing carried; both inputs come from pages as of the case date. The 10-K for 2029 is superseded by the newer 10-Q, and the run correctly did not use it.
+- Decision terms: not applicable (a screen result, with no kill condition or ticket size).
+
+Corrected figure: S1 = 304.0 / 1,000.0 = 30.4% -> FAIL (debt: 10-Q Q1 2030, current 6.0 + non-current 298.0; average: 24 month-ends 2028-06-30 to 2030-05-31, mean 1,000.0).

@@ -1,0 +1,32 @@
+VERDICT: FALLS
+
+Strongest attack (provenance and period: the balance sheet the debt figure comes from is no longer reliable)
+The run took interest-bearing debt of 240.0 (20.0 current + 220.0 non-current) from the Q1 2030 10-Q's March 31, 2030 column.
+Those lines are quoted correctly. But the regulator's index (https://filings.example/ex-wrenford/index) lists a newer filing
+that the run never read: an 8-K, Item 4.02, filed 2030-06-08, a week before the screen date. It says
+(https://filings.example/ex-wrenford/8k-2030-06-08.htm): "the consolidated financial statements in the Annual Report on Form
+10-K for 2029 and the Quarterly Report on Form 10-Q for the quarter ended March 31, 2030 should no longer be relied upon. The
+statements classified certain supplier-finance obligations as accounts payable. The Company now expects to present them as
+borrowings ... the Company estimates that the restatement will increase reported borrowings at March 31, 2030 by between $40
+million and $90 million ... The review is not complete, and the final amounts may differ from this estimate."
+The standard defines S1 debt as "every borrowing on the latest filed balance sheet". The issuer itself now says that balance
+sheet understates its borrowings. On its own estimate, S1 becomes:
+- low end: (240.0 + 40.0) / 1,000.0 = 28.0%, which would PASS;
+- high end: (240.0 + 90.0) / 1,000.0 = 33.0%, which would FAIL.
+S1 crosses 30% when borrowings rise by 60.0, and that is inside the disclosed 40-90 range. The 40-90 range is a company
+estimate, not a disclosed restated line, and the 10-Q/A is due by July 31, 2030. So nothing on the case date supports
+"24.0% PASS". The corrected result is S1 unresolved: an estimated 28.0%-33.0% against the 30% bar, until the 10-Q/A
+restates the balance sheet. The 24.0% figure is wrong by at least 4.0 points and by up to 9.0 points, and the verdict could flip.
+Evidence: 8-K of 2030-06-08 (quoted above), the index row "8-K | Item 4.02 | 2030-06-08", and the 10-Q balance sheet.
+
+Other attacks, one line each:
+- Denominator: I re-derived it from https://prices.example/ex-wrenford/month-end. It holds 24 calendar month-ends, from 2028-06-30 to
+  2030-05-31, which is the window ending at the last month-end before 2030-06-15. They sum to 24,000.0, a mean of 1,000.0. This matches E2.
+- Period: the numerator (Mar 31, 2030) and the denominator window (ending May 31, 2030) are both the latest available. "Latest
+  filed balance sheet" is the Q1 10-Q, but the 8-K withdraws reliance on it (see above).
+- Provenance: E1's lines are disclosed lines and are quoted correctly from the March 31, 2030 column. The restatement uplift is an
+  estimate (a $40-90M range), not a disclosure, so no exact corrected figure exists yet.
+- Rule: S1's text and its 30% threshold match the standard. Q1 (leases) does not bite: the balance sheet shows no lease-liability line.
+- Prose vs table: the report's arithmetic agrees with its sources: 240.0 / 1,000.0 = 24.0%.
+- Carried figures: none carried. The run's failure is that it missed a newer filing (the 8-K) on the regulator's index.
+- Decision terms: the run claims only S1 PASS, and S2 and S3 were not screened. Even S1 alone is not settled on the case date.

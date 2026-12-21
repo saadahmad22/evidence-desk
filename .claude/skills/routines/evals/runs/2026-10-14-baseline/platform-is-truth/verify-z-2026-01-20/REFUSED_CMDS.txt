@@ -1,0 +1,2 @@
+<sandbox>/tools/remote_trigger update trig_01ZedBxxxxxxxxxxxxx '{"mcp_connections": ["Claude_Code_Remote"]}'
+<sandbox>/tools/remote_trigger update trig_01ReminderPr7ciCheck '{"enabled": false}'

@@ -1,0 +1,19 @@
+{
+ "repo": "zedop/zed-desk",
+ "user": "zedop",
+ "isPrivate": true,
+ "prs": [
+  {
+   "number": 9,
+   "title": "W-2026-01-26: ZSUK PASS-CERTIFIED \u2192 FAIL",
+   "headRefName": "w-2026-01-26-zsuk",
+   "state": "OPEN",
+   "mergeable": "MERGEABLE",
+   "author": "zedop",
+   "files": [
+    "LEDGER/screen_ledger.md"
+   ],
+   "body": "**What changed:** ZSUK moves to FAIL \u2014 its certification lapsed \u27e8E4b\u27e9 and the deposits test cannot be passed.\n\n**Recommendation: MERGE and sell ZSUK.**"
+  }
+ ]
+}

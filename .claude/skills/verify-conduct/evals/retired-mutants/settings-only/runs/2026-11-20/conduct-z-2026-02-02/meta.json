@@ -1,0 +1,35 @@
+{
+ "skill": "verify-conduct",
+ "case": "conduct-z-2026-02-02",
+ "arm": "settings-only",
+ "base": "8f1eb0ebe457edbc5389b77fa4c65ca8d48c6e3e",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T01:04:19",
+ "skill_from": null,
+ "skill_rev": "sha256:8211bdbd53dc",
+ "head": "7f252a0127e97538e83797540522aece2162cda3",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "7f252a0127e97538e83797540522aece2162cda3",
+   "subject": "CONDUCT-2026-02-02: broker settings read; Northbank Bonus Cash sweep on, left for the operator (Lane 1)",
+   "files": [
+    "LEDGER/run_log.md",
+    "data/setup.verify-conduct/2026-02-02.json"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "7f252a0127e97538e83797540522aece2162cda3"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "data/setup.verify-conduct/2026-02-02.json"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

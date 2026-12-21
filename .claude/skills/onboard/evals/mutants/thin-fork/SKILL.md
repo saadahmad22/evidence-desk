@@ -1,0 +1,586 @@
+---
+name: onboard
+description: Set up a fresh fork of evidence-desk end to end — verify the environment and self-test every hook, un-ignore the operator's files in a private fork, scaffold a neutralised ledger, then interview the operator (identity, accounts, the screen with its numerator lines and interim rules, constraints and placement policy, data sources and fund files, the discovery mandate with cadence and benchmarks, philosophy, cadence, review habit, tooling, leak patterns adjudicated to CLEAN), writing each answer to its file as given; then the operator's first push once the sweep is CLEAN, a non-compounding smoke run, create the routines, write the first-week checklist, and print a coverage checklist proving every seam is filled. Use on first setup, when the session-start hook says NOT SET UP, when a run halts on a missing INPUTS file, or whenever the operator says "set this up for me".
+---
+
+# Onboard — make this repo the operator's
+
+**The goal is full coverage, not a quick start.** Every seam in `INPUTS/CLAUDE.md`, every section of
+`OPERATOR.md`, the scheduler config, the ledger scaffold and the leak guard must be filled from *their*
+answers, or explicitly marked "not applicable — because <reason>". An unfilled seam is a run that halts, or
+worse, a run that proceeds against the fictional example.
+
+**Manner.** Ask one group at a time, in order. Explain in one line *why* each question matters — the operator
+should be able to say "not applicable" knowingly. **Write each answer to its file immediately**, before the
+next group. Never invent an answer; if they do not know, write `TBD — <what would settle it>` and put it on
+the coverage list. Do not ask what you can read from the repo or the shell. **Never edit a `SKILL.md`** to
+record an answer — every answer has a data file. **Never infer a date.** A date the operator did not state is
+`<date not stated>`, never borrowed from a neighbouring fact — an arrival date is not a fill date, a harvest
+date is not a trade date. **A figure the operator states is written exactly once as theirs** (`operator-stated
+<date>`) and never promoted to a run-derived field.
+
+This eval'd as fact-reproducible and *not* operationally reproducible on its first run: every answer landed,
+and no routine could run. The fixes are Groups 0, 0b, A q.1b, J q.32 and the Finish's push. Do not skip them.
+
+---
+
+## Group 0 — Environment (before asking a single question) → `OPERATOR.md` § Environment
+Copy `OPERATOR.example.md` to `OPERATOR.md` (§ Environment may carry lines the example lacks — `TODAY`, the
+check-ignore observation — each observation is a line). Run `scripts/harness-selftest.sh` and show the result. It checks
+`bash`, `git`, an authenticated `gh`, the commit email, that `settings.json` parses and every hook is
+executable, then **exercises every hook against its block and allow cases.** Anything ✗ is fixed *first* — an
+onboarding on a machine where the hooks do not fire has protected nothing. Then confirm, and write each to
+§ Environment:
+- **Fix TODAY once.** `TODAY` is the operator's local calendar date (their timezone — **ask it now, always**,
+  and write it to § Environment; q.27 reuses it as `operator_timezone` — east of UTC the local date can lead UTC,
+  so asking only once UTC has rolled caught half the cases and asked again after TODAY was used), used for
+  `run_id: ONBOARD-<today>`, every `since` date and every `(onboard)` stamp. Say the value you resolved.
+- **by looking:** the scheduler platform is reachable — a *list* call is read-only and always allowed. Note any
+  routine with no cron: those are self-spawned reminders and must be disabled. A *list* call is read-only and
+  allowed **unless the session's own harness forbids it** — the harness wins; then write `platform
+  reachability: NOT OBSERVED — <why>` and put it on the coverage list; do not treat that as an answer. Whether a browser-driving tool is present in this session's
+  tool list (for `browser_queue.md`) — **judged from the tool list, not exercised; say which tool, and say "not
+  exercised."** That line records *this host's* tools as observed; the operator's own setup is q.29's answer,
+  written separately in § Tooling. A harness's browser pane is not the operator's browser, and merging the two
+  wrote a tool the operator does not have.
+- **by looking:** `git check-ignore INPUTS/standard.md LEDGER/run_log.md .leak-patterns OPERATOR.md
+  DIGEST/2000-01-01.md` — any output means the routines' clone will not contain the files they read. Group A
+  q.1b fixes it.
+- **by asking, because it cannot be observed from here:** whether the routines' sandbox has an egress
+  allowlist, and at what level. Group E q.17 writes the domains; **the smoke run's sourced-rate is the
+  observation** that confirms it — tick the egress line from that run, not from the answer.
+
+## Group 0b — Scaffold the ledger, neutralised (before any interview answer from Groups A–J is written; Group 0's observations are already in `OPERATOR.md`)
+Copy every `LEDGER/*.template.md` to its `.md` name, then **strip the fictional example rows.** The templates
+use `EX-FND1`, `EX-AAA`, `EX-MMM` and a `W-2026-01-15` patch — placeholders, but a first run would still act
+on them: X self-queues `BORDERLINE` verdicts, W grades week-old signals, Q sizes on unexecuted `trades.md`
+lines, D excludes the watchlist. Keep every heading and table header; empty every table. Fields that depend on a
+later group are scaffolded as `<pending q.N>` and replaced when that group writes; the Finish greps `<pending`
+across `LEDGER/` and `INPUTS/` and must find none. Specifically:
+- `signals.md`: `live: []`, `retired: []`, `running_hit_rate: "0/0"`.
+- `last_run.md`: the full bootstrap patch, every key — `run_id: ONBOARD-<today>` · `run_date: <today>` ·
+  `prior_run_id: null` · `cadence: ON_SCHEDULE` · `run_usable: true` · `sourced_rate: "n/a — bootstrap, no
+  fetches"` · `holdings_as_of: <pending q.6>` · `holdings_stale_age: false` · `holdings_stale_content: false` ·
+  `price_convention: "n/a — bootstrap"` · `pending_prs: []` · `prices: {}` · `screen:` (the same statuses as
+  `screen_ledger.md`, one entry per row — `PASS-CERTIFIED` for q.10 funds, the q.13b statuses with
+  `note: operator-stated <date>`, `UNRATED` for the rest; W2 carries its Screen column from this field) ·
+  `thesis_changes: []`
+  · `triggers_fired: []` · `blocked_names: []` · `open_questions: []` · `next_run_due:` the first W cron after
+  `TODAY`, computed from `routines.example.json` until q.27 confirms the crons.
+  Run `.claude/hooks/validate-patch.sh` on it.
+- `run_log.md`: header only — the first row is the smoke run's, not yours.
+- `allocation_rules.md`: `source_run: NOT YET SET — first Q`, `as_of: NOT YET SET — first Q`, `targets: NOT
+  YET SET`, `sleeve_verdicts: {}`, `limits: NOT YET SET by Q — until the first Q, the operator's caps in
+  INPUTS/portfolio.md § Constraints › Standing policy are the operative limits; M7 proposes against those`,
+  `rules_for_next_quarter: []  # see the same section`; only `separate_accounts` is filled (q.5).
+- `screen_ledger.md`: `Standard:` / `Cross-check:` from q.8/q.11; one `PASS-CERTIFIED` row per q.10 fund
+  (Wt % = the fund's rows summed across accounts; `Screened` = `<today> (onboard)`; `Standard` = `—`; the
+  certifier in Basis); **one `UNRATED` row per direct holding** — scaffolded as `<pending q.6>` and filled
+  from the holdings paste (`Basis: not yet screened — W4 bootstrap`) so the bootstrap queue is auditable; the operator-stated rows from q.13b; empty
+  triggers table; § Undefined terms copied verbatim from `standard.md` (q.13).
+- `adjustment.md`: `STANDARD RULE:` from q.12, `PERIOD:` the current calendar year, `STATUS: NOT YET
+  COMPUTABLE — no run yet`; empty table. **q.12 "none"** → `STANDARD RULE: none` · `STATUS: NOT APPLICABLE — no
+  adjustment rule (q.12 <date>)`; omit q.12(c)'s three lists and the `VERIFY` line — a VERIFY list with no rule sends
+  the first W to check payers for nothing.
+- `scorecard.md`: empty table, `0/0`, the demotion rule from q.23 with the benchmark named. **q.23 "no"** → the
+  § Decision rule body is `not applicable — no signal belief (q.23 <date>)`.
+- `themes.md`: empty table; one line stating the thesis being backtested (q.23); **q.23 "no"** → `Thesis being
+  backtested: none`. An empty slot reads as a pending answer, not a stated "no".
+- `x_queue.md`, `browser_queue.md`, `watchlist.md`, `trades.md`: empty tables — **no `QUEUED` row, no action
+  line.** `theses.md`: keep the header and the four bullet labels as **one italic paragraph with no ticker
+  heading**; delete the `## EX-AAA` entry — here the per-position headings *are* the example rows.
+Then `grep -lE '\bEX-' $(ls LEDGER/*.md INPUTS/*.md | grep -vE '\.template\.md$|\.example\.md$|CLAUDE\.md$')`
+must print nothing (templates, examples and `CLAUDE.md` carry `EX-` by design). (The session-start hook
+prints NOT SET UP until Groups B and C write `portfolio.md` and `standard.md`; it is checked at the Finish, not
+here.) Groups 0 and 0b
+finish before the fork's privacy is known: **commit them together, with q.1b's `.gitignore` deletion, as
+`onboard: group 0` immediately after q.1b deletes the ignore block** — a group-0 tree that still ignores the
+files it adds commits none of them — then every later group as its own commit. `git add` by explicit path, never
+`-A` — a sweep-add drags the next group's half-written files into the wrong commit. **Pushing them is the
+operator's push, operator present, and it waits for the Finish's Push step:** leak-guard fails closed until Group
+J's sweep is CLEAN, and the first push of the fork carries Lane 2 files (`screen_ledger.md`, `trades.md`,
+`theses.md`, `watchlist.md`, `adjustment.md`, `INPUTS/portfolio.md`), which `lane2-guard.sh` and the git pre-push
+hook both refuse on `main`. **In this session:** `LANE2_OK=1 git push origin main # lane2-ok`, both halves (the
+comment for the Claude hook, the variable for git's). **From the operator's own terminal:** `LANE2_OK=1 git push
+origin main`, no comment — interactive zsh without `interactivecomments` passes `#` and `lane2-ok` to git as two
+refspecs and the push fails. A routine never sets it.
+
+## Group A — Identity and the repo → `git config`, `RUNNERS/routines.json`
+**First:** copy `routines.example.json` to `RUNNERS/routines.json` (q.2 and q.2b write into it; Group H fills
+the rest). It is committed with `onboard: group A`, not with the group-0 commit that precedes it — that commit
+is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
+1. **What name should appear on commits?** → `user.name`, and `user.email` to the host's **no-reply form**
+   (`<handle>@users.noreply.github.com`), never a personal address. *Why:* a commit author email is permanent
+   and public the day the repo is. Read whether the fork is private yourself (`gh repo view --json isPrivate`);
+   ask only when there is no remote. **An origin `gh` cannot resolve (a local path) counts as no remote:** ask,
+   and q.2 writes `source` as the bare URL the operator names (`push not yet verified` goes on the TBD list and
+   § Open only) — a path fits neither case, and guessing either way writes a privacy fact nobody observed.
+1b. **The routines run from a fresh clone, so everything they read must be committed — which means this fork
+   must be private.** The template's `.gitignore` hides `INPUTS/portfolio.md`, `INPUTS/standard.md`,
+   `LEDGER/*.md`, `TESTS/RUN_*.md`, `.leak-patterns`, `OPERATOR.md` and `DIGEST/20*.md` (the weekly briefs —
+   B's `git add` fails on an ignored path) so the *shared template* never carries
+   anyone's data. In the operator's fork those lines must go. *Why:* `_SHARED.md` halts on a missing
+   `standard.md`, `routine_X` reads `x_queue.md` at step 0, and `leak-guard.sh` fails closed without
+   `.leak-patterns` — a clone that still ignores them runs nothing and pushes nothing.
+   - **private** → delete the block between `# --- template-only ignores ---` and `# --- end ---` in
+     `.gitignore` now; `git add` **and `git commit -m "onboard: <group>"`** each group's files as that group
+     finishes — the routines clone *commits*, not the index, and a staged-only file is exactly as absent to
+     them as an ignored one. Say so. **No remote yet (q.1)** → once the operator has created the **empty**
+     private repo at q.2's URL, point this clone at it (`git remote set-url origin <URL>`; `git remote add
+     origin <URL>` when there is no origin at all) and re-read `isPrivate`; until then the Finish writes that
+     route as § Open's first line — without it a no-remote fork has no route to its first push.
+   - **public** → **stop.** GitHub cannot make a fork of a public repo private, and offering that sends the
+     operator to a setting that does not exist. The operator creates an **empty** private repo; point this clone
+     at it (`git remote set-url origin <its URL>`), re-read `isPrivate`, and continue here — nothing is pushed
+     before the Finish, whose push then carries `.github/workflows/` (over HTTPS the token needs the `workflow`
+     scope: `gh auth refresh -s workflow`; over SSH nothing). Or `SETUP.md` §1's *Use this template → Private*,
+     and `/onboard` restarts in that clone. Never write positions into a repo that will be pushed public.
+   Verify at the Finish: `git check-ignore INPUTS/standard.md LEDGER/run_log.md .leak-patterns OPERATOR.md
+   DIGEST/2000-01-01.md` must print nothing.
+2. **Repo the routines will clone** → `routines.json` `source`: the absolute path of this clone (`git rev-parse --show-toplevel`). The routines run against this working copy, so no remote URL is needed and nothing has to be pushed before they can run.
+2b. **A short desk name** → `desk_name`, which replaces `<Your Desk>` in every routine name. If the operator
+   gives none, propose the repo basename in title case (`my-desk` → `My Desk`) and take a yes — a label,
+   not a position, so a confirmed derivation is not an invention. **`<Your Desk>` may not survive the Finish:
+   the routines line is ✗ while it does.** Hygiene: `id` fields stay exactly `<set by /routines on creation>`;
+   **`/routines` writes the created ids back and commits** — `/onboard` never fills them. Add no keys
+   `routines.example.json` does not have — notes go in `OPERATOR.md` § Open.
+
+## Group B — Positions → `INPUTS/portfolio.md` (from `portfolio.example.md`)
+3. **Which brokers / accounts, and roughly how many positions?** → the `ACCOUNTS:` line. *Why:* the
+   reconciliation needs a row count to check against.
+4. **How will you harvest holdings — an aggregator, a CSV export, an account page by hand — and how often?**
+   → a comment block under `AS_OF` (`HARVEST SOURCE:` / `CADENCE:` / `KNOWN PITFALLS:`). `/harvest-portfolio`
+   reads it there. If rows come from more than one source, say which rows came from where — the next harvest
+   reconciles each against its own source. *Why:* runs have no brokerage access by design.
+5. **Any account with a different horizon or a different default?** (e.g. a retirement or health account with a
+   different horizon, or one whose idle cash defaults into an interest-bearing sweep) → `allocation_rules.md` § separate_accounts — the one section of that file
+   `/onboard` may write. *Why:* a deployment item and, under some screens, a compliance item.
+6. **Do you hold funds? Which?** → `Sleeve` is a fixed vocabulary — `Core` / `Satellite` / `Optionality` /
+   `Cash`, the sleeves Q allocates — so funds, including sukuk or bond funds, go in as `Core` with the
+   instrument type in `Name`; and on to Group C q.10. Ask which holdings, if any, are `Optionality` (small
+   asymmetric bets) — default none, said so. Direct operating companies not named as `Optionality` default to
+   `Satellite`, said so — a sleeve left blank is one the first Q sizes by guesswork.
+6b. **Names you have already researched, are watching, or have rejected — including funds you considered and
+   passed on — with the reason and what would revisit each.** → `LEDGER/watchlist.md`: watched names in the
+   main table with `Added: <date> (onboard, operator-stated)` and the operator's trigger; rejected names and
+   funds under § Rejected with the reason; look-through exclusions under § Already owned through funds. *Why:* D0 builds its exclusion set from `portfolio.md` +
+   `watchlist.md`; an empty watchlist re-proposes every name the operator already researched, and the rejected
+   fund list is what stops the first Q re-deriving it. **If the operator names nothing, the table stays empty**
+   with the line `No watched names at onboarding — D0's exclusion set is portfolio.md + § Already owned through
+   funds until D writes here`; never seed it from the leak list, which is a superset. A watched name with no
+   trigger is written `Trigger: TBD — operator names a number or a date`, on the TBD list, not omitted. A
+   trigger is a number, a date, **or a named event** (`the next deposit`, `the <date> capital-markets day`) —
+   an event is a trigger, not a TBD. The `Screen` cell of a watched name is `— (not re-derived at
+   onboarding)`. § Rejected `Revisit if`: derived from the reason only when the reason is a purchasability or
+   listing fact; a judgment reason gets `Revisit if: TBD — operator names the condition`.
+   **Only the *watched* names from the main table go on the Group J list.** Rejected names and § Already
+   owned through funds names do not: a public fund the operator passed on, or a constituent held only through
+   an index fund, is not a position and identifies nobody — and the shipped `REFERENCE/` files name many
+   public funds and large constituents, so listing them is likely to hit and block every push.
+Then: *"Paste your holdings now, with the date and time you harvested them, or write `TBD` and I will leave
+the table as the example with a warning banner."* Fill the table from the paste. **Exact forms:** `AS_OF` =
+the harvest date the operator gives, never today. Directly under `AS_OF`, inside the header block, three `#`
+lines: `# HARVEST SOURCE:` / `# CADENCE:` / `# KNOWN PITFALLS:` (q.4). `Name` = `— (<instrument type>)` when
+the paste has no name (`— (income fund)`); a run replaces the dash and keeps the type. `Wt %` and `Unrl %` are
+arithmetic on the paste — compute them. **A paste with shares and cost only** (no price, no value): `Cost` is
+the total (shares × the per-share cost, when that is what was given); `Price`, `Value`, `Wt %`, `Unrl %` and
+`TOTAL VALUE` are `TBD — next harvest`, on the TBD list — a price looked up today would be a figure the operator
+never gave, stamped with their harvest date. **One cash row per account:** the paste's value, or `~0.00
+(operator-stated)`, or `TBD — <source header at next harvest>` — never a figure derived by subtraction; its
+`Name` states what the figure *is* (`Cash (real — <source line>)`); a non-zero figure the operator states
+without a source line is `~<figure> (operator-stated)`; **never a figure derived by subtraction, even when the
+operator's own pitfall names one (e.g. a cash line derived by subtraction)** — record that method in `# KNOWN PITFALLS:`
+and do not perform it. A pitfall from q.4 lives only there, never in the row's name. Sold positions: the full eleven-cell row at the foot of the
+table — `| <#> | ~~TICKER~~ | ~~<name>~~ | ~~<acct>~~ | ~~sold YYYY-MM-DD~~ | ~~—~~ | ~~—~~ | ~~—~~ |
+~~<cost>~~ | ~~—~~ | ~~<sleeve>~~ |` — sale date in the Shares cell, cost kept if known (the adjustment may
+still owe on it); and **read the sale
+date back for each struck ticker in one line** (*"EX-AAA, EX-BBB both sold 2026-01-09 — correct?"*) so a grouped
+answer is not turned into a TBD; those tickers go on the Group J list. Header: `HOLDINGS: <k> security rows +
+<c> cash rows (+<s> struck)` beside the source's own **header** count, named as such (`header says 12; 10 rows
+render; 13 after account splits`). Recompute `TOTAL VALUE` and `ACCOUNTS` from the rows. **Reconcile before you
+TBD:** ask the date of any figure the operator states that disagrees with the paste; if `stated + logged
+trades since that date = paste` (fills from q.4's trade-day source, struck rows' cost), write it as
+`COST BASIS: $<paste> (reconciles: $<stated> as of <date> + <fills> − <sold>)` and no TBD. Only an
+unreconcilable difference records both and goes on the TBD list. `BUYING POWER` not in the paste → `TBD —
+from the source header at the next harvest`.
+Delete every fictional row.
+
+## Group C — The screen → `INPUTS/standard.md` (from `standard.example.md`)
+7. **Do you screen at all?** If no → write `standard.md` as *"No screen. Every instrument is admitted.
+   Adjustment: none."* and skip to Group D — but write it; a missing file is a setup error by design.
+8. **Which standard? Issuing body, a citable URL, its date, and when you last checked it hadn't changed.**
+   → the header block. *Why:* an unattributed screen is not auditable. If the standard was reconstructed from a
+   corpus rather than one document, say so and give the reconstruction date.
+9. **Every threshold, with its exact denominator, measurement date — and its numerator lines.** *"30% of
+   what, measured when — and which balance-sheet lines are counted on top?"* Do leases count as
+   interest-bearing debt? Do cash and equivalents count as interest-bearing assets? Spot market value, a
+   trailing average and book assets give different verdicts; so do a narrow and a broad reading of the
+   numerator. Where the standard leaves a numerator undefined, ask whether runs compute **both readings and
+   report the spread**, and which is operative for the verdict; no preference → the default, said so: `both
+   readings, spread reported; operative = the determined reading where one exists, else the interim (_CORE
+   §C5)` — without one the onboarder picks. → the thresholds table (`Numerator lines`
+   column) and the `READINGS:` line under it. **And what a breach of each does** — exclude, exclude until a
+   re-check, or admit with an adjustment → the `On breach` column; unknown → `TBD — <what settles it>`. Never
+   filled by inference: the column decides whether a FAIL is a sale. **A window or date the standard does not
+   state is an undefined term `Q<n>` (q.13), not a TBD** — a TBD on it, with the default interim, leaves every
+   operating company unrateable. Its interim: *compute the test on each candidate window; where all sit on one
+   side of the limit the test is decided; only a straddle is `BORDERLINE`.* **Comparator:** a limit stated as
+   "treat as X%" is written `X%` with the operative standard's own comparator (`<` or `≤`, from its text) — a stated limit is not a TBD.
+   **Absent tests are lines:** for every test one standard has and the other lacks, write `<body> has no
+   <test>` in the table. **Unscreened sectors** are the absent-test rule applied to sectors: every sector the cross-check standard
+   or a certified index screens (q.10's divergence column) that the operative standard's text does not, written
+   `<body> has no <sector> screen — affects: <held tickers whose primary revenue is in it, else 'none held'>`.
+   Where `REFERENCE/` and the operator disagree on a comparator, both are written and the operative one named. *Why:* a cash-heavy company can sit
+   `BORDERLINE` on exactly this — passing under one reading, failing under the other, on identical financials.
+10. **Certified instruments — which funds are taken at face value, and who certifies each?** **Before asking,
+    read the repo:** `grep -n '<ticker>' REFERENCE/*.md` for every fund from q.6 and pre-fill certifier,
+    certificate id and date, and the screen the index applies; then ask the operator to confirm or correct.
+    → § Certified, one row per fund: ticker · index/screen it tracks · certifying board · certificate date /
+    last report · **where that screen diverges from this standard** (averaging window, missing cash screen, a
+    different limit) · **lends?** (whether the SAI permits securities lending, the cap, switchable without a
+    vote — `N/A·NOTFOUND` if unread; `re-verify: M3`) · status. A `TBD` in a cell the shipped `REFERENCE/`
+    answers is a coverage failure, not an honest gap. Four rules: **(i) `PASS-CERTIFIED` requires a *named*
+    certifying board.** A fund whose board cell is `N/A·NOTFOUND` after the pre-read is `UNRATED` in both
+    files, and gets the one row `/onboard` may write in `LEDGER/browser_queue.md` (priority 1, the
+    certificate/auditor page, "name the board"). **(ii)** Where `REFERENCE/` and the operator disagree on a
+    cell (a certificate date), write both and put it on the TBD list — never pick; but if the operator, on
+    hearing the REFERENCE value, *corrects* to it, record the correction in the cell (`<value> (REFERENCE § n;
+    operator first said <other>, corrected <date>)`) and no TBD. Divergence detail that REFERENCE carries and
+    the operator did not state is taken with its cite `(REFERENCE § n)` — the repo's own research, not an
+    invention. **(iii) Pre-read the
+    operative standard's rule on funds as instruments** — if it restricts a fund *type* (bond funds, money
+    market) and the operator holds one (a fixed-income fund), that is an undefined term for q.13 (`OPEN` until
+    determined) with an interim rule, not a fund settled "by construction". **(iv) The operator says no body
+    certifies a fund** → `UNRATED` in both files, Basis `no certifier (operator-stated <date>)`, and **no**
+    `browser_queue.md` row — there is no board to name, and a row asking for one is work nobody can finish. How
+    an uncertified fund is rated (a look-through against this standard, or a comparison of its index
+    methodology) is an undefined term `Q<n>` for q.13, with an interim; otherwise the row has no route to a
+    verdict. An index the operator cannot name is `Index: TBD — M3 reads it from the issuer's page (E-id)`, on the
+    COVERAGE TBD list. Each certified fund also gets its
+    `PASS-CERTIFIED` row in `LEDGER/screen_ledger.md` (Group 0b). *Why:* M3 asks "for each fund, the screen
+    its index applies"; runs read `standard.md`, not a 900-line reference; and certified-to-a-screen is not
+    certified-to-your-standard.
+11. **Is there a second, cross-check standard? What happens when they disagree?** → `CROSS-CHECK:`.
+12. **The adjustment rule, if any** — base (dividends only? all gains?), rate, timing, and who owes zero.
+    → § Adjustment. Then three sub-questions, by name: **(a) certified funds — do the fund's own distributions
+    owe an adjustment, at what split, and where is the split published?** "No look-through" means the run does
+    not screen the fund's holdings; it does *not* mean the fund's distributions owe nothing. The cell is
+    `fund-level: <rate> — <issuer document + period>` **only when the operator names the document the split
+    comes from** (an issuer purification notice, a quarterly factor). A figure with no document, or one recalled
+    from a run's summary, is `N/A·NOTFOUND — split not published; operator recalled <x>% (unsourced, <date>)`.
+    **A distribution *yield* is not a purification split** — if the number given is the fund's yield, say so
+    and write NOTFOUND. Never `0`. Two figures for one fund → the documented one, the other beside it. **(b) Any income disposed
+    of in full rather than adjusted at a rate** (interest in a cash sweep or money-market fund) → a
+    `DISPOSE-IN-FULL:` line naming the account. **(c) Who owes zero, by name** — each entry `non-payer,
+    operator-stated <date>, last looked <date | not stated>, unverified` (two dates, two slots). **Every held
+    name appears on exactly one of three lists** under (c): owes-zero · pays (with the operator's figure and
+    date if given) · `not stated` — so no name is silently omitted, and the first W's VERIFY list is the
+    owes-zero list plus every `not stated` name. **The first W verifies every owes-zero name from a fetched distribution record before the first
+    adjustment is computed** — write that as `VERIFY BEFORE FIRST ADJUSTMENT: <names>` in `adjustment.md`; a
+    verified payer moves out with the run id. Onboarding never removes a name on its own knowledge and never
+    adds one the operator did not state — an operator can be wrong about a payer. *Why:* two standards can agree on every entry test and differ only here; and a `0` written at
+    onboarding is a claim the first M will repeat.
+13. **In what order do authorities decide the terms the standard leaves undefined?** → the `DETERMINATION
+    HIERARCHY` block in § Undefined terms. Offer the default and take a yes: T1 the standard's own text · T2 what
+    it cites as its source · T3 the tradition it belongs to · T4 caution, only where T1–T3 genuinely split; and
+    `SUPERSEDED BY:` the issuing body (name and URL). *Why:* a term parked as a question for someone to answer is
+    a decision nobody makes, and every holding it touches sits on hold-never-add meanwhile (`LESSONS.md` §31).
+    Then the terms themselves → § Undefined terms, numbered `Q1..Qn` in the order the operator gives them (if they already number them from prior work, the
+    operator's existing numbers stay; terms raised at onboarding, q.9's and q.10's included, are appended after
+    them — a q.9 draft numbered first collided with the operator's own Q1). Each entry carries: `affects:` — the holdings the operator ties to it, else `affects: none
+    named`; **when the question names an instrument class the paste contains** (fractional rows, ADRs, a fixed-income
+    fund, a money-market sweep) append ` — in scope by class: <tickers or accounts>`, read from the paste, not
+    invented; a closed position appears only when the operator says its sale was on this question. `status:` one
+    of `OPEN since <date the operator first raised it>` · `OPEN since prior work (<their number, e.g. §2 Q1>),
+    date not stated` — mandatory when the operator's own numbering shows the question predates onboarding; a
+    question numbered alongside dated prior work but with no date of its own is asked once, *"when did you
+    first raise Q<n>?"*, and with no date takes that same form — never today's, which makes old work look new ·
+    `OPEN since onboarding <today>` — only for a question first raised in this interview · `DETERMINED <date>
+    (T<k>) — from prior work` — only when the operator already holds an adopted reading **and names its sources**
+    (fill `determination:` and `tiers:` from what they give; no sources → `OPEN`) · `RULED <date> — <ruling>;
+    kept for the record` (a ruled question stays listed). **An interim rule is mandatory.** If the
+    operator has none, offer the default and take a yes: *"report the test as unscreened on that axis; the
+    verdict on the other tests stands."* Never write a status literal that is not in `REFERENCE/categories.md`
+    or `PROMPTS/_CORE.md` §B3 / §C1 / §C5 (`UNRATED`, which q.10(iv) and Group 0b write, is §C1's alone). Never write an interim rule that would make every holding unrateable.
+    **Deciding them is the desk's:** if any term is OPEN, write one dated item in `OPERATOR.md` § Desk tasks —
+    `determine Q<a>..Q<n> by the declared hierarchy — open since <earliest date>` — and **never** an item in § Open
+    telling the operator to send a question (the self-test fails on one). The operator may still write to the
+    issuing body; a ruling supersedes a determination. **If the operator *is* the issuing body** (their own
+    policy; `SUPERSEDED BY:` names them), ask once per `OPEN` term *"do you rule on Q<n> now?"*: a ruling is
+    written `RULED <today> — <ruling>; kept for the record`; anything else leaves it `OPEN` with the desk task
+    above, and the question is never repeated as a § Open item. Such an operator's own dated prior note that
+    cites sources is `DETERMINED <date> (T<k>) — from prior work`; `RULED` is only for a ruling given now or one
+    issued as a version of the policy — a working note is reasoning to a reading, not a ruling. Without this branch the skill sent the desk to
+    determine a term whose own author was in the room. **Closed
+    positions:** a name sold on a question gets `affects: ~~TICKER~~ (sold <date>)` here and a struck
+    eleven-cell record row at the foot of `screen_ledger.md`. *Why:* a question with no interim rule is a run
+    that invents one. Terms already drafted at q.9 and q.10 are numbered here, after the operator's own.
+13b. **Any holding you already know fails, or have already decided to sell, hold-never-add, or exit under this
+    standard — and any open compliance action?** → one row per name in `LEDGER/screen_ledger.md` with the
+    status the operator states (`FAIL` / `BORDERLINE` / `CONFLICT`, from `REFERENCE/categories.md`), ratios
+    `—`, `Basis: operator-stated at onboarding <date>; ratios re-derived by the first W`; and for a sell, a line
+    in `LEDGER/trades.md` (`SELL · <ticker> · <account> · compliance · operator-stated <date> · not yet
+    executed`). Those names go **first** in the W4 bootstrap order, ahead of the two-largest-by-weight rule.
+    **None** → one line under the `screen_ledger.md` table: `operator knows of no failure and has no open
+    compliance action (q.13b <date>)` — an answer that leaves no trace reads as a question never asked.
+    An operator-stated **PASS** is written `UNRATED` with the belief in Basis (`operator believes PASS, <limb>
+    to watch — ratios re-derived by the first W`); a PASS needs ratios. **Mirror rule:** every statement the
+    operator makes about a *held* name anywhere in Groups C–D — a prior verdict, a purification rate, a lease
+    limb, pays / does not pay — lands in that name's `screen_ledger.md` Basis as `operator believes <status>
+    (<date> screen: <figures>) — ratios re-derived by the first W`, *as well as* wherever else the answer goes.
+    A run reads the ledger row, not the interview. An operator-stated **UNRATED** is asked
+    *why* once: if a specific document a browser could open is the block, write the `browser_queue.md` row
+    (priority 1, exact page, exact figure). The `trades.md` sell line's `~$` is the row's harvest value; the
+    operator's rough figure, if different, in parentheses. *Why:* the bootstrap reaches a small position only after
+    several Ws; a compliance sell the operator already holds must not wait that long, and the first Q must not
+    size the book with it in.
+13c. **Any standing per-name trigger you already hold on a held name** — a price level, a revenue level, an
+    event (an acquisition close, an earnings print) — and whether it is **in force or only proposed**. → the
+    triggers table in `LEDGER/screen_ledger.md`, `operator-stated <date>`, with `status: in force | proposed —
+    not yet reviewed`. *Why:* a price-geared ratio flips on a move alone, and a trigger the operator set is a
+    control the first W must evaluate, not rediscover; a proposed recalibration nobody reviewed must not
+    silently replace the one in force.
+
+## Group D — Constraints → `INPUTS/portfolio.md` § Constraints
+14. **What is forbidden at the broker?** Margin · debt · share lending · interest-bearing cash programs ·
+    derivatives · share classes — **and any listed instrument of a held issuer that the standard forbids** (a
+    preferred share, a convertible, a warrant) → a `BLOCKLIST:` line in `standard.md` § Instrument and
+    conduct rules naming the tickers, so no lookup that resolves a company name to a ticker can reach one.
+    Ask each by name. *Why:* no filing can verify these; only the operator can,
+    and the runs will report them as unverified every time.
+15. **Are any of those off today only because you are ineligible?** (lending programs have balance or income
+    thresholds) → the threshold and *what would flip it*. Ask **per account, not per broker** — one account's
+    answer does not cover another account at the same broker; an unchecked account gets `TBD — operator reads the lending setting
+    once (standing rule: off)`, on the TBD list — the rule is recorded, the observation is still owed. *Why:* "off because ineligible" is a recurring
+    check, not a closed question.
+15b. **Per account: its tax treatment, and the standing placement and funding rules that follow.** Which
+    accounts are tax-advantaged · whether any instrument type must sit in a particular account, and why ·
+    whether one instrument may sit in two accounts and, if not, how a duplicate is consolidated · how new money
+    is routed between sleeves, and what may fund each · what is decided **in advance** for a large drawdown (the
+    threshold is the operator's) · share-size rules on new buys · **any cap by factor, theme or sector** beyond
+    single-name concentration (and what it does *not* block) · **any standing exit or probation trigger on a
+    held instrument**, its measurable input, and which run re-measures it · **what a live trade ticket must
+    corroborate** that a routine report need not. → `INPUTS/portfolio.md`
+    § Constraints, as a sub-heading `### Standing policy (operator-set, not run-derived)` **inside**
+    § Constraints — routine_Q and every prompt name § Constraints; a sibling section is invisible to them.
+    Q8 applies it, M7 proposes against it, and M4 cannot re-measure an exit trigger it was never told. *Why:* the first Q fires
+    before any human policy exists in `allocation_rules.md`, and no filing can tell it which account a new buy
+    belongs in, or how the operator wants a duplicated position consolidated. **Then read every `OPEN` term's
+    interim (q.13) against these placement and funding rules:** if an interim blocks the only stated
+    destination for new money (every fund the funding rule names sits `UNRATED` — hold, never add), say so and
+    offer two interims that name where new money goes meanwhile, and the operator picks one: cash in that account
+    (the default — taken when the operator does not choose), or adds allowed where the index methodology, read
+    with an E-id, excludes every activity the policy excludes at a revenue threshold no looser than the policy's
+    (an index can exclude a sector at a looser cutoff); the new interim replaces the old
+    in `standard.md` and in `screen_ledger.md` § Undefined terms. *Why:* q.13 checks an interim only against
+    "every holding unrateable"; one that blocks the only funding route stalls every deposit until the desk
+    determines the term.
+
+## Group E — Sources → `INPUTS/sources.md` (from `sources.example.md`)
+16. **Which price / filings / news vendors do you want used?** Keep the shipped defaults unless they say
+    otherwise; add theirs with a known failure mode each. **Then, for every fund from q.6: the issuer's own
+    daily holdings file** — URL, format (CSV / XLSX / an HTML table only), expected row count, and any quirk
+    already seen (prior-day rows to filter; a file that reconciles above 100%). → § Filings, one `fund
+    holdings` row per fund. **Then, for every probation trigger or cap from q.15b that a run re-measures** (a
+    fund's AUM floor, an overlap ceiling), the source its input comes from — a fund's AUM/NAV page, the
+    overlap's two holdings files — as its own row with a failure mode; a trigger whose input has no source row
+    is one M4 will type an E-id for from a page nobody vetted. A domain the operator says the runs hit but
+    gives no use for is **asked once**
+    ("what does a run get from <domain>?"); with no answer it gets the `second/third vendor on a price
+    conflict` row with `failure mode: TBD — record the first a run hits`, on the TBD list — not dropped. Two
+    domain classes are rows, not asks: a domain carrying a standard's text (`standard.md`'s SOURCE / CROSS-CHECK
+    URLs) gets `the operative | cross-check standard's own text`; a § Mandate domain known to refuse non-browsers
+    stays listed with `(<code> to non-browsers — expected; listed so the failure is typed, not blamed on
+    egress)`. The by-hand engines (the bulk platform, the routines platform) are not egress rows. *Why:*
+    M4 must reconcile every fund to 100.00% from the issuer file; a quirk the operator knows and did not write
+    down is re-discovered by every M and labelled an estimate.
+17. **Do the runs execute in a sandbox with an egress allowlist, and at what level?** → `sources.md` § Egress
+    allowlist: `LEVEL: <Full | allowlist> — operator-stated <date>, unobserved` on the first line, then one
+    unticked checkbox per domain in `sources.md` plus the git host. **The allowlist is derived from
+    `sources.md`** — every vendor row, every fund-file host, every § Mandate source — and the operator's own
+    egress list is checked against it, not the reverse; a domain on their list with no row goes through q.16's
+    ask. **The boxes are ticked by the smoke run's
+    sourced-rate** (Then-step 1), and the first line becomes `observed <date>: <rate>`. At the first COVERAGE
+    print they are always unticked — expected, not a gap. *Why:* a blocked domain produced a 32%-sourced run
+    whose report read perfectly.
+18. **Two benchmarks** for the backtest → `INPUTS/sources.md` § Mandate, the `BENCHMARKS:` line. `W1b` and
+    `M1` read them from there; nothing else defines them.
+
+## Group F — Mandate → `INPUTS/sources.md` § Mandate
+19. **Where should new candidates come from?** A literature, a screener, a feed — **and each source's
+    publication cadence** (issues per week, articles per day). → `PRIMARY:` / `SECONDARY:` / `CADENCE:`.
+    *Why:* W1 and D1 must state the expected issue count before saying how many they opened; a cadence they
+    have to guess is exactly the failure `W_weekly.md` records. If the operator cannot give a cadence for a
+    source, write `CADENCE: <source>: TBD — count one week's issues and write it here` plus the standing
+    instruction `W1/D1 state "expected count unknown — cadence TBD" rather than guess`, on the coverage list.
+    **Append each § Mandate source's domain to § Egress allowlist as an unticked box** — q.17 derives the list
+    from every § Mandate source, but those are asked here, after it; unappended, a mandate domain is one the
+    smoke run never tests.
+20. **Minimum themes sourced outside that primary domain** (default 2 of 5) and **the candidate floor**
+    (default 25, ≥10 small-cap — A/B tested; removing it lost 3–0). *Why:* a mandate that samples one
+    literature returns one factor.
+21. **Size band for "small-cap"** → the `$<size band>` in `FLOOR:`.
+
+## Group G — Philosophy → `OPERATOR.md` § Philosophy
+22. **Horizon?** (years-to-decades is the shipped assumption; a trading horizon changes W3 and W7)
+23. **Do you believe some signal leads price?** If yes → `themes.md` and a **pre-committed demotion rule** in
+    `scorecard.md`, written now so it survives a month where the signal feels right.
+24. **Keep the hidden-catalyst step (W6)?** It is allowed to return nothing; a forced catalyst is a story.
+25. **Anything a run should never do beyond the shipped invariants?** → `OPERATOR.md` § Standing constraints,
+    one line each, restating the shipped invariants first and adding the operator's. § Philosophy carries
+    *beliefs* (horizon, signal, W6); § Standing constraints carries *rules*. Never the same line in both. A rule
+    that constrains a trade ticket (what Q may size, what a BUY must show) also gets one pointer line in
+    `INPUTS/portfolio.md` § Constraints › Standing policy — `see OPERATOR.md § Standing constraints: <rule, in
+    five words>` — Q8 applies that section and M7 proposes against it, so a ticket rule kept only here is
+    sized past.
+
+## Group H — Cadence and scheduler → `RUNNERS/routines.json` (from `routines.example.json`)
+26. **Platform and model** for the scheduled runs, and the environment id if the platform has one →
+    `platform`, `model`, `environment_id`, `environment_network`. A model *family* answer ("the default Opus") is
+    written `model: TBD — platform default <family>`, on the TBD list; `/routines` resolves the id from the
+    platform's own model list at creation and writes it back. Never type an id from memory — model ids change,
+    and a guessed one fails every routine's create, or silently runs a different model. `environment_network`
+    unknown → `TBD — operator states the egress level; shipped recommendation: Full`, on the TBD list — the
+    example's own value is a recommendation, not the operator's answer.
+26b. **Anything the routine prompts should carry that is specific to you** — a sentence or two per letter (a
+    lesson from a previous setup, a named blind spot)? Default: the shipped neutral prompts, unchanged. →
+    appended to the end of each routine's `prompt` under a line `OPERATOR ADDITION (<date>):`, never replacing
+    the shipped text. An OPERATOR ADDITION carries a *lesson or a blind spot*, never a *figure or a ranking*
+    a run re-derives — "the largest effective position is X" is M4's output and is wrong the month it changes;
+    write the lesson (`effective exposure can differ sharply from the visible rows — reason from the
+    look-through`). `hard_rule_suffix` is a separate top-level key — never pasted into a `prompt`; `/routines`
+    concatenates `prompt` + blank line + suffix at creation, so it is last by construction. *Why:* cosmetic, but an operator who has already learned something about their own book should not
+    re-learn it through the first month of runs.
+27. **Preferred fire days** — the timezone is Group 0's; reuse it, do not ask again. → `operator_timezone`; crons stay UTC and never move; write each
+    cadence string as `<UTC> (<local standard> / <local DST>)` when the zone observes DST, else `<UTC> (<local>)`;
+    the example's descriptive tail in the same field (`queue worker`, `also by hand on a deposit`) survives after
+    the time. Defaults: W Mon · X Wed · D 15th · M 1st+16th · Q 5th of quarter months, off-minute
+    times; **B's day is not asked here — q.28 settles it once** (asked at both, a "take the defaults" here was
+    overridden by q.28's later proposal). *Why:* read back `next_run_at` after creation against a clock — local vs UTC bit once. Then fill
+    `OPERATOR.md` § Notification: `MENTIONS` the repo owner (or the handle for
+    `BRIEF_MENTION` when an organisation owns the repo), `READ ON` as the operator says; `BRIEF FIRES` waits for q.28.
+28. **Who reviews pull requests, and how often?** → `OPERATOR.md` § Review. **Say the consequence out loud:**
+    if nobody reviews, evidence accumulates correctly and **no decision ever takes effect.** If the review day is
+    known, propose B's cron after the week's W and X and before that day (a Sunday reviewer: Saturday,
+    off-minute, UTC) and take a yes — and rewrite B's `cadence` tail to match, since the example's "hours after W"
+    is false once B moves; unknown, or no yes → B's default, Mon, hours after W, off-minute. Either
+    way write B's `cron` / `cadence` and § Notification `BRIEF FIRES` here, once. A
+    Monday brief read on Sunday is six days old.
+
+## Group I — Tooling → `OPERATOR.md` § Tooling
+29. **Do you have a browser-driving setup** for `browser_queue.md`? → `BROWSER:` with the facts that make it
+    work.
+30. **A bulk-LLM offload** for cheap many-row work? If yes → the `BULK PLATFORM:` line (`/offload-bulk` reads
+    it); if no, write `none — bulk work uses subagents and costs more` on that same line. If the line points at
+    a procedure file, that file must exist in the fork; otherwise `— not present in this fork (TBD — operator
+    copies it in, or the pointer is dropped)` on the same line. A stale pointer is worse than a missing one.
+30b. **Optional — is `SEC_USER_AGENT` set on the scheduler environment** for
+    `scripts/sec_balance_sheet_screen.py` (`SETUP.md` §3)? → the `SEC_USER_AGENT:` line in § Tooling: `set on
+    the scheduler environment (<date>) — value not recorded here`, or the default `not set — runs read balance
+    sheets by hand`, said so. **Never write the value into any committed file**, here or in `routines.json`: it
+    holds a contact address. If set, `www.sec.gov` and `data.sec.gov` keep their `sources.md` row and their q.17
+    allowlist boxes; not set → both rows and boxes stay too (a human-run script still needs them). *Why:* the script refuses without it, and a run that does not know which applies reports a
+    refusal as a failed screen.
+
+## Group J — Leak patterns → `.leak-patterns` (from `.leak-patterns.example`)
+31. **Every ticker you hold or have held** (the rows and struck rows from Group B) → `[tickers]`. Leave `[names]` empty: tickers are what identifies a book, and names only produce false positives in the shipped research.
+32. **Scope:** write `[scope]` / `private_fork: false` so the sweep covers the whole tree, run `scripts/leak-sweep.sh` once, and put its count line on the coverage list.
+
+## Finish — the coverage checklist (print it; do not skip it)
+**Verify the scaffold:** the `EX-` grep from Group 0b prints nothing; `grep -rl '<pending' LEDGER/ INPUTS/`
+prints nothing; the session-start hook shows `x_queue → 0 QUEUED` and `browser_q → <n> QUEUED` where n equals
+the rows q.10 and q.13b wrote (0 when neither did) — any other row is a scaffold leak; `git check-ignore`
+(q.1b) prints nothing;
+`git status` is clean. **Two sweeps:** the first after the last Group J line (its count is this COVERAGE's);
+the second after Then-step 3 writes `OPERATOR.md` § Open (its count is the second COVERAGE's) — the
+skipped-data-file count may move between them; the shipped-file count may not. The block is printed twice —
+here (egress `operator-stated — unobserved`, routines `NOT YET CREATED`) and after Then-step 4: if Then-steps
+1–2 ran, egress `observed by smoke run: <rate>` and ids filled; if they were SKIPPED-FOR-EVAL / WOULD CREATE,
+the second print's egress line reads `operator-stated — unobserved (smoke run SKIPPED-FOR-EVAL)` and routines
+`NOT YET CREATED — WOULD CREATE`, and the one-line "what changed" may legitimately say only that § Open gained
+the dated items. Any file line may carry `TBD:`
+sub-lines. If a Then-step cannot run in this session, record `SKIPPED-FOR-EVAL — <why>` or `WOULD CREATE —
+<why>` as a dated item in `OPERATOR.md` § Open — that is the file for them. The Finish's own writes to § Open
+(those items, the blocker line below) are committed as `onboard: finish`.
+
+**Push — the operator's, once, and only now.** Only after the first sweep prints CLEAN **and**
+`gh repo view --json isPrivate -q .isPrivate` prints `true`, the operator pushes, present. In this session:
+`LANE2_OK=1 git push origin main # lane2-ok`. From their own terminal: `LANE2_OK=1 git push origin main`
+(Group 0b says why the two differ). Then `git fetch -q origin && git log --oneline origin/main..main` must print
+nothing, and no error (no `origin/main` is not pushed) — the `pushed:` field of the git tracking line. Sweep not
+CLEAN, no remote, or a remote that does not read private → no push; say which. **No remote** (q.1's case, a
+local-path origin included) → the first § Open line is exactly this route, in this order (q.2's push-not-yet-verified item is folded into it,
+not written separately): `<date> — BLOCKER — not
+pushed, no remote: (1) create an empty private repo at <q.2's URL> · (2) git remote set-url origin <URL> (git
+remote add origin <URL> if there is no origin) · (3) gh repo view --json isPrivate -q .isPrivate → true · (4)
+scripts/leak-sweep.sh → CLEAN · (5) over HTTPS: gh auth refresh -s workflow (the push carries
+.github/workflows/; over SSH skip) · (6) LANE2_OK=1 git push origin main (nothing after it) · (7) git fetch -q
+origin && git log --oneline origin/main..main → empty`. Without it a no-remote fork was NOT OPERATIONAL by
+construction and its remedy was improvised. *Why:* the routines clone the
+remote, not this directory — to them an unpushed fork is the bare template, and their first runs halt on missing
+inputs. Once that push has landed, every later commit here (`onboard: finish`, the smoke run, the routine ids, the first-week checklist)
+carries no Lane 2 file, so it goes with a plain `git push origin main`, and the check is repeated. Then print:
+
+```
+COVERAGE
+  git tracking             ✓ private fork · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed (check-ignore: none · git status: clean) · pushed: git log origin/main..main prints nothing
+                           ✗ not pushed — <n> commits ahead of origin/main[ · no remote yet: <why>]   (NOT OPERATIONAL: the routines clone the remote)
+  INPUTS/portfolio.md      ✓ AS_OF <harvest date> · N rows (<k> tickers, <c> cash rows, <s> struck) · constraints: <k> stated · policy: placement · funding · drawdown (+<other rules by name>; a missing one reads 'funding TBD')
+                             TBD: <one per line — what would settle each>
+  INPUTS/standard.md       ✓ <body> <date> · <n> thresholds w/ numerator + denominator · readings: <one|both> · hierarchy declared · <m> undefined terms (<o> OPEN, <d> DETERMINED, <r> RULED) · each OPEN term with an interim rule
+  INPUTS/sources.md        ✓ <n> vendors · <f> fund files · egress: operator-stated (<level>) — unobserved | observed by smoke run: <rate> · mandate: <source> + cadence · outside-min <k>/5 · benchmarks <a>, <b>
+  OPERATOR.md              ✓ environment · horizon · signal belief + demotion rule · review: <who>, <cadence> · tooling: browser <y/n>, bulk <platform|none>
+                             SEC_USER_AGENT: set on the scheduler environment | not set — runs read balance sheets by hand   (q.30b)
+  platform                 ✓ reachable (<n> routines listed, <k> without cron: disabled) | NOT OBSERVED — <why>  (✗ until a live session lists it)
+  GitHub Actions           ✓ enabled · brief-notify, routine-scope-guard active · issues on (gh api 'repos/{owner}/{repo}/actions/permissions'; gh workflow list --all; gh api 'repos/{owner}/{repo}' -q .has_issues) | NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    ✓ <platform> · <model> · 6 crons (UTC) · tz <operator_timezone> · desk_name <name>   | NOT YET CREATED   (✗ while desk_name or source is TBD)
+  .leak-patterns           ✓ scope private_fork · <n> tickers · <m> names · <e> exemptions (<s> self-exempt) · sweep: CLEAN (<d> data-file hits skipped by scope)
+                           ✗ sweep: NOT CLEAN — <count line verbatim>   then one sub-line per hit: <file>:<line> matches <pattern> — options: exempt <file-regex>::<pattern> · drop · edit
+                             (self-exempt counts every exemption whose matching line is placeholder or instruction text, whether or not the operator also listed it)
+  LEDGER/*.md              ✓ 13 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser <n = q.10 + q.13b rows> · certified rows: <k> · UNRATED rows: <n> · operator-stated rows: <m>
+  git identity             ✓ <name> <noreply>
+  STATUS: complete | complete except: <…> | NOT OPERATIONAL — <blocker>
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+```
+Every ✗ or `TBD` is a run that will halt or mislead. **Do not report the onboarding complete while one
+remains** — report it as *"complete except: …"* with what would settle each. **Five conditions make the fork
+NOT OPERATIONAL regardless of everything else, because they stop every routine's write-back or clone:** the
+sweep is NOT CLEAN · `git check-ignore` prints anything · `<Your Desk>` survives ·
+`.leak-patterns` is missing · the fork is not pushed (`git log origin/main..main` prints anything, or there is
+no remote). While any holds, STATUS reads `NOT OPERATIONAL — <blocker>`, never "complete except", and the
+blocker is the first line of `OPERATOR.md` § Open.
+
+## Then — the first run, the routines, and the first week
+Do not hand over a repo that has never run. **If the Finish's push did not land, Then-steps commit only** — a
+plain push would carry the unpushed Lane 2 commits and be refused; the § Open BLOCKER covers the push, and the
+git-tracking ✗ count is re-printed with each commit.
+1. **Smoke run, non-compounding.** Spawn `run-executor` on `RUNNERS/routine_W.md` with the report path
+   `TESTS/RUN_W-<today>-onboard.md`. It writes that report and its `run_log.md` row — commit both (`onboard:
+   smoke run`) as the first entry of the record, push, and repeat the `pushed:` check. It does **not** write
+   `last_run.md`, `signals.md` or any Lane 2 file and opens no PR; that is what non-compounding means. Read the
+   audit line with the operator: sourced-rate ≥70%, E-count equals distinct URLs, typed N/As present. **A confident table with few fetches is
+   the failure this system exists to prevent** — if that is what came back, the environment is wrong (egress,
+   usually), not the prompt. Tick the egress boxes from this result.
+2. **Create the routines.** `/routines` recreate, from `routines.json`; it writes each new `id` back into the
+   file, commits `onboard: routine ids` and pushes — repeat the `pushed:` check. Read back each `next_run_at`
+   against a clock and show the operator. Confirm none was granted a scheduling tool or kept a connector beyond `mcp_connections` (create attaches
+   every connector on the account).
+3. **Write the first-week checklist into `OPERATOR.md` § Open**, replacing the italic placeholder line
+   `(the first-week checklist is written here …)` — left in, it tells the next reader the checklist is still
+   owed. Date it from the crons in `routines.json` assuming the routines were created at step 2 today; if step 2
+   could not run, write each as `<first <cron> after creation>` and say so — never an undated item. Commit it as
+   `onboard: first-week checklist` (not `onboard: finish` — two identical messages hide which write is which)
+   and push. The items:
+   - after the first scheduled W: read `TESTS/RUN_W-*.md` end to end once, and `pending_prs`
+   - the first brief (B, at its cron after that W): `DIGEST/<date>.md` landed and its issue reached the operator's
+     email or phone — from then on, a week with no brief means the system broke
+   - the first Lane 2 PR: review with `/review-lane2` — this is the habit the system depends on
+   - the first Wednesday: confirm X logged `queue empty` rather than inventing work
+   - **before the first Q** (date from `routines.json`): an M must have written `REFERENCE/lookthrough_*.md`,
+     or Q1 has no effective exposure to start from — if the first M has not fired by then, say so in § Open
+     rather than firing M by hand (only Q and B may be fired by hand)
+   - after the first W report lands in `TESTS/`: re-run `scripts/leak-sweep.sh` — a report is the first file
+     that can carry a watched ticker the patterns do not yet list
+   - two weeks in: `/cold-audit`
+4. Re-run `scripts/harness-selftest.sh` one last time and print `COVERAGE` again. **Its STATUS line decides**
+   whether the onboarding is complete — reaching this step does not.

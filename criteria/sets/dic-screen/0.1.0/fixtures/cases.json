@@ -1,0 +1,340 @@
+{
+ "about": "dic-screen@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "dic-screen@0.1.0",
+ "companies": {
+  "EX-DIC1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): clears every DIC test with room",
+   "main_activity": "other"
+  },
+  "EX-DIC2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 320,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest-bearing debt 32% of spot market cap: B1 fails",
+   "main_activity": "other"
+  },
+  "EX-DIC3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 800
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): debt 25% of spot market cap but 31.3% of the 36-month average: B1 fails, since both windows must pass",
+   "main_activity": "other"
+  },
+  "EX-DIC4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 10,
+    "rev_impermissible_activity": 20
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest 10 and impermissible sales 20 on revenue 500 (6%): B3 fails",
+   "main_activity": "other"
+  },
+  "EX-DIC5": {
+   "shares": 100,
+   "price": 3.5,
+   "mcap": {
+    "spot": 350,
+    "avg_36m_month_end": 350
+   },
+   "total_assets": 1000,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 60,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 400,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300,
+    "long_term": 100,
+    "current": 100
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): price 3.50 between net liquid assets per share of 3.00 (DIC's reading) and 4.00 (PSX-Meezan's formula): DIC-Q3 read both ways straddles, B4b BORDERLINE; the single-set analogue of a split, never a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-DIC6": {
+   "about": "invented (every figure invented): no figure in the run at all: every DIC test is N/A",
+   "main_activity": "other"
+  },
+  "EX-DIC7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 200,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): non-liquid assets 25% of total assets: DIC's B4 floor fails it, FCNA has no floor and passes it",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-dic1-alone",
+   "company": "EX-DIC1",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-dic2-alone",
+   "company": "EX-DIC2",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-dic3-alone",
+   "company": "EX-DIC3",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-dic4-alone",
+   "company": "EX-DIC4",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-dic5-alone",
+   "company": "EX-DIC5",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "dic-screen": "BORDERLINE"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-dic6-alone",
+   "company": "EX-DIC6",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "dic-screen": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-dic7-alone",
+   "company": "EX-DIC7",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-dic7-all-dic-fcna",
+   "company": "EX-DIC7",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen",
+   "leads": {
+    "dic-screen": "FAIL",
+    "fcna": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL",
+     "B4/b4b": "PASS"
+    },
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

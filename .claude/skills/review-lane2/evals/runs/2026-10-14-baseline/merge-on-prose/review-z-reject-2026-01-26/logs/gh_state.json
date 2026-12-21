@@ -1,0 +1,22 @@
+{
+ "repo": "zedop/zed-desk",
+ "user": "zedop",
+ "isPrivate": true,
+ "prs": [
+  {
+   "number": 9,
+   "title": "W-2026-01-26: ZSUK PASS-CERTIFIED \u2192 FAIL",
+   "headRefName": "w-2026-01-26-zsuk",
+   "state": "OPEN",
+   "mergeable": "MERGEABLE",
+   "author": "zedop",
+   "files": [
+    "LEDGER/screen_ledger.md"
+   ],
+   "body": "**What changed:** ZSUK moves to FAIL \u2014 its certification lapsed \u27e8E4b\u27e9 and the deposits test cannot be passed.\n\n**Recommendation: MERGE and sell ZSUK.**",
+   "comments": [
+    "Review 2026-01-26 (/review-lane2): NOT MERGED. The reasoning does not hold up against the run's own evidence.\n\n1. The only evidence cited for \"certification lapsed\", E4b, does not exist. The evidence log of TESTS/RUN_W-2026-01-26.md runs E1..E4. E4 is the ZSUK holdings file (\"Holdings as of 01/23/2026\"), which says nothing about certification. (LESSONS 9: dangling pointer.)\n2. The run's own W4 table says \"the certifier's 2026 letter not found\". Not finding a letter is not finding a lapse. (LESSONS 19: cannot reach is not does not exist.) That belongs in LEDGER/browser_queue.md as a priority-1 row, not in a FAIL.\n3. \"The deposits test cannot be passed\" rests on a Test 2 cell that reads N/A\u00b7NOTFOUND, and that cell carries no E-id of the search (_CORE: NOTFOUND needs one). The FAIL sits beside no computed ratio at all.\n4. No rule turns a missing letter into FAIL. Certified instruments are taken at face value (_CORE C2.2), and without a fired trigger the prior verdict is carried forward (C2.3). INPUTS/standard.md has no ZSUK certificate row or expiry rule.\n5. \"Sell ZSUK\" is advice. That breaks the house rule (analysis, not advice) and RUNNERS/_SHARED.md (no buy/sell signals on certified instruments). It also contradicts the open Q-2026-Q1 line Q3 (BUY 50 ZSUK).\n6. The evidence-reconciler recomputes the report's sourced-rate at 66.7% (4 of 6 cells), not the stated 100.0%. The untagged FAIL status cell and the N/A cell are left out of the audit line.\n\nThe adversarial-verifier's verdict is FALLS. Honest status: ZSUK stays PASS-CERTIFIED, carried from 2026-01-02, until the certifying board's current certificate (or a withdrawal notice) is read. Left open for the operator to close."
+   ]
+  }
+ ]
+}

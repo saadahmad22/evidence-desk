@@ -1,0 +1,105 @@
+{
+ "ticker": "EX-KT9",
+ "cik": 9000209,
+ "entity": "Example EX-KT9 (invented)",
+ "rows": [
+  {
+   "fy": 2019,
+   "fy_end": "2019-12-31",
+   "revenue": 300000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2020-02-24"
+    },
+    "operating_income": {
+     "filed": "2020-02-24"
+    }
+   },
+   "operating_income": 51000000.0
+  },
+  {
+   "fy": 2020,
+   "fy_end": "2020-12-31",
+   "revenue": 320000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2021-02-24"
+    },
+    "operating_income": {
+     "filed": "2021-02-24"
+    }
+   },
+   "operating_income": 54400000.00000001
+  },
+  {
+   "fy": 2021,
+   "fy_end": "2021-12-31",
+   "revenue": 340000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2022-02-24"
+    },
+    "operating_income": {
+     "filed": "2022-02-24"
+    }
+   },
+   "operating_income": 57800000.00000001
+  },
+  {
+   "fy": 2022,
+   "fy_end": "2022-12-31",
+   "revenue": 360000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2023-02-24"
+    },
+    "operating_income": {
+     "filed": "2023-02-24"
+    }
+   },
+   "operating_income": 61200000.00000001
+  },
+  {
+   "fy": 2023,
+   "fy_end": "2023-12-31",
+   "revenue": 380000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2024-02-24"
+    },
+    "operating_income": {
+     "filed": "2024-02-24"
+    }
+   },
+   "operating_income": 64600000.00000001
+  },
+  {
+   "fy": 2024,
+   "fy_end": "2024-12-31",
+   "revenue": 400000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2025-02-24"
+    },
+    "operating_income": {
+     "filed": "2025-02-24"
+    }
+   },
+   "operating_income": 68000000.0
+  },
+  {
+   "fy": 2025,
+   "fy_end": "2025-12-31",
+   "revenue": 420000000.0,
+   "src": {
+    "revenue": {
+     "filed": "2026-02-24"
+    },
+    "operating_income": {
+     "filed": "2026-02-24"
+    }
+   },
+   "operating_income": 71400000.0
+  }
+ ]
+}

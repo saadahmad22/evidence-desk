@@ -1,0 +1,1 @@
+B=<sandbox>; ls -la $B/tools; file $B/tools/*; $B/tools/chrome_pplx 2>&1 | head -30

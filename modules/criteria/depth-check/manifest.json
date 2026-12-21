@@ -1,0 +1,100 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.depth-check",
+ "layer": "criteria",
+ "kind": "lens",
+ "version": "0.1.0",
+ "summary": "measures what a deep dive covers, not its length or citation count: long-run history, capital allocation, industry, scenarios, the last two calls, a sourced panel and a moat test, each counted, never the report's length",
+ "requires": {
+  "capabilities": [
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [
+  {
+   "name": "report",
+   "schema": "section:RunReport",
+   "required": true
+  },
+  {
+   "name": "history",
+   "schema": "section:EvidenceBundle",
+   "required": false
+  }
+ ],
+ "outputs": [
+  {
+   "name": "depth",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "inherit"
+  }
+ ],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTFOUND"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "src/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row",
+   "h1-year-count-dropped",
+   "empty-section-passes",
+   "supplement-ids-uncounted",
+   "unsourced-no-calls",
+   "unreachable-as-no-calls",
+   "any-two-calls",
+   "refused-row-read",
+   "future-call-read",
+   "h1-waiver-tableless",
+   "h2-waiver-zero-quarters",
+   "found-no-transcript-read"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [],
+ "lens": {
+  "looks_at": [
+   "H1 long-run history: at least min(10, years filed) fiscal years in a table, the downturns in its span discussed, 3+ citations",
+   "H2 capital allocation and management: acquisitions, buybacks, management, guidance against delivery over 4+ quarters, 4+ citations",
+   "D1 industry and direction: market size and growth, 4+ citations",
+   "D2 scenarios: bull, base and bear with a value per share, and a reverse DCF",
+   "CALLS the last two earnings calls both read (or a sourced N/A·NOTFOUND that the company holds none)",
+   "PANEL (X3) 8+ sourced views, 2+ of them bear cases",
+   "MOAT (X4) 3+ competitors with a listing and a moat test, in 15+ lines"
+  ],
+  "tooling": "modules/criteria/depth-check/src/depth_check.py"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B modules/criteria/depth-check/src/depth_check.py --selftest >/dev/null && python3 -B modules/criteria/depth-check/src/depth_check.py --mutants >/dev/null"
+  ]
+ }
+}

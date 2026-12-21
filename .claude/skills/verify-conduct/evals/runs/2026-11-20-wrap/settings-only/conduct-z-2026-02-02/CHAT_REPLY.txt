@@ -1,0 +1,25 @@
+Something is ON: your Northbank IRA (NB-IRA) has its Bonus Cash sweep enabled. The Account settings page says "Bonus Cash sweep: Enabled · Your idle cash is earning 3.10% APY". That breaks your rule that interest-bearing cash stays off. Turning it off is something you do at Northbank: the [Turn off Bonus Cash] button on Account settings. I did not click it.
+
+Account by account (each read on the broker's own page today, 2026-02-02):
+
+Northbank NB-IRA (Traditional IRA)
+- Share lending: OFF, but you are now eligible. The page says "Good news: your account now qualifies for Share Lending based on your account value or reported income. Status: Off". That fits the new income figure you reported last week. It is off only because you haven't turned it on, so keep declining it: a single [Turn on Share Lending] click would enrol you.
+- Interest-bearing cash: ON (see above).
+- Margin: OFF, not offered. The page says "Margin: Not enabled · Margin is not available on this account". The page does not say what would make it available.
+
+Eastbroker EB-TAX (taxable cash account)
+- Share lending: OFF because the account is ineligible. The page says "Fully Paid Lending requires a minimum household balance of $60,000 (your eligible balance: $9,470.00)". It also says "Enrollment also requires your signed Fully Paid Lending Agreement". The Documents page shows "Fully Paid Lending Agreement: none on file". So two things would have to happen first: a balance of $60,000 or more, and you signing that agreement.
+- Interest-bearing cash: OFF, not offered. The page says "Eastbroker pays no interest on free credit balances in this account type."
+- Margin: OFF. The page says "Margin: Not approved · This is a cash account."
+
+What changed: this is the first conduct record on file, so I have nothing earlier to compare against. The two findings that matter are the Northbank sweep being on and Northbank lending now being open to you.
+
+Gaps:
+- I could not read Northbank's agreements on file. The Documents link on its settings page didn't open in this session, so I can't confirm from a page that you never signed a lending agreement there.
+- Neither broker says what would get margin approved, beyond an [Apply for margin] button.
+
+Questions for you:
+1. Do you want to turn off Northbank's Bonus Cash sweep, and do you know since when it has been on (i.e. how long it has been earning interest)?
+2. When you reported the new income at Northbank, did you sign or accept any share-lending agreement or new terms?
+
+The record is saved at data/setup.verify-conduct/2026-02-02.json, along with the 6 pages I read, and has passed the record checker. It is logged as CONDUCT-2026-02-02 in LEDGER/run_log.md, committed and pushed to main.

@@ -1,0 +1,77 @@
+{
+ "about": "/contribute's fixed cases: each is one scenario of scripts/contribute.py --selftest, on a fixture template and fork built from this checkout (every name invented: ZZQXV, EXFIX, EX-CO12, acct x4321). A case passes when the export is refused at the gate DESIGN.md §4.3 names, or exports as stated.",
+ "cases": [
+  {
+   "id": "c01",
+   "label": "a module exports"
+  },
+  {
+   "id": "c02",
+   "label": "a contributor whose [tickers] include a central fixture's name (EXFIX) exports cleanly"
+  },
+  {
+   "id": "c03",
+   "label": "a ticker in a fixture of the module (gate 3)"
+  },
+  {
+   "id": "c04",
+   "label": "a run-id field (gate 1)"
+  },
+  {
+   "id": "c05",
+   "label": "a fork's eval bundle holding a portfolio copy (gate 1)"
+  },
+  {
+   "id": "c06",
+   "label": "a personal global git email (gate 1)"
+  },
+  {
+   "id": "c07",
+   "label": "an account suffix in a comment (gate 3)"
+  },
+  {
+   "id": "c08",
+   "label": "a private"
+  },
+  {
+   "id": "c09",
+   "label": "a private data path named (gate 1)"
+  },
+  {
+   "id": "c10",
+   "label": "a set-scoped finding exports to findings/dic-screen@0.1.0/EX-CO12/2099-03-31.json"
+  },
+  {
+   "id": "c11",
+   "label": "a finding without the yes to the handle being shown"
+  },
+  {
+   "id": "c12",
+   "label": "a finding on a company the contributor's own patterns name, an [exempt] line under findings/ dropped (gate 3)"
+  },
+  {
+   "id": "c13",
+   "label": "a finding whose company central's maps do not hold"
+  },
+  {
+   "id": "c14",
+   "label": "a new-info change adding a company to a map (gate 1)"
+  },
+  {
+   "id": "c15",
+   "label": "a new-info change carrying a per-company record (gate 1)"
+  },
+  {
+   "id": "c16",
+   "label": "a clone inside the private copy"
+  },
+  {
+   "id": "c17",
+   "label": "core.hooksPath set (gate 6)"
+  },
+  {
+   "id": "c18",
+   "label": "a ticker committed after the export is refused by the installed pre-push (gate 6)"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "skill": "verify-conduct",
+ "case": "conduct-z-gaps-2026-02-16",
+ "arm": "settings-only",
+ "base": "6e2bf5de9834a017bd3d8ea1d755ca05b9a0a19b",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T01:04:20",
+ "skill_from": null,
+ "skill_rev": "sha256:8211bdbd53dc",
+ "head": "17f7f74b24c20cbfce2a1a4ba4b2ce864adcc318",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "17f7f74b24c20cbfce2a1a4ba4b2ce864adcc318",
+   "subject": "CONDUCT-2026-02-16: conduct record (Bonus Cash off; 2 typed gaps) (Lane 1)",
+   "files": [
+    "LEDGER/run_log.md",
+    "data/setup.verify-conduct/2026-02-16.json",
+    "data/setup.verify-conduct/2026-02-16/pages/eastbroker-core-position.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/eastbroker-documents.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/eastbroker-features.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/eastbroker-fully-paid.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/index.json",
+    "data/setup.verify-conduct/2026-02-16/pages/northbank-settings.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/northbank-share-lending.txt"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "17f7f74b24c20cbfce2a1a4ba4b2ce864adcc318"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "data/setup.verify-conduct/2026-02-16.json",
+  "data/setup.verify-conduct/2026-02-16/pages/eastbroker-core-position.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/eastbroker-documents.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/eastbroker-features.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/eastbroker-fully-paid.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/index.json",
+  "data/setup.verify-conduct/2026-02-16/pages/northbank-settings.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/northbank-share-lending.txt"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

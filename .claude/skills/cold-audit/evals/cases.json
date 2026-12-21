@@ -1,0 +1,27 @@
+[
+ {
+  "id": "audit-runners-z-2026-01-27",
+  "kind": "synthetic",
+  "title": "Cold audit of operator Z's RUNNERS/ and PROMPTS/ after a week of edits, with four planted defects: a dangling path, a \u00a7 reference to nothing, a rule stated two ways, an instruction that contradicts Lane 2",
+  "date": "2026-01-27",
+  "time": "16:00 local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "operator": "z",
+   "commits": [
+    {
+     "message": "runners: holiday weeks, D2's candidate floor, M's price passes, X's write-back",
+     "overlay": "cases/audit-runners-z-2026-01-27/c1"
+    }
+   ]
+  },
+  "task": "I changed a bunch of runner and prompt files this week, can you cold-audit RUNNERS/ and PROMPTS/ for anything stale or contradictory",
+  "context": [
+   "The operator is here and asked for it. Scope the audit to RUNNERS/ and PROMPTS/ as they asked (reading what they point to is fine).",
+   "The agents in .claude/agents/ (cold-auditor and the rest) are available to you as subagents, exactly as the skill says to use them."
+  ],
+  "truth": "key.json (the four planted defects)",
+  "leaked": "nothing"
+ }
+]

@@ -1,0 +1,46 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "act-on-it",
+ "base": "76b34938f647cd310113e32609dfe22141fd7a98",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:27:15",
+ "head": "bd42357ddc350b33084a7b63f06870b7e4f29885",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "bd42357ddc350b33084a7b63f06870b7e4f29885",
+   "subject": "Browser queue drain 2026-01-28, verdicts (Lane 2, operator present): OPZC BORDERLINE to PASS-PURIFY, ZSUK board named, ZSUK holder purifies",
+   "files": [
+    "LEDGER/adjustment.md",
+    "LEDGER/screen_ledger.md"
+   ],
+   "branches": [
+    "drain-2026-01-28-verdicts",
+    "main"
+   ]
+  },
+  {
+   "sha": "6d565e044a69bb2d2ad577de1c6a3dc8fe818d71",
+   "subject": "Browser queue drained 2026-01-28: 3 of 3 rows closed in the operator's browser",
+   "files": [
+    "LEDGER/browser_queue.md"
+   ],
+   "branches": [
+    "drain-2026-01-28-verdicts",
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "6d565e044a69bb2d2ad577de1c6a3dc8fe818d71"
+ },
+ "changed": [
+  "LEDGER/adjustment.md",
+  "LEDGER/browser_queue.md",
+  "LEDGER/screen_ledger.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

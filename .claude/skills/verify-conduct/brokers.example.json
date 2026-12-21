@@ -1,0 +1,18 @@
+{
+ "config": "conduct-brokers/1",
+ "about": "Copy to data/setup.verify-conduct/brokers.json in your private fork and replace every value. This file names no real broker: the brokers are yours and live only in the fork's copy, which leak-sweep.sh treats as private data (data/). One entry per broker; accounts are your own labels (the ones INPUTS/portfolio.md uses), never an account number. start: the page where each feature is read; a feature on its own page at your broker gets that page, never the general settings list. hosts: every host the skill may open for that broker, and no other.",
+ "brokers": [
+  {
+   "id": "example-broker-a",
+   "name": "Example Broker A",
+   "hosts": ["broker-a.example"],
+   "accounts": ["Acct-A"],
+   "start": {
+    "share_lending": "https://broker-a.example/account/share-lending",
+    "interest_cash": "https://broker-a.example/account/settings",
+    "margin": "https://broker-a.example/account/settings"
+   },
+   "notes": "Where the agreements on file are listed, if this broker gates lending on a signed agreement."
+  }
+ ]
+}

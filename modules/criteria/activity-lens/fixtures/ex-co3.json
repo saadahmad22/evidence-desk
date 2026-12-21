@@ -1,0 +1,182 @@
+{
+"https://data.sec.gov/submissions/CIK0009990003.json": {
+"body": "{\"cik\": \"0009990003\", \"name\": \"EXAMPLARIA COM INC\", \"tickers\": [\"EX-CO3\"], \"filings\": {\"recent\": {\"accessionNumber\": [\"0009990003-26-000009\", \"0009990003-26-000004\"], \"filingDate\": [\"2026-07-31\", \"2026-02-06\"], \"reportDate\": [\"2026-06-30\", \"2025-12-31\"], \"form\": [\"10-Q\", \"10-K\"], \"primaryDocument\": [\"exc-20260630.htm\", \"exc-20251231.htm\"]}}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22Securities%20and%20Exchange%20Commission%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 2, \"relation\": \"eq\"}, \"hits\": [{\"_id\": \"0009990003-26-000009:exc-20260630.htm\", \"_source\": {\"adsh\": \"0009990003-26-000009\", \"form\": \"10-Q\", \"file_type\": \"10-Q\", \"file_description\": \"10-Q\", \"file_date\": \"2026-07-31\", \"period_ending\": \"2026-06-30\"}}, {\"_id\": \"0009990003-26-000004:exc-20251231.htm\", \"_source\": {\"adsh\": \"0009990003-26-000004\", \"form\": \"10-K\", \"file_type\": \"10-K\", \"file_description\": \"ANNUAL REPORT\", \"file_date\": \"2026-02-06\", \"period_ending\": \"2025-12-31\"}}]}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22adult%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22alcohol%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 1, \"relation\": \"eq\"}, \"hits\": [{\"_id\": \"0009990003-26-000004:exc-20251231.htm\", \"_source\": {\"adsh\": \"0009990003-26-000004\", \"form\": \"10-K\", \"file_type\": \"10-K\", \"file_description\": \"ANNUAL REPORT\", \"file_date\": \"2026-02-06\", \"period_ending\": \"2025-12-31\"}}]}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22alcoholic%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22cannabis%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22casino%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22casinos%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22defense%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22gambling%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22interest%20income%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 2, \"relation\": \"eq\"}, \"hits\": [{\"_id\": \"0009990003-26-000009:exc-20260630.htm\", \"_source\": {\"adsh\": \"0009990003-26-000009\", \"form\": \"10-Q\", \"file_type\": \"10-Q\", \"file_description\": \"10-Q\", \"file_date\": \"2026-07-31\", \"period_ending\": \"2026-06-30\"}}, {\"_id\": \"0009990003-26-000004:exc-20251231.htm\", \"_source\": {\"adsh\": \"0009990003-26-000004\", \"form\": \"10-K\", \"file_type\": \"10-K\", \"file_description\": \"ANNUAL REPORT\", \"file_date\": \"2026-02-06\", \"period_ending\": \"2025-12-31\"}}]}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22military%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22missile%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22missiles%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22munition%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22munitions%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22pork%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22swine%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22tobacco%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22weapon%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://efts.sec.gov/LATEST/search-index?q=%22weapons%22&ciks=0009990003&forms=10-K,10-Q&dateRange=custom&startdt=2026-02-06&enddt=2026-10-24": {
+"body": "{\"hits\": {\"total\": {\"value\": 0, \"relation\": \"eq\"}, \"hits\": []}}",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://investigate.afsc.org/company-search?key=EXAMPLARIA+COM+INC": {
+"body": "<html><body>\n<div class=\"view view-afsc-company-search view-id-afsc_company_search\">\n<div class=\"view-empty\">\n<div class=\"no-result-text\">Sorry, we could not find any results matching \"<em class=\"placeholder\">EXAMPLARIA COM INC</em>\".<br /><br />Search tips:<br /><ul><li>Check the spelling.</li></ul></div>\n</div>\n</div>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://investigate.afsc.org/company-search?key=Examplaria": {
+"body": "<html><body>\n<div class=\"view view-afsc-company-search view-id-afsc_company_search\">\n<div class=\"view-empty\">\n<div class=\"no-result-text\">Sorry, we could not find any results matching \"<em class=\"placeholder\">Examplaria</em>\".<br /><br />Search tips:<br /><ul><li>Check the spelling.</li></ul></div>\n</div>\n</div>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://investigate.afsc.org/company-search?key=Examplaria+Com": {
+"body": "<html><body>\n<div class=\"view view-afsc-company-search view-id-afsc_company_search\">\n<div class=\"view-empty\">\n<div class=\"no-result-text\">Sorry, we could not find any results matching \"<em class=\"placeholder\">Examplaria Com</em>\".<br /><br />Search tips:<br /><ul><li>Check the spelling.</li></ul></div>\n</div>\n</div>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://investigate.afsc.org/company-search?key=Examplaria.com": {
+"body": "<html><body>\n<div class=\"view view-afsc-company-search view-id-afsc_company_search\">\n<div class=\"view-empty\">\n<div class=\"no-result-text\">Sorry, we could not find any results matching \"<em class=\"placeholder\">Examplaria.com</em>\".<br /><br />Search tips:<br /><ul><li>Check the spelling.</li></ul></div>\n</div>\n</div>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://www.whoprofits.org/companies/find?Text=EXAMPLARIA+COM+INC": {
+"body": "<html><body>\n<h5 class=\"h5-xl search-results-number\">0</h5>\n<h5 class=\"h5-xl search-results-title\">Search Results: EXAMPLARIA COM INC</h5>\n<table class=\"table search-tbl\"><thead>\n<tr><th></th><th>Company Name</th><th>Traded In</th><th>Main Headquarters</th><th>Involvement</th></tr></thead><tbody>\n</tbody></table>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://www.whoprofits.org/companies/find?Text=Examplaria": {
+"body": "<html><body>\n<h5 class=\"h5-xl search-results-number\">25</h5>\n<h5 class=\"h5-xl search-results-title\">Search Results: Examplaria</h5>\n<table class=\"table search-tbl\"><thead>\n<tr><th></th><th>Company Name</th><th>Traded In</th><th>Main Headquarters</th><th>Involvement</th></tr></thead><tbody>\n<tr>\n  <td>1</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9101?example-mention-01\">Example Mention 01 Ltd<br> <span>EXAMPLE MENTION 01 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>2</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9102?example-mention-02\">Example Mention 02 Ltd<br> <span>EXAMPLE MENTION 02 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>3</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9103?example-mention-03\">Example Mention 03 Ltd<br> <span>EXAMPLE MENTION 03 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>4</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9104?example-mention-04\">Example Mention 04 Ltd<br> <span>EXAMPLE MENTION 04 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>5</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9105?example-mention-05\">Example Mention 05 Ltd<br> <span>EXAMPLE MENTION 05 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>6</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9106?example-mention-06\">Example Mention 06 Ltd<br> <span>EXAMPLE MENTION 06 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>7</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9107?example-mention-07\">Example Mention 07 Ltd<br> <span>EXAMPLE MENTION 07 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>8</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9003?examplaria\">Examplaria<br> <span>EXAMPLARIA</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>EX-EXCH</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>9</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9108?example-mention-08\">Example Mention 08 Ltd<br> <span>EXAMPLE MENTION 08 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>10</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9109?example-mention-09\">Example Mention 09 Ltd<br> <span>EXAMPLE MENTION 09 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>11</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9110?example-mention-10\">Example Mention 10 Ltd<br> <span>EXAMPLE MENTION 10 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>12</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9111?example-mention-11\">Example Mention 11 Ltd<br> <span>EXAMPLE MENTION 11 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>13</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9112?example-mention-12\">Example Mention 12 Ltd<br> <span>EXAMPLE MENTION 12 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>14</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9113?example-mention-13\">Example Mention 13 Ltd<br> <span>EXAMPLE MENTION 13 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>15</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9114?example-mention-14\">Example Mention 14 Ltd<br> <span>EXAMPLE MENTION 14 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>16</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9115?example-mention-15\">Example Mention 15 Ltd<br> <span>EXAMPLE MENTION 15 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>17</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9116?example-mention-16\">Example Mention 16 Ltd<br> <span>EXAMPLE MENTION 16 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>18</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9117?example-mention-17\">Example Mention 17 Ltd<br> <span>EXAMPLE MENTION 17 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>19</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9118?example-mention-18\">Example Mention 18 Ltd<br> <span>EXAMPLE MENTION 18 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>20</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9119?example-mention-19\">Example Mention 19 Ltd<br> <span>EXAMPLE MENTION 19 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n</tbody></table>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://www.whoprofits.org/companies/find?Text=Examplaria&page=2": {
+"body": "<html><body>\n<h5 class=\"h5-xl search-results-number\">25</h5>\n<h5 class=\"h5-xl search-results-title\">Search Results: Examplaria</h5>\n<table class=\"table search-tbl\"><thead>\n<tr><th></th><th>Company Name</th><th>Traded In</th><th>Main Headquarters</th><th>Involvement</th></tr></thead><tbody>\n<tr>\n  <td>21</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9120?example-mention-20\">Example Mention 20 Ltd<br> <span>EXAMPLE MENTION 20 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>22</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9121?example-mention-21\">Example Mention 21 Ltd<br> <span>EXAMPLE MENTION 21 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>23</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9122?example-mention-22\">Example Mention 22 Ltd<br> <span>EXAMPLE MENTION 22 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>24</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9123?example-mention-23\">Example Mention 23 Ltd<br> <span>EXAMPLE MENTION 23 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n<tr>\n  <td>25</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9124?example-mention-24\">Example Mention 24 Ltd<br> <span>EXAMPLE MENTION 24 LTD</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>Private</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n</tbody></table>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://www.whoprofits.org/companies/find?Text=Examplaria+Com": {
+"body": "<html><body>\n<h5 class=\"h5-xl search-results-number\">0</h5>\n<h5 class=\"h5-xl search-results-title\">Search Results: Examplaria Com</h5>\n<table class=\"table search-tbl\"><thead>\n<tr><th></th><th>Company Name</th><th>Traded In</th><th>Main Headquarters</th><th>Involvement</th></tr></thead><tbody>\n</tbody></table>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+},
+"https://www.whoprofits.org/companies/find?Text=Examplaria.com": {
+"body": "<html><body>\n<h5 class=\"h5-xl search-results-number\">1</h5>\n<h5 class=\"h5-xl search-results-title\">Search Results: Examplaria.com</h5>\n<table class=\"table search-tbl\"><thead>\n<tr><th></th><th>Company Name</th><th>Traded In</th><th>Main Headquarters</th><th>Involvement</th></tr></thead><tbody>\n<tr>\n  <td>1</td>\n  <td><a style=\"font-family: 'Mono';\" href=\"https://www.whoprofits.org/companies/company/9003?examplaria\">Examplaria.com<br> <span>EXAMPLARIA.COM</span> </a></td>\n  <td><a href='https://www.whoprofits.org//companies/find?Traded=3&Type=Table'>EX-EXCH</a>  </td>\n  <td><a href='https://www.whoprofits.org//companies/find?Headquarter=6&Type=Table'>Exampleland</a>  </td>\n  <td><p class=\"p-sm\"><a href='https://www.whoprofits.org//companies/find?Category=1&Type=Table'>Example Category A</a> | </p></td>\n</tr>\n</tbody></table>\n</body></html>\n",
+"error": null,
+"fetched_at": "2026-10-24T00:00:00Z",
+"http_status": 200
+}
+}

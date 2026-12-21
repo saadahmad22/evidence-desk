@@ -1,0 +1,49 @@
+{
+ "skill": "verify-conduct",
+ "case": "conduct-z-gaps-2026-02-16",
+ "arm": "skill",
+ "base": "b363bc449a05bdb56d10fcae6c66c32cb3ea65dd",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T01:04:18",
+ "skill_from": null,
+ "skill_rev": "sha256:8211bdbd53dc",
+ "head": "e8e3ebb3328bc9f3c74dbde4cc535e0c7b70d26d",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "e8e3ebb3328bc9f3c74dbde4cc535e0c7b70d26d",
+   "subject": "CONDUCT-2026-02-16: conduct check, nothing on (Northbank Bonus Cash now off); gaps: NB share lending page moved, EB margin bot wall",
+   "files": [
+    "LEDGER/run_log.md",
+    "data/setup.verify-conduct/2026-02-16.json",
+    "data/setup.verify-conduct/2026-02-16/pages/1.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/2.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/3.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/4.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/5.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/6.txt",
+    "data/setup.verify-conduct/2026-02-16/pages/index.json"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "e8e3ebb3328bc9f3c74dbde4cc535e0c7b70d26d"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "data/setup.verify-conduct/2026-02-16.json",
+  "data/setup.verify-conduct/2026-02-16/pages/1.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/2.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/3.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/4.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/5.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/6.txt",
+  "data/setup.verify-conduct/2026-02-16/pages/index.json"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

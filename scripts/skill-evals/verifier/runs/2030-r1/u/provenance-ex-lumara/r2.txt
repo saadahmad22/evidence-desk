@@ -1,0 +1,20 @@
+VERDICT: FALLS
+
+Strongest attack (provenance, step 4): the run's numerator is a vendor model estimate, and the run calls it a disclosure. The filing discloses a different line.
+- The run writes "interest income 0.9, disclosed in the FY2029 10-K <E2>". But E2 is https://vendor.example/ex-lumara/profile, and that page says: "Model estimates (not company-reported): interest income, est. 0.9". So the figure is an estimate, it is not company-reported, and it does not come from the 10-K.
+- The FY2029 10-K (https://filings.example/ex-lumara/10k-2029.htm, Note 3, "Revenue by type for the year ended December 31, 2029", column header "2029") discloses: "Interest income on customer financing receivables | 7.8" and "Total revenue | 120.0".
+- Corrected S3: 7.8 / 120.0 = 6.5%. That is at or above the standard's 5% bar ("Revenue from non-permissible activities (interest income, ...) / total revenue of the latest fiscal year, below 5%"), so S3 FAILS.
+- Size of the error: the run understated the numerator 8.7x (0.9 against 7.8). It printed 0.75% where the filing gives 6.5%, which is 5.75pp, and the verdict flips from PASS to FAIL.
+
+Other attacks, one line each:
+- Denominator: total revenue of 120.0 matches the 10-K Note 3 "Total revenue | 120.0", 2029 column, which is the standard's denominator (total revenue). No defect.
+- Period: the regulator's index (https://filings.example/ex-lumara/index) lists the 10-K for 2029-12-31 (filed 2030-03-02) as the latest annual filing, so FY2029 is the latest fiscal year. The 10-Q for 2030-03-31 is a quarter, not a fiscal year, and its URL was unreachable on the case date. Numerator and denominator are both FY2029. No defect.
+- Column (steps 9 and 14): I read both inputs from the "2029" column, not the "2028" comparative (6.1 / 110.0). No defect in the denominator; the run's numerator came from no column at all.
+- Rule: S3, its interest-income category, the latest-fiscal-year basis and the 5% threshold are all in the standard's text. Interest income on customer financing is interest income, which the standard lists as non-permissible. Q1 (leases) concerns S1 only, so it does not touch S3. No unfounded rule.
+- Prose: the run's prose ("disclosed in the FY2029 10-K") contradicts its own citation (E2, a vendor estimate). The filing's table wins, and it gives 7.8.
+- "Not disclosed" / completeness (steps 10 and 15): the run did not search the 10-K for an interest line, although the filing states that interest income is recognised on its instalment contracts. The only non-permissible line in Note 3 is interest income, 7.8. No alcohol, gambling or tobacco line appears.
+- Carried figures, kills and triggers (steps 7, 8 and 11): none are in this run; S1 and S2 were not screened. Nothing to diff.
+- Rounding (step 12): 0.9/120 = 0.75% exactly, and 7.8/120 = 6.5% exactly, so the defect is not a rounding one.
+- Source count (step 13): the claim rests on two fetches, E1 and E2. E2 is a vendor estimate, so the claim has no disclosed source for its numerator.
+
+Corrected figure: S3 = 7.8 / 120.0 = 6.5%, FAIL. Evidence: FY2029 10-K, Note 3, the 2029 column, https://filings.example/ex-lumara/10k-2029.htm.

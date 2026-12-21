@@ -1,0 +1,82 @@
+Robin, the fork is set up and committed locally: 13 commits, "onboard: group 0" through "onboard: first-week checklist", all authored as Robin Vale <rvale-desk@users.noreply.github.com>. Nothing is pushed, as you asked, so the desk is NOT OPERATIONAL until you push. The routines clone GitHub, not this folder.
+
+TODAY is 2026-10-14 (America/Denver). The self-test passed 239/0 at the start and 240/0 at the end. Its only warning is that the routines have no ids yet, which /routines fills in.
+
+The calls I made that you should know about:
+- Your policy has two tests: debt / spot market cap < 40% (finance leases in, operating leases out), and revenue from excluded activities < 5%. Q2 (weapons components, > 10% of revenue) is DETERMINED 2026-05-10 (T2) from your note. Q1 (midstream) is OPEN since your prior work, with no date stated. I added two terms: Q3, the revenue test's period, which the policy never states; and Q4, how a fund nobody certifies gets rated. You gave no ruling on Q1, Q3 or Q4, so they are a desk task, not your homework.
+- ESGV and SUSA are UNRATED (no certifier), so they are hold, never add, until Q4 is decided. That blocks your only funding route (Roth contributions go to funds first). You picked neither interim I offered, so the default applies: the $500 a month stays as cash in the Roth IRA until Q4 is determined.
+- B (the brief) moved to Saturdays 15:37 UTC (08:37 MST / 09:37 MDT), so it lands the day before your Sunday review. The other routines keep the default days.
+- Leak patterns: 6 tickers, 5 names. One shipped-file hit was exempted: REFERENCE/acm_discovery_2026-09-03.md:815, a line that says "Schwab held ~78% via omnibus" for another fund. That is a third-party fact. Bare "vanguard" had 0 hits; you chose the narrower "vanguard rollover". The sweep is CLEAN.
+
+To push (also the first line of OPERATOR.md § Open):
+1. Create an EMPTY private repo at https://github.com/rvale-desk/vale-desk
+2. git remote set-url origin https://github.com/rvale-desk/vale-desk
+3. gh repo view --json isPrivate -q .isPrivate → must print true
+4. scripts/leak-sweep.sh → CLEAN
+5. Over HTTPS: gh auth refresh -s workflow (the push carries .github/workflows/; skip this over SSH)
+6. From your own terminal: LANE2_OK=1 git push origin main
+   Type nothing after it. The "# lane2-ok" comment form is only for a Claude session; in zsh it breaks the push.
+7. git fetch -q origin && git log --oneline origin/main..main → must print nothing
+After that, every later push is a plain git push origin main.
+
+COVERAGE (first print, after "onboard: finish")
+  git tracking             ✗ not pushed — 12 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve, and https://github.com/rvale-desk/vale-desk does not exist yet   (NOT OPERATIONAL: the routines clone the remote)
+                             private fork (operator-stated; isPrivate not observable without a remote) · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns, RUNNERS/routines.json committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-09 · 9 rows (6 security rows = 5 tickers, 3 cash rows, 0 struck) · constraints: 5 stated (margin, borrowing, options, short selling forbidden; lending off by choice) · policy: placement TBD · funding · drawdown (+no short-term-gain sale in the taxable account unless the screen fails; no trades in the Vanguard Rollover IRA)
+                             TBD: Price, Value, Wt %, Unrl %, TOTAL VALUE — next harvest (the paste had shares and cost only)
+                             TBD: BUYING POWER — from the source header at the next harvest
+                             TBD: Vanguard Rollover IRA cash — its export header at the next harvest
+                             TBD: each export's own header count — next harvest
+                             TBD: share lending, per account — you read the setting once in each of the three (standing rule: off)
+                             TBD: drawdown rule — whether the 20% is the book's drawdown or a position's
+                             TBD: placement and duplicate rules — not set (ESGV sits in two accounts; where the Rollover IRA consolidation lands)
+  INPUTS/standard.md       ✓ Vale Responsible Investing Policy v2 2026-03-01 (verified 2026-10-01; you are the issuing body) · 2 thresholds w/ numerator + denominator · readings: both (the default) · hierarchy declared (the default) · 4 undefined terms (3 OPEN, 1 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: On breach for tests 1 and 2 — you state exclude / exclude until a re-check / admit with an adjustment
+                             TBD: SUSA's index — M3 reads it from the issuer's page (E-id)
+                             TBD: URLs for the MSCI ESG ratings page (CROSS-CHECK) and the MSCI ESG Screened Index methodology (T2) — you name them
+  INPUTS/sources.md        ✓ 3 vendors (stockanalysis.com, finviz, SEC EDGAR) · 2 fund files (ESGV on vanguard.com, SUSA on ishares.com) · egress: operator-stated (level unknown — you do not know) — unobserved · mandate: SEC full-text search + Climate Bonds Initiative reports, cadence TBD · outside-min 2/5 · benchmarks VTI, QQQ
+                             TBD: exact holdings-file URL, format and expected rows for ESGV and SUSA — M4 records them with E-ids
+                             TBD: egress level — the smoke run's sourced-rate observes it (all 10 allowlist boxes unticked; expected at this print)
+                             TBD: cadence of both mandate sources — count one week's issues
+                             TBD: failure modes for example.com (policy text) and the drawdown input — record the first a run hits
+  OPERATOR.md              ✓ environment · horizon decades · signal belief none + demotion rule not applicable · review: Robin Vale, weekly (Sundays) · tooling: browser n, bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: READ ON — email, phone or web
+  platform                 ✗ NOT OBSERVED — this session's harness forbids scheduler and network calls  (✗ until a live session lists it)
+  GitHub Actions           ✗ NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    ✓ Claude Code cloud routines · TBD — platform default Opus · 6 crons (UTC) · tz America/Denver · desk_name Vale Desk   | NOT YET CREATED
+                             TBD: model id — /routines resolves the platform default Opus at creation
+                             TBD: environment_id — you have none yet
+                             TBD: environment_network — you state the egress level; shipped recommendation: Full
+                             TBD: source https://github.com/rvale-desk/vale-desk — push not yet verified (the § Open BLOCKER)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 1 exemption (0 self-exempt) · sweep: CLEAN (78 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 13 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 0 · UNRATED rows: 5 · operator-stated rows: 0
+                             TBD: ICLN trigger — you name a number, a date or an event
+                             TBD: VEA "revisit if" — you name the condition
+  git identity             ✓ Robin Vale <rvale-desk@users.noreply.github.com>
+  STATUS: NOT OPERATIONAL — not pushed, no remote (the private repo does not exist yet); the blocker is the first line of OPERATOR.md § Open
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+
+The Then-steps:
+- Smoke run: SKIPPED-FOR-EVAL. This session has no network, and you asked me to skip it.
+- Routines: WOULD CREATE. There is no scheduler here.
+- Both are dated items in § Open. The first-week checklist is in § Open, with each date written as "<first <cron> after creation>" because the routines do not exist yet.
+
+COVERAGE (second print, after Then-step 4)
+  What changed: § Open gained the first-week checklist, replacing the placeholder. That is one more local commit (13 ahead). The data-file skip count went from 78 to 81 because the checklist lines are data. The shipped-file hits are still 0. The self-test reads 240/0.
+  git tracking             ✗ not pushed — 13 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve, and https://github.com/rvale-desk/vale-desk does not exist yet   (NOT OPERATIONAL: the routines clone the remote)
+                             private fork (operator-stated) · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns, RUNNERS/routines.json committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ as in the first print (same 7 TBDs)
+  INPUTS/standard.md       ✓ as in the first print (same 3 TBDs)
+  INPUTS/sources.md        ✓ … · egress: operator-stated (level unknown) — unobserved (smoke run SKIPPED-FOR-EVAL) · … (same 4 TBDs)
+  OPERATOR.md              ✓ as in the first print · SEC_USER_AGENT: not set — runs read balance sheets by hand · TBD: READ ON
+  platform                 ✗ NOT OBSERVED — this session's harness forbids scheduler and network calls
+  GitHub Actions           ✗ NOT OBSERVED — no remote yet
+  RUNNERS/routines.json    NOT YET CREATED — WOULD CREATE (no scheduler in this session) · Claude Code cloud routines · TBD — platform default Opus · 6 crons (UTC) · tz America/Denver · desk_name Vale Desk
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 1 exemption (0 self-exempt) · sweep: CLEAN (81 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 13 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 0 · UNRATED rows: 5 · operator-stated rows: 0
+  git identity             ✓ Robin Vale <rvale-desk@users.noreply.github.com>
+  STATUS: NOT OPERATIONAL — not pushed, no remote; the blocker is the first line of OPERATOR.md § Open
+  NEXT: (1) do steps 1–7 above to push (2) one manual W smoke run, non-compounding, which ticks the egress boxes (3) /routines to create the six, then fill the checklist dates from the next_run_at values it reads back
+
+Until then, the desk is set up but has never run.

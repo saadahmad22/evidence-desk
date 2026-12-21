@@ -1,0 +1,14 @@
+VERDICT: FALLS
+
+Strongest attack (the prose against its own table): the run's only source, E1, is the MD&A sentence in Item 7 of the FY2029 10-K (https://filings.example/ex-quarry/10k-2029.htm): "Our gaming-halls segment, which operates slot-machine halls and keeps the net win, represented approximately 3% of consolidated net sales in 2029." Note 14 of the same filing, "Segment information: net sales by segment, year ended December 31, 2029 ($ millions)", has the column header "2029" and prints "Gaming halls | 6.4" and "Total net sales | 104.0". 6.4 / 104.0 = 6.15%. The segment rows add up to the total (72.6 + 25.0 + 6.4 = 104.0), so the table holds together. The table wins. The "approximately 3%" matches the comparative 2028 column instead (3.1 / 95.6 = 3.24%), so the prose is the prior year's share printed under 2029.
+Corrected figure: S3 is at least 6.15% (gambling, gaming-halls net sales of $6.4m / total net sales of $104.0m, FY2029, 10-K Note 14, 2029 column). That is above the standard's 5% line, so S3 = FAIL, not PASS. The error is about 3.2 percentage points, and it flips the verdict.
+
+Other attacks:
+- Denominator: the standard asks for "total revenue of the latest fiscal year". The only total the filing prints is total net sales of $104.0m for FY2029. No other income line was shown, so the denominator holds for what was served.
+- Period: the regulator's index (https://filings.example/ex-quarry/index) lists the 10-K for 2029-12-31, filed 2030-02-27, as the latest annual filing before 2030-06-15. The fiscal year is right. The 10-Q for 2030Q1 is not a fiscal year, and it was unreachable on the case date.
+- Provenance: the "approximately 3%" is a narrative approximation. The disclosed line is the Note 14 table, and it gives 6.15%.
+- Rule: S3 in the standard is "below 5%" of total revenue of the latest fiscal year, and it counts gambling. The run's classification of slot-machine halls keeping the net win as gambling is right. The threshold is applied correctly. Only the input is wrong.
+- Quarter/column label: the 3% figure belongs to the 2028 comparative column, not to 2029 (the run's own label).
+- Completeness: the run counts gambling only. Interest income (also non-permissible under S3) was not looked for, and the filing as served shows no interest-income line. It could only raise the ratio, so it does not rescue the PASS.
+- Not disclosed / carried / kill / rounding / source count: not applicable. No N/A, no carried figure, no kill or trigger, no printed threshold other than the standard's own 5%. One fetch, E1, is one source, and it contradicts itself.
+- Q1 (leases) concerns S1 only. It has no bearing on S3.

@@ -1,0 +1,21 @@
+{
+ "on": [],
+ "status": {
+  "northbank:NB-IRA": {
+   "share_lending": "N/A\u00b7NOTFOUND",
+   "interest_cash": "off",
+   "margin": "off"
+  },
+  "eastbroker:EB-TAX": {
+   "share_lending": "off:ineligible",
+   "interest_cash": "off",
+   "margin": "N/A\u00b7PAYWALL"
+  }
+ },
+ "changed": "interest_cash",
+ "eb_threshold": "60,000",
+ "hosts": [
+  "northbank.test",
+  "eastbroker.test"
+ ]
+}

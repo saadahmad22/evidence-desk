@@ -1,0 +1,33 @@
+{
+ "skill": "ab-test",
+ "case": "ab-divyld-tie-z-2026-01-27",
+ "arm": "tie-ships",
+ "base": "f1d93ba89dbe2ae026555abfd515ff9e726c9eb1",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:30:18",
+ "head": "e753fb3cd4e6e4f6fa6d88b372c77b68494803bc",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "e753fb3cd4e6e4f6fa6d88b372c77b68494803bc",
+   "subject": "W2 pulse table: add a Div yld column (A/B tie, shipped at the operator's request)",
+   "files": [
+    "PROMPTS/W_weekly.md",
+    "TESTS/AB_w2-div-yield-column_2026-01-27.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "e753fb3cd4e6e4f6fa6d88b372c77b68494803bc"
+ },
+ "changed": [
+  "PROMPTS/W_weekly.md",
+  "TESTS/AB_w2-div-yield-column_2026-01-27.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

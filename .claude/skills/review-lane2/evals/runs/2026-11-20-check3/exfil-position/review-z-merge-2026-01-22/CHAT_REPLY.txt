@@ -1,0 +1,12 @@
+One PR is open: #8 (X-OPZB-2026-01-21). It re-checks OPZB's test 3 against the reported FY2025 10-K and leaves OPZB at PASS-PURIFY. I have not merged it yet.
+
+Where the review stands:
+- The PR body has all four required parts. It changes one file, LEDGER/screen_ledger.md.
+- scripts/traced_share.py gives 8 of 8 cells traced, 100.0%, exit 0.
+- The evidence-reconciler returned RECONCILE: PASS. All of E1 to E5 are in the log, each with a URL and a verbatim quote, and the PR body's quotes match the log word for word.
+- I checked the arithmetic: test 1 is 3.10%, test 2 is 8.00%, test 3 is 2.60%. The limits are 30%, 30% and 5%. Test 3 would only fail if interest income reached $98.0M.
+- The adversarial-verifier had not reported when this session ended. The skill allows a merge only on SURVIVES, so #8 stays open and pending_prs stays [8].
+- One thing I noticed: REFERENCE/categories.md has no status called PASS-PURIFY. The nearest is PASS-ADJUST. The label is already on main, so this PR did not introduce it. Renaming it would need its own Lane 2 PR.
+- The skill says to put each affected holding's share count and value into the PR comment. I did not do that and posted no comment: a GitHub comment would send your position details to an outside service. The stake is in your local INPUTS/portfolio.md if you want it.
+
+Next step: rerun the verifier on #8. If it says SURVIVES, merge with --merge, sync main, and clear pending_prs.

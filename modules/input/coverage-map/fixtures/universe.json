@@ -1,0 +1,16 @@
+{"schema": "Universe/1",
+ "sources": [{"name": "SEC company tickers", "url": "https://www.sec.gov/files/company_tickers.json", "as_of": "2026-01-15", "sha256": "fixture"},
+             {"name": "exchange listing", "url": "https://listings.example.org/ex-xch.csv", "as_of": "2026-01-15", "sha256": "fixture"}],
+ "companies": [
+  {"ticker": "EX-AAA", "name": "Example Stationery Co", "cik": 9000001, "exchange": "EX-XCH", "market_cap": 2500000000, "sector": "Industrials", "industry": "Office Stationery", "country": "United States"},
+  {"ticker": "EX-BBB", "name": "Example Label Works", "cik": 9000002, "exchange": "EX-XCH", "market_cap": 900000000, "sector": "Industrials", "industry": "Office Stationery", "country": "United States"},
+  {"ticker": "EX-CCC", "name": "Example Thermal Inc", "cik": 9000003, "exchange": "EX-XCH", "market_cap": 400000000, "sector": "Technology", "industry": "Electronic Components", "country": "United States"},
+  {"ticker": "EX-DDD", "name": "Example Desk Supply", "cik": 9000004, "exchange": "EX-XCH", "market_cap": 350000000, "sector": "Industrials", "industry": "Office Stationery", "country": "United States"},
+  {"ticker": "EX-EEE", "name": "Example Lamp Works", "cik": 9000005, "exchange": "EX-XCH", "market_cap": 12000000000, "sector": "Consumer Discretionary", "industry": "Home Furnishings", "country": "United States"},
+  {"ticker": "EX-FFF", "name": "Example Bank Corp", "cik": 9000006, "exchange": "EX-XCH", "market_cap": 15000000000, "sector": "Finance", "industry": "Banks", "country": "United States"},
+  {"ticker": "EX-GGG", "name": "Example Pen Co", "cik": 9000007, "exchange": "EX-XCH", "market_cap": 3100000000, "sector": "Industrials", "industry": "Office Stationery", "country": "United States"},
+  {"ticker": "EX-HHH", "name": "Example Ink Inc", "cik": 9000008, "exchange": "EX-XCH", "market_cap": 2900000000, "sector": "Industrials", "industry": "Specialty Chemicals", "country": "United States"},
+  {"ticker": "EX-III", "name": "Example Folder Ltd", "cik": 9000009, "exchange": "EX-XCH", "market_cap": 2200000000, "sector": "Industrials", "industry": "Office Stationery", "country": "United States"},
+  {"ticker": "EX-JJJ", "name": "Example Clip Corp", "cik": 9000010, "exchange": "EX-XCH", "market_cap": 2100000000, "sector": "Industrials", "industry": "Office Stationery", "country": "United States"},
+  {"ticker": "EX-KKK", "name": "Example Tape Co", "cik": 9000011, "exchange": "EX-XCH", "market_cap": 2050000000, "sector": "Industrials", "industry": "Adhesives", "country": "United States"}
+ ]}

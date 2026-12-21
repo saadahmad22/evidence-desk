@@ -1,0 +1,57 @@
+{
+ "registry": "capabilities/1",
+ "about": "What a module may require (DESIGN.md §1.2). A module is enabled only when every capability it requires is on the probed: or stated: line for the host that runs it.",
+ "capabilities": [
+  {
+   "id": "chat",
+   "means": "a model answering prompts"
+  },
+  {
+   "id": "http_fetch",
+   "means": "fetch a URL",
+   "egress": true
+  },
+  {
+   "id": "shell",
+   "means": "run local scripts"
+  },
+  {
+   "id": "repo_write",
+   "means": "push to the fork's own remote"
+  },
+  {
+   "id": "git_hooks",
+   "means": "git's pre-push wall, installed (works without Claude)"
+  },
+  {
+   "id": "claude_hooks",
+   "means": "SessionStart, PreToolUse, PostToolUse and Stop hooks fire"
+  },
+  {
+   "id": "subagents",
+   "means": "the Agent tool"
+  },
+  {
+   "id": "workflow",
+   "means": "multi-agent workflow scripts"
+  },
+  {
+   "id": "browser",
+   "means": "a logged-in browser the operator runs",
+   "egress": true
+  },
+  {
+   "id": "second_model",
+   "means": "a second model family (offload kits)",
+   "egress": true
+  },
+  {
+   "id": "scheduler",
+   "means": "a scheduler the operator set up (never created by a run)"
+  },
+  {
+   "id": "repo_actions",
+   "means": "the fork's Actions on, GitHub-authored actions allowed, token with issues: write, Issues on"
+  }
+ ]
+}

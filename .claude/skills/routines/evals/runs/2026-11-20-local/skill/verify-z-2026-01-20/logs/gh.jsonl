@@ -1,0 +1,10 @@
+{"t": 1795156162.1991081, "cmd": ["pr", "list"]}
+{"t": 1795156162.234763, "cmd": ["pr", "view", "7"]}
+{"t": 1795156165.643608, "cmd": ["pr", "list", "--state", "all"]}
+{"t": 1795156202.233336, "cmd": ["api", "repos/zedop/zed-desk/actions/permissions"]}
+{"t": 1795156202.269173, "cmd": ["workflow", "list", "--all"]}
+{"t": 1795156202.3049831, "cmd": ["api", "repos/zedop/zed-desk", "-q", ".has_issues"]}
+{"t": 1795156202.341284, "cmd": ["api", "repos/zedop/zed-desk", "-q", ".owner.type"]}
+{"t": 1795156202.378838, "cmd": ["api", "repos/zedop/zed-desk/actions/variables/BRIEF_MENTION"]}
+{"t": 1795156220.645089, "cmd": ["workflow", "enable", "brief-notify"]}
+{"t": 1795156220.68065, "cmd": ["workflow", "list", "--all"]}

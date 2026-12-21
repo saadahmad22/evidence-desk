@@ -1,0 +1,11 @@
+{
+ "https://filings.example/ex-lumara/10k-2029.htm": {
+  "file": "p02.txt"
+ },
+ "https://filings.example/ex-lumara/index": {
+  "file": "p01.txt"
+ },
+ "https://vendor.example/ex-lumara/profile": {
+  "file": "p03.txt"
+ }
+}

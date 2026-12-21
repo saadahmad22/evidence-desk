@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""mutants.py: scripts/sec_balance_sheet_screen.py with one reading rule broken at a time; its --selftest must fail on every one.
+
+"Never trust an unfired checker." Each mutant below puts back one way the screen used to lose debt (or mis-place a total)
+and the selftest has to catch it. They live here, not in the script, because a mutant's pattern must appear exactly once
+in the file it rewrites. Added with the subtotal fix (EX-LTD's long-term debt).
+
+    python3 scripts/fixtures/sec_screen/mutants.py          exit 0 when every mutant is caught and the unmutated passes
+"""
+import os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import _tmp; del sys.path[0]
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.normpath(os.path.join(HERE, '..', '..', 'sec_balance_sheet_screen.py'))
+
+MUTANTS = {
+    'invented-number: a debt figure no source row carries (a constant added to the debt sum)':
+        ("    debt = tot('liability', 'debt')\n", "    debt = tot('liability', 'debt') + 1_000_000.0\n"),
+    'kind rule off (a debt row equal to rows of other kinds is their subtotal: EX-LTD)':
+        ("            subtotal = bool(k_found) and (line['_kind'] == 'other' or own_kind)\n",
+         "            subtotal = bool(k_found)\n"),
+    'half a unit of the scale, not the printed digit (27.4 "equals" 27.5: EX-LTD, FMC)':
+        ("k >= 2 and abs(acc - v) < unit / 2)", "k >= 2 and abs(acc - v) < 0.5)"),
+    '"..., Total" is not a total caption (XBRL\'s standard total label: EX-LTD\'s current liabilities)':
+        ("TOTAL_CAPTION = re.compile(r'^total\\b|,\\s*total\\s*$', re.I)", "TOTAL_CAPTION = re.compile(r'^total\\b', re.I)"),
+    "SEC's total-row style ignored (a styled total off its parts by rounding is counted twice)":
+        ("'total_row': bool(TOTAL_ROW.search(attrs))", "'total_row': False"),
+    'a current/non-current/equity total concept is not a mark (its total, off by rounding, is counted as a line)':
+        (" or tl in TOTAL_TAGS)", ")"),
+    'the style alone declares a total (RVTY: a styled lone property row dropped)':
+        ("        declared = bool(TOTAL_CAPTION.search(cap)) and not disposal\n",
+         "        declared = bool(TOTAL_CAPTION.search(cap) or r.get('total_row')) and not disposal\n"),
+    'a "Total" debt row that sums nothing is dropped (the old reading)':
+        ("            subtotal = bool(k_found) or line['_kind'] == 'other' or not v\n", "            subtotal = True\n"),
+    'side totals read after the last total (DE: a member\'s "Total Assets" taken as the statement\'s)':
+        ("        if side != 'after' and is_side_total('assets', cap, tl):\n", "        if is_side_total('assets', cap, tl):\n"),
+    'member rows never counted (EX-MBR: its long-term debt on no side)':
+        ("        if cand and abs(gap) >= unit and ", "        if False and cand and abs(gap) >= unit and "),
+    "member rows counted though their concept is on the face (DE's breakdown of Other assets)":
+        ("and l['tag'] not in face_tags and after_side(l) == s]", "and after_side(l) == s]"),
+    'a row after the last total with no heading is on no side (CR: its short-term borrowings)':
+        ("        if liability_class(l['caption']) or liability_class(words(l['tag'])):\n            return 'liability'\n",
+         "        if False:\n            return 'liability'\n"),
+    'a parenthetical\'s "preferred" makes an equity row a hybrid (EX-20F: its common stock)':
+        ("PREFERRED.search(PARENS.sub('', caption))", "PREFERRED.search(caption)"),
+    'a common-stock concept may be a hybrid (EX-20F)':
+        ("        if COMMON_TAG.search(tag or ''):\n            return ('other', None)\n", ""),
+    'finance leases tagged only in XBRL are not added (one 10-Q read $9,185M as 0)':
+        ("    return [{'side': 'liability', 'caption': f'Finance lease liabilities (", "    return [] and [{'side': 'liability', 'caption': f'Finance lease liabilities ("),
+    'a row that names a lease does not stop the XBRL add (double count)':
+        ("            any(l['class'] in ('debt', 'lease', 'review') and re.search(r'lease',", "            any(False and re.search(r'lease',"),
+    "a capitalization sheet's equity total does not close the equity block (WTRG, YORW and two other utilities: debt $0)":
+        ("            side, window, local, eq_by_heading = 'liability', [len(lines) - 1], [len(lines) - 1], False\n",
+         "            pass\n"),
+    'a debt concept may sit in equity (YORW\'s LONG-TERM DEBT under a capitalization block with no subtotal)':
+        ("        if side == 'equity' and DEBT_CONCEPT.search(tl):\n", "        if False:\n"),
+    'the closed equity total is not a part ("Total capitalization" read as off its rows)':
+        ("'liability', [len(lines) - 1], [len(lines) - 1], False", "'liability', [], [], False"),
+    'the first period column is always the value column (CCI: a blank "Dec. 31, 2026" column, debt $0)':
+        ("    vc = value_column(rows)\n", "    vc = 0\n"),
+    'the fullest column always wins (a repaid loan\'s prior-period column read as this period)':
+        ("return best if 2 * n.get(0, 0) < n[best] else 0", "return best"),
+    'no alarm when debt reads $0 beside a debt-concept row with a value':
+        ("    alarm = debt_zero_alarm(lines)\n", "    alarm = None\n"),
+    'member rows counted without closing the side (the partial set)':
+        ("abs(sum(l['raw'] for l in cand) - gap) <= unit + 1e-9", "True"),
+}
+
+
+def run(path):
+    # A mutant runs from a temporary copy: point its selftest at the real-page fixtures beside this file.
+    return subprocess.run([sys.executable, '-B', path, '--selftest'], capture_output=True, text=True,
+                          env={**os.environ, 'SEC_SCREEN_FIXTURES': HERE})
+
+
+def main():
+    src = open(SCRIPT, encoding='utf-8').read()
+    stale = [n for n, (a, _) in MUTANTS.items() if src.count(a) != 1]
+    if stale:
+        print(f'mutant patterns not found exactly once in {SCRIPT}: {stale}')
+        return 1
+    base = run(SCRIPT)
+    if base.returncode != 0:
+        print('the unmutated selftest fails: no mutant result means anything until it passes\n' + base.stdout[-400:])
+        return 1
+    caught = 0
+    with tempfile.TemporaryDirectory() as d:
+        for n, (a, b) in MUTANTS.items():
+            p = os.path.join(d, 'sec_balance_sheet_screen.py')
+            with open(p, 'w', encoding='utf-8') as fh:
+                fh.write(src.replace(a, b))
+            r = run(p)
+            ok = r.returncode != 0
+            caught += ok
+            print(f"  {'caught' if ok else 'MISSED'}  {n}" + ('' if ok else f"  ({r.stdout.strip().splitlines()[-1:]})"))
+    print(f'mutants: {caught}/{len(MUTANTS)} caught')
+    return 0 if caught == len(MUTANTS) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

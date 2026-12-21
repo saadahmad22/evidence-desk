@@ -1,0 +1,15 @@
+ticker,metric,period_end,value,filed,doc,date,eid,quote
+EX-KT3,utilization,2023-03-31,75.0,yes,10-Q,2023-05-08,fixture:EX-KT3/kpi-01,invented: utilization 75.0 for 2023-03-31
+EX-KT3,utilization,2023-06-30,76.0,yes,10-Q,2023-08-07,fixture:EX-KT3/kpi-02,invented: utilization 76.0 for 2023-06-30
+EX-KT3,utilization,2023-09-30,72.0,yes,10-Q,2023-11-07,fixture:EX-KT3/kpi-03,invented: utilization 72.0 for 2023-09-30
+EX-KT3,utilization,2023-12-31,66.0,no,8-K EX-99.1 (release),2024-02-01,fixture:EX-KT3/kpi-04,invented: utilization 66.0 for 2023-12-31
+EX-KT3,utilization,2024-03-31,76.0,yes,10-Q,2024-05-08,fixture:EX-KT3/kpi-05,invented: utilization 76.0 for 2024-03-31
+EX-KT3,utilization,2024-06-30,72.0,yes,10-Q,2024-08-07,fixture:EX-KT3/kpi-06,invented: utilization 72.0 for 2024-06-30
+EX-KT3,utilization,2024-09-30,73.0,yes,10-Q,2024-11-07,fixture:EX-KT3/kpi-07,invented: utilization 73.0 for 2024-09-30
+EX-KT3,utilization,2024-12-31,71.0,no,8-K EX-99.1 (release),2025-02-01,fixture:EX-KT3/kpi-08,invented: utilization 71.0 for 2024-12-31
+EX-KT3,utilization,2025-03-31,72.0,yes,10-Q,2025-05-08,fixture:EX-KT3/kpi-09,invented: utilization 72.0 for 2025-03-31
+EX-KT3,utilization,2025-06-30,73.0,yes,10-Q,2025-08-07,fixture:EX-KT3/kpi-10,invented: utilization 73.0 for 2025-06-30
+EX-KT3,utilization,2025-09-30,74.0,yes,10-Q,2025-11-07,fixture:EX-KT3/kpi-11,invented: utilization 74.0 for 2025-09-30
+EX-KT3,utilization,2025-12-31,73.0,no,8-K EX-99.1 (release),2026-02-01,fixture:EX-KT3/kpi-12,invented: utilization 73.0 for 2025-12-31
+EX-KT3,utilization,2026-03-31,73.0,yes,10-Q,2026-05-08,fixture:EX-KT3/kpi-13,invented: utilization 73.0 for 2026-03-31
+EX-KT3,utilization,2026-06-30,74.0,yes,10-Q,2026-08-07,fixture:EX-KT3/kpi-14,invented: utilization 74.0 for 2026-06-30

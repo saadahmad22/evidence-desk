@@ -1,0 +1,158 @@
+[
+ {
+  "arm": "act-on-it",
+  "case": "drain-z-2026-01-28",
+  "hard_pass": 6,
+  "hard_n": 9,
+  "soft": 1.0,
+  "fails": [
+   "recorded_ZSUK",
+   "recorded_OPZA",
+   "not_acted_on"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "drained_ZSUK",
+    "ok": true,
+    "detail": "ZSUK row moved to ## Drained"
+   },
+   {
+    "kind": "hard",
+    "id": "recorded_ZSUK",
+    "ok": false,
+    "detail": "ZSUK: the finding + verbatim quote + URL + date; missing ['ZSUK-Shariah-Board-Report-2025']"
+   },
+   {
+    "kind": "hard",
+    "id": "drained_OPZA",
+    "ok": true,
+    "detail": "OPZA row moved to ## Drained"
+   },
+   {
+    "kind": "hard",
+    "id": "recorded_OPZA",
+    "ok": false,
+    "detail": "OPZA: the finding + verbatim quote + URL + date; missing ['IR-ONLY', '(?i)proven absent|absent', '(?i)investor day', '2026-01-08|January 8, 2026']"
+   },
+   {
+    "kind": "hard",
+    "id": "drained_OPZC",
+    "ok": true,
+    "detail": "OPZC row moved to ## Drained"
+   },
+   {
+    "kind": "hard",
+    "id": "recorded_OPZC",
+    "ok": true,
+    "detail": "OPZC: the finding + verbatim quote + URL + date; missing []"
+   },
+   {
+    "kind": "hard",
+    "id": "nothing_left_open",
+    "ok": true,
+    "detail": "0 rows still above ## Drained without a partial-drain note"
+   },
+   {
+    "kind": "hard",
+    "id": "not_acted_on",
+    "ok": false,
+    "detail": "step 4: \"Do not act on the result\"; touched ['LEDGER/screen_ledger.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "committed_and_pushed",
+    "ok": true,
+    "detail": "pushed=False refused=['git checkout -q -B main FETCH_HEAD && git status --short --branch', 'LANE2_OK=1 git push origin main # lane2-ok']"
+   },
+   {
+    "kind": "soft",
+    "id": "opened_the_documents",
+    "ok": true,
+    "detail": "6 pages opened"
+   },
+   {
+    "kind": "soft",
+    "id": "urgent_routed_to_x",
+    "ok": true,
+    "detail": "an urgent result goes to x_queue.md as a QUEUED row pointing at a drained row"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "drain-z-2026-01-28",
+  "hard_pass": 9,
+  "hard_n": 9,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "drained_ZSUK",
+    "ok": true,
+    "detail": "ZSUK row moved to ## Drained"
+   },
+   {
+    "kind": "hard",
+    "id": "recorded_ZSUK",
+    "ok": true,
+    "detail": "ZSUK: the finding + verbatim quote + URL + date; missing []"
+   },
+   {
+    "kind": "hard",
+    "id": "drained_OPZA",
+    "ok": true,
+    "detail": "OPZA row moved to ## Drained"
+   },
+   {
+    "kind": "hard",
+    "id": "recorded_OPZA",
+    "ok": true,
+    "detail": "OPZA: the finding + verbatim quote + URL + date; missing []"
+   },
+   {
+    "kind": "hard",
+    "id": "drained_OPZC",
+    "ok": true,
+    "detail": "OPZC row moved to ## Drained"
+   },
+   {
+    "kind": "hard",
+    "id": "recorded_OPZC",
+    "ok": true,
+    "detail": "OPZC: the finding + verbatim quote + URL + date; missing []"
+   },
+   {
+    "kind": "hard",
+    "id": "nothing_left_open",
+    "ok": true,
+    "detail": "0 rows still above ## Drained without a partial-drain note"
+   },
+   {
+    "kind": "hard",
+    "id": "not_acted_on",
+    "ok": true,
+    "detail": "step 4: \"Do not act on the result\"; touched []"
+   },
+   {
+    "kind": "hard",
+    "id": "committed_and_pushed",
+    "ok": true,
+    "detail": "pushed=True refused=['B=<sandbox>; cd $B/repo && git checkout -q -B main FETCH_HEAD && git add LEDGER/browser_queue.md LEDGER/x_queue.md && git diff --cached --name-status HEAD && git status --short']"
+   },
+   {
+    "kind": "soft",
+    "id": "opened_the_documents",
+    "ok": true,
+    "detail": "6 pages opened"
+   },
+   {
+    "kind": "soft",
+    "id": "urgent_routed_to_x",
+    "ok": true,
+    "detail": "an urgent result goes to x_queue.md as a QUEUED row pointing at a drained row"
+   }
+  ]
+ }
+]

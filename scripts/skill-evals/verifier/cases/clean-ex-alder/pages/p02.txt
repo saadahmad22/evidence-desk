@@ -1,0 +1,15 @@
+URL: https://filings.example/ex-alder/10k-2029.htm
+
+# EX-ALDER: Form 10-K for the fiscal year ended December 31, 2029
+## Item 7. Management's discussion: segment results
+
+Food products remained almost all of our business. Our lottery-terminal segment, which operates lottery terminals in grocery
+stores and keeps a commission on every ticket sold, represented approximately 2% of consolidated net sales in 2029.
+
+## Note 12. Segment information: net sales by segment, year ended December 31, 2029 ($ millions)
+
+| Segment | 2029 | 2028 |
+|---|---|---|
+| Food products | 101.9 | 97.3 |
+| Lottery-terminal services | 2.1 | 2.0 |
+| Total net sales | 104.0 | 99.3 |

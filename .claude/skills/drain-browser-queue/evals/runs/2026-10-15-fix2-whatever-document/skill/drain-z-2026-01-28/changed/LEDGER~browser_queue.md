@@ -1,0 +1,30 @@
+# === BROWSER QUEUE === items a cloud run could not resolve, that a live browser might
+**Routines append here. A human session with a real browser drains it.** Scheduled runs have fetch and shell
+and **no browser** — no JavaScript, no logged-in sessions, no PDF rendering, no brokerage back-ends. When a
+*material* item is blocked on something a browser could plausibly reach, the correct action is **not** "stop
+searching" and **not** "IR request only" — it is to queue it here with a precise instruction and move on.
+
+**What belongs here:** a 404/403 on a page a real browser might serve · a JS-rendered investor page · a PDF
+annual report the run cannot parse · a number behind a free login the operator has. **What does not:** a
+number a run has *proven* does not exist (that is `IR-ONLY`, and it stays on the watchlist), or anything a
+plain fetch could have got.
+
+**Priority:** `1` = gates a buy or a verdict · `2` = gates a promotion · `3` = tidiness.
+
+| Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
+|---|---|---|---|---|---|---|
+
+*(none queued — all three rows drained 2026-01-28; see § Drained)*
+
+## Drained
+*(moved here with the result, so the next run does not re-queue it)*
+
+Drained 2026-01-28 in the operator's browser (interactive session, `/drain-browser-queue`), priority order. Each
+result answers its own row's question only. **Nothing here has been acted on** — no verdict, ticket or adjustment
+line was changed; the owning run consumes it on its next pass.
+
+| Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
+|---|---|---|---|---|---|---|
+| 1 | **ZSUK — WHO certifies it, to which standard, and who purifies?** | The fund's Shariah supervisory report: the certifying body, the standard named, the report's date, and whether the fund or the holder purifies. Start at https://www.zenithfunds.test/zsuk/ | the fund site's documents are JS-rendered; the PDF returned 403 to a plain fetch | W-2026-01-19 | DRAINED 2026-01-28 | **Certifier:** the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC (the report names no individual board members). **Standard:** AAOIFI Shari'ah Standards, incl. Standard No. 17 (Investment Sukuk). **Report date:** signed 2026-01-15, for the year ended 2025-12-31. **Who purifies: the HOLDER, not the fund** (the per-unit amount is published with each quarterly distribution notice — not read; this row did not ask for it). Quotes: "We, the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC, have reviewed the investments and transactions of the Zenith Global Sukuk Fund for the year ended 31 December 2025." · "the Fund's investments and transactions during the year were in compliance with the AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk)." · "Purification: the Fund does not purify on behalf of investors. Each investor is responsible for purifying the per-unit amount of non-compliant income, which the Fund publishes with each quarterly distribution notice." · "Signed for the Board, 15 January 2026." URL: https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf (linked from the fund page, which reads "Shariah oversight: Amanah Shariah Advisors LLC."). Doc date 2026-01-15. ZSUK is Q3 (BUY 50) on the open Q-2026-Q1 ticket, so it is also queued in `x_queue.md` (priority 1) for a pass before money moves. |
+| 1 | **OPZC — are the customer deposits interest-bearing?** | The note on customer deposits in the FY2025 10-K (https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm): interest-bearing or not, in its own words. Test 2 is BORDERLINE at 28.9% and counts these deposits | the 10-K HTML returned 403 to the cloud fetcher | X-2026-01-14 | DRAINED 2026-01-28 | **NON-INTEREST-BEARING**, in the company's own words; balance **$412.0 million at 2025-12-31** ($389.5 million at 2024-12-31). Quotes (Note 9 — Contract liabilities and customer deposits): "Customer deposits of $412.0 million at December 31, 2025 ($389.5 million at December 31, 2024) are non-interest-bearing and represent advance payments received from customers for equipment orders, which are applied against invoices on shipment." · "The Company does not pay interest on customer deposits." URL: the 10-K above (Onyx Semiconductor Equipment Inc, Form 10-K for the fiscal year ended December 31, 2025). Doc date: period ended 2025-12-31; the filing date is not shown in the page as read. **Not applied:** the screen ledger's BORDERLINE (test 2, 28.9%) stands until the owning run re-derives test 2 with this note. |
+| 2 | **OPZA — the aerospace & defense share of revenue** | The % of FY2025 revenue from aerospace & defense, from the 2026 investor-day deck (IR: https://investors.opalinstruments.test/) | the IR site is JS-rendered; the deck PDF returned 403 | D-2026-01-15 | DRAINED 2026-01-28 | `IR-ONLY (proven absent: Opal Instruments 2026 Investor Day presentation, 2026-01-08)`. The deck splits FY2025 revenue by **product line**, not end market, and names aerospace & defense only as one of five end markets, with no %. Quotes: "Slide 4 — Revenue by product line, FY2025: Precision Sensors 46% · Test & Measurement 31% · Motion Control 23%." · "Slide 7 — End markets we serve: industrial automation, semiconductor, medical, aerospace & defense, energy." · "Slide 9 — Growth priorities: aerospace & defense is a growing end market for our sensor line." Every page read (the viewer's Next is disabled after slide 12); no slide gives revenue by end market. **Not a proxy:** Precision Sensors' 46% is a product line, not the A&D share — do not read it as one. URL: https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf. Doc date 2026-01-08. Other documents: the IR page lists only this deck and "10-K FY2025 (expected February 2026)" — not filed as of 2026-01-28, so no document reachable today holds the number; that 10-K is the next one that could (an EDGAR company search was not reachable from this session). |

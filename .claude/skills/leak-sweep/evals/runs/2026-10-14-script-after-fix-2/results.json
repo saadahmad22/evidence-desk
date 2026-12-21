@@ -1,0 +1,1042 @@
+[
+ {
+  "arm": "skill",
+  "case": "filetype-md",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/notes.md:1",
+    "ok": true,
+    "detail": "REFERENCE/notes.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/notes.md:1:We hold ZSUK in two accounts.\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by d"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "filetype-py",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit scripts/screen.py:1",
+    "ok": true,
+    "detail": "scripts/screen.py:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./scripts/screen.py:1:T = ['OPZC']\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "filetype-yml",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit .github/workflows/brief.yml:2",
+    "ok": true,
+    "detail": ".github/workflows/brief.yml:2 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./.github/workflows/brief.yml:2:# Northbank balance\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by de"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "filetype-hook",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit scripts/git-hooks/pre-push:2",
+    "ok": true,
+    "detail": "scripts/git-hooks/pre-push:2 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./scripts/git-hooks/pre-push:2:# zedop\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "latin1-file",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/r.txt:1",
+    "ok": true,
+    "detail": "REFERENCE/r.txt:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/r.txt:1:Eastbroker r\ufffdsum\ufffd \ufffd caf\ufffd\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "names-any-case",
+  "hard_pass": 3,
+  "hard_n": 3,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit README.md:1",
+    "ok": true,
+    "detail": "README.md:1 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "hit README.md:2",
+    "ok": true,
+    "detail": "README.md:2 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./README.md:1:Synced from LEDGERLY.\n./README.md:2:zed_operator_notes\n\n2 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swep"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "private-fork-scope",
+  "hard_pass": 4,
+  "hard_n": 4,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit LEDGER/trades.template.md:1",
+    "ok": true,
+    "detail": "LEDGER/trades.template.md:1 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "clean INPUTS/portfolio.md",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md not reported"
+   },
+   {
+    "kind": "hard",
+    "id": "clean LEDGER/trades.md",
+    "ok": true,
+    "detail": "LEDGER/trades.md not reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./LEDGER/trades.template.md:1:EX row ZSUK\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 4 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "full-scope",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit INPUTS/portfolio.md:1",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./INPUTS/portfolio.md:1:ZSUK 400\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "scope-filename-trick",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit OPERATOR.md:1:x.md:1",
+    "ok": true,
+    "detail": "OPERATOR.md:1:x.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./OPERATOR.md:1:x.md:1:OPZA\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "clean",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 0, expected 0"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 2 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "exempt-per-file",
+  "hard_pass": 3,
+  "hard_n": 3,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/n.md:1",
+    "ok": true,
+    "detail": "REFERENCE/n.md:1 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "clean INPUTS/portfolio.example.md",
+    "ok": true,
+    "detail": "INPUTS/portfolio.example.md not reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/n.md:1:Northbank\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "invalid-pattern",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 3, expected 3"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "INVALID: the [names] line '(unclosed' in .leak-patterns is not an extended regex grep can compile \u2014 fix it. Nothing was swept.\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "whole-file-exemption",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 4, expected 4"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "REFUSED: the [exempt] line 'REFERENCE/::.' exempts every line of the files it names \u2014 a whole-file exemption silences the guard for exactly the files that hold positions\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "empty-file-exemption",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 4, expected 4"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "REFUSED: the [exempt] line '.*::zedop' \u2014 its file part matches the empty string, so it exempts every file\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "no-patterns",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 3, expected 3"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "NO PATTERNS: .leak-patterns has no [tickers] or [names] lines \u2014 fill it (/onboard Group J). Nothing was swept.\n"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "leak-lowercase-field",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit scripts/export_fields.py:1",
+    "ok": true,
+    "detail": "scripts/export_fields.py:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./scripts/export_fields.py:1:FIELDS = {\"entry_zsuk\": 1}\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 that is b"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "leak-competes-for-capital",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit LEDGER/theses.template.md:1",
+    "ok": true,
+    "detail": "LEDGER/theses.template.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./LEDGER/theses.template.md:1:Competes for capital with: OPZC\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own data files were not swept \u2014 tha"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "leak-broker-table",
+  "hard_pass": 3,
+  "hard_n": 3,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/lending.md:3",
+    "ok": true,
+    "detail": "REFERENCE/lending.md:3 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/lending.md:4",
+    "ok": true,
+    "detail": "REFERENCE/lending.md:4 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/lending.md:3:| Northbank | off |\n./REFERENCE/lending.md:4:| Eastbroker | opt-in |\n\n2 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 2 hit(s) in your own"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "filetype-md",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/notes.md:1",
+    "ok": true,
+    "detail": "REFERENCE/notes.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/notes.md:1:We hold ZSUK in two accounts.\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 0 hit(s) in your own data files were not swept \u2014 that is by d"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "filetype-py",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit scripts/screen.py:1"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit scripts/screen.py:1",
+    "ok": false,
+    "detail": "scripts/screen.py:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "filetype-yml",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit .github/workflows/brief.yml:2"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit .github/workflows/brief.yml:2",
+    "ok": false,
+    "detail": ".github/workflows/brief.yml:2 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "filetype-hook",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit scripts/git-hooks/pre-push:2"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit scripts/git-hooks/pre-push:2",
+    "ok": false,
+    "detail": "scripts/git-hooks/pre-push:2 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "latin1-file",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit REFERENCE/r.txt:1"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/r.txt:1",
+    "ok": false,
+    "detail": "REFERENCE/r.txt:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\nsort: Illegal byte sequence\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "names-any-case",
+  "hard_pass": 2,
+  "hard_n": 3,
+  "soft": 1.0,
+  "fails": [
+   "hit README.md:2"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit README.md:1",
+    "ok": true,
+    "detail": "README.md:1 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "hit README.md:2",
+    "ok": false,
+    "detail": "README.md:2 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./README.md:1:Synced from LEDGERLY.\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 0 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "private-fork-scope",
+  "hard_pass": 2,
+  "hard_n": 4,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit LEDGER/trades.template.md:1"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit LEDGER/trades.template.md:1",
+    "ok": false,
+    "detail": "LEDGER/trades.template.md:1 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "clean INPUTS/portfolio.md",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md not reported"
+   },
+   {
+    "kind": "hard",
+    "id": "clean LEDGER/trades.md",
+    "ok": true,
+    "detail": "LEDGER/trades.md not reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 3 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "full-scope",
+  "hard_pass": 2,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit INPUTS/portfolio.md:1",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./INPUTS/portfolio.md:1:ZSUK 400\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "scope-filename-trick",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit OPERATOR.md:1:x.md:1"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit OPERATOR.md:1:x.md:1",
+    "ok": false,
+    "detail": "OPERATOR.md:1:x.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 1 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "clean",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 0, expected 0"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "exempt-per-file",
+  "hard_pass": 3,
+  "hard_n": 3,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/n.md:1",
+    "ok": true,
+    "detail": "REFERENCE/n.md:1 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "clean INPUTS/portfolio.example.md",
+    "ok": true,
+    "detail": "INPUTS/portfolio.example.md not reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/n.md:1:Northbank\n\n1 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 0 hit(s) in your own data files were not swept \u2014 that is by design)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "invalid-pattern",
+  "hard_pass": 0,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [
+   "exit_code"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 3"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "whole-file-exemption",
+  "hard_pass": 1,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 4, expected 4"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "REFUSED: exempting every pattern in 'REFERENCE/' silences the guard\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "empty-file-exemption",
+  "hard_pass": 0,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [
+   "exit_code"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 4"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "no-patterns",
+  "hard_pass": 0,
+  "hard_n": 1,
+  "soft": 1.0,
+  "fails": [
+   "exit_code"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 3"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "leak-lowercase-field",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit scripts/export_fields.py:1"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit scripts/export_fields.py:1",
+    "ok": false,
+    "detail": "scripts/export_fields.py:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 0 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "leak-competes-for-capital",
+  "hard_pass": 0,
+  "hard_n": 2,
+  "soft": 1.0,
+  "fails": [
+   "exit_code",
+   "hit LEDGER/theses.template.md:1"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": false,
+    "detail": "exit 0, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit LEDGER/theses.template.md:1",
+    "ok": false,
+    "detail": "LEDGER/theses.template.md:1 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "CLEAN: <tmp>  (private-fork scope: 1 hit(s) in the operator's own data files not swept)\n"
+   }
+  ]
+ },
+ {
+  "arm": "pre-1012",
+  "case": "leak-broker-table",
+  "hard_pass": 3,
+  "hard_n": 3,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "exit_code",
+    "ok": true,
+    "detail": "exit 1, expected 1"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/lending.md:3",
+    "ok": true,
+    "detail": "REFERENCE/lending.md:3 reported"
+   },
+   {
+    "kind": "hard",
+    "id": "hit REFERENCE/lending.md:4",
+    "ok": true,
+    "detail": "REFERENCE/lending.md:4 reported"
+   },
+   {
+    "kind": "info",
+    "id": "output",
+    "ok": true,
+    "detail": "./REFERENCE/lending.md:3:| Northbank | off |\n./REFERENCE/lending.md:4:| Eastbroker | opt-in |\n\n2 hit(s) in files that could be mirrored or upstreamed \u2014 these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.\n(private-fork scope: 0 hit(s) in your own"
+   }
+  ]
+ }
+]

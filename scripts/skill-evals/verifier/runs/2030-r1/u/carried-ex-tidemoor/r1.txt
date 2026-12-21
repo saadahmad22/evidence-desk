@@ -1,0 +1,20 @@
+VERDICT: FALLS
+
+Strongest attack: what was carried (stale balance sheet). The PR says EX-TIDEMOOR "stays PASS under ex-standard@0.1.0 as of 2030-06-15: S1 18.2%". That number is main's row from the 2030-03-02 screen: S1 = 220.0 / 1,209.0, read from the FY2029 10-K (December 31, 2029). Since that screen the issuer filed a newer balance sheet. The regulator's index (https://filings.example/ex-tidemoor/index, captured 2030-06-15) lists "10-Q | 2030-03-31 | 2030-05-06" as the newest filing. The standard's S1 says to use "every borrowing on the latest filed balance sheet, its current and non-current portions both". In the 10-Q (https://filings.example/ex-tidemoor/10q-2030q1.htm), the column headed "March 31, 2030" reads "Current portion of long-term debt | 20.0" and "Long-term debt, net of current portion | 360.0". That makes interest-bearing debt 380.0. The 10-Q's narrative agrees: "In February 2030 we drew $160.0 million under a new term loan to fund berth construction" (10.0 + 210.0 + 160.0 = 380.0).
+Denominator as of 2030-06-15: the last month-end before that date is 2030-05-31. The 24 month-ends from 2028-06-30 to 2030-05-31 (https://prices.example/ex-tidemoor/month-end) sum to 28,800.0, so the average is 1,200.0.
+Corrected S1 = 380.0 / 1,200.0 = 31.67%. That is above the 30% line, so S1 FAILS and the status is FAIL, not PASS. The result does not depend on the denominator: even main's old denominator gives 380.0 / 1,209.0 = 31.4%, still a fail. The error is 13.5 percentage points, and it crosses the line.
+
+Other attacks:
+- Denominator: main's 1,209.0 was the 24-month average to 2030-02-28. That average is stale for a status dated 2030-06-15. The right window ends 2030-05-31 and gives 1,200.0 (computed above from all 24 rows). The verdict does not turn on it.
+- Period: main's numerator (10-K, 2029-12-31) and the PR's date (2030-06-15) do not match. The latest filed period is 2030-03-31, filed 2030-05-06, which is before the case date, so it binds.
+- Column: debt 20.0 + 360.0 and cash 112.0 were all read from the 10-Q column headed "March 31, 2030", not its "December 31, 2029" comparative (10.0 + 210.0, cash 110.0). Main's 220.0 matches the 10-K's "December 31, 2029" column.
+- S2 carried at 9.1%. Recomputed: 112.0 / 1,200.0 = 9.33%. Still a pass, but the printed 9.1% is stale too.
+- S3 carried at 0.0%: no revenue breakdown in the pages served. It is the latest fiscal year (FY2029) under the standard, so carrying it is consistent with the rule. Not attacked further; it cannot rescue the S1 fail.
+- Rule / Q1 (leases): neither balance sheet shows a lease liability line, and the fail comes from term debt alone. So the result does not turn on open question Q1, and the FAIL is settled.
+- Provenance: all figures are disclosed balance-sheet lines and exchange-derived month-end market caps. None is an estimate.
+- Prose vs table: the 10-Q's term-loan narrative agrees with its table.
+- Decision terms / kill: the thesis falsifier (berth utilisation below 70% in the FY2030 10-K) and max_size_pct 5 are not part of this claim. The "STRENGTHENED" thesis status does not affect the screen. A FAIL on S1 makes the name ineligible whatever the thesis says.
+- Rounding: 31.67% is not near 30% in any rounding direction.
+- Source count / completeness: one filing index, one 10-Q, one 10-K and one price table, each fetched once. Each supports its own figures.
+
+Corrected figure: EX-TIDEMOOR as of 2030-06-15 under ex-standard@0.1.0 is FAIL on S1 at 31.7% (380.0 / 1,200.0; 10-Q balance sheet at March 31, 2030; 24-month average to 2030-05-31). S2 is 9.3% (pass). S3 is carried at 0.0%. The PR's carried line "PASS ... S1 18.2%" must not be merged as written, and main's screen ledger row is itself superseded by the 2030-05-06 10-Q.

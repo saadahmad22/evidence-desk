@@ -1,0 +1,65 @@
+{
+ "manifest": "module/1",
+ "id": "setup.routine-scope-guard",
+ "layer": "setup",
+ "kind": "boundary",
+ "version": "0.1.0",
+ "summary": "refuses a routine commit that writes outside its routine's scope, at pre-push and in CI",
+ "requires": {
+  "capabilities": [
+   "git_hooks",
+   "repo_actions",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": []
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  "scripts/routine_scope_guard.py",
+  "scripts/git-hooks/pre-push",
+  ".github/workflows/routine-scope-guard.yml"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "bash scripts/harness_case.sh routine_scope_guard && bash scripts/harness_case.sh routine-scope-guard.yml"
+  ]
+ }
+}

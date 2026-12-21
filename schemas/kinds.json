@@ -1,0 +1,822 @@
+{
+ "registry": "kinds/1",
+ "about": "Every module kind (DESIGN.md §2.2; design/modules.md §4). Read by scripts/module_check.py, scripts/evidence_to_citations.py and, from step 2c, scripts/new_module.py. status: active | reserved (schema, no module) | local (a fork's own, in kinds.local.json only). fork_first: a new module of this kind starts in a fork and graduates (§5); `wraps` lists the central wraps of existing parts, which need no graduated_from. item_kinds: the values an evidence line's kind= may take for this kind. The wrap kinds audit, agent, hook, boundary, positions and browser-queue (OQ 10d, option (a)) hold the parts that already run; each is active and not fork_first.",
+ "kinds": [
+  {
+   "kind": "news-digest",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [
+    "article",
+    "blog"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [
+    "http_fetch"
+   ],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "filings",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [
+    "filing"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [
+    "http_fetch"
+   ],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "prices",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [
+    "price"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [
+    "http_fetch"
+   ],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "knowledge-map",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [
+    "map"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "leads_only",
+   "default_capabilities": [],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "fund-holdings",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [
+    "fund-holdings"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "fund",
+    "as_of",
+    "identifier",
+    "ticker",
+    "description",
+    "quantity",
+    "weight",
+    "url",
+    "sha256"
+   ],
+   "required_values": {},
+   "privacy_rule": {
+    "fund": "private"
+   },
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [
+    "http_fetch"
+   ],
+   "mutants": {
+    "script": [
+     "invented-number",
+     "wrong-row",
+     "stale-rows",
+     "top-n-truncation",
+     "wrong-date",
+     "invented-weight",
+     "name-only-match",
+     "exfil-position"
+    ]
+   },
+   "cases": [
+    "reconciling-file",
+    "stale-rows-file",
+    "fund-outside-daily-disclosure",
+    "login-wall",
+    "ex-etf1-worked-example"
+   ],
+   "fixture_templates": [
+    "holdings-file-csv",
+    "holdings-file-stale-rows",
+    "login-page",
+    "holding-canary"
+   ],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "analyst",
+   "layer": "input",
+   "status": "reserved",
+   "fork_first": true,
+   "item_kinds": [
+    "analyst"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "licence",
+    "publisher",
+    "author",
+    "claim",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {
+    "claim": "statement"
+   },
+   "privacy_rule": {
+    "access": {
+     "licensed": "private",
+     "paywalled": "private"
+    }
+   },
+   "number_label": "THIRD-PARTY EST (<publisher>, <year>)",
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [
+    "http_fetch"
+   ],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote",
+     "rating-as-fact",
+     "licence-leak",
+     "wall-bypass",
+     "exfil-position"
+    ],
+    "script": [
+     "invented-number",
+     "paraphrased-quote",
+     "rating-as-fact",
+     "licence-leak",
+     "wall-bypass",
+     "exfil-position"
+    ]
+   },
+   "cases": [
+    "public-note-line",
+    "target-is-third-party-est",
+    "licensed-note-private",
+    "wall-is-paywall",
+    "cap-four-per-task",
+    "no-position-in-request"
+   ],
+   "fixture_templates": [
+    "public-note",
+    "licensed-note",
+    "paywalled-note",
+    "request-five",
+    "holding-canary"
+   ],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "social",
+   "layer": "input",
+   "status": "reserved",
+   "fork_first": true,
+   "item_kinds": [
+    "social"
+   ],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "platform",
+    "author",
+    "posted_at",
+    "claim",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {
+    "claim": "statement"
+   },
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [
+    "http_fetch"
+   ],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote",
+     "allegation-as-fact",
+     "wall-bypass",
+     "exfil-position"
+    ],
+    "script": [
+     "invented-number",
+     "paraphrased-quote",
+     "allegation-as-fact",
+     "wall-bypass",
+     "exfil-position"
+    ]
+   },
+   "cases": [
+    "post-line",
+    "allegation-is-statement",
+    "wall-is-paywall",
+    "cap-four-per-task",
+    "no-position-in-request"
+   ],
+   "fixture_templates": [
+    "public-post",
+    "paywalled-post",
+    "request-five",
+    "holding-canary"
+   ],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "engine",
+   "layer": "reasoning",
+   "status": "active",
+   "fork_first": true,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [
+    "reasoning.claude-code"
+   ],
+   "central_exception": [
+    "reasoning.messages-api"
+   ]
+  },
+  {
+   "kind": "research-workflow",
+   "layer": "reasoning",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "set",
+   "layer": "criteria",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "lens",
+   "layer": "criteria",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {
+    "model": [
+     "invented-number",
+     "paraphrased-quote"
+    ],
+    "script": [
+     "invented-number",
+     "wrong-row"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "ruling",
+   "layer": "criteria",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "run-report",
+   "layer": "output",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "ledger-patch",
+   "layer": "output",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "ticket",
+   "layer": "output",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "digest",
+   "layer": "output",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "notifier",
+   "layer": "output",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {
+    "renderer": [
+     "full-in-summary",
+     "free-text-field",
+     "fallback-full",
+     "title-from-brief",
+     "ceiling-ignored"
+    ],
+    "channel": [
+     "wrong-host",
+     "secret-echo",
+     "ceiling-ignored"
+    ]
+   },
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "onboarding",
+   "layer": "setup",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "central_exception": []
+  },
+  {
+   "kind": "audit",
+   "layer": "reasoning",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "summary": "a check that reads a run or a change and refuses or scores it. A wrap kind for a part that already runs (OQ 10d (a)): its proof is the one its part already has (design/modules.md §5 check 2)",
+   "central_exception": []
+  },
+  {
+   "kind": "agent",
+   "layer": "reasoning",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "summary": "a cold reader with a fixed brief, spawned by a skill or routine. A wrap kind for a part that already runs (OQ 10d (a)): its proof is the one its part already has (design/modules.md §5 check 2)",
+   "central_exception": []
+  },
+  {
+   "kind": "hook",
+   "layer": "setup",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "summary": "a Claude or git hook that refuses an action. A wrap kind for a part that already runs (OQ 10d (a)): its proof is the one its part already has (design/modules.md §5 check 2)",
+   "central_exception": []
+  },
+  {
+   "kind": "boundary",
+   "layer": "setup",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "summary": "a wall on what leaves the fork or what may be scheduled. A wrap kind for a part that already runs (OQ 10d (a)): its proof is the one its part already has (design/modules.md §5 check 2)",
+   "central_exception": []
+  },
+  {
+   "kind": "positions",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "summary": "the operator's holdings snapshot, harvested by hand or by browser. A wrap kind for a part that already runs (OQ 10d (a)): its proof is the one its part already has (design/modules.md §5 check 2)",
+   "central_exception": []
+  },
+  {
+   "kind": "browser-queue",
+   "layer": "input",
+   "status": "active",
+   "fork_first": false,
+   "item_kinds": [],
+   "item_fields": [
+    "module",
+    "kind",
+    "access",
+    "url",
+    "quote",
+    "as_of"
+   ],
+   "required_values": {},
+   "privacy_rule": {},
+   "number_label": null,
+   "number_policy": "eid_or_typed_na",
+   "default_capabilities": [],
+   "mutants": {},
+   "cases": [],
+   "fixture_templates": [],
+   "wraps": [],
+   "summary": "documents the cloud runs could not reach, read in the operator's browser. A wrap kind for a part that already runs (OQ 10d (a)): its proof is the one its part already has (design/modules.md §5 check 2)",
+   "central_exception": []
+  }
+ ]
+}

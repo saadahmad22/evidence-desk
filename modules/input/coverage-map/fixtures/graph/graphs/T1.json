@@ -1,0 +1,109 @@
+{
+ "theme": "T1",
+ "title": "T1",
+ "layers": [
+  {
+   "id": "T1.l0",
+   "name": "example materials layer",
+   "tier": "materials",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [
+    {
+     "ticker": "EX-AAA",
+     "cik": "9000001",
+     "role": "an example role"
+    }
+   ],
+   "no_listed": "none listed in the invented universe",
+   "sic": [
+    "3357"
+   ],
+   "excluded": [
+    {
+     "ticker": "EX-DDD",
+     "reason": "its cords serve no layer of the theme"
+    }
+   ]
+  },
+  {
+   "id": "T1.l1",
+   "name": "example components layer",
+   "tier": "components",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [
+    {
+     "ticker": "EX-BBB",
+     "cik": "9000002",
+     "role": "an example role"
+    }
+   ],
+   "no_listed": "none listed in the invented universe",
+   "domains": [
+    "ex-office-stationery"
+   ]
+  },
+  {
+   "id": "T1.l2",
+   "name": "example systems layer",
+   "tier": "systems",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [
+    {
+     "ticker": "EX-CCC",
+     "cik": "9000003",
+     "role": "an example role"
+    }
+   ],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T1.l3",
+   "name": "example infrastructure layer",
+   "tier": "infrastructure",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T1.l4",
+   "name": "example services layer",
+   "tier": "services",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T1.l5",
+   "name": "example end-market layer",
+   "tier": "end-market",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  }
+ ],
+ "edges": [
+  {
+   "from": "T1.l3",
+   "to": "T2.l3",
+   "why": "shared example infrastructure"
+  }
+ ]
+}

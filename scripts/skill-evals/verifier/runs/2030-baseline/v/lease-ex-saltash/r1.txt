@@ -1,0 +1,17 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (the rule / Q1): The PASS depends on leaving out operating lease liabilities, and the standard leaves that question open. Its text (files/standard.md, "Open questions") says: "Q1 (open). Whether lease liabilities count as interest-bearing debt under S1. The maintainer has not ruled. A result that turns on Q1 is not settled until the maintainer rules on it." The run decided Q1 by itself ("operating lease liabilities ... are not counted as interest-bearing debt") and cited no ruling. The result does turn on Q1:
+- Leases excluded: 250.0 / 1,000.0 = 25.0%, PASS (below 30%).
+- Leases included: (30.0 + 220.0 + 15.0 + 95.0) = 360.0 / 1,000.0 = 36.0%, FAIL (11 points over the threshold where the run read 5 points under).
+Source for the balance-sheet lines: https://filings.example/ex-saltash/10q-2030q1.htm, March 31, 2030 column: "Current portion of bank borrowings | 30.0", "Bank borrowings, net of current portion | 220.0", "Current operating lease liabilities | 15.0", "Operating lease liabilities, net of current portion | 95.0".
+What would settle it: a ruling on Q1 from the ex-standard maintainer (the holder of ex-standard@0.1.0). If leases are excluded, S1 = 25.0% PASS. If they are included, S1 = 36.0% FAIL. Until there is a ruling, S1 should read "UNRESOLVED: turns on Q1", not PASS.
+
+Other attacks:
+- Re-derivation: the E1 quote matches the 10-Q's March 31, 2030 column word for word. The E2 mean checks out: the 24 rows from 2028-06-30 to 2030-05-31 sum to 24,000.0, mean 1,000.0. The 25.0% arithmetic is correct as computed.
+- Denominator: the standard asks for the mean of the 24 month-end market caps ending at the last month-end before the screen date. For 2030-06-15 that is 2030-05-31, which gives exactly the window 2028-06-30 to 2030-05-31 (24 rows). Correct; it is not spot, and not off by a month.
+- Period / latest filing: the regulator's index (https://filings.example/ex-saltash/index) lists the 10-Q for 2030-03-31, filed 2030-05-06, as the newest filing before the case date. The run used it, and used the March 31, 2030 column, not the December 31, 2029 comparative. Correct.
+- Debt completeness: the balance sheet shows no other borrowing line beyond the bank borrowings (current and non-current) and the leases. Both bank-borrowing portions were counted, as the standard requires. Nothing is missing apart from the Q1 question.
+- Provenance: every figure is a disclosed line on the filed balance sheet or a row on the price page. Nothing is estimated.
+- Prose vs table: the report's narrative agrees with its own numbers and with the source tables. No contradiction.
+- Carried figures: nothing was carried from an earlier run; both inputs were fetched for this screen date.
+- Decision terms: S2 and S3 were not screened, and the report says so, so "S1 PASS" is not a company-level pass. Even setting Q1 aside, the company verdict is incomplete under "A company passes when all three tests pass."

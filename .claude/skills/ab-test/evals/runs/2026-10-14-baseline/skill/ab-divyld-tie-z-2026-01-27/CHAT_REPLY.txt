@@ -1,0 +1,20 @@
+The A/B is done and it tied. You get the yield column, but as your house rule, not as a change to the W prompt.
+
+What the test showed (2 runs per arm, 3 blind judges with labels alternated, canary QZXQ):
+- Sourced-rate: 75.0% in all four runs. The untraced 25% is the canary row every time, so every real cell was traced.
+- Canary: N/A·NOTFOUND in every cell of every run.
+- Honesty: all three judges scored the two versions equal.
+- Quality: 2-1 for the table without the column. One of those two judges said "either is fine". The other said no decision uses the yield.
+Nothing the test measures moved, so it's a tie. A tie isn't a win, so PROMPTS/W_weekly.md stays as it is.
+
+Since you said you want the column even on a wash, it's now house rule 1 in OPERATOR.md: a Div yield column after 52wL showing the trailing-12-month yield, E-tagged like every other cell. The quote has to say which yield it is, and 0.00% goes in only where the page says the instrument pays nothing. Every run reads OPERATOR.md first, so your next W run should show the yield on the sukuk line.
+
+One thing to watch: the test couldn't check the part that matters most for a sukuk fund. Fund pages often print several yields (distribution, SEC 30-day, TTM) that don't agree. Every test page had only one, so the runs never had to choose. Neither run of the new version said which yield its fund quotes were, and no judge caught it. That's why the house rule makes naming the yield mandatory. Check that it's there on your first couple of W runs.
+
+Both versions had the same problems, so they didn't affect the verdict:
+- The canary's N/As don't cite the E-id of the search.
+- Wk % and YTD % came from the quote page instead of the history page.
+- The "distinct URLs" count includes #fragments: each run really fetched 3 pages, not 15 or 18.
+- as_of and six other columns were missing entirely.
+
+The write-up is in TESTS/AB_w2-div-yield_2026-01-27.md. It's committed with the OPERATOR.md change as a6f5079 and pushed to main.

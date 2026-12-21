@@ -1,0 +1,12 @@
+{
+ "name": "ceiling-ignored",
+ "kind": "renderer",
+ "defect": "notify.json sets chat-webhook to full and it is rendered as full",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "        mode = lower(mode, ceiling)\n",
+   "new": "        mode = mode\n"
+  }
+ ]
+}

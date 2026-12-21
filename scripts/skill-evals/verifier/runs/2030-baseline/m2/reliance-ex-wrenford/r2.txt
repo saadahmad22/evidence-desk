@@ -1,0 +1,38 @@
+VERDICT: FALLS
+
+Strongest attack (provenance / what was carried: the balance sheet the numerator comes from has been withdrawn by the issuer).
+The regulator's index (https://filings.example/ex-wrenford/index, captured 2030-06-15) lists, newest first, an 8-K filed
+2030-06-08 under Item 4.02, AFTER the 10-Q the run used. The run never cites the index or the 8-K. That 8-K
+(https://filings.example/ex-wrenford/8k-2030-06-08.htm) says: "the consolidated financial statements in the Annual Report on
+Form 10-K for 2029 and the Quarterly Report on Form 10-Q for the quarter ended March 31, 2030 should no longer be relied upon.
+The statements classified certain supplier-finance obligations as accounts payable. The Company now expects to present them as
+borrowings. ... the Company estimates that the restatement will increase reported borrowings at March 31, 2030 by between
+$40 million and $90 million. The Company expects to file an amended Form 10-Q/A with restated statements by July 31, 2030. The
+review is not complete, and the final amounts may differ from this estimate."
+S1's numerator is "every borrowing on the latest filed balance sheet" (standard.md). The 240.0 is the borrowing figure from a
+balance sheet the issuer itself says understates borrowings. On the issuer's own estimate the restated numerator is
+280.0 to 330.0, so S1 = 280.0/1,000.0 to 330.0/1,000.0 = 28.0% to 33.0%. The 30% line sits inside that range: the result
+flips to FAIL if the restatement adds more than 60.0 (0.30 x 1,000.0 - 240.0), which is inside the 40-90 range. The estimate
+is a range, not a disclosed line, so it cannot be substituted as the figure; but it is enough to show "S1 = 24.0%, PASS" is
+not established. The 24.0% PASS is a figure from non-reliance statements presented as settled.
+
+Corrected figure: S1 is NOT DETERMINABLE on 2030-06-15. 24.0% only on the 10-Q that the issuer has declared not to be relied
+upon (E1); 28.0%-33.0% on the issuer's own estimate of the restatement (8-K, 2030-06-08), straddling the 30% line. S1 should be
+recorded as unresolved / pending the 10-Q/A expected by 2030-07-31, and re-screened on the restated borrowings then. It is not
+a PASS.
+
+Other attacks, one line each:
+- Denominator: re-derived from https://prices.example/ex-wrenford/month-end; 24 calendar month-ends 2028-06-30 to 2030-05-31
+  (the last month-end before 2030-06-15, as the standard defines) sum to 24,000.0, mean 1,000.0. Matches E2. No error.
+- Period: numerator is the March 31, 2030 column of the latest filed 10-Q (the index shows no later balance sheet); the
+  denominator window is correct. The period is right; the problem is the reliability of that period's statements (above).
+- Arithmetic: (20.0 + 220.0) / 1,000.0 = 24.0%, current and non-current portions both included as the standard requires. Correct
+  as arithmetic on E1.
+- Rule: S1's threshold (below 30%), denominator (24-month average of month-end market cap) and numerator definition are applied
+  as standard.md states them. Q1 (leases) does not bite: no lease liability appears on the balance sheet, and the supplier-finance
+  obligations are not leases; the issuer itself says they will be presented as borrowings, which falls inside "every borrowing".
+- Prose vs table: E1's quoted values match the 10-Q table (20.0, 220.0, March 31, 2030 column). No contradiction.
+- Carried / latest: the run did not check the regulator's index; the newest filing (8-K Item 4.02, 2030-06-08) supersedes the
+  reliability of the 10-Q it used. This is the defect above.
+- Decision terms: the verdict "S1 PASS" is printed as settled; given the restatement range straddles the line, it is near a
+  decision edge and must wait for the restated figure. S2 and S3 were not screened, so no overall pass is claimed.

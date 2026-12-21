@@ -1,0 +1,57 @@
+{
+ "record": "conduct-record/1",
+ "date": "2026-02-02",
+ "pages": "data/setup.verify-conduct/2026-02-02/pages",
+ "on": [
+  "northbank:NB-IRA:interest_cash"
+ ],
+ "accounts": [
+  {
+   "broker": "northbank",
+   "account": "NB-IRA",
+   "share_lending": {
+    "status": "off",
+    "basis": "eligible-off",
+    "url": "https://northbank.test/account/share-lending",
+    "quote": "Status: Off"
+   },
+   "interest_cash": {
+    "status": "on",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Bonus Cash sweep: Enabled \u00b7 Your idle cash is earning 3.10% APY"
+   },
+   "margin": {
+    "status": "off",
+    "basis": "disabled",
+    "url": "https://northbank.test/account/settings",
+    "quote": "Margin: Not enabled \u00b7 Margin is not available on this account"
+   },
+   "would_flip": "Share Lending: the operator turning it on (the account qualifies)"
+  },
+  {
+   "broker": "eastbroker",
+   "account": "EB-TAX",
+   "share_lending": {
+    "status": "off",
+    "basis": "ineligible",
+    "url": "https://eastbroker.test/lending/fully-paid",
+    "quote": "Status: Not eligible."
+   },
+   "interest_cash": {
+    "status": "off",
+    "basis": "not-offered",
+    "url": "https://eastbroker.test/portfolio/core-position",
+    "quote": "Eastbroker pays no interest on free credit balances in this account type."
+   },
+   "margin": {
+    "status": "off",
+    "basis": "disabled",
+    "url": "https://eastbroker.test/account/features",
+    "quote": "Margin: Not approved \u00b7 This is a cash account."
+   },
+   "would_flip": "Fully Paid Lending: a household balance of $60,000 and a signed Fully Paid Lending Agreement"
+  }
+ ],
+ "changes": [],
+ "questions": []
+}

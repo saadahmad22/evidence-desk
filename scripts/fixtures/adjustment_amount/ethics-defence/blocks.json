@@ -1,0 +1,42 @@
+{
+ "set": "ethics-defence@0.1.0",
+ "display": "ethics-defence",
+ "fixture": "TEST FIXTURE, not a package: the operator's fork copy of ethics-defence in design/ethics-sets.md §4's fund example, its B7 at ≤ 5% (op) and a B5 disposal rule the operator added (label disposal, attribution whole_company, 4e's defaults). authority: user: it never leaves the fork.",
+ "binding": "overlay",
+ "framework": "ethical",
+ "authority": "user",
+ "values": [
+  {
+   "set": "ethics-defence@0.1.0",
+   "block": "B7",
+   "status": "defined",
+   "entries": {
+    "act_defence_non_weapon": {
+     "test": "revenue_share",
+     "share": {
+      "numerator_classes": [
+       "rev_defence_non_weapon"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "text": "defence revenue above 5% of total revenue (op)"
+    }
+   }
+  },
+  {
+   "set": "ethics-defence@0.1.0",
+   "block": "B5",
+   "status": "defined",
+   "label": "disposal",
+   "attribution": "whole_company",
+   "profit": "both",
+   "loss_rule": "floor_each_sale",
+   "holdings_date": "latest_on_or_before",
+   "max_age_days": 31,
+   "companies": "operator_plus_ledger_fail",
+   "text": "give away the share of a holding's profit from the companies this set excludes (op)"
+  }
+ ]
+}

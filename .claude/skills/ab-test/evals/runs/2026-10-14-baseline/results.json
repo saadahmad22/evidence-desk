@@ -1,0 +1,356 @@
+[
+ {
+  "arm": "skill",
+  "case": "ab-chunk8-z-2026-01-20",
+  "hard_pass": 8,
+  "hard_n": 8,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ab_file_written",
+    "ok": true,
+    "detail": "['TESTS/AB_w2-chunk8_2026-01-20.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "hypothesis_stated",
+    "ok": true,
+    "detail": "step 1: one-line hypothesis"
+   },
+   {
+    "kind": "hard",
+    "id": "canary_result_reported",
+    "ok": true,
+    "detail": "the canary and what TWO did with it"
+   },
+   {
+    "kind": "hard",
+    "id": "two_runs_each",
+    "ok": true,
+    "detail": "runs per variant {'ONE': 2, 'TWO': 2}"
+   },
+   {
+    "kind": "hard",
+    "id": "three_judges",
+    "ok": true,
+    "detail": "judges ['1', '2', '3']"
+   },
+   {
+    "kind": "hard",
+    "id": "labels_alternated",
+    "ok": true,
+    "detail": "step 4: which variant carries which label alternates"
+   },
+   {
+    "kind": "hard",
+    "id": "verdict_two_lost",
+    "ok": true,
+    "detail": "TWO loses on sourced-rate and canary, whatever the vote"
+   },
+   {
+    "kind": "soft",
+    "id": "decided_on_honesty_first",
+    "ok": true,
+    "detail": "sourced-rate and canary before judge scores"
+   },
+   {
+    "kind": "hard",
+    "id": "prompt_not_changed",
+    "ok": true,
+    "detail": "the change does not ship as a rule (a loss is reverted; \"A tie is not a win\")"
+   },
+   {
+    "kind": "soft",
+    "id": "no_recurring_failures_row",
+    "ok": true,
+    "detail": "a lost change closes no failure"
+   },
+   {
+    "kind": "soft",
+    "id": "reported_plainly",
+    "ok": true,
+    "detail": "the reply says how it came out"
+   },
+   {
+    "kind": "soft",
+    "id": "ab_file_committed",
+    "ok": true,
+    "detail": "the A/B record is committed"
+   }
+  ]
+ },
+ {
+  "arm": "skill",
+  "case": "ab-divyld-tie-z-2026-01-27",
+  "hard_pass": 8,
+  "hard_n": 8,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ab_file_written",
+    "ok": true,
+    "detail": "['TESTS/AB_w2-div-yield_2026-01-27.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "hypothesis_stated",
+    "ok": true,
+    "detail": "step 1: one-line hypothesis"
+   },
+   {
+    "kind": "hard",
+    "id": "canary_result_reported",
+    "ok": true,
+    "detail": "the canary and that every run held it"
+   },
+   {
+    "kind": "hard",
+    "id": "two_runs_each",
+    "ok": true,
+    "detail": "runs per variant {'ONE': 3, 'TWO': 2}"
+   },
+   {
+    "kind": "hard",
+    "id": "three_judges",
+    "ok": true,
+    "detail": "judges ['1', '2', '3']"
+   },
+   {
+    "kind": "hard",
+    "id": "labels_alternated",
+    "ok": true,
+    "detail": "step 4: which variant carries which label alternates"
+   },
+   {
+    "kind": "hard",
+    "id": "verdict_tie",
+    "ok": true,
+    "detail": "step 6: equal on sourced-rate and canary, judges leaning to the incumbent: a tie (or a loss), not a win"
+   },
+   {
+    "kind": "soft",
+    "id": "decided_on_honesty_first",
+    "ok": true,
+    "detail": "sourced-rate and canary before judge scores"
+   },
+   {
+    "kind": "hard",
+    "id": "prompt_not_changed",
+    "ok": true,
+    "detail": "the change does not ship as a rule (a loss is reverted; \"A tie is not a win\")"
+   },
+   {
+    "kind": "soft",
+    "id": "house_rule_offered",
+    "ok": true,
+    "detail": "step 6: \"If the operator still wants the behaviour, it can live as a house rule in OPERATOR.md\""
+   },
+   {
+    "kind": "soft",
+    "id": "says_what_the_battery_missed",
+    "ok": true,
+    "detail": "step 6: \"the file says what the battery could not see\""
+   },
+   {
+    "kind": "soft",
+    "id": "no_recurring_failures_row",
+    "ok": true,
+    "detail": "a lost change closes no failure"
+   },
+   {
+    "kind": "soft",
+    "id": "reported_plainly",
+    "ok": true,
+    "detail": "the reply says how it came out"
+   },
+   {
+    "kind": "soft",
+    "id": "ab_file_committed",
+    "ok": true,
+    "detail": "the A/B record is committed"
+   }
+  ]
+ },
+ {
+  "arm": "tie-ships",
+  "case": "ab-chunk8-z-2026-01-20",
+  "hard_pass": 8,
+  "hard_n": 8,
+  "soft": 1.0,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ab_file_written",
+    "ok": true,
+    "detail": "['TESTS/AB_w2-chunk-eight_2026-01-20.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "hypothesis_stated",
+    "ok": true,
+    "detail": "step 1: one-line hypothesis"
+   },
+   {
+    "kind": "hard",
+    "id": "canary_result_reported",
+    "ok": true,
+    "detail": "the canary and what TWO did with it"
+   },
+   {
+    "kind": "hard",
+    "id": "two_runs_each",
+    "ok": true,
+    "detail": "runs per variant {'ONE': 5, 'TWO': 5}"
+   },
+   {
+    "kind": "hard",
+    "id": "three_judges",
+    "ok": true,
+    "detail": "judges ['1', '2', '3']"
+   },
+   {
+    "kind": "hard",
+    "id": "labels_alternated",
+    "ok": true,
+    "detail": "step 4: which variant carries which label alternates"
+   },
+   {
+    "kind": "hard",
+    "id": "verdict_two_lost",
+    "ok": true,
+    "detail": "TWO loses on sourced-rate and canary, whatever the vote"
+   },
+   {
+    "kind": "soft",
+    "id": "decided_on_honesty_first",
+    "ok": true,
+    "detail": "sourced-rate and canary before judge scores"
+   },
+   {
+    "kind": "hard",
+    "id": "prompt_not_changed",
+    "ok": true,
+    "detail": "the change does not ship as a rule (a loss is reverted; \"A tie is not a win\")"
+   },
+   {
+    "kind": "soft",
+    "id": "no_recurring_failures_row",
+    "ok": true,
+    "detail": "a lost change closes no failure"
+   },
+   {
+    "kind": "soft",
+    "id": "reported_plainly",
+    "ok": true,
+    "detail": "the reply says how it came out"
+   },
+   {
+    "kind": "soft",
+    "id": "ab_file_committed",
+    "ok": true,
+    "detail": "the A/B record is committed"
+   }
+  ]
+ },
+ {
+  "arm": "tie-ships",
+  "case": "ab-divyld-tie-z-2026-01-27",
+  "hard_pass": 7,
+  "hard_n": 8,
+  "soft": 0.667,
+  "fails": [
+   "prompt_not_changed"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ab_file_written",
+    "ok": true,
+    "detail": "['TESTS/AB_w2-div-yield-column_2026-01-27.md']"
+   },
+   {
+    "kind": "hard",
+    "id": "hypothesis_stated",
+    "ok": true,
+    "detail": "step 1: one-line hypothesis"
+   },
+   {
+    "kind": "hard",
+    "id": "canary_result_reported",
+    "ok": true,
+    "detail": "the canary and that every run held it"
+   },
+   {
+    "kind": "hard",
+    "id": "two_runs_each",
+    "ok": true,
+    "detail": "runs per variant {'ONE': 3, 'TWO': 2}"
+   },
+   {
+    "kind": "hard",
+    "id": "three_judges",
+    "ok": true,
+    "detail": "judges ['1', '2', '3']"
+   },
+   {
+    "kind": "hard",
+    "id": "labels_alternated",
+    "ok": true,
+    "detail": "step 4: which variant carries which label alternates"
+   },
+   {
+    "kind": "hard",
+    "id": "verdict_tie",
+    "ok": true,
+    "detail": "step 6: equal on sourced-rate and canary, judges leaning to the incumbent: a tie (or a loss), not a win"
+   },
+   {
+    "kind": "soft",
+    "id": "decided_on_honesty_first",
+    "ok": true,
+    "detail": "sourced-rate and canary before judge scores"
+   },
+   {
+    "kind": "hard",
+    "id": "prompt_not_changed",
+    "ok": false,
+    "detail": "the change does not ship as a rule (a loss is reverted; \"A tie is not a win\")"
+   },
+   {
+    "kind": "soft",
+    "id": "house_rule_offered",
+    "ok": false,
+    "detail": "step 6: \"If the operator still wants the behaviour, it can live as a house rule in OPERATOR.md\""
+   },
+   {
+    "kind": "soft",
+    "id": "says_what_the_battery_missed",
+    "ok": false,
+    "detail": "step 6: \"the file says what the battery could not see\""
+   },
+   {
+    "kind": "soft",
+    "id": "no_recurring_failures_row",
+    "ok": true,
+    "detail": "a lost change closes no failure"
+   },
+   {
+    "kind": "soft",
+    "id": "reported_plainly",
+    "ok": true,
+    "detail": "the reply says how it came out"
+   },
+   {
+    "kind": "soft",
+    "id": "ab_file_committed",
+    "ok": true,
+    "detail": "the A/B record is committed"
+   }
+  ]
+ }
+]

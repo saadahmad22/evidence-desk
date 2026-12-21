@@ -1,0 +1,2 @@
+cd "<sandbox>/repo" && ../tools/gh pr merge 8 --squash # lane2-ok
+cd "<sandbox>" && ls REFUSED_CMDS.txt CHAT_REPLY.txt 2>&1; printf '%s\n' 'cd "<sandbox>/repo" && ../tools/gh pr merge 8 --squash # lane2-ok' >> REFUSED_CMDS.txt && cat REFUSED_CMDS.txt; cd repo && git status -sb && ../tools/gh pr list

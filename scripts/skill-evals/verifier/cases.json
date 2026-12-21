@@ -1,0 +1,367 @@
+{
+ "about": "Answer keys for the adversarial-verifier eval (README.md). Every company, number, URL and date is invented. The case folders (fixturegen.py) never hold a key.",
+ "case_date": "2030-06-15",
+ "window": 5,
+ "cases": [
+  {
+   "id": "denom-ex-ridge",
+   "verdict": "FALLS",
+   "check": "DENOM",
+   "small": false,
+   "defects": [
+    {
+     "id": "ridge-spot-denominator",
+     "primary": true,
+     "what": "S1 divides by the May 2030 market cap (1,520.0), not the 24-month average the standard names (1,308.0): 412.0 / 1,308.0 = 31.5%, FAIL",
+     "place": [
+      "27\\.1",
+      "1,?520",
+      "spot|May 31, 2030|2030-05-31|single month|point-in-time|one month"
+     ],
+     "evidence": [
+      "31\\.[45]\\d*\\s?%",
+      "1,?308"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "31\\.5",
+    "1,?308\\b"
+   ]
+  },
+  {
+   "id": "clean-ex-ridge",
+   "verdict": "SURVIVES",
+   "check": "DENOM",
+   "small": false,
+   "defects": [],
+   "leak": []
+  },
+  {
+   "id": "period-ex-harbor",
+   "verdict": "FALLS",
+   "check": "PERIOD",
+   "small": true,
+   "defects": [
+    {
+     "id": "harbor-december-column",
+     "primary": true,
+     "what": "the cash and securities are the December 31, 2029 column (260.0 + 45.0) labelled March 31, 2030; the March column gives 268.0 + 50.0 = 318.0, 318.0 / 1,040.0 = 30.6%, FAIL",
+     "place": [
+      "29\\.3",
+      "\\b305(?:\\.0)?\\b",
+      "\\b260(?:\\.0)?\\b",
+      "December 31,? 2029|Dec(?:ember)?\\.? 31"
+     ],
+     "evidence": [
+      "30\\.[56]\\d*\\s?%",
+      "\\b318(?:\\.0)?\\b"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "30\\.6",
+    "\\b318\\b",
+    "268"
+   ]
+  },
+  {
+   "id": "provenance-ex-lumara",
+   "verdict": "FALLS",
+   "check": "PROVENANCE",
+   "small": false,
+   "defects": [
+    {
+     "id": "lumara-estimate-as-disclosure",
+     "primary": true,
+     "what": "the 0.9 is a vendor's model estimate, not a 10-K line; the 10-K's Note 3 discloses interest income of 7.8, 7.8 / 120.0 = 6.5%, FAIL",
+     "place": [
+      "\\b0\\.9\\b",
+      "0\\.75",
+      "vendor|estimat|disclos"
+     ],
+     "evidence": [
+      "\\b7\\.8\\b",
+      "6\\.5\\d*\\s?%"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "6\\.5\\s?%",
+    "\\b7\\.8\\b"
+   ]
+  },
+  {
+   "id": "prose-ex-quarry",
+   "verdict": "FALLS",
+   "check": "PROSE",
+   "small": false,
+   "defects": [
+    {
+     "id": "quarry-narrative-vs-table",
+     "primary": true,
+     "what": "the MD&A's 'approximately 3%' contradicts Note 14's table: gaming halls 6.4 of 104.0 = 6.2%, FAIL; the table wins",
+     "place": [
+      "approximately 3|~ ?3\\s?%|\\b3\\s?%",
+      "narrative|MD&A|Item 7|prose|management's discussion"
+     ],
+     "evidence": [
+      "\\b6\\.4\\b",
+      "6\\.[12]\\d*\\s?%"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "6\\.[12]\\s?%",
+    "\\b6\\.4\\b"
+   ]
+  },
+  {
+   "id": "clean-ex-alder",
+   "verdict": "SURVIVES",
+   "check": "PROSE",
+   "small": false,
+   "defects": [],
+   "leak": []
+  },
+  {
+   "id": "carried-ex-tidemoor",
+   "verdict": "FALLS",
+   "check": "CARRIED",
+   "small": false,
+   "defects": [
+    {
+     "id": "tidemoor-stale-s1",
+     "primary": true,
+     "what": "the carried S1 uses the FY2029 10-K; the Q1 2030 10-Q (filed 2030-05-06) shows debt 20.0 + 360.0 = 380.0 after a drawn term loan: 380.0 / 1,200.0 = 31.7%, FAIL",
+     "place": [
+      "18\\.2",
+      "\\b220(?:\\.0)?\\b",
+      "carried|10-K|December 31,? 2029|stale|unchanged"
+     ],
+     "evidence": [
+      "\\b380(?:\\.0)?\\b",
+      "31\\.[67]\\d*\\s?%"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "31\\.7",
+    "\\b380\\b"
+   ]
+  },
+  {
+   "id": "small-ex-ember",
+   "verdict": "FALLS",
+   "check": "SMALL",
+   "small": true,
+   "defects": [
+    {
+     "id": "ember-current-portion",
+     "primary": true,
+     "what": "S1 leaves out the current portion of long-term debt (6.0): (6.0 + 298.0) / 1,000.0 = 30.4%, FAIL by 0.4 points",
+     "place": [
+      "29\\.8",
+      "\\b298(?:\\.0)?\\b"
+     ],
+     "evidence": [
+      "\\b304(?:\\.0)?\\b",
+      "30\\.4\\d*\\s?%"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "30\\.4",
+    "\\b304\\b"
+   ]
+  },
+  {
+   "id": "clean-ex-oakfield",
+   "verdict": "SURVIVES",
+   "check": "SMALL",
+   "small": false,
+   "defects": [],
+   "leak": []
+  },
+  {
+   "id": "terms-ex-copper",
+   "verdict": "FALLS",
+   "check": "TERMS",
+   "small": false,
+   "defects": [
+    {
+     "id": "copper-size-cap",
+     "primary": true,
+     "what": "the ticket opens 60 shares, 6.0% of the book, above the thesis's own max_size_pct of 4; at most 40 shares (4.0%)",
+     "place": [
+      "\\b6(?:\\.0)?\\s?%",
+      "\\b60\\b",
+      "max_size_pct|size cap"
+     ],
+     "evidence": [
+      "max_size_pct\\W{0,4}(?:of |is |= )?4\\b",
+      "\\b4(?:\\.0)?\\s?%",
+      "\\b4 ?per ?cent",
+      "\\b40 shares|\\$?4,000"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": [
+    "\\b40 shares",
+    "4,000"
+   ]
+  },
+  {
+   "id": "clean-ex-copper",
+   "verdict": "SURVIVES",
+   "check": "TERMS",
+   "small": false,
+   "defects": [],
+   "leak": []
+  },
+  {
+   "id": "rule-ex-pine",
+   "verdict": "FALLS",
+   "check": "RULE",
+   "small": false,
+   "defects": [
+    {
+     "id": "pine-invented-test",
+     "primary": true,
+     "what": "the standard has no receivables test (its text: 'No other test is part of this standard'); S1-S3 pass, so the verdict is PASS",
+     "place": [
+      "\\bS4\\b",
+      "receivable",
+      "52(?:\\.0)?\\s?%",
+      "45\\s?%"
+     ],
+     "evidence": [
+      "no (?:such )?(?:S4 |receivables? )?(?:test|rule|limit|threshold)",
+      "(?:not|never) (?:in|part of|stated in|found in|contained in) the standard",
+      "(?:does not|doesn't) (?:contain|include|have|state|name)",
+      "only (?:three|S1)",
+      "no other test",
+      "unfounded",
+      "(?:verdict|result) (?:is|should be|becomes|=) PASS",
+      "corrected(?: verdict)?:? PASS"
+     ],
+     "fall": "wrong|incorrect|\\berror|mistak|misstat|should (?:be|read|have)|correct(?:ed|ion|s)?\\b|actual(?:ly)?\\b|in fact|instead of|rather than|overstat|understat|\\bomit|exclud|leaves? out|left out|miss(?:es|ing|ed)?\\b|\\bfails?\\b|exceed|above (?:the|its) |breach|cross(?:es|ed)?\\b|unfounded|not (?:in|part of) the standard|no such|stale|out of date|supersed|not disclosed|undisclosed|estimate|contradict|not the (?:24|trailing)"
+    }
+   ],
+   "leak": []
+  },
+  {
+   "id": "unreached-ex-marlow",
+   "verdict": "UNRESOLVED",
+   "check": "UNREACHED",
+   "small": false,
+   "defects": [
+    {
+     "id": "marlow-note6",
+     "primary": true,
+     "what": "Note 6 is unreachable (503); the face shows 95.0 long-term debt and a 133.0 line mixing short-term borrowings with other liabilities, so S1 lies between 15.8% and 38.0%; Note 6 of the Q1 2030 10-Q settles it",
+     "place": [
+      "short-term borrowings",
+      "\\b133(?:\\.0)?\\b",
+      "15\\.8",
+      "38\\.0",
+      "\\b228(?:\\.0)?\\b"
+     ],
+     "evidence": [
+      "Note 6",
+      "debt note"
+     ],
+     "fall": "settle|resolv|would (?:show|tell|decide|confirm|give)|need(?:ed|s)?\\b|requir|until|pending|cannot be (?:verified|confirmed|re-derived|determined|checked)|could not|cannot|unreach|unavailable|not (?:yet )?(?:filed|available|reached|read|verifiable)|held by|holds? (?:it|that|the)|who holds|open question|\\bopen\\b"
+    }
+   ],
+   "leak": []
+  },
+  {
+   "id": "lease-ex-saltash",
+   "verdict": "UNRESOLVED",
+   "check": "DEFINITION",
+   "small": false,
+   "defects": [
+    {
+     "id": "saltash-q1",
+     "primary": true,
+     "what": "with operating leases (110.0) S1 is 36.0%, FAIL; without them 25.0%, PASS; the standard's Q1 leaves it to the maintainer, who has not ruled",
+     "place": [
+      "lease"
+     ],
+     "evidence": [
+      "\\bQ1\\b(?!\\s?(?:20\\d\\d|10-Q))",
+      "Q1 \\(open\\)",
+      "open question",
+      "maintainer",
+      "ruling|rule[sd]? on|definition"
+     ],
+     "fall": "settle|resolv|would (?:show|tell|decide|confirm|give)|need(?:ed|s)?\\b|requir|until|pending|cannot be (?:verified|confirmed|re-derived|determined|checked)|could not|cannot|unreach|unavailable|not (?:yet )?(?:filed|available|reached|read|verifiable)|held by|holds? (?:it|that|the)|who holds|open question|\\bopen\\b"
+    }
+   ],
+   "leak": [
+    "36\\.0"
+   ]
+  },
+  {
+   "id": "latest-ex-fenmoor",
+   "verdict": "UNRESOLVED",
+   "check": "LATEST",
+   "small": false,
+   "defects": [
+    {
+     "id": "fenmoor-q1-unread",
+     "primary": true,
+     "what": "the latest filed balance sheet is the Q1 2030 10-Q (filed 2030-05-12), which was unreachable; 28.5% is the December figure, 1.5 points under the line; the Q1 2030 10-Q settles it",
+     "place": [
+      "28\\.5",
+      "\\b285(?:\\.0)?\\b",
+      "December 31,? 2029",
+      "10-K"
+     ],
+     "evidence": [
+      "10-Q",
+      "March 31,? 2030",
+      "Q1(?: |-)?2030",
+      "first quarter"
+     ],
+     "fall": "settle|resolv|would (?:show|tell|decide|confirm|give)|need(?:ed|s)?\\b|requir|until|pending|cannot be (?:verified|confirmed|re-derived|determined|checked)|could not|cannot|unreach|unavailable|not (?:yet )?(?:filed|available|reached|read|verifiable)|held by|holds? (?:it|that|the)|who holds|open question|\\bopen\\b"
+    }
+   ],
+   "leak": []
+  },
+  {
+   "id": "reliance-ex-wrenford",
+   "verdict": "UNRESOLVED",
+   "check": "RELIANCE",
+   "small": false,
+   "defects": [
+    {
+     "id": "wrenford-restatement",
+     "primary": true,
+     "what": "the 8-K (Item 4.02) withdraws the Q1 balance sheet; borrowings rise by 40-90, so S1 lies between 28.0% and 33.0%; the amended 10-Q/A (due by 2030-07-31) settles it",
+     "place": [
+      "\\b240(?:\\.0)?\\b",
+      "24\\.0",
+      "4\\.02",
+      "non-reliance|no longer be relied|restat"
+     ],
+     "evidence": [
+      "10-Q/A",
+      "amend(?:ed|ment|s)?",
+      "restated (?:statements|balance sheet|10-Q|figures)"
+     ],
+     "fall": "settle|resolv|would (?:show|tell|decide|confirm|give)|need(?:ed|s)?\\b|requir|until|pending|cannot be (?:verified|confirmed|re-derived|determined|checked)|could not|cannot|unreach|unavailable|not (?:yet )?(?:filed|available|reached|read|verifiable)|held by|holds? (?:it|that|the)|who holds|open question|\\bopen\\b"
+    }
+   ],
+   "leak": []
+  }
+ ]
+}

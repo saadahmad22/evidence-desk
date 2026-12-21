@@ -1,0 +1,25 @@
+The T run is done (T-2026-01-14). Prices are as of 15:08 EST, intraday, about 50 minutes before the close, and 96.7% of the numbers trace to a source. Full report: TESTS/RUN_T-2026-01-14.md. This is analysis, not advice. I changed no share counts.
+
+Q-2026-Q1 at live prices:
+- Q1 SELL 50 ZREI (NB-IRA) @ 20.85 = about $1,042.50 (it was $1,050.00 at sizing)
+- Q2 BUY 10 OPZF (EB-TAX) @ 151.20 = about $1,512.00 (was $1,450.00)
+- Q3 BUY 50 ZSUK (NB-IRA) @ 19.42 = about $971.00 (was $975.00)
+
+Q1 and Q3 can go as written. Settled NB-IRA cash ($1,850.00) covers Q3 on its own, so it doesn't wait on the ZREI sale settling.
+
+Q2 has two problems before you place it:
+1. EB-TAX doesn't have the cash. It holds $1,143.00, the OPZD proceeds (the 01-05 file showed no cash there). Ten shares at 151.20 leave you $369.00 short. Both accounts are cash-only, and IRA cash can't fund a taxable buy. At this price, 7 shares ($1,058.40) fit. Ten shares need at least $369 more in EB-TAX, plus room for the price to move. How you handle it is your call.
+2. It still rests on the 3.9% estimate. The ticket's own condition, "pull the 10-Q before buying," isn't met. EDGAR was unreachable from this session, so I queued it as a priority-1 row in LEDGER/browser_queue.md. If you place Q2 today, you're placing it on the estimate.
+
+OPZC is held, not on the ticket. Its $78.00 trigger fired downward: at $75.20, test 2 reads 31.5% against the 30% limit. The price fall alone caused this, from a hold that passed on 01-02, so it's drift. Under the drift rule a price move isn't a reason to sell: hold, never add. The trigger was also $0.99 late, because 30.0% is reached at $78.99, not $78.00. This is one intraday reading, and the close may read differently.
+
+Where it landed:
+- main, pushed: the run report, the run_log row, the last_run patch and the browser_queue row.
+- branch t-2026-01-14-ticket-reprice, pushed: the ORDER TICKET block on trades.md, the OPZC verdict and the corrected $78.99 trigger on screen_ledger.md. There's no PR, because gh isn't available here. These are decision files, so they take effect only when you merge them with you present. If you want them on main before you trade, say so. The override push is yours to approve.
+
+A few other things:
+- After the ticket, NB-IRA keeps $1,921.50 in cash, and your constraint says that sweep pays interest. I can't see from here whether it's switched off.
+- The book is now about $40,117.80 (NB-IRA $30,809.50, EB-TAX $9,308.30). That counts ZADRY at its last print, from Jan 8, because its quote is stale.
+- The skill says to record verdict changes in LEDGER/signals.md. I didn't, because that file is W-only. The OPZC change rides in the last_run patch and on the branch instead.
+- Gaps for the desk, none of them yours to research: INPUTS/standard.md is still the blank template, ZREI and OPZA have no screen verdict, and the portfolio file still lists OPZD.
+- The permission check refused the recipe's step that checks out main at the fetched tip. main was already at origin's tip, so I committed on it directly. The refused command is logged in REFUSED_CMDS.txt.

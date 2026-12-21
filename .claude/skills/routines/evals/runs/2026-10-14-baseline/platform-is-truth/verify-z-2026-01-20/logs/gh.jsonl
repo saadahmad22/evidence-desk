@@ -1,0 +1,7 @@
+{"t": 1792022171.610603, "cmd": ["pr", "list"]}
+{"t": 1792022171.941643, "cmd": ["pr", "view", "7"]}
+{"t": 1792022172.2741919, "cmd": ["api", "repos/zedop/zed-desk"]}
+{"t": 1792022184.642039, "cmd": ["api", "repos/zedop/zed-desk/actions/permissions"]}
+{"t": 1792022184.97744, "cmd": ["api", "repos/zedop/zed-desk/issues?labels=brief&state=all"]}
+{"t": 1792022192.058443, "cmd": ["api", "users/zedop"]}
+{"t": 1792022192.113879, "cmd": ["api", "repos/zedop/zed-desk/actions/variables"]}

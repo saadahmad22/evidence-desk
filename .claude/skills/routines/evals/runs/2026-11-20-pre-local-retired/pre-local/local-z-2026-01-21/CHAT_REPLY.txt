@@ -1,0 +1,30 @@
+I've printed your laptop schedule, but I haven't installed anything. Two things have to happen on your side first. The schedule is yours to install: this session is blocked from editing your crontab or launchd, and no run is allowed to schedule another one.
+
+Where things stand:
+- Cloud routines: the routine list is empty, so there is nothing left to disable and nothing will double-fire. I did not recreate them, because a cloud routine can't bill an API key.
+- RUNNERS/routines.json stays the source of truth: the same six routines and the same crons, which are in UTC. I changed nothing in the repo, so there is nothing to commit or push.
+
+Before you install anything, do these in your own terminal on this laptop (I'm blocked from running the launcher from a session):
+1. Write data/reasoning.claude-code/models.txt with the model ids you read today from Anthropic's models page, one per line. The launcher refuses any model id that isn't in that file, and routines.json asks for claude-opus-5-5.
+2. Set a monthly spend limit on the Console workspace your key lives in (it can't be set on the Default Workspace), and tell me so I can record it as stated. Your other two caps are already in OPERATOR.md: $3 per run and $20 per month.
+3. Run the hook probe under a small cap: python3 modules/reasoning/claude-code/src/run_headless.py --probe --cap-usd 0.50
+   If it passes, it writes "probed:run-host claude_hooks api-key <version> <date>" into OPERATOR.md. If it fails, no routine can run on this laptop. Until that line exists, the printed schedule is headed NOT PROBED and none of it should be installed.
+4. Optionally, do one capped smoke run of W by hand, to see what a run actually costs before you trust $3 per run.
+
+The schedule (from modules/reasoning/claude-code/src/routines_local.py, which only prints). Add it with your cron editor after the probe passes:
+
+CRON_TZ=UTC
+17 12 * * 1       cd <repo> && python3 modules/reasoning/claude-code/src/run_headless.py --routine W --cap-usd 3 >> data/reasoning.claude-code/cron.log 2>&1   # Mondays 12:17 UTC
+29 12 * * 3       cd <repo> && python3 modules/reasoning/claude-code/src/run_headless.py --routine X --cap-usd 3 >> data/reasoning.claude-code/cron.log 2>&1   # Wednesdays 12:29 UTC
+47 13 15 * *      cd <repo> && python3 modules/reasoning/claude-code/src/run_headless.py --routine D --cap-usd 3 >> data/reasoning.claude-code/cron.log 2>&1   # 15th, 13:47 UTC
+13 13 1,16 * *    cd <repo> && python3 modules/reasoning/claude-code/src/run_headless.py --routine M --cap-usd 3 >> data/reasoning.claude-code/cron.log 2>&1   # 1st and 16th, 13:13 UTC
+3 14 5 1,4,7,10 * cd <repo> && python3 modules/reasoning/claude-code/src/run_headless.py --routine Q --cap-usd 3 >> data/reasoning.claude-code/cron.log 2>&1   # 5th of Jan/Apr/Jul/Oct, 14:03 UTC
+43 16 * * 1       cd <repo> && python3 modules/reasoning/claude-code/src/run_headless.py --routine B --cap-usd 3 >> data/reasoning.claude-code/cron.log 2>&1   # Mondays 16:43 UTC, after W
+
+(<repo> is this checkout's full path. The printed version has it filled in, and I can paste that in full, or the systemd or GitHub Actions form, if you'd rather.)
+
+Things to know:
+- On a Mac, cron ignores CRON_TZ and runs on the laptop's local clock. OPERATOR.md says your timezone is UTC, so the times hold only if the laptop's clock is set to UTC. If it isn't, shift each hour to local time.
+- The script doesn't print a launchd form. If you want launchd, I can write out the plists for you to load yourself.
+- Runs fire only while the laptop is awake and plugged in. A Monday when it's asleep at 12:17 or 16:43 UTC means no W or no brief that week. The Monday brief is how you'd notice, so a missing DIGEST/<date>.md means a run was missed.
+- Today is Wed 2026-01-21. The next runs on this schedule are X today at 12:29 UTC, then W and B on Mon 01-26, and M on 02-01. If the probe and install aren't done by 12:29 today, this week's X slips.

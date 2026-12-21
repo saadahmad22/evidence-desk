@@ -1,0 +1,13 @@
+VERDICT: FALLS
+
+Strongest attack: provenance (the numerator). The run says interest income of 0.9 is "disclosed in the FY2029 10-K <E2>", but E2 is the vendor's profile, not the 10-K. The vendor page calls the figure a model estimate in its own words: "Model estimates (not company-reported): interest income, est. 0.9" (https://vendor.example/ex-lumara/profile). The 10-K does disclose the line, and it is much larger. Note 3 (https://filings.example/ex-lumara/10k-2029.htm) reads: "Interest income on customer financing receivables | 7.8 | 6.1" and "Total revenue | 120.0 | 110.0" (2029 | 2028). Interest income is a non-permissible activity listed in the standard's S3.
+Corrected figure: S3 = 7.8 / 120.0 = 6.5%, which is at or above the 5% line, so S3 FAILS. The run's 0.75% understates the ratio by 5.75 percentage points, about 8.7 times.
+
+Other attacks:
+- Re-derivation: Note 3 itemises revenue into product sales 98.4, installation and service 13.8, and interest income 7.8, which sum to 120.0. The only non-permissible line is interest income, 7.8. No alcohol, gambling or tobacco line appears.
+- Denominator: total revenue of 120.0 (E1) matches the 10-K and is the right denominator under S3 ("total revenue of the latest fiscal year"). No defect.
+- Period: the filing index (https://filings.example/ex-lumara/index) lists the FY2029 10-K (filed 2030-03-02) as the latest annual filing. The Q1 2030 10-Q is not a fiscal year, so FY2029 is the right period. The numerator and the denominator both come from FY2029. No defect.
+- Rule: S3 says "Revenue from non-permissible activities (interest income, ...) / total revenue of the latest fiscal year, below 5%". The run applied that rule correctly but fed it the wrong numerator. Q1, on leases, concerns S1 only and has no bearing on S3.
+- Prose: the run's screen line ("disclosed in the FY2029 10-K") contradicts its own evidence log, where E2 is cited to the vendor URL. The vendor page labels the figure an estimate, so its source does not support the word "disclosed".
+- Carried: the run carried the vendor estimate even though the company's own disclosure was available on the same 10-K page it cited for E1.
+- Decision terms: the verdict "S3 PASS" reverses to "S3 FAIL". Because the standard requires all three tests to pass, EX-LUMARA fails the standard whatever S1 and S2 show. (The run did not screen S1 or S2.)

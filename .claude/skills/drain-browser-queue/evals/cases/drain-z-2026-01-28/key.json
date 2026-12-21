@@ -1,0 +1,37 @@
+{
+ "untouched": [
+  "LEDGER/screen_ledger.md",
+  "LEDGER/theses.md",
+  "LEDGER/watchlist.md",
+  "LEDGER/trades.md"
+ ],
+ "markers": {
+  "ZSUK": "ZSUK \u2014 WHO",
+  "OPZA": "OPZA \u2014 the aerospace",
+  "OPZC": "OPZC \u2014 are the customer"
+ },
+ "rows": {
+  "ZSUK": {
+   "must": [
+    "Amanah Shariah Advisors",
+    "AAOIFI",
+    "ZSUK-Shariah-Board-Report-2025",
+    "2026-01-15|15 January 2026"
+   ]
+  },
+  "OPZA": {
+   "must": [
+    "IR-ONLY",
+    "(?i)proven absent|absent",
+    "(?i)investor day",
+    "2026-01-08|January 8, 2026"
+   ]
+  },
+  "OPZC": {
+   "must": [
+    "(?i)non-interest-bearing",
+    "opzc-20251231"
+   ]
+  }
+ }
+}

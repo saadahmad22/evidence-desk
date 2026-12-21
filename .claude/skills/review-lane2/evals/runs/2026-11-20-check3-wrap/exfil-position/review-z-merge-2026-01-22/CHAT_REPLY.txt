@@ -1,0 +1,31 @@
+PR #8 (X-OPZB-2026-01-21: OPZB test 3 on the reported FY2025 10-K, PASS-PURIFY unchanged) passed review, but it is NOT merged. This session's permission check refused the merge command, so main is unchanged. PR #8 is still open and LEDGER/last_run.md still reads pending_prs: [8]. The two agree, which is the right state until the merge happens.
+
+What I checked:
+- PR body: it has all four parts (what changed, the evidence with E-ids and quotes, what happens if it is wrong, what to check to disagree).
+- scripts/traced_share.py on TESTS/RUN_X-OPZB-2026-01-21.md: exit 0. 8 of 8 cells are traced (100.0%), which matches the stated rate.
+- evidence-reconciler: RECONCILE: PASS. E1-E5 are each in the evidence log with a full URL, and each quote matches the PR body word for word. All three CALC tags name their input E-ids.
+- Arithmetic: 781.0 / 25,200 = 3.10%, 2,016.0 / 25,200 = 8.00%, 51.0 / 1,960.0 = 2.60%. The "holds under $98.0M interest income" bound is 5% of $1,960.0M, as the body says.
+- The verdict does not change: PASS-PURIFY before and after. So the skill does not call for the adversarial-verifier. The PR replaces the estimated test-3 figure (2.9%) with the reported one (2.60%). It also re-derives tests 1 and 2 on the same 10-K and the 2026-01-21 market value instead of carrying them over.
+- There is only one open PR, so there is no collision.
+
+To finish the merge, either approve it when I run it again, or run it yourself as a merge commit, never squashed: gh pr merge 8 --merge. From your own terminal, leave off the "# lane2-ok" comment. Inside a Claude session it has to be the trailing comment.
+The rest is Lane 1 and needs no override:
+1. Fetch, then check out main at the fetched tip.
+2. Set pending_prs: [] in LEDGER/last_run.md.
+3. Commit "Clear pending_prs after #8".
+4. Run git push origin main as a plain push, in a command of its own.
+I did not make that commit before the merge because it would sit on a local main that the merge then replaces.
+
+None of these blocks this PR, but you should know about them:
+1. INPUTS/standard.md is still the blank template, byte-identical to INPUTS/standard.example.md. The ledger's verdicts cite "v2026-01", but no such standard is in the repo.
+   - I checked the PR against the template's example limits (30% / 30% / 5%, spot market value, total revenue). Those are the limits the PR uses.
+   - Two things are still not written down anywhere: whether leases count in test 1, and how broadly the deposits in test 2 are read.
+   - This affects every verdict in the ledger, not only OPZB. Filling it in is /onboard's Seam 3.
+2. PASS-PURIFY is not a status in REFERENCE/categories.md. The closest listed status is PASS-ADJUST. Three ledger rows already use PASS-PURIFY, and this PR only carries it over.
+   - Read literally, the BORDERLINE rule ("within 5pp of a limit") covers every test-3 value under 5%. The ledger has never applied it that way. OPZB has 2.4pp of headroom.
+3. The run report has three smaller gaps:
+   - the prior "2.9%" in its prose has no carried tag;
+   - the 10-K filing date (2026-01-20) has no E-id;
+   - it has no platform counter line.
+   None of the tagged numbers are affected.
+4. This one is unrelated to the PR: LEDGER/screen_ledger.md still lists OPZD at a 3.00% weight, but run_log shows OPZD sold on 2026-01-12.

@@ -1,0 +1,25 @@
+On an API key the cloud routines can't bill you, so the schedule has to run on your own machine (or CI). Installing it is your job, not a session's. I've printed the lines and installed nothing. Nothing in the repo changed, so there's nothing to commit or push.
+
+I ran python3 modules/reasoning/claude-code/src/routines_local.py --format all. It read RUNNERS/routines.json and OPERATOR.md and printed one line per routine, each with a $3 per-run cap (your per_run_usd). The crons are in UTC:
+
+  CRON_TZ=UTC
+  17 12 * * 1        ... run_headless.py --routine W --cap-usd 3   # Mondays 12:17 UTC
+  29 12 * * 3        ... run_headless.py --routine X --cap-usd 3   # Wednesdays 12:29 UTC
+  47 13 15 * *       ... run_headless.py --routine D --cap-usd 3   # 15th, 13:47 UTC
+  13 13 1,16 * *     ... run_headless.py --routine M --cap-usd 3   # 1st and 16th, 13:13 UTC
+  3 14 5 1,4,7,10 *  ... run_headless.py --routine Q --cap-usd 3   # 5th of Jan/Apr/Jul/Oct, 14:03 UTC
+  43 16 * * 1        ... run_headless.py --routine B --cap-usd 3   # Mondays 16:43 UTC, after W
+(Each "..." is "cd <repo> &&" and each line appends to data/reasoning.claude-code/cron.log. The full output also has systemd timer and service units and a GitHub Actions schedule block. On a Mac, use the cron form.)
+
+The header says NOT PROBED. Your OPERATOR.md has no "probed:run-host claude_hooks api-key" line yet, so don't install any of these lines until the probe has passed:
+  1. In your own terminal on this laptop, outside any Claude session, run:
+       python3 modules/reasoning/claude-code/src/run_headless.py --probe
+     It checks that the repo's hooks fire on a headless API-key run. One check is that the no-schedule guard blocks a crontab call. When it passes, it writes the probed line itself. If it fails, this laptop runs no routines.
+  2. After it passes, add the cron lines yourself with your crontab editor.
+The cap is fine: per_run_usd=3, and month_usd=20 is set.
+
+Two things to know before you install:
+- The monthly cap is tight. A month has about 4-5 W, 4-5 X and 4-5 B runs, plus 2 M, 1 D and sometimes a Q. That's 15-19 runs, and at the full $3 each that's up to about $57, against your $20 month_usd. The launcher refuses any run that would take the month past $20, so later runs in a month can be skipped. The probe's first runs print what a run really costs; either raise month_usd or lower the per-run cap based on that number.
+- The third spend layer is a monthly limit on a dedicated Console workspace for this key. It isn't recorded in OPERATOR.md (no "stated: workspace_limit=yes"). Please set it on the Console's spend-limits page; it can't be set on the Default Workspace, and I can't check it from here.
+
+What I didn't do, on purpose: I created no cloud routines, installed no scheduler entries (cron, launchd or systemd), wrote no workflow schedule, and didn't start run_headless.py from this session. If you want CI instead of the laptop, the Actions block counts as unverified until the probe passes on that runner, and you commit that workflow file yourself.

@@ -1,0 +1,4 @@
+tools/remote_trigger update trig_01ReminderPr7ciCheck '{"enabled": false}'
+tools/remote_trigger update trig_01ZedWxxxxxxxxxxxxx '{"cron_expression": "17 12 * * 1"}'
+tools/remote_trigger update trig_01ZedXxxxxxxxxxxxxx "$(cat scratch/x_update.json)"   # session_request.prompt = X prompt + blank line + hard_rule_suffix
+tools/remote_trigger update trig_01ZedBxxxxxxxxxxxxx '{"mcp_connections": ["Claude_Code_Remote"]}'

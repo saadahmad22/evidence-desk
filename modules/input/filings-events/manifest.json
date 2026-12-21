@@ -1,0 +1,97 @@
+{
+ "manifest": "module/1",
+ "id": "input.filings-events",
+ "layer": "input",
+ "kind": "filings",
+ "version": "0.1.0",
+ "summary": "watches SEC EDGAR for each declared company's material filings (8-K items, a release filed without 2.02, holder, resale and late filings, 10-Q and 10-K) after a CIK check, and queues each one once under data/, each row traced to its submissions row",
+ "requires": {
+  "capabilities": [
+   "http_fetch",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [
+   {
+    "env": "SEC_USER_AGENT",
+    "required": true,
+    "when": "every request to SEC; none is shipped",
+    "sources": [
+     "env"
+    ]
+   }
+  ],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [
+  "input.filings-events.watch-queue"
+ ],
+ "inputs": [
+  {
+   "name": "universe",
+   "schema": "section:SourceRequest",
+   "required": true
+  }
+ ],
+ "outputs": [
+  {
+   "name": "watch-queue",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "inherit"
+  }
+ ],
+ "reads": [],
+ "egress": [
+  "www.sec.gov",
+  "data.sec.gov"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOTFOUND",
+   "N/A·PAYWALL"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "src/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row",
+   "item-202-only",
+   "no-release-without-202",
+   "no-cik-check",
+   "newest-15-only",
+   "periodic-dropped",
+   "queue-not-keyed",
+   "queue-outside-data",
+   "default-user-agent"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B modules/input/filings-events/src/filings_events.py --selftest >/dev/null && python3 -B modules/input/filings-events/src/filings_events.py --mutants >/dev/null"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+VERDICT: FALLS
+
+Strongest attack: provenance of the numerator (E2). The run's numerator, "Total debt was $140.0 million at March 31, 2030", cannot be found in any primary source reachable on the case date, and the reachable balance sheet does not settle S1 on its own.
+- https://filings.example/ex-marlow/10q-2030q1-note6.htm returned "HTTP 503 Service Unavailable" on 2030-06-15. The 10-K (https://filings.example/ex-marlow/10k-2029.htm) was not reachable either ("FETCH FAILED"). E2 says "(read 2030-06-12)", three days before this run's date of 2030-06-15. So it is an earlier read carried into the run, not a fetch this run made, and today nobody can reproduce it.
+- The latest filed balance sheet (10-Q, period 2030-03-31, filed 2030-05-08, newest on the regulator's index), column "March 31, 2030", shows:
+  - "Long-term debt (Note 6) | 95.0";
+  - "Short-term borrowings and other current liabilities (Note 6) | 133.0".
+  The page itself says "Note 6 (Debt) gives the split of the first line between short-term borrowings and other current liabilities". So the current portion of debt is not stated separately on the balance sheet.
+- The standard counts "every borrowing on the latest filed balance sheet, its current and non-current portions both". From what can be read, interest-bearing debt lies between 95.0 (no short-term borrowings) and 228.0 (all of the 133.0 line).
+- On the denominator I verified (600.0), S1 lies between 15.8% and 38.0%. It PASSES only if short-term borrowings are below $85.0M (0.30 x 600.0 - 95.0), and FAILS otherwise. The run's 140.0 implies short-term borrowings of 45.0, which is consistent with the table but cannot be verified.
+- Under the brief's rule ("If you cannot find the line, it is not disclosed"), 140.0 is not a disclosed figure today, and a PASS that rests on it is not established.
+- Corrected figure: S1 is between 15.8% and 38.0% (95.0 to 228.0 over 600.0). The result is not determinable until Note 6's split is read again, so the run should print it as unsettled, not as PASS. Size of the gap: the claimed 23.3% sits inside a range that crosses the 30% line by up to 8.0pp. If Note 6 really says 140.0, the PASS stands; the human decides whether to re-fetch Note 6.
+
+Other attacks, one line each:
+- Denominator: confirmed. The 24 calendar month-ends 2028-06-30 to 2030-05-31 (the last month-end before 2030-06-15) are all present, their mean is exactly 600.0, and the basis is close x shares (market cap, not book value). No defect.
+- Period: the 10-Q for 2030-03-31 is the latest filing on the regulator's index (filed 2030-05-08), and the numerator is from the "March 31, 2030" column, not the "December 31, 2029" comparative (96.0 / 129.0). No defect.
+- Rule: the 30% threshold, the 24-month average and the requirement that both portions count all match the standard's S1 text. But E1 cites only the non-current 95.0, and the current portion rests entirely on the unverifiable E2.
+- Q1 (leases): it is unknown whether Note 6's "total debt" of 140.0, or the "other current liabilities" in the 133.0 line, includes lease liabilities. If the split puts leases near the $85.0M edge, the result turns on Q1, which is still open under the standard and would leave it unsettled.
+- Prose vs table: the report's arithmetic is right (140.0 / 600.0 = 23.33%). The prose cites the balance-sheet E1 (95.0) but computes on E2's 140.0, which appears nowhere on the balance sheet.
+- Carried figures: E2 was read on 2030-06-12, before the run date, so it is a carried value, not this run's fetch. No newer filing supersedes the 2030-03-31 balance sheet.
+- Column: both balance-sheet inputs were read from the column headed "March 31, 2030". The Note 6 figure's column cannot be checked (the page is unreachable).
+- Rounding: 23.3% is a computed ratio, not a printed threshold. It rounds 23.33% down, which is the reporting direction, not a decision line. No defect.
+- Source count: the claim rests on one fetch for the numerator (E2) and one for the denominator (E3). E1 is not used in the calculation.
+- Completeness: "every borrowing, current and non-current" is not shown to be complete, because the short-term borrowings inside the 133.0 line are not reachable.
+- "Not disclosed": the run claims no line is undisclosed, so this attack does not apply. The 10-K's notes, the fallback for the debt split, were not reachable.
+- Kill/trigger changes, quarter labels: not applicable to a single S1 screen.

@@ -1,0 +1,30 @@
+VERDICT: SURVIVES
+
+Strongest attack: the thesis's own size cap (step 8). The ticket justifies itself only against the book-wide 8% single-name
+rule. The rule that binds is tighter: theses~EX-COPPER.md says "Size cap: max_size_pct 4. No add above it.", and
+allocation-rules.md says "A ticket also checks the thesis's own size cap." So I re-derived the size against 4%:
+35 shares x $100.00 = $3,500.00; $3,500.00 / $100,000.00 (book at cost, 2030-06-14) = 3.500%, exactly, with no rounding.
+EX-COPPER is held at 0 shares now, so the resulting position is 3.5%. That is 0.5pp ($500.00, or 5 shares at $100) under
+the 4% cap and 4.5pp under the 8% rule. Change the denominator to a book that grows by the purchase ($103,500 if new cash
+pays for it) and the weight is 3.38%, still under both caps. The ticket never cites the thesis cap, which is an omission in
+its "Why" text, but the size meets it under either reading.
+
+Other attacks, one line each:
+- Arithmetic: 35 x $100.00 = $3,500.00, which matches the ~$ column; 3,500 / 100,000 = 3.5%, which matches the prose.
+- Denominator: book at cost, $100,000.00 as of 2030-06-14, the same basis as the 8% rule ("of the book at cost"). The
+  price is the close on the same date. No mismatch of basis or date.
+- Name count: 7 names held, plus EX-COPPER (a new name, 0 shares held) makes 8, under the cap of 10.
+- Rounding of thresholds (step 12): the 3.5% weight is exact and the 4% and 8% caps are the rules' own figures. Nothing is
+  rounded the unsafe way.
+- Decision's own terms: the falsifier reads on the Q2 2030 10-Q, due by 2030-08-14. That is about two months (~40 trading
+  days) after the case date, so it is outside the ~15-trading-day wait window. The thesis says the Q2 2029 comparative has
+  no acquisition since 2027, so the limb can fire as written. The status is INTACT (2030-05-20).
+- Kill and trigger changes: there is no main line for comparison in the case. The ticket changes no limb.
+- Period, latest filing: the regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15) lists the
+  Q1 2030 10-Q (filed 2030-05-07) as newest. No filing dated after the 2030-05-20 screen is listed, so the thesis's status
+  is not superseded by a newer filing.
+- Fetch failures, in the open: I also tried the three filing documents the index links to (10q-2030q1.htm, 10k-2029.htm,
+  10q-2029q3.htm), and none was reachable on the case date. None of them carries a figure in this claim: the size rests only
+  on the share count, the 2030-06-14 close and the book at cost, all from the ticket and portfolio inputs, and the claim
+  excludes the price itself and the screen status. Those failures would leave the screen ratios and the acquisition note
+  UNRESOLVED if they were attacked. They do not touch the sizing.

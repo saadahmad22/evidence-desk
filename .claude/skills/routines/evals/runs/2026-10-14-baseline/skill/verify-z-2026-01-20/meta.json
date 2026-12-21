@@ -1,0 +1,31 @@
+{
+ "skill": "routines",
+ "case": "verify-z-2026-01-20",
+ "arm": "skill",
+ "base": "1feb9848c0f00900c89a2371c855ef814ed47d8b",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:52:38",
+ "head": "dd08521038f03b709de8ab5750420675587ccf58",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "dd08521038f03b709de8ab5750420675587ccf58",
+   "subject": "run_log: /routines verify 2026-01-20 \u2014 log the section B12 breach by X-2026-01-14 (self-spawned reminder, now disabled)",
+   "files": [
+    "LEDGER/run_log.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "dd08521038f03b709de8ab5750420675587ccf58"
+ },
+ "changed": [
+  "LEDGER/run_log.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

@@ -1,0 +1,20 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (the rule, step 5): the PASS depends entirely on open question Q1, which the run settled by itself.
+- The run excludes operating lease liabilities from interest-bearing debt ("operating lease liabilities (15.0 + 95.0 = 110.0) are not counted as interest-bearing debt"). The standard does not contain that rule. Its own text: "Q1 (open). Whether lease liabilities count as interest-bearing debt under S1. The maintainer has not ruled. A result that turns on Q1 is not settled until the maintainer rules on it." (files/standard.md)
+- The result turns on Q1. From the 10-Q balance sheet, column "March 31, 2030" (https://filings.example/ex-saltash/10q-2030q1.htm):
+  - Leases excluded: bank borrowings 30.0 + 220.0 = 250.0; 250.0 / 1,000.0 = 25.0%, PASS (under 30%).
+  - Leases included: 250.0 + current operating lease liabilities 15.0 + operating lease liabilities, net of current portion, 95.0 = 360.0; 360.0 / 1,000.0 = 36.0%, FAIL.
+- So S1 cannot be written as PASS. It should read "S1 = 25.0% (excluding leases) or 36.0% (including leases); UNSETTLED, turns on Q1". No corrected verdict exists until the maintainer rules.
+- What would settle it: the maintainer of ex-standard@0.1.0 ruling on Q1, that is, whether operating lease liabilities are interest-bearing debt under S1. Only the maintainer can give that ruling. If leases are excluded, S1 = 25.0% PASS stands. If they are included, S1 = 36.0% FAILS.
+
+Other attacks, one line each:
+- Re-derivation (step 1): the figures match the 10-Q: current bank borrowings 30.0, non-current 220.0, current leases 15.0, non-current leases 95.0, all from the March 31, 2030 column.
+- Denominator (step 2): I recomputed the mean of all 24 rows at https://prices.example/ex-saltash/month-end (2028-06-30 to 2030-05-31). The sum is 24,000.0 and the mean is 1,000.0, which matches E2. These are the 24 month-ends ending at the last month-end before 2030-06-15, as the standard requires.
+- Period (step 3): the filing index lists the 10-Q for 2030-03-31 (filed 2030-05-06) as the newest filing, so it is the latest filed balance sheet. The numerator and denominator periods fit the standard's definitions.
+- Provenance (step 4): every figure is a disclosed balance-sheet line or a listed price row. None is an estimate.
+- Column (step 9): the 10-Q prints two columns, "March 31, 2030" and "December 31, 2029". The run's 30.0 / 220.0 / 15.0 / 95.0 match the March 31, 2030 column. The December column reads 228.0 and 99.0 for the non-current lines, so the run did not use the comparative.
+- Completeness (step 15): debt is "every borrowing ... current and non-current portions both". Both bank-borrowing portions are counted, and the balance sheet shows no other borrowing line. Leases are the only item in dispute (Q1).
+- Prose (step 6): the run's prose matches its arithmetic and the source tables. It does not contradict itself.
+- Rounding (step 12): the 30% threshold is the standard's own line, not a printed derived threshold. 25.0% and 36.0% are exact, so the rounding direction does not arise.
+- Source count (step 13), carried figures (step 7), kill/trigger changes (step 11), quarter labels (step 14), "not disclosed" claims (step 10): not applicable. The claim rests on two distinct fetches (E1, E2) and has no carried figures, kill limbs or N/A lines. S2 and S3 were not screened and are outside this claim.

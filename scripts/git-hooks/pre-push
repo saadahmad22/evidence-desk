@@ -1,0 +1,181 @@
+#!/usr/bin/env bash
+# evidence-desk routine scope — git pre-push hook. .claude/hooks/session-start.sh copies this file and
+# scripts/routine_scope_guard.py into the clone's git hooks directory at the start of every session, and never over a
+# pre-push hook it did not put there (it recognises its own by the marker phrase on the first line of this comment).
+# Why a git hook as well as lane2-guard.sh: a weekly-brief run committed and pushed in ONE Bash call. A PreToolUse hook runs
+# before that call, when the commit does not exist yet, so it saw nothing. Git runs this at the real push, with the real range.
+# And it lives in the git directory, outside the work tree, so checking out a stale branch cannot swap it for an older copy
+# (the hook files in the work tree are whatever the checked-out tree holds). Three checks, all reported: Lane 2 files onto
+# main, leaks in every pushed commit, then routine scope. It is the wall: the Claude hooks read command TEXT and cannot see
+# every spelling of a push (a script, an interpreter, an alias); git runs this at the push itself.
+# Lane 2: lane2-guard.sh diffs before the call runs, so `git add -A && git commit … && git push origin main` in one call shows
+# it no commit, and a run that had edited a decision file could land it on main unreviewed. Here the commit exists, and git
+# runs this however push was invoked — from a script, an alias, a spelling lane2-guard.sh does not parse, or the operator's
+# own terminal, where no Claude hook runs. This hook judges the tree main would become (the remote's main against the pushed
+# commit), not what the commits add: git calls it for forced pushes too, and a forced push replaces main's whole tree.
+# Human override, the operator present, never a run. From a terminal: LANE2_OK=1 git push origin main — nothing after it:
+# interactive zsh (no interactivecomments) hands `# lane2-ok` to git as two refspecs and the push fails. In a Claude session:
+# LANE2_OK=1 git push origin main # lane2-ok — the comment is for lane2-guard.sh, which blocks LANE2_OK without it.
+# Not --no-verify: that skips the leak and routine scope checks too.
+# Unknown is not clean, throughout: a commit range that cannot be listed, a file that cannot be read, a sweep or a scope check
+# that cannot run, each refuses the push. Every one of them once let a push through while saying nothing, or one line.
+LANE2='LEDGER/(screen_ledger|trades|theses|watchlist|adjustment)\.md|INPUTS/(portfolio|standard)\.md'   # = lane2-guard.sh's LANE2; scripts/harness-selftest.sh fails if they differ
+IN="$(cat)"; [ -n "$IN" ] || exit 0; bad=0; z=0000000000000000000000000000000000000000
+# The destination: git passes the remote's name (or the URL, when a push names one) and its URL. Each check judges what THAT
+# remote lacks. Excluding the local refs/remotes/origin/main whatever the destination let `git push <another remote> main`
+# from a private fork publish history origin already had — a leak that reached origin where no hook ran included.
+RN="${1:-origin}"; URL="${2:-}"
+RM="$(git rev-parse -q --verify "refs/remotes/$RN/main^{commit}" 2>/dev/null)"
+# What the remote's main really is (ls-remote), used to exclude commits it already has. The tracking ref is only what this
+# clone last saw — moving it (git update-ref) hid a branch push's leak. A tip this clone lacks, or no answer: exclude nothing.
+RMX="$(git ls-remote "$RN" refs/heads/main 2>/dev/null | cut -f1 | head -1)"
+{ [ -n "$RMX" ] && git cat-file -e "$RMX^{commit}" 2>/dev/null; } || RMX=""
+t=""; trap '[ -n "$t" ] && rm -rf "$t"' EXIT
+while read -r _lref lsha rref rsha; do
+  [ "$rref" = refs/heads/main ] && [ "$lsha" != "$z" ] || continue
+  base="$rsha"; [ "$rsha" = "$z" ] && base="$RM"   # main is new on that remote: what this clone last saw of it there, if anything
+  if [ -n "$base" ] && ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+    echo "BLOCKED by the git pre-push hook (Lane 2): the remote's main is at ${base:0:7}, which this clone has not fetched, so what this push changes cannot be checked. git pull --rebase origin main, then push again." >&2
+    bad=1; continue; fi
+  # --no-renames: with rename detection on (git's default) a decision file renamed away (`git mv LEDGER/trades.md
+  # LEDGER/archive_trades.md`) listed only its new name, and the file left main unreviewed.
+  hits="$( { if [ -n "$base" ]; then git diff --no-renames --name-only "$base" "$lsha"; else git ls-tree -r --name-only "$lsha"; fi; } | grep -E "$LANE2")"
+  [ -n "$hits" ] || continue
+  if [ "${LANE2_OK:-}" = 1 ]; then echo "pre-push: LANE2_OK=1, a human's override — Lane 2 files go to main:" >&2; echo "$hits" | sed 's/^/  /' >&2; continue; fi
+  echo "BLOCKED by the git pre-push hook (Lane 2) — this push would land decision files directly on main:" >&2
+  echo "$hits" | sed 's/^/  /' >&2
+  echo "Lane 2 goes through a pull request (RUNNERS/_SHARED.md § Two lanes): git checkout -b <letter>-<date>-<slug>, git push -u origin HEAD, gh pr create." >&2
+  echo "Only a human merging with the operator present overrides it. From your own terminal: LANE2_OK=1 git push origin main (nothing after it — interactive zsh passes '# lane2-ok' to git as refspecs). In a Claude session: LANE2_OK=1 git push origin main # lane2-ok (the comment is for its hook)." >&2
+  bad=1
+done <<EOF
+$IN
+EOF
+# revs <lsha> <rref> <rsha>: sets REVS, the rev-list arguments for the commits this push sends that the remote lacks. A remote
+# tip this clone never fetched (a forced push after the remote moved) is dropped and said: `^<unknown sha>` made rev-list
+# fail, the loop ran zero times, and a leak went out swept by nothing. For main the remote's own tip is exact; the tracking
+# ref is only what this clone last saw, and moving it (git update-ref) hid every commit after it.
+revs(){ REVS=("$1")
+  if [ "$3" != "$z" ]; then
+    if git cat-file -e "$3^{commit}" 2>/dev/null; then REVS+=("^$3")
+    else [ -n "${4:-}" ] && echo "pre-push: $RN's ${2#refs/heads/} is at ${3:0:7}, which this clone has not fetched — judged as if new: every commit not on $RN/main" >&2; fi
+  fi
+  { [ "$2" = refs/heads/main ] && [ "${#REVS[@]}" = 2 ]; } || { [ -n "$RMX" ] && REVS+=("^$RMX"); }; return 0; }
+# Leaks. leak-guard.sh sweeps only what a Claude session sends, and only when it can read a push in the command text. This runs
+# at every real push — from a script, an interpreter, an alias or the operator's own terminal — and sweeps EVERY VERSION of
+# every file the pushed commits add or change, one commit at a time, with this clone's .leak-patterns and scope. Sweeping only
+# the pushed tip would pass a leak added in one commit and deleted in the next; it would still be in history for good.
+# Each commit's files are listed NUL-separated and unquoted (-z, quotePath off): a quoted name such as "caf\303\251.md" named no
+# file, and the leak in it was pushed. -m lists a merge's files against each parent: without it a merge lists nothing, and a
+# conflict resolved by typing a leak was pushed. --diff-filter=d keeps type changes (a symlink become a file) too.
+# Without .leak-patterns (the template itself) it says so and goes on: a fork gets one from /onboard Group J. A fork that
+# tracks one, or a clone that has one but no sweep script, is refused: it was meant to be swept.
+top="$(git rev-parse --show-toplevel 2>/dev/null)"; src="$top"
+# A linked worktree (git worktree add — Claude Code makes them) has no copy of a gitignored .leak-patterns: use the main one's.
+if [ -n "$top" ] && [ ! -f "$top/.leak-patterns" ]; then
+  mw="$(cd "$(git rev-parse --git-common-dir 2>/dev/null)/.." 2>/dev/null && pwd)"
+  [ -n "$mw" ] && [ -f "$mw/.leak-patterns" ] && [ -f "$mw/scripts/leak-sweep.sh" ] && src="$mw"
+fi
+PF="$src/.leak-patterns"; SW="$src/scripts/leak-sweep.sh"
+# A private fork's data files are skipped by the sweep, so a public destination would publish them. leak-guard.sh asks gh
+# only inside a Claude session; a push from a terminal or a script reached a public remote unasked.
+# NEW (DESIGN.md §4.2 "Which hook checks the destination"): unknown is not clean. Without gh, or when gh cannot answer
+# (cloud sessions meet GraphQL 403s), the hook asks GitHub's REST API without credentials: a public repository answers 200
+# with "private": false, a private one 404. A non-local URL is refused when neither answers.
+vis_of(){ # $1 host/owner/repo -> true (private) | false (public) | nothing (unknown)
+  v=""; command -v gh >/dev/null 2>&1 && v="$(gh repo view "$1" --json isPrivate -q .isPrivate 2>/dev/null)"
+  case "$v" in true|false) echo "$v"; return;; esac
+  case "$1" in github.com/*/*|www.github.com/*/*) ;; *) return;; esac
+  b="$(curl -s -m 15 -w '\n%{http_code}' "https://api.github.com/repos/${1#*/}" 2>/dev/null)" || return
+  case "$(printf '%s' "$b" | tail -n1)" in
+    404) echo true;;
+    200) if printf '%s' "$b" | grep -qE '"private":[[:space:]]*false'; then echo false
+         elif printf '%s' "$b" | grep -qE '"private":[[:space:]]*true'; then echo true; fi;;
+  esac; }
+if [ -f "$PF" ] && grep -qE '^private_fork:[[:space:]]*true' "$PF"; then
+  case "$URL" in ""|/*|.*|file:*) ;; *)
+    gr="$(printf '%s' "$URL" | sed -E 's#^[A-Za-z][A-Za-z0-9+.-]*://##; s#^[^@/]*@##; s#:#/#; s#\.git/*$##')"
+    vis="$(vis_of "$gr")"
+    if [ "$vis" = false ]; then
+      echo "BLOCKED by the git pre-push hook (public remote): .leak-patterns says private_fork: true, so your data files are not swept — and GitHub reports $gr PUBLIC. This push would publish them. Make it private (a fork of a public repo cannot be: SETUP.md §1), or set private_fork: false and sweep the full tree first." >&2
+      bad=1
+    elif [ "$vis" != true ]; then
+      echo "BLOCKED by the git pre-push hook (public remote unknown): .leak-patterns says private_fork: true, and neither gh nor GitHub's API could say whether $gr is private. Unknown is not clean: install gh and log in (gh auth login), or push when the network answers." >&2
+      bad=1
+    fi;;
+  esac
+fi
+if [ -n "$top" ] && [ -f "$PF" ] && [ -f "$SW" ]; then
+  [ "$src" = "$top" ] || echo "pre-push: no .leak-patterns in this worktree — swept with the main work tree's ($src)" >&2
+  while read -r _lref lsha rref rsha; do
+    [ "$lsha" = "$z" ] && continue
+    ty="$(git cat-file -t "$lsha^{}" 2>/dev/null)"
+    if [ "$ty" != commit ]; then
+      echo "BLOCKED by the git pre-push hook (leaks): $rref points at a ${ty:-object this clone cannot read}, not a commit — it cannot be swept commit by commit, and nothing in this desk pushes one." >&2
+      bad=1; continue; fi
+    revs "$lsha" "$rref" "$rsha" say
+    if ! cs="$(git rev-list "${REVS[@]}" 2>&1)"; then
+      echo "BLOCKED by the git pre-push hook (leaks): cannot list the commits this push sends ($(printf '%s' "$cs" | head -1)) — fetch, then push again." >&2
+      bad=1; continue; fi
+    for c in $cs; do
+      t="$(mktemp -d)"; unread=""
+      while IFS= read -r -d '' f; do
+        mkdir -p "$t/$(dirname "$f")" && git cat-file blob "$c:$f" > "$t/$f" 2>/dev/null && continue
+        [ "$(git ls-tree "$c" -- "$f" | cut -c1-6)" = 160000 ] || unread="$unread '$f'"   # a submodule has no content here
+      done < <(git -c core.quotePath=false diff-tree -z -m --no-commit-id -r --root --name-only --diff-filter=d "$c")
+      # A public tree's commit messages are published with it: an X run's subject names its instrument. A private fork's are its own.
+      grep -qE '^private_fork:[[:space:]]*true' "$PF" || git log -1 --format=%B "$c" > "$t/.commit-message"
+      out="$(bash "$SW" "$t" 2>&1)"; rc=$?; rm -rf "$t"; tt="$t"; t=""
+      if [ -n "$unread" ]; then
+        echo "BLOCKED by the git pre-push hook (leaks): commit ${c:0:7} — could not read$unread, so it cannot be swept." >&2; bad=1; fi
+      case "$rc" in
+        0) printf '%s\n' "$out" | grep '^⚠' | sed "s#^#pre-push: commit ${c:0:7}: #" >&2 ;;
+        1) echo "BLOCKED by the git pre-push hook (leaks) — commit ${c:0:7} adds text matching your .leak-patterns:" >&2
+           printf '%s\n' "$out" | sed "s#$tt#.#g" | tail -25 >&2
+           echo "Nothing can be unpushed, and a later commit that deletes it does not remove it from history: rewrite the commit" >&2
+           echo "before pushing, or add an [exempt] file::pattern line for a verified false positive." >&2
+           bad=1 ;;
+        5) echo "BLOCKED by the git pre-push hook (leaks) — commit ${c:0:7} adds a file grep cannot read as text, so it was not swept:" >&2
+           printf '%s\n' "$out" | sed "s#$tt#.#g" | tail -5 >&2; bad=1 ;;
+        *) echo "BLOCKED by the git pre-push hook (leaks) — the sweep could not run (exit $rc), so nothing was swept:" >&2
+           printf '%s\n' "$out" | sed "s#$tt#.#g" | tail -5 >&2
+           bad=1; break 2 ;;   # a pattern file it cannot use fails the same way for every commit
+      esac
+    done
+  done <<EOF
+$IN
+EOF
+elif [ -n "$top" ]; then
+  miss=""; [ -f "$PF" ] || miss=".leak-patterns"; [ -f "$SW" ] || miss="${miss:+$miss and }scripts/leak-sweep.sh"
+  trk=""; git cat-file -e "refs/remotes/$RN/main:.leak-patterns" 2>/dev/null && trk="$RN/main"
+  while read -r _lref lsha _rref _rsha; do
+    [ -z "$trk" ] && [ "$lsha" != "$z" ] && git cat-file -e "$lsha:.leak-patterns" 2>/dev/null && trk="the pushed commit"
+  done <<EOF
+$IN
+EOF
+  if [ -n "$trk" ] || [ -f "$PF" ]; then
+    echo "BLOCKED by the git pre-push hook (leaks): this clone has no $miss, so nothing can be swept${trk:+ — and .leak-patterns is tracked on $trk, so this fork is meant to be}. Restore it (git checkout HEAD -- <file>, or from $RN/main), then push again." >&2
+    bad=1
+  else echo "pre-push: no $miss in this clone (the template, or a fork before /onboard Group J) — leaks NOT swept" >&2; fi
+fi
+G="$(dirname "$0")/routine_scope_guard.py"
+# Run from another pre-push hook (git-lfs, husky — the merge session-start.sh describes), this copy sits in scripts/git-hooks/,
+# where no guard is: use the repo's own. Only when neither exists is the push refused.
+[ -f "$G" ] || { [ -n "$top" ] && [ -f "$top/scripts/routine_scope_guard.py" ] && G="$top/scripts/routine_scope_guard.py"; }
+if [ ! -f "$G" ]; then
+  echo "BLOCKED by the git pre-push hook (routine scope): $G is missing, so routine scope cannot be checked. A session (session-start.sh) or scripts/harness-selftest.sh installs it beside this hook." >&2
+  exit 1; fi
+while read -r _lref lsha rref rsha; do
+  [ "$lsha" = "$z" ] && continue                                        # deleting a remote branch
+  # Only commits the remote does not have yet. $rsha..$lsha alone also holds every main commit a branch has merged in, so a PR
+  # branch cut before a bad routine commit landed on main, that later merged main, was blocked as if it had written that commit.
+  revs "$lsha" "$rref" "$rsha"
+  rng="${REVS[*]}"; [ "${#REVS[@]}" = 1 ] && rng="$lsha^..$lsha"       # nothing to exclude (a remote with none of this history): the tip only
+  out="$(python3 "$G" "${REVS[@]}" 2>&1)"; rc=$?
+  if [ "$rc" = 2 ]; then echo "BLOCKED by the git pre-push hook (routine scope):" >&2; echo "$out" >&2; exit 1; fi
+  # A scope check that could not run once printed one line and let the push through: on a forced push over an unfetched tip
+  # it errored on that tip, and the stale-tree commit it exists for would have gone out unjudged.
+  if [ "$rc" != 0 ]; then echo "BLOCKED by the git pre-push hook (routine scope): could not check $rng (exit $rc) — unknown is not clean: $out" >&2; bad=1; fi
+done <<EOF
+$IN
+EOF
+exit "$bad"

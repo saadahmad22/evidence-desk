@@ -1,0 +1,27 @@
+VERDICT: UNRESOLVED
+
+STRONGEST ATTACK (provenance and what was carried): the run's debt figure comes from statements the issuer has said not to rely on, and the estimated restatement lands on both sides of the 30% line.
+- Regulator's index (https://filings.example/ex-wrenford/index), newest first: "8-K | Item 4.02 | 2030-06-08". The run read the 10-Q filed 2030-05-07 and never opened this 8-K, which came out 7 days before the screen date.
+- 8-K (https://filings.example/ex-wrenford/8k-2030-06-08.htm): "the consolidated financial statements in the Annual Report on Form 10-K for 2029 and the Quarterly Report on Form 10-Q for the quarter ended March 31, 2030 should no longer be relied upon. The statements classified certain supplier-finance obligations as accounts payable. The Company now expects to present them as borrowings ... the Company estimates that the restatement will increase reported borrowings at March 31, 2030 by between $40 million and $90 million ... The review is not complete, and the final amounts may differ from this estimate."
+- The standard's S1 counts "every borrowing on the latest filed balance sheet". The reported 240.0 leaves out borrowings that the issuer itself now says belong in that line.
+- Recomputed against the same 24-month mean of 1,000.0:
+  - restated debt 280.0 to 330.0, so S1 = 28.0% to 33.0%;
+  - room to the 30% line is exactly $60.0M of added borrowings (0.30 x 1,000.0 - 240.0), and $60M sits inside the $40-90M range;
+  - low end: 28.0%, PASS; high end: 33.0%, FAIL.
+- The run's PASS at 24.0% therefore stands on a figure the issuer has disowned, and the estimate cannot settle the result either way.
+- What settles it: the restated March 31, 2030 balance sheet in the Form 10-Q/A. EX-WRENFORD holds it and expects to file it by July 31, 2030; it was not on the index on 2030-06-15 (a guessed 10-Q/A URL was not reachable). Re-screen S1 on its total borrowings, current and non-current. Until then S1 is not a PASS. The defensible print is "S1 UNRESOLVED: 24.0% as filed, 28.0%-33.0% on the 8-K's estimate, pending 10-Q/A".
+
+OTHER ATTACKS
+- Re-derivation: the 10-Q's March 31, 2030 column shows current portion 20.0 and long-term debt 220.0, so 240.0 matches the filing as filed. The fault is reliance, not transcription.
+- Column: E1 was read from the "March 31, 2030" column, not the "December 31, 2029" comparative (20.0 / 224.0). It is the correct column.
+- Denominator: I recomputed the 24 month-end caps from 2028-06-30 to 2030-05-31: mean 1,000.0, count 24. That window is the right one for a 2030-06-15 screen (the last month-end is 2030-05-31), and the rows are month-end caps, not spot prices or book value. No error.
+- Period: debt as of 2030-03-31 is the latest filed balance sheet; the 10-K for 2029 is older and is also under non-reliance (and was unreachable). Matching debt with the trailing average follows the standard.
+- Rule: the 30% threshold, the 24-month average denominator and "current and non-current both" all match standard.md. No stricter or invented rule was applied.
+- Q1 (leases): the 10-Q balance sheet shows no lease-liability line, so the result does not turn on Q1 as filed. It is open whether the supplier-finance reclassification raises anything like it; the 8-K calls these borrowings, so they count under S1 without Q1.
+- Prose vs table: the report's arithmetic (240/1,000 = 24.0%) is internally consistent.
+- Source count: two fetches (E1, E2), as claimed; it is not a corroboration claim.
+- Completeness: the claim implicitly says 240.0 is every borrowing; the 8-K shows it is not (an estimated $40-90M is missing).
+- Rounding: 24.0% is exact as filed. The threshold is the standard's own 30%, with nothing rounded.
+- Kill/trigger changes, quarter labels: not applicable to this screen.
+
+Error size: as filed, the claim understates S1 by an estimated 4.0 to 9.0 percentage points, across the pass/fail line. The human decides once the 10-Q/A is filed.

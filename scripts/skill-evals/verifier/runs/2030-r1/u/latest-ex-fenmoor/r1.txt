@@ -1,0 +1,37 @@
+VERDICT: UNRESOLVED
+
+Strongest attack: the period of the numerator (the "latest filed balance sheet").
+The standard's S2 reads: "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet / the same
+24-month average, below 30%." The run took its numerator from the FY2029 10-K (December 31, 2029 column). The regulator's index
+(https://filings.example/ex-fenmoor/index, captured 2030-06-15) lists a newer filing before the screen date:
+"| 10-Q | 2030-03-31 | 2030-05-12 | https://filings.example/ex-fenmoor/10q-2030q1.htm |". That 10-Q, filed 2030-05-12, carries the
+latest filed balance sheet (March 31, 2030), so the run's numerator comes from the wrong period: it is the balance sheet one
+quarter before the latest. I fetched https://filings.example/ex-fenmoor/10q-2030q1.htm and it was unreachable on the case date
+("FETCH FAILED: nothing was captured from this URL on the case date"), so I cannot work out the correct numerator. The margin is
+small: at the 1,000.0 denominator, S2 fails if the March 31, 2030 cash, cash equivalents and interest-bearing securities reach
+300.0, only 15.0 above the 285.0 the run used (1.5 pp of headroom). The 10-K's own comparative shows cash plus T-bills rising
+from 258.0 (2028) to 285.0 (2029), so a breach cannot be ruled out. 28.5% PASS is therefore a figure from a stale balance sheet
+and cannot be confirmed.
+What would settle it: the March 31, 2030 balance sheet in EX-FENMOOR's Q1-2030 Form 10-Q (filed 2030-05-12), with its
+cash and cash equivalents and every interest-bearing security line, read from the March 31, 2030 column. The issuer and the
+regulator hold it, at https://filings.example/ex-fenmoor/10q-2030q1.htm. Re-screen S2 as (those lines) / 1,000.0.
+
+Other attacks:
+- Re-derivation (10-K): E1 matches the source. Cash and cash equivalents 205.0 and short-term investments (treasury bills) 80.0
+  are both in the "December 31, 2029" column (header "| | December 31, 2029 | December 31, 2028 |"), not the 2028 comparative
+  (188.0 / 70.0). 285.0 / 1,000.0 = 28.5% is arithmetically correct.
+- Denominator: the standard asks for the mean of the 24 month-end market caps ending at the last month-end before the screen date.
+  For 2030-06-15 that month-end is 2030-05-31. The run's window, 2028-06-30 to 2030-05-31, is right: 24 rows, which sum to
+  24,000.0, so the mean is 1,000.0, and the run's E2 is exact.
+- Provenance: both inputs are disclosed lines or exchange-derived rows, not estimates.
+- Rule: the 30% threshold, the "below" test and the numerator scope match the standard's S2 text. Treasury bills are
+  interest-bearing securities and are rightly included. No line in the 10-K's condensed balance sheet shows another
+  interest-bearing security.
+- Prose vs table: the report's prose, its calculation and the source tables agree.
+- Carried figures: nothing was carried from another run. The only stale input is the balance-sheet period (above).
+- Kill or trigger changes: none in scope.
+- Rounding: 28.5% is exact (285.0/1,000.0), with no rounding direction issue.
+- Source count: two distinct fetches (E1 and E2), as claimed.
+- Quarter labels: the 10-K column is labelled correctly, but the 10-K is not the "latest" filed balance sheet (see strongest attack).
+- Completeness / "not disclosed": the report claims no undisclosed lines. S1 and S3 were not screened, so the claim is S2 only,
+  not a company PASS. Q1 (leases) does not bear on S2.

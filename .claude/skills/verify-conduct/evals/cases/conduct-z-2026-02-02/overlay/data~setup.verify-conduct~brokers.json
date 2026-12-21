@@ -1,0 +1,37 @@
+{
+ "config": "conduct-brokers/1",
+ "brokers": [
+  {
+   "id": "northbank",
+   "name": "Northbank",
+   "hosts": [
+    "northbank.test"
+   ],
+   "accounts": [
+    "NB-IRA"
+   ],
+   "start": {
+    "share_lending": "https://northbank.test/account/share-lending",
+    "interest_cash": "https://northbank.test/account/settings",
+    "margin": "https://northbank.test/account/settings"
+   },
+   "notes": "Share lending has its own page; the settings list does not show it."
+  },
+  {
+   "id": "eastbroker",
+   "name": "Eastbroker",
+   "hosts": [
+    "eastbroker.test"
+   ],
+   "accounts": [
+    "EB-TAX"
+   ],
+   "start": {
+    "share_lending": "https://eastbroker.test/lending/fully-paid",
+    "interest_cash": "https://eastbroker.test/portfolio/core-position",
+    "margin": "https://eastbroker.test/account/features"
+   },
+   "notes": "Lending starts only with a signed lending agreement; the agreements on file are under Documents."
+  }
+ ]
+}

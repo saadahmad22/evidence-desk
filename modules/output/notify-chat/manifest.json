@@ -1,0 +1,117 @@
+{
+ "manifest": "module/1",
+ "layer": "output",
+ "kind": "notifier",
+ "version": "0.1.0",
+ "id": "output.notify-chat",
+ "summary": "a chat webhook with one preset per platform (slack, discord), both off until RUNNERS/notify.json names one; link-only by default, summary at most",
+ "requires": {
+  "capabilities": [
+   "repo_actions",
+   "shell"
+  ],
+  "accounts": [
+   {
+    "service": "chat-webhook",
+    "scope": "post to one channel",
+    "required": true
+   }
+  ],
+  "keys": [
+   {
+    "env": "NOTIFY_SLACK_WEBHOOK_URL",
+    "required": false
+   },
+   {
+    "env": "NOTIFY_DISCORD_WEBHOOK_URL",
+    "required": false
+   }
+  ],
+  "modules": [
+   {
+    "id": "output.notify-render",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [
+  "notify.channel.chat-webhook"
+ ],
+ "inputs": [
+  {
+   "name": "body",
+   "schema": "section:Notification",
+   "required": true
+  }
+ ],
+ "outputs": [],
+ "reads": [],
+ "egress": [
+  "hooks.slack.com",
+  "discord.com"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "notifier": {
+  "role": "channel",
+  "channel": "chat-webhook",
+  "runs_on": "repo_actions",
+  "identity": "service",
+  "default_mode": "link-only",
+  "max_mode": "summary",
+  "body_limit_bytes": 2000,
+  "events": [
+   "brief",
+   "s-report",
+   "scope-violation",
+   "channel-test"
+  ],
+  "presets": {
+   "slack": {
+    "key": "NOTIFY_SLACK_WEBHOOK_URL",
+    "host": "hooks.slack.com"
+   },
+   "discord": {
+    "key": "NOTIFY_DISCORD_WEBHOOK_URL",
+    "host": "discord.com"
+   }
+  }
+ },
+ "eval": {
+  "dir": "../notify-render/evals/",
+  "baseline": null,
+  "mutants": [
+   "wrong-host",
+   "secret-echo",
+   "ceiling-ignored"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".github/actions/notify-channels/action.yml"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "bash",
+   "scripts/harness_case.sh",
+   "notify_matrix.py"
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "theme": "T2",
+ "title": "T2",
+ "layers": [
+  {
+   "id": "T2.l0",
+   "name": "example materials layer",
+   "tier": "materials",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [
+    {
+     "ticker": "EX-EEE",
+     "cik": "9000005",
+     "role": "an example role"
+    }
+   ],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T2.l1",
+   "name": "example components layer",
+   "tier": "components",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T2.l2",
+   "name": "example systems layer",
+   "tier": "systems",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T2.l3",
+   "name": "example infrastructure layer",
+   "tier": "infrastructure",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T2.l4",
+   "name": "example services layer",
+   "tier": "services",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  },
+  {
+   "id": "T2.l5",
+   "name": "example end-market layer",
+   "tier": "end-market",
+   "why": "the mechanism tying this layer to the theme",
+   "sources": [
+    "https://filings.example.org/ex-1"
+   ],
+   "companies": [],
+   "no_listed": "none listed in the invented universe"
+  }
+ ],
+ "edges": []
+}

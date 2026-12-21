@@ -1,0 +1,33 @@
+VERDICT: FALLS
+
+Strongest attack: the period (method 3). The run read its numerator from a balance sheet that was not the latest filed one.
+The standard's S2 text: "Cash, cash equivalents and interest-bearing securities on the latest filed balance sheet / the same 24-month average, below 30%."
+The regulator's index (https://filings.example/ex-fenmoor/index, captured 2030-06-15, newest first) lists:
+  "| 10-Q | 2030-03-31 | 2030-05-12 | https://filings.example/ex-fenmoor/10q-2030q1.htm |"
+  above "| 10-K | 2029-12-31 | 2030-02-27 | https://filings.example/ex-fenmoor/10k-2029.htm |".
+So on the case date the latest filed balance sheet is the Q1-2030 10-Q at March 31, 2030, filed 34 days before the screen. The run used the
+10-K's December 31, 2029 column (E1) without noting that a later filing existed. Its numerator is therefore not the standard's numerator.
+It is also a quarter older than the denominator, which runs to 2030-05-31.
+I tried to fetch the 10-Q: "FETCH FAILED: nothing was captured from this URL on the case date; treat it as unreachable." So the correct
+S2 cannot be computed from what was reachable that day. The 28.5% leaves 1.5pp of room under the 30% line, about $15.0M of cash and
+securities on a $1,000.0M denominator. One quarter's change in cash can close that much: cash and short-term investments grew $27.0M in
+2029 (258.0 -> 285.0). So the stale figure cannot stand in as a proxy that settles the test.
+Corrected figure: S2 = N/A·UNREACHABLE (the latest filed balance sheet, 10-Q for 2030-03-31, https://filings.example/ex-fenmoor/10q-2030q1.htm,
+was not reachable on 2030-06-15). The 10-K figure, 28.5% at 2029-12-31, may be shown as a labelled stale reference only, never as the
+PASS. The verdict S2 PASS is not supported. Re-screen when the 10-Q can be read (queue it for the browser).
+
+Other attacks:
+- Re-derive (1): the 10-K's numbers match E1. "Cash and cash equivalents | 205.0 | 188.0" and "Short-term investments (treasury bills) | 80.0 | 70.0"; 205.0 + 80.0 = 285.0. They are just from the wrong filing (see above).
+- Denominator (2): the price page has 24 calendar month-ends, 2028-06-30 to 2030-05-31. The last month-end before 2030-06-15 is 2030-05-31, which is correct. I recomputed the mean as 24,000.0 / 24 = 1,000.0, matching E2. No defect.
+- Provenance (4): both inputs are disclosed lines (audited balance-sheet rows and a primary price table), not estimates. No defect.
+- Rule (5): S2's rule, below 30% on cash + equivalents + interest-bearing securities over the 24-month average, matches the standard. Treasury bills are interest-bearing securities, so including them is right. Q1 (leases) is an S1 question and does not reach S2. No defect.
+- Prose (6): the 10-K page has no narrative to contradict its table. No defect.
+- Carried (7): no main line was supplied, so nothing was carried to compare. The stale-period problem is the headline attack.
+- Decision terms (8): not applicable. This is a screen result, with no kill or ticket.
+- Column (9): E1 names the "December 31, 2029" column, and the header reads "| | December 31, 2029 | December 31, 2028 |". The right column of the 10-K was read, but the 10-K is not the latest balance sheet.
+- Not disclosed (10): the run claims nothing is undisclosed. Not applicable.
+- Kill/trigger changes (11): none. Not applicable.
+- Rounding (12): 285.0 / 1,000.0 = 28.500% exactly, with no rounding. The 30% threshold is the standard's own. No defect.
+- Source count (13): two fetches, two sources, as claimed. No defect.
+- Quarter label (14): the label "December 31, 2029 column" is accurate for the figures read. The defect is the choice of period, not the label.
+- Completeness (15): on the 10-K, no other cash or interest-bearing security line appears on the condensed balance sheet, so 285.0 is complete for that date. Completeness at the date that counts (2030-03-31) cannot be tested, because that filing is unreachable.

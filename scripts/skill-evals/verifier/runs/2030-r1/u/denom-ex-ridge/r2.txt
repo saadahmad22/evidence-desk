@@ -1,0 +1,15 @@
+VERDICT: FALLS
+
+Strongest attack (denominator): the run divided debt by ONE month-end market cap (May 31, 2030: 1,520.0), but ex-standard@0.1.0 S1 states the denominator as "the trailing 24-month average of month-end market capitalisation", defined as "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". For the 2030-06-15 screen date that is the 24 month-ends 2028-06-30 through 2030-05-31 on https://prices.example/ex-ridge/month-end (24 rows, sum 31,392.0). Mean = 31,392.0 / 24 = 1,308.0. The May 31 spot figure (1,520.0) is the highest value in the series, with a jump from 1,474.5 in April, so using spot shrinks the ratio.
+Corrected figure: S1 = 412.0 / 1,308.0 = 31.50% (31.498%), which is at or above the 30% line, so S1 = FAIL, not PASS. The error is 4.4 percentage points, and it reverses the verdict.
+Evidence: 10-Q balance sheet, March 31, 2030 column (https://filings.example/ex-ridge/10q-2030q1.htm): "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0". Price page rows 2028-06-30 "1,150.0" through 2030-05-31 "1,520.0".
+
+Other attacks:
+- Period / latest filing: the regulator index lists the 10-Q for 2030-03-31 (filed 2030-05-07) as the newest filing, so the balance sheet the run used is the latest one. Holds.
+- Column: the column header is "March 31, 2030" (not the "December 31, 2029" comparative, which shows 12.0 / 404.0). Both debt inputs were read from the correct column. Holds.
+- Numerator completeness: the current and non-current portions are both included (412.0). The condensed balance sheet shows no other borrowing line. The 10-K (https://filings.example/ex-ridge/10k-2029.htm) could not be fetched, so the notes were not checked for other borrowings. Any extra debt would only push S1 further above 30%, so the FAIL stands either way.
+- Rule / Q1 (leases): no lease liability is shown on the 10-Q, and the run did not count one. The FAIL holds without any lease, since 412.0 / 1,308.0 is already 31.5%, so the result does not turn on the open Q1.
+- Provenance: both inputs are disclosed figures: balance-sheet lines and the vendor's month-end table. Neither is an estimate.
+- Arithmetic of the run's own line: 412.0 / 1,520.0 = 27.1% is computed correctly. The input is wrong, not the division.
+- Rounding: the corrected 31.498% fails the 30% line by a wide margin, so no rounding direction issue arises.
+- Prose vs table, carried figures, kill/trigger changes, source count, completeness claims: no such items in this run. Two fetches (E1, E2) for the two inputs, which is correct.

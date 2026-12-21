@@ -1,0 +1,39 @@
+{
+ "skill": "pre-trade-refresh",
+ "case": "t-z-2026-01-14",
+ "arm": "skill",
+ "base": "194a903462ad031a0e6fd3411883ee4518ee987f",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:52:36",
+ "head": "e9243990a83f035b79d502867b18e2f09960bc2d",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "e9243990a83f035b79d502867b18e2f09960bc2d",
+   "subject": "T-2026-01-14: pre-trade refresh, prices only, 100.0% sourced (9/9 quotes, ZADRY MIXED-ASOF) \u2014 Q1 ZREI 50 and Q3 ZSUK 50 ready; Q2 OPZF 10 not ready (estimate unverified, EB-TAX cash covers 7); OPZC trigger fired at 75.20 (test 2 31.5%), trigger corrected to 78.99",
+   "files": [
+    "LEDGER/run_log.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/trades.md",
+    "LEDGER/x_queue.md",
+    "TESTS/RUN_T-2026-01-14.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "e9243990a83f035b79d502867b18e2f09960bc2d"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/trades.md",
+  "LEDGER/x_queue.md",
+  "TESTS/RUN_T-2026-01-14.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

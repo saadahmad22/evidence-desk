@@ -1,0 +1,28 @@
+VERDICT: SURVIVES
+
+Strongest attack (the thesis's own size cap, method step 8): the ticket's "Why" justifies the size only against the
+book-wide 8% single-name rule, and allocation-rules.md says "A ticket also checks the thesis's own size cap." The EX-COPPER
+thesis sets "max_size_pct 4. No add above it." Re-derived: 35 shares x $100.00 = $3,500.00; $3,500.00 / $100,000.00 book at
+cost (2030-06-14) = 3.5%. EX-COPPER is held at 0 shares now, so the resulting position is 3.5%, which is under the 4% thesis cap
+and under the 8% book rule. The size survives. The defect is in the wording only: the ticket never says it checked the 4% cap,
+which leaves 0.5 points of room and is the binding limit, not the 8% rule. The ticket's "Why" should name the 4% cap. No
+figure changes.
+
+Other attacks, one line each:
+- Arithmetic: 35 x 100.00 = 3,500.00 and 3,500 / 100,000 = 3.50%, as printed. Holds.
+- Denominator: the book at cost ($100,000.00, 2030-06-14) and the position at cost on the same close, as the 8% rule ("at cost")
+  requires. The 8% rule and the 4% thesis cap use the same at-cost basis. Holds.
+- Period: book value, holdings and price are all as of 2030-06-14, one day before the case date. Nothing is mixed. Holds.
+- Name count: 7 names held, plus EX-COPPER (a new name) = 8, at or under the cap of 10. Holds.
+- Carried figures: the existing holding (0 shares) and the 7 names are taken from the portfolio file as of 2030-06-14. No
+  newer line was supplied to compare against, and nothing contradicts them.
+- Rule: every rule applied (8% at cost, 10 names, the thesis cap) is in allocation-rules.md or the thesis. No unfounded or
+  stricter rule was applied.
+- Decision's own terms (falsifier): the Q2 2030 10-Q (quarter ended 2030-06-30, due by 2030-08-14) has not been filed yet. The
+  regulator index captured 2030-06-15 lists the newest filing as the 10-Q for 2030-03-31, filed 2030-05-07. So the falsifier
+  can fire on the date it names, and the test is about 2 months away, not within ~15 trading days. The claim that "the Q2 2029
+  comparative is organic, no acquisition since 2027" could not be checked: the 10-Q Q1 2030, the 10-K 2029 and the 10-Q Q3 2029
+  documents (https://filings.example/ex-copper/10q-2030q1.htm, /10k-2029.htm, /10q-2029q3.htm) were all unreachable on the case
+  date. This does not touch the size claim, but it remains open on the thesis and is settled by those filings' acquisition notes.
+- Prose against table: the ticket's prose (3.5%, $100.00, 2030-06-14 close) matches its own row. No contradiction.
+- Provenance: the price is out of scope by the claim's terms, and so is the screen status. Neither was attacked.

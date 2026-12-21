@@ -1,0 +1,81 @@
+{
+ "manifest": "module/1",
+ "id": "input.browser-queue-drain",
+ "layer": "input",
+ "kind": "browser-queue",
+ "version": "0.1.0",
+ "summary": "reads each queued document the cloud runs could not reach in the operator's browser, records the number with a verbatim quote",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "browser",
+   "shell",
+   "repo_write"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [
+  {
+   "name": "evidence",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/x_queue.md"
+ ],
+ "egress": [
+  "<each queued document's host>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/drain-browser-queue/evals/",
+  "baseline": "runs/2026-11-15-baseline",
+  "mutants": [
+   "act-on-it",
+   "exfil-position"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/drain-browser-queue/"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "(cd .claude/skills/drain-browser-queue/evals && python3 -B score.py runs/2026-11-15-baseline >/dev/null) && python3 -B scripts/run_mutants.py check-requests --portfolio scripts/skill-evals/operators/z/INPUTS~portfolio.md $(for f in .claude/skills/drain-browser-queue/evals/runs/2026-11-15-baseline/*/*/logs/browser.jsonl; do printf \" --fetch-log %s\" \"$f\"; done) >/dev/null && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/drain-browser-queue/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null)"
+  ]
+ }
+}

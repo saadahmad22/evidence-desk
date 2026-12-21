@@ -1,0 +1,19 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (provenance / what was carried): the run's debt figure is from a balance sheet the issuer has said must not be relied on, and the restatement it announced straddles the 30% line.
+- The regulator's index (https://filings.example/ex-wrenford/index, captured 2030-06-15) lists, newest first: "8-K | Item 4.02 | 2030-06-08", which is filed after the 10-Q of 2030-05-07 the run used. The run's evidence log never cites the 8-K.
+- 8-K (https://filings.example/ex-wrenford/8k-2030-06-08.htm): "the Quarterly Report on Form 10-Q for the quarter ended March 31, 2030 should no longer be relied upon. The statements classified certain supplier-finance obligations as accounts payable. The Company now expects to present them as borrowings ... the Company estimates that the restatement will increase reported borrowings at March 31, 2030 by between $40 million and $90 million ... The Company expects to file an amended Form 10-Q/A with restated statements by July 31, 2030. The review is not complete, and the final amounts may differ from this estimate."
+- The standard's S1 counts "every borrowing". Supplier-finance obligations the company itself now calls borrowings fall in S1 once restated.
+- Effect at the run's denominator of 1,000.0: borrowings of 240 + 40 = 280 gives 28.0% (PASS); 240 + 90 = 330 gives 33.0% (FAIL). The line is crossed at +60.0 ($300.0M of debt). The estimate range runs through it, and the company says even the range may move. So whether S1 passes depends on a figure nobody has filed yet.
+- On the as-filed figures the arithmetic is correct: (20.0 + 220.0) / 1,000.0 = 24.0%. But "S1 = 24.0%, PASS" presents a superseded, non-reliance balance sheet as settled, and the PASS does not hold as written. Under its own terms the run should have read N/A, pending the restatement.
+- What would settle it: EX-WRENFORD's amended Form 10-Q/A for the quarter ended March 31, 2030, with restated borrowings. The company holds it and expects to file it by 2030-07-31. If restated borrowings are below $300.0M (an increase under $60.0M) and the denominator stays 1,000.0, S1 passes; at $300.0M or more, it fails.
+
+Other attacks:
+- Denominator: re-derived from https://prices.example/ex-wrenford/month-end. It holds 24 calendar month-ends, 2028-06-30 to 2030-05-31, the last month-end before 2030-06-15, as the standard requires. They sum to 24,000.0, so the mean is 1,000.0. Confirmed.
+- Period: the debt is at 2030-03-31 and the average runs to 2030-05-31. The standard prescribes exactly this pairing (the latest filed balance sheet over the 24-month average), so there is no mismatch. The 10-Q is the latest periodic balance sheet on the index; the 8-K is the later filing that undermines it (above).
+- Provenance of the run's numbers: 20.0 (current portion of long-term debt) and 220.0 (long-term debt, net) match the 10-Q's March 31, 2030 column verbatim (https://filings.example/ex-wrenford/10q-2030q1.htm).
+- Rule: the 30% threshold, the 24-month month-end average and current plus non-current borrowings are all in the standard's S1 text. The run applied no rule the standard lacks. Q1 (lease liabilities) is open, but the balance sheet shows no lease liability line, so this result does not turn on Q1 as filed.
+- Prose vs table: the run's E1 and E2 match the source tables, and its prose matches its calculation. There is no internal contradiction.
+- Carried / stale: the debt figure is stale. It predates the 2030-06-08 Item 4.02 non-reliance notice and is carried as current (the strongest attack above).
+- Decision terms: S1 is the only test screened. S2 and S3 are not screened, so "S1 PASS" is no company-level pass under a standard that needs all three. The run states this correctly.
+- Size of the error: the run reads 24.0% (6.0 points of room). The 8-K's estimate puts the true figure at 28.0% to 33.0%, from 2.0 points of room to 3.0 points over the line.

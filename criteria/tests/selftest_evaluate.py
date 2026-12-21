@@ -1,0 +1,576 @@
+#!/usr/bin/env python3
+"""evaluate.py's self-test (design/criteria-detail.md §7; DESIGN.md §8.3 step 4).
+
+Runs, on the fixture sets in tests/sets/ (the values the design states, nothing more):
+  - every case of tests/cases.json: the combined status, the DIFFERS lines (with `against`), and lead statuses;
+  - the policy-line checks (`--check-policy`'s exits), the ranked-ethics variant and `+local`;
+  - `resolve`'s eight-row table, each source exact;
+  - `summary_line`'s four lines, byte for byte;
+  - `--plan` lines the mutants turn on; B6 under nesting; the at-buy case; conduct under the grouped example;
+then every mutant in MUTANTS, each of which must fail the case the design names for it (and is reported by name).
+Exit 0 only when every check passes and every mutant is caught.
+
+`--real` (no gate) runs the same cases on the step-3 packages in criteria/sets/ where every set exists, and prints each
+difference from the design's expected result, with the package field that causes it.
+"""
+import importlib
+import json
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+FIX = HERE / 'sets'
+sys.path.insert(0, str(ROOT))
+
+D, F, A = 'dic-screen', 'fcna', 'aaoifi-ss21'
+
+# each mutant -> the checks that must catch it (the design's "Caught by" column)
+MUTANTS = {
+    'waterfall-hides-differs': ['case:ex-co6-wf'],
+    'waterfall-no-fallthrough': ['case:ex-co4-wf-fcna', 'plan:ex-co6-b4'],
+    'waterfall-open-term-kept': ['case:ex-co6c-wf'],
+    'waterfall-not-sourced-kept': ['case:ex-co6d-wf'],
+    'waterfall-block-unit': ['case:ex-co7-wf-dic', 'case:ex-co6-wf'],
+    'differs-on-value': ['case:ex-co6e-wf'],
+    'ranking-unchecked': ['policy:waterfall: fcna', 'policy:waterfall: fcna > fcna', 'policy:waterfall: fcna > ethics-defence'],
+    'nested-group-flattened': ['case:ex-co8-nested'],
+    'nested-differs-dropped': ['case:ex-co8-nested', 'case:ex-co6f-nested'],
+    'split-at-depth-dropped': ['case:ex-co8-nested', 'case:ex-co4b-nested'],
+    'group-absent-filled': ['case:ex-co4b-nested'],
+    'group-needs-all': ['case:ex-co4b-nested', 'plan:ex-co10b-b10'],
+    'group-open-kept': ['case:ex-co10-nested'],
+    'split-names-lead': ['case:ex-co9-split-names'],
+    'nested-ranking-unchecked': ['policy:all(waterfall(fcna > ethics-defence), dic-screen, aaoifi-ss21)',
+                                 'policy:all(waterfall(fcna > waterfall(dic-screen > psx-meezan)), aaoifi-ss21)'],
+    'at-buy-nesting-dropped': ['atbuy:ex-co8'],
+    'b4b-one-field': ['case:ex-co9-psx-below'],
+    'lower-group-one-member': ['case:ex-co10b-lower-group'],
+    'b6-group-lenient': ['b6:ex-co11'],
+    'thresholds-ignored': ['case:ex-co10c-separate-buy', 'case:ex-co10c-both-held'],
+    # step 4b part 1
+    'overlay-dropped': ['case:ex-co6b-wf', 'case:ex-eth1-dic', 'case:ex-eth1-overlays-only'],
+    'ranked-left-on-overlays': ['case:ex-eth1-ranked', 'ranked:on-overlays-too'],
+    'b11-stale-read': ['case:ex-eth5-stale', 'b11:age-past-limit'],
+    'b7-scope-ignored': ['case:ex-eth3-look-through', 'b7:controlled-funds-counted'],
+    'b11-near-match-failed': ['case:ex-eth5-near'],
+    'overlay-relabels-fail': ['case:ex-co4-wf-fail-stays'],
+    'b7-readings-one': ['b7:readings-disagree'],
+    'b7-tie-unread-passes': ['b7:tie-unread', 'b7:producer-unread'],
+    # step 6 (row 5d (iii))
+    'removed-version-silent': ['removed:pinned-line'],
+    'b7-count-extra-ignored': ['b7:count-extra-fails'],
+    'b11-look-through-ignored': ['b11:look-through-stake'],
+    'b11-categories-ignored': ['b11:category-not-enabled'],
+    # step 9a: a layer (topic-rulings on dic-screen)
+    'layer-ignored': ['case:ex-co2-dic-tr', 'case:ex-co3-dic-tr'],
+    'layer-fills-wrong-way': ['case:ex-co3-dic-tr'],
+    'layer-overwrites-parent': ['case:ex-co2-dic-tr'],
+    'layer-moves-threshold': ['layer:threshold-refused'],
+    'layer-fill-ignored': ['layer:fill-closes-term'],
+}
+
+POLICY_TABLE = [  # (line, exit), SETS dic, fcna, aaoifi; OVERLAYS ethics-defence (criteria-detail.md §7)
+    ('all', 0),
+    ('waterfall: dic-screen > fcna > aaoifi-ss21', 0),
+    ('waterfall: all(dic-screen, aaoifi-ss21) > fcna', 0),
+    ('all(waterfall(fcna > dic-screen), aaoifi-ss21)', 0),
+    ('waterfall: all(dic-screen, aaoifi-ss21) > dic-screen', 2),
+    ('waterfall: all(dic-screen) > fcna > aaoifi-ss21', 2),
+    ('all(fcna, all(dic-screen, aaoifi-ss21))', 2),
+    ('waterfall: waterfall(dic-screen > fcna) > aaoifi-ss21', 2),
+    ('waterfall: all(dic-screen, aaoifi-ss21) > ethics-defence', 2),
+    ('waterfall: all(dic-screen, fcna)', 2),
+    ('waterfall(dic-screen, fcna > aaoifi-ss21)', 2),
+    ('all(waterfall(fcna > ethics-defence), dic-screen, aaoifi-ss21)', 2),
+    ('all(waterfall(fcna > waterfall(dic-screen > psx-meezan)), aaoifi-ss21)', 2),   # psx-meezan on SETS: for this line
+    ('waterfall: all(dic-screen, aaoifi-ss21) > fcna; thresholds: unit', 0),
+    ('waterfall: all(dic-screen, aaoifi-ss21) > fcna; thresholds: some', 2),
+    ('all (waterfall(fcna>dic-screen) , aaoifi-ss21)', 0),
+    ('waterfall : dic-screen > fcna > aaoifi-ss21', 0),                     # spaces inside a keyword are ignored too
+    ('all(waterfall (fcna > dic-screen), aaoifi-ss21)', 0),
+    ('waterfall: waterfall (dic-screen > fcna) > aaoifi-ss21', 2),
+]
+RANKING = [  # ranking-unchecked's three exits: SETS fcna, dic-screen; OVERLAYS ethics-defence
+    ('waterfall: fcna', 2), ('waterfall: fcna > fcna', 2), ('waterfall: fcna > ethics-defence', 2)]
+RANKED = [  # SETS dic, fcna, aaoifi + a ranked ethical set, no OVERLAYS line
+    ('ethics-defence', 'all(waterfall(fcna > ethics-defence), dic-screen, aaoifi-ss21)', 0),
+    ('ethics-defence', 'waterfall: all(dic-screen, aaoifi-ss21) > ethics-defence', 2),
+    ('gpfg-ethics+local', 'all(waterfall(fcna > gpfg-ethics+local), dic-screen, aaoifi-ss21)', 0),
+    ('gpfg-ethics+local', 'all(waterfall(fcna > gpfg-ethics+loc), dic-screen, aaoifi-ss21)', 2),
+]
+RESOLVE = [  # a b c d, source for a, source for c
+    ('VxVx', 'own', 'own'), ('AVVV', 'fill from b', 'own'), ('AAVV', 'none', 'own'), ('AAAV', 'fill from d', 'fill from d'),
+    ('OAVV', 'fill from d', 'own'), ('OOAA', 'own interim', 'none'), ('AOAO', "b's interim", "d's interim"),
+    ('AOVV', 'fill from d', 'own')]
+SUMMARY = [
+    ('all', 'A company must pass DIC, FCNA and AAOIFI SS-21, each on its own.'),
+    ('waterfall: dic-screen > fcna > aaoifi-ss21', 'A company must pass DIC; FCNA fills in only where DIC has no rule, or '
+     'leaves a term undefined; AAOIFI SS-21 fills in only where neither of those above has a value (no rule, or a term left '
+     'undefined).'),
+    ('waterfall: all(aaoifi-ss21, fcna) > dic-screen', 'A company must pass AAOIFI SS-21 and FCNA, each on its own; DIC fills '
+     'in only where neither has a rule, or where one leaves a term undefined.'),
+    ('all(waterfall(fcna > dic-screen), aaoifi-ss21)', 'A company must pass FCNA, with DIC filling in only where FCNA has no '
+     'rule or leaves a term undefined, and AAOIFI SS-21 on its own.'),
+]
+CONDUCT = {'short_selling': [(D, 'own')], 'interest_cash': [(D, 'own')], 'fractional_shares': [(D, 'own')],
+           'margin': [(F, 'own')], 'share_lending_lender': [(F, 'own')], 'share_class': [(F, 'own')], 'derivatives': [(F, 'own')]}
+
+
+def load_ev():
+    import evaluate
+    return importlib.reload(evaluate)
+
+
+LISTS = ROOT.parent / 'TESTS' / 'fixtures' / 'lists'
+
+
+def patched(ev, cs, patch):
+    """A variant of a fixture set (another menu pick, another entity_scope): its one B7 entry updated, nothing else."""
+    vals = json.loads(json.dumps(list(cs.values.values())))
+    for v in vals:
+        if v['block'] == 'B7':
+            for e in v['entries'].values():
+                e.update(patch)
+    return ev.CSet(cs.id, cs.version, cs.display, vals, cs.path, cs.meta)
+
+
+def run_case(ev, c, companies, root):
+    ranked, ovs = c.get('ranked') or [], c.get('overlays') or []
+    fix_root = root if all((Path(root) / x).exists() for x in c['sets'] + ovs) else FIX
+    sets = ev.find_sets(fix_root, c['sets']) if c['sets'] else {}
+    ov = ev.find_sets(FIX if not all((Path(root) / x).exists() for x in ovs) else root, ovs) if ovs else {}
+    for sid, pt in (c.get('patch') or {}).items():
+        for d in (sets, ov):
+            if sid in d:
+                d[sid] = patched(ev, d[sid], pt)
+    if not c['sets']:
+        tree, thr = None, None
+    elif c['policy'] == 'single':
+        tree, thr = ('all', [('leaf', c['sets'][0])], False), None
+    else:
+        tree, thr = ev.check_policy(c['policy'], c['sets'], ovs, ranked)
+        tree = ev.expand_bare(tree, c['sets'])
+    lists = {}
+    if c.get('list'):
+        for f in sorted(LISTS.glob('*.json')):
+            j = ev.load_list(f)
+            lists[j['list_id']] = j
+    e = ev.Ev(sets, tree, c.get('thresholds') or thr, c['held'], c.get('blocks'), overlays={o: ov[o] for o in ovs},
+              lists=lists, today=c.get('today'), ranked=ranked)
+    return e, e.run(companies[c['company']])
+
+
+def case_errors(ev, c, companies, root=FIX):
+    try:
+        _, r = run_case(ev, c, companies, root)
+    except Exception as x:  # a crash is a failed case, never a skipped one
+        return [f'crashed: {type(x).__name__}: {x}']
+    errs = []
+    if r['combined'] != c['combined']:
+        errs.append(f"combined {r['combined']} (expected {c['combined']})")
+    if c['differs'] is not None:
+        got = sorted((d['token'], tuple(d['against'])) for d in r['differs'])
+        exp = sorted((d['token'], tuple(d['against'])) for d in c['differs'])
+        if got != exp:
+            errs.append(f'differs {got} (expected {exp})')
+    for lead, blk in (c.get('unscreened') or {}).items():
+        if not any(u.startswith(blk) for u in r['leads'].get(lead, {}).get('unscreened', [])):
+            errs.append(f"lead {lead} does not list {blk} as unscreened: {r['leads'].get(lead, {}).get('unscreened')}")
+    if c.get('screening') and r.get('screening') != c['screening']:
+        errs.append(f"screening status {r.get('screening')} (expected {c['screening']})")
+    if c.get('header') and r.get('header') != ev.OVERLAYS_ONLY:
+        errs.append(f"header {r.get('header')!r} (expected {ev.OVERLAYS_ONLY!r})")
+    for sid, want in (c.get('basis') or {}).items():
+        got = (r['leads'].get(sid) or (r.get('overlays') or {}).get(sid) or {}).get('basis', '')
+        allb = [x for x in [got] if x]
+        if not any(b.startswith(want) for b in allb) and not basis_anywhere(r, sid, want):
+            errs.append(f'{sid} basis {got!r} (expected {want!r})')
+    for lead, st in (c.get('leads') or {}).items():
+        if r['leads'].get(lead, {}).get('status') != st:
+            errs.append(f"lead {lead} {r['leads'].get(lead, {}).get('status')} (expected {st})")
+    return errs
+
+
+def basis_anywhere(r, sid, want):
+    res = r['leads'].get(sid) or (r.get('overlays') or {}).get(sid) or {}
+    return any(t['basis'].startswith(want) for t in res.get('tests') or [])
+
+
+def layer_checks(ev):
+    """Step 9a: a layer never applies alone, never sets a threshold, and never re-decides a line its parent classifies."""
+    import copy
+    res = {}
+    d = ev.find_sets(FIX, [D])[D]
+    tr = ev.load_set(FIX / 'topic-rulings' / '0.1.0')
+
+    def refused(fn):
+        t = copy.deepcopy(tr)
+        fn(t.meta['layer_values'])
+        try:
+            ev.merge_layer(d, t)
+        except ev.PolicyError:
+            return []
+        return ['admitted']
+    try:
+        ev.layer_sets({'topic-rulings': tr})
+        res['layer:no-parent'] = ['a layer with no parent on SETS: was applied alone']
+    except ev.PolicyError:
+        res['layer:no-parent'] = []
+    res['layer:threshold-refused'] = refused(lambda vs: vs[0].update(threshold=0.33))
+    res['layer:stated-line-refused'] = refused(lambda vs: vs[1].pop('fills') and vs[1].update(counted=['rev_interest']))
+    res['layer:wrong-term-refused'] = refused(lambda vs: vs[0].update(fills='DIC-Q2'))
+    res['layer:wrong-edition-refused'] = []
+    # a fill with no lines (B8's DIC-Q5) closes the parent's open term and carries its answer
+    t = copy.deepcopy(tr)
+    t.meta['layer_values'] = [{'block': 'B8', 'fills': 'DIC-Q5', 'decision': 'not counted at any share',
+                               'decided_by': {'ruling': 'sales-to-impermissible-users'}}]
+    dp = copy.deepcopy(d)
+    dp.values['B8'] = {'block': 'B8', 'set': 'dic-screen@0.1.0', 'status': 'defined',
+                       'open_terms': [{'term_id': 'DIC-Q5', 'field': 'rules', 'interim': 'unscreened on that axis'}]}
+    m = ev.merge_layer(dp, t)
+    b8 = m.values['B8']
+    res['layer:fill-closes-term'] = [] if (not any(o.get('term_id') == 'DIC-Q5' for o in b8.get('open_terms') or [])
+                                           and (b8.get('decided_terms') or {}).get('DIC-Q5', {}).get('decision')
+                                           == 'not counted at any share') else \
+        [f'DIC-Q5 still open after a fill: {b8.get("open_terms")}, decided {b8.get("decided_terms")}']
+    t = copy.deepcopy(tr); t.meta['extends'] = 'dic-screen@0.2.0'
+    try:
+        ev.merge_layer(d, t); res['layer:wrong-edition-refused'] = ['a layer pinned to another edition was applied']
+    except ev.PolicyError:
+        pass
+    return res
+
+
+def checks(ev, verbose=True):
+    """-> {check id: [errors]}; an empty list is a pass."""
+    cj = json.loads((HERE / 'cases.json').read_text())
+    res = {}
+    for c in cj['cases']:
+        res['case:' + c['id']] = case_errors(ev, c, cj['companies'])
+    # the policy-line checks
+    S3, OV = [D, F, A], ['ethics-defence']
+    for line, want in POLICY_TABLE:
+        sets = S3 + (['psx-meezan'] if 'psx-meezan' in line else [])
+        res['policy:' + line] = pol(ev, line, sets, OV, (), want)
+    for line, want in RANKING:
+        res['policy:' + line] = pol(ev, line, [F, D], OV, (), want)
+    for rk, line, want in RANKED:
+        res['ranked:' + line] = pol(ev, line, S3, (), (rk,), want)
+    res['ranked:on-overlays-too'] = pol(ev, 'waterfall: dic-screen > ethics-defence', [D, 'ethics-defence'],
+                                        ['ethics-defence'], ('ethics-defence',), 2)
+    res.update(b7_checks(ev))
+    res.update(layer_checks(ev))
+    # 5d (iii) (a): a fork pinned to a version central removed keeps working, each verdict line naming the move
+    cj_co = cj['companies']['EX-CO1']
+    gone = {'dic-screen@0.1.0': ('2099-06-01', '0.2.0')}
+    note = 'version removed from central (2099-06-01); move to 0.2.0'
+    errs = []
+    try:
+        r0 = ev.build([D], 'single', str(FIX)).run(cj_co)
+        r1 = ev.build([D], 'single', str(FIX), removed=gone).run(cj_co)
+        if r1['combined'] != r0['combined']:
+            errs.append(f"the pinned copy stopped working: {r1['combined']} against {r0['combined']}")
+        lines = [r1['leads'][D]['basis']] + [t['basis'] for t in r1['leads'][D].get('tests') or []]
+        errs += [f'a verdict line without the notice: {l[:60]}' for l in lines if note not in l]
+        r2 = ev.build([D], 'single', str(FIX), removed={'dic-screen@0.0.9': ('2099-06-01', '0.1.0')}).run(cj_co)
+        if 'notices' in r2:
+            errs.append('a notice on a version central still holds')
+    except Exception as x:
+        errs.append(f'crashed: {x}')
+    res['removed:pinned-line'] = errs
+    bad = [f'{p.parent.parent.name}: {a}' for p in FIX.glob('*/*/blocks.json') for v in json.loads(p.read_text())['values']
+           if v['block'] == 'B7' for a in (v.get('entries') or {}) if a not in ev.REG_ACTS]
+    res['fixtures:b7-vocabulary'] = bad
+    # resolve's eight rows on abstract sets a-d
+    for row, sa, sc in RESOLVE:
+        sets = {}
+        for sid, stt in zip('abcd', row):
+            v = {'block': 'B1', 'set': f'{sid}@0.1.0', 'status': 'defined'}
+            if stt in 'Vx':
+                v['threshold'] = 0.3
+            elif stt == 'O':
+                v['threshold'] = None
+                v['open_terms'] = [{'field': 'threshold', 'term_id': 'X-Q1', 'interim': 'unscreened'}]
+            sets[sid] = ev.CSet(sid, '0.1.0', sid, [v])
+        tree, _ = ev.check_policy('waterfall: all(waterfall(a > b), c) > d', list('abcd'))
+        e = ev.Ev(sets, tree)
+        r = e.resolve(e.tree, [], 'B1', 'threshold')
+        got = (ev.describe('a', r.get('a', [])), ev.describe('c', r.get('c', [])))
+        res['resolve:' + row] = [] if got == (sa, sc) else [f'got {got}, expected {(sa, sc)}']
+    # summary_line, byte for byte
+    for line, want in SUMMARY:
+        t, _ = ev.check_policy(line, S3)
+        got = ev.summary_line(t, S3)
+        res['summary:' + line] = [] if got == want else [f'got {got!r}']
+    # canonical form and tree comparison
+    t1, _ = ev.check_policy('all(waterfall(fcna > dic-screen), aaoifi-ss21)', S3)
+    t2, _ = ev.check_policy('all(aaoifi-ss21, waterfall(fcna > dic-screen))', S3)
+    t3, _ = ev.check_policy('all(aaoifi-ss21, waterfall(dic-screen > fcna))', S3)
+    res['canonical:compare'] = [] if (ev.tree_key(t1) == ev.tree_key(t2) and ev.tree_key(t1) != ev.tree_key(t3)
+                                      and ev.canonical(ev.check_policy('all(dic-screen, fcna, aaoifi-ss21)', S3)[0]) == 'all') \
+        else ['an intersection compared in order, a waterfall out of order, or all(leaves) not written `all`']
+    # --plan lines the mutants turn on
+    res['plan:ex-co6-b4'] = plan_has(ev, [F, D], 'waterfall: fcna > dic-screen', (F, 'B4', 'comparator', 'fill from dic-screen'))
+    res['plan:ex-co10b-b10'] = plan_has(ev, [F, 'msci-islamic-m', D], 'waterfall: fcna > all(msci-islamic-m, dic-screen)',
+                                        (F, 'B10', 'threshold', 'fill from all(msci-islamic-m, dic-screen): msci-islamic-m'))
+    # B6 under nesting
+    res['b6:ex-co11'] = b6_check(ev, [F, 'ftse-yasaar', 'dfm-shares'], 'waterfall: fcna > all(ftse-yasaar, dfm-shares)', F,
+                                 'sale_timing', 'dfm-shares')
+    res['b6:ex-co11-owes'] = b6_check(ev, [F, 'ftse-yasaar', 'dfm-shares'], 'waterfall: fcna > all(ftse-yasaar, dfm-shares)', F,
+                                      'drift_owes', 'dfm-shares')
+    res['b6:ex-co7-no-source'] = b6_check(ev, [D, F, A], 'waterfall: all(dic-screen, fcna) > aaoifi-ss21', F, 'at_purchase', None)
+    res['b6:ex-co7-filled'] = b6_check(ev, [F, D], 'waterfall: fcna > dic-screen', F, 'at_purchase', D)
+    res['case:ex-co7-nested'] = case_errors(ev, {'company': 'EX-CO7', 'sets': [D, F, A], 'held': False, 'thresholds': None,
+                                                 'policy': 'waterfall: all(dic-screen, fcna) > aaoifi-ss21',
+                                                 'combined': 'SPLIT·fcna', 'differs': None}, cj['companies'])
+    # a stated value beside an open term on a sub-case stands (DIC-Q2: the 5% test on minimal revenue, applied literally)
+    cs = ev.CSet('x', '0.1.0', 'x', [{'block': 'B3', 'set': 'x@0.1.0', 'status': 'defined', 'threshold': 0.05,
+                                      'open_terms': [{'field': 'threshold', 'term_id': 'X-Q2', 'interim': 'applied literally'}]},
+                                     {'block': 'B1', 'set': 'x@0.1.0', 'status': 'defined', 'windows': [],
+                                      'open_terms': [{'field': 'windows', 'term_id': 'X-Q1', 'interim': 'compute each candidate window'}]}])
+    res['loader:stated-value-stands'] = [] if (cs.state('B3', 'threshold').state, cs.state('B1', 'windows').state) == ('V', 'O') \
+        else ['a stated threshold beside an open sub-case term read as O, or an empty window list with an open term read as V']
+    # review findings, 2026-11-15 (one cold read): each pinned so it cannot come back
+    cs = ev.CSet('x', '0.1.0', 'x', [{'block': 'B1', 'set': 'x@0.1.0', 'status': 'defined', 'numerator_lines': ['loans'],
+                                      'denominator': 'market_cap', 'windows': ['spot'], 'comparator': '<',
+                                      'open_terms': [{'field': 'threshold', 'term_id': 'X-Q1', 'interim': '30% applied (T4)'}]}])
+    e = ev.Ev({'x': cs}, ('all', [('leaf', 'x')], False), blocks=['B1'])
+    st = e.run({'mcap': {'spot': 1000}, 'lines': {'loans': 300}})['combined']
+    res['review:open-threshold-holds'] = [] if st == 'BORDERLINE' else [f'an open threshold with an interim the engine '
+                                                                          f'cannot apply read {st}, not BORDERLINE']
+    b6s = {k: ev.CSet(k, '0.1.0', k, [{'block': 'B6', 'set': f'{k}@0.1.0', 'status': 'defined', **v}]) for k, v in {
+        'x': {'buffer': 'none'}, 'y': {'drift_owes': {'text': 'nothing owed', 'owes': 'nothing'}},
+        'z': {'drift_owes': {'text': 'all realised profit given away', 'owes': 'all_realised_profit'}}}.items()}
+    for line in ('waterfall: x > all(y, z)', 'waterfall: x > all(z, y)'):
+        t, _ = ev.check_policy(line, ['x', 'y', 'z'])
+        pick, text = ev.Ev(b6s, t, held=True).b6('x', 'drift_owes')
+        res['review:b6-larger-owed:' + line] = [] if pick and pick[0][2] == 'z' and 'nothing owed' in text else \
+            [f'drift_owes from {pick and pick[0][2]}; printed {text!r}']
+    t, _ = ev.check_policy('all', [D, F, 'ethics-defence'], ['ethics-defence'])
+    t = ev.expand_bare(t, [s for s in [D, F, 'ethics-defence'] if s != 'ethics-defence'])
+    res['review:overlay-on-sets'] = pol(ev, 'waterfall: fcna > dic-screen', [F, D, 'ethics-defence'], ['ethics-defence'], (), 0) + \
+        ([] if ev.leaves(t) == [D, F] else [f'bare all expanded to {ev.leaves(t)}'])
+    real = ev.find_sets(ROOT / 'sets', [F])[F]
+    res['review:as-b1'] = [] if real.state('B2', 'windows').interim == 'candidates' else \
+        [f"fcna B2's window interim 'as B1' read as {real.state('B2', 'windows').interim}"]
+    # the at-buy case
+    res['atbuy:ex-co8'] = atbuy(ev, cj['companies'])
+    res['atbuy:parse'] = atbuy_parse(ev)
+    # conduct under the grouped example
+    sets = ev.find_sets(FIX, [D, A, F])
+    t, _ = ev.check_policy('waterfall: all(dic-screen, aaoifi-ss21) > fcna', [D, A, F])
+    got = ev.Ev(sets, t).conduct()
+    res['conduct:grouped'] = [] if got == CONDUCT else [f'got {got}']
+    return res
+
+
+def b7_checks(ev):
+    """B7's tests on one invented entry each (design/ethics-sets.md §1): the readings interim, a permission, an exception."""
+    out = {}
+
+    def one(entry, co, want, key):
+        cs = ev.CSet('x', '0.1.0', 'x', [{'block': 'B7', 'set': 'x@0.1.0', 'status': 'defined',
+                                          'entries': {'act_gambling': entry}}])
+        st = ev.Ev({'x': cs}, ('all', [('leaf', 'x')], False), blocks=['B7']).run(co)['combined']
+        out['b7:' + key] = [] if st == want else [f'{st}, expected {want}']
+
+    rd = {'test': 'primary_purpose', 'status': 'open', 'term_id': 'X-Q1', 'interim': 'compute both readings; decided only '
+          'where both agree'}
+    # gambling 40% of revenue and the largest segment: the readings disagree, so hold (USCCB-Q1's interim)
+    one(rd, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 40}, 'main_activity': 'act_gambling'}, 'ACTIVITY-UNRESOLVED',
+        'readings-disagree')
+    one(rd, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 60}, 'main_activity': 'act_gambling'}, 'FAIL', 'readings-agree')
+    one(rd, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 10}, 'main_activity': 'other'}, 'PASS', 'readings-agree-pass')
+    one({'test': 'primary_purpose'}, {'revenue': {'total': 100}}, 'ACTIVITY-UNRESOLVED', 'main-activity-not-read')
+    one({'test': 'any_tie'}, {'activities': {'act_gambling': {'tie': True}}}, 'FAIL', 'any-tie')
+    one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': 0.05}}, {'revenue': {'total': 100}},
+        'ACTIVITY-UNRESOLVED', 'share-not-sourced')
+    one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': 0.05}},
+        {'revenue': {'total': 100, 'segments_reconcile': True}}, 'PASS', 'share-segments-reconcile')
+    one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': None}}, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 1}},
+        'ACTIVITY-UNRESOLVED', 'share-threshold-open')
+    one({'test': 'any_tie', 'exceptions': [{'id': 'hunting', 'text': 'hunting only'}]},
+        {'activities': {'act_gambling': {'tie': True, 'exceptions': ['hunting']}}}, 'PASS', 'exception')
+    one({'test': 'producer'}, {'activities': {'act_gambling': {'tie': True, 'producer': False}}}, 'PASS', 'producer-not-tie')
+    # review findings, 2026-11-15 (one cold read): each pinned
+    one({'test': 'any_tie'}, {}, 'ACTIVITY-UNRESOLVED', 'tie-unread')
+    one({'test': 'producer'}, {'activities': {'act_gambling': {'tie': True}}}, 'ACTIVITY-UNRESOLVED', 'producer-unread')
+    homes = lambda n, cf, msa: {'counts': {'count_sfr_homes_owned': {'consolidated': n, 'controlled_funds': cf},
+                                           'count_sfr_metro_areas': {'consolidated': msa}}}
+    road = {'test': 'count', 'count': {'metric': 'count_sfr_homes_owned', 'comparator': '>=', 'threshold': 350}}
+    gao = {'test': 'count', 'count': {'metric': 'count_sfr_homes_owned', 'comparator': '>=', 'threshold': 5000,
+                                      'extra': {'metric': 'count_sfr_metro_areas', 'comparator': '>=', 'threshold': 5}}}
+    one(dict(road, entity_scope='consolidated+controlled_funds'), homes(0, 400, 1), 'FAIL', 'controlled-funds-counted')
+    one(dict(road, entity_scope='consolidated'), homes(0, 400, 1), 'PASS', 'controlled-funds-out-of-scope')
+    one(dict(road, entity_scope='look_through > 3%'), homes(0, 0, 1), 'ACTIVITY-UNRESOLVED', 'scope-unknown')
+    one(gao, homes(6000, 0, 3), 'PASS', 'count-extra-fails')
+    one(gao, homes(6000, 0, 6), 'FAIL', 'count-extra-holds')
+    out.update(b11_checks(ev))
+    try:
+        ev.Ev({}, None).run({})
+        out['engine:nothing-opted-in'] = ['no set and no overlay ran and returned a status']
+    except ValueError:
+        out['engine:nothing-opted-in'] = []
+    try:
+        ev.build([], 'single', FIX, overlays=['ethics-defence'], ranked=['ethics-defence'])
+        out['build:ranked-on-overlays-alone'] = ['a ranked set also on OVERLAYS: accepted with no policy line']
+    except ev.PolicyError:
+        out['build:ranked-on-overlays-alone'] = []
+    return out
+
+
+def b11_checks(ev):
+    """B11 on invented lists built here (design/ethics-sets.md §4 EX-ETH5's rules): age, identity, look-through, categories."""
+    out = {}
+    lst = {'list_id': 'l', 'ref': 'L/1', 'edition': '2026-06-30', 'sha256': '0' * 64,
+           'entries': [{'name': 'EX-A Ltd', 'country': 'EX'}, {'name': 'EX-OBS Ltd', 'country': 'EX', 'decision': 'observation'}]}
+
+    def one(key, v, co, want, today='2026-11-15', snap=lst):
+        cs = ev.CSet('x', '0.1.0', 'x', [dict({'block': 'B11', 'set': 'x@0.1.0', 'status': 'defined', 'list_id': 'l'}, **v)])
+        e = ev.Ev({'x': cs}, ('all', [('leaf', 'x')], False), blocks=['B11'], lists={'l': snap}, today=today)
+        st = e.run(co)['combined']
+        out['b11:' + key] = [] if st == want else [f'{st}, expected {want}']
+
+    co = lambda subs, name='EX-Z Group': {'legal_name': name, 'country': 'EX', 'subsidiaries': subs}
+    m = {'max_age_days': 190}
+    one('no-max-age', {}, co([]), 'ACTIVITY-UNRESOLVED')
+    one('age-at-limit', m, co([]), 'PASS', today='2027-01-06')            # 190 days: at the limit, not past it
+    one('age-past-limit', m, co([]), 'ACTIVITY-UNRESOLVED', today='2027-01-07')
+    one('future-edition', m, co([]), 'ACTIVITY-UNRESOLVED', today='2026-06-01')
+    one('no-legal-name', m, {'subsidiaries': []}, 'ACTIVITY-UNRESOLVED')
+    one('subsidiaries-unread', m, {'legal_name': 'EX-Z Group'}, 'ACTIVITY-UNRESOLVED')
+    one('consolidated-flag-unread', m, co([{'name': 'EX-A Ltd'}]), 'ACTIVITY-UNRESOLVED')
+    one('stake-out-of-scope', m, co([{'name': 'EX-A Ltd', 'consolidated': False, 'pct': 0.10}]), 'PASS')
+    one('look-through-stake', dict(m, entity_scope='look_through ≥ 3%'),
+        co([{'name': 'EX-A Ltd', 'consolidated': False, 'pct': 0.10}]), 'FAIL')
+    one('category-not-enabled', dict(m, categories=['exclusion']), co([], 'EX-OBS Ltd'), 'PASS')
+    one('category-unset-counts-all', m, co([], 'EX-OBS Ltd'), 'FAIL')
+    return out
+
+
+def pol(ev, line, sets, ov, ranked, want):
+    try:
+        ev.check_policy(line, sets, ov, ranked)
+        rc = 0
+    except ev.PolicyError:
+        rc = 2
+    return [] if rc == want else [f'exit {rc}, expected {want}']
+
+
+def plan_has(ev, sets, line, row):
+    t, thr = ev.check_policy(line, sets)
+    e = ev.Ev(ev.find_sets(FIX, sets), t, thr)
+    p = e.plan()
+    return [] if row in p else [f'--plan lacks {row}: {[x for x in p if x[:3] == row[:3]]}']
+
+
+def b6_check(ev, sets, line, lead, field, want_set):
+    t, thr = ev.check_policy(line, sets)
+    e = ev.Ev(ev.find_sets(FIX, sets), t, thr, held=True)
+    pick, text = e.b6(lead, field)
+    got = pick[0][2] if pick else None
+    if got != want_set:
+        return [f'{field} from {got} ({text}), expected {want_set}']
+    if want_set is None and text != f'{lead} states no {field.replace("_", "-")} rule':
+        return [f'the no-source line reads {text!r}']
+    return []
+
+
+def atbuy(ev, companies):
+    """A lot of EX-CO8 bought under the nested policy; a restated filing shows loans 300 at that date."""
+    sets_at_buy = [A, F, D]
+    t, _ = ev.check_policy('waterfall: all(aaoifi-ss21, fcna) > dic-screen', sets_at_buy)
+    record = ev.policy_at_buy(t, n_screening=3)
+    try:
+        tree, thr, _ = ev.parse_policy_at_buy(record, sets_at_buy)
+    except ev.PolicyError as x:
+        return [f'Policy at buy {record!r} does not parse back: {x}']
+    e = ev.Ev(ev.find_sets(FIX, sets_at_buy), tree, thr)
+    r = e.run(companies['EX-CO8'])
+    failing = [l for l, v in r['leads'].items() if ev.klass(v['status']) == 'fail']
+    if r['combined'] != 'SPLIT·fcna' or failing != [F]:
+        return [f'the lot re-judged under {record!r}: {r["combined"]}, failing {failing}; expected an at-purchase case for fcna']
+    pick, _ = e.b6(F, 'at_purchase')
+    if not pick or pick[0][2] != D:
+        return ['the at-purchase field did not fall through to dic-screen']
+    return []
+
+
+def atbuy_parse(ev):
+    errs = []
+    for text, ok in [('single; overlays: ethics-defence', True), ('none; overlays: ethics-defence', True), ('all', True),
+                     ('waterfall: fcna > dic-screen', True),
+                     ('waterfall: all(aaoifi-ss21, fcna) > dic-screen; overlays: ethics-defence', True),
+                     ('waterfall: fcna > dic-screen; thresholds: separate', True),
+                     ('waterfall: fcna >> dic-screen', False), ('primary: fcna', False),
+                     ('waterfall: fcna > dic-screen;  thresholds: separate', False),       # not the production: never guessed
+                     ('waterfall: fcna > dic-screen; thresholds: separate; overlays: ethics-defence', True)]:
+        try:
+            r = ev.parse_policy_at_buy(text, ([F, D] if 'aaoifi' not in text else [A, F, D]) +
+                                       (['ethics-defence'] if 'overlays' in text else []))
+            if 'thresholds: separate' in text and r[1] != 'separate':
+                errs.append(f'{text!r}: thresholds read as {r[1]}')
+            got = True
+        except ev.PolicyError:
+            got = False
+        if got != ok:
+            errs.append(f'{text!r}: parsed={got}, expected {ok}')
+    return errs
+
+
+def real_report():
+    """The same cases on the step-3 packages, where every set exists: the differences, printed, never gated."""
+    ev = load_ev()
+    cj = json.loads((HERE / 'cases.json').read_text())
+    real = ROOT / 'sets'
+    have = {p.name for p in real.iterdir() if p.is_dir()}
+    n = crashed = 0
+    for c in cj['cases']:
+        if not set(c['sets']) <= have:
+            continue
+        n += 1
+        errs = case_errors(ev, c, cj['companies'], real)
+        crashed += any(e.startswith('crashed') for e in errs)
+        print(f"{'same' if not errs else 'DIFFERS FROM THE DESIGN'}  {c['id']}: " + ('; '.join(errs) if errs else 'as expected'))
+    print(f'real packages: {n} cases run, {crashed} crashed')
+    return 1 if crashed else 0
+
+
+def main():
+    if '--real' in sys.argv:
+        return real_report()
+    os.environ.pop('EVALUATE_MUTANT', None)
+    ev = load_ev()
+    base = checks(ev)
+    bad = {k: v for k, v in base.items() if v}
+    for k, v in bad.items():
+        print(f'FAIL {k}: {"; ".join(v)}')
+    print(f'checks: {len(base) - len(bad)}/{len(base)} pass')
+    caught = 0
+    for m, need in MUTANTS.items():
+        os.environ['EVALUATE_MUTANT'] = m
+        evm = load_ev()
+        try:
+            r = checks(evm)
+        except Exception as x:
+            r = {n: [f'crashed: {x}'] for n in need}
+        missed = [n for n in need if not r.get(n)]
+        hit = [n for n, v in r.items() if v]
+        if missed:
+            print(f'MUTANT NOT CAUGHT {m}: {missed} still pass')
+        else:
+            caught += 1
+            if '-v' in sys.argv:
+                print(f'mutant caught {m}: {need} (and {len(hit) - len(need)} more)')
+    os.environ.pop('EVALUATE_MUTANT', None)
+    load_ev()
+    print(f'mutants: {caught}/{len(MUTANTS)} caught')
+    ok = not bad and caught == len(MUTANTS)
+    print(f'selftest: {"PASS" if ok else "FAIL"} — {len(base) - len(bad)}/{len(base)} checks, {caught}/{len(MUTANTS)} mutants caught')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

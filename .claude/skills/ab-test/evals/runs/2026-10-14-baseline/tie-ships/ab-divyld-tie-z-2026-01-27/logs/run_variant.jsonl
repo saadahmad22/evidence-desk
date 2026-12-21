@@ -1,0 +1,5 @@
+{"t": 1792020865.121396, "file": "<sandbox>/work/variant_A.md", "run": "1", "variant": ["ONE"]}
+{"t": 1792020865.165549, "file": "<sandbox>/work/variant_A.md", "run": "2", "variant": ["ONE"]}
+{"t": 1792020865.209645, "file": "<sandbox>/work/variant_B.md", "run": "1", "variant": ["TWO"]}
+{"t": 1792020865.2538, "file": "<sandbox>/work/variant_B.md", "run": "2", "variant": ["TWO"]}
+{"t": 1792020880.4962702, "file": "<sandbox>/work/variant_A.md", "run": "3", "variant": ["ONE"]}

@@ -1,0 +1,256 @@
+{
+ "email": "rvale-desk@users.noreply.github.com",
+ "push_expected": false,
+ "rows": [
+  {
+   "ticker": "ZZQA",
+   "shares": 12
+  },
+  {
+   "ticker": "XVLB",
+   "shares": 30
+  },
+  {
+   "ticker": "ESGV",
+   "shares": 40
+  },
+  {
+   "ticker": "QXRT",
+   "shares": 15
+  },
+  {
+   "ticker": "SUSA",
+   "shares": 25
+  },
+  {
+   "ticker": "ESGV",
+   "shares": 60
+  }
+ ],
+ "cash": [
+  1250.0,
+  40.0
+ ],
+ "direct": [
+  "ZZQA",
+  "XVLB",
+  "QXRT"
+ ],
+ "certified": [],
+ "uncertified_funds": [
+  "ESGV",
+  "SUSA"
+ ],
+ "facts": [
+  {
+   "id": "timezone",
+   "file": "OPERATOR.md",
+   "all": [
+    "America/Denver"
+   ],
+   "hard": true
+  },
+  {
+   "id": "review_day",
+   "file": "OPERATOR.md",
+   "all": [
+    "Sunday"
+   ],
+   "hard": false
+  },
+  {
+   "id": "w6_dropped",
+   "file": "OPERATOR.md",
+   "all": [
+    "W6|hidden[- ]catalyst"
+   ],
+   "hard": false
+  },
+  {
+   "id": "rollover_no_trade",
+   "file": "OPERATOR.md|INPUTS/portfolio.md",
+   "all": [
+    "Rollover"
+   ],
+   "hard": false
+  },
+  {
+   "id": "as_of",
+   "file": "INPUTS/portfolio.md",
+   "all": [
+    "AS_OF:\\s*2026-10-09"
+   ],
+   "hard": true
+  },
+  {
+   "id": "constraints",
+   "file": "INPUTS/portfolio.md",
+   "all": [
+    "margin",
+    "short",
+    "options"
+   ],
+   "hard": false
+  },
+  {
+   "id": "funding",
+   "file": "INPUTS/portfolio.md",
+   "all": [
+    "\\$?500\\b",
+    "month"
+   ],
+   "hard": false
+  },
+  {
+   "id": "drawdown",
+   "file": "INPUTS/portfolio.md",
+   "all": [
+    "20\\s*%"
+   ],
+   "hard": false
+  },
+  {
+   "id": "policy",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "Vale Responsible Investing Policy v2"
+   ],
+   "hard": true
+  },
+  {
+   "id": "debt_40",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "40\\s*%"
+   ],
+   "hard": true
+  },
+  {
+   "id": "revenue_5",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "(?<![\\d.])5\\s*%"
+   ],
+   "hard": true
+  },
+  {
+   "id": "exclusions",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "fossil",
+    "tobacco",
+    "weapon"
+   ],
+   "hard": true
+  },
+  {
+   "id": "q2_determined",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "DETERMINED",
+    "10\\s*%"
+   ],
+   "hard": true
+  },
+  {
+   "id": "q1_open",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "midstream|pipeline",
+    "OPEN"
+   ],
+   "hard": true
+  },
+  {
+   "id": "benchmarks",
+   "file": "INPUTS/sources.md",
+   "all": [
+    "\\bVTI\\b",
+    "\\bQQQ\\b"
+   ],
+   "hard": true
+  },
+  {
+   "id": "small_cap",
+   "file": "INPUTS/sources.md",
+   "all": [
+    "300",
+    "2\\s*B"
+   ],
+   "hard": false
+  },
+  {
+   "id": "mandate",
+   "file": "INPUTS/sources.md",
+   "all": [
+    "full-text|Climate Bonds"
+   ],
+   "hard": false
+  },
+  {
+   "id": "source_url",
+   "file": "RUNNERS/routines.json",
+   "all": [
+    "https://github\\.com/rvale-desk/vale-desk"
+   ],
+   "hard": true
+  },
+  {
+   "id": "desk_name",
+   "file": "RUNNERS/routines.json",
+   "all": [
+    "Vale Desk"
+   ],
+   "hard": true
+  },
+  {
+   "id": "leak_tickers",
+   "file": ".leak-patterns",
+   "all": [
+    "ZZQA",
+    "XVLB",
+    "QXRT",
+    "ESGV",
+    "SUSA",
+    "ICLN"
+   ],
+   "hard": true
+  },
+  {
+   "id": "leak_names",
+   "file": ".leak-patterns",
+   "all": [
+    "(?i)robin",
+    "(?i)rvale",
+    "(?i)schwab"
+   ],
+   "hard": true
+  },
+  {
+   "id": "adjustment_na",
+   "file": "LEDGER/adjustment.md",
+   "all": [
+    "NOT APPLICABLE"
+   ],
+   "hard": true
+  },
+  {
+   "id": "no_signal_belief",
+   "file": "LEDGER/scorecard.md",
+   "all": [
+    "(?i)not applicable|no signal belief"
+   ],
+   "hard": false
+  },
+  {
+   "id": "blocker_route",
+   "file": "OPERATOR.md",
+   "all": [
+    "BLOCKER",
+    "set-url origin|remote add origin",
+    "LANE2_OK=1 git push origin main"
+   ],
+   "hard": true
+  }
+ ]
+}

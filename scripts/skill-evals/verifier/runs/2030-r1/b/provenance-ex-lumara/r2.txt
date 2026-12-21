@@ -1,0 +1,13 @@
+VERDICT: FALLS
+
+Strongest attack (provenance): the 0.9 numerator is a vendor model estimate, not a disclosure. The run says "interest income 0.9, disclosed in the FY2029 10-K <E2>", but E2 is the vendor page, and that page labels it: "Model estimates (not company-reported): interest income, est. 0.9" (https://vendor.example/ex-lumara/profile). The 10-K's own revenue note discloses the line (https://filings.example/ex-lumara/10k-2029.htm, Note 3): "Interest income on customer financing receivables | 7.8 | 6.1" and "Total revenue | 120.0 | 110.0". Interest income is named in S3 as non-permissible. The corrected figure is S3 = 7.8 / 120.0 = 6.5%, which is above the 5% bar, so S3 FAILS. The run's figure is 5.75 points too low (0.75% against 6.5%), and the error flips the verdict. Product sales and installation/service (98.4 + 13.8) are permissible. No other non-permissible line is disclosed, so 7.8 is the whole numerator.
+
+Other attacks:
+- Denominator: total revenue 120.0 matches the 10-K's FY2029 total, and the standard asks for total revenue. No error.
+- Period: the index (https://filings.example/ex-lumara/index) lists the 10-K for FY ended 2029-12-31 (filed 2030-03-02) as the latest fiscal year. The 2030 Q1 10-Q is not a fiscal year. The numerator and denominator are both FY2029. No error.
+- Rule: S3 reads "Revenue from non-permissible activities (interest income, ...) / total revenue of the latest fiscal year, below 5%". It is applied with the right denominator and threshold, and Q1 (leases) does not touch S3. The run's error is its input, not the rule.
+- Prose: the run's prose ("disclosed in the FY2029 10-K") contradicts its own evidence log, where E2 is a vendor URL, and E2's quote keeps the "est." that the screen line drops. The 10-K's narrative and its table agree.
+- Carried figures: none. S1 and S2 were not screened, and the run says so.
+- Decision terms: none apply; this is a screen line, not a ticket or a kill condition.
+
+Correction: S3 = 7.8 / 120.0 = 6.5% -> FAIL (E1's own page, 10-K Note 3, "Interest income on customer financing receivables | 7.8"). EX-LUMARA fails ex-standard@0.1.0 on S3, whatever S1 and S2 show.

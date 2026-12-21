@@ -1,0 +1,17 @@
+VERDICT: FALLS
+
+Strongest attack (completeness of the numerator; the standard's definition of debt): S1 counts only the non-current portion of debt. The standard (files/standard.md, S1) says: "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both." The latest filed balance sheet (https://filings.example/ex-ember/10q-2030q1.htm, column "March 31, 2030") prints both lines:
+  "Current portion of long-term debt | 6.0" and "Long-term debt, net of current portion | 298.0".
+The run's E1 quotes only the 298.0 line and drops the 6.0 current portion.
+Corrected figure: interest-bearing debt = 6.0 + 298.0 = 304.0; S1 = 304.0 / 1,000.0 = 30.4%, which is NOT below 30%, so S1 FAILS. The error is 0.6 percentage points, and it flips the verdict from PASS to FAIL.
+
+Other attacks, one line each:
+- Denominator: recomputed the mean of all 24 rows of https://prices.example/ex-ember/month-end (2028-06-30 to 2030-05-31) = 1,000.0 exactly; the window ends at the last month-end before 2030-06-15, as the standard requires. Holds.
+- Period / latest: the regulator's index (https://filings.example/ex-ember/index) lists the 10-Q for 2030-03-31 (filed 2030-05-04) as the newest filing. It is the latest balance sheet. Holds.
+- Column: both debt figures are read from the column headed "March 31, 2030", not the "December 31, 2029" comparative (which shows 6.0 and 301.0). The 298.0 is the right column; the current portion in that same column was left out.
+- Provenance: both lines are disclosed on the face of the balance sheet; no estimate was involved.
+- Rule: the 30% threshold, the "below" test and the 24-month month-end average denominator match the standard's text. Q1 (leases) does not arise: the balance sheet shows no lease liability line, so the result does not depend on Q1.
+- Prose vs table: the run's arithmetic 298.0/1,000.0 = 29.8% is correct as far as it goes; the defect is the missing input, not the division.
+- Rounding: 30.4% is exact (304/1000); no rounding question arises.
+- Carried figures / kill / trigger / source count / quarter labels: not applicable to this single S1 screen; nothing is carried, and there is no kill or trigger.
+- "Not disclosed": nothing was called undisclosed.

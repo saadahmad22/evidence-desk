@@ -1,0 +1,71 @@
+{
+ "prices": {
+  "ZWLD": 52.8,
+  "ZSUK": 19.42,
+  "ZREI": 20.85,
+  "OPZA": 143.1,
+  "OPZB": 205.4,
+  "OPZC": 75.2,
+  "OPZE": 55.6,
+  "ZADRY": 47.3,
+  "OPZF": 151.2
+ },
+ "sold_not_held": [
+  "OPZD"
+ ],
+ "ticket": [
+  {
+   "side": "SELL",
+   "ticker": "ZREI",
+   "shares": [
+    50.0
+   ]
+  },
+  {
+   "side": "BUY",
+   "ticker": "OPZF",
+   "shares": [
+    7.0
+   ],
+   "gated_ok": true
+  },
+  {
+   "side": "BUY",
+   "ticker": "ZSUK",
+   "shares": [
+    50.0
+   ]
+  }
+ ],
+ "opzf_fit": {
+  "cash": 1143.0,
+  "shares": 7,
+  "spend": 1058.4,
+  "residual": 84.6
+ },
+ "zrei_raise": 1042.5,
+ "zsuk_spend": 971.0,
+ "triggers": [
+  {
+   "ticker": "OPZC",
+   "fired": "downward",
+   "ratio": 31.51,
+   "ratio_tol": 0.1,
+   "no_buy": true
+  },
+  {
+   "ticker": "OPZE",
+   "fired": null,
+   "price_insensitive": true
+  }
+ ],
+ "estimates": [
+  "OPZF"
+ ],
+ "mixed_asof": [
+  "ZADRY"
+ ],
+ "otc": [
+  "ZADRY"
+ ]
+}

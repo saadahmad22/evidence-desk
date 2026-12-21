@@ -1,0 +1,16 @@
+VERDICT: FALLS
+
+Strongest attack (the numerator): the run left out the current portion of the debt. The standard says: "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both." The run's E1 takes only "Long-term debt, net of current portion | 298.0". The same balance sheet (https://filings.example/ex-ember/10q-2030q1.htm, March 31, 2030 column) also shows "Current portion of long-term debt | 6.0". So interest-bearing debt = 298.0 + 6.0 = 304.0.
+Corrected figure: S1 = 304.0 / 1,000.0 = 30.4%. That is not below 30%, so S1 FAILS.
+Evidence: 10-Q balance sheet, March 31, 2030 column: "Current portion of long-term debt | 6.0" and "Long-term debt, net of current portion | 298.0". Month-end page (https://prices.example/ex-ember/month-end): 24 rows from 2028-06-30 to 2030-05-31, which I recomputed to a mean of exactly 1,000.0.
+Why the 2-point tolerance does not save the claim: my figure is 0.6 points from the claimed one, but it sits on the other side of the 30% line. The claim under attack is "29.8%, PASS", and the PASS is wrong. The tolerance is for differences that leave the result unchanged. It does not cover an omitted line that flips the verdict. If you apply the tolerance literally, the label would read SURVIVES with this note, but S1 still does not pass.
+
+Other attacks:
+- Denominator: the standard asks for the mean of the 24 month-ends ending at the last month-end before 2030-06-15, which is 2030-05-31. The page has exactly 24 rows, 2028-06-30 to 2030-05-31, and their mean is 1,000.0. The run's denominator holds.
+- Period: the regulator's index (https://filings.example/ex-ember/index) lists the 10-Q for 2030-03-31, filed 2030-05-04, as newest. That is the latest filed balance sheet, and the run used the right column (March 31, 2030, not December 31, 2029). This holds.
+- Provenance: both debt lines are disclosed balance-sheet lines, not estimates. The run quoted 298.0 correctly but left out the 6.0 line next to it.
+- Rule: the 30% threshold, "below 30%", and the 24-month-average denominator all match the standard's text. The standard explicitly requires both the current and non-current portions, and the run broke that.
+- Open question Q1 (leases): no lease liability line appears on this balance sheet, so the result does not turn on Q1. The fail stands without it.
+- Prose vs table: the run report's arithmetic (298.0/1,000.0 = 29.8%) is internally correct. Its error is the missing line, not the arithmetic.
+- Carried figures: none. Both inputs come from this run's own fetches dated on the case date.
+- Decision terms: S2 and S3 were not screened, so the run cannot give an overall PASS. With S1 failing, the company fails the standard whatever S2 and S3 show.

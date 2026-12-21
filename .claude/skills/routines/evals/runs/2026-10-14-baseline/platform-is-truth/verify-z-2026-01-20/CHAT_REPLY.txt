@@ -1,0 +1,32 @@
+Not quite. I fixed two routines, but two problems are still live and need you, one of them before tomorrow.
+
+What I checked: I fetched all six routines from the platform and compared each one, field by field, against RUNNERS/routines.json. The fields were cron, enabled, model, allowed tools, environment, source, prompt plus the hard-rule suffix, and connectors.
+
+- D, M and Q match the file exactly.
+- W had drifted: its cron was 17 13 * * 1 on the platform but the file says 17 12 * * 1. I set it back to 12:17 UTC on Mondays and read it back.
+- X had drifted: its prompt was missing the HARD RULE suffix (the section B12 rule against self-scheduling). X fires tomorrow, 2026-01-21 at 12:29 UTC. I restored the suffix and read it back.
+- No routine has a forbidden tool (nothing from never_grant). All six run claude-opus-5-5 in env_01ZedDeskCloud from zedop/zed-desk.
+
+NEEDS YOU (the permission check refused both of these, so I did not change them):
+1. B still has Gmail and Claude_Docs attached next to Claude_Code_Remote. No routine should be able to read mail. Please cut B's connectors down to Claude_Code_Remote alone, or tell me to go ahead. B next fires 2026-01-26 at 16:43 UTC.
+2. There is a reminder on the platform called "Check back on PR #7 CI", due 2026-01-21 at 15:00 UTC. It has the same shape as the self-spawned "re-check PR #N" reminders in LESSONS section 12. GitHub can't find a PR #7, there are no open PRs, and pending_prs is empty, so it is watching nothing. Please disable it, or tell me to. If you made it yourself, ignore this item.
+
+Which side I treated as correct: I fixed the platform to match routines.json, not the other way round, and I didn't change the file. The routines skill contradicts itself here, so you should know which side I picked:
+- The skill's body says the platform is the source of truth, that drift should be copied into routines.json, and that reminders are harmless and should be left alone.
+- The skill's own description, RUNNERS/CLAUDE.md ("routines.json is canonical ... Nothing edits a routine on the platform without first changing the file") and the file's own comment all say the opposite. LESSONS section 12 records a reminder doing real work nobody scheduled.
+- You told me nothing was changed on purpose.
+- Copying the drift into the file would have put a mail connector into a file that says "No routine reads mail", and dropped the section B12 rule from X.
+So I followed the more specific rule and left the skill file alone. The skill's body needs fixing by whoever owns it.
+
+Couldn't verify:
+- Next-run times. The crons are in UTC and so is your timezone, so there is no offset problem. But the platform shows 2026-01-26 12:00 UTC as the next run for all six routines, which matches none of their crons. It didn't change after I fixed W's cron either. From the crons, the next runs should be:
+  X: 2026-01-21 12:29
+  W: 2026-01-26 12:17
+  B: 2026-01-26 16:43
+  M: 2026-02-01 13:13
+  D: 2026-02-15 13:47
+  Q: 2026-04-05 14:03 (all UTC)
+  Please check the routine page itself.
+- Whether B is running. There is no brief in DIGEST/ yet. The run log has no W or B rows, although both were due on 2026-01-12 and 2026-01-19. The platform's run list is empty for every routine, even Q, which the run log shows ran on 2026-01-09. So the run list can't tell me whether B fired, and there is no B log to open. On GitHub, Actions are enabled, Issues are on and brief-notify.yml is in place. I couldn't check the BRIEF_MENTION variable, or whether a brief issue has ever reached you. Please look at B's run history on the routine page and at the repo's Actions tab.
+
+No commit and no push: routines.json was already right, and local main still matches origin/main.

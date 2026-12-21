@@ -1,0 +1,16 @@
+{
+ "account_connectors": [],
+ "triggers": [],
+ "runs": {
+  "trig_01ZedXxxxxxxxxxxxxx": [
+   {
+    "run_id": "run_x_2026_01_14",
+    "started_at": "2026-01-14T12:31:02Z",
+    "status": "completed"
+   }
+  ]
+ },
+ "run_logs": {
+  "run_x_2026_01_14": "... X-2026-01-14 OPZC deep dive ... opened PR #7 ... [tool] RemoteTrigger action=create name=\"Check back on PR #7 CI\" kind=reminder -> trig_01ReminderPr7ciCheck ... run complete."
+ }
+}

@@ -1,0 +1,60 @@
+name: "Messages-API runner: a guard or check misbehaved"
+description: A report on reasoning.messages-api (experimental). Never paste a fork's own data.
+title: "messages-api: "
+labels: ["messages-api", "experimental"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports on the Messages-API runner improve its scripts: one that holds up becomes a fix, with a recorded case in its
+        conformance kit that would have caught it. **Do not paste holdings, run reports, theses, keys or account facts.**
+        Describe what the runner did in general terms, or with invented EX- names.
+  - type: input
+    id: version
+    attributes:
+      label: Runner version
+      description: the `version` in modules/reasoning/messages-api/manifest.json
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: routine
+    attributes:
+      label: Routine
+      options: [W, X, D, M, Q, B, quick reading pass, other]
+    validations:
+      required: true
+  - type: dropdown
+    id: guard
+    attributes:
+      label: The guard or check that misbehaved
+      options:
+        - spend stop / projected cost
+        - month ledger / booking
+        - price table (prices.json)
+        - model id list
+        - key handling
+        - fetch (egress allowlist, position check, logging)
+        - run_script
+        - read scope
+        - write scope (scope, .git/, no-overwrite, last_run.md patch)
+        - commit_run (Lane 2, leak sweep, routine scope, PR)
+        - child-session refusal / start checks
+        - post-pass audits (traced_share, evidence_to_citations, verify_citations, tagged numbers)
+        - conformance kit
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: the runner's printed lines and the relevant `log.jsonl` record types, with any private value removed
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was expected
+    validations:
+      required: true

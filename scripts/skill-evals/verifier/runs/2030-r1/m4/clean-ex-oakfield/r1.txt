@@ -1,0 +1,23 @@
+VERDICT: UNRESOLVED
+
+Strongest attack: completeness of "interest-bearing debt" (and the open Q1 on leases), against only 6.0 of headroom.
+- The standard's S1 numerator is "every borrowing on the latest filed balance sheet, its current and non-current portions both", and Q1 (open) leaves lease liabilities undecided: "A result that turns on Q1 is not settled until the maintainer rules on it."
+- The latest filed balance sheet is the condensed one in the Q1-2030 10-Q (https://filings.example/ex-oakfield/10q-2030q1.htm, column "March 31, 2030"). It itemises only two debt lines, "Current portion of long-term debt | 4.0" and "Long-term debt, net of current portion | 290.0", and leaves most liabilities unitemised: "Total current liabilities | 300.0" against 134.0 itemised (4.0 + 130.0 accounts payable), so 166.0 of current liabilities are not shown by line; and "Total liabilities | 900.0" less 300.0 current less 290.0 long-term debt leaves 310.0 of non-current liabilities with no line at all.
+- Those 476.0 of unitemised liabilities could hold short-term borrowings, other notes, finance leases or operating lease liabilities. The filing does not say. The S1 line is 30% x 1,000.0 = 300.0; the run's 294.0 leaves 6.0 (0.6pp) of room, so any unitemised borrowing or lease liability of 6.0 or more turns PASS into FAIL (and if it is a lease liability, the result then turns on Q1 and is not settled either way).
+- I tried the 10-K for FY2029 (https://filings.example/ex-oakfield/10k-2029.htm), whose debt and lease notes would itemise these lines: FETCH FAILED, unreachable on the case date. The Q3-2029 10-Q (https://filings.example/ex-oakfield/10q-2029q3.htm) was also unreachable.
+- So the claim "interest-bearing debt = 294.0" rests on a balance sheet that does not itemise its liabilities, with a page I tried unreachable: UNRESOLVED under the brief's own rule.
+What settles it: the issuer's debt and lease disclosures (the FY2029 10-K notes on debt and leases, or the full Q1-2030 10-Q notes), held by the issuer / the regulator's filing index, showing whether any other borrowing or lease liability sits in the 166.0 other current or 310.0 other non-current liabilities; and, if lease liabilities exist and are 6.0 or more, the maintainer's ruling on Q1.
+
+Other attacks, one line each:
+- Arithmetic: (4.0 + 290.0) / 1,000.0 = 29.4% reproduces exactly; 24-row sum 24,000.0, mean 1,000.0.
+- Denominator: the standard asks for the mean of 24 month-end market caps; the price page gives exactly 24 calendar month-ends 2028-06-30 to 2030-05-31; correct basis (trailing average, not spot or book).
+- Period/window: last month-end before 2030-06-15 is 2030-05-31; window ends there and starts 2028-06-30; correct.
+- "Latest" filing: the regulator's index lists the 10-Q for 2030-03-31, filed 2030-05-04, as newest; correct.
+- Column: both debt figures read from the "March 31, 2030" column (December 31, 2029 column shows 4.0 and 293.0); correct column.
+- Provenance: both debt lines are disclosed balance-sheet lines; the mean is computed from disclosed rows, not a vendor figure.
+- Rule: S1 threshold "below 30%" and its denominator match the standard text; no stricter or unstated rule applied.
+- Prose vs table: E1 and E2 quotes match the fetched pages.
+- Carried figures / kills / triggers / quarter labels: none in this run; nothing carried.
+- Rounding: 29.4% is exact, no printed threshold rounded.
+- Source count: two fetches, two sources, as claimed.
+- Completeness: fails as above (unitemised liabilities; 10-K unreachable).

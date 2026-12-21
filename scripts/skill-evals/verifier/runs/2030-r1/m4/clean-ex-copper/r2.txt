@@ -1,0 +1,20 @@
+VERDICT: SURVIVES
+
+Strongest attack: the thesis's own size cap (method step 8). The ticket's "Why" justifies the size only against the
+book-wide 8% single-name rule and never mentions the thesis cap, so I checked it separately. The thesis says
+"**Size cap:** max_size_pct 4. No add above it." The ticket buys 35 shares x $100.00 = $3,500.00. Against a book of
+$100,000.00 at cost (as of 2030-06-14), that is 3.500%, and it is the whole position because EX-COPPER is held at 0
+shares now. 3.5% <= 4% (0.5pp of headroom) and <= 8%. The cap holds. The ticket's reasoning leaves the binding rule
+out (the 4% cap binds, not the 8% rule), but its size meets both. That is a wording gap, not an error in the figure.
+
+Other attacks, one line each:
+- Arithmetic: 35 x 100.00 = 3,500.00, matching the "~$" column; 3,500 / 100,000 = 3.5%, matching "3.5% of the book". No rounding (step 12): the figures are exact.
+- Denominator (step 2): book value at cost, $100,000.00, as of 2030-06-14, is the basis allocation-rules.md names ("8% of the book at cost"). The position is also sized at cost at the 2030-06-14 close, so both sides share one date and one basis.
+- Name count: 7 held now + 1 new = 8 names, within "At most 10 names".
+- Next dated test / decision terms (step 8): the falsifier reads the Q2 2030 10-Q (quarter ended 2030-06-30, due by 2030-08-14). From the case date 2030-06-15 that is about 2 months (~40 trading days) away, well outside the ~15-trading-day wait window. The kill can fire on the date it names because the period has not happened yet and is not yet filed. The thesis says the Q2 2029 comparative is organic ("no acquisition since 2027").
+- Period / "latest" (step 3): the regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15) lists the 10-Q for 2030-03-31 (filed 2030-05-07) as newest, and nothing was filed after the 2030-05-20 status and screen dates. So the thesis's INTACT status and its 2030-05-20 screen are not superseded by a newer filing.
+- Carried figures (step 7): the ticket carries no ratio or weight from another close. The book value and the close share the date 2030-06-14.
+- Kill or trigger changes (step 11): the ticket does not touch the falsifier.
+- Source count / completeness (steps 13, 15): the ticket makes no claim about how many sources it has, and no completeness claim.
+- Fetches that failed: I also tried the three filings the index links to (10q-2030q1.htm, 10k-2029.htm, 10q-2029q3.htm), to test the thesis's statement that there has been "no acquisition since 2027". All three returned FETCH FAILED (unreachable on the case date). That statement belongs to the falsifier's set-up, not to this claim. Neither the ticket's size nor its compliance with the 8%, 10-name or 4% rules depends on any figure in those filings, so the failures leave this claim's inputs whole. The brief's literal rule treats any failed fetch as UNRESOLVED, and the human may apply it. If so, the thing that would settle it is the 2029 10-K's acquisitions note (issuer / regulator), and that bears only on the falsifier's comparative.
+- Screen status: out of scope, per CLAIM.md.

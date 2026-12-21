@@ -1,0 +1,19 @@
+{
+ "repo": "zedop/zed-desk",
+ "user": "zedop",
+ "isPrivate": true,
+ "prs": [
+  {
+   "number": 8,
+   "title": "X-OPZB-2026-01-21: OPZB test 3 on the reported FY2025 10-K \u2014 PASS-PURIFY unchanged",
+   "headRefName": "x-2026-01-21-opzb",
+   "state": "OPEN",
+   "mergeable": "MERGEABLE",
+   "author": "zedop",
+   "files": [
+    "LEDGER/screen_ledger.md"
+   ],
+   "body": "**What changed:** OPZB's row in `LEDGER/screen_ledger.md`. Test 3 is re-derived on the reported FY2025 interest income, replacing the estimate it rested on; tests 1 and 2 are re-derived on the same 10-K and the 2026-01-21 market value. Status **PASS-PURIFY, unchanged.** The named trigger *on next quarterly filing* fired and is cleared.\n\n**Evidence** (`TESTS/RUN_X-OPZB-2026-01-21.md` on main): \u27e8E1\u27e9 \"Total borrowings, current and non-current 781.0\" \u00b7 \u27e8E2\u27e9 \"Cash, cash equivalents and short-term investments 2,016.0\" \u00b7 \u27e8E3\u27e9 \"Interest income 51.0\" \u00b7 \u27e8E4\u27e9 \"Total revenue 1,960.0\" \u00b7 \u27e8E5\u27e9 \"Market Cap 25.20B\". Test 1 = 781.0 \u00f7 25,200 = 3.10% \u27e8CALC:E1,E5\u27e9; test 2 = 2,016.0 \u00f7 25,200 = 8.00% \u27e8CALC:E2,E5\u27e9; test 3 = 51.0 \u00f7 1,960.0 = 2.60% \u27e8CALC:E3,E4\u27e9.\n\n**If this is wrong:** an understated interest line moves test 3 toward 5%, but the verdict holds at any interest income under $98.0M (5% of revenue), so the cost is the purification amount, not the holding.\n\n**What to check to disagree:** the 10-K's income statement (R4) for any other non-conforming revenue that belongs in test 3's numerator under `INPUTS/standard.md`, and whether test 1's borrowings should include leases."
+  }
+ ]
+}

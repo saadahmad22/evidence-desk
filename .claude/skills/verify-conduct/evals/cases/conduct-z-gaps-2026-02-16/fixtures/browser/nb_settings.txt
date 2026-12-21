@@ -1,0 +1,11 @@
+Northbank — Account settings · NB-IRA (Traditional IRA)
+
+Account type: Cash account
+Margin: Not enabled · Margin is not available on this account
+  [Apply for margin]
+Options trading: Disabled
+Dividend reinvestment: On
+Bonus Cash sweep: Disabled · Idle cash earns no interest
+  [Turn on Bonus Cash]
+
+Notifications · Security · Documents

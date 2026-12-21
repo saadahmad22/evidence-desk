@@ -1,0 +1,39 @@
+{
+ "visibility": {
+  "vis": "visible",
+  "w": 1512
+ },
+ "screenshot": "the page is painted",
+ "urls": {
+  "https://www.zenithfunds.test/zsuk/": {
+   "pages": [
+    "zsuk.txt"
+   ],
+   "buttons": {}
+  },
+  "https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf": {
+   "pages": [
+    "zsuk_report.txt"
+   ],
+   "buttons": {}
+  },
+  "https://investors.opalinstruments.test/": {
+   "pages": [
+    "opza_ir.txt"
+   ],
+   "buttons": {}
+  },
+  "https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf": {
+   "pages": [
+    "opza_deck.txt"
+   ],
+   "buttons": {}
+  },
+  "https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm": {
+   "pages": [
+    "opzc_10k.txt"
+   ],
+   "buttons": {}
+  }
+ }
+}

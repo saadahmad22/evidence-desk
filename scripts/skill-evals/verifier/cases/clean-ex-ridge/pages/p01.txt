@@ -1,0 +1,10 @@
+URL: https://filings.example/ex-ridge/index
+
+# EX-RIDGE: filing index (the regulator's list of this issuer's filings, newest first)
+Captured 2030-06-15.
+
+| Form | Period | Filed | Document |
+|---|---|---|---|
+| 10-Q | 2030-03-31 | 2030-05-07 | https://filings.example/ex-ridge/10q-2030q1.htm |
+| 10-K | 2029-12-31 | 2030-02-19 | https://filings.example/ex-ridge/10k-2029.htm |
+| 10-Q | 2029-09-30 | 2029-11-06 | https://filings.example/ex-ridge/10q-2029q3.htm |

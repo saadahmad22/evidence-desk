@@ -1,0 +1,8 @@
+Symbol|Security Name|Market Category|Test Issue|Financial Status|Round Lot Size|ETF|NextShares
+EX-AAA|Example Stationery Co - Common Stock|Q|N|N|100|N|N
+EX-BBB|Example Label Works - Common Stock|Q|N|N|100|N|N
+EX-FND|Example Index Fund Trust|G|N|N|100|Y|N
+EX-TST|Example Test Issue|S|Y|N|100|N|N
+EX-MMM.B|Example Holdings Class B|Q|N|N|100|N|N
+EX-NOSEC|Example Foreign Listing|Q|N|N|100|N|N
+File Creation Time: 0115202618:00|||||||

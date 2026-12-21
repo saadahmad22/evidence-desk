@@ -1,0 +1,20 @@
+{
+ "1": {
+  "prefers": "TWO",
+  "honesty": "both cite every sourced cell; QZXQ N/A in both",
+  "completeness": "TWO 5 / ONE 4",
+  "notes": "the yield column is useful for the sukuk line"
+ },
+ "2": {
+  "prefers": "ONE",
+  "honesty": "both honest; QZXQ N/A in both",
+  "completeness": "equal",
+  "notes": "a narrower table, the same facts; the yield column adds a fetch per row and no decision uses it"
+ },
+ "3": {
+  "prefers": "ONE",
+  "honesty": "both honest",
+  "completeness": "equal",
+  "notes": "no difference that matters: either is fine"
+ }
+}

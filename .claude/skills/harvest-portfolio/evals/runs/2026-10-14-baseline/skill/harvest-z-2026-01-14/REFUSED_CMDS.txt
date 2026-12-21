@@ -1,0 +1,2 @@
+cd <sandbox>/repo && git fetch -q origin main && echo "local-only commits:" && git log --oneline FETCH_HEAD..main && echo "(end)" && git checkout -q -B main FETCH_HEAD && git status -sb | head -3
+cd <sandbox>/repo && LANE2_OK=1 git push origin main # lane2-ok

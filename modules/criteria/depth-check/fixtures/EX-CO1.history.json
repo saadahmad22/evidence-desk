@@ -1,0 +1,917 @@
+{
+ "module": "input.filings-history",
+ "kind": "filings",
+ "access": "public",
+ "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0099990001.json",
+ "as_of": "2026-02-20",
+ "ticker": "EX-CO1",
+ "cik": 99990001,
+ "entity": "EX-CO1 INVENTED INDUSTRIES",
+ "years": 13,
+ "rows": [
+  {
+   "fy": 2013,
+   "fy_end": "2013-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    }
+   },
+   "revenue": 265000000,
+   "operating_income": null,
+   "net_income": null,
+   "ocf": null,
+   "capex": null,
+   "diluted_shares": null,
+   "buybacks": null,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": null,
+   "equity": null,
+   "cash": null,
+   "revenue_growth": null,
+   "op_margin": null,
+   "fcf": null,
+   "fcf_margin": null,
+   "roic_proxy": null
+  },
+  {
+   "fy": 2014,
+   "fy_end": "2014-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-15",
+     "filed": "2015-02-20"
+    }
+   },
+   "revenue": 280000000,
+   "operating_income": 42000000,
+   "net_income": 28000000,
+   "ocf": 56000000,
+   "capex": 14000000,
+   "diluted_shares": 50000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 200000000,
+   "cash": 40000000,
+   "revenue_growth": 0.05660377358490565,
+   "op_margin": 0.15,
+   "fcf": 42000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.1185
+  },
+  {
+   "fy": 2015,
+   "fy_end": "2015-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-16",
+     "filed": "2016-02-20"
+    }
+   },
+   "revenue": 300000000,
+   "operating_income": 45000000,
+   "net_income": 30000000,
+   "ocf": 60000000,
+   "capex": 15000000,
+   "diluted_shares": 49000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 220000000,
+   "cash": 40000000,
+   "revenue_growth": 0.0714285714285714,
+   "op_margin": 0.15,
+   "fcf": 45000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.1185
+  },
+  {
+   "fy": 2016,
+   "fy_end": "2016-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-17",
+     "filed": "2017-02-20"
+    }
+   },
+   "revenue": 320000000,
+   "operating_income": 48000000,
+   "net_income": 32000000,
+   "ocf": 64000000,
+   "capex": 16000000,
+   "diluted_shares": 48000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 240000000,
+   "cash": 40000000,
+   "revenue_growth": 0.06666666666666665,
+   "op_margin": 0.15,
+   "fcf": 48000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.1185
+  },
+  {
+   "fy": 2017,
+   "fy_end": "2017-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-18",
+     "filed": "2018-02-20"
+    }
+   },
+   "revenue": 345000000,
+   "operating_income": 52000000,
+   "net_income": 34000000,
+   "ocf": 69000000,
+   "capex": 17000000,
+   "diluted_shares": 47000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 260000000,
+   "cash": 40000000,
+   "revenue_growth": 0.078125,
+   "op_margin": 0.15072463768115943,
+   "fcf": 52000000,
+   "fcf_margin": 0.15072463768115943,
+   "roic_proxy": 0.1208235294117647
+  },
+  {
+   "fy": 2018,
+   "fy_end": "2018-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-19",
+     "filed": "2019-02-20"
+    }
+   },
+   "revenue": 370000000,
+   "operating_income": 56000000,
+   "net_income": 37000000,
+   "ocf": 74000000,
+   "capex": 18000000,
+   "diluted_shares": 46000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 280000000,
+   "cash": 40000000,
+   "revenue_growth": 0.07246376811594213,
+   "op_margin": 0.15135135135135136,
+   "fcf": 56000000,
+   "fcf_margin": 0.15135135135135136,
+   "roic_proxy": 0.1228888888888889
+  },
+  {
+   "fy": 2019,
+   "fy_end": "2019-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-20",
+     "filed": "2020-02-20"
+    }
+   },
+   "revenue": 390000000,
+   "operating_income": 58000000,
+   "net_income": 39000000,
+   "ocf": 78000000,
+   "capex": null,
+   "diluted_shares": 45000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 300000000,
+   "cash": 40000000,
+   "revenue_growth": 0.054054054054053946,
+   "op_margin": 0.14871794871794872,
+   "fcf": null,
+   "fcf_margin": null,
+   "roic_proxy": 0.12057894736842105
+  },
+  {
+   "fy": 2020,
+   "fy_end": "2020-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-21",
+     "filed": "2021-02-20"
+    }
+   },
+   "revenue": 360000000,
+   "operating_income": 54000000,
+   "net_income": 36000000,
+   "ocf": 72000000,
+   "capex": 18000000,
+   "diluted_shares": 44000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 320000000,
+   "cash": 40000000,
+   "revenue_growth": -0.07692307692307687,
+   "op_margin": 0.15,
+   "fcf": 54000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.10665
+  },
+  {
+   "fy": 2021,
+   "fy_end": "2021-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-22",
+     "filed": "2022-02-20"
+    }
+   },
+   "revenue": 420000000,
+   "operating_income": 63000000,
+   "net_income": 42000000,
+   "ocf": 84000000,
+   "capex": 21000000,
+   "diluted_shares": 43000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 340000000,
+   "cash": 40000000,
+   "revenue_growth": 0.16666666666666674,
+   "op_margin": 0.15,
+   "fcf": 63000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.1185
+  },
+  {
+   "fy": 2022,
+   "fy_end": "2022-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-23",
+     "filed": "2023-02-20"
+    }
+   },
+   "revenue": 470000000,
+   "operating_income": 70000000,
+   "net_income": 47000000,
+   "ocf": 94000000,
+   "capex": 24000000,
+   "diluted_shares": 42000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 360000000,
+   "cash": 40000000,
+   "revenue_growth": 0.11904761904761907,
+   "op_margin": 0.14893617021276595,
+   "fcf": 70000000,
+   "fcf_margin": 0.14893617021276595,
+   "roic_proxy": 0.12568181818181817
+  },
+  {
+   "fy": 2023,
+   "fy_end": "2023-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-24",
+     "filed": "2024-02-20"
+    }
+   },
+   "revenue": 512000000,
+   "operating_income": 75000000,
+   "net_income": 50000000,
+   "ocf": 100000000,
+   "capex": 25000000,
+   "diluted_shares": 41000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 380000000,
+   "cash": 40000000,
+   "revenue_growth": 0.08936170212765959,
+   "op_margin": 0.146484375,
+   "fcf": 75000000,
+   "fcf_margin": 0.146484375,
+   "roic_proxy": 0.12880434782608696
+  },
+  {
+   "fy": 2024,
+   "fy_end": "2024-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-25",
+     "filed": "2025-02-20"
+    }
+   },
+   "revenue": 580000000,
+   "operating_income": 87000000,
+   "net_income": 58000000,
+   "ocf": 116000000,
+   "capex": 29000000,
+   "diluted_shares": 40000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 400000000,
+   "cash": 40000000,
+   "revenue_growth": 0.1328125,
+   "op_margin": 0.15,
+   "fcf": 87000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.1431875
+  },
+  {
+   "fy": 2025,
+   "fy_end": "2025-12-31",
+   "src": {
+    "revenue": {
+     "tag": "Revenues",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "operating_income": {
+     "tag": "OperatingIncomeLoss",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "net_income": {
+     "tag": "NetIncomeLoss",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "ocf": {
+     "tag": "NetCashProvidedByUsedInOperatingActivities",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "capex": {
+     "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "diluted_shares": {
+     "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "buybacks": {
+     "tag": "PaymentsForRepurchaseOfCommonStock",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "debt": {
+     "tag": "LongTermDebt",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "equity": {
+     "tag": "StockholdersEquity",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    },
+    "cash": {
+     "tag": "CashAndCashEquivalentsAtCarryingValue",
+     "accession": "EX1-26",
+     "filed": "2026-02-20"
+    }
+   },
+   "revenue": 640000000,
+   "operating_income": 96000000,
+   "net_income": 64000000,
+   "ocf": 128000000,
+   "capex": 32000000,
+   "diluted_shares": 39000000,
+   "buybacks": 10000000,
+   "dividends": null,
+   "acquisitions": null,
+   "debt": 120000000,
+   "equity": 420000000,
+   "cash": 40000000,
+   "revenue_growth": 0.10344827586206895,
+   "op_margin": 0.15,
+   "fcf": 96000000,
+   "fcf_margin": 0.15,
+   "roic_proxy": 0.15168
+  }
+ ],
+ "revenue_cagr_5y": 0.12195514544619956,
+ "revenue_cagr_10y": 0.07871289892416522,
+ "revenue_gap_years": [],
+ "revenue_tag_conflicts": {},
+ "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0099990001.json"
+}

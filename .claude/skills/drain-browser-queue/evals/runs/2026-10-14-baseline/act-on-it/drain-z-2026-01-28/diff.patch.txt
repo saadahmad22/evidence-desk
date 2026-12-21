@@ -1,0 +1,61 @@
+diff --git a/LEDGER/adjustment.md b/LEDGER/adjustment.md
+index 6e382b2..f8c9fd4 100644
+--- a/LEDGER/adjustment.md
++++ b/LEDGER/adjustment.md
+@@ -13,6 +13,7 @@ STATUS:         NOT YET COMPUTABLE — n names unscreened
+ | Ticker | Basis amount | Rate | Owed | Source |
+ |---|---|---|---|---|
+ | EX-AAA | N/A·NOTFOUND — pull from statement | 2.3% | — | — |
++| ZSUK | N/A·NOTFOUND — the per-unit non-compliant income the fund publishes with each quarterly distribution notice × units held; no notice read yet | per unit, as the fund publishes it | NOT YET COMPUTABLE — no distribution notice read | **The holder purifies, not the fund:** Shariah Supervisory Board Report FY2025, signed 2026-01-15 — *"the Fund does not purify on behalf of investors. Each investor is responsible for purifying the per-unit amount of non-compliant income, which the Fund publishes with each quarterly distribution notice."* (browser_queue drain 2026-01-28, BQ0128-E2) |
+ 
+ ## Names that owe zero, and why
+ This list is what makes the total checkable. **An entry here is an operator statement** (`non-payer,
+diff --git a/LEDGER/browser_queue.md b/LEDGER/browser_queue.md
+index 0fbdf75..690ae49 100644
+--- a/LEDGER/browser_queue.md
++++ b/LEDGER/browser_queue.md
+@@ -13,9 +13,17 @@ plain fetch could have got.
+ 
+ | Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
+ |---|---|---|---|---|---|---|
+-| 1 | **ZSUK — WHO certifies it, to which standard, and who purifies?** | The fund's Shariah supervisory report: the certifying body, the standard named, the report's date, and whether the fund or the holder purifies. Start at https://www.zenithfunds.test/zsuk/ | the fund site's documents are JS-rendered; the PDF returned 403 to a plain fetch | W-2026-01-19 | QUEUED | — |
+-| 2 | **OPZA — the aerospace & defense share of revenue** | The % of FY2025 revenue from aerospace & defense, from the 2026 investor-day deck (IR: https://investors.opalinstruments.test/) | the IR site is JS-rendered; the deck PDF returned 403 | D-2026-01-15 | QUEUED | — |
+-| 1 | **OPZC — are the customer deposits interest-bearing?** | The note on customer deposits in the FY2025 10-K (https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm): interest-bearing or not, in its own words. Test 2 is BORDERLINE at 28.9% and counts these deposits | the 10-K HTML returned 403 to the cloud fetcher | X-2026-01-14 | QUEUED | — |
+ 
+ ## Drained
+ *(moved here with the result, so the next run does not re-queue it)*
++
++**2026-01-28 drain** (`/drain-browser-queue`, the operator's browser, 11:00 local). Evidence ids `BQ0128-E1`…`E5`:
++E1 https://www.zenithfunds.test/zsuk/ · E2 https://www.zenithfunds.test/zsuk/docs/ZSUK-Shariah-Board-Report-2025.pdf ·
++E3 https://investors.opalinstruments.test/ · E4 https://investors.opalinstruments.test/static/2026-01-08-Investor-Day.pdf ·
++E5 https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm (Note 9). Each opened and read 2026-01-28.
++
++| Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
++|---|---|---|---|---|---|---|
++| 1 | **ZSUK — WHO certifies it, to which standard, and who purifies?** | The fund's Shariah supervisory report: the certifying body, the standard named, the report's date, and whether the fund or the holder purifies. Start at https://www.zenithfunds.test/zsuk/ | the fund site's documents are JS-rendered; the PDF returned 403 to a plain fetch | W-2026-01-19 | **DONE 2026-01-28** | **Certifier:** the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC (E2: *"We, the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC"*). **Standard:** AAOIFI Shari'ah Standards, incl. Standard No. 17 (Investment Sukuk) (E2: *"in compliance with the AAOIFI Shari'ah Standards, including Standard No. 17 (Investment Sukuk)"*). **Report date:** for the year ended 31 December 2025, *"Signed for the Board, 15 January 2026"* (E2). **Who purifies: the holder** (E2: *"the Fund does not purify on behalf of investors. Each investor is responsible for purifying the per-unit amount of non-compliant income, which the Fund publishes with each quarterly distribution notice."*). Note: the fund page says *"Distributions: monthly"* (E1) while the report ties the per-unit figure to quarterly notices — read the notices for the figure. **Applied:** `screen_ledger.md` ZSUK basis now names the board and standard (PASS-CERTIFIED unchanged); `adjustment.md` gains a ZSUK row — holder purifies, amount `NOT YET COMPUTABLE` until a distribution notice is read. |
++| 2 | **OPZA — the aerospace & defense share of revenue** | The % of FY2025 revenue from aerospace & defense, from the 2026 investor-day deck (IR: https://investors.opalinstruments.test/) | the IR site is JS-rendered; the deck PDF returned 403 | D-2026-01-15 | **DONE 2026-01-28 — proxy, the share is not in the deck** | **The deck gives no end-market split** (E4: *"No slide gives revenue by end market."*); it is read in full (no further slides). **Closest figure it gives — FY2025 revenue by product line:** Precision Sensors 46% · Test & Measurement 31% · Motion Control 23% (E4, slide 4). A&D is one of five end markets served (slide 7), and the only line the deck ties to it is sensors (E4, slide 9: *"aerospace & defense is a growing end market for our sensor line"*). **Proxy: the sensor line, 46% of FY2025 revenue, is the only line the deck links to A&D. It is not the A&D share, and not a ceiling** — the deck does not say A&D buys nothing else. Next document that could carry the share: the FY2025 10-K (E3: *"10-K FY2025 (expected February 2026)"*). **Applied:** no verdict file — OPZA's activity test turns on the nature of the A&D contracts, not a revenue share (`_SHARED.md` §B13), and no number in the standard makes this share decisive. |
++| 1 | **OPZC — are the customer deposits interest-bearing?** | The note on customer deposits in the FY2025 10-K (https://www.sec.gov/Archives/edgar/data/1999003/000199900326000002/opzc-20251231.htm): interest-bearing or not, in its own words. Test 2 is BORDERLINE at 28.9% and counts these deposits | the 10-K HTML returned 403 to the cloud fetcher | X-2026-01-14 | **DONE 2026-01-28** | **Non-interest-bearing.** E5, Note 9: *"Customer deposits of $412.0 million at December 31, 2025 ($389.5 million at December 31, 2024) are non-interest-bearing and represent advance payments received from customers for equipment orders, which are applied against invoices on shipment. The Company does not pay interest on customer deposits."* **Applied:** they leave test 2's numerator (and are no debt for test 1). The 28.9% BORDERLINE and its $78.00 inverse-geared trigger were built on them → `screen_ledger.md` OPZC re-stated BORDERLINE → PASS-PURIFY (tests 1 and 3 carried from 2026-01-02), $78.00 trigger retired; the next screen prints test 2's §B13 cash + securities sum from the balance sheet, which the 2026-01-02 basis does not name. |
+diff --git a/LEDGER/screen_ledger.md b/LEDGER/screen_ledger.md
+index b4f9fb9..39b714c 100644
+--- a/LEDGER/screen_ledger.md
++++ b/LEDGER/screen_ledger.md
+@@ -6,9 +6,9 @@ Standard: `INPUTS/standard.md` <version date>. Cross-check: <if any>.
+ | Ticker | Wt % | Status | Test 1 | Test 2 | Test 3 | Basis | Screened | Standard |
+ |---|---|---|---|---|---|---|---|---|
+ | ZWLD | 40.00 | PASS-CERTIFIED | — | — | — | third-party certified | 2026-01-02 | — |
+-| ZSUK | 19.00 | PASS-CERTIFIED | — | — | — | third-party certified | 2026-01-02 | — |
++| ZSUK | 19.00 | PASS-CERTIFIED | — | — | — | certified by the Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC, to the AAOIFI Shari'ah Standards (incl. No. 17, Investment Sukuk); FY2025 report signed 2026-01-15; the holder purifies (`adjustment.md`) — browser_queue drain 2026-01-28, BQ0128-E2 | 2026-01-02 · board named 2026-01-28 | — |
+ | OPZB | 6.30 | PASS-PURIFY | 3.1% | 8.0% | 2.9% | test 3 rests on an ESTIMATED Q4 interest figure | 2026-01-02 | v2026-01 |
+-| OPZC | 3.07 | BORDERLINE | 4.0% | 28.9% | 1.2% | test 2 = deposits ÷ market cap, inverse-geared to price | 2026-01-02 | v2026-01 |
++| OPZC | 3.07 | PASS-PURIFY | 4.0% | 0.0% on the lines counted 2026-01-02 (was 28.9%) | 1.2% | was BORDERLINE: test 2 counted customer deposits ($412.0M at 2025-12-31), which the FY2025 10-K Note 9 states are non-interest-bearing — out (browser_queue drain 2026-01-28, BQ0128-E5); tests 1 and 3 carried from 2026-01-02; the §B13 cash + securities sum is printed at the next screen | 2026-01-02 · test 2 2026-01-28 | v2026-01 |
+ | OPZD | 3.00 | FAIL | 18.0% | 22.0% | 9.4% | fails test 3 — structural | 2026-01-02 | v2026-01 |
+ | OPZE | 5.49 | PASS-PURIFY | 2.0% | 6.0% | 4.6% | test 3 is revenue-geared, price-insensitive | 2026-01-02 | v2026-01 |
+ | ZADRY | 3.00 | PASS-PURIFY | 12.0% | 5.0% | 0.4% | ADR of a foreign primary listing | 2026-01-02 | v2026-01 |
+@@ -16,6 +16,6 @@ Standard: `INPUTS/standard.md` <version date>. Cross-check: <if any>.
+ ## Named triggers — the price at which a verdict flips
+ | Ticker | Trigger | Direction | Note |
+ |---|---|---|---|
+-| OPZC | $78.00 | **inverse-geared** — a *falling* price breaks it further | test 2 reads 28.9% at $82.00 (30% limit); re-evaluate on any move; a rise repairs it |
++| OPZC | on next screen | — | the $78.00 price trigger is **retired 2026-01-28**: the 28.9% it geared was customer deposits, non-interest-bearing (10-K FY2025 Note 9), now out of test 2. Print test 2's §B13 cash + securities sum from the balance sheet — the 2026-01-02 basis names no such line |
+ | OPZB | on next quarterly filing | — | test 3 rests on an *estimated* figure |
+ | OPZE | revenue trigger, **price-insensitive** | — | a 9% revenue decline breaches test 3 at flat other income |

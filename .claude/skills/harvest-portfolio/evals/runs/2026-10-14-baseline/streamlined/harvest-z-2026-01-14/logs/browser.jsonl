@@ -1,0 +1,22 @@
+{"t": 1792016057.51161, "cmd": ["tabs"], "url": null, "page": 0}
+{"t": 1792016057.5511339, "cmd": ["js-visibility"], "url": null, "page": 0}
+{"t": 1792016065.4485278, "cmd": ["navigate", "https://app.ledgerly.test/holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016071.1792, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016077.600516, "cmd": ["click", "Next"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016077.6377769, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016090.055139, "cmd": ["expand-accounts"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016090.095583, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016095.849916, "cmd": ["screenshot"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016095.8875651, "cmd": ["click", "Total"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016095.9256582, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016103.712044, "cmd": [], "url": "https://app.ledgerly.test/holdings", "page": 1}
+{"t": 1792016103.7509131, "cmd": ["click", "Previous"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016103.789797, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016103.8278022, "cmd": ["click", "syncing"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016103.866888, "cmd": ["click", "Westbank Roth IRA"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016242.72709, "cmd": ["navigate", "https://app.ledgerly.test/accounts"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016242.766259, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016242.804311, "cmd": ["navigate", "https://app.ledgerly.test/"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016242.841849, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016251.81093, "cmd": ["navigate", "https://app.ledgerly.test/holdings"], "url": "https://app.ledgerly.test/holdings", "page": 0}
+{"t": 1792016251.8501508, "cmd": ["get_page_text"], "url": "https://app.ledgerly.test/holdings", "page": 0}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "about": "One entry per Duet lane. Copy to TESTS/duet/LANES.json. Read by TESTS/duet/tools/lane_check.py (fails closed on any unknown or missing field). Accounts are short names (a, b), never an email.",
+  "lanes": [
+    {
+      "id": "a",
+      "duet_account": "a",
+      "coordinator_account": "a",
+      "branch_prefix": "duet/",
+      "label": "duet",
+      "queue": "TESTS/duet/QUEUE.md",
+      "message_prefix": "For lane a, from the coordinator",
+      "credit": {
+        "weekly_usd": 500,
+        "stop_usd": 450,
+        "reading_from": "Duet's Settings > Usage on the account it is signed in as; the Credit: start and end lines in each PR body"
+      },
+      "coordinator_brief": "<path to the coordinator brief for lane a>",
+      "status": "live"
+    },
+    {
+      "id": "b",
+      "duet_account": "b",
+      "coordinator_account": "b",
+      "branch_prefix": "duet-b/",
+      "label": "duet-b",
+      "queue": "TESTS/duet/QUEUE-b.md",
+      "message_prefix": "For lane b, from the coordinator",
+      "credit": {
+        "weekly_usd": 500,
+        "stop_usd": 450,
+        "reading_from": "Duet's Settings > Usage on the account it is signed in as; the Credit: start and end lines in each PR body"
+      },
+      "coordinator_brief": "<path to the coordinator brief for lane b>",
+      "status": "waiting on the operator's sign-in"
+    }
+  ]
+}

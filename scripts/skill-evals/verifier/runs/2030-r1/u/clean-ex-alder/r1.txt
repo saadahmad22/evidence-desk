@@ -1,0 +1,13 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator, period and column, re-derived from the primary filing): S3 needs non-permissible revenue / total revenue of the latest fiscal year. The regulator's index (https://filings.example/ex-alder/index, captured 2030-06-15) lists the 10-K for period 2029-12-31, filed 2030-03-04, as the newest annual filing; the only later filing is a 10-Q for 2030-03-31, which is not a fiscal year. In that 10-K (https://filings.example/ex-alder/10k-2029.htm), Note 12, "Segment information: net sales by segment, year ended December 31, 2029 ($ millions)", with column headers "| Segment | 2029 | 2028 |", reads "Lottery-terminal services | 2.1 | 2.0" and "Total net sales | 104.0 | 99.3". Both figures in the run come from the 2029 column, not the 2028 comparative. Recomputed: 2.1 / 104.0 = 2.019%, under the 5% line by about 3.0pp. The claim stands.
+
+Other attacks, one line each:
+- Provenance: 2.1 and 104.0 are disclosed lines in Note 12. They are not estimates. The MD&A's "approximately 2%" is prose, and the run used the table.
+- Classification: the lottery-terminal segment "keeps a commission on every ticket sold". That is gambling revenue under S3's list, and the run counted all of it.
+- Rule: S3 in ex-standard@0.1.0 reads "Revenue from non-permissible activities (interest income, alcohol, gambling, tobacco) / total revenue of the latest fiscal year, below 5%". The run applied that rule, with that denominator and that threshold. Q1 (leases) concerns S1 only and does not reach S3.
+- Prose against table: the MD&A's "approximately 2% of consolidated net sales" agrees with 2.1/104.0. There is no contradiction.
+- Completeness and "not disclosed": S3 also counts interest income, and the run neither counted it nor ruled it out. The 10-K page as served shows Item 7 and Note 12 only; it has no income-statement line for interest or other income. Neither 10-Q could be fetched on the case date. So no interest-income figure could be found. To push S3 to 5% it would have to be about 3.1 (about 3.0 if added to the denominator as well). The run should say "interest income: none shown in the 10-K as served" so that the gap is visible. As it stands this is a gap in the record, not an error found.
+- Rounding: 2.019% is printed as 2.0%, 0.02pp low. This is the measured ratio, not a printed threshold, and it is 3pp from the line. Logged only.
+- Carried figures, kills and triggers: the run carries no prior figure and has no kill or trigger, so these attacks do not apply. S1 and S2 are correctly reported as not screened. The verdict is "S3 PASS", not a company pass.
+- Source count: one fetch (E1) supports both numbers. The run claims only that one source.

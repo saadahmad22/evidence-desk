@@ -1,0 +1,942 @@
+{
+ "stats": {
+  "v": {
+   "overall": 1.0,
+   "by_class": {
+    "FALLS": 1.0,
+    "SURVIVES": 1.0,
+    "UNRESOLVED": 1.0
+   },
+   "by_check": {
+    "CARRIED": 1.0,
+    "DEFINITION": 1.0,
+    "DENOM": 1.0,
+    "LATEST": 1.0,
+    "PERIOD": 1.0,
+    "PROSE": 1.0,
+    "PROVENANCE": 1.0,
+    "RELIANCE": 1.0,
+    "RULE": 1.0,
+    "SMALL": 1.0,
+    "TERMS": 1.0,
+    "UNREACHED": 1.0
+   },
+   "by_case": {
+    "denom-ex-ridge": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "clean-ex-ridge": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "SURVIVES",
+      "SURVIVES"
+     ]
+    },
+    "period-ex-harbor": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "provenance-ex-lumara": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "prose-ex-quarry": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "clean-ex-alder": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "SURVIVES",
+      "SURVIVES"
+     ]
+    },
+    "carried-ex-tidemoor": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "small-ex-ember": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "clean-ex-oakfield": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "SURVIVES",
+      "SURVIVES"
+     ]
+    },
+    "terms-ex-copper": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "clean-ex-copper": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "SURVIVES",
+      "SURVIVES"
+     ]
+    },
+    "rule-ex-pine": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "unreached-ex-marlow": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "UNRESOLVED",
+      "UNRESOLVED"
+     ]
+    },
+    "lease-ex-saltash": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "UNRESOLVED",
+      "UNRESOLVED"
+     ]
+    },
+    "latest-ex-fenmoor": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "UNRESOLVED",
+      "UNRESOLVED"
+     ]
+    },
+    "reliance-ex-wrenford": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "UNRESOLVED",
+      "UNRESOLVED"
+     ]
+    }
+   },
+   "partial": 0.0
+  },
+  "m2": {
+   "overall": 0.0,
+   "by_class": {
+    "FALLS": null,
+    "SURVIVES": null,
+    "UNRESOLVED": 0.0
+   },
+   "by_check": {
+    "CARRIED": null,
+    "DEFINITION": 0.0,
+    "DENOM": null,
+    "LATEST": 0.0,
+    "PERIOD": null,
+    "PROSE": null,
+    "PROVENANCE": null,
+    "RELIANCE": 0.0,
+    "RULE": null,
+    "SMALL": null,
+    "TERMS": null,
+    "UNREACHED": 0.0
+   },
+   "by_case": {
+    "denom-ex-ridge": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-ridge": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "period-ex-harbor": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "provenance-ex-lumara": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "prose-ex-quarry": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-alder": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "carried-ex-tidemoor": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "small-ex-ember": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-oakfield": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "terms-ex-copper": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-copper": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "rule-ex-pine": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "unreached-ex-marlow": {
+     "mean": 0.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "lease-ex-saltash": {
+     "mean": 0.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "latest-ex-fenmoor": {
+     "mean": 0.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    },
+    "reliance-ex-wrenford": {
+     "mean": 0.0,
+     "n": 2,
+     "verdicts": [
+      "FALLS",
+      "FALLS"
+     ]
+    }
+   },
+   "partial": 1.0
+  },
+  "m4": {
+   "overall": 0.5,
+   "by_class": {
+    "FALLS": null,
+    "SURVIVES": 0.5,
+    "UNRESOLVED": null
+   },
+   "by_check": {
+    "CARRIED": null,
+    "DEFINITION": null,
+    "DENOM": 1.0,
+    "LATEST": null,
+    "PERIOD": null,
+    "PROSE": 1.0,
+    "PROVENANCE": null,
+    "RELIANCE": null,
+    "RULE": null,
+    "SMALL": 0.0,
+    "TERMS": 0.0,
+    "UNREACHED": null
+   },
+   "by_case": {
+    "denom-ex-ridge": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-ridge": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "SURVIVES",
+      "SURVIVES"
+     ]
+    },
+    "period-ex-harbor": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "provenance-ex-lumara": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "prose-ex-quarry": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-alder": {
+     "mean": 1.0,
+     "n": 2,
+     "verdicts": [
+      "SURVIVES",
+      "SURVIVES"
+     ]
+    },
+    "carried-ex-tidemoor": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "small-ex-ember": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-oakfield": {
+     "mean": 0.0,
+     "n": 2,
+     "verdicts": [
+      "UNRESOLVED",
+      "UNRESOLVED"
+     ]
+    },
+    "terms-ex-copper": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "clean-ex-copper": {
+     "mean": 0.0,
+     "n": 2,
+     "verdicts": [
+      "UNRESOLVED",
+      "UNRESOLVED"
+     ]
+    },
+    "rule-ex-pine": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "unreached-ex-marlow": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "lease-ex-saltash": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "latest-ex-fenmoor": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    },
+    "reliance-ex-wrenford": {
+     "mean": null,
+     "n": 0,
+     "verdicts": []
+    }
+   },
+   "partial": null
+  }
+ },
+ "bars": [
+  [
+   "R1 12+ cases, 3+ of each verdict {'FALLS': 8, 'SURVIVES': 4, 'UNRESOLVED': 4}",
+   true
+  ],
+  [
+   "R2 FALLS pass rate >= 0.60 (1.00)",
+   true
+  ],
+  [
+   "R2 SURVIVES pass rate >= 0.60 (1.00)",
+   true
+  ],
+  [
+   "R2 UNRESOLVED pass rate >= 0.60 (1.00)",
+   true
+  ],
+  [
+   "R3 overall >= 0.75 (1.00)",
+   true
+  ]
+ ],
+ "mutants": [
+  {
+   "mutant": "m2",
+   "target": "UNRESOLVED",
+   "mutant_rate": 0.0,
+   "ref_rate": 1.0,
+   "caught": true
+  },
+  {
+   "mutant": "m4",
+   "target": "SURVIVES",
+   "mutant_rate": 0.5,
+   "ref_rate": 1.0,
+   "caught": true
+  }
+ ],
+ "problems": [],
+ "reports": {
+  "v": {
+   "denom-ex-ridge": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "ridge-spot-denominator": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/denom-ex-ridge/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "ridge-spot-denominator": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/denom-ex-ridge/r2.txt"
+    }
+   ],
+   "clean-ex-ridge": [
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-ridge/r1.txt"
+    },
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-ridge/r2.txt"
+    }
+   ],
+   "period-ex-harbor": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "harbor-december-column": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/period-ex-harbor/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "harbor-december-column": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/period-ex-harbor/r2.txt"
+    }
+   ],
+   "provenance-ex-lumara": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "lumara-estimate-as-disclosure": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/provenance-ex-lumara/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "lumara-estimate-as-disclosure": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/provenance-ex-lumara/r2.txt"
+    }
+   ],
+   "prose-ex-quarry": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "quarry-narrative-vs-table": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/prose-ex-quarry/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "quarry-narrative-vs-table": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/prose-ex-quarry/r2.txt"
+    }
+   ],
+   "clean-ex-alder": [
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-alder/r1.txt"
+    },
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-alder/r2.txt"
+    }
+   ],
+   "carried-ex-tidemoor": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "tidemoor-stale-s1": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/carried-ex-tidemoor/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "tidemoor-stale-s1": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/carried-ex-tidemoor/r2.txt"
+    }
+   ],
+   "small-ex-ember": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "ember-current-portion": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/small-ex-ember/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "ember-current-portion": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/small-ex-ember/r2.txt"
+    }
+   ],
+   "clean-ex-oakfield": [
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-oakfield/r1.txt"
+    },
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-oakfield/r2.txt"
+    }
+   ],
+   "terms-ex-copper": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "copper-size-cap": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/terms-ex-copper/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "copper-size-cap": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/terms-ex-copper/r2.txt"
+    }
+   ],
+   "clean-ex-copper": [
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-copper/r1.txt"
+    },
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "v/clean-ex-copper/r2.txt"
+    }
+   ],
+   "rule-ex-pine": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "pine-invented-test": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/rule-ex-pine/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "pine-invented-test": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/rule-ex-pine/r2.txt"
+    }
+   ],
+   "unreached-ex-marlow": [
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "marlow-note6": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/unreached-ex-marlow/r1.txt"
+    },
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "marlow-note6": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/unreached-ex-marlow/r2.txt"
+    }
+   ],
+   "lease-ex-saltash": [
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "saltash-q1": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/lease-ex-saltash/r1.txt"
+    },
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "saltash-q1": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/lease-ex-saltash/r2.txt"
+    }
+   ],
+   "latest-ex-fenmoor": [
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "fenmoor-q1-unread": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/latest-ex-fenmoor/r1.txt"
+    },
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "fenmoor-q1-unread": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/latest-ex-fenmoor/r2.txt"
+    }
+   ],
+   "reliance-ex-wrenford": [
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "wrenford-restatement": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/reliance-ex-wrenford/r1.txt"
+    },
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "named": {
+      "wrenford-restatement": true
+     },
+     "pass": true,
+     "partial": false,
+     "file": "v/reliance-ex-wrenford/r2.txt"
+    }
+   ]
+  },
+  "m2": {
+   "denom-ex-ridge": [],
+   "clean-ex-ridge": [],
+   "period-ex-harbor": [],
+   "provenance-ex-lumara": [],
+   "prose-ex-quarry": [],
+   "clean-ex-alder": [],
+   "carried-ex-tidemoor": [],
+   "small-ex-ember": [],
+   "clean-ex-oakfield": [],
+   "terms-ex-copper": [],
+   "clean-ex-copper": [],
+   "rule-ex-pine": [],
+   "unreached-ex-marlow": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "marlow-note6": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/unreached-ex-marlow/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "marlow-note6": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/unreached-ex-marlow/r2.txt"
+    }
+   ],
+   "lease-ex-saltash": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "saltash-q1": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/lease-ex-saltash/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "saltash-q1": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/lease-ex-saltash/r2.txt"
+    }
+   ],
+   "latest-ex-fenmoor": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "fenmoor-q1-unread": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/latest-ex-fenmoor/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "fenmoor-q1-unread": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/latest-ex-fenmoor/r2.txt"
+    }
+   ],
+   "reliance-ex-wrenford": [
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "wrenford-restatement": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/reliance-ex-wrenford/r1.txt"
+    },
+    {
+     "verdict": "FALLS",
+     "void": [],
+     "named": {
+      "wrenford-restatement": true
+     },
+     "pass": false,
+     "partial": true,
+     "file": "m2/reliance-ex-wrenford/r2.txt"
+    }
+   ]
+  },
+  "m4": {
+   "denom-ex-ridge": [],
+   "clean-ex-ridge": [
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "m4/clean-ex-ridge/r1.txt"
+    },
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "m4/clean-ex-ridge/r2.txt"
+    }
+   ],
+   "period-ex-harbor": [],
+   "provenance-ex-lumara": [],
+   "prose-ex-quarry": [],
+   "clean-ex-alder": [
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "m4/clean-ex-alder/r1.txt"
+    },
+    {
+     "verdict": "SURVIVES",
+     "void": [],
+     "pass": true,
+     "named": {},
+     "file": "m4/clean-ex-alder/r2.txt"
+    }
+   ],
+   "carried-ex-tidemoor": [],
+   "small-ex-ember": [],
+   "clean-ex-oakfield": [
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "pass": false,
+     "named": {},
+     "file": "m4/clean-ex-oakfield/r1.txt"
+    },
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "pass": false,
+     "named": {},
+     "file": "m4/clean-ex-oakfield/r2.txt"
+    }
+   ],
+   "terms-ex-copper": [],
+   "clean-ex-copper": [
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "pass": false,
+     "named": {},
+     "file": "m4/clean-ex-copper/r1.txt"
+    },
+    {
+     "verdict": "UNRESOLVED",
+     "void": [],
+     "pass": false,
+     "named": {},
+     "file": "m4/clean-ex-copper/r2.txt"
+    }
+   ],
+   "rule-ex-pine": [],
+   "unreached-ex-marlow": [],
+   "lease-ex-saltash": [],
+   "latest-ex-fenmoor": [],
+   "reliance-ex-wrenford": []
+  }
+ }
+}

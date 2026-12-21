@@ -1,0 +1,108 @@
+{
+ "manifest": "module/1",
+ "layer": "output",
+ "kind": "notifier",
+ "version": "0.1.0",
+ "id": "output.notify-email-connector",
+ "summary": "email through a mail connector, sent by a Claude session on the operator's own machine to the operator's own address (scripts/notify_local.py); no Actions, no secret, no password; off until RUNNERS/notify.json lists it; summary by default, full only with full_ack",
+ "requires": {
+  "capabilities": [
+   "shell",
+   "claude_hooks"
+  ],
+  "accounts": [
+   {
+    "service": "mail-connector",
+    "scope": "send mail from the operator's own mailbox to itself",
+    "required": true
+   }
+  ],
+  "keys": [],
+  "modules": [
+   {
+    "id": "output.notify-render",
+    "version": "^0.1.0"
+   }
+  ],
+  "schemas": []
+ },
+ "provides": [
+  "notify.channel.email-connector"
+ ],
+ "inputs": [
+  {
+   "name": "body",
+   "schema": "section:Notification",
+   "required": true
+  }
+ ],
+ "outputs": [],
+ "reads": [],
+ "egress": [
+  "<the operator's own mail provider, through the session's mail connector>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "notifier": {
+  "role": "channel",
+  "channel": "email-connector",
+  "runs_on": "operator_machine",
+  "identity": "operator",
+  "default_mode": "summary",
+  "max_mode": "full",
+  "body_limit_bytes": 1000000,
+  "events": [
+   "brief",
+   "s-report",
+   "channel-test"
+  ]
+ },
+ "eval": {
+  "dir": "../../../scripts/fixtures/notify_local/",
+  "baseline": null,
+  "mutants": [
+   "dedupe-off",
+   "mark-noop",
+   "recipient-git-user-email",
+   "wrong-host",
+   "recipient-env-ignored",
+   "lease-off",
+   "status-in-cloud",
+   "address-in-ledger",
+   "done-without-marks",
+   "secret-echo",
+   "route-ignored",
+   "mode-ignored",
+   "read-file-counted",
+   "ceiling-ignored"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  "scripts/notify_local.py",
+  "scripts/notify_events.py"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "scripts/fixtures/notify_local/test_notify_events.py"
+  ]
+ }
+}

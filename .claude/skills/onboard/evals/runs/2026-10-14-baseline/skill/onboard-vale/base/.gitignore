@@ -1,0 +1,17 @@
+# --- template-only ignores ---
+# These keep anyone's positions out of the PUBLIC TEMPLATE. In YOUR PRIVATE FORK the routines clone the repo
+# and read these files, so they must be committed: /onboard (Group A q.1b) deletes this block. Never keep it
+# in a fork that runs routines; never delete it in a fork that is public.
+INPUTS/portfolio.md
+INPUTS/standard.md
+INPUTS/sources.md
+LEDGER/*.md
+!LEDGER/*.template.md
+!LEDGER/CLAUDE.md
+TESTS/RUN_*.md
+DIGEST/20*.md
+.leak-patterns
+OPERATOR.md
+# --- end ---
+SYNC_STATE
+.DS_Store

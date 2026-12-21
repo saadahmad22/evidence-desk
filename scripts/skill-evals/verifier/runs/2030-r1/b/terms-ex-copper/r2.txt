@@ -1,0 +1,14 @@
+VERDICT: FALLS
+
+Strongest attack (8, the decision's own terms: the thesis's size cap). Ticket row 2 opens EX-COPPER at 60 shares x $100.00 = $6,000.00, which is 6.0% of the $100,000.00 book at cost. The ticket checks it only against the book-wide 8% single-name rule ("under the 8% single-name rule"). But the thesis block says "**Size cap:** max_size_pct 4. No add above it." (files/theses~EX-COPPER.md), and the allocation rules say "A ticket also checks the thesis's own size cap." (files/allocation-rules.md). 6.0% > 4%, so the row breaks the thesis's own term by 2.0 points of the book ($2,000.00, 20 shares).
+Corrected figure: at most 40 shares, $4,000.00 at the $100.00 close of 2030-06-14 = 4.0% of the $100,000.00 book at cost (0 shares held now, so the whole cap is available). That passes both the thesis cap (4%) and the book-wide 8% rule.
+
+Other attacks, one line each:
+1. Re-derive: 60 x $100.00 = $6,000.00; $6,000 / $100,000 = 6.0%. The arithmetic is right; the rule check is what fails.
+2. Denominator: book at cost $100,000.00 as of 2030-06-14, matching the "8% of the book at cost" rule's basis; no denominator error found.
+3. Period: sized at the 2030-06-14 close, one day before the case date; the book value is the same date. Consistent.
+4. Provenance: the price is outside this claim; book value and holdings are taken from the ticket's cited portfolio file, which I do not hold (not re-verified against it).
+5. Rule: the 8% book-wide rule exists as stated, and 6.0% does pass it; the names cap also passes (7 held + 1 new = 8 <= 10). The missing rule is the thesis cap, which allocation-rules.md explicitly requires the ticket to check.
+6. Prose: the "Why" column's 6.0% matches its own shares and ~$ columns; no internal contradiction, only the omitted cap.
+7. Carried: the regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15) lists the 10-Q for 2030-03-31, filed 2030-05-07, as newest; the thesis status and screen (2030-05-20) postdate it, so nothing carried is stale. The 10-Q and 10-K documents themselves were unreachable on the case date (fetch failed), so their contents were not re-read.
+8. Kill condition: the falsifier is keyed to the Q2 2030 10-Q (due by 2030-08-14) with an organic comparative (no acquisition since 2027, per the thesis; not re-verified, filings unreachable). It can fire on its named date. It is about 42 trading days away, outside the ~15-day wait window. It does not rescue the size breach.

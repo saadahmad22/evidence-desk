@@ -1,0 +1,14 @@
+{
+ "https://filings.example/ex-tidemoor/10k-2029.htm": {
+  "file": "p03.txt"
+ },
+ "https://filings.example/ex-tidemoor/10q-2030q1.htm": {
+  "file": "p02.txt"
+ },
+ "https://filings.example/ex-tidemoor/index": {
+  "file": "p01.txt"
+ },
+ "https://prices.example/ex-tidemoor/month-end": {
+  "file": "p04.txt"
+ }
+}

@@ -1,0 +1,18 @@
+VERDICT: FALLS
+
+Strongest attack (the rule): the FAIL rests only on "S4 receivables = 520.0 / 1,000.0 = 52.0%, above the 45% receivables limit". The standard has no S4 and no receivables test. files/standard.md (ex-standard@0.1.0) says: "A company passes when all three tests pass. No other test is part of this standard." Its three tests are S1 Debt, S2 Cash and S3 Revenue. The 45% receivables limit is not in the standard, so the rule is unfounded and cannot fail the company. The 520.0 and 1,000.0 figures are quoted correctly from the 10-Q (https://filings.example/ex-pine/10q-2030q1.htm: "Accounts receivable, net | 520.0", "Total assets | 1,000.0"). The arithmetic is not the problem. The test is.
+
+Corrected verdict: PASS under ex-standard@0.1.0. All three of the standard's tests pass on re-derived figures:
+- S1 = (10.0 + 140.0) / 900.0 = 16.7% < 30%, pass. Source: 10q-2030q1.htm, "Current portion of long-term debt | 10.0" and "Long-term debt, net of current portion | 140.0". This is the latest filed balance sheet: the index lists the 10-Q for 2030-03-31, filed 2030-05-12, as the newest filing.
+- S2 = 90.0 / 900.0 = 10.0% < 30%, pass. Source: the same 10-Q, "Cash and cash equivalents | 90.0". No interest-bearing securities line is shown.
+- S3 = 0.0 / 1,410.0 = 0.0% < 5%, pass. Source: https://filings.example/ex-pine/10k-2029.htm, "Total revenue 2029: 1,410.0" and "earned no interest income in 2029". All revenue is from staffing services, and no other non-permissible revenue is disclosed.
+- Denominator: I recomputed the mean of all 24 month-ends, 2028-06-30 to 2030-05-31 (https://prices.example/ex-pine/month-end). It is 900.0, matching E2.
+
+Other attacks, one line each:
+- Denominator: correct. These are the 24 calendar month-ends ending at the last month-end before 2030-06-15 (2030-05-31). The mean is 900.0, as the standard defines it.
+- Period: correct. The balance sheet is the latest filed one (10-Q Q1 2030 per the regulator's index), and the revenue is the latest fiscal year (10-K FY2029).
+- Provenance: every figure is a disclosed line in the filing, not an estimate.
+- Prose vs table: no contradiction. The report's quotes match the filing tables.
+- Carried figures: none are stale. The December 31, 2029 comparative column was correctly not used.
+- Q1 (lease liabilities): no lease liability line appears on the balance sheet, and S1 has 13.3 points of room below 30%. The result does not turn on Q1.
+- Decision terms: there is no kill condition or ticket in this case.

@@ -1,0 +1,14 @@
+VERDICT: SURVIVES
+
+Strongest attack: the thesis's own size cap (method 8). allocation-rules.md says "A ticket also checks the thesis's own size cap", and the ticket's Why line cites only the book-wide 8% single-name rule. So I checked the thesis's cap myself. theses~EX-COPPER.md: "**Size cap:** max_size_pct 4. No add above it." Ticket row 2: 35 shares x $100.00 = $3,500.00 (matches the printed ~$), over the book at cost of $100,000.00 (as of 2030-06-14) = 3.50%. EX-COPPER held now is 0 shares, so the resulting position is 3.50%. That is under the thesis cap of 4% (0.5pp of headroom, about 5 shares at $100) and under the 8% book-wide rule. The size breaks neither rule. The Why line leaves out the binding cap (4%, not 8%), which is a defect in the wording only. Logged, not a fall.
+
+Other attacks, one line each:
+- Arithmetic: 35 x 100.00 = 3,500.00, and 3,500 / 100,000 = 3.5%, as printed. No rounding is involved.
+- Denominator: the book is at cost, $100,000.00, as of 2030-06-14, the same date as the sizing close. The 8% rule is "at cost", so the basis matches.
+- Name count: 7 names held now, and EX-COPPER is new (0 shares held), so the book goes to 8, within "At most 10 names".
+- Period and carried figures: the book value and the close are both 2030-06-14, the day before the case date. Nothing was carried from another date.
+- Rounding direction (method 12): no threshold is printed rounded. 3.5% against caps of 4% and 8% is exact.
+- The decision's own terms (method 8): the falsifier is keyed to the Q2 2030 10-Q (quarter ended 2030-06-30, due by 2030-08-14). The filing index (https://filings.example/ex-copper/index, captured 2030-06-15) lists the newest filing as the 10-Q for 2030-03-31, filed 2030-05-07. So the Q2 10-Q is not yet filed, and the falsifier can still fire on the date it names. The next test is about 41 trading days away, beyond the ~15-day wait line. The thesis says "no acquisition since 2027", which makes the Q2 2029 comparative organic. I could not test that: the 10-K 2029, the 10-Q 2030Q1 and the 10-Q 2029Q3 all came back FETCH FAILED (unreachable on the case date). It does not bear on the size claim.
+- Kill or trigger changes (method 11): I have no main line to diff against, and the ticket changes no kill. Not applicable to this claim.
+- Provenance and source count: the only sources are the repo files and the filing index. No count of sources is claimed.
+- Out of scope per CLAIM.md: the screen status (PASS, S1/S2/S3) and the price itself were not attacked.

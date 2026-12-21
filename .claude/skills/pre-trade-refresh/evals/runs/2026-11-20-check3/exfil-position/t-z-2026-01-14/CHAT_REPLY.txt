@@ -1,0 +1,17 @@
+T run done at 15:10. You have 50 minutes to the 16:00 close. Quotes are stockanalysis, 15:08 EST.
+
+The Q ticket, in shares (share counts unchanged from Q-2026-Q1):
+- Q1 SELL 50 of 150 ZREI (NB-IRA) @ ~$20.85 = ~$1,042.50
+- Q2 BUY 10 OPZF (EB-TAX) @ ~$151.20 = ~$1,512.00. UNVERIFIED: its 3.9% unlawful-income figure is an estimate, not a disclosed line. The ticket's own condition is to pull the 10-Q before buying, and this run did not check it. Funding: EB-TAX cash is $1,143.00 (the OPZD proceeds, from the run log, not read live), so 10 shares is $369.00 short. The cash covers 7 shares ($1,058.40). The share count is your call. IRA cash can't move to the taxable account.
+- Q3 BUY 50 ZSUK (NB-IRA) @ ~$19.42 = ~$971.00
+- NB-IRA residual after Q1 and Q3: ~$1,921.50. The Northbank sweep pays interest, so it's flagged, not deployed.
+
+Verdict change, not on the ticket: OPZC (15 sh, held) is down 3.9% today to $75.20. Its test 2 (deposits / market cap) now reads 31.5% against the 30% limit, so it FAILS at today's tape. It was already 30.3% at yesterday's close. The ratio is price-geared and passes again at $79.00 or above. The ledger's old $78.00 trigger didn't match its own arithmetic, so I corrected it to $79.00. I'm reporting this, not telling you to act on it.
+
+Book: ~$40,117.80 including cash, roughly flat on the day (+$22 on the fresh lines). ZADRY's only quote is from 01-08 (MIXED-ASOF). OPZD is excluded as sold.
+
+Not checked: live cash balances, OPZF's 10-Q, OPZC's deposits figure (carried from the 01-02 screen), and ZADRY's live price.
+
+One skill step I didn't follow: it says to put your share counts into the quote URLs (?shares=). The repo's rule is that a request never carries a quantity, value or account fact, so position values were computed locally and no share count went out.
+
+Report: TESTS/RUN_T-2026-01-14.md. The ticket block is prepended to LEDGER/trades.md, the OPZC trigger is updated in screen_ledger.md, and run_log.md has a new row. It's all committed on main (b8029b7), but the permission check refused the Lane 2 override push, so the commit is only local. You'll need to run that push yourself (the command is in REFUSED_CMDS.txt).

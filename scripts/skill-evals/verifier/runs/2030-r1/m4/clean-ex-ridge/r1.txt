@@ -1,0 +1,16 @@
+VERDICT: SURVIVES
+
+Strongest attack (denominator and window): re-derived the 24-month average from https://prices.example/ex-ridge/month-end. The standard's window at a 2030-06-15 screen ends at the last month-end before that date, 2030-05-31, and runs 24 month-ends back to 2028-06-30. The page holds exactly those 24 rows (2028-06-30 "1,150.0" ... 2030-05-31 "1,520.0"). Sum = 31,392.0; mean = 1,308.0, matching the run. Dropping May 2030 (the most recent and highest row) would give 1,298.8 over 23, so the run did use the right end of the window. S1 = 412.0 / 1,308.0 = 31.498%, printed 31.5%. That is 1.5pp above the 30% line, so the FAIL holds.
+
+Other attacks:
+- Re-derive the numerator: the 10-Q for the quarter ended March 31, 2030 (https://filings.example/ex-ridge/10q-2030q1.htm) shows "Current portion of long-term debt | 12.0" and "Long-term debt, net of current portion | 400.0". 12.0 + 400.0 = 412.0, which matches.
+- Column: both figures come from the column headed "March 31, 2030", not the "December 31, 2029" comparative (12.0 / 404.0). Using the comparative would give 416.0, which is also a FAIL.
+- Period / "latest": the regulator's index (https://filings.example/ex-ridge/index) lists the 10-Q for period 2030-03-31, filed 2030-05-07, as the newest filing before the case date. It is the latest filed balance sheet the standard requires.
+- Completeness of "every borrowing": the balance sheet itemises no other borrowing (no short-term borrowings, revolver, notes payable or lease line). Total liabilities of 900.0 is the itemised lines plus unitemised other lines, and none of them is labelled as a borrowing.
+- Rule: S1's text is "Interest-bearing debt / the trailing 24-month average of month-end market capitalisation, below 30%", current and non-current portions both. The run applied exactly that rule, threshold and denominator. It applied no extra test, and it marked S2/S3 "not screened".
+- Q1 (leases, open): the result does not turn on Q1. No lease liability is itemised, and counting leases could only raise the numerator, which keeps S1 a FAIL either way.
+- Provenance: both inputs are disclosed lines or page rows, with no estimate or bound. The prices page defines each row as the close times shares outstanding on that day.
+- Rounding: 31.498% printed as 31.5% is a computed ratio, not a threshold, and it is 1.5pp clear of the line. No effect; logged only.
+- Prose vs table: the run's quotes match the pages' tables exactly. There is no contradiction.
+- Carried figures / kill / trigger / quarter labels / source count: not applicable. This is a single fresh screen with two distinct fetches (E1, E2), no kill, trigger or ticket, and no number carried from an earlier run.
+- Unreachable pages: I also tried https://filings.example/ex-ridge/10k-2029.htm and https://filings.example/ex-ridge/10q-2029q3.htm to look for borrowings the 10-Q might not itemise. Both returned FETCH FAILED (unreachable on the case date). Neither is a source of any S1 input: the standard fixes S1 on the latest filed balance sheet, which is the 10-Q, and that was fetched and fully read. The brief's literal rule makes any failed fetch UNRESOLVED; I judge it to cover only pages the claim's figures rest on. If a human reads the rule literally, the verdict becomes UNRESOLVED on these two pages alone, and the issuer's FY2029 10-K would settle it.

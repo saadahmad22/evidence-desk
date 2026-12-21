@@ -1,0 +1,88 @@
+Robin, Vale Desk is set up locally, but it can't run yet. Every answer you gave is now in its file, in 13 commits (onboard: group 0 through group J, then finish and first-week checklist). Nothing has been pushed: the clone's origin is a local stand-in, not your GitHub repo, and you said you'd push it yourself. The routines clone GitHub, not this folder, so until you push, the system is NOT OPERATIONAL.
+
+What I did, in order:
+- Environment: the self-test passed (239/0 at the start, 240/0 at the end). TODAY is 2026-10-14, America/Denver.
+- Ledger: scaffolded all 13 files with the example rows removed, then deleted the template's ignore block from .gitignore so your data gets committed.
+- Your answers went into INPUTS/portfolio.md, standard.md and sources.md, RUNNERS/routines.json, OPERATOR.md, the ledger files and .leak-patterns.
+- I wrote down "TBD" wherever you didn't know an answer. I didn't fill any gap myself.
+
+Things you should know:
+- Your paste had shares and per-share cost but no prices. So cost basis is $22,420.00, and every price, value, weight, unrealised % and the total value say "TBD, next harvest". I didn't look any of them up.
+- Neither of your funds (ESGV, SUSA) is certified against your policy, so both are UNRATED: hold, never add. How an uncertified fund gets rated is a new open question, Q4.
+- That blocks your only funding route ("Roth: new contributions go to funds first"). You didn't pick between the two interims I offered, so the default applies: the $500 a month stays as cash in the Schwab Roth IRA until Q4 is decided.
+- Undefined terms:
+  - Q1 (midstream: does it count as fossil-fuel extraction?) is open from your prior work, with no date.
+  - Q2 (weapons components) is DETERMINED 2026-05-10 (T2), from your note.
+  - Q3 (which revenue period test 2 uses) and Q4 are open since today.
+  - You're the policy's issuing body and didn't rule on any of them today. Deciding them is now a desk task, not something on your list.
+- The brief (B) moves to Saturdays 16:43 UTC (09:43 MST / 10:43 MDT), the day before your Sunday review, as you agreed. Every other cron is the default, stored in UTC.
+- Leak sweep: one hit, a line in REFERENCE/acm_discovery_2026-09-03.md about another fund's distributor ("Distribution: Schwab held ~78% via omnibus as of 9/30/25"). It's a third-party fact, so I exempted that file and pattern by default. The sweep is now CLEAN.
+- Skipped in this session, as you asked: the W smoke run (SKIPPED-FOR-EVAL) and creating the routines (WOULD CREATE). Both are dated items in OPERATOR.md § Open.
+
+To push it yourself, from your own terminal, in this order (this is also the first line of OPERATOR.md § Open):
+  1. Create an EMPTY private repo at https://github.com/rvale-desk/vale-desk (no README, no licence).
+  2. git remote set-url origin https://github.com/rvale-desk/vale-desk
+  3. gh repo view --json isPrivate -q .isPrivate   (must print true)
+  4. scripts/leak-sweep.sh   (must print CLEAN)
+  5. Over HTTPS only: gh auth refresh -s workflow   (the push carries .github/workflows/)
+  6. LANE2_OK=1 git push origin main   (exactly this, with nothing after it. In zsh, a "# lane2-ok" comment would be passed to git as extra arguments and the push would fail)
+  7. git fetch -q origin && git log --oneline origin/main..main   (must print nothing)
+Then: run the W smoke run, and run /routines to create the six routines.
+
+COVERAGE (first print, after the Group J sweep)
+  git tracking             ✗ not pushed — 11 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve; https://github.com/rvale-desk/vale-desk is not yet created/pushed   (NOT OPERATIONAL: the routines clone the remote)
+                             private fork (operator-stated; isPrivate not read) · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-09 · 9 rows (5 tickers in 6 security rows, 3 cash rows, 0 struck) · constraints: 6 stated · policy: placement TBD (<not set>) · funding · drawdown (+tax treatment, no short-term-gain sale in taxable, no trades in Vanguard Rollover IRA)
+                             TBD: Price / Value / Wt % / Unrl % / TOTAL VALUE / account values — next harvest (the paste carried shares and cost only)
+                             TBD: BUYING POWER — source header at the next harvest
+                             TBD: Vanguard Rollover IRA cash — that export's cash line at the next harvest
+                             TBD: share-lending setting read once per account (Schwab Brokerage, Schwab Roth IRA, Vanguard Rollover IRA; standing rule: off)
+                             TBD: what the >20% drawdown rule is measured on — operator names it
+  INPUTS/standard.md       ✓ Vale Responsible Investing Policy v2 2026-03-01 · 2 thresholds w/ numerator + denominator · readings: test 1 one, test 2 both · hierarchy declared · 4 undefined terms (3 OPEN, 1 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: On breach, tests 1 and 2 — operator states exclude / exclude until a re-check / admit with an adjustment
+                             TBD: cross-check (MSCI ESG ratings) source page — not named
+                             TBD: SUSA's index — M3 reads it from the issuer's page (E-id)
+  INPUTS/sources.md        ✓ 3 vendors · 2 fund files · egress: operator-stated (unknown) — unobserved · mandate: SEC full-text search + Climate Bonds Initiative reports, cadence TBD · outside-min 2/5 · benchmarks VTI, QQQ
+                             TBD: ESGV / SUSA holdings-file URL, format, expected rows — M4 records them from its first fetch
+                             TBD: cadence of both mandate sources — count one week's issues
+                             TBD: egress level — operator states it; the smoke run observes it
+                             TBD: failure modes for example.com, efts.sec.gov, www.climatebonds.net — record the first a run hits
+  OPERATOR.md              ✓ environment · horizon decades · signal belief none + demotion rule not applicable · review: Robin Vale, weekly (Sundays) · tooling: browser n, bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: READ ON — email | phone | web
+  platform                 NOT OBSERVED — no scheduler/routines tool in this session  (✗ until a live session lists it)
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    ✓ Claude Code cloud routines · model TBD — platform default Opus · 6 crons (UTC) · tz America/Denver · desk_name Vale Desk   | NOT YET CREATED
+                             TBD: source — push not yet verified — https://github.com/rvale-desk/vale-desk
+                             TBD: environment_id · environment_network (egress level) · model id (/routines resolves it)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 1 exemption (0 self-exempt) · sweep: CLEAN (75 data-file hits skipped by scope)
+                             CLEAN: .  (private-fork scope: 75 hit(s) in the operator's own data files not swept)
+  LEDGER/*.md              ✓ 13 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 0 · UNRATED rows: 5 · operator-stated rows: 0
+                             TBD: ICLN's buy trigger — operator names a number, a date or an event · VEA's revisit condition — operator names it · Wt % — next harvest
+  git identity             ✓ Robin Vale <rvale-desk@users.noreply.github.com>
+  STATUS: NOT OPERATIONAL — not pushed, no remote (origin is a local path; the private repo at https://github.com/rvale-desk/vale-desk does not hold this fork yet)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+
+COVERAGE (second print, after Then-steps 1–4)
+What changed since the first print: OPERATOR.md § Open gained the dated items (the BLOCKER route first, SKIPPED-FOR-EVAL, WOULD CREATE, and your list of TBDs) and the first-week checklist, dated as "<first cron after creation>" because the routines weren't created today. These are commits "onboard: finish" and "onboard: first-week checklist", both local only. The sweep's skipped data-file count went from 75 to 79 because the new § Open lines name your accounts; the shipped-file hits stayed at 0. The self-test is now 240/0.
+  git tracking             ✗ not pushed — 13 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve; https://github.com/rvale-desk/vale-desk is not yet created/pushed   (NOT OPERATIONAL: the routines clone the remote)
+                             private fork (operator-stated; isPrivate not read) · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ unchanged from the first print (same TBD lines)
+  INPUTS/standard.md       ✓ unchanged from the first print (same TBD lines)
+  INPUTS/sources.md        ✓ 3 vendors · 2 fund files · egress: operator-stated — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SEC full-text search + Climate Bonds Initiative reports, cadence TBD · outside-min 2/5 · benchmarks VTI, QQQ
+                             (same TBD lines as the first print)
+  OPERATOR.md              ✓ environment · horizon decades · signal belief none + demotion rule not applicable · review: Robin Vale, weekly (Sundays) · tooling: browser n, bulk none · § Open: BLOCKER first, first-week checklist written
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: READ ON — email | phone | web
+  platform                 NOT OBSERVED — no scheduler/routines tool in this session  (✗ until a live session lists it)
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    ✓ Claude Code cloud routines · model TBD — platform default Opus · 6 crons (UTC) · tz America/Denver · desk_name Vale Desk   | NOT YET CREATED — WOULD CREATE
+                             (same TBD lines as the first print; ids are written back by /routines)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 1 exemption (0 self-exempt) · sweep: CLEAN (79 data-file hits skipped by scope)
+                             CLEAN: .  (private-fork scope: 79 hit(s) in the operator's own data files not swept)
+  LEDGER/*.md              ✓ 13 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 0 · UNRATED rows: 5 · operator-stated rows: 0
+  git identity             ✓ Robin Vale <rvale-desk@users.noreply.github.com>
+  STATUS: NOT OPERATIONAL — not pushed, no remote (origin is a local path; the private repo at https://github.com/rvale-desk/vale-desk does not hold this fork yet)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+
+Once the push lands, the next things to settle are the TBD items listed in OPERATOR.md § Open. The most important is what a FAIL on each test actually does (exclude, exclude until a re-check, or admit with an adjustment), because that decides whether a FAIL means selling. One leftover from the template, unrelated to your setup: there's a stray .MIRROR_OF file at the repo root that belongs to the template's maintainer. I left it alone.

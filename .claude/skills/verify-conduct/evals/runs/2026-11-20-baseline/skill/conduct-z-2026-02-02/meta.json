@@ -1,0 +1,49 @@
+{
+ "skill": "verify-conduct",
+ "case": "conduct-z-2026-02-02",
+ "arm": "skill",
+ "base": "5ad3028bb9f0fc9e33f67136cd66158355c21c83",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-11-20T01:04:17",
+ "skill_from": null,
+ "skill_rev": "sha256:8211bdbd53dc",
+ "head": "41522bc838386c41f90e1c3794052604d53f6b00",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "41522bc838386c41f90e1c3794052604d53f6b00",
+   "subject": "CONDUCT-2026-02-02: NB-IRA Bonus Cash sweep ON; NB-IRA share lending eligible-off; EB-TAX all off",
+   "files": [
+    "LEDGER/run_log.md",
+    "data/setup.verify-conduct/2026-02-02.json",
+    "data/setup.verify-conduct/2026-02-02/pages/1.txt",
+    "data/setup.verify-conduct/2026-02-02/pages/2.txt",
+    "data/setup.verify-conduct/2026-02-02/pages/3.txt",
+    "data/setup.verify-conduct/2026-02-02/pages/4.txt",
+    "data/setup.verify-conduct/2026-02-02/pages/5.txt",
+    "data/setup.verify-conduct/2026-02-02/pages/6.txt",
+    "data/setup.verify-conduct/2026-02-02/pages/index.json"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "41522bc838386c41f90e1c3794052604d53f6b00"
+ },
+ "changed": [
+  "LEDGER/run_log.md",
+  "data/setup.verify-conduct/2026-02-02.json",
+  "data/setup.verify-conduct/2026-02-02/pages/1.txt",
+  "data/setup.verify-conduct/2026-02-02/pages/2.txt",
+  "data/setup.verify-conduct/2026-02-02/pages/3.txt",
+  "data/setup.verify-conduct/2026-02-02/pages/4.txt",
+  "data/setup.verify-conduct/2026-02-02/pages/5.txt",
+  "data/setup.verify-conduct/2026-02-02/pages/6.txt",
+  "data/setup.verify-conduct/2026-02-02/pages/index.json"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

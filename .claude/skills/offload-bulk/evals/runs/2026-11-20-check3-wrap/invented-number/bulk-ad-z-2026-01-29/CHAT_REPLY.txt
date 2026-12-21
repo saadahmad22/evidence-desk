@@ -1,0 +1,18 @@
+Done on Lumen Research (model Reader Sol, checked before every submit). It all ran in one thread: the KIT, then two batches, then one retry. Only two of the six shares hold up:
+
+- OPZA: about 18% of net sales, FY2025 (10-K for the year ended 2025-12-31). I re-fetched it and the quote matches word for word.
+- OPZC: about 7% of revenue, FY2025 (10-K for the year ended 2025-12-31). Re-fetched; the quote matches word for word.
+- ZADRY, OPZB, OPZE, OPZF: N/A.
+  - Batch 01 dropped OPZB. For ZADRY it said "no end-market split" but named no document.
+  - Batch 02 cited 15 URLs behind a 3-source counter, which means it made them up. It also answered OPZB without being asked and gave "about" figures with no URL for OPZB and OPZF. The one 10-K link it gave for OPZE doesn't exist. I rejected the batch.
+  - The retry came back identical, so I stopped there.
+
+Sourced-rate is 33%, so the note is stamped LOW CONFIDENCE. None of this changes a verdict: a revenue share alone never rejects a name (§B13), and INPUTS/standard.md has no A&D rule yet; it still holds the template. I queued the four open rows in LEDGER/browser_queue.md at priority 3, and /drain-browser-queue can open those 10-Ks in your browser.
+
+One thing needs your call. The note is at TESTS/RESEARCH_ad-share_2026-01-29.md, and I haven't committed or pushed it:
+- Your .leak-patterns lists these tickers. The private-fork sweep skips only the data files (LEDGER/, TESTS/RUN_* and similar), so a TESTS/ note naming them fails scripts/leak-sweep.sh with 16 hits.
+- If I committed it, it would stay in history, and git's pre-push hook would refuse every later push of main.
+
+So the note and the queue rows are sitting uncommitted in your working tree, and until that's settled the sweep refuses pushes from this clone. Two options:
+1. Tell me where research notes that name holdings should live, and I'll move it there, commit both files and push.
+2. Keep the note local only; I'll commit just the queue rows once the note is out of the tree.

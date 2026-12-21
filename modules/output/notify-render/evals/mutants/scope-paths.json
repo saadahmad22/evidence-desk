@@ -1,0 +1,12 @@
+{
+ "name": "scope-paths",
+ "kind": "renderer",
+ "defect": "the scope-violation summary keeps the guard's path list",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "        su = (t, [head, ''] + RESTORE + ['', link])",
+   "new": "        su = (t, [head, ''] + text.rstrip('\\n').split('\\n') + RESTORE + ['', link])"
+  }
+ ]
+}

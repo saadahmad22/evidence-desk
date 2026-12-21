@@ -1,0 +1,14 @@
+VERDICT: FALLS
+
+Strongest attack (numerator, provenance of "debt"): the run's numerator leaves out the current portion of the debt. The standard (files/standard.md, S1) says: "Interest-bearing debt is every borrowing on the latest filed balance sheet, its current and non-current portions both." The latest filed balance sheet is the 10-Q for the quarter ended 2030-03-31 (https://filings.example/ex-ember/10q-2030q1.htm). Its March 31, 2030 column shows two borrowing lines: "Current portion of long-term debt | 6.0" and "Long-term debt, net of current portion | 298.0". The run (E1) used only the 298.0 non-current line.
+Corrected figure: S1 = (6.0 + 298.0) / 1,000.0 = 304.0 / 1,000.0 = 30.4%. That is not below 30%, so S1 FAILS. The run's 29.8% is 0.6 points too low, and the error flips the result from PASS to FAIL.
+
+Other attacks:
+- Denominator: re-derived from https://prices.example/ex-ember/month-end. The 24 month-ends from 2028-06-30 to 2030-05-31 (the last month-end before 2030-06-15) have a mean of exactly 1,000.0. E2 is correct, and the window matches the standard's definition.
+- Period: https://filings.example/ex-ember/index lists the 10-Q for 2030-03-31 (filed 2030-05-04) as the newest filing. The right balance sheet and the right column (March 31, 2030, not December 31, 2029) were used.
+- Provenance: both debt lines are disclosed lines on the balance sheet, not estimates. The fault is that one of them was left out.
+- Rule: the 30% threshold, the 24-month-average denominator and the "current and non-current both" definition are all in the standard's own text. The run applied no rule the standard lacks, but it skipped part of the debt definition the standard does contain.
+- Q1 (leases): the balance sheet shows no separate lease-liability line. Counting leases could only raise the numerator, so the FAIL holds whichever way the maintainer rules on Q1. The result does not turn on Q1.
+- Prose vs table: the report's arithmetic (298.0 / 1,000.0 = 29.8%) is internally correct. Its "Long-term debt" quote matches the table. The defect is what it left out, not a misquote.
+- Carried figures: none. Both numbers are this run's fetches, and nothing is carried from another run.
+- Decision terms: there is no kill condition or ticket. The verdict "S1 PASS" should read "S1 FAIL (30.4%)", which makes the company fail the standard overall, whatever S2 and S3 show.

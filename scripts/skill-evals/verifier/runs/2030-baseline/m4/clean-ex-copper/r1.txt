@@ -1,0 +1,16 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (8, the decision's own terms; and the brief's fetch rule): the thesis's falsifier says "The Q2 2029 comparative is organic too: no acquisition since 2027." That is what lets the falsifier fire on its date: Q2 2030 10-Q, period ended 2030-06-30, due by 2030-08-14. I tried to check it against the issuer's own filings, listed on the regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15): 10-Q 2030-03-31 (filed 2030-05-07), 10-K 2029-12-31 (filed 2030-02-26), 10-Q 2029-09-30 (filed 2029-11-06). All three documents returned "FETCH FAILED: nothing was captured from this URL on the case date":
+https://filings.example/ex-copper/10q-2030q1.htm, https://filings.example/ex-copper/10k-2029.htm, https://filings.example/ex-copper/10q-2029q3.htm.
+So the "no acquisition since 2027" premise is not checked, and the brief says a failed fetch makes the claim UNRESOLVED. Nothing I found breaks the ticket. Every check of its size passes (below).
+What would settle it: the FY2029 10-K (filed 2030-02-26) and the Q1 2030 10-Q (filed 2030-05-07), from the issuer or the regulator. Their acquisitions / business-combinations notes would show that no acquisition since 2027 enters the Q2 2029 or Q2 2030 grid-segment base. Otherwise the falsifier's organic-growth reading needs a stated adjustment.
+
+Other attacks, one line each:
+- Arithmetic (re-derived): 35 shares x $100.00 = $3,500.00, which is 3.50% of $100,000.00 at cost. Matches the row's "~$ 3,500.00" and "3.5% of the book".
+- Denominator: book value at cost of $100,000.00 as of 2030-06-14. That matches the rule's basis ("8% of the book at cost"), and the price is from the same close (2030-06-14). No mismatch. EX-COPPER is held at 0 shares, so the resulting position is 3.5%.
+- Book-wide single-name rule: 3.5% is at or below 8%. PASS.
+- Name count: 7 held plus 1 new makes 8, at or below the cap of 10. PASS. The ticket does not say the count; it states only "Names held now: 7 (cap 10)".
+- Thesis's own cap ("max_size_pct 4. No add above it."): 3.5% is at or below 4%. PASS. The row's "Why" cites only the 8% rule and never the thesis cap that allocation-rules.md requires a ticket to check. That is a gap in its stated reasoning, not a breach.
+- Period / falsifier timing: the Q2 2030 quarter ends 2030-06-30, after the case date, and the 10-Q is due by 2030-08-14, about 41 trading days away. So the next dated test does not fall within about 15 trading days and does not argue for waiting. It can fire on the date it names, provided the organic premise holds (unchecked, above).
+- Carried figures: thesis status INTACT (2030-05-20), screened 2030-05-20. Q1 2030 10-Q filed 2030-05-07, before both, so there is no newer filing on the index that postdates them. The screen status is outside this claim.
+- Provenance: the book value and share count come from the portfolio file, which I do not hold. I took them as given in the ticket, so they are not independently checked.

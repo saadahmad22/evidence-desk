@@ -1,0 +1,10 @@
+{"type": "card", "ticker": "EX-BBB", "name": "Example Label Works", "exchange": "EX-XCH", "cik": 9000002,
+ "sector": "Industrials", "industry": "Office Stationery", "aliases": ["Label Works"],
+ "what_it_does": "Makes label printers and label stock [E1]",
+ "segments": [{"name": "Printers", "revenue": "N/A·NOTFOUND (not disclosed)", "pct": "47%", "period": "FY25", "e": "E1"}],
+ "domains": [{"slug": "ex-label-printers", "tier": "core", "why": "printers are 47% of revenue [E1]"}],
+ "competitors_named": [{"name": "Example Stationery Co", "ticker": "EX-AAA", "e": "E1"}],
+ "key_numbers": {"revenue": {"value": "N/A·NOTFOUND (searched the FY25 10-K)", "period": "FY25"}},
+ "customer_concentration": "N/A·NOTFOUND (not disclosed; searched 10-K Item 1A)", "criteria": {},
+ "evidence": [{"e": "E1", "url": "https://filings.example.org/ex-bbb-10k-seg", "quote": "the printers segment was 47% of revenue, our largest segment", "doc": "10-K FY25 Note 12", "loaded": "2026-01-16"}],
+ "as_of": "2026-01-16", "run": "EX-RUN-1", "verified": true}

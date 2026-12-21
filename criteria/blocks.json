@@ -1,0 +1,332 @@
+{
+ "registry": "blocks/1",
+ "about": "The block registry (DESIGN.md §3.1). A block fixes HOW a thing is measured; a set package gives the VALUE (criteria/sets/<set-id>/<semver>/blocks.json, one value object per block, each valid against schemas/block_value.schema.json). Line ids in any value come only from `lines` below; criteria/check_package.py refuses any other. Conventions (REFERENCE/fcna_ruleset_2026-09-02.md §2): `—` (status absent) means the body has no such screen; N/A·NOT SOURCED (status not_sourced) means not established; the comparator is the text's own.",
+ "statuses": {
+  "defined": "the set's text states the value; the value object carries `cites` (ids in the package's citations.json), and a threshold is either in a cited quote or decided by a ruling in the package's rulings/",
+  "open": "an undefined term of that set: `term_id` (<term_prefix>-Q<n>) and `interim`, with `cites` for the text that leaves it open",
+  "absent": "the body has no such screen (`—`): `basis` names where the REFERENCE files say so",
+  "not_sourced": "N/A·NOT SOURCED: `searched` says where, with the URL tried; a value no source states is never filled from memory or from another set"
+ },
+ "blocks": [
+  {"id": "B1", "name": "interest_bearing_debt", "test": "interest-bearing debt",
+   "fields": ["numerator_lines", "excluded_lines", "open_lines", "denominator", "windows", "window_rule", "comparator", "threshold", "entry_threshold", "exit_threshold", "on_breach"]},
+  {"id": "B2", "name": "interest_bearing_assets", "test": "interest-bearing assets",
+   "fields": ["numerator_lines", "excluded_lines", "open_lines", "silent_filing_default", "denominator", "windows", "window_rule", "comparator", "threshold", "on_breach"]},
+  {"id": "B3", "name": "impermissible_income_share", "test": "impermissible income",
+   "fields": ["numerator_lines", "interest_income", "denominator", "comparator", "threshold", "majority_test", "on_breach"]},
+  {"id": "B4", "name": "illiquid_floor", "test": "illiquid floor",
+   "fields": ["liquid_lines", "comparator", "threshold", "denominator", "b4b", "on_breach"],
+   "b4b": "price against net liquid assets per share (the par rule): `comparator`, and the formula for net liquid assets"},
+  {"id": "B5", "name": "purification", "test": "purification",
+   "fields": ["base", "who_owes", "gains", "fund_held", "label", "attribution", "profit", "loss_rule", "holdings_date", "max_age_days", "companies"],
+   "rule": "label is `purification` on a religious set, `disposal` otherwise (b5_label_matches_framework). B5 is never filled from another set (DESIGN.md §3.7)."},
+  {"id": "B6", "name": "drift_and_grace", "test": "drift and grace",
+   "fields": ["buffer", "consecutive_periods", "at_purchase", "drift_sale"]},
+  {
+   "id": "B7",
+   "name": "excluded_activities",
+   "test": "excluded activities",
+   "fields": [
+    "entries",
+    "test",
+    "sectors",
+    "weapons"
+   ],
+   "note": "one entry per excluded activity (OQ 14a, design/ethics-sets.md §1): `entries` maps an id from `activities` below to {test, share | count, chain, entity_scope, exceptions, types, status, term_id, interim, text, cites}. A package read at step 3 may still carry its set's own words in `sectors`; an entry is the form evaluate.py tests",
+   "entry_fields": {
+    "test": "one of `b7_tests`; the set's own word, never upgraded",
+    "share": "{numerator_classes: [rev_* lines], denominator: total_revenue | total_income | segment_revenue, comparator, threshold}; only for revenue_share",
+    "count": "{metric, comparator, threshold, scope_rule, extra?: {metric, comparator, threshold}}; only for count",
+    "chain": "subset of production, distribution, retail, supply, licensing, services",
+    "entity_scope": "consolidated (default) | consolidated+controlled_funds | look_through >= <x>%",
+    "exceptions": "list of {id, text, cites}",
+    "types": "the named kinds the set's own text lists, never mapped onto another set's"
+   },
+   "comparator_reads": "a B7 `share` or `count` comparator states when the activity is EXCLUDED (`>` 0.05: excluded above 5%), unlike B1-B4, whose comparator states the pass condition"
+  },
+  {"id": "B8", "name": "counterparty", "test": "counterparty",
+   "fields": ["rules"]},
+  {"id": "B9", "name": "conduct", "test": "conduct",
+   "fields": ["rules"]},
+  {"id": "B10", "name": "receivables_and_cash", "test": "receivables and cash",
+   "fields": ["numerator_lines", "denominator", "comparator", "threshold"]},
+  {"id": "B11", "name": "published_list", "test": "published list", "applies_to": "list sets (OQ 14g); a religious screening set carries no B11 value",
+   "fields": ["list_id", "publisher", "url", "edition", "categories", "match_rule", "entity_scope", "max_age_days", "on_breach"]}
+ ],
+ "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "total_revenue", "total_income", "revenue_plus_other_income"],
+ "windows": ["spot", "avg_36m_month_end", "avg_24m_month_end", "avg_12m_month_end"],
+ "lines": {
+  "cash_non_earning":            {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "cash_non_earning"},
+  "deposits_interest_bearing":   {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "deposits"},
+  "money_market_funds":          {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "securities"},
+  "government_securities":       {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "securities"},
+  "commercial_paper":            {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "securities"},
+  "debt_securities":             {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "securities"},
+  "loans_and_notes_receivable":  {"block": ["B2"], "screen_class": "review", "sub_class": "financing_receivable"},
+  "captive_finance_loans":       {"block": ["B2"], "screen_class": "review", "sub_class": "financing_receivable"},
+  "lessor_net_investment_fixed_rent":  {"block": ["B2"], "screen_class": null, "sub_class": "lease_receivable", "contract_flag": true},
+  "fixed_price_instalment_receivable": {"block": ["B2"], "screen_class": null, "sub_class": "lease_receivable", "contract_flag": true},
+  "mixed_financing_receivables":       {"block": ["B2"], "screen_class": null, "sub_class": "lease_receivable", "contract_flag": true},
+  "equity_securities":           {"block": ["B2"], "screen_class": "excluded", "sub_class": null},
+  "equity_method":               {"block": ["B2"], "screen_class": "excluded", "sub_class": null},
+  "receivables":                 {"block": ["B4", "B10"], "screen_class": null, "sub_class": null, "note": "B4's liquid lines and B10's ratio; the SEC screen does not classify it yet"},
+  "loans":                       {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "bonds":                       {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "convertibles":                {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "hybrid":                      {"block": ["B1"], "screen_class": "hybrid", "sub_class": null},
+  "finance_lease":               {"block": ["B1"], "screen_class": "finance_lease", "sub_class": null},
+  "operating_lease":             {"block": ["B1"], "screen_class": "operating_lease", "sub_class": null},
+  "lease_unspecified":           {"block": ["B1"], "screen_class": "lease", "sub_class": null},
+  "rev_core":                    {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_interest":                {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_late_charges":            {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_music":                   {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_weapons":                 {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_defence_non_weapon":      {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_impermissible_activity":  {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification", "note": "the rev_<sector> pattern: revenue from any activity the set's B7 excludes"},
+  "rev_weapons_controversial":          {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_weapons_nuclear":                {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_firearms_civilian":              {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_insurance_conventional":         {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_tobacco":                        {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_cannabis_recreational":          {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_alcohol":                        {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_gambling":                       {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_adult_entertainment":            {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_pork":                           {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_food_species":                   {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_coal_thermal_mining":            {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_coal_thermal_power":             {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_oil_gas_unconventional":         {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_prisons_private":                {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_lending_high_cost":              {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_abortion_euthanasia":            {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_contraceptives":                 {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_embryonic_research":             {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_cinema_film":                    {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_advertising_excluded":           {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_gold_silver_deferred":           {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_spyware":                        {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_oil_gas_arctic":                 {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_palm_oil":                       {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"}
+ },
+ "lines_note": "design/criteria-detail.md §1. The SEC screen emits interest_bearing, review, debt, hybrid, finance_lease, operating_lease, lease and excluded today; the NEW sub-classes (cash_non_earning, deposits, securities, financing_receivable, lease_receivable with a contract flag, and B3's revenue classification filled from the filing's segments with E-ids) are what a value names. The lines later sets need (Islamic accounts, sukuk, the term split, OJK's lines) join with those sets at §8.3 step 4.",
+ "b7_tests": {
+  "any_tie": "any tie, on a sourced finding (a filing or a list)",
+  "producer": "the issuer produces it (or its key components), on a sourced finding",
+  "sole_purpose": "the text's own words; read as all of revenue only where the text says so, else an open term",
+  "primary_purpose": "the text's own words; where undefined, an open term whose interim (§C5) is both readings: the largest revenue segment, and more than half of revenue, decided only where both agree",
+  "revenue_share": "a share of the denominator, `share` gives the lines and the line",
+  "count": "a count at period end, `count` gives the metric and the line",
+  "permitted": "a stated permission (DIC: defence revenue alone never fails): a value, never a fail (core §3.7 field state V)"
+ },
+ "activities": {
+  "act_weapons_controversial": {
+   "short": "controversial weapons",
+   "revenue_classes": [
+    "rev_weapons_controversial"
+   ]
+  },
+  "act_weapons_nuclear": {
+   "short": "nuclear weapons",
+   "revenue_classes": [
+    "rev_weapons_nuclear"
+   ]
+  },
+  "act_weapons_conventional": {
+   "short": "conventional weapons",
+   "revenue_classes": [
+    "rev_weapons"
+   ]
+  },
+  "act_defence_non_weapon": {
+   "short": "defence",
+   "revenue_classes": [
+    "rev_defence_non_weapon"
+   ]
+  },
+  "act_firearms_civilian": {
+   "short": "civilian firearms",
+   "revenue_classes": [
+    "rev_firearms_civilian"
+   ]
+  },
+  "act_banking_interest": {
+   "short": "interest-based banking",
+   "revenue_classes": [
+    "rev_interest"
+   ]
+  },
+  "act_insurance_conventional": {
+   "short": "conventional insurance",
+   "revenue_classes": [
+    "rev_insurance_conventional"
+   ]
+  },
+  "act_tobacco": {
+   "short": "tobacco",
+   "revenue_classes": [
+    "rev_tobacco"
+   ]
+  },
+  "act_cannabis_recreational": {
+   "short": "recreational cannabis",
+   "revenue_classes": [
+    "rev_cannabis_recreational"
+   ]
+  },
+  "act_alcohol": {
+   "short": "alcohol",
+   "revenue_classes": [
+    "rev_alcohol"
+   ]
+  },
+  "act_gambling": {
+   "short": "gambling",
+   "revenue_classes": [
+    "rev_gambling"
+   ]
+  },
+  "act_adult_entertainment": {
+   "short": "adult entertainment",
+   "revenue_classes": [
+    "rev_adult_entertainment"
+   ]
+  },
+  "act_pork": {
+   "short": "pork",
+   "revenue_classes": [
+    "rev_pork"
+   ]
+  },
+  "act_food_non_kosher_species": {
+   "short": "non-kosher species",
+   "revenue_classes": [
+    "rev_food_species"
+   ]
+  },
+  "act_coal_thermal_mining": {
+   "short": "thermal coal mining",
+   "revenue_classes": [
+    "rev_coal_thermal_mining"
+   ],
+   "counts": [
+    "count_coal_thermal_tonnes_per_year"
+   ]
+  },
+  "act_coal_thermal_power": {
+   "short": "thermal coal power",
+   "revenue_classes": [
+    "rev_coal_thermal_power"
+   ],
+   "counts": [
+    "capacity_coal_thermal_mw"
+   ]
+  },
+  "act_oil_gas_unconventional": {
+   "short": "unconventional oil and gas",
+   "revenue_classes": [
+    "rev_oil_gas_unconventional"
+   ]
+  },
+  "act_prisons_private": {
+   "short": "private prisons",
+   "revenue_classes": [
+    "rev_prisons_private"
+   ]
+  },
+  "act_lending_predatory": {
+   "short": "high-cost lending",
+   "revenue_classes": [
+    "rev_lending_high_cost"
+   ]
+  },
+  "act_animal_testing_nonmedical": {
+   "short": "non-medical animal testing",
+   "revenue_classes": [],
+   "measured": "a sourced policy statement (any_tie), the rating publisher on the E-line as THIRD-PARTY EST"
+  },
+  "act_abortion_euthanasia": {
+   "short": "abortion and euthanasia",
+   "revenue_classes": [
+    "rev_abortion_euthanasia"
+   ]
+  },
+  "act_contraceptives": {
+   "short": "contraceptives",
+   "revenue_classes": [
+    "rev_contraceptives"
+   ]
+  },
+  "act_embryonic_research": {
+   "short": "embryonic research",
+   "revenue_classes": [
+    "rev_embryonic_research"
+   ]
+  },
+  "act_sfr_mass_ownership": {
+   "short": "single-family rental homes",
+   "revenue_classes": [],
+   "counts": [
+    "count_sfr_homes_owned",
+    "count_sfr_metro_areas"
+   ]
+  },
+  "act_music": {
+   "short": "music",
+   "revenue_classes": [
+    "rev_music"
+   ],
+   "proposed": true
+  },
+  "act_cinema_film": {
+   "short": "cinema and film",
+   "revenue_classes": [
+    "rev_cinema_film"
+   ],
+   "proposed": true
+  },
+  "act_advertising_excluded": {
+   "short": "advertising of excluded goods",
+   "revenue_classes": [
+    "rev_advertising_excluded"
+   ],
+   "proposed": true
+  },
+  "act_gold_silver_deferred": {
+   "short": "deferred gold and silver trading",
+   "revenue_classes": [
+    "rev_gold_silver_deferred"
+   ],
+   "proposed": true
+  },
+  "act_spyware": {
+   "short": "spyware",
+   "revenue_classes": [
+    "rev_spyware"
+   ],
+   "proposed": true
+  },
+  "act_oil_gas_arctic": {
+   "short": "Arctic oil and gas",
+   "revenue_classes": [
+    "rev_oil_gas_arctic"
+   ],
+   "proposed": true
+  },
+  "act_palm_oil": {
+   "short": "palm oil",
+   "revenue_classes": [
+    "rev_palm_oil"
+   ],
+   "proposed": true
+  }
+ },
+ "activities_note": "The closed activity vocabulary (design/ethics-sets.md §1, OQ 14a). An id marked `proposed` joins with the package that first uses it (core §8.3 step 4). Each maps to rev_* revenue classes in `lines`, or to a count input in `counts`; a B7 entry naming any other id is refused by check_package.py",
+ "counts": {
+  "count_sfr_homes_owned": "single-family homes held for rent at period end, from the filing",
+  "count_sfr_metro_areas": "metropolitan statistical areas those homes are in, from the filing",
+  "count_coal_thermal_tonnes_per_year": "thermal coal mined a year (tonnes)",
+  "capacity_coal_thermal_mw": "thermal-coal power capacity (MW)"
+ }
+}

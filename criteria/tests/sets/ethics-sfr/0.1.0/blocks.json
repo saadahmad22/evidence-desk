@@ -1,0 +1,28 @@
+{
+ "set": "ethics-sfr@0.1.0",
+ "display": "ethics-sfr",
+ "fixture": "TEST FIXTURE, not a package: the invented operator values design/ethics-sets.md §4 and criteria-detail.md §7 state for this set, marked (op) there; nothing else. A scaffold's fork copy is authority: user.",
+ "binding": "overlay",
+ "framework": "ethical",
+ "authority": "user",
+ "values": [
+  {
+   "set": "ethics-sfr@0.1.0",
+   "block": "B7",
+   "status": "defined",
+   "entries": {
+    "act_sfr_mass_ownership": {
+     "test": "count",
+     "count": {
+      "metric": "count_sfr_homes_owned",
+      "comparator": ">=",
+      "threshold": 350,
+      "scope_rule": "held for rent at period end"
+     },
+     "entity_scope": "consolidated+controlled_funds",
+     "menu_pick": "21st Century ROAD to Housing Act, large institutional investor"
+    }
+   }
+  }
+ ]
+}

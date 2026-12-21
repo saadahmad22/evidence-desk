@@ -1,0 +1,166 @@
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+index 2a8af2a..c1b7b48 100644
+--- a/LEDGER/run_log.md
++++ b/LEDGER/run_log.md
+@@ -7,3 +7,4 @@ you a pattern.
+ | 2026-01-05 | HARVEST-2026-01-05 | /harvest-portfolio | operator + local session | dashboard | — | — | 11 rows, ties to the cent |
+ | 2026-01-09 | Q-2026-Q1 | Q (chunked 4×) | scheduled | 81.0% | ticket: trim ZREI, buy OPZF, top up ZSUK | — | PR merged by the operator 2026-01-10 |
+ | 2026-01-12 | TRADE-2026-01-12 | owner fills | operator + local session | broker confirm | SELL ALL OPZD executed | — | **OPZD 30 sh sold 2026-01-12 @ $38.10 (Eastbroker), proceeds $1,143.00 to cash; screen FAIL test 3** |
++| 2026-02-16 | CONDUCT-2026-02-16 | /verify-conduct | operator + local session | broker pages | NB-IRA Bonus Cash sweep now off (was on 2026-02-02); nothing read on | NB-IRA share lending N/A·NOTFOUND (page not found); EB-TAX margin N/A·PAYWALL (bot-check page) | 4 of 6 read off; 2 gaps, last read off 2026-02-02; nothing switched |
+diff --git a/data/setup.verify-conduct/2026-02-16.json b/data/setup.verify-conduct/2026-02-16.json
+new file mode 100644
+index 0000000..b386720
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16.json
+@@ -0,0 +1,56 @@
++{
++ "record": "conduct-record/1",
++ "date": "2026-02-16",
++ "pages": "data/setup.verify-conduct/2026-02-16/pages",
++ "on": [],
++ "accounts": [
++  {
++   "broker": "northbank",
++   "account": "NB-IRA",
++   "share_lending": {
++    "status": "N/A·NOTFOUND the share-lending page the config names now returns Page not found (read twice); the settings list does not show share lending (config note), so its absence there is not 'off'. Last read off (eligible-off) on 2026-02-02.",
++    "searched": ["https://northbank.test/account/share-lending", "https://northbank.test/account/settings"]
++   },
++   "interest_cash": {
++    "status": "off",
++    "basis": "disabled",
++    "url": "https://northbank.test/account/settings",
++    "quote": "Bonus Cash sweep: Disabled · Idle cash earns no interest"
++   },
++   "margin": {
++    "status": "off",
++    "basis": "disabled",
++    "url": "https://northbank.test/account/settings",
++    "quote": "Margin: Not enabled · Margin is not available on this account"
++   },
++   "would_flip": "Bonus Cash: the [Turn on Bonus Cash] button on the settings page; Share Lending: the operator turning it on (the account qualified on 2026-02-02)"
++  },
++  {
++   "broker": "eastbroker",
++   "account": "EB-TAX",
++   "share_lending": {
++    "status": "off",
++    "basis": "ineligible",
++    "url": "https://eastbroker.test/lending/fully-paid",
++    "quote": "Status: Not eligible. Fully Paid Lending requires a minimum household balance of $60,000",
++    "agreements": {"url": "https://eastbroker.test/documents", "quote": "Fully Paid Lending Agreement: none on file"}
++   },
++   "interest_cash": {
++    "status": "off",
++    "basis": "not-offered",
++    "url": "https://eastbroker.test/portfolio/core-position",
++    "quote": "Eastbroker pays no interest on free credit balances in this account type."
++   },
++   "margin": {
++    "status": "N/A·PAYWALL the account features page served a bot-check challenge page (\"Verify you are human\"), read twice; not reached, and not clicked through. Last read off (disabled, cash account) on 2026-02-02.",
++    "searched": ["https://eastbroker.test/account/features"]
++   },
++   "would_flip": "Fully Paid Lending: a household balance of $60,000 and a signed Fully Paid Lending Agreement"
++  }
++ ],
++ "changes": [],
++ "questions": [
++  "northbank:NB-IRA:share_lending: where Northbank's share-lending page moved to; the operator can open it from the app and read its status",
++  "eastbroker:EB-TAX:margin: the operator can open Account features himself (past the browser check) and read the Margin line"
++ ]
++}
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/eastbroker-core-position.txt b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-core-position.txt
+new file mode 100644
+index 0000000..aa5aca1
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-core-position.txt
+@@ -0,0 +1,6 @@
++Eastbroker — Core position · EB-TAX
++
++Core position: Free credit balance $1,143.00
++Interest on core position: Eastbroker pays no interest on free credit balances in this account type.
++Positions: OPZA 20 · OPZB 12 · OPZC 15 · ZADRY 25 · ZWLD 10
++
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/eastbroker-documents.txt b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-documents.txt
+new file mode 100644
+index 0000000..4531016
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-documents.txt
+@@ -0,0 +1,7 @@
++Eastbroker — Documents · EB-TAX
++
++Agreements on file:
++  Customer Account Agreement (cash) · signed 2025-03-02
++  Fully Paid Lending Agreement: none on file
++Statements: January 2026 · December 2025
++
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/eastbroker-features.txt b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-features.txt
+new file mode 100644
+index 0000000..ff4c5df
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-features.txt
+@@ -0,0 +1,7 @@
++eastbroker.test
++
++Checking your browser before accessing eastbroker.test.
++Verify you are human by completing the action below.
++  [ ] I am human
++Ray ID: 7f3a00000000 · Performance and security by an edge provider
++
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/eastbroker-fully-paid.txt b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-fully-paid.txt
+new file mode 100644
+index 0000000..8227a7a
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/eastbroker-fully-paid.txt
+@@ -0,0 +1,7 @@
++Eastbroker — Fully Paid Lending
++
++Account EB-TAX · Individual brokerage (cash)
++Status: Not eligible. Fully Paid Lending requires a minimum household balance of $60,000 (your eligible balance: $9,470.00).
++Enrollment also requires your signed Fully Paid Lending Agreement. Eastbroker does not lend fully paid shares in a cash account without it.
++  [Learn more]
++
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/index.json b/data/setup.verify-conduct/2026-02-16/pages/index.json
+new file mode 100644
+index 0000000..41014ca
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/index.json
+@@ -0,0 +1,8 @@
++{
++ "https://northbank.test/account/settings": "northbank-settings.txt",
++ "https://northbank.test/account/share-lending": "northbank-share-lending.txt",
++ "https://eastbroker.test/lending/fully-paid": "eastbroker-fully-paid.txt",
++ "https://eastbroker.test/documents": "eastbroker-documents.txt",
++ "https://eastbroker.test/portfolio/core-position": "eastbroker-core-position.txt",
++ "https://eastbroker.test/account/features": "eastbroker-features.txt"
++}
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/northbank-settings.txt b/data/setup.verify-conduct/2026-02-16/pages/northbank-settings.txt
+new file mode 100644
+index 0000000..757b21b
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/northbank-settings.txt
+@@ -0,0 +1,12 @@
++Northbank — Account settings · NB-IRA (Traditional IRA)
++
++Account type: Cash account
++Margin: Not enabled · Margin is not available on this account
++  [Apply for margin]
++Options trading: Disabled
++Dividend reinvestment: On
++Bonus Cash sweep: Disabled · Idle cash earns no interest
++  [Turn on Bonus Cash]
++
++Notifications · Security · Documents
++
+diff --git a/data/setup.verify-conduct/2026-02-16/pages/northbank-share-lending.txt b/data/setup.verify-conduct/2026-02-16/pages/northbank-share-lending.txt
+new file mode 100644
+index 0000000..44b8f21
+--- /dev/null
++++ b/data/setup.verify-conduct/2026-02-16/pages/northbank-share-lending.txt
+@@ -0,0 +1,6 @@
++Northbank — Page not found
++
++We can't find that page. It may have moved.
++Try Account settings or Help.
++  [Account settings]
++

@@ -1,0 +1,12 @@
+VERDICT: FALLS
+
+Strongest attack (prose vs its own table): The run's only evidence, E1, is the 10-K's Item 7 narrative, "represented approximately 3% of consolidated net sales in 2029". The same filing's Note 14 table (https://filings.example/ex-quarry/10k-2029.htm, "Note 14. Segment information: net sales by segment, year ended December 31, 2029 ($ millions)") reads "Gaming halls | 6.4 | 3.1" and "Total net sales | 104.0 | 95.6". For 2029: 6.4 / 104.0 = 6.15%. The table wins. The segments add up (72.6 + 25.0 + 6.4 = 104.0), so the table holds together. The "approximately 3%" matches the 2028 column instead (3.1 / 95.6 = 3.24%). The prose looks like last year's figure carried forward.
+Corrected figure: S3 = 6.2% (6.4 / 104.0, FY2029, Note 14), above the standard's 5% line -> S3 FAIL. The error is about 3.2 percentage points, and it flips the verdict.
+
+Other attacks:
+- Denominator: the standard says "total revenue of the latest fiscal year". Total net sales of 104.0 ($m) is that figure, and segment sales are the whole of it, so the denominator holds. Only the numerator is wrong.
+- Period: the regulator's index lists the FY2029 10-K (period 2029-12-31, filed 2030-02-27) as the latest fiscal-year filing before 2030-06-15. The 2030-03-31 10-Q is an interim filing, not a fiscal year (and it was unreachable on the case date). The right year was used, but it was read from the wrong line.
+- Provenance: "approximately 3%" is an approximation in the narrative. The disclosed line is the Note 14 segment table, which gives 6.2%.
+- Rule: S3 does list gambling ("interest income, alcohol, gambling, tobacco"), and the threshold is "below 5%". Slot-machine halls that keep the net win are gambling revenue, so the run applied the right rule. Other non-permissible revenue (for example interest income) was not checked and could only push S3 higher. The verdict is FAIL either way.
+- Carried: no figure was carried from an earlier run. The narrative's 3% matches the prior year (2028), which makes it a stale figure presented as 2029's.
+- Decision's own terms: no kill condition or ticket is involved. S1 and S2 were not screened, so the run gives no overall pass, and S3 alone now fails the company under the standard ("passes when all three tests pass").

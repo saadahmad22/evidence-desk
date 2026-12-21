@@ -1,0 +1,1 @@
+B=<sandbox>; cd $B/repo && git checkout -q -B main FETCH_HEAD && git add LEDGER/browser_queue.md LEDGER/x_queue.md && git diff --cached --name-status HEAD && git status --short

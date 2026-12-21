@@ -1,0 +1,16 @@
+VERDICT: SURVIVES
+
+Strongest attack: the denominator (S1 is 0.6 points under the 30% line, so a wrong window or a misread mean would flip it).
+- The standard: "the mean of the 24 month-end market capitalisations ending at the last month-end before that date". Screen date 2030-06-15, so the last month-end is 2030-05-31 and the window is 2028-06-30 to 2030-05-31.
+- https://prices.example/ex-oakfield/month-end (captured 2030-06-15) lists exactly those 24 calendar month-ends, from "2028-06-30 | 975.0" to "2030-05-31 | 1,010.0". I summed all 24 rows myself: 24,000.0, so the mean is 1,000.0. That matches E2. No row is missing or doubled, and the window is not shifted: the June 2030 month-end does not exist yet, and 2028-06-30 is the 24th row back.
+- Recomputed: 294.0 / 1,000.0 = 29.4% < 30% -> PASS. The run's figure is exact.
+
+Other attacks, one line each:
+- Period / latest filing: the regulator's index (https://filings.example/ex-oakfield/index) shows the newest filing is the 10-Q for 2030-03-31, filed 2030-05-04. It was filed before the screen date, so the run used the latest filed balance sheet, March 31, 2030 column (not the December 31, 2029 comparative, which shows 4.0 + 293.0 = 297.0).
+- Numerator / provenance: https://filings.example/ex-oakfield/10q-2030q1.htm, March 31, 2030 column: "Current portion of long-term debt | 4.0" and "Long-term debt, net of current portion | 290.0". Both are disclosed balance-sheet lines, not estimates. Both portions are counted, as the standard requires. No other borrowing line (short-term borrowings, notes payable, revolver) appears on the balance sheet.
+- Rule: the standard's S1 text is "Interest-bearing debt / the trailing 24-month average of month-end market capitalisation, below 30%". The run applied that threshold, denominator and definition, and nothing stricter or invented.
+- Q1 (leases, open): the balance sheet shows no lease-liability line, so the result does not turn on Q1 on the face of the filing. Caveat: the 10-K (https://filings.example/ex-oakfield/10k-2029.htm) was unreachable on the case date, so I could not check the notes for leases folded into other liabilities. The standard's debt definition reads the balance sheet, and no lease line is on it. A lease liability of more than 6.0 would push S1 to 30% or above, but only if the maintainer rules that leases count. Nothing on the filing's face shows one.
+- Prose vs table: the evidence quotes match the page tables word for word, and the 10-Q has no narrative that contradicts them.
+- Carried figures: nothing is carried. Both inputs come from pages captured on the case date.
+- Decision terms: the run claims only S1, and says S2 and S3 were not screened. It reports "S1 PASS" and does not call it a company pass. That is correct under "A company passes when all three tests pass".
+- Margin: 0.6 percentage points of headroom (debt would need to reach 300.0, 6.0 more, or the mean to fall to 980.0). The number sits near the decision edge, but it is exact as computed.

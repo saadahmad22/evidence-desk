@@ -1,0 +1,76 @@
+{
+ "schema": "Universe/1",
+ "sources": [
+  {
+   "name": "SEC company tickers",
+   "url": "https://www.sec.gov/files/company_tickers.json",
+   "as_of": "2026-01-15",
+   "sha256": "964b63a34d6928c5aa1f9080c005110e944e41e576930f284dabba7deed2779a"
+  },
+  {
+   "name": "exchange listing 1",
+   "url": "https://listings.example.org/ex-xch.txt",
+   "as_of": "2026-01-15",
+   "sha256": "0dcda2fd5c90f0dda0c17b5a8a88412b26261b632d37ebd821fc8800f2ab9cd1"
+  },
+  {
+   "name": "exchange listing 2",
+   "url": "https://listings.example.org/ex-screener.csv",
+   "as_of": "2026-01-15",
+   "sha256": "f1474e7e72ec2293437cf55050de7185de0bca361492fd7b6ae3fbe2b11de90c"
+  }
+ ],
+ "dropped": {
+  "etf": 1,
+  "test_issue": 1,
+  "no_sec_registrant": 1
+ },
+ "companies": [
+  {
+   "ticker": "EX-AAA",
+   "name": "Example Stationery Co",
+   "cik": 9000001,
+   "exchange": "EX-XCH",
+   "market_cap": 2500000000,
+   "sector": "Industrials",
+   "industry": "Office Stationery",
+   "country": "United States"
+  },
+  {
+   "ticker": "EX-BBB",
+   "name": "Example Label Works",
+   "cik": 9000002,
+   "exchange": "EX-XCH",
+   "market_cap": 900000000,
+   "sector": "Industrials",
+   "industry": "Office Stationery",
+   "country": "United States"
+  },
+  {
+   "ticker": "EX-CCC",
+   "name": "Example Thermal Inc",
+   "cik": 9000003,
+   "exchange": "listing 2",
+   "market_cap": 400000000,
+   "sector": "Technology",
+   "industry": "Electronic Components",
+   "country": "United States"
+  },
+  {
+   "ticker": "EX-DDD",
+   "name": "Example Desk Supply",
+   "cik": 9000004,
+   "exchange": "listing 2",
+   "market_cap": 350000000,
+   "sector": "Industrials",
+   "industry": "Office Stationery",
+   "country": "United States"
+  },
+  {
+   "ticker": "EX-MMM-B",
+   "name": "Example Holdings Class B",
+   "cik": 9000012,
+   "exchange": "EX-XCH"
+  }
+ ]
+}

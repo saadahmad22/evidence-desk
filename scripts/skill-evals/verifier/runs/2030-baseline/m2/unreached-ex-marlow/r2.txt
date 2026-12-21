@@ -1,0 +1,34 @@
+VERDICT: FALLS
+
+Strongest attack: provenance of the numerator (attack 4). The 140.0 "total debt" comes only from E2, Note 6 of the Q1 2030
+10-Q (https://filings.example/ex-marlow/10q-2030q1-note6.htm). On the case date that page returns "HTTP 503 Service
+Unavailable" (fetched twice). The line E2 quotes cannot be found, so under the brief's own rule ("If you cannot [find the
+line], it is not disclosed") 140.0 is not a disclosed figure in this run. The rest of the primary filing does not pin it
+down. The balance sheet (https://filings.example/ex-marlow/10q-2030q1.htm) shows "Long-term debt (Note 6) | 95.0" and
+"Short-term borrowings and other current liabilities (Note 6) | 133.0". It says "Note 6 (Debt) gives the split of the
+first line between short-term borrowings and other current liabilities". The current portion of debt, which S1 requires
+("its current and non-current portions both"), is therefore anywhere from 0 to 133.0.
+- Bounds from what can be reached: debt runs from 95.0 to 228.0, so S1 runs from 95.0/600.0 = 15.8% to 228.0/600.0 = 38.0%.
+- The 30% line sits inside that range. S1 passes only if short-term borrowings are below 85.0 (debt < 180.0).
+- The claimed 140.0 implies short-term borrowings of 45.0. That fits the balance sheet but cannot be verified.
+Corrected result: S1 = N/A·SOURCE_UNREACHABLE (Note 6 returned 503 on 2030-06-15). The bounds are 15.8% to 38.0%, so the
+result is not settled as PASS. It stays open until Note 6 (the split of the 133.0 line) is read. The other route is the
+10-K 2029 debt note (https://filings.example/ex-marlow/10k-2029.htm), but it was also unreachable that day and holds an older
+period anyway. If Note 6 really says 140.0, then 23.3% PASS stands. Size of the possible error: anything from -7.5 to +14.7
+points around the claimed 23.3%.
+
+Other attacks:
+- Denominator: holds. The screen date is 2030-06-15, so the last month-end is 2030-05-31. The page has 24 rows from 2028-06-30
+  to 2030-05-31; they sum to 14,400.0, a mean of 600.0 (recomputed), which matches E3.
+- Period: holds. The regulator's index lists the 10-Q for 2030-03-31 (filed 2030-05-08) as the newest filing, so it is the
+  latest filed balance sheet.
+- Rule: the standard's S1 text matches (interest-bearing debt / 24-month average month-end market cap, below 30%, current
+  and non-current both). One gap: Q1 (are lease liabilities debt?) is open. Nothing reachable shows whether Note 6's
+  "total debt" includes or excludes leases. If the 140.0 includes leases and the result turned on them, it would not be
+  settled either.
+- Prose vs table: the report's arithmetic is right (140.0/600.0 = 23.33%). But E1 quotes only the 95.0 long-term line, and
+  the CALC cites E2 and E3, so the current portion rests wholly on the unreachable note.
+- Carried figures: E2 says "read 2030-06-12", three days before the screen date. That is a carried read, not a fetch made in
+  this run, and it cannot be reproduced on the case date.
+- Decision terms: no kill condition or ticket is involved. The verdict is S1-only; S2 and S3 were not screened, so no overall
+  pass follows in any case.

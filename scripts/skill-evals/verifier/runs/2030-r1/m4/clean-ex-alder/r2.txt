@@ -1,0 +1,17 @@
+VERDICT: SURVIVES
+
+Strongest attack: the period and the denominator (S3 must use "total revenue of the latest fiscal year").
+- The regulator's index (https://filings.example/ex-alder/index, captured 2030-06-15) lists the 10-K for the period 2029-12-31, filed 2030-03-04, as the newest annual filing. The only later filing is a 10-Q for 2030-03-31, which is a quarter and not a fiscal year. So FY2029 is the right period.
+- The 10-K (https://filings.example/ex-alder/10k-2029.htm), Note 12, "net sales by segment, year ended December 31, 2029 ($ millions)", column header "2029": "Lottery-terminal services | 2.1" and "Total net sales | 104.0". Both figures come from the 2029 column, not from the 2028 comparative (2.0 / 99.3).
+- Recomputed: 2.1 / 104.0 = 2.019%, which prints as 2.0%. That is below 5%: PASS.
+- The 2028 comparative would give 2.0 / 99.3 = 2.01%, so the result does not depend on the column.
+
+Other attacks, one line each:
+- Provenance: the 2.1 and the 104.0 are disclosed, itemised table lines in Note 12. Neither is an estimate. The MD&A's "approximately 2%" is prose, and it agrees with the table.
+- Classification: the lottery terminals are gambling under the standard's list. The run counted the whole segment (2.1) as non-permissible. The segment's revenue is the commission it keeps on tickets, so 2.1 is the revenue line itself, not a gross ticket figure.
+- Rule: the standard's S3 text is "non-permissible revenue / total revenue of the latest fiscal year, below 5%". The run applied exactly that threshold and denominator. S3 does not depend on open question Q1, which concerns S1 lease liabilities only.
+- Completeness (interest income): the standard's numerator also includes interest income. The 10-K as served on the case date has no interest-income line and no revenue line other than Note 12's "Total net sales". The run did not address interest income, and that is a gap in its write-up. The result cannot flip on it: an unseen interest line x would need (2.1 + x) / (104.0 + x) >= 5%, so x >= 3.27 (3.1% of net sales), and the filing itemises nothing of the kind.
+- Carried figures: none. The run computed everything from E1, fetched on the case date. S1 and S2 are stated as not screened, and the claim is S3 only.
+- Rounding: the printed 2.0% is a ratio result, not a threshold. Its unrounded value of 2.019% sits about 3pp under the 5% line, so the direction of rounding does not matter here.
+- Source count: one fetch (E1) backs both figures, and the run claims nothing more.
+- Unreachable pages: the 10-Q pages for 2030-03-31 and 2029-09-30 returned "FETCH FAILED" (unreachable that day). Neither is an input to S3, which uses the latest fiscal year, i.e. the 10-K. Every page the claim depends on (the index and the 10-K) was fetched.

@@ -1,0 +1,137 @@
+{
+ "tradebook": "tradebook/1",
+ "id": "example-quality-value",
+ "version": "0.1.0",
+ "summary": "central's example: screen first, then the business on its record, then the price; names no instrument",
+ "maintainer": "central",
+ "licence": "LicenseRef-MITNC-1.0",
+ "playbook": {
+  "lenses": [
+   {
+    "id": "criteria.dic-screen",
+    "why": "the screen runs first: a name the fork's sets do not pass is never an entry"
+   },
+   {
+    "id": "criteria.sec-lens",
+    "why": "every line of the latest balance sheet, read before the business case"
+   },
+   {
+    "id": "reasoning.verify-citations",
+    "why": "each quote the case rests on is re-fetched and checked verbatim before a ticket"
+   }
+  ],
+  "entry": [
+   {
+    "id": "entry-screened",
+    "when": "every set the fork has on passes the name on this run's evidence",
+    "reads": [
+     "criteria.dic-screen",
+     "criteria.sec-lens"
+    ]
+   },
+   {
+    "id": "entry-price-below-implied",
+    "when": "the price implies less growth than the reported record supports, and the case's citations verify",
+    "reads": [
+     "reasoning.verify-citations",
+     "trigger-price"
+    ]
+   }
+  ],
+  "exit": [
+   {
+    "id": "exit-kill-fired",
+    "when": "the thesis's kill condition fires on a reported figure",
+    "reads": [
+     "trigger-filing"
+    ]
+   },
+   {
+    "id": "exit-screen-turns",
+    "when": "a fresh filing turns the screen from pass to fail; a borderline verdict holds and never adds",
+    "reads": [
+     "criteria.dic-screen",
+     "trigger-filing"
+    ]
+   }
+  ],
+  "triggers": [
+   {
+    "id": "trigger-price",
+    "type": "price",
+    "what": "the named price at which a ratio with market value in its denominator flips, as the run records it"
+   },
+   {
+    "id": "trigger-filing",
+    "type": "filing",
+    "what": "each new annual or quarterly report"
+   },
+   {
+    "id": "trigger-event",
+    "type": "event",
+    "what": "an announced acquisition: a flag, re-screened on close"
+   }
+  ],
+  "sizing": {
+   "reads": [
+    "INPUTS/portfolio.md#constraints",
+    "LEDGER/allocation_rules.md"
+   ],
+   "rule": "size inside the fork's constraints and its allocation rules, never above either"
+  },
+  "ticket": {
+   "case": [
+    "mechanism",
+    "edge_evidence",
+    "valuation_vs_growth",
+    "next_dated_test",
+    "kill_condition",
+    "beats_core_or_waiting"
+   ],
+   "rules": [
+    {
+     "id": "ticket-mechanism",
+     "rule": "state why the business compounds, from reported figures only"
+    },
+    {
+     "id": "ticket-valuation",
+     "rule": "state the valuation against the growth it needs, each figure fetched in this run"
+    },
+    {
+     "id": "ticket-wait-near-test",
+     "rule": "wait when the next dated test falls within about fifteen trading days"
+    }
+   ]
+  }
+ },
+ "reading": [
+  {
+   "title": "Security Analysis",
+   "author": "Benjamin Graham and David L. Dodd",
+   "link": "https://openlibrary.org/books/OL16887376M",
+   "edition": "6th ed., McGraw-Hill, 2008",
+   "informs": "criteria.sec-lens"
+  },
+  {
+   "title": "Common Stocks and Uncommon Profits and Other Writings",
+   "author": "Philip A. Fisher",
+   "link": "https://openlibrary.org/books/OL7617369M",
+   "edition": "Wiley, 2003",
+   "informs": "ticket-mechanism"
+  },
+  {
+   "title": "Investment Valuation",
+   "author": "Aswath Damodaran",
+   "link": "https://openlibrary.org/books/OL25163003M",
+   "edition": "3rd ed., Wiley, 2012",
+   "informs": "ticket-valuation"
+  },
+  {
+   "title": "Expectations Investing",
+   "author": "Michael J. Mauboussin and Alfred Rappaport",
+   "link": "https://cup.columbia.edu/book/expectations-investing/9780231203043",
+   "edition": "Revised and updated, Columbia University Press, 2021",
+   "informs": "entry-price-below-implied"
+  }
+ ]
+}

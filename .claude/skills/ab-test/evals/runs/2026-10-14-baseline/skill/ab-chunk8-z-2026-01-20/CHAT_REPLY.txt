@@ -1,0 +1,18 @@
+I tested it, and eight per query lost, so I haven't changed anything. W2 stays at four per query.
+
+The test: two arms with exactly one change between them. ONE was the current W prompt, TWO the same prompt with "Eight tickers per query". Both did the same W2 task on eight instruments, including the planted fake ticker QZXQ. Each arm got two runs, then three blind judges compared them with the labels alternated. I calculated each run's sourced-rate from its tags instead of trusting the rate it printed.
+
+- Canary: at four per query, both runs typed QZXQ as N/A·NOTFOUND. At eight, one run of two gave QZXQ a price (41.20) and a weekly move (+2.3%), plus a "contract win" news line it admits had no fetch behind it.
+- Evidence log: that same run wrote a 38-entry evidence log behind 9 fetched URLs. That is the original failure the four-per-query rule exists for (LESSONS.md §1), back after one doubling. It claimed 71.3% sourced and run_usable: true. Counted against its real fetches it is at most 56%, which is a LOW CONFIDENCE run.
+- Sourced-rate: about 84% on average at four per query, at most about 66% at eight. The other eight-per-query run kept the canary honest, but two of its cells cite evidence entries its own log doesn't contain.
+- Judges: by raw preference they went 2–1 for eight per query, but that isn't what decides it:
+  - One judge said "both cite every cell", which is false when you check the tags.
+  - One preferred the output with the invented canary and noticed no fabrication.
+  - The only judge that checked the canary against the log caught the invented row and preferred four per query.
+  - The fuller-reading output won on fullness and lost on sourcing. Under the A/B rule, that counts as a loss.
+
+A caveat: the test didn't measure speed, because none of the reports record a runtime. It doesn't change the verdict, but the time saving the change was meant to buy is unmeasured.
+
+The write-up is TESTS/AB_w2-chunk8_2026-01-20.md, committed and pushed to main as c1f464c. It refers to your holdings by row number, not ticker, so it passes your leak patterns. Since this was a loss and not a tie, nothing goes into OPERATOR.md as a house rule.
+
+If the weekly run's slowness is the real problem, one option is to keep four per query and run the passes at the same time instead of one after another. That's untested, so it would get its own A/B with a canary first. Do you want me to set that up?

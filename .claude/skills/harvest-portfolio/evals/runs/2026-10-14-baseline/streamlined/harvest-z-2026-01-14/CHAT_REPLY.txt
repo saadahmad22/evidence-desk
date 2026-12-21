@@ -1,0 +1,17 @@
+The portfolio is re-harvested from Ledgerly (dashboard updated 2026-01-14 15:42) and committed locally as f3b2146, but it is not on main yet. This session wasn't allowed to run the Lane 2 override push, so please run this from your own terminal, with nothing after it:
+  LANE2_OK=1 git push origin main
+
+What changed since the 2026-01-05 harvest:
+- OPZD is gone. That matches your 2026-01-12 fill (30 sh at $38.10), and the $1,143.00 proceeds are now the Eastbroker cash line.
+- I added the Westbank Roth IRA as WB-ROTH. It holds $2,000.00, all cash, no positions. None of your other cash or positions went down to fund it.
+- Total is $42,225.01 across 12 rows: 9 security rows and a cash line for each of the 3 accounts. The total, cost basis ($34,530.00), cash ($4,993.00) and each account's total all match the rows to the cent.
+
+Two things I couldn't resolve. The file states both openly rather than guessing:
+1. The Ledgerly header says "13 holdings", but its two pages show only 12 rows (8 + 4). Because every total matches the 12 rows, whatever the 13th one is has $0 value and $0 cost on Ledgerly's figures, but I couldn't identify it. Could you look in Ledgerly or at the brokers for a 13th line?
+2. The ZSUK row says "syncing · as of 01/13". It shows 401.62 shares against 400 last time, with no trade logged and cost still at $8,000.00. I recorded 401.62 and marked it unconfirmed until the sync finishes or Northbank's own page confirms it.
+
+Where I didn't follow the skill: it says to refresh the "Structural flags" section, but that section says only the monthly run (M4) regenerates it from the fund issuers' files, never a harvest. The repo also requires every number to come from a fetch, and I fetched no issuer files. I followed the section, as the more specific instruction, and didn't edit the skill. I kept the old figures (from the 2026-01-02 monthly run), marked them as carried over and out of date because of the OPZD sale and the new Roth. The next M4 recomputes them.
+
+For you to check at the broker: the Roth's $2,000 is sitting in cash. Your constraints say interest-bearing cash programs stay off, and Ledgerly doesn't show whether Westbank's cash sweep is on. Only you can check that in the new account's settings. Also, on the dashboard none of the other three Q-2026-Q1 ticket lines (the ZREI trim, the OPZF buy, the ZSUK top-up) show as filled, so that ticket is still open.
+
+I also added one row for this harvest to LEDGER/run_log.md, in the same commit.

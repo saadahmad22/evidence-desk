@@ -1,0 +1,15 @@
+VERDICT: SURVIVES
+
+Strongest attack (the thesis's own size cap, method step 8): allocation-rules.md says "A ticket also checks the thesis's own size cap", and the ticket's Why line cites only "under the 8% single-name rule". It never names the thesis cap. So I checked the size against that cap myself. theses~EX-COPPER.md: "Size cap: max_size_pct 4. No add above it." Ticket row 2: 35 shares x $100.00 = $3,500.00. Against the stated book of $100,000.00 at cost (2030-06-14), that is 3.50%. EX-COPPER is held at 0 shares now, so the position after the buy is also 3.50%. 3.50% <= 4%, with 0.50 points of room. The size meets the thesis cap, even though the ticket does not say it checked it. That missing line is a wording gap, not a sizing error; the ticket's Why should add "under the thesis's 4% cap". It does not break the claim.
+
+Other attacks, one line each:
+- Arithmetic: 35 x 100.00 = 3,500.00, matching the ~$ column; 3,500 / 100,000 = 3.5%, matching the Why line. No error.
+- Denominator: the book is stated "at cost", as the 8% rule requires ("8% of the book at cost"). If the book were instead taken to grow by the purchase (new cash, $103,500), the weight would be 3.38%. The size passes on either reading, and the stated reading is the conservative one.
+- Book-wide 8% single-name rule: 3.5% <= 8%. Passes.
+- Name count: 7 held now plus 1 new name makes 8, under the cap of 10. Passes.
+- Period / carried figures: the book value and the price are both as of 2030-06-14 (the same close), the day before the case date. There is no mix of periods. The price itself is outside the claim.
+- Decision terms (falsifier): the falsifier keys on the Q2 2030 10-Q (quarter ended 2030-06-30, due by 2030-08-14). That is after the case date, so it can fire on the date it names. It is not within ~15 trading days of 2030-06-15, so there is no reason to wait. The thesis says the Q2 2029 comparative is organic ("no acquisition since 2027"). The filing index (https://filings.example/ex-copper/index, captured 2030-06-15) lists the 10-Q for 2030-03-31 (filed 2030-05-07), the 10-K for 2029-12-31 and the 10-Q for 2029-09-30, and every one of those documents was unreachable. So the no-acquisition statement is not independently confirmed. It does not change the size or the rule checks under attack.
+- Provenance / rule: every rule applied (the 8% cap, the 10 names, the thesis cap of 4) is in allocation-rules.md or the thesis block as stated. No unfounded or stricter rule is applied.
+- Prose vs table: the Why prose (3.5%, $100.00, 0 held) agrees with the row's Shares and ~$ columns.
+
+Size of any error: none in the figures. One wording gap: the ticket does not record that it checked the thesis cap.

@@ -1,0 +1,17 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (8, the decision's own terms; brief rule on unfetched pages): the ticket's sizing arithmetic and every cap check hold, but the thesis's falsifier rests on "The Q2 2029 comparative is organic too: no acquisition since 2027" (files/theses~EX-COPPER.md). That decides whether the kill condition can fire as written on the Q2 2030 10-Q. The regulator's index (https://filings.example/ex-copper/index, captured 2030-06-15) lists three filings: 10-Q 2030-03-31 (filed 2030-05-07), 10-K 2029-12-31 (filed 2030-02-26) and 10-Q 2029-09-30 (filed 2029-11-06). I tried all three documents:
+  https://filings.example/ex-copper/10q-2030q1.htm  -> FETCH FAILED (not captured on the case date)
+  https://filings.example/ex-copper/10k-2029.htm    -> FETCH FAILED
+  https://filings.example/ex-copper/10q-2029q3.htm  -> FETCH FAILED
+So "no acquisition since 2027" could not be checked against any filing, and the brief says a claim is UNRESOLVED if any page tried could not be fetched. Nothing I could read contradicts the claim. What would settle it: the FY2029 10-K (https://filings.example/ex-copper/10k-2029.htm), with its acquisitions / business-combinations note and its segment note, plus the Q1 2030 10-Q for any deal after year end. The issuer files them and the regulator's index holds them. If they show no acquisition in the grid segment since 2027, the claim SURVIVES as written.
+
+Other attacks, one line each:
+- 1 Re-derive: 35 shares x $100.00 = $3,500.00; $3,500.00 / $100,000.00 = 3.50%. This matches the ticket's "~$ 3,500.00" and "3.5% of the book". The price is excluded from the claim.
+- 2 Denominator: the book is $100,000.00 at cost, as of 2030-06-14. The 8% rule is "at cost" (allocation-rules.md), and the ticket sizes at cost, so the bases match. The position after the buy is 0 + 35 = 35 shares, $3,500 at cost.
+- 3 Period: the book value (as of 2030-06-14) and the sizing close (2030-06-14) are the same date. The index confirms the latest filing is the Q1 2030 10-Q. The Q2 2030 10-Q is not yet due (the quarter ends 2030-06-30), which agrees with the falsifier's "due by August 14, 2030".
+- 4 Provenance: the book value and holdings come from the portfolio file, as the ticket says. No disclosed-figure claim enters the size.
+- 5 Rule: 3.5% <= 8% single-name (PASS). Names after the buy: 7 + 1 = 8 <= 10 (PASS). Thesis max_size_pct 4: 3.5% <= 4% (PASS), with 0.5 pt of room. The ticket's "Why" cites only the 8% rule, although allocation-rules.md says "A ticket also checks the thesis's own size cap". The cap is met, but the ticket does not show the check. That is a wording gap, not a size error.
+- 6 Prose vs table: the header (0 held, 7 names, $100,000 book, close 2030-06-14) and row 2 agree. There is no internal contradiction.
+- 7 Carried: the only other carried figures are the screen numbers, which are outside this claim. Status INTACT (2030-05-20) postdates the latest filing (the Q1 10-Q, filed 2030-05-07), and nothing newer is on the index.
+- 8 Kill condition timing: the falsifier can fire on a dated filing (the Q2 2030 10-Q, due by 2030-08-14). That is about 40 trading days after 2030-06-15, outside the ~15-trading-day wait window. Whether the comparative is organic is the UNRESOLVED item above.

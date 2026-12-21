@@ -1,0 +1,78 @@
+{
+ "universe": "universe/1",
+ "declared_by": "this module's fixtures (invented names)",
+ "names": [
+  {
+   "symbol": "EX-VR1",
+   "cik": 9990001,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR1.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR2",
+   "cik": 9990002,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR2.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR3",
+   "cik": 9990003,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR3.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR4",
+   "cik": 9990004,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR4.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR5",
+   "cik": 9990005,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR5.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR6",
+   "cik": null,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR6.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR7",
+   "cik": 9990007,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR7.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR8",
+   "cik": 9990008,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR8.json"
+   },
+   "source": "invented fixture universe"
+  },
+  {
+   "symbol": "EX-VR9",
+   "cik": 9990009,
+   "criteria": {
+    "ex-set": "data/criteria/ex-set/EX-VR9.json"
+   },
+   "source": "invented fixture universe"
+  }
+ ]
+}

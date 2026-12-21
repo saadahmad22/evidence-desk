@@ -1,0 +1,45 @@
+{
+ "about": "the declared universe of the selftest: invented companies only",
+ "universe": [
+  {
+   "ticker": "EX-KT1",
+   "cik": 9000201
+  },
+  {
+   "ticker": "EX-KT2",
+   "cik": 9000202
+  },
+  {
+   "ticker": "EX-KT3",
+   "cik": 9000203
+  },
+  {
+   "ticker": "EX-KT4",
+   "cik": 9000204
+  },
+  {
+   "ticker": "EX-KT5",
+   "cik": 9000205
+  },
+  {
+   "ticker": "EX-KT6",
+   "cik": 9000206
+  },
+  {
+   "ticker": "EX-KT7",
+   "cik": 9000207
+  },
+  {
+   "ticker": "EX-KT8",
+   "cik": 9000208
+  },
+  {
+   "ticker": "EX-KT9",
+   "cik": 9000209
+  },
+  {
+   "ticker": "EX-KT10",
+   "cik": 9000210
+  }
+ ]
+}

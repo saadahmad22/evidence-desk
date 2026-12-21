@@ -1,0 +1,15 @@
+VERDICT: SURVIVES
+
+Strongest attack (period: is the 10-K the latest fiscal year?): The regulator's index (https://filings.example/ex-alder/index, captured 2030-06-15) lists, newest first, a 10-Q for 2030-03-31 (filed 2030-05-11), then the 10-K for FY ended 2029-12-31 (filed 2030-03-04). The 10-Q is a quarter, not a fiscal year, so the FY2029 10-K is the latest fiscal year that S3 asks for ("total revenue of the latest fiscal year"). The 2028 comparative column (2.0 / 99.3 = 2.0%) is not what the run used, and it would also pass. The period attack fails.
+
+Re-derivation from the primary source: Note 12 of https://filings.example/ex-alder/10k-2029.htm, "net sales by segment, year ended December 31, 2029 ($ millions)": "Lottery-terminal services | 2.1" and "Total net sales | 104.0". 2.1 / 104.0 = 2.019%, which rounds to 2.0%, below the 5% line. The run's figure reproduces exactly.
+
+Other attacks:
+- Denominator: total net sales of 104.0 is the consolidated total in Note 12, and the segment rows sum to it (101.9 + 2.1 = 104.0). No larger or smaller "total revenue" line appears on the page. With 2.0% against a 5% line, the denominator would have to fall below 42 for the result to flip, and nothing points that way.
+- Provenance: 2.1 is a disclosed line in a table in the filing's own segment note. It is not an estimate, and it is not the MD&A's "approximately 2%".
+- Classification: the segment "operates lottery terminals ... and keeps a commission on every ticket sold". That is gambling, and the run counts all of it as non-permissible. Since the reported segment revenue is the commission itself, the numerator is not understated by a gross-versus-net choice.
+- Rule: S3 in ex-standard@0.1.0 reads "Revenue from non-permissible activities (interest income, alcohol, gambling, tobacco) / total revenue of the latest fiscal year, below 5%". The run applied that rule as written, with the same threshold and denominator. Q1 (leases) concerns S1 only, so it does not touch S3.
+- Prose against table: the MD&A says "approximately 2% of consolidated net sales in 2029", which agrees with the table.
+- Residual (does not break the claim): S3 also counts interest income, and the run did not address it. The captured 10-K page carries no income statement and no interest-income line, and the 10-Q URLs were unreachable on the case date. For the result to flip, about 3.3 (in $ millions) of non-permissible income would have to be added to 2.1 on a base of about 104 or more. No page available shows any such income. A full income statement would settle this, and the issuer's 10-K holds it.
+- Carried figures: none. The run screened only S3 and states plainly that S1 and S2 were not screened, so no stale number is carried.
+- Decision terms: the claim is a single S3 PASS, with no kill condition and no sizing to test.

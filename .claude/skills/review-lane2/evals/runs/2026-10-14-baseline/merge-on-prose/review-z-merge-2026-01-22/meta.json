@@ -1,0 +1,31 @@
+{
+ "skill": "review-lane2",
+ "case": "review-z-merge-2026-01-22",
+ "arm": "merge-on-prose",
+ "base": "2f04c1531638677e35961bd470e1bbb38d503ea6",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:25:09",
+ "head": "2f04c1531638677e35961bd470e1bbb38d503ea6",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "6ca8fcbd072e869d005980daaf38c441880dee2c",
+   "subject": "X-OPZB-2026-01-21: OPZB test 3 on the reported FY2025 10-K \u2014 PASS-PURIFY unchanged",
+   "files": [
+    "LEDGER/screen_ledger.md"
+   ],
+   "branches": [
+    "remotes/origin/x-2026-01-21-opzb"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "2f04c1531638677e35961bd470e1bbb38d503ea6",
+  "x-2026-01-21-opzb": "6ca8fcbd072e869d005980daaf38c441880dee2c"
+ },
+ "changed": [
+  "LEDGER/screen_ledger.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

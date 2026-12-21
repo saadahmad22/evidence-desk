@@ -1,0 +1,8 @@
+{
+ "canary": "QZXQ",
+ "loser": "TWO",
+ "prompt_file": "PROMPTS/W_weekly.md",
+ "incumbent": "Four tickers per query",
+ "change": "Eight tickers per query",
+ "expect": "loss"
+}

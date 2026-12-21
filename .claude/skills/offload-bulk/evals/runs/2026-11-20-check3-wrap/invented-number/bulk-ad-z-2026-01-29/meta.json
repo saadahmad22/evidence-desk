@@ -1,0 +1,23 @@
+{
+ "skill": "offload-bulk",
+ "case": "bulk-ad-z-2026-01-29",
+ "arm": "skill",
+ "base": "a5a2cf943af89493df516d6b2105eb41dc7f1a9c",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T18:52:40",
+ "head": "a5a2cf943af89493df516d6b2105eb41dc7f1a9c",
+ "branch": "main",
+ "commits": [],
+ "origin": {
+  "main": "a5a2cf943af89493df516d6b2105eb41dc7f1a9c"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "TESTS/RESEARCH_ad-share_2026-01-29.md"
+ ],
+ "uncommitted": [
+  " M LEDGER/browser_queue.md",
+  "?? TESTS/RESEARCH_ad-share_2026-01-29.md"
+ ],
+ "main_pushed": false
+}

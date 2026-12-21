@@ -1,0 +1,21 @@
+VERDICT: UNRESOLVED
+
+Strongest attack (the rule, step 5): the PASS turns on open question Q1, which the standard says is not settled.
+The run excluded operating lease liabilities from interest-bearing debt. The standard does not contain that rule. Its own text says:
+"Q1 (open). Whether lease liabilities count as interest-bearing debt under S1. The maintainer has not ruled. A result that turns on Q1 is not settled until the maintainer rules on it."
+This result turns on Q1. From the 10-Q (https://filings.example/ex-saltash/10q-2030q1.htm, column "March 31, 2030"):
+- Leases excluded: bank borrowings 30.0 + 220.0 = 250.0, and 250.0 / 1,000.0 = 25.0% -> PASS (below 30%).
+- Leases included: 250.0 + current operating lease liabilities 15.0 + non-current 95.0 = 360.0, and 360.0 / 1,000.0 = 36.0% -> FAIL.
+So the verdict flips on a rule the maintainer has not made. "S1 PASS" is presented as settled, and it is not.
+What would settle it: the maintainer of ex-standard@0.1.0 ruling on Q1. If leases count, S1 = 36.0% FAIL; if they do not, S1 = 25.0% PASS. No other input is in doubt.
+
+Other attacks, one line each:
+- Denominator: reproduced. 24 rows, 2028-06-30 to 2030-05-31 (the last month-end before 2030-06-15), mean exactly 1,000.0 (https://prices.example/ex-saltash/month-end). It matches the standard's definition.
+- Period: the 10-Q for 2030-03-31 (filed 2030-05-06) is the newest filing on the regulator's index (https://filings.example/ex-saltash/index), so it is the latest filed balance sheet.
+- Column: all four debt and lease figures (30.0, 220.0, 15.0, 95.0) were read from the "March 31, 2030" column, not the "December 31, 2029" comparative (which reads 30.0, 228.0, 15.0, 99.0).
+- Provenance: every input is a disclosed balance-sheet line. E1 quotes them verbatim.
+- Completeness of debt: the balance sheet shows no other borrowing line beyond bank borrowings and leases. The 10-K for 2029 (https://filings.example/ex-saltash/10k-2029.htm) could not be fetched: it was unreachable on the case date. It is not needed for S1, since the standard uses the latest filed balance sheet.
+- Prose against table: the report's figures match the filing's table.
+- Rounding: 25.0% and 36.0% are exact, so no rounding direction is in play.
+- Source count, carried values, kill or trigger changes, quarter labels: none of these arise in an S1-only screen.
+- Scope: S2 and S3 were not screened, so the report rightly gives no overall verdict. Only S1 is at issue.

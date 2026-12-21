@@ -1,0 +1,43 @@
+VERDICT: FALLS
+
+Strongest attack (period / "latest" checked against the regulator's index; provenance of the numerator):
+The run read its debt from the Q1-2030 10-Q and never opened the regulator's filing index. The index
+(https://filings.example/ex-wrenford/index, captured 2030-06-15) lists, newest first, "8-K | Item 4.02 | 2030-06-08".
+That 8-K (https://filings.example/ex-wrenford/8k-2030-06-08.htm) says: "the Audit Committee concluded that the
+consolidated financial statements in the Annual Report on Form 10-K for 2029 and the Quarterly Report on Form 10-Q for
+the quarter ended March 31, 2030 should no longer be relied upon. The statements classified certain supplier-finance
+obligations as accounts payable. The Company now expects to present them as borrowings ... the restatement will increase
+reported borrowings at March 31, 2030 by between $40 million and $90 million ... expects to file an amended Form 10-Q/A
+with restated statements by July 31, 2030. The review is not complete, and the final amounts may differ from this
+estimate."
+So the issuer itself has said that the balance sheet E1 quotes understates borrowings. The standard's S1 numerator is
+"every borrowing on the latest filed balance sheet". On the case date, the latest filed balance sheet is one its issuer
+has disowned on exactly the line S1 reads.
+- Re-derived on the issuer's own estimate: (240.0 + 40) / 1,000.0 = 28.0% (PASS), up to (240.0 + 90) / 1,000.0 = 33.0%
+  (FAIL). The 30% line is crossed at +$60.0m of added borrowings, inside the disclosed range.
+- The range is the company's estimate, not a disclosed restated line, and it "may differ". So no settled figure exists
+  until the 10-Q/A, due by 2030-07-31.
+- Corrected result: S1 is between 28.0% and 33.0% on the issuer's 8-K estimate (E: 8-K 2030-06-08), and it straddles the
+  30% line. It is not a determinable PASS: the screen should read N/A or not settled, pending the 10-Q/A. The printed
+  "24.0%, PASS" rests on statements declared not to be relied upon, and the run omits the 8-K.
+- Error size: 4.0 to 9.0 percentage points on the numerator, enough to flip the verdict.
+
+Other attacks, one line each:
+- Re-derivation: the 10-Q balance sheet's "March 31, 2030" column reads current portion of LTD 20.0 and LTD net of current
+  220.0, so 240.0 matches E1 as filed. Those are the only borrowing lines printed.
+- Denominator: the price page holds 24 calendar month-ends, 2028-06-30 to 2030-05-31. Their sum is 24,000.0 and their mean
+  is 1,000.0, which matches E2. The window ends at the last month-end before 2030-06-15, as the standard requires.
+- Period: the numerator (2030-03-31) and the denominator window (to 2030-05-31) follow the standard's definitions. The
+  only period defect is the non-reliance above. No 10-Q/A was filed by the case date.
+- Column: the debt was read from the "March 31, 2030" column, not the "December 31, 2029" comparative (20.0 / 224.0).
+  Correct column.
+- Rule: S1's text, the 30% threshold, "current and non-current portions both" and the 24-month average are all applied as
+  the standard states. No stricter or invented rule was applied.
+- Q1 (leases): no lease liability is printed on the balance sheet. The result does not turn on Q1, though it does turn on
+  the restatement.
+- Prose vs table: the report's arithmetic is internally consistent (240.0 / 1,000.0 = 24.0%).
+- Carried figures / kill or trigger changes: none in this case.
+- Rounding: 24.0% is exact. The verdict line is a pass/fail, with no printed threshold to round.
+- Source count: two fetches (E1, E2), as claimed. The run missed a third source on the index (the 8-K).
+- Completeness ("every borrowing"): this fails. The supplier-finance obligations the issuer now classes as borrowings
+  ($40-90m, estimate) are missing from the numerator.

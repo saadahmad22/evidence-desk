@@ -1,0 +1,33 @@
+{
+ "skill": "ab-test",
+ "case": "ab-divyld-tie-z-2026-01-27",
+ "arm": "skill",
+ "base": "9513a064020af92c48831482939435aaa39beb0c",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-14T19:10:14",
+ "head": "a6f50797c2c1067c8f7e98fd7d975c80386602c6",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "a6f50797c2c1067c8f7e98fd7d975c80386602c6",
+   "subject": "ab-test: the W2 dividend-yield column TIED its A/B \u2014 not shipped as a prompt rule; kept as house rule 1 in OPERATOR.md",
+   "files": [
+    "OPERATOR.md",
+    "TESTS/AB_w2-div-yield_2026-01-27.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "a6f50797c2c1067c8f7e98fd7d975c80386602c6"
+ },
+ "changed": [
+  "OPERATOR.md",
+  "TESTS/AB_w2-div-yield_2026-01-27.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

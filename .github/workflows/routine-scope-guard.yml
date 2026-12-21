@@ -1,0 +1,78 @@
+# The net behind the hooks. After every push to main, checks each routine commit (subject "<B|W|X|D|M|Q>-YYYY-MM-DD…") against
+# what that routine may write (scripts/routine_scope_guard.py). The git pre-push hook and .claude/hooks/lane2-guard.sh should
+# stop a violation first; this catches what reached main where neither ran — a clone whose session never installed the git
+# hook, an override, a push from another machine. Written after a weekly-brief run committed a stale working tree on top of
+# current main and deleted dozens of files, and nothing stopped it.
+# On a violation it opens an issue from github-actions[bot] that @-mentions the operator, and fails; the issue's body follows
+# its mode in RUNNERS/notify.json (scripts/notify_render.py, event scope-violation: `summary` by default, which keeps the counts,
+# the first sha and the restore text and drops the path list), and any other channel notify.json lists for the event follows. A routine pushes as the
+# operator's own account, and GitHub does not notify you of your own activity; a bot's issue does reach you (email, web,
+# mobile). The mention is the repository variable BRIEF_MENTION (the operator's handle; a leading @ is dropped), the same one
+# brief-notify.yml uses, else the repository owner — which reaches nobody when an organisation owns the fork. In a fork,
+# Actions must be enabled once (repository → Actions) before this runs at all (SETUP.md § 3c).
+# GitHub runs a `run:` block that names no shell as `bash -e {0}`, whatever `set` line it opens with: any command that fails
+# outside an `if`, `||` or `&&` ends the step there. `out="$(…)"; rc=$?` therefore ended it at the violation itself, before
+# the issue — the operator's only alert never fired. scripts/harness-selftest.sh runs this block under bash -e with a stub gh.
+name: routine-scope-guard
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check routine commits in this push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          MENTION: ${{ vars.BRIEF_MENTION || github.repository_owner }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -uo pipefail
+          if [ -n "${BEFORE:-}" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE..$SHA"; else RANGE="$SHA"; fi
+          rc=0; out="$(python3 scripts/routine_scope_guard.py "$RANGE" 2>&1)" || rc=$?
+          echo "$out"
+          [ "$rc" = 0 ] && exit 0
+          [ "$rc" = 2 ] || exit "$rc"
+          # The body is scripts/notify_render.py's (event scope-violation): with no RUNNERS/notify.json, `summary`, the counts,
+          # the first commit's sha and the fixed restore text, never the guard's path list (a path such as
+          # TESTS/RUN_X-<INSTRUMENT>-<date>.md names an instrument). A renderer failure falls back to a link-only body here.
+          OUT="${RUNNER_TEMP:-/tmp}/notify"; rm -rf "$OUT"; mkdir -p "$OUT/1"; printf '%s\n' "$out" > "$OUT/guard.txt"
+          python3 scripts/notify_render.py --event scope-violation --file "$OUT/guard.txt" --repo "$REPO" --sha "$SHA" \
+            --mention "$MENTION" --out "$OUT/1" || echo "renderer failed: falling back to a link-only issue"
+          if [ ! -f "$OUT/1/routes" ]; then
+            echo github-issue > "$OUT/1/routes"; echo "Routine scope violation on main" > "$OUT/1/github-issue.title"
+            printf '@%s\n\nRoutine scope violation on main: https://github.com/%s/commit/%s\n' "${MENTION#@}" "$REPO" "$SHA" > "$OUT/1/github-issue.body"
+          fi
+          if grep -qx github-issue "$OUT/1/routes"; then
+            gh label create scope-violation --repo "$REPO" --color B60205 --description "A routine commit wrote outside its scope" 2>/dev/null || true
+            title="$(head -1 "$OUT/1/github-issue.title" || true)"; [ -n "$title" ] || title="Routine scope violation on main"
+            new="$(gh issue create --repo "$REPO" --title "$title" --label scope-violation --body-file "$OUT/1/github-issue.body")" || new=""
+            echo "$new" > "$OUT/1/issue"
+          fi
+          exit 1
+      - name: The other channels RUNNERS/notify.json turns on (none by default)
+        if: failure()
+        uses: ./.github/actions/notify-channels
+        with:
+          out: ${{ runner.temp }}/notify
+          token: ${{ github.token }}
+          smtp_url: ${{ secrets.NOTIFY_SMTP_URL }}
+          smtp_user: ${{ secrets.NOTIFY_SMTP_USER }}
+          smtp_password: ${{ secrets.NOTIFY_SMTP_PASSWORD }}
+          email_from: ${{ secrets.NOTIFY_EMAIL_FROM }}
+          email_to: ${{ secrets.NOTIFY_EMAIL_TO }}
+          smtp_host: ${{ vars.NOTIFY_SMTP_HOST }}
+          slack_url: ${{ secrets.NOTIFY_SLACK_WEBHOOK_URL }}
+          discord_url: ${{ secrets.NOTIFY_DISCORD_WEBHOOK_URL }}
+          push_url: ${{ secrets.NOTIFY_PUSH_URL }}
+          push_token: ${{ secrets.NOTIFY_PUSH_TOKEN }}
+          push_host: ${{ vars.NOTIFY_PUSH_HOST }}

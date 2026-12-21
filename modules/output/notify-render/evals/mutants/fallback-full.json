@@ -1,0 +1,12 @@
+{
+ "name": "fallback-full",
+ "kind": "renderer",
+ "defect": "on a parse failure it sends full instead of link-only",
+ "patches": [
+  {
+   "file": "scripts/notify_render.py",
+   "old": "        f = parse_brief(text)\n        if f is None:\n            return {'link-only': lo, 'summary': lo, 'full': lo}, link\n",
+   "new": "        f = parse_brief(text)\n        if f is None:\n            return {'link-only': (t, None), 'summary': (t, None), 'full': (t, None)}, link\n"
+  }
+ ]
+}

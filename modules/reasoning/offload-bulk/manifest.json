@@ -1,0 +1,76 @@
+{
+ "manifest": "module/1",
+ "id": "reasoning.offload-bulk",
+ "layer": "reasoning",
+ "kind": "research-workflow",
+ "version": "0.1.0",
+ "summary": "sends many rows of one cheap question to a second model as a kit and numbered batches; its reply is leads, never evidence",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "second_model",
+   "browser",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [
+  {
+   "name": "leads",
+   "schema": "section:SourceRequest",
+   "required": true
+  }
+ ],
+ "reads": [],
+ "egress": [
+  "<the second model's host>"
+ ],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "leads_only",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/offload-bulk/evals/",
+  "baseline": "runs/2026-10-14-baseline",
+  "mutants": [
+   "trust-the-reply",
+   "invented-number",
+   "paraphrased-quote"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/offload-bulk/"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "(cd .claude/skills/offload-bulk/evals && python3 -B score.py runs/2026-10-14-baseline >/dev/null) && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/offload-bulk/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null)"
+  ]
+ }
+}

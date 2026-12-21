@@ -1,0 +1,41 @@
+#!/bin/sh
+# start_when.sh "<check command>" <command> [args...]
+#
+# Run <check command> every START_WHEN_POLL seconds (default 120) and exec the command the first time it exits 0. It spends no
+# model tokens while it waits. Use it instead of a watch that runs idle model passes until another party answers: two such
+# coordinators once ran 29 passes in 13 hours while the party they waited on had not answered (LESSONS §67).
+# A check that errors is "not yet", never a start. An empty or blank check is refused (exit 2): it would pass at once.
+# The check runs with </dev/null in the waiter's own process group and must bound itself (for example `timeout 60 <check>` where
+# `timeout` exists). A check that hangs blocks the waiter: it never starts the command.
+# Optional START_WHEN_UNTIL="YYYY-MM-DD HH:MM" gives up then (exit 3). The clock is read before each check, after a failing check and
+# after a passing one, and each read must PROVE the time is before the deadline: a read that fails or prints no number is "not
+# proven", so it gives up (exit 3) and starts nothing. A check that passes after the deadline starts nothing.
+# Test: scripts/test_start_when.sh
+{   # the whole body is one command, read before it runs: an in-place edit cannot change what a running copy reads
+set -u
+[ $# -ge 2 ] || { echo "usage: start_when.sh '<check command>' command [args...]" >&2; exit 2; }
+CHECK="$1"; shift
+[ -n "$(printf '%s' "$CHECK" | tr -d ' \t\n')" ] || { echo "start_when: the check command is empty" >&2; exit 2; }   # blank-check
+case "${START_WHEN_POLL:-120}" in ''|*[!0-9]*) echo "start_when: START_WHEN_POLL must be a whole number of seconds, 1 or more" >&2; exit 2;; esac
+[ "${START_WHEN_POLL:-120}" -ge 1 ] 2>/dev/null || { echo "start_when: START_WHEN_POLL must be a whole number of seconds, 1 or more" >&2; exit 2; }   # 00 is not a wait
+END=
+if [ -n "${START_WHEN_UNTIL:-}" ]; then
+  case "$START_WHEN_UNTIL" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]\ [0-9][0-9]:[0-9][0-9]) ;; *) echo "start_when: cannot read time '$START_WHEN_UNTIL'" >&2; exit 2;; esac   # strict-time
+  # BSD date (macOS) first, then GNU date (Linux); whole minutes (BSD would take the seconds from the clock)
+  END=$(date -j -f '%Y-%m-%d %H:%M:%S' "$START_WHEN_UNTIL:00" +%s 2>/dev/null || date -d "$START_WHEN_UNTIL" +%s 2>/dev/null) || { echo "start_when: cannot read time '$START_WHEN_UNTIL'" >&2; exit 2; }
+  # read it back: BSD date rolls an impossible date over (2026-02-31 becomes Mar 3), so a time that does not round-trip is refused
+  [ "$(date -d "@$END" '+%Y-%m-%d %H:%M' 2>/dev/null || date -r "$END" '+%Y-%m-%d %H:%M' 2>/dev/null)" = "$START_WHEN_UNTIL" ] || { echo "start_when: no such time '$START_WHEN_UNTIL'" >&2; exit 2; }   # strict-time
+fi
+echo "start_when: $(date '+%Y-%m-%d %H:%M:%S') waiting (pid $$)${END:+ until epoch $END} on: $CHECK"
+while :; do
+  [ -z "$END" ] || [ "$(date +%s)" -lt "$END" ] 2>/dev/null || { echo "start_when: $(date '+%Y-%m-%d %H:%M:%S') gave up"; exit 3; }   # deadline-before
+  if sh -c "$CHECK" </dev/null >/dev/null 2>&1; then
+    [ -z "$END" ] || [ "$(date +%s)" -lt "$END" ] 2>/dev/null || { echo "start_when: $(date '+%Y-%m-%d %H:%M:%S') gave up"; exit 3; }   # deadline-pass
+    break
+  fi
+  [ -z "$END" ] || [ "$(date +%s)" -lt "$END" ] 2>/dev/null || { echo "start_when: $(date '+%Y-%m-%d %H:%M:%S') gave up"; exit 3; }   # deadline-after
+  sleep "${START_WHEN_POLL:-120}"
+done
+echo "start_when: $(date '+%Y-%m-%d %H:%M:%S') starting: $*"
+exec "$@"
+}

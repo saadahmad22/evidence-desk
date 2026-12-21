@@ -1,0 +1,326 @@
+{
+ "about": "fcna@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "fcna@0.1.0",
+ "companies": {
+  "EX-FCNA1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): clears every FCNA test with room",
+   "main_activity": "other"
+  },
+  "EX-FCNA2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 310,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest-bearing deposits 31% of spot market value: B2 fails on both candidate windows",
+   "main_activity": "other"
+  },
+  "EX-FCNA3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "bonds": 150
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): loans 200 and bonds 150 on market value 1000: FCNA-Q2 read both ways gives 20% and 35%, B1 BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-FCNA4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 280,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): loans 28% of spot market value, 31.1% of the 36-month average: FCNA-Q1's candidate windows straddle, B1 BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-FCNA5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 10,
+    "rev_impermissible_activity": 20
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest 10 and impermissible sales 20 on revenue 500 (6%): B3 fails",
+   "main_activity": "other"
+  },
+  "EX-FCNA6": {
+   "about": "invented (every figure invented): no figure in the run at all: every FCNA test is N/A",
+   "main_activity": "other"
+  },
+  "EX-FCNA7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "operating_lease": 150
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): loans 200 and operating leases 150 on market value 1000: DIC leaves operating leases out (20%, pass), FCNA-Q2 read both ways straddles (20% / 35%)",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-fcna1-alone",
+   "company": "EX-FCNA1",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "fcna": "PASS"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna2-alone",
+   "company": "EX-FCNA2",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "fcna": "FAIL"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna3-alone",
+   "company": "EX-FCNA3",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "fcna": "BORDERLINE"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna4-alone",
+   "company": "EX-FCNA4",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "fcna": "BORDERLINE"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna5-alone",
+   "company": "EX-FCNA5",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "fcna": "FAIL"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna6-alone",
+   "company": "EX-FCNA6",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "fcna": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna7-alone",
+   "company": "EX-FCNA7",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "fcna": "BORDERLINE"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna7-all-dic-fcna",
+   "company": "EX-FCNA7",
+   "sets": [
+    "dic-screen",
+    "fcna"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·fcna",
+   "leads": {
+    "dic-screen": "PASS",
+    "fcna": "BORDERLINE"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "fcna": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

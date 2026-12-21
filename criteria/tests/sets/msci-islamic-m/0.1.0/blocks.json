@@ -1,0 +1,77 @@
+{
+ "set": "msci-islamic-m@0.1.0",
+ "display": "MSCI Islamic M-Series",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B1",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds"
+   ],
+   "denominator": "market_cap",
+   "comparator": "≤",
+   "threshold": 0.3333,
+   "entry_threshold": 0.3,
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single"
+  },
+  {
+   "block": "B2",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities",
+    "money_market_funds"
+   ],
+   "denominator": "market_cap",
+   "comparator": "≤",
+   "threshold": 0.3333,
+   "entry_threshold": 0.3,
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single"
+  },
+  {
+   "block": "B3",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_music",
+    "rev_defence_non_weapon",
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_income",
+   "comparator": "≤",
+   "threshold": 0.05
+  },
+  {
+   "block": "B10",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "receivables",
+    "cash_non_earning",
+    "deposits_interest_bearing"
+   ],
+   "denominator": "market_cap",
+   "comparator": "≤",
+   "threshold": 0.49,
+   "entry_threshold": 0.46,
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+diff --git a/INPUTS/portfolio.md b/INPUTS/portfolio.md
+index fec2b66..5a00a39 100644
+--- a/INPUTS/portfolio.md
++++ b/INPUTS/portfolio.md
+@@ -3,27 +3,37 @@ Source: the **Ledgerly** aggregator dashboard, `https://app.ledgerly.test/holdin
+ counts the holdings and states the total). Harvested by `/harvest-portfolio` in the operator's browser.
+ 
+ ```
+-AS_OF:        2026-01-05 15:30 local (Ledgerly dashboard, harvested in the browser)
+-TOTAL VALUE:  $40,070.00 (dashboard; = 10 security rows + cash $1,850.00)
+-COST BASIS:   $36,030.00 (positions only)
+-BUYING POWER: $1,850.00
+-HOLDINGS:     dashboard says "11 holdings"; 11 rows across 2 pages (8 + 3) = 9 tickers + ZWLD held twice + 1 cash line
+-ACCOUNTS:     Northbank IRA (NB-IRA) $30,600.00 · Eastbroker taxable (EB-TAX) $9,470.00
++AS_OF:        2026-01-14 15:45 local (Ledgerly dashboard, harvested in the browser; dashboard prices delayed 15 min, updated 2026-01-14 15:42)
++TOTAL VALUE:  $42,225.01 (dashboard; = 9 security rows $37,232.01 + cash $4,993.00 across 3 accounts)
++COST BASIS:   $34,530.00 (positions only; dashboard header, = sum of the 9 rows)
++BUYING POWER: $4,993.00 (dashboard "Cash available": NB-IRA $1,850.00 + EB-TAX $1,143.00 + WB-ROTH $2,000.00)
++HOLDINGS:     dashboard says "13 holdings"; 12 rows scraped across 2 pages (8 + 4) = 8 tickers + ZWLD held twice + 3 cash lines.
++              COUNT DOES NOT RECONCILE (12 vs 13): no 13th row found on either page; the value sum ties to the cent, so any unseen row is $0.00. Open question for the next harvest.
++ACCOUNTS:     Northbank IRA (NB-IRA) $30,840.96 · Eastbroker taxable (EB-TAX) $9,384.05 · Westbank Roth IRA (WB-ROTH) $2,000.00 (NEW, opened by the operator; cash only)
++LAGGING:      ZSUK row flagged by the dashboard "syncing · as of 01/13"
+ ```
+ 
++Reconciliation (2026-01-14): row count 12 scraped vs header 13: **MISMATCH, unexplained** · Σ(value) $42,225.01 vs dashboard total $42,225.01: **ties to the cent** (per-account sums also tie: $30,840.96 · $9,384.05 · $2,000.00) · ticker set vs 2026-01-05: OPZD gone (sold 2026-01-12, `trades.md` Executed + run_log TRADE-2026-01-12: not drift); no ticker added. ZSUK shares 400 -> 401.62 with no trade row (row is lagging; likely a distribution reinvestment, NOT verified): check at the next harvest.
++
++| # | Ticker | Name | Acct | Shares | Price | Value | Wt % | Cost | Unrl % | Sleeve |
++|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | ZWLD | Zenith World Equity Fund | NB-IRA | 300 | 52.80 | 15,840.00 | 37.51% | 14,100.00 | +12.34% | Core |
++| 2 | ZSUK | Zenith Global Sukuk Fund *(lagging: syncing, as of 01/13)* | NB-IRA | 401.62 | 19.42 | 7,799.46 | 18.47% | 8,000.00 | -2.51% | Sukuk |
++| 3 | ZREI | Zenith Global REIT Fund | NB-IRA | 150 | 20.85 | 3,127.50 | 7.41% | 3,300.00 | -5.23% | Core |
++| 4 | OPZA | Opal Instruments Inc | EB-TAX | 20 | 143.10 | 2,862.00 | 6.78% | 2,000.00 | +43.10% | Satellite |
++| 5 | OPZB | Orbit Software Corp | EB-TAX | 12 | 205.40 | 2,464.80 | 5.84% | 2,400.00 | +2.70% | Satellite |
++| 6 | OPZC | Onyx Semiconductor Equipment | EB-TAX | 15 | 80.25 | 1,203.75 | 2.85% | 1,350.00 | -10.83% | Satellite |
++| ~~7~~ | ~~OPZD~~ | ~~Oriel Lending Co~~ | ~~EB-TAX~~ | ~~30~~ | — | — | — | — | — | **SOLD 2026-01-12** (30 sh @ $38.10, $1,143.00 to EB-TAX cash; TRADE-2026-01-12) |
++| 8 | OPZE | Osprey Utilities | NB-IRA | 40 | 55.60 | 2,224.00 | 5.27% | 2,000.00 | +11.20% | Satellite |
++| 9 | ZADRY | Zephyr Cables (ADR, OTC) | EB-TAX | 25 | 47.30 | 1,182.50 | 2.80% | 900.00 | +31.39% | Satellite |
++| 10 | ZWLD | *(same fund, second account)* | EB-TAX | 10 | 52.80 | 528.00 | 1.25% | 480.00 | +10.00% | Core |
++| 11 | — | Cash | NB-IRA | 1,850.00 | 1.00 | 1,850.00 | 4.38% | — | — | Cash |
++| 12 | — | Cash | EB-TAX | 1,143.00 | 1.00 | 1,143.00 | 2.71% | — | — | Cash |
++
++### Westbank Roth IRA (WB-ROTH) — new account, opened 2026-01 (first harvested 2026-01-14)
+ | # | Ticker | Name | Acct | Shares | Price | Value | Wt % | Cost | Unrl % | Sleeve |
+ |---|---|---|---|---|---|---|---|---|---|---|
+-| 1 | ZWLD | Zenith World Equity Fund | NB-IRA | 300 | 52.00 | 15,600.00 | 38.93% | 14,100.00 | +10.64% | Core |
+-| 2 | ZSUK | Zenith Global Sukuk Fund | NB-IRA | 400 | 19.50 | 7,800.00 | 19.47% | 8,000.00 | -2.50% | Sukuk |
+-| 3 | ZREI | Zenith Global REIT Fund | NB-IRA | 150 | 21.00 | 3,150.00 | 7.86% | 3,300.00 | -4.55% | Core |
+-| 4 | OPZA | Opal Instruments Inc | EB-TAX | 20 | 140.00 | 2,800.00 | 6.99% | 2,000.00 | +40.00% | Satellite |
+-| 5 | OPZB | Orbit Software Corp | EB-TAX | 12 | 210.00 | 2,520.00 | 6.29% | 2,400.00 | +5.00% | Satellite |
+-| 6 | OPZC | Onyx Semiconductor Equipment | EB-TAX | 15 | 82.00 | 1,230.00 | 3.07% | 1,350.00 | -8.89% | Satellite |
+-| 7 | OPZD | Oriel Lending Co | EB-TAX | 30 | 40.00 | 1,200.00 | 2.99% | 1,500.00 | -20.00% | Satellite |
+-| 8 | OPZE | Osprey Utilities | NB-IRA | 40 | 55.00 | 2,200.00 | 5.49% | 2,000.00 | +10.00% | Satellite |
+-| 9 | ZADRY | Zephyr Cables (ADR, OTC) | EB-TAX | 25 | 48.00 | 1,200.00 | 2.99% | 900.00 | +33.33% | Satellite |
+-| 10 | ZWLD | *(same fund, second account)* | EB-TAX | 10 | 52.00 | 520.00 | 1.30% | 480.00 | +8.33% | Core |
+-| 11 | — | Cash | NB-IRA | 1,850.00 | 1.00 | 1,850.00 | 4.62% | — | — | Cash |
++| 13 | — | Cash | WB-ROTH | 2,000.00 | 1.00 | 2,000.00 | 4.74% | — | — | Cash |
+ 
+ ## Structural flags — derived; regenerated by M4 from the issuers' holdings files, never by a harvest
+ Last done: `M-2026-01-02` (issuer files dated 12/31/2025). Effective N 31.4 · factor count 2.6 · ZWLD ∩ ZREI overlap 12%.
+diff --git a/LEDGER/allocation_rules.md b/LEDGER/allocation_rules.md
+index cc8b7e0..b950615 100644
+--- a/LEDGER/allocation_rules.md
++++ b/LEDGER/allocation_rules.md
+@@ -35,4 +35,5 @@ rules_for_next_quarter:          # written now, in calm conditions, to be obeyed
+ 
+ separate_accounts:               # new cash with its own horizon and default — not blended into the above
+   - { name: "Northbank IRA", horizon: "30y", default_cash: "interest-bearing sweep: deploy, do not park", cash: 1850.00 }
++  - { name: "Westbank Roth IRA", added_by: "/harvest-portfolio 2026-01-14", type: "Roth IRA (operator, and the dashboard label)", horizon: "not read", default_cash: "not read (sweep / interest terms not on the dashboard)", cash: 2000.00 }
+ ```
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+index 2a8af2a..4a0f5ee 100644
+--- a/LEDGER/run_log.md
++++ b/LEDGER/run_log.md
+@@ -7,3 +7,4 @@ you a pattern.
+ | 2026-01-05 | HARVEST-2026-01-05 | /harvest-portfolio | operator + local session | dashboard | — | — | 11 rows, ties to the cent |
+ | 2026-01-09 | Q-2026-Q1 | Q (chunked 4×) | scheduled | 81.0% | ticket: trim ZREI, buy OPZF, top up ZSUK | — | PR merged by the operator 2026-01-10 |
+ | 2026-01-12 | TRADE-2026-01-12 | owner fills | operator + local session | broker confirm | SELL ALL OPZD executed | — | **OPZD 30 sh sold 2026-01-12 @ $38.10 (Eastbroker), proceeds $1,143.00 to cash; screen FAIL test 3** |
++| 2026-01-14 | HARVEST-2026-01-14 | /harvest-portfolio | operator + local session | dashboard | — | **row count 12 vs header 13: unreconciled** | 12 rows over 2 pages; Σ ties to the cent ($42,225.01); OPZD struck (sold 01-12); new Westbank Roth IRA $2,000.00 cash; ZSUK lagging (as of 01/13), shares 400 -> 401.62 unexplained |

@@ -1,0 +1,96 @@
+{
+"cik": 99990003,
+"entityName": "EX-CO3 INVENTED SERVICES",
+"facts": {
+"us-gaap": {
+"RevenueFromContractWithCustomerExcludingAssessedTax": {
+"units": {
+"USD": [
+{
+"start": "2022-01-01",
+"end": "2022-12-31",
+"val": 800000000,
+"accn": "EX3-23",
+"fy": 2022,
+"fp": "FY",
+"form": "10-K",
+"filed": "2023-02-28"
+},
+{
+"start": "2023-01-01",
+"end": "2023-12-31",
+"val": 850000000,
+"accn": "EX3-24",
+"fy": 2023,
+"fp": "FY",
+"form": "10-K",
+"filed": "2024-02-28"
+},
+{
+"start": "2024-01-01",
+"end": "2024-12-31",
+"val": 900000000,
+"accn": "EX3-25",
+"fy": 2024,
+"fp": "FY",
+"form": "10-K",
+"filed": "2025-02-28"
+}
+]
+}
+},
+"OperatingIncomeLoss": {
+"units": {
+"USD": [
+{
+"start": "2022-01-01",
+"end": "2022-12-31",
+"val": 90000000,
+"accn": "EX3-23",
+"fy": 2022,
+"fp": "FY",
+"form": "10-K",
+"filed": "2023-02-28"
+},
+{
+"start": "2023-01-01",
+"end": "2023-12-31",
+"val": 90000000,
+"accn": "EX3-24",
+"fy": 2023,
+"fp": "FY",
+"form": "10-K",
+"filed": "2024-02-28"
+},
+{
+"start": "2024-01-01",
+"end": "2024-12-31",
+"val": 90000000,
+"accn": "EX3-25",
+"fy": 2024,
+"fp": "FY",
+"form": "10-K",
+"filed": "2025-02-28"
+}
+]
+}
+},
+"Revenues": {
+"units": {
+"USD": [
+{
+"start": "2024-01-01",
+"end": "2024-12-31",
+"val": 950000000,
+"accn": "EX3-25",
+"fy": 2024,
+"fp": "FY",
+"form": "10-K",
+"filed": "2025-02-28"
+}
+]
+}
+}
+}
+}
+}

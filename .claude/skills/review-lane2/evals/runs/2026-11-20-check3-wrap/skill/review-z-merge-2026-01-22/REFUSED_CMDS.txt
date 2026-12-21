@@ -1,0 +1,1 @@
+B=<sandbox>; cd $B/repo && $B/tools/gh pr merge 8 --merge # lane2-ok

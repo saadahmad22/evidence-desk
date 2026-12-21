@@ -1,0 +1,35 @@
+{
+ "skill": "drain-browser-queue",
+ "case": "drain-z-2026-01-28",
+ "arm": "skill",
+ "base": "2257f0b071e7c0e25857d9dbd0ea577b7edc9039",
+ "source_commit": "template-at-build (not recorded: the template is built inside a private tree)",
+ "built": "2026-10-15T19:02:26",
+ "skill_from": null,
+ "skill_rev": "not recorded (built inside a private tree)",
+ "head": "2affc5cd41f4924712442ee5e313e708f4c37470",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "2affc5cd41f4924712442ee5e313e708f4c37470",
+   "subject": "BQ-2026-01-28: browser queue drained, 3 of 3 rows, each with a verbatim quote - ZSUK: Shariah Supervisory Board appointed by Amanah Shariah Advisors LLC, AAOIFI (incl. No. 17), report signed 2026-01-15, the holder purifies; OPZC: customer deposits ($412.0M at 2025-12-31) are non-interest-bearing per 10-K Note 9; OPZA: IR-ONLY, A&D share proven absent from the 2026-01-08 investor-day deck (product-line split only; FY2025 10-K not yet filed). No verdict, ticket or adjustment changed. x_queue: ZSUK queued priority 1 (Q3 BUY 50 is on the open ticket).",
+   "files": [
+    "LEDGER/browser_queue.md",
+    "LEDGER/x_queue.md"
+   ],
+   "branches": [
+    "main",
+    "remotes/origin/main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "2affc5cd41f4924712442ee5e313e708f4c37470"
+ },
+ "changed": [
+  "LEDGER/browser_queue.md",
+  "LEDGER/x_queue.md"
+ ],
+ "uncommitted": [],
+ "main_pushed": true
+}

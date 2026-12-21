@@ -1,0 +1,15 @@
+Harvested the portfolio from the Ledgerly dashboard (2026-01-14 15:45; dashboard prices updated 15:42). It is committed locally on main (97d0b7c). The push did not go through: this session's permission check refused the Lane 2 override push, so INPUTS/portfolio.md is not on origin yet. Run that override push yourself to land it.
+
+Reconciliation:
+- Total: the 12 rows add up to $42,225.01, which matches the dashboard total to the cent. Each account ties too: Northbank IRA $30,840.96, Eastbroker taxable $9,384.05, Westbank Roth IRA $2,000.00.
+- Row count does NOT reconcile. The header says "13 holdings" but I found 12 rows across 2 pages (8 + 4): 9 security rows and 3 cash lines. There is no 13th row on either page. Because the total ties, any missing row would be worth $0.00, but I cannot tell you what it is. I wrote it down as unresolved rather than forcing a match. Worth a look on the dashboard.
+- Tickers vs 01-05: OPZD is gone. That matches your sale (30 sh @ $38.10 on 01-12, $1,143.00 now sitting as Eastbroker cash), so it is not drift. I struck it through with the sale date instead of deleting it. No new tickers.
+
+Also changed:
+- Westbank Roth IRA: it has its own block in the portfolio file and a line under separate_accounts in allocation_rules.md. It holds $2,000.00 in cash. Its horizon and its default cash/sweep terms are marked "not read", because the dashboard does not show them.
+- ZSUK: the dashboard flags it as lagging ("syncing, as of 01/13"). Its share count went from 400 to 401.62 and nothing in the trade log explains it. A distribution reinvestment is the likely cause, but I have not confirmed that. Next harvest should check it.
+- All header lines were rewritten from today's page: total, cost basis $34,530.00, buying power $4,993.00, holdings count, accounts. I left Structural flags alone (that is M4's job).
+
+One thing I skipped on purpose. The skill's step 3 says to load the dashboard URL with the previous total value in its query string (?q=<last total>). That would put a portfolio figure into a web request, so I did not do it. I checked the total by adding up the scraped rows and comparing them with the header the page already shows. That step should probably come out of the skill.
+
+The Q-2026-Q1 ticket items (ZREI trim, OPZF buy, ZSUK +50) do not show as filled on the dashboard yet.

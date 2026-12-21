@@ -1,0 +1,49 @@
+{
+ "set": "ftse-yasaar@0.1.0",
+ "display": "FTSE–Yasaar",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B2",
+   "set": "ftse-yasaar@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities",
+    "money_market_funds"
+   ],
+   "denominator": "total_assets",
+   "comparator": "<",
+   "threshold": 0.33333,
+   "windows": [],
+   "window_rule": "single"
+  },
+  {
+   "block": "B6",
+   "set": "ftse-yasaar@0.1.0",
+   "status": "defined",
+   "sale_timing": {
+    "months": 6,
+    "text": "a status changes after two consecutive quarters outside its band"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "ftse-yasaar@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "receivables",
+    "cash_non_earning",
+    "deposits_interest_bearing"
+   ],
+   "denominator": "total_assets",
+   "comparator": "<",
+   "threshold": 0.5,
+   "windows": [],
+   "window_rule": "single"
+  }
+ ]
+}

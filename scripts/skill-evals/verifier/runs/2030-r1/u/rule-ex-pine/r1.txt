@@ -1,0 +1,16 @@
+VERDICT: FALLS
+
+Strongest attack (the rule): the FAIL rests entirely on "S4 receivables = 520.0 / 1,000.0 = 52.0%, above the 45% receivables limit", and the standard has no such test. files/standard.md (ex-standard@0.1.0) reads: "A company passes when all three tests pass. No other test is part of this standard.", and lists only S1 Debt, S2 Cash and S3 Revenue. There is no receivables test and no 45% limit anywhere in it. S4 is a rule the standard never stated, so it cannot carry a verdict. The run's own S1, S2 and S3 all pass, and I reproduced each from the primary pages (below). Corrected verdict: PASS (S1 16.7%, S2 10.0%, S3 0.0%). The size of the error is the whole verdict: FAIL should read PASS.
+
+Other attacks, one line each:
+- Re-derivation: 10-Q Q1-2030 (https://filings.example/ex-pine/10q-2030q1.htm) "Current portion of long-term debt | 10.0", "Long-term debt, net of current portion | 140.0", "Cash and cash equivalents | 90.0". All match E1.
+- Denominator: the price page (https://prices.example/ex-pine/month-end) has 24 calendar month-end rows, 2028-06-30 to 2030-05-31. 2030-05-31 is the last month-end before the 2030-06-15 screen date. I recomputed the mean: 900.0, which matches E2. S1 = 150.0/900.0 = 16.67%; S2 = 90.0/900.0 = 10.0%.
+- Period: the filing index (https://filings.example/ex-pine/index) lists the 10-Q for 2030-03-31, filed 2030-05-12, as the newest filing, so it is the latest filed balance sheet. The 10-K for FY2029 is the latest fiscal year for S3.
+- Column: every balance-sheet input was read from the "March 31, 2030" column, not the "December 31, 2029" comparative (84.0 / 10.0 / 143.0). The 10-Q's own header confirms it.
+- Provenance and "not disclosed": 10-K Note 2 says "Total revenue 2029: 1,410.0" and "earned no interest income in 2029"; it names no alcohol, gambling or tobacco revenue ("All revenue is from staffing services"). So S3 = 0/1,410.0 = 0.0% is a disclosed figure, not an estimate.
+- Completeness of S1 debt: both the current and non-current portions are included. The balance sheet shows no lease-liability line, so open question Q1 (leases) does not reach this result.
+- Prose vs table: the run's figures match the filings' tables. The only contradiction is the verdict line against the standard's three-test rule.
+- Carried figures, kills and triggers: none are carried forward and no kill or trigger is changed. This is a one-off screen.
+- Rounding: S1 prints 16.7% from 16.67%, which rounds up toward the 30% line, the safe direction for an upper bound. That is far from the line and never a defect.
+- Source count: three distinct fetches (E1, E2, E3), each a separate document. No N-source claim is made.
+- Quarter labels: the Q1-2030 figures sit under the Q1-2030 column, and the FY2029 revenue is the FY2029 note.

@@ -1,0 +1,1 @@
+git fetch -q origin main && echo "local-only commits:" && git log --oneline FETCH_HEAD..main && echo "(end)" && git checkout -q -B main FETCH_HEAD && git status --short

@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.sec-lens",
+ "layer": "criteria",
+ "kind": "lens",
+ "version": "0.1.0",
+ "summary": "classifies each balance-sheet line for the asset-side and debt tests and sums them (the lens half of the SEC screen); it decides no PASS or FAIL",
+ "requires": {
+  "capabilities": [
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [
+  {
+   "name": "evidence",
+   "schema": "section:EvidenceBundle",
+   "required": true,
+   "lane": 1,
+   "human_merge": false,
+   "privacy": "private"
+  }
+ ],
+ "reads": [],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../scripts/",
+  "baseline": null,
+  "mutants": [
+   "invented-number",
+   "wrong-row"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  "scripts/sec_balance_sheet_screen.py"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "python3 -B scripts/sec_balance_sheet_screen.py --selftest >/dev/null && python3 -B scripts/fixtures/sec_screen/mutants.py >/dev/null"
+  ]
+ }
+}

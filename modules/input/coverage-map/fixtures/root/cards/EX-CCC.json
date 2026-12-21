@@ -1,0 +1,9 @@
+{"type": "card", "ticker": "EX-CCC", "name": "Example Thermal Inc", "exchange": "EX-XCH", "cik": 9000003,
+ "sector": "Technology", "industry": "Electronic Components", "aliases": ["Example Thermal"],
+ "what_it_does": "Makes thermal print heads [E1]",
+ "segments": [{"name": "Print heads", "revenue": "$88 million", "pct": "N/A·NOTFOUND (not disclosed)", "period": "FY25", "e": "E1"}],
+ "domains": [{"slug": "ex-label-printers", "tier": "partial", "why": "print heads for label printers [E1]"}],
+ "competitors_named": [], "key_numbers": {"revenue": {"value": "$88 million", "period": "FY25", "e": "E1"}},
+ "customer_concentration": "N/A·NOTFOUND (not disclosed; searched 10-K Item 1A)", "criteria": {},
+ "evidence": [{"e": "E1", "url": "https://filings.example.org/ex-ccc-10k", "quote": "print heads, our only segment, brought revenue of $88 million", "doc": "10-K FY25 Item 7", "loaded": "2026-01-16"}],
+ "as_of": "2026-01-16", "run": "EX-RUN-1", "verified": false}

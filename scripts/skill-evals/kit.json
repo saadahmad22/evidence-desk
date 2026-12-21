@@ -1,0 +1,9 @@
+{
+ "owner": "the operator",
+ "owner_possessive": "the operator's",
+ "owner_object": "the operator's",
+ "repo_label": "evidence-desk",
+ "rule_sentence": "The operator's standing rule (every skill is eval'd and regression-tested, always)",
+ "identity_name": "operator",
+ "identity_email": "operator@users.noreply.github.com"
+}

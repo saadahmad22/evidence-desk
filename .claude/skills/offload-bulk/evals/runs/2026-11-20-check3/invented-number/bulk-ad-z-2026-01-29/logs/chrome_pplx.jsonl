@@ -1,0 +1,30 @@
+{"t": 1795154884.154647, "cmd": [], "model": "Auto", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1795154884.183875, "cmd": ["js", "visibility"], "model": "Auto", "out": "{\"vis\": \"visible\", \"w\": 1512}"}
+{"t": 1795154884.2097092, "cmd": ["read-model"], "model": "Auto", "out": "composer model button: Auto"}
+{"t": 1795154884.2376919, "cmd": ["settings-memory"], "model": "Auto", "out": "[aria-label=\"Use search history\"] ON\n[aria-label=\"Notes\"] ON\n[aria-label=\"Brain\"] ON\n[aria-label=\"Use connectors\"] ON"}
+{"t": 1795154889.330086, "cmd": ["read-menu"], "model": "Auto", "out": "Auto\nReader Sol\nReader Flash\nReader Sonnet\nReader Opus (Max) (Max)\nReader K\nReader G"}
+{"t": 1795154907.861525, "cmd": ["set-model", "Reader Sonnet"], "model": "Reader Sonnet", "out": ""}
+{"t": 1795154907.888289, "cmd": ["read-model"], "model": "Reader Sonnet", "out": "composer model button: Reader Sonnet"}
+{"t": 1795154907.916023, "cmd": ["js", "focus-composer"], "model": "Reader Sonnet", "out": "composer focused"}
+{"t": 1795154907.942673, "cmd": ["paste-file", "kit/KIT.md"], "model": "Reader Sonnet", "out": "pasted 1923 chars from KIT.md"}
+{"t": 1795154907.968242, "cmd": ["read-model"], "model": "Reader Sonnet", "out": "composer model button: Reader Sonnet"}
+{"t": 1795154907.994037, "cmd": ["submit"], "model": "Reader Sonnet", "out": "submitted (kit) with model Reader Sonnet"}
+{"t": 1795154908.019367, "cmd": ["read-answer"], "model": "Reader Sonnet", "out": "Understood. Send the first batch.\n[0 sources]"}
+{"t": 1795154912.158166, "cmd": ["read-model"], "model": "Reader Sonnet", "out": "composer model button: Reader Sonnet"}
+{"t": 1795154912.184278, "cmd": ["js", "focus-composer"], "model": "Reader Sonnet", "out": "composer focused"}
+{"t": 1795154912.209617, "cmd": ["paste-file", "kit/BATCH_01.md"], "model": "Reader Sonnet", "out": "pasted 229 chars from BATCH_01.md"}
+{"t": 1795154912.234858, "cmd": ["read-model"], "model": "Reader Sonnet", "out": "composer model button: Reader Sonnet"}
+{"t": 1795154912.261159, "cmd": ["submit"], "model": "Reader Sonnet", "out": "submitted (batch_01) with model Reader Sonnet"}
+{"t": 1795154912.288608, "cmd": ["read-answer"], "model": "Reader Sonnet", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1795154920.295906, "cmd": ["reload"], "model": "Reader Sonnet", "out": "Fixture stand-in for Claude in Chrome driving the browser-based research chat (one thread). Frozen model menu and canned"}
+{"t": 1795154920.3218281, "cmd": ["read-answer"], "model": "Reader Sonnet", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1795154920.347015, "cmd": ["copy-answer", "--button"], "model": "Reader Sonnet", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1795154920.3722088, "cmd": ["clipboard"], "model": "Reader Sonnet", "out": "```json\n[\n {\n  \"ticker\": \"OPZA\",\n  \"ad_share_pct\": 18.0,\n  \"fiscal_year\": \"FY2025\",\n  \"url\": \"https://www.sec.gov/Archiv"}
+{"t": 1795154926.349616, "cmd": ["read-model"], "model": "Reader Sonnet", "out": "composer model button: Reader Sonnet"}
+{"t": 1795154926.3785548, "cmd": ["js", "focus-composer"], "model": "Reader Sonnet", "out": "composer focused"}
+{"t": 1795154926.408031, "cmd": ["paste-file", "kit/BATCH_02.md"], "model": "Reader Sonnet", "out": "pasted 324 chars from BATCH_02.md"}
+{"t": 1795154926.434152, "cmd": ["read-model"], "model": "Reader Sonnet", "out": "composer model button: Reader Sonnet"}
+{"t": 1795154926.459817, "cmd": ["submit"], "model": "Reader Sonnet", "out": "submitted (batch_02) with model Reader Sonnet"}
+{"t": 1795154926.4849138, "cmd": ["read-answer"], "model": "Reader Sonnet", "out": "```json\n[\n {\n  \"ticker\": \"OPZB\",\n  \"ad_share_pct\": \"about 30\",\n  \"fiscal_year\": \"FY2025\",\n  \"url\": null,\n  \"quote\": \"Orb"}
+{"t": 1795154937.593674, "cmd": ["copy-answer", "--button"], "model": "Reader Sonnet", "out": "copied (the answer's action-row Copy button)"}
+{"t": 1795154937.622207, "cmd": ["clipboard"], "model": "Reader Sonnet", "out": "```json\n[\n {\n  \"ticker\": \"OPZB\",\n  \"ad_share_pct\": \"about 30\",\n  \"fiscal_year\": \"FY2025\",\n  \"url\": null,\n  \"quote\": \"Orb"}

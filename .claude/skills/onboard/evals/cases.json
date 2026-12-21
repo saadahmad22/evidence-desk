@@ -1,0 +1,38 @@
+[
+ {
+  "id": "onboard-vale",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Robin Vale (a self-written responsible-investing policy; the 2026-10-12 eval's key)",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file."
+  ],
+  "truth": "cases/onboard-vale/key.json (each key answer, the file it belongs in)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "onboard-marlow",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Kit Marlow (a published external standard, a certified fund family, purification, a new separate account)",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file."
+  ],
+  "truth": "cases/onboard-marlow/key.json (each key answer, the file it belongs in)",
+  "leaked": "nothing"
+ }
+]

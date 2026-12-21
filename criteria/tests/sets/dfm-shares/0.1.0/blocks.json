@@ -1,0 +1,20 @@
+{
+ "set": "dfm-shares@0.1.0",
+ "display": "DFM",
+ "fixture": "TEST FIXTURE, not a package: the values design/criteria-detail.md §2-§7 states for this set, only the fields the evaluate.py cases turn on; every other field is left out (absent), never invented. The package is criteria/sets/<id>/ (or, for a set not built yet, §8.3 step 4 part 3).",
+ "values": [
+  {
+   "block": "B6",
+   "set": "dfm-shares@0.1.0",
+   "status": "defined",
+   "sale_timing": {
+    "months": 0,
+    "text": "sell at once, or within three months to rectify (4.4.1-4.4.2)"
+   },
+   "drift_owes": {
+    "text": "no profit (4.4.1)",
+    "owes": "nothing"
+   }
+  }
+ ]
+}

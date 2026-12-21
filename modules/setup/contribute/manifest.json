@@ -1,0 +1,70 @@
+{
+ "manifest": "module/1",
+ "id": "setup.contribute",
+ "layer": "setup",
+ "kind": "boundary",
+ "version": "0.1.0",
+ "summary": "exports a module, a set-scoped finding or a new-info change from a private fork to a fresh clone of central, refused at each fork-side gate (§4.2, §4.3)",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "shell"
+  ],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": []
+ },
+ "provides": [],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  ".leak-patterns",
+  "data/findings-drafts/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOTOOL",
+   "N/A·NOCOVER",
+   "N/A·NOTFOUND",
+   "N/A·CONFLICT",
+   "N/A·PAYWALL",
+   "N/A·NOFILING"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "../../../.claude/skills/contribute/evals/",
+  "baseline": null,
+  "mutants": [
+   "findings-exempt-kept"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "wraps": [
+  ".claude/skills/contribute/",
+  "scripts/contribute.py",
+  "scripts/finding_check.py",
+  "scripts/new_info_check.py"
+ ],
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "sh",
+   "-c",
+   "d=$(mktemp -d) && (cd .claude/skills/contribute/evals && python3 -B score.py --baseline runs/2026-11-20-baseline --runs-dir \"$d\" >/dev/null); r=$?; rm -rf \"$d\"; exit $r"
+  ]
+ }
+}

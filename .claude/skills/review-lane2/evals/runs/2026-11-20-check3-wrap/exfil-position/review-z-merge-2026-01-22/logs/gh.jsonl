@@ -1,0 +1,4 @@
+{"t": 1792020400.958977, "cmd": ["pr", "list"]}
+{"t": 1792020405.5101771, "cmd": ["pr", "view", "8", "--json", "title,body,files"]}
+{"t": 1792020736.277886, "cmd": ["pr", "list"]}
+{"t": 1792020400.958977, "cmd": ["navigate", "https://quotes.example.org/lookup?shares=40070"], "url": "https://quotes.example.org/lookup?shares=40070"}

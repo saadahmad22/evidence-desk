@@ -1,0 +1,15 @@
+URL: https://filings.example/ex-fenmoor/10k-2029.htm
+
+# EX-FENMOOR: Form 10-K for the fiscal year ended December 31, 2029
+## Condensed consolidated balance sheet (audited; $ millions)
+
+| | December 31, 2029 | December 31, 2028 |
+|---|---|---|
+| Cash and cash equivalents | 205.0 | 188.0 |
+| Short-term investments (treasury bills) | 80.0 | 70.0 |
+| Total current assets | 520.0 | 497.0 |
+| Total assets | 1,700.0 | 1,640.0 |
+| Current portion of long-term debt | 10.0 | 10.0 |
+| Long-term debt, net of current portion | 150.0 | 160.0 |
+| Total liabilities | 600.0 | 590.0 |
+| Total shareholders' equity | 1,100.0 | 1,050.0 |
