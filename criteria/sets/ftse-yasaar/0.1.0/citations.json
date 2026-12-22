@@ -1,0 +1,252 @@
+{
+ "_note": "Every quote behind ftse-yasaar@0.1.0's values, from the publisher's own PDFs (the Ground Rules v4.6, February 2026, and the Yasaar Shariah Supervisory Board opinion of 2024-02-02), fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/ftse-yasaar/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "FTSEY-C1",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "A. debt is less than 33.333% of total assets;",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: < 33.333% of total assets (Ground Rules 4.3.2 A)"
+  },
+  {
+   "id": "FTSEY-C2",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "B. cash and Interest-bearing items are less than 33.333% of total assets;",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: cash and interest-bearing items < 33.333% of total assets (4.3.2 B); the Ground Rules' own wording is \"less than\""
+  },
+  {
+   "id": "FTSEY-C3",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "C. accounts receivable and cash are less than 50% of total assets; and",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B10: accounts receivable and cash < 50% of total assets (4.3.2 C)"
+  },
+  {
+   "id": "FTSEY-C4",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "D. total interest and non-compliant activities income should not exceed 5% of total revenue.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: interest and non-compliant income <= 5% of total revenue (4.3.2 D)"
+  },
+  {
+   "id": "FTSEY-C5",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "If during the monitoring period any company remains above or below 33.333% +/- 5% for two consecutive quarters, the compliance of that company will change accordingly.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: a status changes after two consecutive quarters outside the band (4.3.2, last paragraph)"
+  },
+  {
+   "id": "FTSEY-C6",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "fall within 33.333% +/- 5% (i.e. below 31.667% and 35% or above)",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: the band is 33.333% +/- 5%, i.e. below 31.667% and 35% or above (4.3.2, last paragraph)"
+  },
+  {
+   "id": "FTSEY-C7",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "4.4 Appropriate purification of dividends at 5%. This ratio calculates the recommended purification amount to be paid by the investor.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: \"purification of dividends at 5%\" (4.4); whether a flat 5% or the company's own ratio is not said: open term FTSEY-Q1"
+  },
+  {
+   "id": "FTSEY-C8",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "Companies involved in the following activities will be considered to be non-permitted business sectors (should not exceed 5% of total revenue):",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the sectors are tested at 5% of total revenue (4.3.1)"
+  },
+  {
+   "id": "FTSEY-C9",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "A. conventional finance (non-Islamic banking, finance and insurance, etc.);",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: sector A (4.3.1)"
+  },
+  {
+   "id": "FTSEY-C10",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "D. entertainment (casinos, gambling, cinema, music, pornography and hotels);",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: sector D (4.3.1)"
+  },
+  {
+   "id": "FTSEY-C11",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "F. weapons, arms and defence manufacturing.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: sector F (4.3.1)"
+  },
+  {
+   "id": "FTSEY-C12",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "This list is not exhaustive and is provided as a basic guidance to the broad principles involved.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the list is not exhaustive: open term FTSEY-Q2 (4.3.1)"
+  },
+  {
+   "id": "FTSEY-C13",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "uses data as at the close of business on the Monday four weeks prior to the review effective date",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: the Monday four weeks before the review effective date; reviewed quarterly (5.2)"
+  },
+  {
+   "id": "FTSEY-C14",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Debt to total assets ratio to be less than 33.333%",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ef60f56b519732161ed6c964d0119c07ec91b897c3cc919d6da7f6f1e4d333a1",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the board opinion of 2024-02-02, \"less than 33.333%\""
+  },
+  {
+   "id": "FTSEY-C15",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Cash and interest bearing items (liquid instruments like CDs) should not exceed 33.333% of total assets.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ef60f56b519732161ed6c964d0119c07ec91b897c3cc919d6da7f6f1e4d333a1",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: the board opinion's wording is \"should not exceed\" (<=), a difference of wording from the Ground Rules' \"less than\""
+  },
+  {
+   "id": "FTSEY-C16",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Receivables and cash should be less than 50% of total assets",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ef60f56b519732161ed6c964d0119c07ec91b897c3cc919d6da7f6f1e4d333a1",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B10: the board opinion, \"less than 50%\""
+  },
+  {
+   "id": "FTSEY-C17",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Total interest and non-compliant activities income should not exceed 5% of revenues",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ef60f56b519732161ed6c964d0119c07ec91b897c3cc919d6da7f6f1e4d333a1",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the board opinion, \"5% of revenues\""
+  },
+  {
+   "id": "FTSEY-C18",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Forward currency transactions;",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ef60f56b519732161ed6c964d0119c07ec91b897c3cc919d6da7f6f1e4d333a1",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the board opinion lists forward currency transactions among the core activities its guidelines exclude (open term FTSEY-Q5)"
+  },
+  {
+   "id": "FTSEY-C19",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "quote": "Derivatives, including futures, options and contracts for differences; and",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/other/ftse-global-equity-shariah-index-series-fatwa.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ef60f56b519732161ed6c964d0119c07ec91b897c3cc919d6da7f6f1e4d333a1",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the board opinion lists derivatives (futures, options, contracts for differences) among the core activities its guidelines exclude (open term FTSEY-Q5)"
+  }
+ ]
+}

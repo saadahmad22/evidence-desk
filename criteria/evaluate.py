@@ -391,8 +391,10 @@ class CSet:
         self.meta = meta or {}
         self.values = {v['block']: v for v in values}
         self.f = {}
+        self.quals = {}
         for b, v in self.values.items():
             self._load(b, v)
+            self._qualify(b, v)
         # an interim that reads "as B1" is B1's interim for the same field
         for (b, f), x in list(self.f.items()):
             m = re.match(r'\s*as (B\d+)\b', x.raw or '')
@@ -488,6 +490,26 @@ class CSet:
                     self.f[(b, k)] = F('O', None, 'unscreened', 'N/A·NOT SOURCED', True)
                 elif es == 'defined':
                     self.f[(b, k)] = F('V', e)
+
+    def _qualify(self, b, v):
+        """An open term whose field the block also states (or whose field the loader does not read, such as B7's `sectors`)
+        qualifies the test (§C5): its interim says `unscreened` (the test cannot read PASS; the axis is listed) or is one the
+        engine does not apply (`unapplied`, listed). An interim that applies the stated value literally (DIC-Q2) is no qualifier."""
+        if v.get('status', 'absent') in ('absent', 'not_sourced') or MUTANT == 'open-beside-stated-ignored' and b != 'B7' \
+                or MUTANT == 'b7-open-sector-ignored' and b == 'B7':
+            return
+        for o in v.get('open_terms') or []:
+            if not isinstance(o, dict):
+                continue
+            fld = o.get('field')
+            key = {'numerator_lines': 'numerator'}.get(fld, fld)
+            x = self.f.get((b, key))
+            if x is not None and x.state == 'O':
+                continue    # the field itself is open: handled as a term with no value
+            rule = interim_rule(o.get('interim'))
+            if rule not in ('unscreened', 'unapplied') or 'literally' in (o.get('interim') or '').lower():
+                continue
+            self.quals.setdefault(b, []).append((o.get('term_id') or 'open', rule, key, x is not None))
 
     def state(self, b, f):
         x = self.get(b, f)
@@ -625,6 +647,7 @@ class Ev:
     def __init__(self, sets, tree, thr='unit', held=False, blocks=None, overlays=None, lists=None, today=None, ranked=(),
                  removed=None):
         self.unscreened = []
+        self.unapplied = []
         self.removed = dict(removed or {})     # {'<set>@<version>': (date, move_to)}: 5d (iii)
         self.overlays = dict(overlays or {})
         self.lists, self.today, self.ranked = lists or {}, today, tuple(ranked)
@@ -804,6 +827,41 @@ class Ev:
             sig = tuple(sorted((f, v[2], v[3]) for f, v in vals.items() if v))
             results.append((label, carrier, split_id, detail, sig))
         return results
+
+    def block_quals(self, lead, below, b):
+        """The qualifiers of the sets that can speak for block b under this lead: [(set, term, rule, field, loaded)].
+        Each is listed (unscreened or unapplied) here, once; `qualified` says whether a test is one it touches."""
+        out = []
+        sids = [lead]
+
+        def walk(n):
+            if isinstance(n, tuple) and n and n[0] == 'leaf':
+                sids.append(n[1])
+            elif isinstance(n, (tuple, list)):
+                for k in (n[1] if n and n[0] in ('all', 'wf') else n):
+                    walk(k)
+            elif isinstance(n, str) and n != lead:
+                sids.append(n)
+        walk(list(below))
+        sids = [x for i, x in enumerate(sids) if x in self.sets and x not in sids[:i]]
+        for sid in sids:
+            for term, rule, key, loaded in self.sets[sid].quals.get(b, []):
+                if not loaded and sid != lead and self.sets[lead].block_state(b) == 'defined':
+                    continue
+                out.append((sid, term, rule, key, loaded))
+                msg = f'{b} {key} ({sid}: {term}, {"unscreened on that axis" if rule == "unscreened" else "interim not applied by the engine"})'
+                (self.unscreened if rule == 'unscreened' else self.unapplied).append(msg)
+        return out
+
+    def qualified(self, qs, rs, fields):
+        """True when a result that would read PASS rests on a field an `unscreened` open term qualifies."""
+        sig = {(f, sid) for r in rs for f, sid, _ in r[4]}
+        for sid, term, rule, key, loaded in qs:
+            if rule != 'unscreened':
+                continue
+            if not loaded or (key in fields and (key, sid) in sig) or (key == 'numerator' and ('numerator', sid) in sig):
+                return True
+        return False
 
     def own_test(self, sid, b, tname, fields, co):
         vals = {}
@@ -1163,15 +1221,19 @@ class Ev:
         for lead, below in leads:
             labels = []
             self.unscreened = []
+            self.unapplied = []
             for b in self.blocks:
                 if self.sets[lead].block_state(b) == 'not_sourced' and not any(
                         self.lead_test(lead, below, b, tn, fs, co) for tn, fs in self.tests_of(b)):
                     self.unscreened.append(f'{b} ({lead}: N/A·NOT SOURCED, nothing below fills it: unscreened on that axis)')
+                qs = self.block_quals(lead, below, b)
                 for tname, fields in self.tests_of(b):
                     rs = self.lead_test(lead, below, b, tname, fields, co)
                     if not rs:
                         continue
                     lab = first_label(r[0] for r in rs)
+                    if lab == 'PASS' and self.qualified(qs, rs, fields):
+                        continue    # an open term beside the stated value: the test cannot read PASS (§C5)
                     hit = next(r for r in rs if r[0] == lab)
                     comps.setdefault((lead, b), []).append((tname, lab, hit, [r[4] for r in rs]))
                     labels.append((lab, b, tname, hit))
@@ -1181,10 +1243,14 @@ class Ev:
                 lead_res[lead] = {'status': lab, 'block': hit[1], 'test': hit[2], 'carrier': hit[3][1],
                                   'split_id': hit[3][2], 'basis': hit[3][3]}
                 lead_res[lead]['unscreened'] = sorted(set(self.unscreened))
+                if self.unapplied:
+                    lead_res[lead]['unapplied'] = sorted(set(self.unapplied))
                 lead_res[lead]['tests'] = [{'block': l[1], 'test': l[2], 'status': l[0], 'basis': l[3][3]} for l in labels]
             else:
                 lead_res[lead] = {'status': 'PASS', 'block': None, 'test': None, 'carrier': lead, 'split_id': lead,
                                   'basis': 'no test applies', 'unscreened': sorted(set(self.unscreened))}
+                if self.unapplied:
+                    lead_res[lead]['unapplied'] = sorted(set(self.unapplied))
             if self.sets[lead].meta.get('layered'):
                 lead_res[lead]['column'] = self.sets[lead].display
                 lead_res[lead]['layered'] = self.sets[lead].meta['layered']

@@ -1,0 +1,363 @@
+{
+ "about": "ftse-yasaar@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "ftse-yasaar@0.1.0",
+ "companies": {
+  "EX-FTY1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): clears every FTSE-Yasaar test with room (debt 12.5%, cash and interest-bearing items 18.8%, receivables and cash 37.5% of total assets)",
+   "main_activity": "other"
+  },
+  "EX-FTY2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): debt 37.5% of total assets: B1's < 33.333% fails",
+   "main_activity": "other"
+  },
+  "EX-FTY3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 700,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 100,
+    "government_securities": 100,
+    "commercial_paper": 40,
+    "cash_non_earning": 60,
+    "receivables": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 200
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): the design's EX-CO1 balance sheet: deposits 100 and T-bills and commercial paper 140 and non-earning cash 60 are 300 of total assets 700, 42.9%: B2 fails",
+   "main_activity": "other"
+  },
+  "EX-FTY4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 20,
+    "rev_impermissible_activity": 10
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest 20 and impermissible activity 10 on revenue 500 is 6%: B3's <= 5% fails",
+   "main_activity": "other"
+  },
+  "EX-FTY5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 100,
+    "receivables": 300,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): receivables 300 and cash 100 are exactly 50% of total assets: B10's < 50% fails at the line",
+   "main_activity": "other"
+  },
+  "EX-FTY6": {
+   "about": "invented (every figure invented): no figure in the run at all: every FTSE-Yasaar test is N/A",
+   "main_activity": "other"
+  },
+  "EX-FTY7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 900,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 297,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): debt 297 on total assets 900 is 33.0%, just under B1's 33.333%: every test passes",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-fty1-alone",
+   "company": "EX-FTY1",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ftse-yasaar": "PASS"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fty2-alone",
+   "company": "EX-FTY2",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fty3-alone",
+   "company": "EX-FTY3",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fty4-alone",
+   "company": "EX-FTY4",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fty5-alone",
+   "company": "EX-FTY5",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-fty6-alone",
+   "company": "EX-FTY6",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "ftse-yasaar": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B10/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-fty7-alone",
+   "company": "EX-FTY7",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ftse-yasaar": "PASS"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fty3-all-dic-ftse",
+   "company": "EX-FTY3",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ftse-yasaar",
+   "leads": {
+    "dic-screen": "PASS",
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "ftse-yasaar": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fty2-all-dic-ftse",
+   "company": "EX-FTY2",
+   "sets": [
+    "dic-screen",
+    "ftse-yasaar"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL",
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "ftse-yasaar": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

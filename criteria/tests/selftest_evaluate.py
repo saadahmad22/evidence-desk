@@ -69,6 +69,9 @@ MUTANTS = {
     'layer-overwrites-parent': ['case:ex-co2-dic-tr'],
     'layer-moves-threshold': ['layer:threshold-refused'],
     'layer-fill-ignored': ['layer:fill-closes-term'],
+    # fix round 2: an open term beside a stated value is never hidden (§C5)
+    'open-beside-stated-ignored': ['open:psx-b3-gharar', 'open:ftse-b10-cash'],
+    'b7-open-sector-ignored': ['open:ftse-b7-sectors'],
 }
 
 POLICY_TABLE = [  # (line, exit), SETS dic, fcna, aaoifi; OVERLAYS ethics-defence (criteria-detail.md §7)
@@ -261,6 +264,7 @@ def checks(ev, verbose=True):
     res['ranked:on-overlays-too'] = pol(ev, 'waterfall: dic-screen > ethics-defence', [D, 'ethics-defence'],
                                         ['ethics-defence'], ('ethics-defence',), 2)
     res.update(b7_checks(ev))
+    res.update(open_beside_checks(ev))
     res.update(layer_checks(ev))
     # 5d (iii) (a): a fork pinned to a version central removed keeps working, each verdict line naming the move
     cj_co = cj['companies']['EX-CO1']
@@ -364,6 +368,37 @@ def checks(ev, verbose=True):
     got = ev.Ev(sets, t).conduct()
     res['conduct:grouped'] = [] if got == CONDUCT else [f'got {got}']
     return res
+
+
+def open_beside_checks(ev):
+    """An open term whose interim says `unscreened`, beside a stated value or a field the loader does not read (B7 `sectors`),
+    never lets the test read PASS: the axis is listed under `unscreened` (tests/README.md, Open terms with nothing below them)."""
+    out = {}
+
+    def run(sid, blocks, co):
+        sets = ev.find_sets(ROOT / 'sets', [sid])
+        return ev.Ev(sets, ('all', [('leaf', sid)], False), blocks=blocks).run(co)['leads'][sid]
+
+    def check(key, sid, b, co):
+        r = run(sid, [b], co)
+        errs = []
+        if not any(u.startswith(b + ' ') for u in r.get('unscreened', [])):
+            errs.append(f'{b} not listed as unscreened: {r.get("unscreened")}')
+        if any(t['block'] == b and t['status'] == 'PASS' for t in r.get('tests') or []):
+            errs.append(f'{b} read PASS beside an open term that says unscreened')
+        out['open:' + key] = errs
+
+    # 6% derivative income, no registry line carries it: B3 has 2% on its stated lines and must not read PASS (PSX-Q6)
+    check('psx-b3-gharar', 'psx-meezan', 'B3', {'revenue': {'total': 100}, 'lines': {'rev_interest': 2, 'rev_derivative': 6}})
+    # a derivatives dealer: 5% limit on sector revenue, the sector list is open (FTSEY-Q2, Q5) and carries no entry
+    check('ftse-b7-sectors', 'ftse-yasaar', 'B7', {'revenue': {'total': 100}, 'main_activity': 'derivatives_dealer'})
+    # FTSEY-Q4: cash equivalents beyond deposits are not named; B10 is not a clean PASS (unapplied interim listed, not hidden)
+    r = run('ftse-yasaar', ['B10'], {'total_assets': 1000, 'lines': {'cash_non_earning': 100}})
+    out['open:ftse-b10-cash'] = [] if r.get('unapplied') else [f'FTSEY-Q4 not listed: {r.get("unapplied")}']
+    # a stated lines FAIL stands beside the open term
+    r = run('psx-meezan', ['B3'], {'revenue': {'total': 100}, 'lines': {'rev_interest': 9}})
+    out['open:fail-stands'] = [] if r['status'] == 'FAIL' else [f'a FAIL on stated lines read {r["status"]}']
+    return out
 
 
 def b7_checks(ev):

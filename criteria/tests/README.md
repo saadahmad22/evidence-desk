@@ -24,6 +24,10 @@ that says the axis is unscreened (§C5's default, and DIC-Q3's and DIC-Q5's own 
 result lists it under `unscreened`, so it is never hidden. A `N/A·NOT SOURCED` block that nothing below fills is listed the
 same way. Any other interim is not guessed: the test reads `BORDERLINE` (hold, never add). A stated value beside an open
 term that qualifies a sub-case (DIC-Q2) stays the value.
+An open term whose interim says `unscreened` and that sits beside a stated value (PSX-Q3, PSX-Q6) or beside a field
+the loader does not read (B7's `sectors`: PSX-Q5, FTSEY-Q2, FTSEY-Q5) is never ignored: the test cannot read PASS, the axis is
+listed under `unscreened`, and a FAIL on the stated lines still stands. An interim the engine does not apply (FTSEY-Q4) is listed under
+`unapplied`, and changes no verdict. Only an interim that says to apply the stated value literally (DIC-Q2) is no qualifier.
 
 ## Overlays, B7 entries and B11 (step 4b part 1)
 - `ethics-defence`, `ethics-sfr` and `fixture-b11` are fixture overlays (`binding: overlay`). The two scaffolds carry only the

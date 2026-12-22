@@ -1,0 +1,71 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.psx-meezan",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "PSX's All Shares Islamic Index of Pakistan screening text with Meezan (brochure of 2026-06-03, notice PSX/N-244 of 2026-02-26): interest-bearing debt < 33% of total assets from the November 2026 re-composition (< 37% before), non-compliant investments < 33%, non-compliant income < 5% of gross revenue plus other income, illiquid assets >= 25%, and price at least net liquid assets per share; a T3 source of DIC's hierarchy",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "dangling-citation"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "brochure-2026-06+N-244-2026-02",
+  "term_prefix": "PSX",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/psx-meezan/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -11,7 +11,9 @@ Usage:  python3 criteria/check_package.py [--online] criteria/sets/<id>/<ver>/ [
 What a package must hold (each refusal names its rule):
   layout     manifest.json, blocks.json, citations.json, expected_standard.md, standard.md, evals/; blocks.json's set is the
              manifest's <id>@<version>; one value per block B1-B10; every value valid against schemas/block_value.schema.json
-  status     defined: `cites` non-empty, and a threshold is either printed in a cited quote (30% for 0.30) or decided by a
+  status     defined: `cites` non-empty, and a threshold is either printed in a cited quote (30% for 0.30; at its own
+             precision as a whole token, so 33% is not found inside 33.333%; a citation marked `superseded_by` does not
+             count; a value the citation marks `not_current` is cut from its quote first) or decided by a
              ruling in rulings/ (`threshold_decided_by.ruling`); open: term_id, interim and cites; absent: a `basis` quote
              found in its REFERENCE file; not_sourced: `searched` naming the URL tried, and no threshold, comparator or line
              filled (an invented value is a failed package)
@@ -117,6 +119,15 @@ def url_cited(url, corpus):
     return bool(m and 'https://daruliftaa.us/fatwa/<N>/' in corpus and re.search(rf'\b{m.group(1)}\b', corpus))
 
 
+def quote_now(c):
+    """A citation's quote with the values it itself marks `not_current` taken out (a notice that says "revised from 37% to
+    33%" prints 37% as the old figure, so 37% is not found in it as a threshold)."""
+    q = c.get('quote', '')
+    for old in c.get('not_current') or []:
+        q = q.replace(old, ' ')
+    return q
+
+
 def walk(x, path=''):
     if isinstance(x, dict):
         for k, v in x.items():
@@ -193,8 +204,12 @@ def check(pkg):
             cs = need_cites(blk, v)
             thr = v.get('threshold')
             if thr is not None:
-                p = f'{thr * 100:.2f}'.rstrip('0').rstrip('.') + '%'
-                inq = any(p in (cits.get(c) or {}).get('quote', '') for c in cs)
+                p = f'{thr * 100:.3f}'.rstrip('0').rstrip('.') + '%'      # three places: a printed 33.333% is not 33.33%
+                # the threshold at its own printed precision, as a whole number token ("33%" is not inside "33.333%"), in a quote
+                # that is not marked superseded_by (a number only a superseded text prints is no longer the standard)
+                tok = re.compile(r'(?<![\d.])' + re.escape(p) + r'(?!\d)')
+                inq = any(tok.search(quote_now(cits.get(c) or {})) for c in cs
+                          if not (cits.get(c) or {}).get('superseded_by'))
                 ruled = (v.get('threshold_decided_by') or {}).get('ruling')
                 if not inq and not ruled:
                     r('status', f'{blk}: threshold {p} is in no cited quote and no ruling decides it')
@@ -501,7 +516,7 @@ def selftest():
     def t(label, cond):
         nonlocal ok, n
         n += 1; ok += bool(cond); print(f"  {'ok ' if cond else 'BAD'} {label}")
-    for p in ('dic-screen', 'fcna', 'aaoifi-ss21', 'topic-rulings'):
+    for p in ('dic-screen', 'fcna', 'aaoifi-ss21', 'topic-rulings', 'ftse-yasaar', 'psx-meezan'):
         rc = subprocess.run([sys.executable, '-B', str(HERE / 'sets' / p / '0.1.0/evals/eval.py')], capture_output=True, text=True)
         t(f'{p}@0.1.0: its eval passes, mutants refused', rc.returncode == 0)
     dic = HERE / 'sets/dic-screen/0.1.0'
@@ -529,6 +544,9 @@ def selftest():
         ('a publisher-page reference with no fetched record', lambda b, c: pub(c).pop('fetched'), 'quotes'),
         ('a reference that is another URL, not the citation\'s own', lambda b, c: pub(c).update(reference='https://example.org/ss21.pdf'), 'quotes'),
         ('a publisher-page citation whose URL REFERENCE never cites', lambda b, c: pub(c).update(url='https://example.org/ss21.pdf', reference='https://example.org/ss21.pdf'), 'quotes'))]
+    fty = HERE / 'sets/ftse-yasaar/0.1.0'    # its 33.333% is printed to three places; 33.33% is not that number
+    cases += [(label, fn, rule, fty) for label, fn, rule in (
+        ('a three-place threshold (33.333%) read as its two-place rounding', lambda b, c: b['values'][0].update(threshold=0.3333), 'status'),)]
     tr = HERE / 'sets/topic-rulings/0.1.0'
     lv = lambda b, blk, rul: next(v for v in b['values'] if v['block'] == blk and v['decided_by']['ruling'] == rul)
     cases += [(label, fn, rule, tr) for label, fn, rule in (

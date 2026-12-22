@@ -1,0 +1,307 @@
+{
+ "set": "psx-meezan@0.1.0",
+ "header": {
+  "standard": "Pakistan Stock Exchange, All Shares Islamic Index of Pakistan (developed with Meezan Bank), screening text of the brochure dated 2026-06-03, with notice PSX/N-244 of 2026-02-26",
+  "source": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+  "published": "brochure 2026-06-03; notice 2026-02-26",
+  "verified": "2026-12-21 (every value quoted from the publisher's PDFs as served that day; sha256 of each text in citations.json)",
+  "reading": "the brochure at https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf and notice N-244 at https://dps.psx.com.pk/download/attachment/271129-1.pdf, read in full on 2026-12-21"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "PSX's own brochure text, as amended by its later dated notice",
+   "rule": "the standard",
+   "where": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf"
+  },
+  {
+   "tier": "T2",
+   "source": "PSX notice PSX/N-244 of 2026-02-26 (SECP approval of 2026-02-20)",
+   "rule": "the later dated text governs where it differs from the brochure",
+   "where": "https://dps.psx.com.pk/download/attachment/271129-1.pdf"
+  },
+  {
+   "tier": "T3",
+   "source": "a T3 source of DIC's hierarchy (the Deobandi/Hanafi lineage's index text)",
+   "rule": "the set is labelled a T3 source and never extends DIC"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later PSX notice or brochure",
+ "values": [
+  {
+   "block": "B1",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "finance_lease",
+    "hybrid"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "< 33% of total assets from the November 2026 re-composition (June 2026 accounts); < 37% for every re-composition before it; the brochure still prints 37%, the later dated notice governs",
+    "hire purchase counts as a finance lease; preference shares issued are hybrid",
+    "re-composed semi-annually on 31 December and 30 June accounts (1.5)"
+   ],
+   "cites": [
+    "PSX-C2",
+    "PSX-C3",
+    "PSX-C4",
+    "PSX-C1",
+    "PSX-C18"
+   ],
+   "decided_by": {
+    "tier": "T2",
+    "sources": [
+     "notice PSX/N-244 item 1",
+     "brochure criterion 2"
+    ],
+    "url": "https://dps.psx.com.pk/download/attachment/271129-1.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "PSX-Q2",
+     "field": "numerator_lines",
+     "term": "the debt list ends \"etc.\": instruments it does not name",
+     "interim": "counted when the filing shows interest on them, never dropped",
+     "cites": [
+      "PSX-C4"
+     ]
+    }
+   ],
+   "revisable_if": "PSX's notice or brochure states another threshold"
+  },
+  {
+   "block": "B2",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities",
+    "money_market_funds"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "conventional mutual funds and money market instruments, interest-bearing bank deposits, bonds, PIBs, T-Bills, CoDs and the like count; non-earning cash does not appear on the list",
+    "derivatives and investments in companies declared non-compliant also count: not yet computable (PSX-Q3)"
+   ],
+   "cites": [
+    "PSX-C5",
+    "PSX-C6",
+    "PSX-C7"
+   ],
+   "decided_by": {
+    "tier": "T3",
+    "sources": [
+     "brochure criterion 3"
+    ],
+    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "PSX-Q3",
+     "field": "numerator_lines",
+     "term": "investments in companies declared Shariah non-compliant, derivatives, and conventional mutual funds other than money-market funds: no registry line carries them yet",
+     "interim": "unscreened on that axis (the template's default interim); the other lines stand",
+     "cites": [
+      "PSX-C7",
+      "PSX-C6"
+     ]
+    }
+   ],
+   "revisable_if": "PSX's notice or brochure states 30%, as the regulator advised"
+  },
+  {
+   "block": "B3",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_late_charges",
+    "rev_impermissible_activity",
+    "rev_insurance_conventional"
+   ],
+   "denominator": "revenue_plus_other_income",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.05,
+   "on_breach": "exclude",
+   "notes": [
+    "interest, a late-payment penalty in a credit sale, insurance claim reimbursement from a conventional insurer, and income from gambling, casinos, addictive drugs and alcohol count",
+    "gharar-based (derivative) income and dividend income from non-compliant businesses or companies also count: not yet computable (PSX-Q6)"
+   ],
+   "cites": [
+    "PSX-C8",
+    "PSX-C9",
+    "PSX-C10"
+   ],
+   "decided_by": {
+    "tier": "T3",
+    "sources": [
+     "brochure criterion 4"
+    ],
+    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "interest_income": "counted",
+   "open_lines": {
+    "term_id": "PSX-Q1",
+    "interim": "both readings",
+    "lines": [
+     "rev_music"
+    ]
+   },
+   "open_lines_cites": [
+    "PSX-C10"
+   ],
+   "open_terms": [
+    {
+     "term_id": "PSX-Q6",
+     "field": "numerator_lines",
+     "term": "gharar-based (derivative) income and dividend income from businesses or companies declared Shariah non-compliant: no registry line carries them yet",
+     "interim": "unscreened on that axis (the template's default interim); the other lines stand",
+     "cites": [
+      "PSX-C10"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "measure": "illiquid assets ÷ total assets",
+   "denominator": "total_assets",
+   "comparator": "≥",
+   "threshold": 0.25,
+   "on_breach": "exclude",
+   "b4b": {
+    "comparator": "≥",
+    "measure": "price against net liquid assets per share (criterion 6)",
+    "formula": "total_assets_less_non_liquid_less_liabilities"
+   },
+   "notes": [
+    "the heading prints \">25%\" and the sentence says \"at least 25%\": the sentence is carried (>=)",
+    "net liquid assets per share = (total assets - illiquid assets - long term liabilities - current liabilities) ÷ shares outstanding",
+    "at exactly 25% the sentence's >= passes where the heading's > would not: the looser reading, carried as the design's choice (design/criteria-detail.md, B4 row)"
+   ],
+   "open_terms": [
+    {
+     "term_id": "PSX-Q4",
+     "field": "measure",
+     "term": "the illiquid list ends \"etc.\": assets it does not name",
+     "interim": "the operator's supplied illiquid figure stands; a line the list does not name is not added to it",
+     "cites": [
+      "PSX-C12"
+     ]
+    }
+   ],
+   "cites": [
+    "PSX-C11",
+    "PSX-C12",
+    "PSX-C13",
+    "PSX-C14"
+   ],
+   "decided_by": {
+    "tier": "T3",
+    "sources": [
+     "brochure criteria 5 and 6"
+    ],
+    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B5",
+   "set": "psx-meezan@0.1.0",
+   "status": "not_sourced",
+   "searched": "the brochure and the notice are index texts and state no purification rule for a holder. URL tried: https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf ; URL tried: https://dps.psx.com.pk/download/attachment/271129-1.pdf"
+  },
+  {
+   "block": "B6",
+   "set": "psx-meezan@0.1.0",
+   "status": "not_sourced",
+   "searched": "the brochure and the notice state no drift, buffer or sale-timing rule for a holder. URL tried: https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf ; URL tried: https://dps.psx.com.pk/download/attachment/271129-1.pdf"
+  },
+  {
+   "block": "B7",
+   "set": "psx-meezan@0.1.0",
+   "status": "defined",
+   "test": "main_activity",
+   "sectors": [
+    "conventional banks, insurance companies and leasing companies (financial services on interest)",
+    "liquor",
+    "pork",
+    "haram meat",
+    "gambling",
+    "tobacco and explosives, excluded on ethical grounds"
+   ],
+   "cites": [
+    "PSX-C15",
+    "PSX-C16",
+    "PSX-C17"
+   ],
+   "open_terms": [
+    {
+     "term_id": "PSX-Q5",
+     "field": "sectors",
+     "term": "\"any other impermissible activities as per Shariah\": activities the text does not name",
+     "interim": "a sector the text does not name is unscreened on that axis, never passed",
+     "cites": [
+      "PSX-C17"
+     ]
+    }
+   ],
+   "decided_by": {
+    "tier": "T3",
+    "sources": [
+     "brochure criterion 1"
+    ],
+    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B8",
+   "set": "psx-meezan@0.1.0",
+   "status": "not_sourced",
+   "searched": "the brochure and the notice state no counterparty rule. URL tried: https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf ; URL tried: https://dps.psx.com.pk/download/attachment/271129-1.pdf"
+  },
+  {
+   "block": "B9",
+   "set": "psx-meezan@0.1.0",
+   "status": "not_sourced",
+   "searched": "the brochure and the notice are index texts and state no conduct rule for a holder. URL tried: https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf ; URL tried: https://dps.psx.com.pk/download/attachment/271129-1.pdf"
+  },
+  {
+   "block": "B10",
+   "set": "psx-meezan@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "None of the six is a receivables-and-cash ratio."
+   }
+  }
+ ]
+}

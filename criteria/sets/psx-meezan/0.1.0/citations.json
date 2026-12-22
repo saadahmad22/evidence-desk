@@ -1,0 +1,243 @@
+{
+ "_note": "Every quote behind psx-meezan@0.1.0's values, from the publisher's own PDFs (PSX's All Shares Islamic Index of Pakistan brochure dated 2026-06-03, and PSX notice PSX/N-244 of 2026-02-26), fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/psx-meezan/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "PSX-C1",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "The Interest Bearing Debt to Assets ratio should be less than 37%.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1 before the November 2026 re-composition: debt < 37% of assets (criterion 2) (superseded by notice N-244, PSX-C2: it is no longer the threshold)",
+   "superseded_by": "PSX-C2"
+  },
+  {
+   "id": "PSX-C2",
+   "tier": "psx",
+   "url": "https://dps.psx.com.pk/download/attachment/271129-1.pdf",
+   "quote": "The threshold of interest-bearing debt to total assets ratio under the Shariah screening methodology has been revised from 37% to 33%.",
+   "reference": "https://dps.psx.com.pk/download/attachment/271129-1.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b4c0ffa6b927ca060982b66777cd4dea13d48d32094481d32665815d2b915106",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: < 33% of total assets (notice PSX/N-244, 2026-02-26, item 1)",
+   "not_current": [
+    "37%"
+   ]
+  },
+  {
+   "id": "PSX-C3",
+   "tier": "psx",
+   "url": "https://dps.psx.com.pk/download/attachment/271129-1.pdf",
+   "quote": "These changes shall be implemented from November 2026 re-composition based on June 2026 annual / half yearly accounts",
+   "reference": "https://dps.psx.com.pk/download/attachment/271129-1.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b4c0ffa6b927ca060982b66777cd4dea13d48d32094481d32665815d2b915106",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the 33% applies from the November 2026 re-composition (N-244)"
+  },
+  {
+   "id": "PSX-C4",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Debt, in this case, is classified as any interest bearing debt including Bonds, TFCs, Commercial Paper, Conventional Bank Loans, Finance Lease, Hire Purchase, issuing preference shares etc.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the numerator (criterion 2); the list ends \"etc.\": open term PSX-Q2"
+  },
+  {
+   "id": "PSX-C5",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "The ratio of Non-Compliant Investments to Total Assets should be less than 33%.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: < 33% of total assets (criterion 3)"
+  },
+  {
+   "id": "PSX-C6",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Non-Shariah Compliant Investments include investments in conventional mutual funds, conventional money market instruments, Commercial Paper, interest bearing bank deposits, Bonds, PIBs, FIB, T-Bills, CoIs, CoDs, TFCs, DSCs, NSS, derivatives etc.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: the numerator (criterion 3); the list ends \"etc.\""
+  },
+  {
+   "id": "PSX-C7",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Non-Compliant investments also include investments in companies which are declared Shariah non-Compliant due to non-compliance to any of the mentioned criteria for Shariah Compliance.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: investments in non-compliant companies count: open term PSX-Q3 (no registry line yet)"
+  },
+  {
+   "id": "PSX-C8",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "The ratio of Non-Compliant Income to Total Revenue should be less than 5%.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: < 5% (criterion 4)"
+  },
+  {
+   "id": "PSX-C9",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Total Revenue includes Gross Revenue plus any other income earned by the company.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the denominator is gross revenue plus other income (criterion 4)"
+  },
+  {
+   "id": "PSX-C10",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Non-Compliant Income includes income from gambling, income from interest based transactions, income from Gharar based transactions i.e. derivatives, insurance claim reimbursement from a conventional insurance company, any penalty charged on late payment in credit sale, income from casinos, addictive drugs, alcohol, dividend income from above mentioned businesses or companies which have been declared Shariah Non-Compliant",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the income counted (criterion 4), including gharar (derivative) income and dividend income from non-compliant businesses or companies: open term PSX-Q6; the list ends \"etc.\": open term PSX-Q1"
+  },
+  {
+   "id": "PSX-C11",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "The ratio of Illiquid Assets to Total Assets should be at least 25%.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: illiquid assets >= 25% of total assets (criterion 5); the heading prints \">25%\", the sentence says \"at least 25%\""
+  },
+  {
+   "id": "PSX-C12",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Illiquid Assets include inventory of raw materials, work-in-process, all fixed assets such as property, plant & equipment, stores and spares, stock in trade etc.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: what counts as illiquid (criterion 5); the list ends \"etc.\": open term PSX-Q4"
+  },
+  {
+   "id": "PSX-C13",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Market Price per share should be at least equal to or greater than net liquid assets per share.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4b: price >= net liquid assets per share (criterion 6)"
+  },
+  {
+   "id": "PSX-C14",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Total Assets - Illiquid Assets - Long Term Liabilities- Current Liablities",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4b: net liquid assets = total assets - illiquid assets - long term liabilities - current liabilities, over shares outstanding (criterion 6)"
+  },
+  {
+   "id": "PSX-C15",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Further, companies carrying out Tobacco and Explosive business will be excluded on ethical grounds.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: tobacco and explosives, excluded on ethical grounds (criterion 1)"
+  },
+  {
+   "id": "PSX-C16",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "it is not permissible to acquire the shares of the companies providing financial services on interest like conventional banks, insurance companies, leasing companies",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: conventional banks, insurance companies and leasing companies (criterion 1)"
+  },
+  {
+   "id": "PSX-C17",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "Companies making or selling liquor, pork, haram meat, or involved in gambling, or any other impermissible activities as per Shariah.",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: liquor, pork, haram meat, gambling and other impermissible activities (criterion 1): the closing clause is open term PSX-Q5"
+  },
+  {
+   "id": "PSX-C18",
+   "tier": "psx",
+   "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "quote": "The Index will be re-composed on semi-annual basis",
+   "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a56bc6cad19f68dcc260edd61dc9452ac15ee974a83d59863d3239f1f5e8efb",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: semi-annual re-composition, 15 May on December accounts and 15 November on June accounts (1.5)"
+  }
+ ]
+}

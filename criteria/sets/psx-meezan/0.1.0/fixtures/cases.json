@@ -1,0 +1,406 @@
+{
+ "about": "psx-meezan@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "psx-meezan@0.1.0",
+ "companies": {
+  "EX-PSX1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): clears every PSX-Meezan test with room (debt 12.5%, non-compliant investments 6.3% of total assets, illiquid assets 62.5%)",
+   "main_activity": "other"
+  },
+  "EX-PSX2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 280,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest-bearing debt 280 on total assets 800 is 35%: B1's < 33% fails (it would pass the old < 37%)",
+   "main_activity": "other"
+  },
+  "EX-PSX3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 700,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 100,
+    "government_securities": 100,
+    "commercial_paper": 40,
+    "cash_non_earning": 60,
+    "receivables": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 200
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): the design's EX-CO1 balance sheet: deposits 100 and T-bills and commercial paper 140 are 240 of total assets 700, 34.3%: B2's < 33% fails",
+   "main_activity": "other"
+  },
+  "EX-PSX4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 6,
+    "rev_late_charges": 1,
+    "rev_music": 15
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 6
+   },
+   "about": "invented (every figure invented): the design's EX-CO2 income: interest 6, a late-payment penalty 1 and music licensing 15 on revenue 500 plus other income 6: 1.4% or 4.3% on the two readings of the open music line, both under 5%",
+   "main_activity": "other"
+  },
+  "EX-PSX5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 150,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 100
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): illiquid assets 150 of total assets 800 are 18.8%: B4's >= 25% floor fails",
+   "main_activity": "other"
+  },
+  "EX-PSX6": {
+   "about": "invented (every figure invented): no figure in the run at all: every PSX-Meezan test is N/A",
+   "main_activity": "other"
+  },
+  "EX-PSX7": {
+   "shares": 100,
+   "price": 3.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 300,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 100
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): price 3.00 against net liquid assets per share (800 - 300 - 100) / 100 = 4.00: B4b's price >= net liquid assets fails",
+   "main_activity": "other"
+  },
+  "EX-PSX8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 20,
+    "rev_impermissible_activity": 10
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): interest 20 and impermissible-activity income 10 on revenue 500 is 6%: B3's < 5% fails",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-psx1-alone",
+   "company": "EX-PSX1",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "psx-meezan": "PASS"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx2-alone",
+   "company": "EX-PSX2",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx3-alone",
+   "company": "EX-PSX3",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx4-alone",
+   "company": "EX-PSX4",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "psx-meezan": "PASS"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx5-alone",
+   "company": "EX-PSX5",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B4/floor": "FAIL",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx6-alone",
+   "company": "EX-PSX6",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "psx-meezan": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-psx7-alone",
+   "company": "EX-PSX7",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-psx8-alone",
+   "company": "EX-PSX8",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx3-all-dic-psx",
+   "company": "EX-PSX3",
+   "sets": [
+    "dic-screen",
+    "psx-meezan"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan",
+   "leads": {
+    "dic-screen": "PASS",
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx2-all-dic-psx",
+   "company": "EX-PSX2",
+   "sets": [
+    "dic-screen",
+    "psx-meezan"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL",
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "psx-meezan": {
+     "B1/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  }
+ ]
+}

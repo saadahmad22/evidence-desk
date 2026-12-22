@@ -32,7 +32,7 @@ class Refused(Exception):
 
 
 def pct(x):
-    s = f'{x * 100:.2f}'.rstrip('0').rstrip('.')
+    s = f'{x * 100:.3f}'.rstrip('0').rstrip('.')
     return f'{s}%'
 
 
@@ -222,12 +222,13 @@ def render(pkg):
             continue
         thr = f'{v["comparator"]} {pct(v["threshold"])}' if v.get('threshold') is not None else 'N/A·NOT SOURCED'
         if blk == 'B4':
-            cell = f'{v["measure"]}; liquid: {", ".join(v["liquid_lines"])}'
+            cell = v["measure"] + (f'; liquid: {", ".join(v["liquid_lines"])}' if v.get('liquid_lines') else '')
             L.append(f'| B4 | {TESTS[blk]} | {thr} | {cell} | {v["denominator"]} | {v["on_breach"]} |')
             bb = v.get('b4b')
             if bb:
                 f = bb['formula']
-                L.append(f'| B4b | {bb["measure"]} | {bb["comparator"]} | net liquid assets per share; formula open ({f["term_id"]}) | per share | {v["on_breach"]} |')
+                fc = f'formula open ({f["term_id"]})' if isinstance(f, dict) else f'formula: {f}'
+                L.append(f'| B4b | {bb["measure"]} | {bb["comparator"]} | net liquid assets per share; {fc} | per share | {v["on_breach"]} |')
         else:
             L.append(f'| {blk} | {TESTS[blk]} | {thr} | {lines_cell(v)} | {denom(v)} | {v["on_breach"]} |')
         src = f'- {blk} sources: {sources(v)}'
@@ -341,7 +342,7 @@ def render(pkg):
         if ol:
             terms.append((ol['term_id'], f'{blk} open lines: {", ".join(ol["lines"])}', ol['interim'], cites(v, 'open_lines_cites')))
         f = (v.get('b4b') or {}).get('formula')
-        if f:
+        if isinstance(f, dict):
             terms.append((f['term_id'], f'{blk}b the formula for net liquid assets per share', f['interim'], cites(f)))
         for t in v.get('open_terms') or []:
             terms.append((t['term_id'], f'{blk} {t["term"]}', t['interim'], cites(t)))
