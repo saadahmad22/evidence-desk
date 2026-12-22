@@ -1,0 +1,492 @@
+{
+ "set": "iifa-oic@0.1.0",
+ "header": {
+  "standard": "the International Islamic Fiqh Academy (OIC, Jeddah): its Council's resolutions on shares, Nos. 63 (1992), 130 (2003) and 226 (2018), read with Nos. 77 and 87, which postponed the question, and its rulings on bonds, deposits, insurance, options, indices and hedging",
+  "source": "https://iifa-aifi.org/en/32438.html",
+  "published": "resolutions of sessions 1985-2025 (edition: derived)",
+  "verified": "2026-12-21 (every quote from the saved English texts of the resolutions as served that day; sha256 of each text in citations.json)",
+  "reading": "the Academy's English resolutions https://iifa-aifi.org/en/32438.html, https://iifa-aifi.org/en/32864.html, https://iifa-aifi.org/en/6228.html, read on 2026-12-21",
+  "label": "an international fiqh academy's rulings; no tolerance; will pass few companies"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the International Islamic Fiqh Academy's resolutions on shares (63, 87, 130, 226) and its rulings on bonds, deposits, insurance, options, indices and hedging (9, 10, 60, 86, 222, 224, 238)",
+   "rule": "the standard",
+   "where": "https://iifa-aifi.org/en/32438.html",
+   "hierarchy_cites": [
+    "IIFA-C1",
+    "IIFA-C2",
+    "IIFA-C3",
+    "IIFA-C6",
+    "IIFA-C25",
+    "IIFA-C8",
+    "IIFA-C9",
+    "IIFA-C11",
+    "IIFA-C14",
+    "IIFA-C15",
+    "IIFA-C16",
+    "IIFA-C22",
+    "IIFA-C24",
+    "IIFA-C28",
+    "IIFA-C29"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no market regulator or index applies a resolution in the saved text"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later session's resolution on companies that borrow or deposit at interest, or on shares",
+ "values": [
+  {
+   "block": "B1",
+   "set": "iifa-oic@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "related_party_debt_interest_bearing",
+    "supply_chain_finance_conventional"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "IIFA-Q2",
+    "interim": "both readings: finance_lease, operating_lease, lease_unspecified and accrued_interest_payable counted and not counted, decided only where both agree (the Academy's leasing rulings were not read)",
+    "lines": [
+     "finance_lease",
+     "operating_lease",
+     "lease_unspecified",
+     "accrued_interest_payable"
+    ]
+   },
+   "open_lines_cites": [
+    "IIFA-C7"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0,
+   "on_breach": "exclude",
+   "notes": [
+    "none permitted: the base rule prohibits a company that sometimes deals in riba though its main activities are lawful (63 First); No. 87 calls the question open: revisable_if the Academy rules on companies that borrow or deposit at interest",
+    "lines: interest-bearing loans (10 First); bonds of any name, zero-coupon and prize bonds included (60); loan bonds, preference and jouissance shares issued (130 Third); islamic financing and sukuk issued out",
+    "the engine has no `denominator: none`: total assets is the base and the threshold is 0, so the ratio is 0 only where the numerator is 0; a base the run lacks reads N/A, never PASS",
+    "statements: IIFA-Q6"
+   ],
+   "cites": [
+    "IIFA-C1",
+    "IIFA-C4",
+    "IIFA-C5",
+    "IIFA-C8",
+    "IIFA-C9",
+    "IIFA-C10",
+    "IIFA-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "63 First 1(c); 130 Third; 10 First; 60"
+    ],
+    "url": "https://iifa-aifi.org/en/32438.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "revisable_if": "the Academy rules on companies that borrow or deposit at interest (No. 87 postponed the question; cites IIFA-C5)",
+   "open_terms": [
+    {
+     "term_id": "IIFA-Q6",
+     "field": "data_basis",
+     "term": "the data basis: which statements, as of when",
+     "interim": "the latest annual and the latest interim filing, each tested, consolidated, decided only where both agree; under a zero threshold a line in either is a fail on that reading",
+     "cites": [
+      "IIFA-C1"
+     ]
+    },
+    {
+     "term_id": "IIFA-Q2",
+     "field": "open_lines",
+     "term": "B1's lines the resolutions do not name: lessee leases, convertibles, hybrids, accrued interest",
+     "interim": "count `loans`, `bonds`, `convertibles` and `hybrid`; `preference_shares_issued` is not a registry line (a proposed line), so issued preference shares are unscreened, never counted as zero; `islamic_financing` and `sukuk_issued` out; `finance_lease`, `operating_lease`, `lease_unspecified` and `accrued_interest_payable` computed in and out, decided only where both agree",
+     "cites": [
+      "IIFA-C7"
+     ]
+    }
+   ],
+   "threshold_decided_by": {
+    "tier": "T1",
+    "source": "63 First: the Academy states no debt, deposit or income tolerance; prohibition is the rule (the quote and the open question of 87)",
+    "label": "VERIFIED (publisher's document, 2026-12-21)",
+    "ruling": "zero-tolerance"
+   }
+  },
+  {
+   "block": "B2",
+   "set": "iifa-oic@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "debt_securities",
+    "government_securities",
+    "commercial_paper",
+    "loans_and_notes_receivable",
+    "captive_finance_loans"
+   ],
+   "excluded_lines": [
+    "cash_non_earning",
+    "deposits_islamic",
+    "cash_islamic_account",
+    "sukuk_held",
+    "equity_securities",
+    "equity_method"
+   ],
+   "default_line_exclusions": {
+    "cash_non_earning": "deposits placed in banks"
+   },
+   "open_lines": {
+    "term_id": "IIFA-Q3",
+    "interim": "both readings: money_market_funds counted and not counted, decided only where both agree (no resolution names them); a silent filing's cash is presumed interest-earning (T4)",
+    "lines": [
+     "money_market_funds"
+    ]
+   },
+   "open_lines_cites": [
+    "IIFA-C9"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0,
+   "on_breach": "exclude",
+   "notes": [
+    "none permitted: interest-paying deposits (86 Second), interest-bearing bonds and certificates held, public or private (60 First), loans receivable at interest",
+    "non-interest current accounts out (86 First: loans; 222: only a material advantage tied to the balance's amount or duration is prohibited, IIFA-Q8); Islamic investment deposits out (86 Second); equity stakes are not riba",
+    "revisable_if as B1",
+    "base: total assets, threshold 0 (see B1)"
+   ],
+   "cites": [
+    "IIFA-C11",
+    "IIFA-C12",
+    "IIFA-C13",
+    "IIFA-C9",
+    "IIFA-C10",
+    "IIFA-C14"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "86 First, Second; 60 First; 222 Third"
+    ],
+    "url": "https://iifa-aifi.org/en/32438.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "revisable_if": "as B1",
+   "open_terms": [
+    {
+     "term_id": "IIFA-Q6",
+     "field": "data_basis",
+     "term": "the data basis: which statements, as of when",
+     "interim": "the latest annual and the latest interim filing, each tested, consolidated, decided only where both agree; under a zero threshold a line in either is a fail on that reading",
+     "cites": [
+      "IIFA-C1"
+     ]
+    },
+    {
+     "term_id": "IIFA-Q3",
+     "field": "open_lines",
+     "term": "B2 on a silent filing: whether cash and equivalents earn interest",
+     "interim": "presumed interest-earning (T4); B3's interest-income line usually settles it: a reported interest income above zero fails B3 either way",
+     "cites": [
+      "IIFA-C11"
+     ]
+    },
+    {
+     "term_id": "IIFA-Q8",
+     "field": "open_lines",
+     "term": "B2's current accounts: a filing rarely says whether its accounts carry a material advantage tied to the balance",
+     "interim": "an account the filing calls non-interest-bearing is out unless the filing shows a benefit tied to its balance (earnings credits, fee offsets, balance-linked rates), which counts it in; an account the filing does not describe falls to IIFA-Q3",
+     "cites": [
+      "IIFA-C14"
+     ]
+    }
+   ],
+   "threshold_decided_by": {
+    "tier": "T1",
+    "source": "63 First: the Academy states no debt, deposit or income tolerance; prohibition is the rule (the quote and the open question of 87)",
+    "label": "VERIFIED (publisher's document, 2026-12-21)",
+    "ruling": "zero-tolerance"
+   }
+  },
+  {
+   "block": "B3",
+   "set": "iifa-oic@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_late_charges",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_gambling",
+    "rev_pork",
+    "rev_adult_entertainment",
+    "rev_insurance_conventional",
+    "rev_cannabis_recreational",
+    "fx_forward_income",
+    "gain_noncompliant_derivatives"
+   ],
+   "open_lines": {
+    "term_id": "IIFA-Q4",
+    "interim": "both readings: rev_tobacco, rev_music, rev_cinema_film, rev_weapons and rev_defence_non_weapon counted and not counted, decided only where both agree",
+    "lines": [
+     "rev_tobacco",
+     "rev_music",
+     "rev_cinema_film",
+     "rev_weapons",
+     "rev_defence_non_weapon"
+    ]
+   },
+   "open_lines_cites": [
+    "IIFA-C6"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "≤",
+   "threshold": 0,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "none permitted: interest income and late-payment increments (10 First), revenue from the B7 activities, and gains on options, futures and index contracts (63 Second-Third, 224); no majority test",
+    "total income read two ways, decided only where both agree; threshold 0, so only a zero numerator passes",
+    "revisable_if as B1"
+   ],
+   "cites": [
+    "IIFA-C8",
+    "IIFA-C15",
+    "IIFA-C16",
+    "IIFA-C22",
+    "IIFA-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "10 First; 63 Second, Third; 224 First; 130 Second"
+    ],
+    "url": "https://iifa-aifi.org/en/32438.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "revisable_if": "as B1",
+   "open_terms": [
+    {
+     "term_id": "IIFA-Q1",
+     "field": "numerator",
+     "term": "the reach of 63 First: which of a company's dealings in prohibited things such as riba count",
+     "interim": "counted: the company's own financing, deposits, investments and revenue, consolidated, as B1-B3's lines. Derivative positions the filing shows are counted through `gain_noncompliant_derivatives` where split. Never its purchases as a customer (cover bought, bank fees paid). Equity stakes in other companies are not riba (out of B2)",
+     "cites": [
+      "IIFA-C1"
+     ]
+    }
+   ],
+   "threshold_decided_by": {
+    "tier": "T1",
+    "source": "63 First: the Academy states no debt, deposit or income tolerance; prohibition is the rule (the quote and the open question of 87)",
+    "label": "VERIFIED (publisher's document, 2026-12-21)",
+    "ruling": "zero-tolerance"
+   }
+  },
+  {
+   "block": "B4",
+   "set": "iifa-oic@0.1.0",
+   "status": "open",
+   "term_id": "IIFA-Q5",
+   "denominator": "total_assets",
+   "on_breach": "BORDERLINE where the filing cannot settle (a)-(c); no threshold is stated, so the engine runs no B4 floor (IIFA-Q5)",
+   "measure": "no floor for an operating company (dependency, 226 Second 3); fails where the assets are only debts, or only cash before 10% of the capital has turned into fixed assets (226 Second 1-2); more than 50% items and benefits for securities with no trading activity (226 Third)",
+   "term": "B4's terms: assets only debts or only money; 10% of which capital; fixed assets; how the activity, work and the entity in charge are shown",
+   "interim": "(a) an operating business exists (revenue from operations in the latest period, and the cover does not mark a shell company): PASS (dependency); (b) no revenue yet, but property, plant and equipment at least 10% of paid-in capital: PASS; (c) otherwise PASS only where non-cash, non-debt assets exceed 50% of total assets, FAIL where the assets are cash and debts only; where the filing cannot settle (a)-(c): BORDERLINE. The engine reads no revenue-from-operations or shell flag, so B4 is unscreened on that axis in every verdict: never a PASS",
+   "cites": [
+    "IIFA-C25",
+    "IIFA-C26",
+    "IIFA-C27"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "226 Second 1-3; 226 Third"
+    ],
+    "url": "https://iifa-aifi.org/en/6228.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B5",
+   "set": "iifa-oic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The resolutions state no purification rule; a passing company's B3 is zero."
+   }
+  },
+  {
+   "block": "B6",
+   "set": "iifa-oic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The resolutions state no drift buffer or sale timing."
+   }
+  },
+  {
+   "block": "B7",
+   "set": "iifa-oic@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "interest-based banking where riba is the main purpose (63 First 1(b); 130 Second: usury-based banks)",
+    "narcotics, pornography and pigs, in all or some of their transactions (130 Second); alcohol and gambling as forbidden products by caution (IIFA-Q4)",
+    "conventional insurance (9 First)",
+    "the list is open (\"forbidden products\", \"prohibited things such as\") per IIFA-Q4"
+   ],
+   "notes": [
+    "test: the company's main purpose for banking (primary_purpose); an `any_tie` reading for narcotics, pornography and pigs (130 Second, 'entirely or partially'); riba dealings short of main purpose are B1-B3's, under their revisable_if",
+    "the engine reads no B7 entries here: B7 is unscreened on that axis, never a PASS",
+    "revenue below the core-business line counts in B3"
+   ],
+   "cites": [
+    "IIFA-C2",
+    "IIFA-C6",
+    "IIFA-C24"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "63 First 1(b); 130 Second; 9 First"
+    ],
+    "url": "https://iifa-aifi.org/en/32438.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "IIFA-Q4",
+     "field": "sectors",
+     "term": "B7's open list: forbidden products, prohibited things such as, and the like",
+     "interim": "per core section 5: `act_alcohol` and `act_gambling` counted by caution; tobacco, music, cinema and weapons ids computed in and out, decided only where both agree; B7 is read by hand, so unscreened on that axis",
+     "cites": [
+      "IIFA-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "iifa-oic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The resolutions state no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "iifa-oic@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no margin purchase of a share on an interest-based loan against a pledge of the share; no short sale on a broker's promise to lend the share (63 First 7)",
+     "cites": [
+      "IIFA-C19",
+      "IIFA-C20"
+     ]
+    },
+    {
+     "rule": "no options (63 Second); no futures by the third mode (deferred delivery and deferred price, unless it meets salam) or the fourth (63 Third); no index contracts, pure gambling (63 Third; 224); no binding mutual commitments to a currency exchange as a hedge (238)",
+     "cites": [
+      "IIFA-C15",
+      "IIFA-C17",
+      "IIFA-C18",
+      "IIFA-C16",
+      "IIFA-C22",
+      "IIFA-C23"
+     ]
+    },
+    {
+     "rule": "common shares only: no premium shares with financial privileges; privileges on procedural or administrative matters pass (63 First 6, IIFA-Q7)",
+     "cites": [
+      "IIFA-C21"
+     ]
+    },
+    {
+     "rule": "the investor's own interest-paying deposits prohibited (86 Second); share lending, lender side, and fractional shares: N/A·NOT SOURCED",
+     "cites": [
+      "IIFA-C11"
+     ]
+    }
+   ],
+   "cites": [
+    "IIFA-C19",
+    "IIFA-C20",
+    "IIFA-C15",
+    "IIFA-C17",
+    "IIFA-C18",
+    "IIFA-C16",
+    "IIFA-C21",
+    "IIFA-C22",
+    "IIFA-C23",
+    "IIFA-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "63 First 6-7, Second, Third; 224; 238; 86 Second"
+    ],
+    "url": "https://iifa-aifi.org/en/32438.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "IIFA-Q7",
+     "field": "rules",
+     "term": "B9's share class for the investor: the resolutions bar issuing premium shares with financial privileges and preference shares, not buying them",
+     "interim": "common shares only; a class whose privileges are procedural or administrative only (voting, for instance) passes",
+     "cites": [
+      "IIFA-C21"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B10",
+   "set": "iifa-oic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The resolutions state no cash-and-receivables ceiling."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "iifa-oic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The Academy publishes no list of compliant companies and certifies none."
+   }
+  }
+ ]
+}

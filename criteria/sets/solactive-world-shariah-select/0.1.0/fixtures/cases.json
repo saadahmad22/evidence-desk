@@ -1,0 +1,458 @@
+{
+ "about": "solactive-world-shariah-select@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "solactive-world-shariah-select@0.1.0",
+ "companies": {
+  "EX-SW1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 15% and cash 10% of the 36-month average market value of equity; interest income 0.4% of revenue: clears every ratio"
+  },
+  "EX-SW2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 35% of the 36-month average market value of equity: B1 fails its 30% line"
+  },
+  "EX-SW3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt exactly 30.0%: the text fails at >= 30%, so B1 fails (a set with <= 30% would pass)"
+  },
+  "EX-SW4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 320,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash 32% of the average market value of equity: B2 fails"
+  },
+  "EX-SW5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0% or 7.3% with other income 100: B3 fails on both readings of Total Revenues"
+  },
+  "EX-SW6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: SOLWESS-Q4 splits, BORDERLINE"
+  },
+  "EX-SW7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 25% without the operating lease and 35% with it: SOLWESS-Q1 splits, BORDERLINE"
+  },
+  "EX-SW8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "government_securities": 250,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash 10% in the caption but 35% with government securities outside it: SOLWESS-Q3 splits, BORDERLINE"
+  },
+  "EX-SW9": {
+   "about": "invented (every figure invented): no figure in the run at all: every Solactive test is N/A"
+  },
+  "EX-SW10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 30,
+    "rev_defence_non_weapon": 40
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 3% and non-weapon defence revenue 4% of revenue: B3 reads 3.0% without the defence line and 7.0% with it (SOLWESS-Q6 splits), BORDERLINE, never PASS"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-sw1-alone",
+   "company": "EX-SW1",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "solactive-world-shariah-select": "BORDERLINE"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw2-alone",
+   "company": "EX-SW2",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw3-alone",
+   "company": "EX-SW3",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw4-alone",
+   "company": "EX-SW4",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw5-alone",
+   "company": "EX-SW5",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-sw6-alone",
+   "company": "EX-SW6",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "solactive-world-shariah-select": "BORDERLINE"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-sw7-alone",
+   "company": "EX-SW7",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "solactive-world-shariah-select": "BORDERLINE"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw8-alone",
+   "company": "EX-SW8",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "solactive-world-shariah-select": "BORDERLINE"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw9-alone",
+   "company": "EX-SW9",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "solactive-world-shariah-select": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-sw3-all-aaoifi-solwess",
+   "company": "EX-SW3",
+   "sets": [
+    "aaoifi-ss21",
+    "solactive-world-shariah-select"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·solactive-world-shariah-select",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "solactive-world-shariah-select": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw2-all-aaoifi-solwess",
+   "company": "EX-SW2",
+   "sets": [
+    "aaoifi-ss21",
+    "solactive-world-shariah-select"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "solactive-world-shariah-select": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sw10-alone",
+   "company": "EX-SW10",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "solactive-world-shariah-select": "BORDERLINE"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

@@ -122,3 +122,13 @@ own text as served on 2026-12-21 (it prints no edition date), and the single 5% 
 after 2025-12-31. The design's two open terms, the data basis (SCMY-Q1) and the public-perception test (SCMY-Q2), stand; four more are
 open here because the registry cannot yet carry what the page says (SCMY-Q3 share of profit, SCMY-Q4 cash equivalents, SCMY-Q5
 Islamic accounts and financing, SCMY-Q6 the SAC's own determinations).
+
+## Fixtures held by the open debt term (2026-12-22)
+
+The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is SCMY-Q5: the page names no debt instrument and SCMY-Q5 keeps the Islamic-financing and Islamic-account split open; its interims are not ones the engine applies. The fixtures were restated to the stricter verdict (PR 1274); nothing moved toward PASS.
+
+- `ex-scm1-alone`: PASS to BORDERLINE; the open term in the numerator is SCMY-Q5.
+- `ex-scm7-alone`: PASS to BORDERLINE; the open term in the numerator is SCMY-Q5.
+- `ex-scm1-all-dic-scmy`: PASS to SPLIT·sc-malaysia-sac; the open term in the numerator is SCMY-Q5.
+
+SCMY-Q5 sits on both numerators (B1 debt, B2 cash), so B1 and B2 read BORDERLINE where they read PASS before, in ex-scm2 to ex-scm5 and their combined cases too; those verdicts rest on a FAIL and do not move.

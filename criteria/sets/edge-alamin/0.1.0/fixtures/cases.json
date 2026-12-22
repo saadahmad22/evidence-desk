@@ -1,0 +1,479 @@
+{
+ "about": "edge-alamin@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "edge-alamin@0.1.0",
+ "companies": {
+  "EX-ED1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 80,
+    "deposits_interest_bearing": 60,
+    "receivables": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 10%, cash and deposits 14%, receivables 20% of the 36-month average market value, interest income 0.4% of revenue: inside every line",
+   "main_activity": "other"
+  },
+  "EX-ED2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 280,
+    "cash_non_earning": 80,
+    "receivables": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 28% of the 36-month average market value: over 25%, where S&P-style 30% passes: B1 fails",
+   "main_activity": "other"
+  },
+  "EX-ED3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 180,
+    "deposits_interest_bearing": 150,
+    "receivables": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash and deposits 33% of the average market value: B2 fails the 30% line",
+   "main_activity": "other"
+  },
+  "EX-ED4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 80,
+    "receivables": 520,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): receivables 52% of the average market value: B10 fails the 49% line",
+   "main_activity": "other"
+  },
+  "EX-ED5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 80,
+    "receivables": 200,
+    "rev_interest": 70
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 70 on revenue 1000 is 7.0% or 6.4% with other income 100: B3 fails on both readings",
+   "main_activity": "other"
+  },
+  "EX-ED6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 80,
+    "receivables": 200,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but 4.7% on revenue plus other income 1100: EDGE-Q5 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-ED7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 200,
+    "operating_lease": 100,
+    "cash_non_earning": 80,
+    "receivables": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 20% without the operating lease and 30% with it: EDGE-Q1 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-ED8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 0,
+    "cash_non_earning": 0,
+    "receivables": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a company with no prohibited financing, cash, receivables or income shown",
+   "main_activity": "other"
+  },
+  "EX-ED9": {
+   "about": "invented (every figure invented): no figure in the run at all: every EDGE Al-Amin test is N/A"
+  },
+  "EX-ED10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 280,
+    "cash_non_earning": 80,
+    "receivables": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 28% of the 36-month average market value (B1 fails the 25% line) but 14% of a spot market value of 2000: this set reads the average only, where aaoifi-ss21 reads the spot value: a SPLIT",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ed1-alone",
+   "company": "EX-ED1",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "edge-alamin": "BORDERLINE"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed2-alone",
+   "company": "EX-ED2",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed3-alone",
+   "company": "EX-ED3",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed4-alone",
+   "company": "EX-ED4",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ed5-alone",
+   "company": "EX-ED5",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed6-alone",
+   "company": "EX-ED6",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "edge-alamin": "BORDERLINE"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed7-alone",
+   "company": "EX-ED7",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "edge-alamin": "BORDERLINE"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed8-alone",
+   "company": "EX-ED8",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "edge-alamin": "BORDERLINE"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed9-alone",
+   "company": "EX-ED9",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "edge-alamin": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B10/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-ed10-alone",
+   "company": "EX-ED10",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed10-all-aaoifi-edge",
+   "company": "EX-ED10",
+   "sets": [
+    "aaoifi-ss21",
+    "edge-alamin"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·edge-alamin",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "edge-alamin": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ed2-all-aaoifi-edge",
+   "company": "EX-ED2",
+   "sets": [
+    "aaoifi-ss21",
+    "edge-alamin"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·edge-alamin",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "edge-alamin": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "edge-alamin": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

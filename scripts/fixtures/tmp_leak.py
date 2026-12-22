@@ -186,6 +186,8 @@ def selftest():
             rc, l = go(name)
             expect(rc == EXPECT_RC.get(name, 0) and not l, f'{name} through the real helper: rc={rc}, left {l}')
         for why, old, new, fixture in HELPER_MUTANTS:
+            if fixture == 'readonly.py' and os.geteuid() == 0:   # root deletes a mode-000 folder anyway: the mutant cannot show
+                print(f'  - SKIP mutant "{why}": running as root, which ignores folder modes'); continue
             if old not in real: expect(False, f'mutant "{why}" is stale: {old!r} is no longer in _tmp.py'); continue
             rc, l = go(fixture, real.replace(old, new, 1))
             expect(rc != EXPECT_RC.get(fixture, 0) or l, f'mutant "{why}" was not caught by {fixture}')

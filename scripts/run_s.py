@@ -2,6 +2,7 @@
 """scripts/run_s.py: the S job, `quick`'s numbers step (DESIGN.md §1.6, design/profiles.md §3). It calls no model at any step.
 
   run_s.py --fork DIR --date YYYY-MM-DD [--screen-dir DIR | --live] [--set dic-screen] [--offline] [--engine ID]
+             [--findings DIR] [--tokens FILE] [--baseline FILE]
   run_s.py --selftest [--mutant NAME]
 
 Steps (design/profiles.md §3): 1 read the tickers from DIR/INPUTS/portfolio.md · 2 the SEC screen (`--live` runs
@@ -13,8 +14,8 @@ pushes: the S workflow (row 13l) does, with the scope guard's `S` row after it.
 
 Fail closed: an unreadable portfolio, no ticker, a missing run log or a report that already exists is an error (exit 1) and
 nothing is written; a run never overwrites a report. `--engine` is the reading pass's engine (none at launch of this part);
-with none the report says `reading: not run (no engine)`. The reading pass and the refresh suggestion are the second half of
-row 5 and are not here.
+with none the report says `reading: not run (no engine)` and ends with the refresh suggestion (scripts/refresh_suggestion.py,
+written by code; the reading pass itself is scripts/run_quick_read.py and never runs inside this job).
 """
 import datetime as dt
 import json
@@ -75,7 +76,7 @@ def sets_max():
         raise RunError('profiles/quick.json: sets.max unreadable; the number of sets cannot be checked, so the run stops')
 
 
-from setup_check import FALLBACK  # noqa: E402  one definition of the none-chosen mark, shared with setup_check
+from setup_check import FALLBACK, read_sets_value  # noqa: E402  one definition of the none-chosen mark, shared with setup_check
 
 
 def read_sets(fork):
@@ -85,15 +86,10 @@ def read_sets(fork):
         text = (Path(fork) / 'INPUTS/standard.md').read_text(encoding='utf-8')
     except OSError:
         return None
-    val = None
-    for ln in text.splitlines():
-        m = re.match(r'^\s*[`*]*SETS:[`*]*\s*(.*)$', ln)
-        if m:
-            val = m.group(1).strip().strip('`').strip()
-            if '<' in val:
-                raise RunError(f'INPUTS/standard.md SETS: {val!r} is still a placeholder (onboarding unfinished); the run stops')
-            break
-    if val is None:
+    state, val = read_sets_value(text)                         # THE shared reader (setup_check.py): the first SETS: line decides
+    if state == 'placeholder':
+        raise RunError(f'INPUTS/standard.md SETS: {val!r} is still a placeholder (onboarding unfinished); the run stops')
+    if state == 'missing':
         return None
     notes = re.findall(r'\(([^)]*)\)', val)
     fallback = any(FALLBACK in n for n in notes)
@@ -203,7 +199,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
     return '\n'.join(L).rstrip() + '\n'
 
 
-def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engine=None):
+def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engine=None, findings=None, fork_tokens=None, baseline=None):
     fork = Path(fork)
     if not re.match(r'^\d{4}-\d{2}-\d{2}$', date or ''):
         raise RunError('--date must be YYYY-MM-DD (never inferred)')
@@ -211,6 +207,8 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
     if MUTANT == 'ignore_sets':
         sets = None
     if sets == 'fallback':                       # the fork says none was chosen: DIC applies, and the report says so
+        if set_id is not None and MUTANT != 'set_beside_mark':
+            raise RunError(f'--set {set_id} is refused beside the no-set mark: the fork says none was chosen, so DIC applies')
         sets = None
     chosen = sets is not None
     if chosen:
@@ -250,6 +248,13 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
             verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
                   chosen=chosen, live=not screen_dir, verify=verify)
+    if not engine:                               # no reading pass ran: the refresh suggestion ends this report (§1.6), written by code
+        import refresh_suggestion as rs, run_quick_read as rq
+        track = f'{set_id}@{SET_VERSION[set_id]}'
+        info = rq.names_info(rq.s_rows(body), findings, track)
+        ft = fork_tokens or (fork / 'tokens.json')
+        bl = baseline or (ROOT / 'tokens.json')
+        body = body.rstrip('\n') + '\n\n' + rs.render(track, rs.select(info), rs.token_source(ft, bl))
     c = audit_count.count(body)
     body += '\n' + audit_count.audit_line(c) + '\n'
     if audit_count.rederive(body) and any(x[4] for x in audit_count.rederive(body)):
@@ -280,7 +285,7 @@ def main(argv):
         return argv[argv.index(n) + 1] if n in argv else default
     try:
         rep, row = run(opt('--fork'), opt('--date'), opt('--screen-dir'), '--live' in argv, opt('--set'),
-                       '--offline' not in argv, opt('--engine'))
+                       '--offline' not in argv, opt('--engine'), opt('--findings'), opt('--tokens'), opt('--baseline'))
     except (RunError, s2e.InputError, OSError, TypeError) as e:
         print(f'error: {e}')
         return 1
@@ -377,6 +382,10 @@ def selftest():
     refuse('over max', lambda: run(std_fork('SETS: dic-screen@0.1.0, dic-screen@0.1.0\n'), '2026-12-03', screen_dir=fx / 'screens', verify=False))
     refuse('unreadable SETS', lambda: run(std_fork('SETS: dic-screen\n'), '2026-12-03', screen_dir=fx / 'screens', verify=False))
     refuse('wrong version', lambda: run(std_fork('SETS: dic-screen@9.9.9\n'), '2026-12-03', screen_dir=fx / 'screens', verify=False))
+    refuse('--set beside the no-set mark', lambda: run(std_fork('SETS: dic-screen@0.1.0 (no set chosen: DIC applies, the default)\n'), '2026-12-03',
+                                                       screen_dir=fx / 'screens', verify=False, set_id='dic-screen'))
+    refuse('placeholder above a filled SETS line (the shared reader never skips to the next)',
+           lambda: run(std_fork('SETS: <pending q.11>\nSETS: dic-screen@0.1.0\n'), '2026-12-03', screen_dir=fx / 'screens', verify=False))
     shutil.rmtree(tmp, ignore_errors=True)
     for m in bad:
         print('  ' + m)

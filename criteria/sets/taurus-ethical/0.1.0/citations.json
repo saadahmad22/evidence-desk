@@ -1,0 +1,200 @@
+{
+ "_note": "Every quote behind taurus-ethical@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/taurus-ethical/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "TAUR-C1",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "Interest-bearing borrowing and debt of the company should not exceed 25% of the company's total assets.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: interest-bearing borrowing and debt at most 25% of total assets"
+  },
+  {
+   "id": "TAUR-C2",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "Interest and interest-linked income of the company should not exceed 4% of the company's total income.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: interest and interest-linked income at most 4% of total income"
+  },
+  {
+   "id": "TAUR-C3",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "In line with BSE500 Shariah Index criteria, companies passing the business screening parameters will be further subjected to the following financial screening criteria",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the two financial screens, applied to companies that pass the business screen; the label 'in line with BSE500 Shariah Index criteria' (TAUR-Q10)"
+  },
+  {
+   "id": "TAUR-C4",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "the funds of Taurus Ethical Fund shall not be invested in the companies, investment trusts, unit trusts and other collective investment schemes that drive income from the following business activities: o Alcohol",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: no investment in companies that drive income from alcohol (and, below it, the six others of the first list)"
+  },
+  {
+   "id": "TAUR-C5",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "Gambling Tobacco Vulgar entertainment Film exhibition Media broadcasting and content Film production and distribution",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: gambling, tobacco, vulgar entertainment, film exhibition, media broadcasting and content, film production and distribution"
+  },
+  {
+   "id": "TAUR-C6",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "The scheme will also exclude from its portfolio companies and schemes deriving income from the following businesses: o o o Mainstream/conventional financial service providers Narcotic substances Meat, poultry and leather industries",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: financial service providers, narcotics, meat, poultry and leather"
+  },
+  {
+   "id": "TAUR-C7",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "Companies/investments already part of Taurus Ethical Fund portfolio but failing subsequently on the above-mentioned Business and Financial Screening Parameters will be removed from the portfolio within a stipulated timeframe.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: a holding that fails is removed within a stipulated timeframe, not stated"
+  },
+  {
+   "id": "TAUR-C8",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "In situations where matters are not covered by the \"Ethical Investment Framework\" or when further clarification, refinement or adjustments are needed regarding the \"ethical principles\" of investing, the Fund Manager of the Taurus Ethical Fund will seek and rely on the guidance of the appointed advisor.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the framework's silence goes to the Shariah advisor, who has no role in investment decisions"
+  },
+  {
+   "id": "TAUR-C9",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "To follow such principles while investing the sector and industry will be excluded are Alcohol, gambling, tobacco, vulgar entertainment, animation content provider, exhibition of films, media-broadcasting, media-content, production & distribution of films, mainstream/conventional financial services, non-halal food and beverages, narcotics substance or anything largely harmful to society.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "TAUR-Q1: the strategy section's Shariah list, a sector test: adds animation content providers, non-halal food and beverages, and anything largely harmful to society"
+  },
+  {
+   "id": "TAUR-C10",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "To follow such principle while investing the sector & industry will be excluded are Meat & Animal Products, Alcohol & Tobacco, Weapon & Gambling.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "TAUR-Q1: the strategy section's Jain list, a sector test: adds animal products and weapons"
+  },
+  {
+   "id": "TAUR-C11",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "The fund shall not indulge in short selling and securities lending",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: no short selling or securities lending"
+  },
+  {
+   "id": "TAUR-C12",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "Equity Derivatives for non- the fund does not invest in hedging purposes these instruments",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: no equity derivatives for non-hedging purposes"
+  },
+  {
+   "id": "TAUR-C13",
+   "tier": "publisher",
+   "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "quote": "No investment would be made in securitized debt.",
+   "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ce8604b985076a60d668560c63638e7d0b203735d20e3c0ab4fd49db7d19970",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: no securitised debt"
+  },
+  {
+   "id": "TAUR-C14",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "Debt / Total Asset < 25%",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "TAUR-Q10: the index's debt ceiling agrees with the framework's 25%"
+  },
+  {
+   "id": "TAUR-C15",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "Non-Permissible Revenue (including all Interest Incomes) / Total Revenue < 3%",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "TAUR-Q10: the index's income test is under 3% of total revenue on all non-permissible revenue, interest included (the framework's 4% is its earlier value)"
+  }
+ ]
+}

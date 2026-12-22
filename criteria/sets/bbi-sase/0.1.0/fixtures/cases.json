@@ -1,0 +1,516 @@
+{
+ "about": "bbi-sase@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "bbi-sase@0.1.0",
+ "companies": {
+  "EX-BB1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "government_securities": 50,
+    "receivables": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears all four ratios with room: debt 15%, cash and interest-bearing items 15%, cash and receivables 25%, interest income 0.4% of revenue",
+   "main_activity": "other"
+  },
+  "EX-BB2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 35% of total assets: B1 fails its 33.333% ceiling",
+   "main_activity": "other"
+  },
+  "EX-BB3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 300,
+    "deposits_interest_bearing": 100,
+    "receivables": 50,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash and interest-bearing items 40% of total assets: B2 fails",
+   "main_activity": "other"
+  },
+  "EX-BB4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "receivables": 450,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash and receivables 55% of total assets: B10 fails its 50% ceiling",
+   "main_activity": "other"
+  },
+  "EX-BB5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of total income",
+   "main_activity": "other"
+  },
+  "EX-BB6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: BBI-Q3 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-BB7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 25% of total assets without the operating lease and 35% with it: BBI-Q1 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-BB8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_islamic_account": 340,
+    "receivables": 50,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): all cash is counted, an Islamic account too: cash 34% of total assets fails B2, where a set that leaves Islamic cash out would pass",
+   "main_activity": "other"
+  },
+  "EX-BB10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income exactly 5.0% of revenue: ftse-yasaar passes its <= 5% line and bbi-sase fails its < 5% line, a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-BB9": {
+   "about": "invented (every figure invented): no figure in the run at all: every BBI-SASE test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-bb1-alone",
+   "company": "EX-BB1",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "bbi-sase": "BORDERLINE"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb2-alone",
+   "company": "EX-BB2",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb3-alone",
+   "company": "EX-BB3",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb4-alone",
+   "company": "EX-BB4",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-bb5-alone",
+   "company": "EX-BB5",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb6-alone",
+   "company": "EX-BB6",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "bbi-sase": "BORDERLINE"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb7-alone",
+   "company": "EX-BB7",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "bbi-sase": "BORDERLINE"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb8-alone",
+   "company": "EX-BB8",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb9-alone",
+   "company": "EX-BB9",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "bbi-sase": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B10/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-bb10-alone",
+   "company": "EX-BB10",
+   "sets": [
+    "bbi-sase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb10-all-ftse-bbi",
+   "company": "EX-BB10",
+   "sets": [
+    "ftse-yasaar",
+    "bbi-sase"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ftse-yasaar,bbi-sase",
+   "leads": {
+    "ftse-yasaar": "BORDERLINE",
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    },
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb2-all-ftse-bbi",
+   "company": "EX-BB2",
+   "sets": [
+    "ftse-yasaar",
+    "bbi-sase"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL",
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    },
+    "bbi-sase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bb5-all-ftse-bbi",
+   "company": "EX-BB5",
+   "sets": [
+    "ftse-yasaar",
+    "bbi-sase"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL",
+    "bbi-sase": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    },
+    "bbi-sase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

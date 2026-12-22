@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.derayah-opportunistic",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "One public Saudi equity fund's Shariah standards (Annex (1) of its terms, dated 2024-08-12 and updated 2026-09-27), followed by the fund's Shariah supervisory committee, which its Shariah adviser appointed: total conventional debt under 30% of total assets, cash plus securities bearing prohibited interest under 30% of total assets, income from non-compliant investments under 5% (no denominator stated), and an activity screen on core business or more than 5% of annual revenue, cumulative.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "dryo-b1-33"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-09-27",
+  "term_prefix": "DRYO",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/derayah-opportunistic/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -1,0 +1,379 @@
+{
+ "about": "bse500-shariah@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "bse500-shariah@0.1.0",
+ "companies": {
+  "EX-BS1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears both screens with room: debt 15% of total assets, interest income 0.5% of revenue",
+   "main_activity": "other"
+  },
+  "EX-BS2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 260,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 26% of total assets: B1 fails its 25% line",
+   "main_activity": "other"
+  },
+  "EX-BS3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt exactly 25% of total assets: the text says under 25%, so B1 fails",
+   "main_activity": "other"
+  },
+  "EX-BS4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 40
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 40 on revenue 1000 (and 100 other income) is 4.0% or 3.6%: B3 fails the 3% line on both readings of total revenue",
+   "main_activity": "other"
+  },
+  "EX-BS5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 31
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 31 on revenue 1000 is 3.1% but on revenue plus other income 1100 is 2.8%: BSESH-Q3 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-BS6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "islamic_financing": 160,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): loans 10% and Islamic financing 16% of total assets: the text says Debt, unqualified, so both count and B1 reads 26% and fails",
+   "main_activity": "other"
+  },
+  "EX-BS7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "operating_lease": 100,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 20% of total assets, 30% with an operating lease: BSESH-Q1 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-BS8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 270,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 27% of total assets: fails bse500-shariah (25%) and passes ftse-yasaar (under 33.333%), a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-BS9": {
+   "about": "invented (every figure invented): no figure in the run at all: every bse500-shariah test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-bs1-alone",
+   "company": "EX-BS1",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "bse500-shariah": "BORDERLINE"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs2-alone",
+   "company": "EX-BS2",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bse500-shariah": "FAIL"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs3-alone",
+   "company": "EX-BS3",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bse500-shariah": "FAIL"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs4-alone",
+   "company": "EX-BS4",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bse500-shariah": "FAIL"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-bs5-alone",
+   "company": "EX-BS5",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "bse500-shariah": "BORDERLINE"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs6-alone",
+   "company": "EX-BS6",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bse500-shariah": "FAIL"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs7-alone",
+   "company": "EX-BS7",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "bse500-shariah": "BORDERLINE"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs8-alone",
+   "company": "EX-BS8",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bse500-shariah": "FAIL"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-bs9-alone",
+   "company": "EX-BS9",
+   "sets": [
+    "bse500-shariah"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "bse500-shariah": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "bse500-shariah": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-bs8-all-yasaar-bse",
+   "company": "EX-BS8",
+   "sets": [
+    "ftse-yasaar",
+    "bse500-shariah"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ftse-yasaar,bse500-shariah",
+   "leads": {
+    "ftse-yasaar": "BORDERLINE",
+    "bse500-shariah": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    },
+    "bse500-shariah": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

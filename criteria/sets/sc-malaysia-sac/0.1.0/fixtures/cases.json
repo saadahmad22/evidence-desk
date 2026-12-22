@@ -174,14 +174,14 @@
     "sc-malaysia-sac"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "sc-malaysia-sac": "PASS"
+    "sc-malaysia-sac": "BORDERLINE"
    },
    "tests": {
     "sc-malaysia-sac": {
-     "B1/ratio": "PASS",
-     "B2/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
     }
    }
@@ -200,7 +200,7 @@
    "tests": {
     "sc-malaysia-sac": {
      "B1/ratio": "FAIL",
-     "B2/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
     }
    }
@@ -218,7 +218,7 @@
    },
    "tests": {
     "sc-malaysia-sac": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS"
     }
@@ -237,8 +237,8 @@
    },
    "tests": {
     "sc-malaysia-sac": {
-     "B1/ratio": "PASS",
-     "B2/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "FAIL"
     }
    }
@@ -257,7 +257,7 @@
    "tests": {
     "sc-malaysia-sac": {
      "B1/ratio": "FAIL",
-     "B2/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
     }
    }
@@ -288,14 +288,14 @@
     "sc-malaysia-sac"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "sc-malaysia-sac": "PASS"
+    "sc-malaysia-sac": "BORDERLINE"
    },
    "tests": {
     "sc-malaysia-sac": {
-     "B1/ratio": "PASS",
-     "B2/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
     }
    }
@@ -322,7 +322,7 @@
      "B4/b4b": "PASS"
     },
     "sc-malaysia-sac": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS"
     }
@@ -351,7 +351,7 @@
     },
     "sc-malaysia-sac": {
      "B1/ratio": "FAIL",
-     "B2/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
     }
    }
@@ -364,10 +364,10 @@
     "sc-malaysia-sac"
    ],
    "policy": "all",
-   "combined": "PASS",
+   "combined": "SPLIT·sc-malaysia-sac",
    "leads": {
     "dic-screen": "PASS",
-    "sc-malaysia-sac": "PASS"
+    "sc-malaysia-sac": "BORDERLINE"
    },
    "tests": {
     "dic-screen": {
@@ -378,8 +378,8 @@
      "B4/b4b": "PASS"
     },
     "sc-malaysia-sac": {
-     "B1/ratio": "PASS",
-     "B2/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
     }
    }

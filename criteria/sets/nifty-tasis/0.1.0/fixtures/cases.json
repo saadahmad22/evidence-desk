@@ -1,0 +1,432 @@
+{
+ "about": "nifty-tasis@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "nifty-tasis@0.1.0",
+ "companies": {
+  "EX-NT1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 15% and cash plus receivables 25% of total assets clear B1 and B10; B3 reads BORDERLINE, never PASS: interest income alone is 0.4%, but the imputed 7.5% return is not computed by the engine, so the numerator holds an unscreened term (NTASIS-Q2) and a result on it is held",
+   "main_activity": "other"
+  },
+  "EX-NT2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 30% of total assets: B1 fails TASIS 25% ceiling, where a 33% screen passes it",
+   "main_activity": "other"
+  },
+  "EX-NT3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 400,
+    "receivables": 550,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash plus receivables 95% of total assets: B10 fails its 90% ceiling",
+   "main_activity": "other"
+  },
+  "EX-NT4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt exactly 25% of total assets: B1 passes its <= 25% line (B3 reads BORDERLINE: its numerator holds the unscreened NTASIS-Q2 term)",
+   "main_activity": "other"
+  },
+  "EX-NT5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 25% without the operating lease and 35% with it: NTASIS-Q1 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-NT6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 40
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 4.0% of revenue: already above 2.5% before any imputed return: B3 fails (FAIL, not BORDERLINE: the imputed part can only add)",
+   "main_activity": "other"
+  },
+  "EX-NT7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 300,
+    "receivables": 500,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash plus receivables exactly 80% of total assets with debt 10%: passes B1 and B10 (B3 reads BORDERLINE: its numerator holds the unscreened NTASIS-Q2 term)",
+   "main_activity": "other"
+  },
+  "EX-NT8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 100,
+    "receivables": 300,
+    "loans_and_notes_receivable": 550,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): receivables 30%, notes receivable 55% and cash 10%: 95% of total assets once the notes line that NTASIS-Q10 names is counted, so B10 fails its 90% ceiling (it would pass at 40% without that line)",
+   "main_activity": "other"
+  },
+  "EX-NT9": {
+   "about": "invented (every figure invented): no figure in the run at all: every TASIS norm is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-nt1-alone",
+   "company": "EX-NT1",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "nifty-tasis": "BORDERLINE"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt2-alone",
+   "company": "EX-NT2",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "nifty-tasis": "FAIL"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt3-alone",
+   "company": "EX-NT3",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "nifty-tasis": "FAIL"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-nt4-alone",
+   "company": "EX-NT4",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "nifty-tasis": "BORDERLINE"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt5-alone",
+   "company": "EX-NT5",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "nifty-tasis": "BORDERLINE"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt6-alone",
+   "company": "EX-NT6",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "nifty-tasis": "FAIL"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt7-alone",
+   "company": "EX-NT7",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "nifty-tasis": "BORDERLINE"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt8-alone",
+   "company": "EX-NT8",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "nifty-tasis": "FAIL"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-nt9-alone",
+   "company": "EX-NT9",
+   "sets": [
+    "nifty-tasis"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "nifty-tasis": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "nifty-tasis": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B10/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-nt2-all-psx-nifty",
+   "company": "EX-NT2",
+   "sets": [
+    "psx-meezan",
+    "nifty-tasis"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan,nifty-tasis",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "nifty-tasis": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "nifty-tasis": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-nt1-all-psx-nifty",
+   "company": "EX-NT1",
+   "sets": [
+    "psx-meezan",
+    "nifty-tasis"
+   ],
+   "policy": "all",
+   "combined": "BORDERLINE",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "nifty-tasis": "BORDERLINE"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "nifty-tasis": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

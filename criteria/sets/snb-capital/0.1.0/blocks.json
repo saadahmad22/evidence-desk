@@ -1,0 +1,478 @@
+{
+ "set": "snb-capital@0.1.0",
+ "header": {
+  "standard": "SNB Capital, Shariah committee's investment controls, section 25(d), part 1 (equity funds and equity ETFs) with parts 3 to 5, of its public funds' terms",
+  "source": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+  "published": "2026-08-20 (a Saudi equity fund's terms; the same text in terms of 2025-06-24 and 2026-07-16)",
+  "verified": "2026-12-21 (every quote from the saved copies of the publisher's terms as served that day; sha256 of each text in citations.json)",
+  "reading": "a Saudi equity fund's terms https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422 and a sector equity fund's terms https://snbcapital.com/documents/529288/0/MSEF-Ar.pdf/8b1b9e6d-8b13-255a-b425-ef0fee5c9557?t=1753354374470, read on 2026-12-21",
+  "label": "a fund manager's committee screen (Saudi)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "SNB Capital, Shariah committee's investment controls, section 25(d) of a Saudi equity fund's terms (notified 2026-08-20), part 1 with parts 3 to 5",
+   "rule": "the standard",
+   "where": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+   "hierarchy_cites": [
+    "SNBC-C4",
+    "SNBC-C1",
+    "SNBC-C2",
+    "SNBC-C3",
+    "SNBC-C5",
+    "SNBC-C6",
+    "SNBC-C7",
+    "SNBC-C8",
+    "SNBC-C9"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "a sector equity fund's terms (notified 2025-06-24), the same clauses; the manager's fund pages link each fund's terms and the regulator's copies agree with them, read 2026-12-21",
+   "rule": "shows the text is the manager's common text and current; the 2025 edition says 'standards' where the 2026 says 'controls', the substance the same",
+   "where": "https://snbcapital.com/documents/529288/0/MSEF-Ar.pdf/8b1b9e6d-8b13-255a-b425-ef0fee5c9557?t=1753354374470",
+   "hierarchy_cites": [
+    "SNBC-C12",
+    "SNBC-C13"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the funds' terms, or the committee's own ruling on a term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "SNBC-Q1",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree; the denominator's date (SNBC-Q2) is held, read two ways",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "SNBC-C1"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "the company's total borrowing at riba at most 33% of the greater of total assets and total market value; applies to a company whose activity is permissible and which sometimes deals in the prohibited",
+    "the engine has no single higher-of denominator: the denominator is read two ways (SNBC-Q2), so a PASS needs the total-assets reading to pass too; islamic financing and sukuk issued are out",
+    "statements: SNBC-Q9"
+   ],
+   "cites": [
+    "SNBC-C1",
+    "SNBC-C12"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 1, fourth, (b)"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SNBC-Q2",
+     "field": "denominator",
+     "term": "B1's and B2's \"total market value\": on what date, averaged or not",
+     "interim": "the denominator is read two ways, total assets and the higher of total assets and market capitalisation at the run's price date, decided only where both agree. The statement-date market value of the design's interim is not computed (the engine has one price date): a company within the line on the higher reading and over it on total assets is BORDERLINE, never PASS",
+     "cites": [
+      "SNBC-C1"
+     ]
+    },
+    {
+     "term_id": "SNBC-Q1",
+     "field": "open_lines",
+     "term": "B1's \"total borrowing at riba\": which lines are not named",
+     "interim": "count `loans`, `bonds`, `convertibles`, `hybrid` and `finance_lease`; `islamic_financing` and `sukuk_issued` are out; `operating_lease` and `lease_unspecified` computed in and out, decided only where both agree (as ALBC-Q1)",
+     "cites": [
+      "SNBC-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing"
+   ],
+   "excluded_lines": [
+    "cash_non_earning",
+    "deposits_islamic",
+    "equity_securities"
+   ],
+   "open_lines": {
+    "term_id": "SNBC-Q3",
+    "interim": "both readings: money_market_funds, government_securities, commercial_paper and debt_securities counted and not counted, decided only where both agree; the denominator's date (SNBC-Q2) is held, read two ways",
+    "lines": [
+     "money_market_funds",
+     "government_securities",
+     "commercial_paper",
+     "debt_securities"
+    ]
+   },
+   "open_lines_cites": [
+    "SNBC-C2"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "the company's total interest-bearing deposits at most 33% of the same denominator; non-earning cash is out; a silent filing's deposit not called non-interest-bearing or Islamic counts (T4)",
+    "the denominator is read two ways (SNBC-Q2)"
+   ],
+   "cites": [
+    "SNBC-C2",
+    "SNBC-C12"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 1, fourth, (a)"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SNBC-Q2",
+     "field": "denominator",
+     "term": "B1's and B2's \"total market value\": on what date, averaged or not",
+     "interim": "the denominator is read two ways, total assets and the higher of total assets and market capitalisation at the run's price date, decided only where both agree. The statement-date market value of the design's interim is not computed (the engine has one price date): a company within the line on the higher reading and over it on total assets is BORDERLINE, never PASS",
+     "cites": [
+      "SNBC-C1"
+     ]
+    },
+    {
+     "term_id": "SNBC-Q3",
+     "field": "open_lines",
+     "term": "B2's \"interest-bearing deposits\": deposits only, or every interest-bearing asset",
+     "interim": "`deposits_interest_bearing` counted; `money_market_funds`, `government_securities`, `commercial_paper` and `debt_securities` computed in and out, decided only where both agree; a silent filing's deposits presumed interest-earning (T4)",
+     "cites": [
+      "SNBC-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_tobacco",
+    "rev_pork",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_insurance_conventional",
+    "gain_noncompliant_derivatives"
+   ],
+   "open_lines": {
+    "term_id": "SNBC-Q5",
+    "interim": "counted: the lines of every activity B7 bars (SNBC-Q5), so revenue from them below the core-business line counts here",
+    "lines": [
+     "rev_cinema_film"
+    ]
+   },
+   "open_lines_cites": [
+    "SNBC-C4"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "income not compliant with the controls, from any source, interest included, at most 5% of the company's total income; no majority test",
+    "the ratios do not make the prohibited permissible",
+    "total income is read two ways (SNBC-Q4)"
+   ],
+   "cites": [
+    "SNBC-C3",
+    "SNBC-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 1, fourth, (c)"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SNBC-Q4",
+     "field": "denominator",
+     "term": "B3's \"total income\": undefined",
+     "interim": "total revenue, and total revenue plus other income (interest included), decided only where both agree (as FTSEIR-Q1)",
+     "cites": [
+      "SNBC-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "snb-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The controls state no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "dividends received x (the company's non-compliant revenue / its total revenues), the text's own formula (seventh), for the fund; the non-compliant income is set aside yearly for charity; gains OPEN (SNBC-Q8)",
+   "who_owes": "the fund",
+   "gains": "not named in the text: printed, the amount OPEN, never zero (SNBC-Q8)",
+   "fund_held": {
+    "status": "defined",
+    "rule": "the manager identifies the non-compliant income, pays it into a special account and spends it on charity, every year (part 4)",
+    "cites": [
+     "SNBC-C8"
+    ]
+   },
+   "cites": [
+    "SNBC-C5",
+    "SNBC-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 1, sixth and seventh; part 4"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SNBC-Q8",
+     "field": "base",
+     "term": "B5 for a holder of the shares: gains, and the revenue ratio's lines",
+     "interim": "dividends received x (the company's non-compliant revenue / its total revenues, the text's own denominator), labelled `interim`; gains `OPEN`",
+     "cites": [
+      "SNBC-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "days": 90,
+    "text": "sell within 90 days of a change of Shariah classification (eighth); part 5 counts the 90 days from the date of the yearly study"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "the prohibited revenue is purified where a share is kept under the hold exception; a drift sale owes N/A·NOT SOURCED beyond B5",
+    "cites": [
+     "SNBC-C6"
+    ]
+   },
+   "notes": [
+    "hold exception: where interest-bearing loans exceed 33% of market value by a small amount the shares may be kept with the committee's approval, no new shares bought, prohibited revenue purified (SNBC-Q7): not applied, a holding over 33% is due for sale as any other breach, and the verdict line prints that the committee may approve a hold for a slight overshoot (eighth)",
+    "the clock's start is open (SNBC-Q10)"
+   ],
+   "cites": [
+    "SNBC-C6",
+    "SNBC-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 1, eighth; part 5"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SNBC-Q7",
+     "field": "hold_exception",
+     "term": "the hold exception: how much is \"a small amount\", measured against market value alone",
+     "interim": "not applied: a holding over 33% is due for sale as any other breach; the verdict line prints that the committee may approve a hold for a slight overshoot (eighth), never assumed",
+     "cites": [
+      "SNBC-C6"
+     ]
+    },
+    {
+     "term_id": "SNBC-Q10",
+     "field": "sale_timing",
+     "term": "B6's clock: from the change, or from the yearly study",
+     "interim": "from the first run that computes the breach; the sale due within 90 days, its days printed",
+     "cites": [
+      "SNBC-C6",
+      "SNBC-C9"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "conventional banks",
+    "alcohol",
+    "tobacco",
+    "pork",
+    "gambling",
+    "\"and the like\" (SNBC-Q5): adult entertainment, conventional insurance subject to SNBC-Q6"
+   ],
+   "notes": [
+    "test: the company's activity (primary_purpose, SNBC-Q5); the list is open (\"and the like\"); permissible examples: cement, transport, telecommunications",
+    "insurers only where a Shariah committee supervises their business (third): SNBC-Q6; weapons and defence are not named",
+    "revenue below the core-business line counts in B3",
+    "entity scope not stated: consolidated"
+   ],
+   "cites": [
+    "SNBC-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 1, first to third"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SNBC-Q5",
+     "field": "sectors",
+     "term": "B7's test and its open list (\"and the like\")",
+     "interim": "`primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree, over the named activities plus those every held religious set with a list names (adult entertainment; conventional insurance subject to SNBC-Q6); revenue from them below the line counts in B3",
+     "cites": [
+      "SNBC-C4"
+     ]
+    },
+    {
+     "term_id": "SNBC-Q6",
+     "field": "sectors",
+     "term": "the insurer condition: what shows that \"a Shariah committee supervises its business\"",
+     "interim": "an insurer passes this test only where its own annual report carries a Shariah committee's or board's report on its operations (as FTSEIR-Q2's interim); otherwise it fails as conventional insurance. A filing read by hand: the engine does not read it, so it is unscreened on that axis, never a PASS",
+     "cites": [
+      "SNBC-C4"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "snb-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The controls state no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "snb-capital@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no guarantee of the investment or its returns by the manager, except for the manager's own negligence or breach; a benchmark only if compliant; the fund's surplus cash is never put in options, swaps, futures, preferred shares or conventional bonds (part 3)",
+     "cites": [
+      "SNBC-C7"
+     ]
+    },
+    {
+     "rule": "the fund borrows only in Shariah-approved forms (tawarruq, murabaha, ijara ending in ownership, diminishing musharaka), never a conventional interest loan, at most 15% of net asset value for at most a year, with no pledge, and may lend its assets up to 30% of net asset value under the committee's standards (3(k))",
+     "cites": [
+      "SNBC-C10"
+     ]
+    },
+    {
+     "rule": "derivatives only to hedge, after the committee's approval, at most 15% of net asset value (3(s))",
+     "cites": [
+      "SNBC-C11"
+     ]
+    },
+    {
+     "rule": "share class: common only (by the preferred-share bar, for the fund's cash); for an investor, N/A·NOT SOURCED; short selling: N/A·NOT SOURCED",
+     "cites": [
+      "SNBC-C7"
+     ]
+    }
+   ],
+   "cites": [
+    "SNBC-C7",
+    "SNBC-C10",
+    "SNBC-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), part 3; sections 3(k) and 3(s)"
+    ],
+    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "snb-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The controls state no cash-and-receivables ceiling."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "snb-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The manager publishes no list of compliant shares in the terms."
+   }
+  }
+ ]
+}

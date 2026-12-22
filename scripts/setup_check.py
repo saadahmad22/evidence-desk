@@ -58,10 +58,22 @@ def line(text, label):
     return None
 
 
+def read_sets_value(text):
+    """THE reader of the `SETS:` line, shared by setup_check.py and run_s.py (5a review: one read to the other's refusal).
+    The FIRST `SETS:` line decides: (state, value) with state 'missing' (no such line), 'placeholder' (the first line still holds
+    a `<...>` template value: onboarding unfinished, never skipped to read a later line) or 'ok'."""
+    for ln in (text or '').splitlines():
+        m = re.match(r'^\s*[`*]*SETS:[`*]*\s*(.*)$', ln)
+        if m:
+            v = m.group(1).strip().strip('`').strip()
+            return ('placeholder' if '<' in v else 'ok'), v
+    return 'missing', None
+
+
 def sets_line(fork):
-    v = line(fork.read('INPUTS/standard.md'), 'SETS')
-    if v is None:
-        return None, []
+    state, v = read_sets_value(fork.read('INPUTS/standard.md'))
+    if state != 'ok':
+        return None, []                 # missing or placeholder: both read as no SETS: line, so the checks fail closed
     return v, [(i, ver) for i, ver in re.findall(rf'({ID})@(\d+\.\d+\.\d+)', v)]
 
 
@@ -522,6 +534,8 @@ EXTRA_PLANTS = [
      lambda f: {**f, 'criteria/sets/pub-ethics/0.1.0/blocks.json':
                 '{"set": "pub-ethics@0.1.0", "framework": "ethical", "authority": "publisher", "binding": "overlay", '
                 '"values": [{"block": "B7", "share": 0.10}]}'}, None, 'a published package edited in place'),
+    ('criteria_sets_in_catalogue', 'a placeholder SETS: line above a filled one (the reader must not skip to the next)',
+     lambda f: {**f, 'INPUTS/standard.md': 'SETS: <pending q.11>\n' + f['INPUTS/standard.md']}, None, 'no SETS: line'),
     ('disposal_rule_written', 'a fork file with a line headed PURIFICATION beside a disposal rule',
      lambda f: {**f, 'INPUTS/zz_note.md': '## PURIFICATION\n- 2% of income\n'}, None, 'headed PURIFICATION'),
 ]

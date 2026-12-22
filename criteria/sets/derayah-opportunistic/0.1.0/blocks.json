@@ -1,0 +1,427 @@
+{
+ "set": "derayah-opportunistic@0.1.0",
+ "header": {
+  "standard": "Derayah Financial, Annex (1) the Shariah standards of a public Saudi equity fund's terms, followed by the fund's Shariah supervisory committee (appointed by its Shariah adviser)",
+  "source": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+  "published": "2026-09-27 (terms dated 2024-08-12, updated 2026-09-27)",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's terms as served that day; sha256 of each text in citations.json)",
+  "reading": "the fund's terms https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf, read on 2026-12-21",
+  "label": "one fund's screen (Saudi); B3's denominator unstated"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Derayah Financial, Annex (1) 'the Shariah standards' (pp47-49) of a public Saudi equity fund's terms, dated 2024-08-12 and updated 2026-09-27, followed by the fund's Shariah supervisory committee",
+   "rule": "the standard",
+   "where": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "hierarchy_cites": [
+    "DRYO-C7",
+    "DRYO-C4",
+    "DRYO-C1",
+    "DRYO-C2",
+    "DRYO-C3",
+    "DRYO-C8",
+    "DRYO-C5",
+    "DRYO-C6",
+    "DRYO-C9",
+    "DRYO-C11"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the manager's fund page, which links this terms file only, and the regulator's byte-identical copy at the fund-id link, read 2026-12-21",
+   "rule": "shows the text is the fund's current terms; the manager's file name carries '1026', so the currency rests on the page's one terms link and the regulator's copy",
+   "where": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "hierarchy_cites": [
+    "DRYO-C10"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the fund's terms, or the committee's own ruling on a term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease",
+    "operating_lease",
+    "lease_unspecified",
+    "related_party_debt_interest_bearing",
+    "supply_chain_finance_conventional"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "DRYO-Q3",
+    "interim": "counted: every kind of conventional debt is in the numerator, operating leases and an unspecified lease included (caution, T4)",
+    "lines": []
+   },
+   "open_lines_cites": [
+    "DRYO-C1"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "total conventional debt divided by total assets equal to or above 30% fails: a ratio of exactly 30% fails here, where a line of 'at most 30%' would pass it",
+    "the latest audited report, period end, no averaging",
+    "islamic financing and sukuk issued are out"
+   ],
+   "cites": [
+    "DRYO-C1",
+    "DRYO-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), 2, first ratio"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYO-Q3",
+     "field": "open_lines",
+     "term": "B1's \"total conventional debt\": which lines are not named",
+     "interim": "count `loans`, `bonds`, `convertibles`, `hybrid`, `finance_lease`, `operating_lease`, `lease_unspecified`, related-party interest-bearing debt and conventional supply-chain finance (every kind, conventional); `islamic_financing` and `sukuk_issued` out (as DRYS-Q3)",
+     "cites": [
+      "DRYO-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "excluded_lines": [
+    "deposits_islamic"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "all cash plus securities bearing prohibited interest, divided by total assets, equal to or above 30% fails: the text's \"cash\" is unqualified, so non-earning cash is counted",
+    "the latest audited report, period end",
+    "a deposit with an Islamic bank is out: it bears no prohibited interest"
+   ],
+   "cites": [
+    "DRYO-C2",
+    "DRYO-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), 2, second ratio"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B3",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "gain_noncompliant_derivatives"
+   ],
+   "open_lines": {
+    "term_id": "DRYO-Q2",
+    "interim": "both readings: (a) interest income and income from non-compliant investments; (b) that plus revenue from B7's activities below B7's 5% line, counted and not counted, decided only where both agree",
+    "lines": [
+     "rev_impermissible_activity",
+     "rev_alcohol",
+     "rev_tobacco",
+     "rev_pork",
+     "rev_gambling",
+     "rev_adult_entertainment",
+     "rev_insurance_conventional",
+     "rev_music",
+     "rev_cinema_film"
+    ]
+   },
+   "open_lines_cites": [
+    "DRYO-C3"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "income from investments not compliant with the Shariah equal to or above 5% fails; the text states no denominator (DRYO-Q1): total revenue, and total revenue plus other income, decided only where both agree; the verdict line prints that the text states no denominator",
+    "the numerator is investment income only on the text's words (DRYO-Q2); no majority test"
+   ],
+   "cites": [
+    "DRYO-C3"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), 2, third ratio"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYO-Q1",
+     "field": "denominator",
+     "term": "B3's denominator: none stated",
+     "interim": "both readings: total revenue, and total revenue plus other income, decided only where both agree; the verdict line prints that the text states no denominator",
+     "cites": [
+      "DRYO-C3"
+     ]
+    },
+    {
+     "term_id": "DRYO-Q2",
+     "field": "open_lines",
+     "term": "B3's numerator: \"income from non-compliant investments\" only, or every non-compliant income",
+     "interim": "two readings, decided only where both agree: (a) interest income and income from non-compliant investments; (b) that plus revenue from B7's activities below B7's 5% line",
+     "cites": [
+      "DRYO-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "the company's non-compliant income per share x the shares held, summed over every company invested in and paid to charity (Annex (1) 4); tied by the text to no dividend; owed per share held at the period end, gains OPEN (DRYO-Q5)",
+   "who_owes": "the fund",
+   "gains": "not named in the text: printed, the amount OPEN, never zero (DRYO-Q5)",
+   "fund_held": {
+    "status": "defined",
+    "rule": "the fund sets aside the non-compliant income in a special account and spends it on charity, by the five steps of the annex",
+    "cites": [
+     "DRYO-C5"
+    ]
+   },
+   "cites": [
+    "DRYO-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), 4, purification steps"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYO-Q5",
+     "field": "base",
+     "term": "B5 for a holder: days held, and gains",
+     "interim": "the per-share amount owed on the shares held at the period end, gains `OPEN`, labelled `interim` (as DRYS-Q7's B5 half)",
+     "cites": [
+      "DRYO-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "text": "no deadline: a holding whose compliance changes may have to be disposed of (risk factors, page 13); every fund trade is approved by the Shariah supervisory committee before execution, and the fund's dealings are audited by the Shariah audit team once a year"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "no buffer, deadline or grace is stated"
+   ],
+   "cites": [
+    "DRYO-C10",
+    "DRYO-C9",
+    "DRYO-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), general controls and 5; risk factors"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYO-Q7",
+     "field": "sale_timing",
+     "term": "B6: a holding whose compliance changes may have to be disposed of, with no deadline",
+     "interim": "due at once; the verdict line prints the days since the breach was first computed (as ALNM-Q6)",
+     "cites": [
+      "DRYO-C10"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "financial services lending or distributing interest-based products: conventional banks, conventional insurers, interest-based lending (Islamic windows excepted, DRYO-Q6)",
+    "alcohol and tobacco",
+    "betting and gambling, casinos and gambling-machine makers and suppliers",
+    "pork and non-halal food and drink",
+    "biotechnology manipulating, altering or cloning human genes (medical research excepted): no registry line, unscreened on that axis",
+    "non-compliant entertainment: cinemas, music, pornography, non-compliant television or radio",
+    "any other activity the committee rules out"
+   ],
+   "notes": [
+    "a company fails where its core business is one of these (DRYO-Q4), or where it earns more than 5% of its annual revenue (cumulatively) from one or more of them: the engine applies the core-business test; the 5% revenue limb is read in B3's numerator reading (b) (DRYO-Q2) and is otherwise a filing read by hand, so a company passing on core business alone is unscreened on that limb, never a bare PASS",
+    "the seven entries match derayah-saudi-equity's B7, with no chain clause (making, marketing, promoting, transporting, selling or brokering is not in this text); weapons and defence are not named; entity scope not stated: consolidated",
+    "in doubt the committee is consulted, case by case"
+   ],
+   "cites": [
+    "DRYO-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), 1"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYO-Q4",
+     "field": "test",
+     "term": "B7's \"core business\"",
+     "interim": "`primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree; the 5% revenue test applies independently",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    {
+     "term_id": "DRYO-Q6",
+     "field": "sectors",
+     "term": "the Islamic-window exception (\"except Islamic windows\"): how a window exempts a conventional lender",
+     "interim": "an Islamic window does not exempt a conventional bank; its revenue is excluded only from B7's 5% test where the filing separates it (as DRYS-Q8's first half)",
+     "cites": [
+      "DRYO-C7"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no buying or selling shares through futures, options, swaps, preferred shares or derivatives (Annex (1) 3)",
+     "cites": [
+      "DRYO-C8"
+     ]
+    },
+    {
+     "rule": "no conventional bonds, preferred shares or interest-rate-based instruments; margin only where the structure is compliant and the committee approves; the fund's cash only in compliant instruments; murabaha, murabaha funds, sukuk and sukuk funds, each compliant and Shariah-supervised",
+     "cites": [
+      "DRYO-C9"
+     ]
+    },
+    {
+     "rule": "share class: common only (by the preferred-share bar, for the fund); short selling: N/A·NOT SOURCED",
+     "cites": [
+      "DRYO-C8"
+     ]
+    }
+   ],
+   "cites": [
+    "DRYO-C8",
+    "DRYO-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), general controls and 3"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex states no cash-and-receivables ceiling beyond B2's."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "derayah-opportunistic@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex publishes no list of compliant shares."
+   }
+  }
+ ]
+}

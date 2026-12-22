@@ -64,6 +64,38 @@ MUTANTS = {
         ("    alarm = debt_zero_alarm(lines)\n", "    alarm = None\n"),
     'member rows counted without closing the side (the partial set)':
         ("abs(sum(l['raw'] for l in cand) - gap) <= unit + 1e-9", "True"),
+    'a cover count printed twice is added twice':
+        ("why = 'printed twice'", 'why = None'),
+    'a total beside its parts on the cover is added to them':
+        ('    if len(v) > 2 and abs(2 * max(v) - sum(v)) <= 0.001 * max(v):', '    if False:'),
+    'two share classes of one size are read as one':
+        ("if blank(r) and (not r['tag'] or r['caption'].endswith('[Member]')):", "if blank(r) and r['caption'].endswith('[Member]'):"),
+    "a subsidiary's shares are added to the parent's":
+        ("why = 'another company'", 'why = None'),
+    'special voting shares count as shares of the company':
+        ("why = 'special voting'", 'why = None'),
+    'preferred shares count as common':
+        ("why = 'preferred'", 'why = None'),
+    'common stock sold with preferred purchase rights is left out':
+        ('w, re.I)) and not own.search(w):', 'w, re.I)):'),
+    'swap units are added to the common stock':
+        ("why = 'swap units'", 'why = None'),
+    'treasury shares and warrants are added':
+        ("why = 'treasury shares or warrants'", 'why = None'),
+    'one class is added at two dates':
+        ("why = 'an older date'", 'why = None'),
+    'the older of two dates is kept':
+        ('return d[0] > d[1]', 'return d[0] < d[1]'),
+    'preferred named as a series of a class is added':
+        ("or re.search(r'\\bclass \\w+ shares,? series \\d', w, re.I)", 'or None'),
+    'a subsidiary named after the class is kept':
+        ("any(o in [p_.strip() for p_ in (x['class'] or '').split('|')] for o in others)", "any((x['class'] or '').startswith(o + ' |') for o in others)"),
+    'depositary shares are added to the ordinary shares they stand for':
+        ("why = 'depositary shares'", 'why = None'),
+    'a cover that names depositary shares gives no warning':
+        ("    if names_depositary(page):", "    if False:"),
+    'the depositary warning is given only when such a count is kept':
+        ("    if names_depositary(page):", "    if any(DEPOSITARY.search(x['class'] or '') for x in shares):"),
 }
 
 

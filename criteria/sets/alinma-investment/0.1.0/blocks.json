@@ -1,0 +1,453 @@
+{
+ "set": "alinma-investment@0.1.0",
+ "header": {
+  "standard": "Alinma Investment, Shariah supervisory committee, the Shariah standards of section 25(d) of its funds' terms (published as the most prominent of the committee's rulings)",
+  "source": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+  "published": "2026-03-29 (a Saudi equity fund's terms; a second fund's, 2026-03-02, carry the same text)",
+  "verified": "2026-12-21 (every quote from the saved copies of the publisher's terms as served that day; sha256 of each text in citations.json)",
+  "reading": "a Saudi equity fund's terms https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf and a second equity fund's terms https://cma.gov.sa/Market/imf/Documents/0511-1-23-100.pdf, read on 2026-12-21",
+  "label": "a fund manager's committee screen (Saudi); published as the most prominent of its rulings"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Alinma Investment, Shariah standards (section 25(d)) of a Saudi equity fund's terms, updated 2026-03-29, set by its Shariah supervisory committee and opened as 'the most prominent of them'",
+   "rule": "the standard",
+   "where": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "hierarchy_cites": [
+    "ALNM-C4",
+    "ALNM-C1",
+    "ALNM-C2",
+    "ALNM-C3",
+    "ALNM-C5"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "a second equity fund's terms (2026-03-02), the same controls; three more funds' terms (2026-03-02 to 2026-03-30) carry them too; the manager's fund page links the first fund's terms and the regulator's copy agrees, read 2026-12-21",
+   "rule": "shows the text is the manager's common text and current",
+   "where": "https://cma.gov.sa/Market/imf/Documents/0511-1-23-100.pdf",
+   "hierarchy_cites": [
+    "ALNM-C8",
+    "ALNM-C9"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the funds' terms, or the committee's own ruling on a term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "ALNM-Q3",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree; the denominator's 12-month average (ALNM-Q1) is held, read as two denominators",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "ALNM-C3"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.333,
+   "on_breach": "exclude",
+   "notes": [
+    "the total amount borrowed at riba, long- or short-term, at most 33.3% of total assets or the trailing average market value the text names, whichever is greater; read on the liabilities side",
+    "the engine computes no trailing average (ALNM-Q1): the denominator is read two ways, so a PASS needs the total-assets reading to pass too",
+    "statements: ALNM-Q8"
+   ],
+   "cites": [
+    "ALNM-C3",
+    "ALNM-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), third control"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALNM-Q1",
+     "field": "windows",
+     "term": "\"the average market value of the last 12 months\": sampling and end date",
+     "interim": "daily and month-end values, ending at the run's price date; the denominator is the greater of that average and total assets on each reading; decided only where both agree (as ALBC-Q2). The engine computes no 12-month average: it reads total assets and the higher of total assets and the price-date market capitalisation. A PASS on total assets passes the text on any average; a FAIL on both can fail a company the 12-month average would pass",
+     "cites": [
+      "ALNM-C3"
+     ]
+    },
+    {
+     "term_id": "ALNM-Q3",
+     "field": "open_lines",
+     "term": "B1's lines: \"the total amount borrowed at riba\"",
+     "interim": "as ALBC-Q1: count `loans`, `bonds`, `convertibles`, `hybrid` and `finance_lease`; `islamic_financing` and `sukuk_issued` are out; `operating_lease` and `lease_unspecified` computed in and out, decided only where both agree",
+     "cites": [
+      "ALNM-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "excluded_lines": [
+    "cash_non_earning",
+    "deposits_islamic"
+   ],
+   "open_lines": {
+    "term_id": "ALNM-Q2",
+    "interim": "held, not applied by the engine: the ownership of a prohibited thing and a non-compliant equity investment have no registry line, so a B2 PASS reads BORDERLINE (ALNM-Q2); the denominator's 12-month average (ALNM-Q1) is held, read as two denominators",
+    "lines": [
+     "loans_and_notes_receivable"
+    ]
+   },
+   "open_lines_cites": [
+    "ALNM-C1"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.333,
+   "on_breach": "exclude",
+   "notes": [
+    "the total of the prohibited activity or element, an investment, the ownership of a prohibited thing or an interest-bearing deposit, at most 33.3% of the same denominator; read on the assets side under investments, assets or cash",
+    "non-earning cash and Islamic deposits are out; a silent filing's deposit not called non-interest-bearing or Islamic counts (T4)",
+    "the denominator's average is open (ALNM-Q1)"
+   ],
+   "cites": [
+    "ALNM-C1",
+    "ALNM-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), first control"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALNM-Q1",
+     "field": "windows",
+     "term": "\"the average market value of the last 12 months\": sampling and end date",
+     "interim": "daily and month-end values, ending at the run's price date; the denominator is the greater of that average and total assets on each reading; decided only where both agree (as ALBC-Q2). The engine computes no 12-month average: it reads total assets and the higher of total assets and the price-date market capitalisation. A PASS on total assets passes the text on any average; a FAIL on both can fail a company the 12-month average would pass",
+     "cites": [
+      "ALNM-C3"
+     ]
+    },
+    {
+     "term_id": "ALNM-Q2",
+     "field": "open_lines",
+     "term": "B2's element: which lines are \"investments, assets or cash\"",
+     "interim": "count `deposits_interest_bearing`, `money_market_funds`, `government_securities`, `commercial_paper` and `debt_securities`; non-compliant equity investments computed in and out where a filing shows them, decided only where both agree (as almaqased); the engine has no line for them, so a PASS reads BORDERLINE; non-earning cash and Islamic deposits out; a silent filing's deposits presumed interest-earning (T4)",
+     "cites": [
+      "ALNM-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_tobacco",
+    "rev_pork",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_insurance_conventional",
+    "gain_noncompliant_derivatives"
+   ],
+   "open_lines": {
+    "term_id": "ALNM-Q5",
+    "interim": "both readings: rev_music, rev_cinema_film and income_other_unexplained (the text's caution on undisclosed revenue) counted and not counted, decided only where both agree",
+    "lines": [
+     "rev_music",
+     "rev_cinema_film",
+     "income_other_unexplained"
+    ]
+   },
+   "open_lines_cites": [
+    "ALNM-C2"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "revenue from the prohibited dealing, from interest-bearing investment, a prohibited activity, owning a prohibited thing or otherwise, at most 5% of the company's total revenue; interest counted; no majority test",
+    "undisclosed revenue is estimated with caution (the cautious bound)",
+    "total revenue is read two ways (ALNM-Q4)"
+   ],
+   "cites": [
+    "ALNM-C2",
+    "ALNM-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), second control"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALNM-Q4",
+     "field": "denominator",
+     "term": "B3's \"total revenue\": revenue alone, or with other income",
+     "interim": "both readings, decided only where both agree",
+     "cites": [
+      "ALNM-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "alinma-investment@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The standards state no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "for a holder: dividends received x the company's own B3 share, labelled interim (ALNM-Q7); gains OPEN",
+   "who_owes": "the fund's manager disposes of the prohibited revenue as the committee decides",
+   "gains": "not named in the text: printed, the amount OPEN, never zero (ALNM-Q7)",
+   "fund_held": {
+    "status": "defined",
+    "rule": "where companies invested in hold prohibited revenue, the manager disposes of it as the Shariah supervisory committee decides, both the amount and the recipient; no formula is stated",
+    "cites": [
+     "ALNM-C5"
+    ]
+   },
+   "cites": [
+    "ALNM-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), the procedures where compliance fails"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALNM-Q7",
+     "field": "base",
+     "term": "B5 for a holder: base, formula, gains",
+     "interim": "dividends x the company's own B3 share, labelled `interim`; gains `OPEN` (as ALBC-Q9)",
+     "cites": [
+      "ALNM-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "edition_change": "new_buys_only",
+   "sale_timing": {
+    "text": "new buys stop at once and the holding is sold as soon as possible, in the fund's interest; no deadline"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "the listed companies are studied periodically; the fund's universe is reassessed quarterly (section 3(a))",
+    "no deadline (ALNM-Q6); a changed control binds the fund's new investments only (edition_change: new_buys_only)"
+   ],
+   "cites": [
+    "ALNM-C5",
+    "ALNM-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), the periodic review"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALNM-Q6",
+     "field": "sale_timing",
+     "term": "B6's \"as soon as possible\": no deadline",
+     "interim": "due at once; the verdict line prints the days since the breach was first computed (as CHAM-Q8)",
+     "cites": [
+      "ALNM-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "the common list of every held religious set: conventional banks and conventional insurance, alcohol, tobacco, pork, gambling, adult entertainment (ALNM-Q5)",
+    "other activities are reported unscreened on that axis"
+   ],
+   "notes": [
+    "the manager may not invest in companies with prohibited purposes and activities; no activity is named and no test is stated (ALNM-Q5)",
+    "weapons and defence are not named; entity scope not stated: consolidated",
+    "revenue below the core-business line counts in B3",
+    "the controls are published as the most prominent of the committee's rulings (ALNM-Q9): every verdict line prints it"
+   ],
+   "cites": [
+    "ALNM-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d), the first rule"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALNM-Q5",
+     "field": "sectors",
+     "term": "B7's \"prohibited purposes and activities\": no list, no test",
+     "interim": "as ALBC-Q6: core business on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree, over the held religious sets' common list; other activities are reported unscreened on that axis",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    {
+     "term_id": "ALNM-Q9",
+     "field": "scope",
+     "term": "whether section 25(d) is the committee's whole standard (\"the most prominent of them\")",
+     "interim": "the controls are applied as stated; every verdict line prints that they are published as the most prominent of the committee's rulings (as ALBC-Q11)",
+     "cites": [
+      "ALNM-C4"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "alinma-investment@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The standards state no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "alinma-investment@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "murabaha deals only under the procedures the committee approves; other funds only after the committee's approval (section 25(d))",
+     "cites": [
+      "ALNM-C5"
+     ]
+    },
+    {
+     "rule": "derivatives only if compliant with the Shariah controls, to meet the fund's objectives or to hedge (section 3(f))",
+     "cites": [
+      "ALNM-C7"
+     ]
+    },
+    {
+     "rule": "financing up to the regulations' maximum, as the fund's Shariah standards allow (section 3); the edition's own terms state no lending rule; short selling and share class: N/A·NOT SOURCED",
+     "cites": [
+      "ALNM-C6"
+     ]
+    }
+   ],
+   "cites": [
+    "ALNM-C5",
+    "ALNM-C7",
+    "ALNM-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Section 25(d); sections 3(a) and 3(f)"
+    ],
+    "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "alinma-investment@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The standards state no cash-and-receivables ceiling."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "alinma-investment@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The manager publishes no list of compliant shares; the fund's benchmark, provided by a data vendor, is rebuilt quarterly from the compliant listed shares and no list is carried as a block."
+   }
+  }
+ ]
+}

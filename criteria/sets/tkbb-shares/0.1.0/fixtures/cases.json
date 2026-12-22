@@ -1,0 +1,411 @@
+{
+ "about": "tkbb-shares@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "tkbb-shares@0.1.0",
+ "companies": {
+  "EX-TK1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 3
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears every ratio with room: debt 15%, interest-bearing assets 10%, impermissible income 0.3% of total income",
+   "main_activity": "other"
+  },
+  "EX-TK2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 50,
+    "finance_lease": 400,
+    "cash_non_earning": 100,
+    "rev_interest": 3
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a lessee: finance leases 400 of total assets 1000 are out under the Guide (6.2), so debt is 5%: passes here and fails a set that counts finance leases",
+   "main_activity": "other"
+  },
+  "EX-TK3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 340,
+    "cash_non_earning": 100,
+    "rev_interest": 3
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-bearing debt 340 of total assets 1000 is 34%: B1 fails its 33% limit",
+   "main_activity": "other"
+  },
+  "EX-TK4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 330,
+    "cash_non_earning": 100,
+    "rev_interest": 3
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-bearing debt exactly 33.0% of total assets: B1 passes (the Standard says must not exceed), where a strict less-than set fails",
+   "main_activity": "other"
+  },
+  "EX-TK5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 200,
+    "crypto_assets": 100,
+    "derivative_assets": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): deposits 200, crypto-assets 100 and derivative assets 50 are 35% of total assets: B2 fails",
+   "main_activity": "other"
+  },
+  "EX-TK6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_interest": 60
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 60 on total income 1000 is 6%: B3 fails its 5% limit",
+   "main_activity": "other"
+  },
+  "EX-TK7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_tobacco_retail": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): retail tobacco income exactly 5.0% of total income: B3 passes (must not exceed)",
+   "main_activity": "other"
+  },
+  "EX-TK8": {
+   "about": "invented (every figure invented): no figure in the run at all: every TKBB test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-tk1-alone",
+   "company": "EX-TK1",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk2-alone",
+   "company": "EX-TK2",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk3-alone",
+   "company": "EX-TK3",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "tkbb-shares": "FAIL"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk4-alone",
+   "company": "EX-TK4",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk5-alone",
+   "company": "EX-TK5",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "tkbb-shares": "FAIL"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk6-alone",
+   "company": "EX-TK6",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "tkbb-shares": "FAIL"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-tk7-alone",
+   "company": "EX-TK7",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk8-alone",
+   "company": "EX-TK8",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "tkbb-shares": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-tk2-all-psx-tkbb",
+   "company": "EX-TK2",
+   "sets": [
+    "psx-meezan",
+    "tkbb-shares"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan,tkbb-shares",
+   "leads": {
+    "psx-meezan": "FAIL",
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk4-all-psx-tkbb",
+   "company": "EX-TK4",
+   "sets": [
+    "psx-meezan",
+    "tkbb-shares"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan,tkbb-shares",
+   "leads": {
+    "psx-meezan": "FAIL",
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tk1-all-psx-tkbb",
+   "company": "EX-TK1",
+   "sets": [
+    "psx-meezan",
+    "tkbb-shares"
+   ],
+   "policy": "all",
+   "combined": "BORDERLINE",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "tkbb-shares": "BORDERLINE"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

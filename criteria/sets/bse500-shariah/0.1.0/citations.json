@@ -1,0 +1,174 @@
+{
+ "_note": "Every quote behind bse500-shariah@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bse500-shariah/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "BSESH-C1",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "debt / total asset < 25%",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: Debt / Total Asset under 25% (Accounting-Based Screens 1, p. 4); Debt unqualified"
+  },
+  {
+   "id": "BSESH-C2",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "non-permissible revenue (including all interest incomes) / total revenue < 3%",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: Non-Permissible Revenue, all interest incomes included, over Total Revenue under 3% (Accounting-Based Screens 2, p. 4)"
+  },
+  {
+   "id": "BSESH-C3",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "non-permissible revenue includes all forms of revenue or income from non-permissible business activities (e.g., alcohol sales, gambling revenue, etc.) and also includes all forms of interest income",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: non-permissible revenue includes all forms of revenue or income from non-permissible business activities (e.g. alcohol sales, gambling revenue) and all forms of interest income (footnote 1, p. 4)"
+  },
+  {
+   "id": "BSESH-C4",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "interest incomes) / total revenue < 4%",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: the previous ceiling, 4%, until the change effective after the close of 19-Sept-2025 (Appendix, Methodology Changes, p. 14); under 3% since"
+  },
+  {
+   "id": "BSESH-C5",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "further examined for compliance with the following threshold on an ongoing basis",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1, B3: the accounting screens apply to companies left after the activity screen, on an ongoing basis (p. 4)"
+  },
+  {
+   "id": "BSESH-C6",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "dividend purification ratio calculates as follows: • dividends * (non-permissible revenue1 / total revenue",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: Dividend Purification Ratio = dividends x (non-permissible revenue / total revenue) (p. 4)"
+  },
+  {
+   "id": "BSESH-C7",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "companies involved in following activities as their core business are excluded: alcohol, conventional financial services, gambling, non-halal food, pork, tobacco, vulgar entertainment, narcotics are prohibited. companies involved in production, distribution, consumption, trading, advertising, marketing of these activities will be excluded",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: companies whose core business is alcohol, conventional financial services, gambling, non-halal food, pork, tobacco, vulgar entertainment or narcotics are excluded; so are companies involved in production, distribution, consumption, trading, advertising or marketing of them (p. 3)"
+  },
+  {
+   "id": "BSESH-C8",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "latest audited financial statement is reviewed to assess the company’s involvement in any shariah non-compliant activities. companies that are found to be involved in business non-compliant activities are removed",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "data basis: each company's latest audited financial statement is reviewed for non-compliant activities (sector screen, p. 3)"
+  },
+  {
+   "id": "BSESH-C9",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "has contracted with shariahcap llp to provide the list of shariah compliant stocks",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the publisher contracts ShariahCap LLP to provide the list of Shariah compliant stocks (p. 3)"
+  },
+  {
+   "id": "BSESH-C10",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "only common stocks are eligible for index inclusion",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: only common stocks are eligible for index inclusion (p. 5)"
+  },
+  {
+   "id": "BSESH-C11",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "on a quarterly basis, all common stocks in the bse 500 are screened for shariah compliance",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: on a quarterly basis all common stocks in the BSE 500 are screened for Shariah compliance (p. 5)"
+  },
+  {
+   "id": "BSESH-C12",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "no stocks are added to the index between rebalancings",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: no stock is added to the index between rebalancings (p. 6)"
+  },
+  {
+   "id": "BSESH-C13",
+   "tier": "publisher",
+   "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "quote": "the rebalancing reference date is after the close of market on the last trading day of february, may, august and november, respectively",
+   "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "9ed7a14b83939514668671b5a117e90d8db1749b7a5f798e653e1fd6188698db",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: the rebalancing reference date is after the close of the last trading day of February, May, August and November (p. 6)"
+  }
+ ]
+}

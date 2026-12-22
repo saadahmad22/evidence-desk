@@ -1,0 +1,227 @@
+{
+ "_note": "Every quote behind solactive-world-shariah-select@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/solactive-world-shariah-select/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "SOLWESS-C1",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "Leverage Compliance: Total Debt / Market Value of Equity (36-month average)",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: Total Debt over the 36-month average market value of equity (Appendix I (i))"
+  },
+  {
+   "id": "SOLWESS-C2",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "Cash Compliance: Cash & Cash Equivalents (short-term interest-bearing debt) / Market Value of Equity (36-month average)",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: the cash caption over the 36-month average market value of equity (Appendix I (ii))"
+  },
+  {
+   "id": "SOLWESS-C3",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "Revenue Share from Non-Compliant Activities: (Non-Permissible Income including all Interest Incomes, and revenue from non-compliant sectors) / Total Revenues",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: non-permissible income with all interest, plus non-compliant sector revenue, over Total Revenues (Appendix I (iii))"
+  },
+  {
+   "id": "SOLWESS-C4",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "leverage cash revenues from non-compliant activities >= 30% >= 5%",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the table's ratio-based limits: leverage >= 30%, cash >= 30%, revenues from non-compliant activities >= 5% exclude"
+  },
+  {
+   "id": "SOLWESS-C5",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "adult entertainment alcohol cinema defense & weapons conventional financial services (insurance, conventional banking, conventional financial institutions, mortgage, etc.) gambling/casino exclusion criterion >5% cumulatively",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the first six sector topics and the >5% cumulatively criterion (p. 6)"
+  },
+  {
+   "id": "SOLWESS-C6",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "gold/silver hedging music pork tobacco",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the last four sector topics (p. 7)"
+  },
+  {
+   "id": "SOLWESS-C7",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "the shariah eligibility screening data is defined by the data provider, on the basis of the criteria outlined in the table below",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the data provider supplies the screening data on the table's criteria (2.2(1)); the criteria are Solactive's"
+  },
+  {
+   "id": "SOLWESS-C8",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "“data provider” is idealratings",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the data provider is IdealRatings"
+  },
+  {
+   "id": "SOLWESS-C9",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "all companies for which an evaluation of these exclusion criteria is not possible due to insufficient and/or missing information or data are excluded",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "missing data: a company that cannot be evaluated is excluded (2.2(1)), carried as a sourced note, not built"
+  },
+  {
+   "id": "SOLWESS-C10",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "“selection day” is 20 business days before the scheduled gbs rebalance day",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the data basis and B6: screened on each Selection Day, 20 business days before the GBS Rebalance Day"
+  },
+  {
+   "id": "SOLWESS-C11",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "“gbs rebalance day\" is the first wednesday in february, may, august, and november",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the GBS Rebalance Day is the first Wednesday of February, May, August and November: quarterly"
+  },
+  {
+   "id": "SOLWESS-C12",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "3.2. extraordinary rebalance the index is not rebalanced extraordinarily",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: no extraordinary rebalance (3.2)"
+  },
+  {
+   "id": "SOLWESS-C13",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "on each selection day, the index administrator will revise the composition of the index",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: composition revised on each Selection Day (3.1)"
+  },
+  {
+   "id": "SOLWESS-C14",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "any dividends or other distributions are reinvested back into the index component paying the dividend or other distribution",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: dividends are reinvested in the index level (4.1), not a holder's purification rule"
+  },
+  {
+   "id": "SOLWESS-C15",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "an index committee composed of staff from solactive and its subsidiaries",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the index committee of Solactive staff amends the guideline (5.5)"
+  },
+  {
+   "id": "SOLWESS-C16",
+   "tier": "publisher",
+   "url": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "quote": "developed markets [global] quarterly",
+   "reference": "https://solactive.com/downloads/Guideline-Solactive-SOLWESS.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eef7995961fe04bbffbb01b60fed8d76d343259ed1e2ea3f345e45aa6d827725",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: the index is rebalanced quarterly (1.1, the key-data table's rebalancing-frequency column)"
+  },
+  {
+   "id": "SOLWESS-C17",
+   "tier": "publisher",
+   "url": "https://www.solactive.com/index/DE000SL0QHE7/",
+   "quote": "The Solactive World Equity Shariah Select Index aims to track the biggest 100 securities that are aligned with Shariah standards",
+   "reference": "https://www.solactive.com/index/DE000SL0QHE7/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "0287828b034da32c2e4e0f8dfd27f80c50fff5f73179665c522909d36b5b7846",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "8dc4d37455006f67238e02643d84a4e6d836e8af22aafe2c6cf03c7115968efd,cd81b3cfa42f7629f9b2e6fb37fabefb7a9a5c1bfa8cf4ee547fa4790197ab7d"
+   },
+   "supports": "the index page: the index this screen belongs to (ISIN DE000SL0QHE7)"
+  }
+ ]
+}

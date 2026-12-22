@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.bisb-bahrain",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Bahrain Islamic Bank's Shari'a Supervisory Board, fatwa 20/8 (resolution Q-4/428, approved 2009-03-01), Controls for dealing in company shares, adopting AAOIFI Shariah Standard No. (21) clause 3/4 by enumeration, in the Board's fatwa volumes: borrowing at interest < 30% and deposits at interest < 30% of the trailing 12-month average market value, prohibited revenue <= 5% of total revenues, purification on the share's portion, exit when a control fails; the bank's own rule for its share dealing, SS-21's 3/19 floor not listed",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "bisb-b3-10"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2009-03-01",
+  "term_prefix": "BISB",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/bisb-bahrain/0.1.0/evals/eval.py"
+  ]
+ }
+}

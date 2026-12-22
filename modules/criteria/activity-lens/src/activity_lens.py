@@ -236,11 +236,16 @@ class Fetcher:
 
 
 # ---------------------------------------------------------------------------------------------------------- helpers
+# A tag is `<` then a letter, `/`, `!` or `?`. A raw `<` before a space or digit ("< 30 %") is text: the old `<[^>]+>` ate every
+# word up to the next `>`. Mutant: mutants.py restores the old pattern.
+TAG = r'<(?=[A-Za-z/!?])[^>]*>'
+
+
 def text(s):
     """Visible text of an HTML fragment: inline tags vanish (a word split by a <span> stays one word), others are a space."""
     s = re.sub(r'(?is)<(script|style|head)\b.*?</\1>', ' ', s or '')
     s = re.sub(r'(?i)</?(?:span|a|b|i|u|em|strong|font|sup|sub|ix:[a-z]+)\b[^>]*>', '', s)
-    s = re.sub(r'<[^>]+>', ' ', s)
+    s = re.sub(TAG, ' ', s)
     return re.sub(r'\s+', ' ', html.unescape(s).replace('\xa0', ' ')).strip()
 
 

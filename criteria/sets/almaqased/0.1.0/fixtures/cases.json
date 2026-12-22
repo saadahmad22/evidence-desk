@@ -1,0 +1,499 @@
+{
+ "about": "almaqased@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "almaqased@0.1.0",
+ "companies": {
+  "EX-AL1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 15% and conventional deposits 10% of total assets, interest income 0.4% of revenue: inside every one-third and 5% line"
+  },
+  "EX-AL2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 2000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 380,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 38% of total assets: B1 fails the one-third line, where aaoifi-ss21 (30% of a market cap twice as large) passes: a SPLIT"
+  },
+  "EX-AL3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 380,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): conventional deposits 38% of total assets: B2 fails"
+  },
+  "EX-AL4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0% or 7.3% with other income 100: B3 fails on both readings"
+  },
+  "EX-AL5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: ALMQ-Q3 splits, BORDERLINE"
+  },
+  "EX-AL6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 25% without the operating lease and 35% with it: ALMQ-Q6 splits, BORDERLINE"
+  },
+  "EX-AL7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "derivative_assets": 300,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): investments 10% without derivative assets and 40% with them: ALMQ-Q5 splits, BORDERLINE"
+  },
+  "EX-AL8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a pure company: no prohibited financing, investment or income shown"
+  },
+  "EX-AL9": {
+   "about": "invented (every figure invented): no figure in the run at all: every Almaqased test is N/A"
+  },
+  "EX-AL10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 20% and conventional deposits 20% of total assets: each part inside one third, the sum 40% over it (ALMQ-Q2 sum reading), BORDERLINE"
+  },
+  "EX-AL11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 30,
+    "income_other_unexplained": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the 0.25% line and 6.0% with it (ALMQ-Q4), BORDERLINE"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-al1-alone",
+   "company": "EX-AL1",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al2-alone",
+   "company": "EX-AL2",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "almaqased": "FAIL"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al3-alone",
+   "company": "EX-AL3",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "almaqased": "FAIL"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al4-alone",
+   "company": "EX-AL4",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "almaqased": "FAIL"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-al5-alone",
+   "company": "EX-AL5",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-al6-alone",
+   "company": "EX-AL6",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al7-alone",
+   "company": "EX-AL7",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al8-alone",
+   "company": "EX-AL8",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al9-alone",
+   "company": "EX-AL9",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "almaqased": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-al2-all-aaoifi-almq",
+   "company": "EX-AL2",
+   "sets": [
+    "aaoifi-ss21",
+    "almaqased"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·almaqased",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "almaqased": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "almaqased": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al3-all-aaoifi-almq",
+   "company": "EX-AL3",
+   "sets": [
+    "aaoifi-ss21",
+    "almaqased"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "almaqased": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "almaqased": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al10-alone",
+   "company": "EX-AL10",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-al11-alone",
+   "company": "EX-AL11",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

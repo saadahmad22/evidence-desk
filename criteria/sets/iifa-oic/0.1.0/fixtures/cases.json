@@ -1,0 +1,464 @@
+{
+ "about": "iifa-oic@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "iifa-oic@0.1.0",
+ "companies": {
+  "EX-IF1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): no loans, no interest-bearing deposits and no interest income: B1-B3 pass at their zero; B4 and B7 are unscreened",
+   "main_activity": "other"
+  },
+  "EX-IF2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 10,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): loans 10 on total assets 1000 (1%): a zero-tolerance set fails B1 on any amount, where a 30% set passes it",
+   "main_activity": "other"
+  },
+  "EX-IF3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 5,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): an interest-bearing deposit of 5: B2 fails at zero",
+   "main_activity": "other"
+  },
+  "EX-IF4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 1
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 1 on revenue 1000 (0.1%): B3 fails at zero, where the 5% sets pass it",
+   "main_activity": "other"
+  },
+  "EX-IF5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "finance_lease": 50,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a finance lease of 50 and no loans: IIFA-Q2 counts it in one reading and not the other, so B1 is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-IF6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "money_market_funds": 30,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a money market fund holding of 30: no resolution names it, so B2 reads it both ways and is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-IF7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "cash_non_earning": 100,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash of 100 the filing calls non-interest-bearing: out of B2 (86 First, 222), so B2 passes",
+   "main_activity": "other"
+  },
+  "EX-IF8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "rev_tobacco": 20,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): tobacco revenue of 20: IIFA-Q4 counts tobacco in one reading and not the other, so B3 is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-IF9": {
+   "about": "invented (every figure invented): no figure in the run at all: every iifa-oic test is N/A"
+  },
+  "EX-IF10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 290,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): loans 290 on total assets and market value 1000 (29%): within aaoifi-ss21 (30% of market value) and over this set at zero: a SPLIT",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-if1-alone",
+   "company": "EX-IF1",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "iifa-oic": "PASS"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if2-alone",
+   "company": "EX-IF2",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if3-alone",
+   "company": "EX-IF3",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if4-alone",
+   "company": "EX-IF4",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-if5-alone",
+   "company": "EX-IF5",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "iifa-oic": "BORDERLINE"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if6-alone",
+   "company": "EX-IF6",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "iifa-oic": "BORDERLINE"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if7-alone",
+   "company": "EX-IF7",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "iifa-oic": "PASS"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if8-alone",
+   "company": "EX-IF8",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "iifa-oic": "BORDERLINE"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-if9-alone",
+   "company": "EX-IF9",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "iifa-oic": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-if10-alone",
+   "company": "EX-IF10",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if10-all-ss21-iifa",
+   "company": "EX-IF10",
+   "sets": [
+    "aaoifi-ss21",
+    "iifa-oic"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·iifa-oic",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "iifa-oic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-if2-all-ss21-iifa",
+   "company": "EX-IF2",
+   "sets": [
+    "aaoifi-ss21",
+    "iifa-oic"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·iifa-oic",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "iifa-oic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

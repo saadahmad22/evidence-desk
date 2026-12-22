@@ -1,0 +1,411 @@
+{
+ "_note": "Every quote behind iifa-oic@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/iifa-oic/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "IIFA-C1",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "prohibition is the primary judgment regarding participation in joint-stock companies that may sometimes engage in prohibited transactions such as ribā-based transactions, even though their main activities may be lawful under shariah.",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B1-B3: prohibition is the primary judgment regarding participation in companies that may sometimes engage in prohibited transactions such as riba, even though their main activities are lawful (63 First): no ratio is stated"
+  },
+  {
+   "id": "IIFA-C2",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "there is no legal disagreement on the prohibition of participating in companies whose main purpose is haram, such as engaging in ribā- based transactions, forbidden products, and trading them.",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B7: no legal disagreement on the prohibition of participating in companies whose main purpose is haram, such as riba-based transactions and forbidden products (63 First)"
+  },
+  {
+   "id": "IIFA-C3",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32514.html",
+   "quote": "having noted that no resolution has yet been issued on these companies although two seminars have been held on this subject and a preliminary resolu- tion has been issued by the academy at its seventh session, followed by another resolution at its eighth session,",
+   "reference": "https://iifa-aifi.org/en/32514.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a3d537d8eccdc2644501b8eca627a305c01691d4d3ef9505bb105053a5a8744d",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "4c7934ff30ab9ce6a996a81f5f98cfe32d60bba0e78483a8ad5ad18e04101d57"
+   },
+   "supports": "the base rule's standing: no resolution has yet been issued on companies with lawful activities that borrow or deposit at interest (87)"
+  },
+  {
+   "id": "IIFA-C4",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32514.html",
+   "quote": "whose objective and main activities are permissible, but bor- row or deposit funds on a usurious basis,",
+   "reference": "https://iifa-aifi.org/en/32514.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a3d537d8eccdc2644501b8eca627a305c01691d4d3ef9505bb105053a5a8744d",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "4c7934ff30ab9ce6a996a81f5f98cfe32d60bba0e78483a8ad5ad18e04101d57"
+   },
+   "supports": "B1-B3: the question No. 87 postpones: companies whose main activities are permissible but which borrow or deposit funds on a usurious basis"
+  },
+  {
+   "id": "IIFA-C5",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32514.html",
+   "quote": "to postpone the examination of this subject provided",
+   "reference": "https://iifa-aifi.org/en/32514.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a3d537d8eccdc2644501b8eca627a305c01691d4d3ef9505bb105053a5a8744d",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "4c7934ff30ab9ce6a996a81f5f98cfe32d60bba0e78483a8ad5ad18e04101d57"
+   },
+   "supports": "B1-B3 revisable_if: the Academy postpones the examination of those companies (87 First)"
+  },
+  {
+   "id": "IIFA-C6",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32864.html",
+   "quote": "second: in principle, companies are permissible as long as they do not per- form shariah-banned activities. however, if the main line of business is prohib- ited, such as usury-based banks or companies that entirely or partially deal in prohibited things such as narcotics, pornography, or pigs, these are prohibited companies, and it is prohibited to own or trade their shares.",
+   "reference": "https://iifa-aifi.org/en/32864.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "acecddbe1ed3f80459470b952d5c09914e55f57cb833e975cf3be1ed7cfa73a0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "f6c475e783e1612256ad3f9b2daa1a8a8f04f29a26d4463e295fb47eb90ef220"
+   },
+   "supports": "B7: usury-based banks and companies that entirely or partially deal in narcotics, pornography or pigs are prohibited companies; it is prohibited to own or trade their shares (130 Second)"
+  },
+  {
+   "id": "IIFA-C7",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32864.html",
+   "quote": "third: it is prohibited for the company to issue jouissance shares, preference shares, or bonds.",
+   "reference": "https://iifa-aifi.org/en/32864.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "acecddbe1ed3f80459470b952d5c09914e55f57cb833e975cf3be1ed7cfa73a0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "f6c475e783e1612256ad3f9b2daa1a8a8f04f29a26d4463e295fb47eb90ef220"
+   },
+   "supports": "B1 and B9: the company may not issue jouissance shares, preference shares or bonds (130 Third)"
+  },
+  {
+   "id": "IIFA-C8",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32234.html",
+   "quote": "any increase or interest on a matured debt in exchange for an exten- sion of the maturity date, and in case the borrower is unable to pay and the increase (or interest) on loan at the inception of its agreement are both forms of usury, which are therefore prohibited in shariah.",
+   "reference": "https://iifa-aifi.org/en/32234.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a587c93f07be879a82722df78f6056df4d19d1de6a7e6d428fc78c0f3ca9f315",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "5a1dd6c2993906cea93a62a3ec6f42f1a5a0c6b3073e24324422203229e0c40b,643579ae175de730d515e32249511c7e67fec0f711f411eb91873d6ae7c78ff2"
+   },
+   "supports": "B1 and B3: interest on a loan at inception, and any increase on a matured debt for an extension, are riba (10 First)"
+  },
+  {
+   "id": "IIFA-C9",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32428.html",
+   "quote": "the bonds which represent a commitment to pay its amount along with an interest related to its nominal value or to a predetermined profit are prohibited in shariah. their issues, their purchase and their trading, all are pro- hibited because they are interest-bearing loans, no matter whether their issuing authority belongs to the private sector or is a state-affiliated public entity.",
+   "reference": "https://iifa-aifi.org/en/32428.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b21b9d00f3fa0dfa117a3b9f8e4aa40cc28a451b13117618998d63151cca8dfa",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "01a785abb5835ffffc48a560c77da69cf3bb489cc2cdc5c94e253e6b6a8095bb,7021a4feaa98f100ca4040880c8604b5410ff5bc1fbba91dd48eccceea78cc03"
+   },
+   "supports": "B1 and B2: bonds paying interest are prohibited to issue, buy and trade, of any issuer (60 First)"
+  },
+  {
+   "id": "IIFA-C10",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32428.html",
+   "quote": "second: the “zero coupon bonds” are also prohibited because they are loans sold at a price inferior to their nominal value, and the owners of such bonds benefit from the difference in their prices which is considered a discount on the bonds.",
+   "reference": "https://iifa-aifi.org/en/32428.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b21b9d00f3fa0dfa117a3b9f8e4aa40cc28a451b13117618998d63151cca8dfa",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "01a785abb5835ffffc48a560c77da69cf3bb489cc2cdc5c94e253e6b6a8095bb,7021a4feaa98f100ca4040880c8604b5410ff5bc1fbba91dd48eccceea78cc03"
+   },
+   "supports": "B1 and B2: zero-coupon bonds and prize bonds are also prohibited (60 Second, Third)"
+  },
+  {
+   "id": "IIFA-C11",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32511.html",
+   "quote": "second: bank deposits are of two categories depending on the type of actual banking operations: deposits for which interest is paid, as in the case of usury-based banks, being usury loans, are prohibited whether they are call deposits (current accounts) or term deposits, notice deposits, or savings accounts.",
+   "reference": "https://iifa-aifi.org/en/32511.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8e3740c7453aa36249a0eb95b1460fd15c976887c96af1b0bd96c9a9897f255b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "2e5ba6b8b74cf3e8c6044202f01d4089e3a2941cf3c7b28183d22d3d5b825b41,96a591bc778ef01f52f4523fec88ab63ba01a4f627fe5238870d69b78813a1b9"
+   },
+   "supports": "B2: deposits on which interest is paid are prohibited, call or term (86 Second)"
+  },
+  {
+   "id": "IIFA-C12",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32511.html",
+   "quote": "deposits placed in banks, which are seriously shariah-compliant through an investment contract for a profit share, are considered as muḍārabah capital, and are therefore subject to the rulings applicable to muḍārabah (qirad)",
+   "reference": "https://iifa-aifi.org/en/32511.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8e3740c7453aa36249a0eb95b1460fd15c976887c96af1b0bd96c9a9897f255b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "2e5ba6b8b74cf3e8c6044202f01d4089e3a2941cf3c7b28183d22d3d5b825b41,96a591bc778ef01f52f4523fec88ab63ba01a4f627fe5238870d69b78813a1b9"
+   },
+   "supports": "B2: investment deposits for a profit share are mudarabah capital, out (86 Second)"
+  },
+  {
+   "id": "IIFA-C13",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32511.html",
+   "quote": "call deposits (current accounts) whether at islamic banks or usu- ry-based banks, are considered as loans in the shariah perspective",
+   "reference": "https://iifa-aifi.org/en/32511.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8e3740c7453aa36249a0eb95b1460fd15c976887c96af1b0bd96c9a9897f255b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "2e5ba6b8b74cf3e8c6044202f01d4089e3a2941cf3c7b28183d22d3d5b825b41,96a591bc778ef01f52f4523fec88ab63ba01a4f627fe5238870d69b78813a1b9"
+   },
+   "supports": "B2: current accounts, in Islamic and interest-based banks alike, are loans (86 First)"
+  },
+  {
+   "id": "IIFA-C14",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/6238.html",
+   "quote": "2) material advantages are the additional items, benefits, and funds added to the fixed deposit in the current account, and which are similar to material premiums for taking loans such as flight tickets, electric and electronic devices, and so forth. whether these material advantages are conditional or unconditional and if they were a motive for loaning, the shariah ruling on this kind of advantages is prohibition, because of its amount and duration",
+   "reference": "https://iifa-aifi.org/en/6238.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "98349bb4f0879dec4a77b66b788b67faf5848455d40d8c3ca5623a4fd7cde3c1",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "4b781e5114b46121f972fe2b847fe621eb96ef11d5d3af0ace5242a646c82d62,54e10953caf0ab9b182eb9c754104e081b340953efbf80ea39e3e87fda03aa5a,bbe0c93db29aed23f36c2996c5e594888110fe8f7ef4fa36238baf9db8cffef9"
+   },
+   "supports": "B2: material advantages tied to a current account's amount and duration are prohibited as interest-like additions (222 Third)"
+  },
+  {
+   "id": "IIFA-C15",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "options contracts are a new type of contracts that do not fall under any one of the shariah nominate contracts. since the object of the contract is neither a sum of money nor a utility or a financial right which may be waived, then the contract is not permissi- ble, according to shariah. since these contracts are initially not permissible, neither is their trading.",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B3 and B9: options contracts are not permissible, nor is their trading (63 Second)"
+  },
+  {
+   "id": "IIFA-C16",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "sale and purchase of the index are not permissible since they are pure gambling and constitute the sale of something fictitious (non-existent).",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B3 and B9: sale and purchase of an index is pure gambling (63 Third)"
+  },
+  {
+   "id": "IIFA-C17",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "third mode: the contract provides for delivering a described and se- cured merchandise at some future date, and payment of its delivery price. it also stipulates that it shall end with the actual delivery and receipt of the merchandise. this contract is not permissible in shariah",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B9: the third mode of commodity contract, deferred delivery and deferred price, is not permissible unless it meets salam (63 Third)"
+  },
+  {
+   "id": "IIFA-C18",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "fourth mode: the contract stipulates delivering a described and secured merchandise at a future date, and the payment of its delivery price. the contract, however, does not stipulate that it shall end with the actual de- livery and receipt of the merchandise, and thus it may be terminated by an opposite contract. this type of contract is the most prevalent in the commodity markets and it is essentially not permissible by shariah.",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B9: the fourth mode of commodity contract is not permissible (63 Third)"
+  },
+  {
+   "id": "IIFA-C19",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "it is not permissible to purchase a share with an interest-based loan offered to the purchaser by the broker or any other party against pawning of the share as this is involves a ribā (usury) transaction and its consolidation by mortgage,",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B9: purchase of a share with an interest-based loan against a pledge of the share is not permissible (63 First 7)"
+  },
+  {
+   "id": "IIFA-C20",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "it is also not permissible to sell a share that the seller does not possess but has received a pledge from the broker to be loaned the share at the time of delivery since such a deal falls within the framework of selling something that the seller does not",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B9: sale of a share the seller does not possess on a broker's promise to lend it is not permissible (63 First 7)"
+  },
+  {
+   "id": "IIFA-C21",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32438.html",
+   "quote": "it is not permissible to issue premium shares with financial priveleges that involve guaranteed payment of the capital or of a certain amount of profit or ensure precedence over other shares at the time of liquidation or distribution of dividends. it is, however, permissible to give certain shares such priveleges relating to procedural or administrative matters.",
+   "reference": "https://iifa-aifi.org/en/32438.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "18d718116f2bafff7bbd6d93ae513731dd0e1f94896e9bbec63db3067e1f7438",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1a30e394493308d74e3b138b9a71aea15f3ba2fee7855cf451d43f77cb59237f"
+   },
+   "supports": "B9: premium shares with financial privileges are not permissible; privileges on procedural or administrative matters are (63 First 6)"
+  },
+  {
+   "id": "IIFA-C22",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/6235.html",
+   "quote": "some of these formulas have already been deemed illicit by the academy resolution, such as in the case of options , most of futures , as well as deferred exchanges, by virtue of the resolution concept on financial markets.",
+   "reference": "https://iifa-aifi.org/en/6235.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b1bca035cceeb721904aef14557b07234b077c0643605b366d1c928dcfdf2494",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "2ba16b876dedf1274214d05f482473f72adf2eb9dc593346e05d00e8b1dd9a53,cb52267b8e91a6d0434fe62a2c24bbf6958425ae6d264aaa1f753405bbb59ea1"
+   },
+   "supports": "B3 and B9: options, most futures and deferred exchanges are already deemed illicit by the Academy (224 First)"
+  },
+  {
+   "id": "IIFA-C23",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/33165.html",
+   "quote": "both parties make binding commitments one to the other to enter into a currency exchange contract on a specified future day and at a pre-determined exchange rate. shariah ruling: it is not permissible to utilize the binding mutual commitment as a hedging mode for currency exchange contracts.",
+   "reference": "https://iifa-aifi.org/en/33165.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "d5986e53072dfade9c31f8cb2481ce091ed550ee432433c8437a7beed809a792",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "e53dad96fe8404e449f2a2f02d2424f2d54d942dc62af8637cd5c14ea32e31fe"
+   },
+   "supports": "B9: binding mutual commitments to a currency exchange are not permissible as a hedge (238)"
+  },
+  {
+   "id": "IIFA-C24",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/32229.html",
+   "quote": "the commercial insurance contract with a fixed periodical premium, which commercial insurance companies commonly use, is a contract that con- tains major elements of deceit that void the contract and is therefore prohibited by shariah.",
+   "reference": "https://iifa-aifi.org/en/32229.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "619e146cdeced637b268618956e6c9585818048b3c01c5e4d035a8caba2a7100",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1f7aa83696ecfefef61cf259f3ec6e001a86840cd83af56cbb69c0b16a04707b,564d24852b456f3b97802d0eb40eaec942f32efbade66fb2863e1b99e7dcb8f3"
+   },
+   "supports": "B7: commercial insurance with a fixed premium is prohibited (9 First)"
+  },
+  {
+   "id": "IIFA-C25",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/6228.html",
+   "quote": "1) it is not permissible to trade companies shares if their assets constitute only debts, except when conforming to shariah rulings on debts management. 2) it is not permissible to trade companies shares if their assets constitute only money whether in the period of subscription or afterwards, and before a portion of the financial capital turns into fixed assets at a rate of 10 %.",
+   "reference": "https://iifa-aifi.org/en/6228.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e74d1de979bdc2187656ffd8d9388ddf750cd75247b59fc8cb040b742fb42a08",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "807943641a33c1d26b65dd9e567b33d729f2f9c8fe886be928ba538069decbd3"
+   },
+   "supports": "B4: shares are not tradable where assets are only debts, or only money before 10% of the capital has turned into fixed assets (226 Second 1-2)"
+  },
+  {
+   "id": "IIFA-C26",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/6228.html",
+   "quote": "3) if shares assets were composed of items, benefits, money, and debts; and if the predominance of items and benefits over debts and money was not fulfilled while they were equal; or if money and debts were predominant; or if it has not been possible to know it; therefore, the principle of dependency shall be proceeded. the criteria of this principle are the existence of the subordinate, which is the activity, work, the entity in charge (administrative organ) of trading money. in this case, it is permissible to trade sukuk without consideration of the percentage of money and debts in its assets as it is considered a subordinate -in this case- to the original subordinator, and it is not independent;",
+   "reference": "https://iifa-aifi.org/en/6228.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e74d1de979bdc2187656ffd8d9388ddf750cd75247b59fc8cb040b742fb42a08",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "807943641a33c1d26b65dd9e567b33d729f2f9c8fe886be928ba538069decbd3"
+   },
+   "supports": "B4: dependency: where the activity, work and the entity in charge exist, shares trade whatever the share of money and debts (226 Second 3)"
+  },
+  {
+   "id": "IIFA-C27",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/6228.html",
+   "quote": "the criteria for this regulation is that items and benefits should constitute more than a half (of the securities) (>50%).",
+   "reference": "https://iifa-aifi.org/en/6228.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e74d1de979bdc2187656ffd8d9388ddf750cd75247b59fc8cb040b742fb42a08",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "807943641a33c1d26b65dd9e567b33d729f2f9c8fe886be928ba538069decbd3"
+   },
+   "supports": "B4: items and benefits above 50% is the test for securities with no trading activity (226 Third)"
+  },
+  {
+   "id": "IIFA-C28",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/56070.html",
+   "quote": "the resolutions of the international islamic fiqh academy are to be considered a supreme sharī‘ah reference for the member states of the organization of islamic cooperation and for muslim communities globally",
+   "reference": "https://iifa-aifi.org/en/56070.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5dd66e0b2dabc74dbc69dadfbafe91af145268dc57cdc98b747b681b08cd9056",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "103bcc31f8076e432f970c3353d5b72cdf1f63593113dbf09b66bb772f56891b,fe37ac8e756b9be1de4d61e154fba2cda0f13d81e5ea7ac0dc34899303cf95c1"
+   },
+   "supports": "the Academy's resolutions are a supreme Shariah reference for OIC member states and Muslim communities (262 Fifth)"
+  },
+  {
+   "id": "IIFA-C29",
+   "tier": "publisher",
+   "url": "https://iifa-aifi.org/en/sessions",
+   "quote": "26th session: state of qatar - doha 6–10 dhu al-qa’dah 1446 / 4–8 may 2025",
+   "reference": "https://iifa-aifi.org/en/sessions",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b1448205b77df40bee8041b13564ecd87f7cd0a54fd33e5c7cef472a21feaa4f",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "091d1a5430744954b984b83179a7f20b200c9143bcd1aa2d710359ae64c791f2"
+   },
+   "supports": "current: the 26th session (Doha, May 2025) is the latest on the Academy's list of sessions"
+  }
+ ]
+}

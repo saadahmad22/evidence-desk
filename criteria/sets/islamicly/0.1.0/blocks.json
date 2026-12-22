@@ -1,0 +1,442 @@
+{
+ "set": "islamicly@0.1.0",
+ "header": {
+  "standard": "Islamicly, Shariah Control Committee, Annexure to Master Certificate I-EF12M190 (2026-07-28), with its main screening page, its board update and its 90-day ruling",
+  "source": "https://pic.islamicly.com/certificate/islamicly/Islamicly_Shariah_Stock_Screening_Certification_English.pdf",
+  "published": "2026-07-28 (the Annexure); the board update 2026-09-09; the 90-day ruling 2021-02-26",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's page as served that day; sha256 of each text in citations.json; the Annexure scan holds no text layer)",
+  "reading": "the Annexure https://pic.islamicly.com/certificate/islamicly/Islamicly_Shariah_Stock_Screening_Certification_English.pdf, the main page https://www.islamicly.com/home/screeningProcess, the update https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/ and the ruling https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/, read on 2026-12-21",
+  "label": "a screening platform's certified screen; a configuration of S&P Shariah"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Islamicly Shariah Control Committee, Annexure to Master Certificate I-EF12M190 (London, 2026-07-28), read through the publisher's own text pages: the board update of the 2026-07-28 meeting and the main screening page",
+   "rule": "the standard; the Annexure governs and the retail pages lag or add to it; the Annexure is an image-only PDF, so no quote of it is cited (sha256 in standard_notes.md)",
+   "where": "https://pic.islamicly.com/certificate/islamicly/Islamicly_Shariah_Stock_Screening_Certification_English.pdf",
+   "hierarchy_cites": [
+    "ISL-C7",
+    "ISL-C6",
+    "ISL-C25"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the board's ruling on a holding that turns non-compliant (2021-02-26)",
+   "rule": "B6 and the gains purified after day 90",
+   "where": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
+   "hierarchy_cites": [
+    "ISL-C21"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is named"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later Annexure, a definition of Total Income, or the board's statement on the retail-only rules",
+ "values": [
+  {
+   "block": "B1",
+   "set": "islamicly@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "ISL-Q4",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree (as SPSH-Q1); finance_lease, convertibles and hybrid counted; islamic_financing and sukuk_issued out",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "ISL-C3"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "debt over the 36-month average market value of equity, below 30% since the board meeting of 2026-07-28 (33% before); no spot test",
+    "lines in: long-term, short-term and current-portion interest-bearing debt as the management discloses it, and overdrafts and bridge loans; lines out: non-interest-bearing operating liabilities, Islamic debt, non-interest-bearing debt, a sovereign body's non-interest loans"
+   ],
+   "cites": [
+    "ISL-C1",
+    "ISL-C2",
+    "ISL-C3",
+    "ISL-C4",
+    "ISL-C7",
+    "ISL-C8",
+    "ISL-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annexure p5 (Leverage Compliance); main page; board update"
+    ],
+    "url": "https://www.islamicly.com/home/screeningProcess",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ISL-Q3",
+     "field": "denominator",
+     "term": "the 36-month window's end date, and as of when the total number of shares outstanding is taken",
+     "interim": "daily closes over the 36 months ending at the last close before the screen date, times shares outstanding from the latest filing's cover, each with its E-id; the multi-class and short-history rules apply as written",
+     "cites": [
+      "ISL-C11",
+      "ISL-C12",
+      "ISL-C13"
+     ]
+    },
+    {
+     "term_id": "ISL-Q4",
+     "field": "open_lines",
+     "term": "B1's lines beyond the main page's four: leases (finance, operating, unclassified), convertibles, hybrids and the 'etc.'",
+     "interim": "operating_lease and lease_unspecified computed in and out, decided only where both agree (as SPSH-Q1); finance_lease, convertibles and hybrid counted; islamic_financing, sukuk_issued and non-interest-bearing debt out, as the main page says",
+     "cites": [
+      "ISL-C3",
+      "ISL-C4"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "islamicly@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "deposits_islamic",
+    "cash_islamic_account",
+    "government_securities",
+    "commercial_paper",
+    "money_market_funds"
+   ],
+   "excluded_lines": [
+    "sukuk_held"
+   ],
+   "open_lines": {
+    "term_id": "ISL-Q5",
+    "interim": "both readings: all cash and every deposit counted, Islamic ones included; sukuk held out; equity_securities (marketable securities) and debt_securities (long-term interest-bearing securities) each computed in and out, decided only where both agree",
+    "lines": [
+     "equity_securities",
+     "debt_securities"
+    ]
+   },
+   "open_lines_cites": [
+    "ISL-C9"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "(cash and deposits + interest-bearing securities) over the 36-month average market value of equity, below 30%; reinstated on 2026-07-28 (removed in June 2024)",
+    "the main page's nine lines: cash in hand, cash in current accounts, cash deposits, term deposits, short-term interest-based securities, marketable securities, short-term investments held for sale or trading, government bonds held as short-term investments, mutual and other equity funds held for sale or trading"
+   ],
+   "cites": [
+    "ISL-C5",
+    "ISL-C6",
+    "ISL-C9",
+    "ISL-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annexure p5 (Cash Compliance); board update"
+    ],
+    "url": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ISL-Q5",
+     "field": "open_lines",
+     "term": "B2's 'Cash & Deposits': whether Islamic deposits count (the Annexure says all deposits; the main page's old box excludes Islamic investments); 'marketable securities' (equity in or out); long-term interest-bearing securities (the page lists short-term ones)",
+     "interim": "all cash and every deposit counted, Islamic ones included; sukuk held out (not interest-bearing); marketable securities and long-term debt securities each on two readings (in; out), decided only where both agree",
+     "cites": [
+      "ISL-C6",
+      "ISL-C9",
+      "ISL-C10"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "islamicly@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "operating-business non-permissible income including all interest income, over total income, below 5%; cumulative, one test with B7; no majority test",
+    "'Total Income' is read two ways (ISL-Q1): (a) total revenue and (b) total revenue plus other income, decided only where both agree"
+   ],
+   "cites": [
+    "ISL-C14",
+    "ISL-C15",
+    "ISL-C17"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annexure pp4-5; main page"
+    ],
+    "url": "https://www.islamicly.com/home/screeningProcess",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ISL-Q1",
+     "field": "denominator",
+     "term": "'Total Income', the denominator of B3 and B5: the Annexure does not define it; the retail pages divide by total revenue, and one retail page by total operating income",
+     "interim": "B3 on two readings, (a) total revenue and (b) total revenue plus all interest income plus other income, decided only where both agree; B5 computed on both, the larger owed (as SPSH-Q3)",
+     "cites": [
+      "ISL-C17",
+      "ISL-C18"
+     ]
+    },
+    {
+     "term_id": "ISL-Q2",
+     "field": "exceptions",
+     "term": "'IPO company' (B3's tolerance for non-operating interest), with no period after listing stated",
+     "interim": "not taken: B3's main test runs on every company, and one that would pass only through the IPO tolerance is BORDERLINE (as SPSH-Q4's exemption)",
+     "cites": [
+      "ISL-C13"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "islamicly@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The Annexure and the main page state no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "islamicly@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "dividends x (operating non-permissible income + all interest income + non-permissible investment income + non-permissible non-operating income) / Total Income; owed on dividends received; trading gains are out",
+   "who_owes": "the holder who receives the dividend",
+   "gains": "trading gains out of the base",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the main page states no rule for a fund held. URL tried: https://www.islamicly.com/home/screeningProcess"
+   },
+   "cites": [
+    "ISL-C17",
+    "ISL-C18",
+    "ISL-C19",
+    "ISL-C20"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annexure pp5-6; main page, Dividend & Purification Ratio"
+    ],
+    "url": "https://www.islamicly.com/home/screeningProcess",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ISL-Q1",
+     "field": "base",
+     "term": "'Total Income', the denominator of B5",
+     "interim": "B5 computed on both readings of Total Income (total revenue; total revenue plus all interest income plus other income), the larger owed, both printed (as SPSH-Q3)",
+     "cites": [
+      "ISL-C17",
+      "ISL-C18"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "islamicly@0.1.0",
+   "status": "defined",
+   "buffer": "none: no band; a breach fails at the next screen",
+   "sale_timing": {
+    "days": 90,
+    "text": "a holding bought compliant that turns non-compliant: 90 days to exit; gains to day 90, or the earlier sale, are kept; every gain after day 90 is purified until the sale"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "exit within 90 days of turning non-compliant; gains after day 90 purified until the sale"
+   },
+   "notes": [
+    "no band (S&P's two-point band over three evaluation periods is not here); the board's ruling is the holder's 90 days"
+   ],
+   "cites": [
+    "ISL-C21",
+    "ISL-C22"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "the board's ruling on a stock that changes compliance"
+    ],
+    "url": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ISL-Q9",
+     "field": "sale_timing",
+     "term": "the date a holding 'turns non-compliant' (the platform's status date, which a fork cannot read) and how the 90 days are counted",
+     "interim": "day 0 is the first screen date on which this tool's own computation fails a holding that passed at purchase, and 90 calendar days run from it (the ruling's example runs 1 April to 1 July); after day 90, gains on the holding are purified until the sale, each with its E-id",
+     "cites": [
+      "ISL-C21",
+      "ISL-C22"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "islamicly@0.1.0",
+   "status": "defined",
+   "test": "revenue_share",
+   "comparator": "<",
+   "threshold": 0.05,
+   "denominator": "revenue_readings",
+   "sectors": [
+    "alcohol (pubs, bars and restaurants included)",
+    "conventional financial services (Islamic banks, financial institutions and insurers excepted: ISL-Q7)",
+    "gambling",
+    "pork (swine feed included)",
+    "music, pornography and adult entertainment (news, newspapers, sports, children's and educational channels excepted)",
+    "tobacco and e-cigarettes or vaping, alternatives included",
+    "recreational cannabis (medical supervision excepted)",
+    "advertising of the named, and 'all other non-Islamic activities' (ISL-Q6)",
+    "trading gold and silver as cash on a deferred basis"
+   ],
+   "notes": [
+    "nine entries as the Annexure lists them (pp2-4), checked here against the main page's list of exclusions; test: less than 5% of Total Income together with B3",
+    "no weapons entry: the retail criteria page's weapons rule, and its other extra rules, are BORDERLINE only (ISL-Q6)"
+   ],
+   "cites": [
+    "ISL-C16",
+    "ISL-C14",
+    "ISL-C15"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annexure pp2-4; main page"
+    ],
+    "url": "https://www.islamicly.com/home/screeningProcess",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ISL-Q6",
+     "field": "sectors",
+     "term": "the retail pages' rules that the Annexure does not state: the weapons entry (arms manufacturing and defense systems), the alcohol sub-rules (sales to the alcohol industry; a landlord apportioned by tenants' floor area), the media rule, the gold and silver one-third hedging rule; and the Annexure's own 'all other non-Islamic activities' and advertising that contravenes Islam",
+     "interim": "B7 computed on the nine entries; a company that passes them but would fail on a retail rule, where its filing shows the line, is BORDERLINE with the rule printed, never a FAIL alone; activities in 'all other non-Islamic activities' are unscreened on that axis (as SPSH-Q6)",
+     "cites": [
+      "ISL-C24",
+      "ISL-C16"
+     ]
+    },
+    {
+     "term_id": "ISL-Q7",
+     "field": "exceptions",
+     "term": "B7's Islamic-institution factors: a mechanism having Shariah scholars, and the board's statement of fully Islamic operation",
+     "interim": "excepted from the financial-services entry only where the company's own annual report carries a Shariah supervisory board's report and a board statement of fully Islamic operation (as FTSEIR-Q2); B1-B3 run on it as on any company",
+     "cites": [
+      "ISL-C16"
+     ]
+    },
+    {
+     "term_id": "ISL-Q8",
+     "field": "exceptions",
+     "term": "the fully Shariah-compliant exemption from the accounting screens, on the retail criteria page, not in the Annexure",
+     "interim": "not taken: B1-B2 run on every company, and one that would pass only through the exemption is BORDERLINE (as SPSH-Q4)",
+     "cites": [
+      "ISL-C23"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "islamicly@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The Annexure and the main page state no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "islamicly@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The Annexure and the main page state no conduct rule."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "islamicly@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The Annexure removed the receivables test in June 2024 and has not reinstated it; the main page's 49% line is the pre-2024 text."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "islamicly@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The publisher's platform lists compliant stocks by login; no list is published in the Annexure."
+   }
+  }
+ ]
+}

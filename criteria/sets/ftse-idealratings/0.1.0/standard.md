@@ -28,7 +28,7 @@ READ FROM:     the two PDFs at https://www.lseg.com/content/dam/ftse-russell/en_
 |---|---|---|---|---|---|
 | B1 | interest-bearing debt | ≤ 33% | loans, bonds | larger_of_market_cap_and_total_assets: avg_24m_month_end | exclude |
 | B2 | interest-bearing assets | ≤ 33% | cash_non_earning, deposits_interest_bearing, money_market_funds, commercial_paper; open (FTSEIR-Q6): government_securities, debt_securities | larger_of_market_cap_and_total_assets: avg_24m_month_end | exclude |
-| B3 | impermissible income | ≤ 5% | rev_interest, rev_impermissible_activity; interest income counted | total_revenue | exclude |
+| B3 | impermissible income | ≤ 5% | rev_interest, rev_impermissible_activity, gain_noncompliant_derivatives, rev_alcohol, rev_tobacco, rev_cannabis_recreational, rev_pork, rev_insurance_conventional, rev_lending_high_cost, rev_weapons, rev_defence_non_weapon, rev_weapons_controversial, rev_weapons_nuclear, rev_gambling, rev_music, rev_cinema_film, rev_adult_entertainment, rev_advertising_excluded, rev_gold_silver_deferred, rev_food_species, rev_late_charges, fx_forward_income, income_other_unexplained; interest income counted | revenue_readings | exclude |
 
 ftse-idealratings has no illiquid floor test
 ftse-idealratings has no receivables and cash test
@@ -41,7 +41,10 @@ ftse-idealratings has no receivables and cash test
   - only SHORT-term interest-bearing securities are in the numerator (the registry has no term split yet): government and other debt securities of unsplit term are counted by caution (FTSEIR-Q6)
 - B3 sources: FTSEIR-C3
   - conventional interest income counts
+  - "any non-compliant activities" counts gains on non-compliant derivatives too
   - the sector test of B7 is over total revenue (4.3.1); B3's denominator is "total income", which neither text defines: FTSEIR-Q1
+  - "any non-compliant activities" counts the revenue of every B7 sector, the B3 classification lines and unexplained income (fail closed)
+  - "total income" is read both ways (total revenue; total revenue plus other income) and decided only where both agree: a negative other income makes total revenue the larger base, so neither reading is safe alone (FTSEIR-Q1)
 
 ```
 READINGS:  B1: while FTSEIR-Q3 is OPEN, the month-end average stands in for the daily average; the run says so beside the figure
@@ -49,7 +52,7 @@ READINGS:  B1: while FTSEIR-Q3 is OPEN, the month-end average stands in for the 
            B1: while FTSEIR-Q5 is OPEN, a REIT is reported not screened on B1, B2, B3, B7 and B10 by these equity rules, never screened on them; the run reads a REIT's status from its filing
            B2: while FTSEIR-Q6 is OPEN, its open lines are counted: a line the filing does not split by term is counted, never dropped
            B2: while FTSEIR-Q3 is OPEN, the month-end average stands in for the daily average; the run says so beside the figure
-           B3: while FTSEIR-Q1 is OPEN, total revenue is the engine's denominator (the stricter reading); a FAIL on it is re-read against total revenue plus other income, interest included, by hand, and is BORDERLINE where that passes
+           B3: while FTSEIR-Q1 is OPEN, both readings: total revenue, and total revenue plus other income; decided only where both agree, BORDERLINE otherwise
 ```
 
 ## Instrument and conduct rules (ftse-idealratings)
@@ -77,7 +80,7 @@ SUPERSEDED BY:  a later version of the Ground Rules or of the Screening guide
 ```
 FTSEIR-Q1  B3 "total income" is defined in neither text
     status:   OPEN
-    interim:  total revenue is the engine's denominator (the stricter reading); a FAIL on it is re-read against total revenue plus other income, interest included, by hand, and is BORDERLINE where that passes
+    interim:  both readings: total revenue, and total revenue plus other income; decided only where both agree, BORDERLINE otherwise
     cites:    FTSEIR-C3
 FTSEIR-Q2  B7 "Islamic Financial Institutions" is defined in neither text, and the exemption lifts every business and financial screen
     status:   OPEN
@@ -119,8 +122,8 @@ open term, never a silent drop.
 | B2 numerator | cash | `cash_non_earning` |
 | B2 numerator | short-term interest-bearing securities | `deposits_interest_bearing`, `money_market_funds`, `commercial_paper`; `government_securities` and `debt_securities` have no term split, so they are open lines counted (FTSEIR-Q6) |
 | B3 numerator | conventional interest income | `rev_interest` |
-| B3 numerator | income from any non-compliant activity | `rev_impermissible_activity` |
-| B3 denominator | "total income" (undefined) | `total_revenue` (open term FTSEIR-Q1) |
+| B3 numerator | income from any non-compliant activity | `rev_impermissible_activity`, every B7 sector's revenue line, `rev_late_charges`, `fx_forward_income`, `gain_noncompliant_derivatives`, `income_other_unexplained` |
+| B3 denominator | "total income" (undefined) | `revenue_readings`: total revenue, and total revenue plus other income, decided only where both agree (open term FTSEIR-Q1) |
 | B7 sectors | twelve activities, cumulatively over 5% of total revenue | the sector list (4.3.1); the exemption for Islamic financial institutions is FTSEIR-Q2 |
 | B9 | fixed-income preferred shares; trust units | the conduct rules |
 | REIT branch | the guide's section 3 | not a block: FTSEIR-Q5 (below) |
@@ -139,3 +142,14 @@ donation-based fertility and surrogacy (3.1.1 to 3.1.10).
 
 None found: v1.7 (July 2026) and guide v1.4 (March 2026) read as the design's table prints them. The design's B1 denominator, "the larger of the
 24-month average daily market cap and total assets", is now a registry denominator; the window is month-end, not daily (FTSEIR-Q3).
+
+## Fixtures held by the open debt term (2026-12-22)
+
+The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is FTSEIR-Q4: "total conventional debt": the texts name no instrument, and its interim is not one the engine applies. The fixtures were restated to the stricter verdict (PR 1274); nothing moved toward PASS.
+
+- `ex-fir1-alone`: PASS to BORDERLINE; the open term in the numerator is FTSEIR-Q4.
+- `ex-fir3-alone`: PASS to BORDERLINE; the open term in the numerator is FTSEIR-Q4.
+- `ex-fir7-alone`: PASS to BORDERLINE; the open term in the numerator is FTSEIR-Q4.
+- `ex-fir3-all-dic-ftseir`: SPLIT·dic-screen to SPLIT·dic-screen,ftse-idealratings; the open term in the numerator is FTSEIR-Q4.
+
+B1 also reads BORDERLINE in ex-fir4-alone, ex-fir5-alone, ex-fir4-all-dic-ftseir; their verdicts rest on a FAIL and do not move.

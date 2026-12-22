@@ -24,7 +24,7 @@
    "revenue": {
     "total": 500
    },
-   "about": "invented (every figure invented): clears every PSX-Meezan test with room (debt 12.5%, non-compliant investments 6.3% of total assets, illiquid assets 62.5%)",
+   "about": "invented (every figure invented): clears every PSX-Meezan test with room (debt 12.5%, non-compliant investments 6.3% of total assets, illiquid assets 62.5%); B2 and B3 read BORDERLINE, not PASS: their numerators hold an unscreened open term (the engine's fail-closed rule)",
    "main_activity": "other"
   },
   "EX-PSX2": {
@@ -104,7 +104,7 @@
     "total": 500,
     "other_income": 6
    },
-   "about": "invented (every figure invented): the design's EX-CO2 income: interest 6, a late-payment penalty 1 and music licensing 15 on revenue 500 plus other income 6: 1.4% or 4.3% on the two readings of the open music line, both under 5%",
+   "about": "invented (every figure invented): the design's EX-CO2 income: interest 6, a late-payment penalty 1 and music licensing 15 on revenue 500 plus other income 6: 1.4% or 4.3% on the two readings of the open music line, both under 5%; B2 and B3 read BORDERLINE, not PASS: their numerators hold an unscreened open term",
    "main_activity": "other"
   },
   "EX-PSX5": {
@@ -196,13 +196,15 @@
     "psx-meezan"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "psx-meezan": "PASS"
+    "psx-meezan": "BORDERLINE"
    },
    "tests": {
     "psx-meezan": {
      "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
     }
@@ -222,6 +224,8 @@
    "tests": {
     "psx-meezan": {
      "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
     }
@@ -242,6 +246,7 @@
     "psx-meezan": {
      "B1/ratio": "PASS",
      "B2/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
     }
@@ -254,13 +259,15 @@
     "psx-meezan"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "psx-meezan": "PASS"
+    "psx-meezan": "BORDERLINE"
    },
    "tests": {
     "psx-meezan": {
      "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
     }
@@ -280,6 +287,8 @@
    "tests": {
     "psx-meezan": {
      "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "FAIL",
      "B4/b4b": "PASS"
     }
@@ -320,6 +329,8 @@
    "tests": {
     "psx-meezan": {
      "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "FAIL"
     }
@@ -339,6 +350,7 @@
    "tests": {
     "psx-meezan": {
      "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
      "B3/ratio": "FAIL",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
@@ -369,6 +381,7 @@
     "psx-meezan": {
      "B1/ratio": "PASS",
      "B2/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
     }
@@ -397,6 +410,8 @@
     },
     "psx-meezan": {
      "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
     }

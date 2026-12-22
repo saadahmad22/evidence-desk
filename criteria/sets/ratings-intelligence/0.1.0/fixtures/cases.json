@@ -1,0 +1,320 @@
+{
+ "about": "ratings-intelligence@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "ratings-intelligence@0.1.0",
+ "companies": {
+  "EX-RI1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_alcohol": 20
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol revenue 2.0% of revenue: B3 and B7 pass; the ceilings of B1 and B2 are not filled, so those tests read N/A",
+   "main_activity": "other"
+  },
+  "EX-RI2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_alcohol": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol revenue 8.0% of revenue: B3 fails its 5% tolerance on both readings",
+   "main_activity": "other"
+  },
+  "EX-RI3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 60
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 6.0% of revenue: left out of B3, which passes (ftse-yasaar counts it and fails)",
+   "main_activity": "other"
+  },
+  "EX-RI4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_gambling": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): gambling revenue 5.2% of revenue but 4.7% of revenue plus other income: RI-Q4 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-RI5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_gambling": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): gambling revenue exactly 5.0% of revenue: the page says less than 5%, so B3 fails",
+   "main_activity": "other"
+  },
+  "EX-RI6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_tobacco": 30,
+    "rev_interest": 60
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): tobacco 3.0% of revenue and interest income 6.0%: B3 passes (interest left out); a SPLIT against ftse-yasaar, which counts interest",
+   "main_activity": "other"
+  },
+  "EX-RI9": {
+   "about": "invented (every figure invented): no figure in the run at all: every ratings-intelligence test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ri1-alone",
+   "company": "EX-RI1",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ratings-intelligence": "PASS"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ri2-alone",
+   "company": "EX-RI2",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ratings-intelligence": "FAIL"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ri3-alone",
+   "company": "EX-RI3",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ratings-intelligence": "PASS"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ri4-alone",
+   "company": "EX-RI4",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "ratings-intelligence": "BORDERLINE"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ri5-alone",
+   "company": "EX-RI5",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ratings-intelligence": "FAIL"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ri6-alone",
+   "company": "EX-RI6",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ratings-intelligence": "PASS"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ri9-alone",
+   "company": "EX-RI9",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "ratings-intelligence": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-ri3-all-ftse-ri",
+   "company": "EX-RI3",
+   "sets": [
+    "ftse-yasaar",
+    "ratings-intelligence"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ftse-yasaar",
+   "leads": {
+    "ftse-yasaar": "FAIL",
+    "ratings-intelligence": "PASS"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    },
+    "ratings-intelligence": {
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ri6-all-ftse-ri",
+   "company": "EX-RI6",
+   "sets": [
+    "ftse-yasaar",
+    "ratings-intelligence"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ftse-yasaar",
+   "leads": {
+    "ftse-yasaar": "FAIL",
+    "ratings-intelligence": "PASS"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    },
+    "ratings-intelligence": {
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

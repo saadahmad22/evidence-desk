@@ -1,0 +1,467 @@
+{
+ "set": "almaqased@0.1.0",
+ "header": {
+  "standard": "Almaqased Center for Economic Consultancy (Riyadh), المنهجية في دراسة الشركات, its 2026 update (paragraphs 1-25 of its 2026 report)",
+  "source": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+  "published": "2026-10-22 (the 2026 report)",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's PDF or page as served that day; sha256 of each text in citations.json; the quote gate reads an Arabic quote by its digits and Latin words only, so the Arabic was also checked against the saved text by a separate script)",
+  "reading": "the 2026 report https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf (pp. 2-11), the list page and the methodology page, read on 2026-12-21",
+  "label": "a research centre's yearly screen (Saudi market); graded pure or mixed"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Almaqased Center for Economic Consultancy, المنهجية في دراسة الشركات, 2026 update, paragraphs 1-25 of its 2026 report on the statements published for 2025",
+   "rule": "the standard; scholar-led centre, no Shariah board named; follows the fatwas of most contemporary scholars (para 7)",
+   "where": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "hierarchy_cites": [
+    "ALMQ-C21",
+    "ALMQ-C5",
+    "ALMQ-C20"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the centre's undated methodology page (still the 2025 update) and its list of yearly studies",
+   "rule": "the page is one edition behind and holds the same ratios; the list's latest study is for 2025",
+   "where": "https://almaqased.net/cleansing-calculator/%d8%a7%d9%84%d9%85%d9%86%d9%87%d8%ac%d9%8a%d8%a9-%d9%81%d9%8a-%d8%af%d8%b1%d8%a7%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/",
+   "hierarchy_cites": [
+    "ALMQ-C22",
+    "ALMQ-C23"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared beyond the fatwas of most contemporary scholars"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a 2027 update of the methodology, or the centre's statement on whether a mixed company may be held",
+ "values": [
+  {
+   "block": "B1",
+   "set": "almaqased@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "ALMQ-Q2",
+    "interim": "both readings: B1 alone, and B1 plus B2's prohibited investments (the and/or sum, ALMQ-Q2), with finance_lease, operating_lease, lease_unspecified and derivative_liabilities (ALMQ-Q6, ALMQ-Q5) counted and not counted, decided only where both agree",
+    "lines": [
+     "finance_lease",
+     "operating_lease",
+     "lease_unspecified",
+     "derivative_liabilities",
+     "deposits_interest_bearing",
+     "money_market_funds",
+     "government_securities",
+     "commercial_paper",
+     "debt_securities",
+     "derivative_assets"
+    ]
+   },
+   "open_lines_cites": [
+    "ALMQ-C1",
+    "ALMQ-C2"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33333,
+   "threshold_decided_by": {
+    "tier": "T1",
+    "source": "para 14: ثلث إجمالي الموجودات, one third of total assets (the Arabic word, read as 1/3, printed 33.333% rounded down, the safe way for a ceiling)",
+    "label": "translation of the cited word",
+    "ruling": "one-third"
+   },
+   "on_breach": "exclude",
+   "notes": [
+    "borrowing in a non-Shariah way, at most one third of total assets; year-end audited balances, no averaging",
+    "financing worded murabaha, tawarruq or ijara is out; an undivided or unexplained amount counts as conventional, by caution (para 11); financing from a shareholder is reduced by its stake (para 19)",
+    "ALMQ class printed on every line: pure (no prohibited investment or financing shown), mixed (at most one third), non-compliant, prohibited in activity (para 14); the classes are a licence for the scholars who hold it (para 16)"
+   ],
+   "cites": [
+    "ALMQ-C2",
+    "ALMQ-C1",
+    "ALMQ-C6",
+    "ALMQ-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Almaqased 2026 report, para 14, 11, 19"
+    ],
+    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALMQ-Q1",
+     "field": "class",
+     "term": "whether a mixed company passes: para 16 records the classes as a licence for the scholars who hold it and states no verdict",
+     "interim": "pure PASS; non-compliant and prohibited-activity FAIL; mixed BORDERLINE (§C5); every line prints the class, as `ALMQ class: mixed (a licence per para 16; the centre steers to pure)`",
+     "cites": [
+      "ALMQ-C2",
+      "ALMQ-C1"
+     ]
+    },
+    {
+     "term_id": "ALMQ-Q2",
+     "field": "numerator_lines",
+     "term": "\"and/or\" with one third (para 14): prohibited borrowing and prohibited investment each at most one third of total assets, or their sum",
+     "interim": "both readings, decided only where both agree; the sum is the stricter reading, so a company with each part at most one third and the sum over one third is BORDERLINE",
+     "cites": [
+      "ALMQ-C1"
+     ]
+    },
+    {
+     "term_id": "ALMQ-Q6",
+     "field": "open_lines",
+     "term": "leases: para 11 counts a financing worded as ijara as Shariah-compliant; whether a conventional filer's lease liability is ijara",
+     "interim": "finance_lease, operating_lease and lease_unspecified counted and not counted, decided only where both agree (as SPSH-Q1)",
+     "cites": [
+      "ALMQ-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "almaqased@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "excluded_lines": [
+    "deposits_islamic",
+    "cash_islamic_account",
+    "cash_non_earning",
+    "sukuk_held"
+   ],
+   "open_lines": {
+    "term_id": "ALMQ-Q1",
+    "interim": "held, not applied by the engine: a mixed company (any prohibited financing or investment, within one third) reads BORDERLINE, not PASS, and the engine cannot tell pure from mixed, so a PASS here reads BORDERLINE (ALMQ-Q1); derivative_assets (ALMQ-Q5) are carried in B1's sum reading",
+    "lines": [
+     "derivative_assets"
+    ]
+   },
+   "open_lines_cites": [
+    "ALMQ-C2"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33333,
+   "threshold_decided_by": {
+    "tier": "T1",
+    "source": "para 14: ثلث إجمالي الموجودات, one third of total assets (the Arabic word, read as 1/3, printed 33.333% rounded down, the safe way for a ceiling)",
+    "label": "translation of the cited word",
+    "ruling": "one-third"
+   },
+   "on_breach": "exclude",
+   "notes": [
+    "non-Shariah investments, at most one third of total assets, as B1: bonds, conventional deposits and investment in prohibited activities (para 22)",
+    "Islamic deposits, sukuk, non-earning current accounts, employee savings funds (para 20) and SAFE-form investments (para 21) are out",
+    "an undivided cash line is counted as a conventional deposit, by caution (ALMQ-Q8)",
+    "investment in prohibited activities (ALMQ-Q7): holdings in a company whose main activity is conventional banking or commercial insurance count; the registry has no line for them yet, so a holding in an equity whose activity the filing shows as prohibited prints OPEN"
+   ],
+   "cites": [
+    "ALMQ-C2",
+    "ALMQ-C16",
+    "ALMQ-C10",
+    "ALMQ-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Almaqased 2026 report, para 14, 20-22"
+    ],
+    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALMQ-Q5",
+     "field": "open_lines",
+     "term": "derivatives: studied \"unless stated Islamic\" (para 7, 10), while para 14 names only borrowing, investment and revenue",
+     "interim": "derivative_assets counted and not counted in B2, and the matching liabilities in B1, at balance-sheet fair value, decided only where both agree; a derivative the filing calls Islamic is out",
+     "cites": [
+      "ALMQ-C5"
+     ]
+    },
+    {
+     "term_id": "ALMQ-Q8",
+     "field": "numerator_lines",
+     "term": "an undivided cash line in a US filing",
+     "interim": "counted as conventional deposits, by para 11's caution (year-end balances)",
+     "cites": [
+      "ALMQ-C6",
+      "ALMQ-C16"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "almaqased@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_late_charges",
+    "rev_impermissible_activity"
+   ],
+   "open_lines": {
+    "term_id": "ALMQ-Q4",
+    "interim": "both readings: gain_noncompliant_derivatives, fx_forward_income and income_other_unexplained (the 0.25% lines: undisclosed other revenue, derivatives' profits) counted and not counted, decided only where both agree",
+    "lines": [
+     "gain_noncompliant_derivatives",
+     "income_other_unexplained",
+     "fx_forward_income"
+    ]
+   },
+   "open_lines_cites": [
+    "ALMQ-C15"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "prohibited revenue at most 5% of total revenue (إجمالي إيراداتها); interest counted; late-payment penalties, returns on prohibited investments and non-main prohibited activity counted",
+    "half (50%) of the returns on mixed conventional-and-Islamic deposits reported as one sum counts as prohibited (para 12); commissions that are fees for permissible work are out (para 13)",
+    "the 0.25% lines (undisclosed other revenue, equity-portfolio income, derivatives' profits) are open (ALMQ-Q4)"
+   ],
+   "cites": [
+    "ALMQ-C2",
+    "ALMQ-C1",
+    "ALMQ-C7",
+    "ALMQ-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Almaqased 2026 report, para 12-14"
+    ],
+    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALMQ-Q3",
+     "field": "denominator",
+     "term": "B3's denominator, إجمالي إيراداتها (total revenues)",
+     "interim": "total revenue, and total revenue plus other income (finance income included), decided only where both agree (as FTSEIR-Q1)",
+     "cites": [
+      "ALMQ-C2"
+     ]
+    },
+    {
+     "term_id": "ALMQ-Q4",
+     "field": "open_lines",
+     "term": "whether the lines B5 purifies at 0.25% (undisclosed other revenue, equity-portfolio income, derivatives' profits) count as prohibited revenue in B3",
+     "interim": "B3 computed with and without them, decided only where both agree",
+     "cites": [
+      "ALMQ-C15"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "almaqased@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The report states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "almaqased@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "the whole of prohibited income (late penalties, interest and commissions earned, deposit and account interest); plus 0.25% of undisclosed other revenue, equity portfolios and derivatives' profits; plus 1% of the value of prohibited investments; plus current-account balances times half the prevailing interest rate; divided by the number of shares, on the latest published annual statements; covers the past and the current year (para 22, 23)",
+   "who_owes": "the shareholder",
+   "gains": {
+    "status": "not_sourced",
+    "searched": "the report states no rule for realised gains. URL tried: https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf"
+   },
+   "holding_period": "a holder for less than a year owes (shares x per-share amount x days held) / 365 (para 23)",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the report states no rule for a fund held. URL tried: https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf"
+   },
+   "notes": [
+    "given to charitable causes, with the intention of getting rid of it; not zakat or sadaqa (para 24)",
+    "the bases are interim (ALMQ-Q8): rate = the average over the fiscal year of the central bank's policy rate for the statements' currency, printed with its source; portfolio base = year-end carrying value; year-end balances"
+   ],
+   "cites": [
+    "ALMQ-C14",
+    "ALMQ-C15",
+    "ALMQ-C16",
+    "ALMQ-C17",
+    "ALMQ-C18",
+    "ALMQ-C19"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Almaqased 2026 report, para 22-24"
+    ],
+    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALMQ-Q10",
+     "field": "base",
+     "term": "B5's bases: the prevailing interest rate (which rate, over what period), the current-account balance (year-end or average), the base of the 0.25% on equity portfolios (value or income)",
+     "interim": "year-end balances; the average over the fiscal year of the policy rate for the statements' currency; the year-end carrying value as the portfolio base; every amount labelled interim",
+     "cites": [
+      "ALMQ-C16",
+      "ALMQ-C15"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "almaqased@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "text": "the class changes at the next yearly study; the centre issues it usually in May or June"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "no buffer or band is stated; at purchase and on a drift sale: N/A·NOT SOURCED"
+   ],
+   "cites": [
+    "ALMQ-C23"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Almaqased list page"
+    ],
+    "url": "https://almaqased.net/cleansing-calculator/%d9%82%d9%88%d8%a7%d8%a6%d9%85-%d8%a7%d9%84%d8%aa%d8%ad%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a-%d9%84%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "almaqased@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "conventional commercial banks (act_banking_interest)",
+    "commercial insurance (act_insurance_conventional); cooperative insurance is permitted (para 17)"
+   ],
+   "notes": [
+    "the main (principal) activity decides (para 8, 14); no other activity is enumerated: every other activity is reported unscreened on that axis (ALMQ-Q7)",
+    "banks with their own Shariah boards are outside the study (para 1)",
+    "the public-sector exemption (para 18) is not taken (ALMQ-Q9)",
+    "entity scope: consolidated (not stated)"
+   ],
+   "cites": [
+    "ALMQ-C3",
+    "ALMQ-C4",
+    "ALMQ-C5",
+    "ALMQ-C12"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Almaqased 2026 report, para 14, 17"
+    ],
+    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALMQ-Q7",
+     "field": "test",
+     "term": "B7: \"main activity\" (para 8, 14) is undefined, and the prohibited activities are not listed beyond conventional commercial banks and commercial insurance",
+     "interim": "primary_purpose, §C5's interim: the largest reported segment, and more than half of revenue, decided only where both agree, for act_banking_interest and act_insurance_conventional; every other activity is reported unscreened on that axis (§C5's default, as SPSH-Q6)",
+     "cites": [
+      "ALMQ-C3",
+      "ALMQ-C4",
+      "ALMQ-C5"
+     ]
+    },
+    {
+     "term_id": "ALMQ-Q9",
+     "field": "exceptions",
+     "term": "the public-sector exemption (para 18): the para 14 classes need not apply to a company majority-owned by the state treasury; no standard exists yet",
+     "interim": "not taken: the classes run on every company; one that would pass only through the exemption is BORDERLINE (as SPSH-Q4)",
+     "cites": [
+      "ALMQ-C13"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "almaqased@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The report states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "almaqased@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The report states no conduct rule."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "almaqased@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The report states no receivables-and-cash ratio."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "almaqased@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The centre's yearly list covers the Saudi main market, Nomu and traded REITs only; it reaches no US filer and is not carried as a block."
+   }
+  }
+ ]
+}

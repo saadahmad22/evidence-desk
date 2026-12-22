@@ -1,0 +1,317 @@
+{
+ "_note": "Every quote behind ratings-intelligence@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/ratings-intelligence/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "RI-C1",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "if a company derives less than 5% of its total business incomes (excluding interest income) from non-permissible business sectors, it may be tolerated and the company will still be deemed to have passed the level one core business sector-based screens",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3 and B7: less than 5% of total business incomes (excluding interest income) from non-permissible sectors is tolerated"
+  },
+  {
+   "id": "RI-C2",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "(non-permissible income other than interest income) / revenue",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3's own formula: non-permissible income other than interest income over revenue"
+  },
+  {
+   "id": "RI-C3",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "during the screening process, each company's latest financial statement should be reviewed to ensure that the company is not involved in any non-shariah compliant activities, regardless of whether the latest statement is a quarterly, semi-annual or annual statement. if the latest statement is available in all three of these frequencies an annual statement will likely be used, as these are more likely to be audited",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "data basis: the latest statement, quarterly, semi-annual or annual; the annual one where all three cover the period"
+  },
+  {
+   "id": "RI-C4",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "this compliance is measured as: debt / market value of equity (36month average)",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: debt over the market value of equity, 36-month average"
+  },
+  {
+   "id": "RI-C5",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "long-term interest-bearing debt as disclosed by the company’s management short-term interest-bearing debt as disclosed by the company’s management current portion of long-term interest-bearing debt as disclosed by the management interest-bearing short-term liabilities such as overdrafts, bridge loans, etc.",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1 lines in: long-term, short-term and current-portion interest-bearing debt and overdrafts and bridge loans"
+  },
+  {
+   "id": "RI-C6",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "we exclude: short-term non-interest-bearing operational payables/liabilities such as gratuity payable, creditors for goods and services, provisions, etc. long-/short-term islamic debt long-/short-term non-interest-bearing debt loans from sovereign bodies which are non-interest based (as given by sidf)",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1 lines out: non-interest-bearing operating liabilities, Islamic debt, non-interest-bearing debt, a sovereign body's non-interest loans"
+  },
+  {
+   "id": "RI-C7",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "(cash + interest bearing securities) / market value of equity (36 month average)",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: cash plus interest-bearing securities over the market value of equity, 36-month average"
+  },
+  {
+   "id": "RI-C8",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "cash in hand cash in current accounts cash deposits term deposits short-term interest based securities marketable securities short-term investments held for sale/trading government bonds (if classified as short-term investments) investments in mutual funds, other equity funds held for sale/trading we exclude: islamic investments",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: the closed sum of nine lines, all cash counted; Islamic investments out"
+  },
+  {
+   "id": "RI-C9",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "the average market capitalization of x over n months is calculated by multiplying the moving average daily closing price of x over n months (must be adjusted for corporate actions) (pavg) with the total number of shares outstanding for x. for stocks that have multiple share classes, this is estimated as pavg/plast * m, where m is the current market capitalization and plast is the last closing price of x (for pavg and plast, the figures for the main share class are used). for companies that do not have a sufficiently long price history (e.g., recent ipos), the figure pavg is calculated as the moving average daily closing price of x over n days where n is the number of days x has been trading or the number of days that a daily closing price for x has been available",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "averaging: the moving average daily closing price over the window times total shares outstanding; multi-class and short-history rules"
+  },
+  {
+   "id": "RI-C10",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "dp ratio = non-permissible revenue including interest income /total revenue",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the dividend purification ratio counts interest income and divides by total revenue"
+  },
+  {
+   "id": "RI-C11",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "interest income received from deposit of cash with banks interest income received from term deposits interest income received from bonds and debentures interest income received from money market any other interest income received non-permissible income from investments (equity, derivatives, mutual funds, etc.) income coming from sales of alcohol, if any income coming from financial services, if any income coming from sales of insurance, if any income coming from financial lease, if any non-permissible income coming from sales of pork, if any non-permissible income coming from gambling, if any non-permissible income coming from pornography, if any non-permissible income coming from sales of tobacco, if any non-permissible income coming from trading of gold & silver on deferred cash basis, if any any other non-permissible income identified, if any the sum of the above items is divided by the total revenue",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the sixteen lines that go into the ratio"
+  },
+  {
+   "id": "RI-C12",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "numbers for dp calculations are taken from the latest available annual reports. in the absence of annual report, detailed quarter reports / prospectus are also considered",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the latest annual report, else detailed quarterly reports or the prospectus"
+  },
+  {
+   "id": "RI-C13",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "this ratio (i.e. dp_ratio) determines how much of the dividends received need to be purified",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the ratio fixes how much of the dividends received is purified"
+  },
+  {
+   "id": "RI-C14",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "alcohol brewers, distillers, wineries, packagers, wholesalers, transporters, sellers including pubs, bars etc. companies deriving revenue from all forms of alcohol are considered non-permissible. this involves producers, bottlers, suppliers, retailers and all other support functions serving and deriving revenue from the alcohol industry",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: alcohol, the whole chain, sales to the alcohol industry included"
+  },
+  {
+   "id": "RI-C15",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "these companies can be tricky. what one needs to ascertain is the amount of area being utilized for alcohol sales and not the proportionate revenue share from alcohol sales. example: a real estate company owning a mall has leased space to a supermarket. this supermarket also sells alcohol. let’s say the real estate company derives rental income of $100 from the supermarket. based on markets, if we know/assume that about 10% revenue of the supermarket is from alcohol sales we may proportionate that 10% of the rental income of the real estate owner is from a non-permissible source i.e. alcohol sales. the non-permissible revenue of the real estate owner, in this case, will be $100 x 10% = $10. but the shariah committee says non-permissible revenue for the real estate owner should be as per the area used for non-permissible activities by its tenant and not the financial value of the same",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: a landlord's non-permissible revenue follows the floor area its tenants use (RI-Q5)"
+  },
+  {
+   "id": "RI-C16",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "financial services companies engaged in conventional interest-based financial services are considered non-permissible for investment by shariah-compliant investors. following financial services businesses are considered non-compliant: commercial banks investment banks mortgage lenders mortgage agencies capital markets including stock exchanges speciality finance houses financial brokerage agencies investment management firms/agencies stockbrokers pawn shops/agencies mutual funds and all other financial funds underwriters insurance companies insurance agencies insurance brokers exceptions: a. islamic banks b. islamic financial institutions c. islamic insurance companies the above businesses are those which have: i. a shariah committee or shariah scholar who supervises all business activities and products of the company and certifies the same as shariah-compliant ii. all products of the company are certified as islamic either by an internal scholar or board of scholars or by an external shariah advisory firm iii. all investments and non-operating business activities of the company are islamic iv. the company must pass all accounting based screens",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: conventional financial services are out; Islamic banks, institutions and insurers excepted on four conditions"
+  },
+  {
+   "id": "RI-C17",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "should have a complete roadmap for conversion of conventional and liabilities towards shariah within the stipulated time frame given by the shariah board. all the activities regarding the conversion must be carried out under the supervision of shariah board. such companies must have internal or external shariah board. revenues derived from non-compliant activities must be purified and given to the charity. if a company under transition follows the criteria stated above, it will be considered as shariah compliant",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: a company converting to Shariah is compliant on four criteria (RI-Q6)"
+  },
+  {
+   "id": "RI-C18",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "gambling lottery and casino operations, online gambling, gambling software developers, betting companies, gambling machine manufacturers, gambling promoters and marketers",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: gambling"
+  },
+  {
+   "id": "RI-C19",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "pork related activities retailers, manufacturers and distributors of food products containing pork. restaurants selling pork items. business activities which involve breeding, rearing, slaughtering, processing, packaging pork products are considered non-compliant",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: pork"
+  },
+  {
+   "id": "RI-C20",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "pornography producers, promoters and marketers, publishers of all types of adult entertainment, explicit content etc. businesses producing, printing, distributing or marketing pornographic material are considered non-permissible for investment. this could be over any media i.e. print, visual or audio. content which is abusive/offensive is also considered non-permissible",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: pornography, abusive content included"
+  },
+  {
+   "id": "RI-C21",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "tobacco producers, processors, packagers, retailers of tobacco products businesses involved in growing, processing, packing, marketing and retailing of tobacco products are considered non-permissible. companies involved in doing research on behalf of tobacco companies or funded by them are considered non-permissible too",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: tobacco, tobacco-funded research included"
+  },
+  {
+   "id": "RI-C22",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "advertisers of pork, alcohol, gambling, tobacco and all other non-islamic activities advertising broadcasters who display such content which contravene the tenants of islam",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: advertising of the named and all other non-Islamic activities (RI-Q5)"
+  },
+  {
+   "id": "RI-C23",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "producers, distributors, and broadcasters of music, movies, television shows, and musical radio shows cinema operators",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: media and entertainment: music, movies, television shows, cinemas"
+  },
+  {
+   "id": "RI-C24",
+   "tier": "publisher",
+   "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "quote": "companies having a derivative loss, but having hedged more than 1/3rd of their gold/silver production are not compliant",
+   "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "fd9b98ff407aba820b9b4771ea1ddde1bd28b06f8a29a8bb71e2fee54d898fc9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: gold and silver traded as cash on a deferred basis; a derivative loss that hedged more than one-third of output fails"
+  }
+ ]
+}

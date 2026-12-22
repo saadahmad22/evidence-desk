@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.kib-shares",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Kuwait International Bank's Fatwa and Shariah Supervisory Board, Resolution 2011/05, Controls for investing in compliant shares, from the board's fatwa book, second edition (June 2024): borrowed amount at riba < 33% of the market value of all the company's shares, amount deposited at riba < 33% of the same market value, prohibited revenue <= 5% of total revenues, no illiquid floor, purification to the bank's charity fund, a basic activity that is permissible and articles that name no riba dealing or prohibited goods; the bank's investment department's own rule, worded as a general ruling",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "kib-b3-10"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2024-06",
+  "term_prefix": "KIB",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/kib-shares/0.1.0/evals/eval.py"
+  ]
+ }
+}

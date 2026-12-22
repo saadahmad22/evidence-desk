@@ -1,0 +1,481 @@
+{
+ "about": "sec-srilanka@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "sec-srilanka@0.1.0",
+ "companies": {
+  "EX-SL1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 2000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "cash_non_earning": 100,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the design's EX-SL1: debt 35% of total assets, market cap twice total assets: 17.5% on the body's reading and 35% on the table's, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-SL2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears B1 to B3 with room: debt 15%, interest-bearing investments 10%, interest income 0.4% of revenue (B4 reads PASS: non-liquid 50% of total assets, so a liquid share of 50% against the 70% ceiling)",
+   "main_activity": "other"
+  },
+  "EX-SL3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 500,
+    "cash_non_earning": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 50% of total assets, 41.7% of the higher of total assets and market cap 1200: B1 fails on both readings",
+   "main_activity": "other"
+  },
+  "EX-SL4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 200,
+    "government_securities": 200,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-bearing deposits and securities 400 of total assets 1000 is 40%: B2 fails",
+   "main_activity": "other"
+  },
+  "EX-SL5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of total income",
+   "main_activity": "other"
+  },
+  "EX-SL6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: the two readings of SECLK-Q4 split, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-SL7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 25% of total assets without the operating lease and 35% with it: the two readings of SECLK-Q12 split, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-SL8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "derivative_assets": 150,
+    "deposits_interest_bearing": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): derivative assets 150 and deposits 200 are 35% of total assets: B2 fails here, where a set that names no derivative line reads 20%",
+   "main_activity": "other"
+  },
+  "EX-SL10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 200,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): non-liquid assets 200 of total assets 1000 leave a liquid share of 80%: B4 fails its 70% ceiling",
+   "main_activity": "other"
+  },
+  "EX-SL9": {
+   "about": "invented (every figure invented): no figure in the run at all: every SEC Sri Lanka test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-sl1-alone",
+   "company": "EX-SL1",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "sec-srilanka": "BORDERLINE"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl2-alone",
+   "company": "EX-SL2",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "sec-srilanka": "BORDERLINE"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl3-alone",
+   "company": "EX-SL3",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl4-alone",
+   "company": "EX-SL4",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl5-alone",
+   "company": "EX-SL5",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl6-alone",
+   "company": "EX-SL6",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "sec-srilanka": "BORDERLINE"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl7-alone",
+   "company": "EX-SL7",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "sec-srilanka": "BORDERLINE"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl8-alone",
+   "company": "EX-SL8",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl9-alone",
+   "company": "EX-SL9",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "sec-srilanka": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-sl10-alone",
+   "company": "EX-SL10",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-sl8-all-psx-sec",
+   "company": "EX-SL8",
+   "sets": [
+    "psx-meezan",
+    "sec-srilanka"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan,sec-srilanka",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl2-all-psx-sec",
+   "company": "EX-SL2",
+   "sets": [
+    "psx-meezan",
+    "sec-srilanka"
+   ],
+   "policy": "all",
+   "combined": "BORDERLINE",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "sec-srilanka": "BORDERLINE"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "sec-srilanka": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    }
+   }
+  }
+ ]
+}

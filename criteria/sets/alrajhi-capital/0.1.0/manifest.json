@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.alrajhi-capital",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Al Rajhi Capital's Shariah Board, Shariah guidelines for trading and investment in securities (Saudi Arabia), the Arabic page and its English version as read on 2026-12-21, with product control no. 6 for the purification mechanism: borrowing at interest at most 33% of the enterprise value unless that is less than total assets, revenue from a prohibited element at most 5% of total revenue, a main-purpose screen, purification owed by the holder at the issue of each final statement; a brokerage board's screen",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "alrc-b1-40"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "page-2026-12-21+pc6-2022-08",
+  "term_prefix": "ALRC",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/alrajhi-capital/0.1.0/evals/eval.py"
+  ]
+ }
+}

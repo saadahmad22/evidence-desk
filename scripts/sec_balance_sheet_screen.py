@@ -129,10 +129,15 @@ def get(url, ua, tries=4):
 
 
 # ---------------------------------------------------------------------------------------------------- page parsing
+# A tag is `<` then a letter, `/`, `!` or `?`. A raw `<` before a space or digit ("< 30 %") is text: the old `<[^>]+>` ate every
+# word up to the next `>`. Mutant (selftest only): SBS_MUTANT=old-tag restores the old pattern.
+TAG = r'<[^>]+>' if os.environ.get('SBS_MUTANT') == 'old-tag' else r'<(?=[A-Za-z/!?])[^>]*>'
+
+
 def text(h):
     h = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S | re.I)
     h = re.sub(r'<br\s*/?>', ' ', h, flags=re.I)
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h))).strip()
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(TAG, ' ', h))).strip()
 
 
 def num(s):
@@ -712,21 +717,106 @@ def read_income(page):
     return title, cols, out
 
 
-def read_shares(page):
+DEPOSITARY = re.compile(r'\b(ADSs?|ADRs?|(American|Global) Deposit[ao]ry)\b', re.I)
+
+
+def names_depositary(page):
+    """True when a cover names depositary shares, whatever it counts (its trading symbol aside)"""
+    return any(DEPOSITARY.search(' '.join([r['caption'] or ''] + [c or '' for c in r['cells']])) for r in parse_page(page)[2]
+               if (r['tag'] or '').split(':')[-1] != 'TradingSymbol')
+
+
+def cover_checks(page, shares):
+    """what a reader must settle before a price times the cover's count is a market value"""
+    out = []
+    if len(shares) > 1:
+        out.append(f'{len(shares)} share counts on the cover (several classes?): a market value from one price × the '
+                   'total is only right if every class trades at that price')
+    if names_depositary(page):      # a count left out beside the ordinary shares took this line with it: price per ADS times ordinary shares is up to 10 times too large
+        out.append('the cover names depositary shares (ADS): put the price and the share count on one basis first (how many ordinary '
+                   'shares one ADS stands for), or the market value is wrong, usually too large, and every ratio too small')
+    return out
+
+
+def cover_counts(page):
+    """Every share count of a cover page -> [{shares, as_of, class, out}]. out says why a count is not one of the company's own common shares, None when it is.
+
+    A heading row (no tag, no figure) opens a block, and what stands under it belongs to it. Each count left out here would make the market
+    value too large, and so every ratio over it too small:
+      another company    a block with a registrant of its own (a combined filing prints its subsidiaries' shares beside its own)
+      special voting     votes with no share of the profit
+      preferred          a series named as preferred or preference, or "Class 1 Shares Series 9"
+      swap units, a fully diluted total    only common stock is counted
+      treasury shares, warrants            not outstanding shares
+      an older date      one class counted at two dates is its newest count
+      depositary shares  when the ordinary shares they stand for are on the cover too
+      printed twice      the same count of one class, on one date or under two columns"""
     title, cols, rows = parse_page(page)
     _, sh = scales(title)
-    vals, member = [], None
+    blank = lambda r: not any((c or '').strip() for c in r['cells'])
+    ent, head, b, first, vals, name12b = {}, {0: None}, 0, None, [], None
     for r in rows:
-        if all(num(c) is None for c in r['cells']):
-            member = r['caption'] if r['caption'].endswith('[Member]') else member
+        tag = (r['tag'] or '').split(':')[-1]
+        if blank(r) and (not r['tag'] or r['caption'].endswith('[Member]')):
+            b += 1
+            head[b], name12b = r['caption'], None
             continue
-        if (r['tag'] or '').endswith(':EntityCommonStockSharesOutstanding') or (
-                not r['tag'] and re.search(r'common stock,? shares outstanding', r['caption'], re.I)):
+        if tag == 'EntityRegistrantName' and not blank(r):
+            ent.setdefault(b, next(c for c in r['cells'] if (c or '').strip()).strip().lower())
+            first = first or ent[b]
+        if tag == 'Security12bTitle' and not blank(r):
+            name12b = next(c for c in r['cells'] if (c or '').strip()).strip()
+        if tag == 'EntityCommonStockSharesOutstanding' or (not r['tag'] and re.search(r'common stock,? shares outstanding', r['caption'], re.I)):
             for j, c in enumerate(r['cells']):
                 v = num(c)
                 if v:
-                    vals.append({'shares': v * sh, 'as_of': cols[j] if j < len(cols) else None, 'class': member})
-    return vals
+                    vals.append({'shares': v * sh, 'as_of': cols[j] if j < len(cols) else None, 'class': head[b], 'b': b, 't': name12b})
+    others = {head[k] for k, n in ent.items() if n != first and head[k]}
+    words_ = lambda x: ' '.join(filter(None, (x['class'], x['t'])))
+    def newer(a, b):      # both dates read, and a after b
+        d = []
+        for s in (a, b):
+            m = re.search(r'([A-Z][a-z]{2})[a-z]*\.? (\d{1,2}), (\d{4})', s or '')
+            if not m or m.group(1) not in MON_:
+                return False
+            d.append((int(m.group(3)), MON_.index(m.group(1)), int(m.group(2))))
+        return d[0] > d[1]
+    MON_ = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    own, dep = re.compile(r'\b(common|ordinary)\b', re.I), DEPOSITARY
+    out = []
+    for x in vals:
+        w, why = words_(x), None
+        if ent.get(x['b'], first) != first or any(o in [p_.strip() for p_ in (x['class'] or '').split('|')] for o in others):      # the company stands before the class or after it
+            why = 'another company'
+        elif re.search(r'\bspecial voting\b', w, re.I):
+            why = 'special voting'
+        elif (re.search(r'\b(preferred|preference)\b', w, re.I) or re.search(r'\bclass \w+ shares,? series \d', w, re.I)) and not own.search(w):      # "Class 1 Shares Series 9"
+            why = 'preferred'
+        elif re.search(r'\b(exchangeable units?|fully diluted)\b', x['class'] or '', re.I):
+            why = 'swap units'
+        elif re.search(r'\b(treasury|warrants?)\b', x['class'] or '', re.I):
+            why = 'treasury shares or warrants'
+        elif any(y['class'] == x['class'] and y['t'] == x['t'] and newer(y['as_of'], x['as_of']) for y in vals):
+            why = 'an older date'
+        elif dep.search(w) and any(own.search(words_(y)) and not dep.search(words_(y)) for y in vals):
+            why = 'depositary shares'
+        elif any(y['shares'] == x['shares'] and y['class'] == x['class'] and not y['out'] for y in out):
+            why = 'printed twice'
+        out.append({'shares': x['shares'], 'as_of': x['as_of'], 'class': x['class'], 'out': why})
+    return out
+
+
+def read_shares(page):
+    """the counts of the company's own shares, class by class"""
+    return [{k: x[k] for k in ('shares', 'as_of', 'class')} for x in cover_counts(page) if not x['out']]
+
+
+def total_shares(vals):
+    """the company's count from its cover: the classes added, or, when one figure is the sum of the others, that figure (some covers print the total beside its classes)"""
+    v = [x['shares'] for x in vals]
+    if len(v) > 2 and abs(2 * max(v) - sum(v)) <= 0.001 * max(v):
+        return max(v)
+    return sum(v) or None
 
 
 # ---------------------------------------------------------------------------------------------------- one ticker
@@ -789,21 +879,20 @@ def screen(tk, cik, ua, price=None, market_value=None):
     out['notes_to_read'] = [{'name': r['name'], 'url': base + r['file']} for r in reps
                             if r['menu'].lower() == 'notes' and NOTE_RX.search(r['name'])]
     cov = pick(reps, r'cover|document and entity', menu='Cover')
-    shares = read_shares(get(base + cov['file'], ua)) if cov else []
+    cover_page = get(base + cov['file'], ua) if cov else ''
+    shares = read_shares(cover_page) if cov else []
     if cov:
         out['evidence']['cover'] = base + cov['file']
-    total_sh = sum(s['shares'] for s in shares) or None
+    total_sh = total_shares(shares)
     out['shares_outstanding'] = {'values': shares, 'total': total_sh}
-    if len(shares) > 1:
-        checks.append(f'{len(shares)} share counts on the cover (several classes?): a market value from one price × the '
-                      'total is only right if every class trades at that price')
+    checks += cover_checks(cover_page, shares) if cov else []
     mv = None
     if market_value:
         mv = {'value': market_value, 'basis': 'supplied'}
     elif price and total_sh:
         mv = {'value': price * total_sh, 'basis': 'supplied price × cover-page shares', 'price': price}
     elif price:
-        checks.append('a price was supplied but the cover page gave no share count: pass --market-value instead')
+        checks.append('a price was supplied but the cover page gave no count of the company\'s own common shares: pass --market-value instead')
     out['market_value'] = mv
     if mv:
         a, d = out['asset_side'], out['debt_side']
@@ -1066,6 +1155,39 @@ def selftest():
     expect('cover shares, per class, with their date', read_shares(cov),
            [{'shares': 10_000_000.0, 'as_of': 'Feb. 20, 9999', 'class': 'Class A Common Stock [Member]'},
             {'shares': 2_000_000.0, 'as_of': 'Feb. 20, 9999', 'class': 'Class B Common Stock [Member]'}])
+    row_ = ('Entity Common Stock, Shares Outstanding', 'dei:EntityCommonStockSharesOutstanding', [None, '40,000,000'])
+    two = lambda *heads: _page('Cover - shares', ([('12 Months Ended', 1), ('', 1)], ['Oct. 31, 9999', 'Nov. 30, 9999']), [x for h in heads for x in ([(h, None, [None, None]), ('Document Information [Line Items]', 'dei:DocumentInformationLineItems', [None, None])] if h else []) + [row_]])
+    expect('one count printed twice on the cover is one count', [x['shares'] for x in read_shares(two('', ''))], [40_000_000.0])
+    dow = _page('Cover', ([('3 Months Ended', 1), ('9 Months Ended', 1)], ['Sep. 30, 9999', 'Sep. 30, 9999']), [('Entity Common Stock, Shares Outstanding', 'dei:EntityCommonStockSharesOutstanding', ['700,000,000', '700,000,000'])])
+    ln_, hd_ = ('Document Information [Line Items]', 'dei:DocumentInformationLineItems', [None]), lambda h: (h, None, [None])
+    ct_, nm_ = lambda v: ('Entity Common Stock, Shares Outstanding', 'dei:EntityCommonStockSharesOutstanding', [v]), lambda n: ('Entity Registrant Name', 'dei:EntityRegistrantName', [n])
+    tt_ = lambda t: ('Title of 12(b) Security', 'dei:Security12bTitle', [t])
+    cv_ = lambda *r: _page('Cover - shares', ([('9 Months Ended', 1)], ['Sep. 30, 9999']), list(r))
+    aee = cv_(nm_('Example Holdings Corporation'), ct_('276,000,000'), hd_('Example Electric Company'), ln_, nm_('Example Electric Company'), ct_('102,000,000'), hd_('Example Electric Company | Class A'), ln_, ct_('5'))
+    expect('a subsidiary on the cover is another company', [(x['shares'], x['out']) for x in cover_counts(aee)], [(276_000_000.0, None), (102_000_000.0, 'another company'), (5.0, 'another company')])
+    expect('one company named again over its classes is one company', [x['shares'] for x in read_shares(cv_(nm_('X Inc'), hd_('Class A'), ln_, nm_('X INC'), ct_('30'), hd_('Class B'), ln_, ct_('12')))], [30.0, 12.0])
+    expect('special voting shares are left out', [x['shares'] for x in read_shares(cv_(hd_('Common shares'), ln_, ct_('177'), hd_('Special voting shares'), ln_, ct_('57')))], [177.0])
+    expect('preferred is left out, common stock with preferred purchase rights is not',
+           [x['shares'] for x in read_shares(cv_(hd_('Limited Partnership Units'), ln_, ct_('306'), hd_('Series 7 Preferred Units'), ln_, ct_('7'), hd_('Q'), ln_, tt_('Common Stock, with Preferred Stock Purchase Rights'), ct_('9')))], [306.0, 9.0])
+    zl_ = lambda *o: cv_(hd_('ADS'), ln_, tt_('American Depositary Shares, each representing 10 Ordinary Shares'), ct_('506'), *o)
+    expect('depositary shares are left out beside the ordinary shares, and kept alone', [[x['shares'] for x in read_shares(p_)] for p_ in (zl_(hd_('Ordinary Shares'), ln_, tt_('Ordinary Shares'), ct_('1,124')), zl_())], [[1124.0], [506.0]])
+    ads_ = lambda *r: [len(cover_checks(p_, read_shares(p_))) for p_ in r]
+    expect('a cover that names depositary shares says so, counted, left out or only named; a trading symbol is no such name',
+           ads_(zl_(hd_('Ordinary Shares'), ln_, tt_('Ordinary Shares'), ct_('1,124')), zl_(), cv_(tt_('American Depositary Shares'), ct_('9')),
+                cv_(('Trading Symbol', 'dei:TradingSymbol', ['ADS']), ct_('9')), cv_(hd_('Class A'), ln_, ct_('30'), hd_('Class B'), ln_, ct_('12'))), [1, 1, 1, 0, 1])
+    one_ = lambda *hv: [x['shares'] for x in read_shares(cv_(nm_('X Inc'), *[y for h, v in hv for y in (hd_(h), ln_, ct_(v))]))]
+    expect('swap units and a fully diluted total are left out: common stock only', one_(('Common Stock', '154'), ('Fully Diluted Shares', '162'), ('Exchangeable Units', '8')), [154.0])
+    expect('treasury shares and warrants are left out; units of the partnership itself stay', [one_(('Ordinary shares', '90'), ('Treasury shares', '6'), ('Warrants', '3')), one_(('Class A Common Units', '122'), ('Class B Common Units', '1'))], [[90.0], [122.0, 1.0]])
+    expect('preferred named as a series of a class is left out', [x['shares'] for x in read_shares(cv_(hd_('Common Shares'), ln_, tt_('Common Shares'), ct_('1677'), hd_('Q'), ln_, tt_('Class 1 Shares Series 9'), ct_('10')))], [1677.0])
+    expect('a subsidiary named after the class is another company', [x['shares'] for x in read_shares(cv_(nm_('Example Theatres Holdings, Inc.'), ct_('115'), hd_('EXUSA'), ln_, nm_('Example Theatres USA, Inc.'), hd_('Common Class A [Member] | EXUSA'), ln_, ct_('2')))], [115.0])
+    d2_ = _page('Cover - shares', ([('9 Months Ended', 1), ('', 1)], ['Nov. 02, 9999', 'Feb. 20, 9999']), [('Common', None, [None, None]), (ln_[0], ln_[1], [None, None]), (row_[0], row_[1], ['80', None]), ('Common', None, [None, None]), (ln_[0], ln_[1], [None, None]), (row_[0], row_[1], [None, '95']), ('Class B', None, [None, None]), (ln_[0], ln_[1], [None, None]), (row_[0], row_[1], [None, '7'])])
+    expect('one class at two dates is its newest count', [x['shares'] for x in read_shares(d2_)], [80.0, 7.0])
+    expect('one count under two columns is one count', [x['shares'] for x in read_shares(dow)], [700_000_000.0])
+    sh_ = lambda *v: [{'shares': float(x)} for x in v]
+    expect('a total beside its parts is not added to them', [total_shares(sh_(160000000, 170000000, 10000000)), total_shares(sh_(190000000, 125000000, 65000000))], [170000000.0, 190000000.0])
+    expect('classes are added, and two of one size too', [total_shares(sh_(24000000, 11000000)), total_shares(sh_(7, 7)), total_shares(sh_(276000000, 102000000, 25000000)), total_shares([])], [35000000.0, 14.0, 403000000.0, None])
+    expect('two classes of one size are two counts', [(x['shares'], x['class']) for x in read_shares(two('Series A Common Shares', 'Series B Common Shares'))],
+           [(40_000_000.0, 'Series A Common Shares'), (40_000_000.0, 'Series B Common Shares')])
     gp = _page(title, None, [('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '97'),
                              ('Land and buildings', 'ex:LandAndBuildingsGross', '190'),
                              ('Machinery and equipment', 'us-gaap:MachineryAndEquipmentGross', '360'),
@@ -1421,6 +1543,8 @@ def selftest():
         ('Total liabilities', 'us-gaap:Liabilities', ['100', '700'])]))
     expect('a debt-free filer that repaid its loan (a value only in the prior column) raises no alarm',
            (sums(rl)['debt_side']['debt'], [c for c in rch if c.startswith(DEBT_ZERO)]), (0, []))
+    expect('text() keeps "< 30 %" and the words after a raw "<" (the old tag pattern ate them to the next ">")',
+           text('<td>Debt <b>< 30 %</b> of cap, see <a href="x">note</a> > 5</td>'), 'Debt < 30 % of cap, see note > 5')
     print(f'selftest: {ok}/{ok + bad}')
     return 0 if not bad else 1
 

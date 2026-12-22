@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.ratings-intelligence",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Ratings Intelligence's market-wide house screen, set by its own Shariah supervisory board, from its Shariah Screening Criteria For Equities page: non-permissible income other than interest income < 5% of revenue, nine named business sectors, a closed sum of cash and interest-bearing securities and a debt measure each over the 36-month average market value of equity (the page's ceilings sit in markup the citation check cannot read, so they are not filled), purification on a ratio that counts interest; the vendor's own text, not the S&P methodology",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "ri-b7-7"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-09-09-page",
+  "term_prefix": "RI",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/ratings-intelligence/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "about": "alinma-investment@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "alinma-investment@0.1.0",
+ "companies": {
+  "EX-AN1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears all three tests with room: borrowing 20% of the greater denominator, deposits 10%, interest income 0.4% of revenue",
+   "main_activity": "other"
+  },
+  "EX-AN2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing at riba 35% of the greater of total assets and market value: B1 fails its 33% ceiling",
+   "main_activity": "other"
+  },
+  "EX-AN3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 350,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-bearing deposits 35% of the greater denominator: B2 fails",
+   "main_activity": "other"
+  },
+  "EX-AN4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of total income",
+   "main_activity": "other"
+  },
+  "EX-AN5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: ALNM-Q4 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-AN6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 25% of the greater denominator without the operating lease and 35% with it: ALNM-Q1 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-AN7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 250,
+    "government_securities": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): deposits 25% and government securities 10% of the greater denominator: government securities are counted (ALNM-Q2), so B2 reads 35% and fails",
+   "main_activity": "other"
+  },
+  "EX-AN8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 310,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 31% of the greater denominator: passes alinma-investment (33.3%) and fails aaoifi-ss21 (30%), a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-AN9": {
+   "about": "invented (every figure invented): no figure in the run at all: every alinma-investment test is N/A"
+  },
+  "EX-AN10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1100,
+    "avg_36m_month_end": 1100
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 339,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 33.9% of total assets and 30.8% of a market value of 1100: passes the text on the greater denominator, fails on total assets, so the engine reads BORDERLINE (ALNM-Q1)",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-an1-alone",
+   "company": "EX-AN1",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alinma-investment": "BORDERLINE"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an2-alone",
+   "company": "EX-AN2",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an3-alone",
+   "company": "EX-AN3",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an4-alone",
+   "company": "EX-AN4",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-an5-alone",
+   "company": "EX-AN5",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alinma-investment": "BORDERLINE"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-an6-alone",
+   "company": "EX-AN6",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alinma-investment": "BORDERLINE"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an7-alone",
+   "company": "EX-AN7",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an8-alone",
+   "company": "EX-AN8",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alinma-investment": "BORDERLINE"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an9-alone",
+   "company": "EX-AN9",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "alinma-investment": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-an8-all-ss21-alnm",
+   "company": "EX-AN8",
+   "sets": [
+    "aaoifi-ss21",
+    "alinma-investment"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·aaoifi-ss21,alinma-investment",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "alinma-investment": "BORDERLINE"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an2-all-ss21-alnm",
+   "company": "EX-AN2",
+   "sets": [
+    "aaoifi-ss21",
+    "alinma-investment"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "alinma-investment": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an10-alone",
+   "company": "EX-AN10",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alinma-investment": "BORDERLINE"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

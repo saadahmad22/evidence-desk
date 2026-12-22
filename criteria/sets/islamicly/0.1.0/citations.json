@@ -1,0 +1,340 @@
+{
+ "_note": "Every quote behind islamicly@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/islamicly/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "ISL-C1",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "quote": "The Debt Ratio will now be measured as: (Debt / Market value of Equity (36 month average) <30%",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5fbce6cbe3a3203193bba1e6f752c40924d4389ce2593a0549db18a983c6e5b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "97c4e2baa82d4b3ce86a8e809f6c101144e6298875078da3292212e53ee21e92"
+   },
+   "supports": "B1: debt over the 36-month average market value of equity, below 30% (the board update)"
+  },
+  {
+   "id": "ISL-C2",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "Debt / Market Value of Equity (36month average) < 30 %",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: the main page's Leverage Compliance box, the same line"
+  },
+  {
+   "id": "ISL-C3",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "Long-term interest-bearing debt as disclosed by the company's management Short-term interest-bearing debt as disclosed by the company's management Current portion of long-term interest-bearing debt as disclosed by the management Interest-bearing short-term liabilities such as overdrafts, bridge loans, etc.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: the four lines of debt"
+  },
+  {
+   "id": "ISL-C4",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "We exclude: Short-term non-interest-bearing operational payables/liabilities such as gratuity payable, creditors for goods and services, provisions, etc. Long-/short-term Islamic debt Long-/short-term non-interest-bearing debt Loans from sovereign bodies which are non-interest based (as given by SIDF)",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: lines out: operating liabilities, Islamic debt, non-interest-bearing debt, a sovereign body's non-interest loans"
+  },
+  {
+   "id": "ISL-C5",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "quote": "The cash ratio has now been re-introduced and the threshold has been set at 30%",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5fbce6cbe3a3203193bba1e6f752c40924d4389ce2593a0549db18a983c6e5b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "97c4e2baa82d4b3ce86a8e809f6c101144e6298875078da3292212e53ee21e92"
+   },
+   "supports": "B2: the cash ratio re-introduced at 30% by the board meeting of 28 July 2026"
+  },
+  {
+   "id": "ISL-C6",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "quote": "(Cash & Deposits + Interest Bearing Securities) / Market value of Equity (36 month average) <30%",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5fbce6cbe3a3203193bba1e6f752c40924d4389ce2593a0549db18a983c6e5b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "97c4e2baa82d4b3ce86a8e809f6c101144e6298875078da3292212e53ee21e92"
+   },
+   "supports": "B2: cash and deposits plus interest-bearing securities over the 36-month average market value, below 30%"
+  },
+  {
+   "id": "ISL-C7",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "quote": "The Islamicly Shariah board has made certain enhancements to the Shariah equity screening criteria in its Shariah Scholars Board Meeting held on 28th July 2026.",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5fbce6cbe3a3203193bba1e6f752c40924d4389ce2593a0549db18a983c6e5b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "97c4e2baa82d4b3ce86a8e809f6c101144e6298875078da3292212e53ee21e92"
+   },
+   "supports": "the board meeting of 28 July 2026 that set the ratios"
+  },
+  {
+   "id": "ISL-C8",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "quote": "The Debt and Cash Compliance ratio thresholds were capped at 33%.",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/important-update-enhancement-to-the-shariah-screening-criteria/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5fbce6cbe3a3203193bba1e6f752c40924d4389ce2593a0549db18a983c6e5b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "97c4e2baa82d4b3ce86a8e809f6c101144e6298875078da3292212e53ee21e92"
+   },
+   "supports": "the earlier ceiling of 33% for debt and cash, replaced by 30% (the page's own statement)"
+  },
+  {
+   "id": "ISL-C9",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "(Cash + Interest Bearing Securities) / Market value of Equity (36 month average) < 30% Cash + Interest-bearing securities are measured as a sum of: Cash in hand Cash in current accounts Cash deposits Term deposits Short-term interest based securities Marketable securities Short-term investments held for sale/trading Government bonds (if classified as short-term investments) Investments in mutual funds, other equity funds held for sale/trading",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: the nine lines of cash and interest-bearing securities"
+  },
+  {
+   "id": "ISL-C10",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "We exclude: Islamic investments",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: Islamic investments excluded (the old cash box of the page)"
+  },
+  {
+   "id": "ISL-C11",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "The average market capitalization of X over n months is calculated by multiplying the moving average daily closing price of X over n months (must be adjusted for corporate actions) (Pavg) with the total number of shares outstanding for X.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "averaging: the moving average daily closing price, adjusted for corporate actions, times total shares outstanding"
+  },
+  {
+   "id": "ISL-C12",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "For stocks that have multiple share classes, this is estimated as Pavg/Plast * M, where M is the current market capitalization and Plast is the last closing price of X (for Pavg and Plast, the figures for the main share class are used).",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "averaging: multi-class stocks"
+  },
+  {
+   "id": "ISL-C13",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "For companies that do not have a sufficiently long price history (e.g., recent IPOs), the figure Pavg is calculated as the moving average daily closing price of X over n days where n is the number of days X has been trading or the number of days that a daily closing price for X has been available.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "averaging: short-history stocks (the only IPO rule on the page; the IPO tolerance of B3 is not on it)"
+  },
+  {
+   "id": "ISL-C14",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "Companies which derive revenue of less than 5% from the above non permissible activities (including all types of interest income) are still considered to have passed the Business Sector screening criteria.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3 and B7: revenue under 5% from the non-permissible activities, all interest income included"
+  },
+  {
+   "id": "ISL-C15",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "Companies having less than 5% of their revenues coming from the prohibited business activities are said to have passed the Sector-based Screens.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3 and B7: under 5% of revenues from the prohibited activities passes"
+  },
+  {
+   "id": "ISL-C16",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "Some of the Sector based Shariah exclusions are: Revenues from sales of Alcohol, Pork, Tobacco, Gambling, Pornography, Conventional Financial Services, Conventional Insurance, trading of Gold & Silver on deferred cash basis.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the main page's list of exclusions"
+  },
+  {
+   "id": "ISL-C17",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "DP ratio = Non-Permissible Revenue including interest income /Total Revenue",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the purification ratio, over total revenue (the page's own formula)"
+  },
+  {
+   "id": "ISL-C18",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "The sum of the above items is divided by the total revenue",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the sixteen items summed, over total revenue"
+  },
+  {
+   "id": "ISL-C19",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "But the proportion of dividends attributed to revenue generated from such non-permissible business activities and interest income will have to be purified.",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the proportion of dividends attributed to non-permissible revenue and interest income is purified"
+  },
+  {
+   "id": "ISL-C20",
+   "tier": "publisher",
+   "url": "https://www.islamicly.com/home/screeningProcess",
+   "quote": "6. Non-permissible income from Investments (Equity, derivatives, mutual funds, etc.)",
+   "reference": "https://www.islamicly.com/home/screeningProcess",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "965737c54003d18929cdfe004eafbcf3b8661e159b06122590eb4b0538a0946b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: item 6, non-permissible investment income"
+  },
+  {
+   "id": "ISL-C21",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
+   "quote": "If a stock you invested in was compliant at the time of investment, but subsequently turns non-compliant, you will have 90 days to exit that stock. After the end of the 90 day period, till the time you sell the stock, ALL gains",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7261b7480678955ffa4ffd85f0d8ee3458eb96d3b34674d11a6a9b24c801be8a",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "b840ccf82dae50228c0ec46bd26af9dd9570cace83e04afb97e7d99c3c4c71bd"
+   },
+   "supports": "B6: 90 days to exit; every gain after the 90th day is purified"
+  },
+  {
+   "id": "ISL-C22",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
+   "quote": "All gains – capital/trading/dividends from the date the stocks turns non-compliant till the 90th day, or the earlier date of sale of that stock, can be retained as permissible income",
+   "reference": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7261b7480678955ffa4ffd85f0d8ee3458eb96d3b34674d11a6a9b24c801be8a",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "b840ccf82dae50228c0ec46bd26af9dd9570cace83e04afb97e7d99c3c4c71bd"
+   },
+   "supports": "B6: gains to day 90 (or the earlier sale) retained"
+  },
+  {
+   "id": "ISL-C23",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/screening/",
+   "quote": "Companies that are fully Shariah-compliant are not subject to accounting-based screens, subject to Shariah Board approval.",
+   "reference": "https://blog.islamicly.com/screening/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "dc278f9f9bacba23794a46896255243eec6bbf7444acbcf88ff6d8eda0ff44fc",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "de5a2c2e4b71c8bfd570bc9dff7d5f8327afbfe45f69d4c070a41647347540ce"
+   },
+   "supports": "the retail criteria page's exemption of a fully Shariah-compliant company from the accounting screens (not taken: ISL-Q8)"
+  },
+  {
+   "id": "ISL-C24",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/screening/",
+   "quote": "Weapons Arms manufacturing and defense systems",
+   "reference": "https://blog.islamicly.com/screening/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "dc278f9f9bacba23794a46896255243eec6bbf7444acbcf88ff6d8eda0ff44fc",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "de5a2c2e4b71c8bfd570bc9dff7d5f8327afbfe45f69d4c070a41647347540ce"
+   },
+   "supports": "the retail criteria page's weapons entry (ISL-Q6: BORDERLINE only)"
+  },
+  {
+   "id": "ISL-C25",
+   "tier": "publisher",
+   "url": "https://blog.islamicly.com/certificates/islamicly-stocks-shariah-certificate/",
+   "quote": "Audit Certificate — H1 2026",
+   "reference": "https://blog.islamicly.com/certificates/islamicly-stocks-shariah-certificate/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "2639ae940b046c1aff55505cfe48c40e2ca0fcebe216b78bf12ac0a81be209d0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "83eaa69f3aaf860c72d791b25a89ac8ba1a750b709db8b68a28af93c09d0ce0e"
+   },
+   "supports": "the certificate page lists the half-yearly audit certificate to H1 2026"
+  }
+ ]
+}

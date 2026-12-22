@@ -1,0 +1,467 @@
+{
+ "set": "derayah-saudi-equity@0.1.0",
+ "header": {
+  "standard": "Derayah Financial, Annex (1) the Shariah controls of a public Saudi equity fund's terms, set by the fund's Shariah supervisory committee (appointed by its Shariah adviser)",
+  "source": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+  "published": "2026-09-27 (terms dated 2023-10-02, updated 2026-09-27)",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's terms as served that day; sha256 of each text in citations.json)",
+  "reading": "the fund's terms https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf, read on 2026-12-21",
+  "label": "one fund's screen (Saudi), set by the committee its Shariah adviser appointed"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Derayah Financial, Annex (1) 'the Shariah controls' (pp50-51) of a public Saudi equity fund's terms, dated 2023-10-02 and updated 2026-09-27, set by the fund's Shariah supervisory committee",
+   "rule": "the standard",
+   "where": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+   "hierarchy_cites": [
+    "DRYS-C5",
+    "DRYS-C1",
+    "DRYS-C2",
+    "DRYS-C3",
+    "DRYS-C4",
+    "DRYS-C6",
+    "DRYS-C7",
+    "DRYS-C10"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the manager's fund page, which links this terms file only, and the regulator's copy at the fund-id link, read 2026-12-21",
+   "rule": "shows the text is the fund's current terms; the manager's file name carries '1026', so the currency rests on the page's one terms link and the regulator's copy",
+   "where": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+   "hierarchy_cites": [
+    "DRYS-C8",
+    "DRYS-C9"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the fund's terms, or the committee's own ruling on a term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease",
+    "operating_lease",
+    "lease_unspecified",
+    "related_party_debt_interest_bearing",
+    "supply_chain_finance_conventional"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "DRYS-Q3",
+    "interim": "counted: every kind of conventional loan and financing is in the numerator, operating leases and an unspecified lease included (caution, T4); the denominator's date (DRYS-Q1) is held, read as two denominators",
+    "lines": []
+   },
+   "open_lines_cites": [
+    "DRYS-C1"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "conventional loans and financing of every kind under 30% of the greater of the market value of the company's shares and its total assets",
+    "for an IPO subscription, net assets replace market value (the annex's IPO rule): the engine does not read it, a filing read by hand",
+    "the engine has no single higher-of denominator (DRYS-Q1): the denominator is read two ways, so a PASS needs the total-assets reading to pass too",
+    "statements: DRYS-Q7"
+   ],
+   "cites": [
+    "DRYS-C1",
+    "DRYS-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), conventional loans and financing"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYS-Q1",
+     "field": "windows",
+     "term": "B1's \"market value of the company's shares\": date, averaging",
+     "interim": "market capitalisation at the statement date and at the run's price date; the denominator is the greater of it and total assets; decided only where both agree. The engine has one price date and no single higher-of denominator: it reads total assets and the higher of total assets and the price-date market capitalisation, so a PASS (on total assets) passes on any larger denominator, and a FAIL on both readings may pass on a statement-date market value the engine does not compute",
+     "cites": [
+      "DRYS-C1"
+     ]
+    },
+    {
+     "term_id": "DRYS-Q3",
+     "field": "open_lines",
+     "term": "B1's \"conventional loans and financing of every kind\"",
+     "interim": "count `loans`, `bonds`, `convertibles`, `hybrid`, `finance_lease`, `operating_lease` (every kind, conventional); `islamic_financing` and `sukuk_issued` out; `lease_unspecified` counted (caution, T4)",
+     "cites": [
+      "DRYS-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "excluded_lines": [
+    "cash_non_earning",
+    "deposits_islamic"
+   ],
+   "open_lines": {
+    "term_id": "DRYS-Q4",
+    "interim": "held, not applied by the engine: a non-compliant equity investment or other non-compliant asset has no registry line, so a B2 PASS reads BORDERLINE (DRYS-Q4); the average market value (DRYS-Q2) is held, read as two denominators",
+    "lines": [
+     "loans_and_notes_receivable"
+    ]
+   },
+   "open_lines_cites": [
+    "DRYS-C2"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "conventional investments or any asset not compliant with the Shariah under 30% of the greater of the average market value of the shares and total assets",
+    "for an IPO subscription, net assets replace market value (as B1)",
+    "non-earning cash is out; a silent filing's deposit not called non-interest-bearing or Islamic counts (T4)"
+   ],
+   "cites": [
+    "DRYS-C2",
+    "DRYS-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), conventional investments"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYS-Q2",
+     "field": "windows",
+     "term": "B2's \"average market value\": window and sampling",
+     "interim": "the 12-month and 36-month averages of month-end market capitalisation, ending at the run's price date, decided only where both agree. The engine computes neither average here: B2 reads total assets and the higher of total assets and the price-date market capitalisation, as B1",
+     "cites": [
+      "DRYS-C2"
+     ]
+    },
+    {
+     "term_id": "DRYS-Q4",
+     "field": "open_lines",
+     "term": "B2's \"conventional investments or any asset not compliant with the Shariah\"",
+     "interim": "count the interest-bearing lines (`deposits_interest_bearing`, `money_market_funds`, `government_securities`, `commercial_paper`, `debt_securities`); a non-compliant equity investment computed in and out where a filing shows it, decided only where both agree; the engine has no line for it, so a PASS reads BORDERLINE; non-earning cash out",
+     "cites": [
+      "DRYS-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_tobacco",
+    "rev_pork",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_insurance_conventional",
+    "rev_music",
+    "rev_cinema_film",
+    "gain_noncompliant_derivatives"
+   ],
+   "open_lines": {
+    "term_id": "DRYS-Q6",
+    "interim": "counted: revenue from the activities B7 lists, below the core-business line, counts here (DRYS-Q6)",
+    "lines": []
+   },
+   "open_lines_cites": [
+    "DRYS-C3"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "non-compliant sales, or any non-compliant revenue including conventional interest income, under 5% of total revenues; no majority test",
+    "total revenues are read two ways (DRYS-Q5)"
+   ],
+   "cites": [
+    "DRYS-C3"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), non-compliant revenue"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYS-Q5",
+     "field": "denominator",
+     "term": "B3's \"total revenues\": revenue alone, or with other income",
+     "interim": "both readings, decided only where both agree",
+     "cites": [
+      "DRYS-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "the company's non-compliant income per share x the shares held, summed over every company invested in and paid to charity; tied by the text to no dividend; owed per share held at the period end, gains OPEN (DRYS-Q7)",
+   "who_owes": "the fund",
+   "gains": "not named in the text: printed, the amount OPEN, never zero (DRYS-Q7)",
+   "fund_held": {
+    "status": "defined",
+    "rule": "the fund sets aside the non-compliant income in a special account and spends it on charity, by the five steps of the annex",
+    "cites": [
+     "DRYS-C4"
+    ]
+   },
+   "cites": [
+    "DRYS-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), purification steps 1-5"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYS-Q7",
+     "field": "base",
+     "term": "the data basis, and B5's days held and gains",
+     "interim": "the latest statements filed at the screen date (as FRIR-Q3); B5 owed per share held at the period end, gains `OPEN`, labelled `interim`",
+     "cites": [
+      "DRYS-C4"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "text": "no deadline: a holding whose Shariah status changes may have to be disposed of; the fund's dealings are audited by the Shariah audit team at least once a year"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "no buffer, deadline or grace is stated; the risk factors say the fund may be forced to dispose of the holding (page 18)"
+   ],
+   "cites": [
+    "DRYS-C9",
+    "DRYS-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), general controls; risk factors"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYS-Q9",
+     "field": "sale_timing",
+     "term": "B6: a holding whose Shariah status changes may have to be disposed of, with no deadline",
+     "interim": "due at once; the verdict line prints the days since the breach was first computed (as ALNM-Q6)",
+     "cites": [
+      "DRYS-C9"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "financial services lending or distributing interest-based products: conventional banks, conventional insurers, interest-based lending (Islamic windows excepted, DRYS-Q8)",
+    "alcohol and tobacco",
+    "betting and gambling, casinos and gambling-machine makers and suppliers",
+    "pork and non-halal food and drink",
+    "biotechnology manipulating, altering or cloning human genes (medical research excepted): no registry line, unscreened on that axis",
+    "non-compliant entertainment: cinemas, music, pornography, non-compliant television or radio",
+    "any other activity the board rules out (DRYS-Q10)"
+   ],
+   "notes": [
+    "test: the company's basic purposes and activities (DRYS-Q6), whether making, marketing, promoting, transporting, selling or brokering",
+    "the list is by way of example only (DRYS-Q10); doubt is referred to the board",
+    "weapons and defence are not named; entity scope not stated: consolidated",
+    "revenue from the listed activities below the line counts in B3"
+   ],
+   "cites": [
+    "DRYS-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), prohibited purposes and activities"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "DRYS-Q6",
+     "field": "test",
+     "term": "B7's \"basic purposes and activities\"",
+     "interim": "`primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree; revenue from the listed activities below the line counts in B3",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    {
+     "term_id": "DRYS-Q8",
+     "field": "sectors",
+     "term": "the Islamic-window exception, and the committee's unpublished approved list",
+     "interim": "an Islamic window does not exempt a conventional bank (its revenue is excluded only from B3's numerator where the filing separates it); the list path is not used: a company passes only on the stated criteria, and the verdict line prints that the committee's list may admit others",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    {
+     "term_id": "DRYS-Q10",
+     "field": "sectors",
+     "term": "B7's list is by way of example (\"not exhaustively\"), with an item for any other activity the board rules out",
+     "interim": "a revenue line the vocabulary marks non-compliant under no listed entry is treated per core section C5, as ftse-yasaar's non-exhaustive list is (as SNBC-Q5)",
+     "cites": [
+      "DRYS-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no buying shares through futures, options, swaps or preferred shares; no conventional bonds or interest-based instruments (annex, instruments and general controls)",
+     "cites": [
+      "DRYS-C6",
+      "DRYS-C7"
+     ]
+    },
+    {
+     "rule": "margin only where the structure is compliant and the committee approves; compliant short-term deposits and current accounts in Islamic banks allowed; murabaha, murabaha funds, sukuk and sukuk funds, each compliant and Shariah-supervised",
+     "cites": [
+      "DRYS-C7"
+     ]
+    },
+    {
+     "rule": "financing at most 15% of net asset value (up to 30% to meet redemptions), compliant with the committee's standards; the manager may lend the fund's assets up to 30% of net asset value (3(m)); short selling: N/A·NOT SOURCED",
+     "cites": [
+      "DRYS-C8"
+     ]
+    }
+   ],
+   "cites": [
+    "DRYS-C6",
+    "DRYS-C7",
+    "DRYS-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Annex (1), instruments and general controls; section 3(m)"
+    ],
+    "url": "https://web.derayah.com/wp-content/uploads/2023/10/Derayah-Saudi-Equities-Fund-TnC-1026-.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The annex states no cash-and-receivables ceiling."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "derayah-saudi-equity@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The fund's committee approves a list that is not in the terms and not linked from the fund page; it is not carried as a block, and the stated criteria alone decide (DRYS-Q8)."
+   }
+  }
+ ]
+}

@@ -28,6 +28,8 @@ D, F, A = 'dic-screen', 'fcna', 'aaoifi-ss21'
 
 # each mutant -> the checks that must catch it (the design's "Caught by" column)
 MUTANTS = {
+    'loss-line-offsets': ['case:ex-net-dic'],
+    'nonpositive-base-passes': ['case:ex-neg-dic'],
     'waterfall-hides-differs': ['case:ex-co6-wf'],
     'waterfall-no-fallthrough': ['case:ex-co4-wf-fcna', 'plan:ex-co6-b4'],
     'waterfall-open-term-kept': ['case:ex-co6c-wf'],
@@ -52,6 +54,8 @@ MUTANTS = {
     # step 4b part 1
     'overlay-dropped': ['case:ex-co6b-wf', 'case:ex-eth1-dic', 'case:ex-eth1-overlays-only'],
     'ranked-left-on-overlays': ['case:ex-eth1-ranked', 'ranked:on-overlays-too'],
+    'numerator-unapplied-passes': ['gap:numerator-unapplied-tkbb-shares'],
+    'numerator-open-passes': ['gap:numerator-unscreened-nifty-tasis', 'gap:numerator-unscreened-psx-meezan'],
     'b11-stale-read': ['case:ex-eth5-stale', 'b11:age-past-limit'],
     'b7-scope-ignored': ['case:ex-eth3-look-through', 'b7:controlled-funds-counted'],
     'b11-near-match-failed': ['case:ex-eth5-near'],
@@ -72,6 +76,10 @@ MUTANTS = {
     # fix round 2: an open term beside a stated value is never hidden (§C5)
     'open-beside-stated-ignored': ['open:psx-b3-gharar', 'open:ftse-b10-cash'],
     'b7-open-sector-ignored': ['open:ftse-b7-sectors'],
+    # fix round 1 (PR 1237): three fail-open classes
+    'b4-basis-leaks': ['gap:b4-basis-no-leak'],
+    'tangible-missing-zero': ['gap:tangible-needs-intangibles'],
+    'b7-no-entries-passes': ['gap:b7-no-entries-tkbb-shares', 'gap:b7-no-entries-dic-screen'],
 }
 
 POLICY_TABLE = [  # (line, exit), SETS dic, fcna, aaoifi; OVERLAYS ethics-defence (criteria-detail.md §7)
@@ -265,6 +273,7 @@ def checks(ev, verbose=True):
                                         ['ethics-defence'], ('ethics-defence',), 2)
     res.update(b7_checks(ev))
     res.update(open_beside_checks(ev))
+    res.update(engine_gap_checks(ev))
     res.update(layer_checks(ev))
     # 5d (iii) (a): a fork pinned to a version central removed keeps working, each verdict line naming the move
     cj_co = cj['companies']['EX-CO1']
@@ -379,10 +388,10 @@ def open_beside_checks(ev):
         sets = ev.find_sets(ROOT / 'sets', [sid])
         return ev.Ev(sets, ('all', [('leaf', sid)], False), blocks=blocks).run(co)['leads'][sid]
 
-    def check(key, sid, b, co):
+    def check(key, sid, b, co, term=''):
         r = run(sid, [b], co)
         errs = []
-        if not any(u.startswith(b + ' ') for u in r.get('unscreened', [])):
+        if not any(u.startswith(b + ' ') and term in u for u in r.get('unscreened', [])):
             errs.append(f'{b} not listed as unscreened: {r.get("unscreened")}')
         if any(t['block'] == b and t['status'] == 'PASS' for t in r.get('tests') or []):
             errs.append(f'{b} read PASS beside an open term that says unscreened')
@@ -391,13 +400,68 @@ def open_beside_checks(ev):
     # 6% derivative income, no registry line carries it: B3 has 2% on its stated lines and must not read PASS (PSX-Q6)
     check('psx-b3-gharar', 'psx-meezan', 'B3', {'revenue': {'total': 100}, 'lines': {'rev_interest': 2, 'rev_derivative': 6}})
     # a derivatives dealer: 5% limit on sector revenue, the sector list is open (FTSEY-Q2, Q5) and carries no entry
-    check('ftse-b7-sectors', 'ftse-yasaar', 'B7', {'revenue': {'total': 100}, 'main_activity': 'derivatives_dealer'})
+    check('ftse-b7-sectors', 'ftse-yasaar', 'B7', {'revenue': {'total': 100}, 'main_activity': 'derivatives_dealer'},
+          'FTSEY-Q2')
     # FTSEY-Q4: cash equivalents beyond deposits are not named; B10 is not a clean PASS (unapplied interim listed, not hidden)
     r = run('ftse-yasaar', ['B10'], {'total_assets': 1000, 'lines': {'cash_non_earning': 100}})
     out['open:ftse-b10-cash'] = [] if r.get('unapplied') else [f'FTSEY-Q4 not listed: {r.get("unapplied")}']
     # a stated lines FAIL stands beside the open term
     r = run('psx-meezan', ['B3'], {'revenue': {'total': 100}, 'lines': {'rev_interest': 9}})
     out['open:fail-stands'] = [] if r['status'] == 'FAIL' else [f'a FAIL on stated lines read {r["status"]}']
+    return out
+
+
+def engine_gap_checks(ev):
+    """Three fail-open classes (PR 1237, round 1): a waterfall's fill leaking B4's basis, an unread `intangibles` read as 0,
+    and a defined B7 with no engine entries reading a bare PASS."""
+    out = {}
+
+    def run(sids, tree, blocks, co):
+        return ev.Ev(ev.find_sets(ROOT / 'sets', sids), tree, blocks=blocks).run(co)
+
+    # 1. DIC's floor (non-liquid >= 30%) with sec-srilanka's `liquid` basis filling below it: 10% non-liquid must FAIL DIC's floor
+    t, _ = ev.check_policy('waterfall: dic-screen > sec-srilanka', ['dic-screen', 'sec-srilanka'])
+    r = run(['dic-screen', 'sec-srilanka'], t, ['B4'], {'total_assets': 1000, 'non_liquid': 100, 'lines': {}})
+    got = [x['status'] for x in r['leads']['dic-screen'].get('tests') or [] if x['test'] == 'floor']
+    out['gap:b4-basis-no-leak'] = [] if got == ['FAIL'] else [f"DIC floor on 10% non-liquid read {got} (a leaked liquid basis reads PASS)"]
+    # 2. total tangible assets with `intangibles` unread: N/A, never the total-assets reading
+    co = {'total_assets': 1000, 'mcap': {'spot': 1000}, 'lines': {'loans': 300}, 'liabilities': {'total': 400}, 'revenue': {'total': 1000}}
+    r = run(['cmda-maldives'], ('all', [('leaf', 'cmda-maldives')], False), ['B1'], co)
+    st = [x['status'] for x in r['leads']['cmda-maldives'].get('tests') or []]
+    out['gap:tangible-needs-intangibles'] = [] if st and 'PASS' not in st and r['combined'] != 'PASS' else [f'B1 with intangibles unread: {st}, combined {r["combined"]}']
+    r = run(['cmda-maldives'], ('all', [('leaf', 'cmda-maldives')], False), ['B1'], dict(co, intangibles=0))
+    out['gap:tangible-zero-counts'] = [] if r['combined'] == 'PASS' else [f'an explicit intangibles of 0 read {r["combined"]}']
+    # 3. a grocer that sells beer: B7 is stated but the engine has no entries; listed unscreened, no B7 PASS
+    for sid in ('tkbb-shares', 'dic-screen', 'psx-meezan', 'ftse-yasaar'):
+        r = run([sid], ('all', [('leaf', sid)], False), ['B7'], {'revenue': {'total': 100}, 'lines': {'rev_alcohol': 30}, 'main_activity': 'grocer'})
+        lr = r['leads'][sid]
+        errs = []
+        if not any('no engine entries' in u for u in lr.get('unscreened', [])):
+            errs.append(f'B7 with no engine entries not listed unscreened: {lr.get("unscreened")}')
+        if any(x['block'] == 'B7' and x['status'] == 'PASS' for x in lr.get('tests') or []):
+            errs.append('B7 read PASS')
+        out['gap:b7-no-entries-' + sid] = errs
+    # 4. a tested block whose numerator holds a term the engine does not screen reads BORDERLINE, never PASS; a FAIL never moves
+    for sid, blk, low, high in (('nifty-tasis', 'B3', 4, 40), ('psx-meezan', 'B3', 1, 90)):
+        errs = []
+        for rev, want in ((low, 'BORDERLINE'), (high, 'FAIL')):
+            r = run([sid], ('all', [('leaf', sid)], False), [blk], {'revenue': {'total': 1000}, 'total_assets': 1000,
+                                                                      'lines': {'rev_interest': rev}})
+            got = [x['status'] for x in r['leads'][sid].get('tests') or [] if x['block'] == blk]
+            if got != [want]:
+                errs.append(f'{sid} {blk} on interest {rev}/1000 read {got}, want {[want]}')
+        out['gap:numerator-unscreened-' + sid] = errs
+    # 5. a numerator open term whose interim the engine classes `unapplied` (TKBB-Q9, B2) beside stated lines: BORDERLINE, never PASS
+    errs = []
+    base = {'shares': 100, 'price': 10.0, 'mcap': {'spot': 1000, 'avg_36m_month_end': 900}, 'total_assets': 1000,
+            'non_liquid': 500, 'liabilities': {'total': 400}, 'revenue': {'total': 1000}, 'main_activity': 'other'}
+    for lines, want in (({'loans': 150, 'government_securities': 100, 'cash_non_earning': 100, 'rev_interest': 3}, 'BORDERLINE'),
+                        ({'loans': 100, 'deposits_interest_bearing': 200, 'crypto_assets': 100, 'derivative_assets': 50}, 'FAIL')):
+        r = run(['tkbb-shares'], ('all', [('leaf', 'tkbb-shares')], False), ['B2'], dict(base, lines=lines))
+        got = [x['status'] for x in r['leads']['tkbb-shares'].get('tests') or [] if x['block'] == 'B2']
+        if got != [want]:
+            errs.append(f'tkbb-shares B2 read {got}, want {[want]}')
+    out['gap:numerator-unapplied-tkbb-shares'] = errs
     return out
 
 

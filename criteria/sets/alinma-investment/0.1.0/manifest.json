@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.alinma-investment",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Alinma Investment's Shariah supervisory committee, the Shariah standards of section 25(d) of its funds' terms (a Saudi equity fund's terms updated 2026-03-29), published as the most prominent of the committee's rulings: the prohibited element and the riba borrowing each at most 33.3% of the greater of total assets and the average market value of the last 12 months, prohibited revenue at most 5% of total revenue, new buys stop at once and the holding is sold as soon as possible.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "alnm-b1-33"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-03-29",
+  "term_prefix": "ALNM",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/alinma-investment/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -1,0 +1,307 @@
+{
+ "_note": "Every quote behind bisb-bahrain@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bisb-bahrain/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "BISB-C1",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 2/4/3‬أال يبلغ إمجايل املبلغ املقرتض بالربا سواء أكان قرضاً طويل األجل أم قرضاً قصري األجل‪ %30 ،‬من‬ ‫القيمة السوقية (‪ )market cap‬ملجموع أسهم الرشكة علامً بأن االقرتاض بالربا حرام مهام كان مبلغه",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: total borrowed at interest, long or short term, must not reach 30% of the market value of all the company's shares (3/4/2, p218)"
+  },
+  {
+   "id": "BISB-C2",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 3/4/3‬أال يبلغ إمجايل املبلغ املودع بالربا‪ ،‬سواء أكانت مدة اإليداع قصرية أو متوسطة أو طويلة ‪ %30 -‬من‬ ‫القيمة السوقية (‪ )market cap‬ملجموع أسهم الرشكة علامً بأن اإليداع بالربا حرام مهام كان مبلغه",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: total deposited at interest, any term, must not reach 30% of the same market value (3/4/3)"
+  },
+  {
+   "id": "BISB-C3",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 4/4/3‬أن ال يتجاوز مقدار اإليراد الناتج من عنرص حمرم نسبة ‪ %5‬من إمجايل إيرادات الرشكة‪ ،‬سواء أكان‬ ‫هذا اإليراد ناجتاً عن ممارسة نشاط حمرم أم عن متلك ملحرم‪ .‬وإذا مل يتم اإلفصاح عن بعض اإليرادات فيجتهد‬ ‫يف معرفتها ويراعى جانب االحتياط",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: prohibited revenue must not exceed 5% of the company's total revenues; undisclosed revenue estimated with caution (3/4/4)"
+  },
+  {
+   "id": "BISB-C4",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 5/4/3‬يرجع يف حتديد هذه النسب إىل آخر ميزانية أو مركز مايل مدقق",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "data basis: the latest audited balance sheet or financial position (3/4/5)"
+  },
+  {
+   "id": "BISB-C5",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " - 20/8‬ضوابط التعامل يف أسهم الرشكات***‬ ‫ناقشت اهليئة موضوع رشاء األسهم من عدة رشكات‪ ،‬واستعرضت قرار اهليئة رقم ق‪-3/94‬ل‪1996/2‬‬ ‫بعنوان ضوابط التعامل يف أسهم الرشكات‪ ،‬وبعد املناقشة املستفيضة والتداول يف املوضوع رأت اهليئة ما ييل‪:‬‬ ‫«أنه بعد صدور املعيار الرشعي رقم (‪ )21‬اخلاص باألوراق املالية (األسهم والسندات) ترى اهليئة األخذ‬ ‫بالضوابط التي جاءت يف هذا املعيار‪ ،‬وهي",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "fatwa 20/8: the Board takes the controls set out in SS-21 (21), namely those that follow: an enumeration, not SS-21's 3/19 floor (BISB-Q9)"
+  },
+  {
+   "id": "BISB-C6",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 1/4/3‬أن ال تنص الرشكة يف نظامها األسايس أن من أهدافها التعامل بالربا‪ ،‬أو التعامل باملحرمات‬ ‫كاخلنزير ونحوه",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the articles must not state interest or prohibitions such as pork among the objectives (3/4/1)"
+  },
+  {
+   "id": "BISB-C7",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": "وبناء عليه ال مانع بأن يكون اعتبار معدل القيمة السوقية الوارد يف املادتني املذكورتني يف املعيار الرشعي‬ ‫لألوراق املالية رقم ‪ 2/4/3‬و‪ 3/4/3‬هو معدل القيمة السوقية لإلثني عرش شهراً املاضية واملعرب عنه باللغة‬ ‫االنجليزية بـ (‪ )months trailing average 12",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1-B2: no objection that the market value in 3/4/2 and 3/4/3 is the trailing 12-month average, so the fund is not moved by daily swings"
+  },
+  {
+   "id": "BISB-C8",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 1/6/4/3‬جيب التخلص من اإليراد املحرم ‪ -‬سواء أكان ناجتاً من النشاط أو التملك املحرم‪ ،‬أم من الفوائد‬ ‫ عىل من كان مالكاً لألسهم سواء أكان مستثمراً أم متاجراً حني هناية الفرتة املالية‪ ،‬ولو وجب األداء عند‬‫صدور القوائم املالية النهائية‪ ،‬سواء أكانت ربعية أم سنوية أم غريها‪ .‬وعليه فال يلزم من باع األسهم قبل هناية‬ ‫الفرتة املالية التخلص من هذا اإليراد أو املحرم",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: owed by whoever owns the shares at the end of the financial period; nothing owed by one who sold before it (3/4/6/1)"
+  },
+  {
+   "id": "BISB-C9",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 2/6/4/3‬حمل التخلص هو ما خيص السهم من اإليراد املحرم‪ ،‬سواء أوزعت أرباح أم مل توزع‪ ،‬وسواء‬ ‫أربحت الرشكة أو خرست",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: what is owed is the share's portion of the prohibited revenue, whether or not profits were distributed, in profit or loss (3/4/6/2)"
+  },
+  {
+   "id": "BISB-C10",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 4/6/4/3‬يتم التوصل إىل ما جيب عىل املتعامل التخلص منه بقسمة جمموع اإليراد املحرم للرشكة املتعامل‬ ‫يف أسهمها عىل عدد األسهم اململوكة لذلك املتعامل ‪ -‬فرداً كان أو مؤسسةً أو صندوقاً أو غري ذلك ‪ -‬وما نتج‬ ‫فهو مقدار ما جيب التخلص منه",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the prohibited revenue divided by the number of shares, times the shares held (3/4/6/4)"
+  },
+  {
+   "id": "BISB-C11",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 6/6/4/3‬تقع مسؤولية التخلص من اإليراد املحرم لصالح وجوه اخلري عىل املؤسسة يف حال تعاملها‬ ‫لنفسها أو يف حال إدارهتا‪ ،‬أما يف حال وساطتها فعليها أن خترب املتعامل بآلية التخلص من العنرص املحرم حتى‬ ‫يقوم هبا بنفسه",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: an institution dealing for itself or managing purifies for the fund; one that only brokers tells the client how (3/4/6/6)"
+  },
+  {
+   "id": "BISB-C12",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " 8/4/3‬جيب استمرار مراعاة هذه الضوابط طوال فرتة اإلسهام أو التعامل‪ ،‬فإذا اختلت الضوابط وجب‬ ‫اخلروج من هذا االستثامر",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: the controls must hold throughout the holding; when they fail, exit is obligatory (3/4/8)"
+  },
+  {
+   "id": "BISB-C13",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": "2 .2‬ال جيوز التعامل يف أسهم الرشكات التي أصل عملها يف املحرمات الرشعية كالبنوك الربوية واخلمر‬ ‫واخلنزير والقامر أو التي فيها شبهة كبرية كاألسلحة والصحف واملجالت اخلليعة والفنادق",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the Board's 1996 list (12/8 (2)): riba banks, alcohol, pork and gambling; a serious doubt in weapons, indecent newspapers and magazines, and hotels"
+  },
+  {
+   "id": "BISB-C14",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " - 6/8‬رشاء أسهم رشكات أغراضها خمالفة للرشع**‬ ‫السؤال‪:‬‬ ‫يتقدم بعض الزبائن يريدون رشاء أسهم رشكات معينة داخل البحرين أو خارجها يف رشكات طبيعة أغراضها‬ ‫خمالفة للرشع مثل البنوك الربوية والفنادق التي تبيع اخلمور‪ ،‬فام حكم التعامل فيها؟‬ ‫اجلواب‪:‬‬ ‫ال جيوز التعامل مع هذه الرشكات",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: dealing is not allowed in companies whose purposes violate the Shari'a, such as riba banks and hotels that sell alcohol (6/8)"
+  },
+  {
+   "id": "BISB-C15",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " - 6/7‬التعامل بالذهب يف الصندوق االستثامري**‬ ‫السؤال‪:‬‬ ‫يرغب البنك باستخدام سلعة الذهب يف الصندوق االستثامري الذي سينشأه البنك وسيديره بنفسه‪،‬‬ ‫وذلك عن طريق استخدام مؤرش (‪ ، etf) traded fund exchange‬فام هو الرأي الرشعي؟‬ ‫اجلواب‪:‬‬ ‫جيـوز التعامل مـع مـؤرش )‪ traded fund islamic exchange (etf‬اإلسـامي بالنسـبة للذهب‬ ‫املوجـود يف سـوق ديب لـأوراق املاليـة‪ ،‬ويف حالـة رغبـة البنـك التعامـل معـه جيـب احلصـول عـى‬ ‫نـرة االكتتـاب لعرضهـا عـى اهليئـة‪ ،‬وأمـا مـؤرش )‪ traded fund exchange (etf‬التقليـدي‬ ‫فـا جيـوز الدخـول فيـه‪ ،‬كـا ال جيـوز التعامـل بـراء وبيـع املـؤرش صعـوداً أو نـزوالً",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: no trading in an index up or down without buying the assets it represents (6/7)"
+  },
+  {
+   "id": "BISB-C16",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": " - 21/8‬رشاء البنك أسهم الرشكات املدرجة أسهمها يف بورصة داو جونز اإلسالمية*‬ ‫اطلعت اهليئة عىل السؤال املقدم من إدارة اخلزينة والسيولة املتعلق برشاء البنك ألسهم الرشكات املدرجة‬ ‫يف مؤرش داو جونز الكوني لألسهم املتوافقة مع الرشيعة اإلسالمية‪ ،‬وذلك لغرض املتاجرة يف هذه األسهم‬ ‫حلساب حمفظة البنك‪.‬‬ ‫ورأت اهليئة جواز املتاجرة يف أسهم الرشكات املدرجة يف مؤرش داو جونز اإلسالمي برشط التأكد من أن هذه‬ ‫األسهم املشرتاة ما زالت يف املؤرش ومل خترج منه‪ ،‬وإذا خرجت هذه األسهم منه فيجب التخلص منها إذا مرّ‬ ‫عليها ربعان سنويان",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6 information: a stock removed from the Dow Jones Islamic index is sold once two quarters have passed (21/8)"
+  },
+  {
+   "id": "BISB-C17",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": "- 27/8‬تطهري جزء من األرباح املستلمة من األسهم املستثمرة لدى الرشكات املختلطة للعام ‪٢٠١٣‬م*‬ ‫بناء عىل استثامر البنك يف أسهم بعض الرشكات التي أصل عملها حالل‪ ،‬ويشوب بعض تعامالهتا املحرمات‬ ‫واحلصول عىل دخل من الفوائد الربوية‪ ،‬وبناء عىل استالم البنك لألرباح الناجتة عن هذه األسهم للعام‬ ‫‪ ،2011‬فيود قسم الرقابة الرشعية بيان هذه االستثامرات هليئة الرقابة الرشعية لتطهري اجلزء املحرم منها‬ ‫حلساب اخلريات‪.‬‬ ‫وبعد إجراء التدقيق الرشعي عىل هذه الرشكات تبني أن البنك قد استثمر يف أسهم ‪ 12‬رشكة خمتلطة التعامل‪،‬‬ ‫واستلم البنك عن هذه األسهم أرباحاً من الرشكات املعنية‪ ،‬وقد أعدت إدارة اخلزينة والسيولة قائمة بعدد‬ ‫وقيمة األسهم املستثمرة واألرباح املستلمة عليها‪.‬‬ ‫وقد أطلعت اهليئة عىل هذه القائمة واألرقام املوجودة‪ ،‬وأكدت بأن الدخل املطهر يتم استخراجه عن‬ ‫طريق احتساب الكسب املحرم املوجود لدى الرشكة من خالل البيانات املالية لدهيا‪ ،‬وينسب هذا الكسب‬ ‫(‪ )interest income‬إىل جمموع الدخل (‪ )total revenue",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the purified income is the company's prohibited gain (interest income) over total revenue before expenses (27/8)"
+  },
+  {
+   "id": "BISB-C18",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/2023-10/BisB-Fatawa-Book-Final-V10.pdf",
+   "quote": " -28/8‬األرابح املستلمة من إحدى الشركات عن متلك البنك أسهما فيها‬ ‫(‪)63‬‬ ‫تقدمت إدارة التنسيق والتنفيذ الشرعي ابالستفسار التايل‪:‬‬ ‫يسـتلم البنـك مـن إحـدى الشـركات أرابح األسـهم الـي ميتلكهـا فيهـا‪ ،‬فهـل يلـزم البنـك بتطهـر جـزء مـن تلـك األرابح بنـاء علـى اعتبـار الشـركة‬ ‫املذكـورة مـن الشـركات املختلطـة الـي تقـدم خدماهتـا للبنـوك اإلسـامية والتقليديـة كمـا تـودع جـزء مـن أمواهلـا يف البنـوك التقليديـة‪.‬‬ ‫آملني من أصحاب الفضيلة بيان رأيهم فيما خيص العوائد املستلمة من الشركة‪ ،‬وهل جيب على البنك تطهري جزء منها؟‬ ‫قرار اهليئة‬ ‫تـرى اهليئـة أبن أصـل عمـل الشـركة حـال‪ ،‬وإذا ثبـت اقرتاضهـا ابلـراب أو احلصـول علـى دخـل ربـوي فتأخـذ حكـم الشـركات املختلطـة‬ ‫الـي ب َّـن املعيـار الشـرعي لألسـهم آليـة وضوابـط االحتفـاظ أبسـهمها‪.‬‬ ‫وميكـن للبنـك االطـاع علـى البيـاانت املاليـة للشـركة‪ ،‬وذلـك مـن خـال النظـر يف نسـبة املبالـغ املودعـة ابلـراب والفوائـد املتحصلـة املشـار‬ ‫إليهـا يف البنـد ‪ ،interest income‬مـع األخـذ يف االعتبـار مـدى إمكانيـة الفصـل بـن الدخـل الربـوي واإلسـامي‪ ،‬فـإن مل ميكـن‬ ‫التعـرف علـى الدخـل الربـوي فيقـدر ابملناصفـة بنسـبة ‪ ،%50",
+   "reference": "https://www.bisb.com/sites/default/files/2023-10/BisB-Fatawa-Book-Final-V10.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "afb4b1907c685e614c4e81e8f5f174b721e621c24a22991a1011b031b1b30656",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: an interest line that cannot be split between riba and Islamic income is estimated at half, 50% (28/8)"
+  },
+  {
+   "id": "BISB-C19",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/2023-10/BisB-Fatawa-Book-Final-V10.pdf",
+   "quote": " -29/8‬األرابح املستلمة من إحدى الشركات‬ ‫(‪)64‬‬ ‫حبسـب تكليـف هيئـة الرقابـة الشـرعية فقـد راجعـت دائـرة التنسـيق والتنفيـذ الشـرعي مـع دائـرة األصـول اخلاصـة وإدارة الرقابـة املاليـة املبالـغ املسـتلمة‬ ‫مـن إحـدى الشـركات للسـنوات اخلمـس املاضيـة‪ ،‬ومت وضـع التصـور املبدئـي للمبالـغ اجملنبـة وفقـا للضوابـط الـي حددهتـا هيئـة الرقابـة الشـرعية‪.‬‬ ‫قرار اهليئة‬ ‫اطلعـت اهليئـة علـى اجلـدول املعـد مـن إدارة الرقابـة املاليـة حـول املبالـغ املفـرض تطهريهـا عـن أرابح أسـهم إحـدى الشـركات للسـنوات‬ ‫اخلمـس املاضيـة‪ ،‬وقـررت التـايل‪:‬‬ ‫‪ .1‬املوافقة على املعادلة احلسابية الواردة يف اجلدول‪.‬‬ ‫‪ .2‬اعتماد مبلغ التطهري عن السنوات اخلمس املاضية (من ‪ 2014‬إىل ‪2018",
+   "reference": "https://www.bisb.com/sites/default/files/2023-10/BisB-Fatawa-Book-Final-V10.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "afb4b1907c685e614c4e81e8f5f174b721e621c24a22991a1011b031b1b30656",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: purify the amounts received as dividends in the ratio of the purified funds to all profits realised (29/8, 2019)"
+  },
+  {
+   "id": "BISB-C20",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "quote": "4/428‬ل‪ ،2009/2‬وتم اعتماده بتاريخ ‪2009/03/01",
+   "reference": "https://www.bisb.com/sites/default/files/Fatawy-Booklet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c64cd0af390541ea5e65aa99b41b1c8b4da7c9bf3173c2a2ef736a785ead0d05",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "20/8 was approved on 2009-03-01 (resolution 4/428)"
+  },
+  {
+   "id": "BISB-C21",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/en/fatawy-and-publications-sharia",
+   "quote": "covering the period from 1979 to 2014 (pdf 7.4 mb)",
+   "reference": "https://www.bisb.com/en/fatawy-and-publications-sharia",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "39f7621487493d4e99a87f58b8dd9c449d61e9e8ce686db07c76eeda0dc526d1",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "ac7210390f000be36ac70eed064ea47675809d0fabb32396e1e63776a4d8cd61"
+   },
+   "supports": "the bank's publications page lists part one of the fatwas, 1979 to 2014"
+  },
+  {
+   "id": "BISB-C22",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/en/fatawy-and-publications-sharia",
+   "quote": "part two) from 2015 ad to 2021 ad (pdf 5.59 mb)",
+   "reference": "https://www.bisb.com/en/fatawy-and-publications-sharia",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "39f7621487493d4e99a87f58b8dd9c449d61e9e8ce686db07c76eeda0dc526d1",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "ac7210390f000be36ac70eed064ea47675809d0fabb32396e1e63776a4d8cd61"
+   },
+   "supports": "the page lists part two, 2015 to 2021, and nothing after"
+  },
+  {
+   "id": "BISB-C23",
+   "tier": "publisher",
+   "url": "https://www.bisb.com/ar/fatawy-and-publications-sharia",
+   "quote": "2015م إلى 2021م (pdf 5.59 mb)",
+   "reference": "https://www.bisb.com/ar/fatawy-and-publications-sharia",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "13c6a18cc6d0438744fc8ef74a8a21bbb755dd62257eace496631e80ba13e965",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "ac3f46e0227ed2f73c8f931047cec3b392e256abe79ce212b316571bdbdc5dec"
+   },
+   "supports": "the Arabic page lists part two, 2015 to 2021"
+  }
+ ]
+}

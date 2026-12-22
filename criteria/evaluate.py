@@ -440,6 +440,9 @@ class CSet:
             ol = v.get('open_lines')
             if isinstance(ol, dict):
                 self.f[(b, 'open_lines')] = F('O', ol.get('lines', []), interim_rule(ol.get('interim')), ol.get('term_id'))
+                if interim_rule(ol.get('interim')) in ('unscreened', 'unapplied'):
+                    # lines the standard names that the engine does not count: the numerator is short of them (fail closed)
+                    self.quals.setdefault(b, []).append((ol.get('term_id') or 'open', interim_rule(ol.get('interim')), 'open_lines', True))
             elif 'numerator_lines' in v:
                 self.f[(b, 'open_lines')] = F('V', [])
             put('denominator')
@@ -458,6 +461,7 @@ class CSet:
         elif b == 'B4':
             put('comparator')
             put('threshold')
+            put('basis')        # `liquid`: the floor is read on the liquid share, 1 - non-liquid ÷ total assets (SECLK-Q1's interim)
             bb = v.get('b4b')
             if isinstance(bb, dict):
                 if bb.get('comparator'):
@@ -760,7 +764,7 @@ class Ev:
         if b == 'B3':
             return B3_FIELDS
         if b == 'B4':
-            return ['comparator', 'threshold', 'b4b_comparator', 'b4b_formula']
+            return ['comparator', 'threshold', 'basis', 'b4b_comparator', 'b4b_formula']
         if b == 'B6':
             return B6_FIELDS
         keys = set()
@@ -792,7 +796,7 @@ class Ev:
         if b in ('B1', 'B2', 'B10', 'B3'):
             return [('ratio', self.fields(b))]
         if b == 'B4':
-            return [('floor', ['comparator', 'threshold']), ('b4b', ['b4b_comparator', 'b4b_formula'])]
+            return [('floor', ['comparator', 'threshold', 'basis']), ('b4b', ['b4b_comparator', 'b4b_formula'])]
         return [(k, [k]) for k in self.fields(b)]
 
     def lead_test(self, lead, below, b, tname, fields, co):
@@ -864,6 +868,20 @@ class Ev:
                 return True
         return False
 
+    def numerator_held(self, qs, rs, fields):
+        """True when a result that would read PASS rests on a numerator that holds a term the engine does not screen: an
+        `open_lines` entry whose interim is `unscreened` or `unapplied`, or a numerator open term that says `unscreened`.
+        Such a PASS reads BORDERLINE (fail closed); a FAIL never moves."""
+        if MUTANT == 'numerator-open-passes':
+            return False
+        sig = {(f, sid) for r in rs for f, sid, _ in r[4]}
+        for sid, term, rule, key, loaded in qs:
+            if key == 'open_lines' and ('open_lines', sid) in sig:
+                return True
+            if key == 'numerator' and (rule == 'unscreened' or (rule == 'unapplied' and MUTANT != 'numerator-unapplied-passes')) and ('numerator', sid) in sig:
+                return True
+        return False
+
     def own_test(self, sid, b, tname, fields, co):
         vals = {}
         for f in fields:
@@ -901,9 +919,14 @@ class Ev:
             if ta is None or nl is None:
                 return 'N/A·NOTFOUND', 'B4: non-liquid or total assets not in the filing'
             r = nl / ta
+            kind = 'non-liquid'
+            # the basis belongs to the set that supplies the threshold: a floor never reads another set's basis (a waterfall's fill)
+            bv = vals.get('basis') if MUTANT == 'b4-basis-leaks' else vals['threshold']
+            if bv and self.val(bv, b, 'basis')[0] == 'liquid':
+                r, kind = 1 - r, 'liquid'
             ok = cmp(r, c, t)
             src = vals['threshold'][2]
-            return ('PASS' if ok else 'FAIL'), f'B4: {pct(r)} non-liquid {c} {pct(t)} → {"PASS" if ok else "FAIL"} ({src})'
+            return ('PASS' if ok else 'FAIL'), f'B4: {pct(r)} {kind} {c} {pct(t)} → {"PASS" if ok else "FAIL"} ({src})'
         if b == 'B4':
             c, _ = self.val(vals['b4b_comparator'], b, 'b4b_comparator')
             fo, fi = self.val(vals['b4b_formula'], b, 'b4b_formula')
@@ -1146,15 +1169,18 @@ class Ev:
         if num is None or den is None:
             return 'UNRATED', f'{b}: no set on the path states the numerator or the denominator (a package gap, not a run gap)'
         lines = co.get('lines') or {}
-        base = sum(lines.get(l, 0) for l in num)
-        extra = sum(lines.get(l, 0) for l in (ol or []))
+        fl = (lambda v: v) if MUTANT == 'loss-line-offsets' else (lambda v: max(v, 0))      # a loss line never offsets a prohibited one
+        base = sum(fl(lines.get(l, 0) or 0) for l in num)
+        extra = sum(fl(lines.get(l, 0) or 0) for l in (ol or []))
         if oli == 'both_readings' and extra:
             readings = [base, base + extra]
         elif oli == 'counted':
             readings = [base + extra]
         else:
             readings = [base]
-        if b == 'B3':
+        if den in READING_DENS:
+            wins, rule = None, 'candidates'
+        elif b == 'B3':
             wins, rule = ['-'], 'single'
         else:
             wv, wi = self.val(vals.get('windows'), b, 'windows')
@@ -1185,10 +1211,12 @@ class Ev:
         per_reading, shown, failed_by = [], [], []
         for n in readings:
             per_win = []
-            for w in wins:
+            for w in (READING_DENS[den] if den in READING_DENS else wins):
                 d = denom(co, den, w)
                 if d is None:
                     return 'N/A·NOTFOUND', f'{b}: denominator {den} ({w}) not in this run'
+                if d <= 0 and MUTANT != 'nonpositive-base-passes':
+                    return 'N/A·NOTFOUND', f'{b}: denominator {den} ({w}) is {d}, not a base'
                 r = n / d
                 shown.append(r)
                 bad = [sid for cc, tt, sid in thr_checks if not cmp(r, cc, tt)]
@@ -1227,13 +1255,21 @@ class Ev:
                 if self.sets[lead].block_state(b) == 'not_sourced' and not any(
                         self.lead_test(lead, below, b, tn, fs, co) for tn, fs in self.tests_of(b)):
                     self.unscreened.append(f'{b} ({lead}: N/A·NOT SOURCED, nothing below fills it: unscreened on that axis)')
+                if b == 'B7' and MUTANT != 'b7-no-entries-passes':
+                    bv = self.sets[lead].values.get('B7') or {}
+                    if bv.get('status') == 'defined' and not bv.get('entries') and (bv.get('test') or bv.get('sectors')):
+                        # a defined B7 the engine cannot read (stated `test`/`sectors`, no `entries`): never a bare PASS
+                        self.unscreened.append(f'B7 ({lead}: sectors and test stated, no engine entries to read: unscreened on that axis)')
                 qs = self.block_quals(lead, below, b)
                 for tname, fields in self.tests_of(b):
                     rs = self.lead_test(lead, below, b, tname, fields, co)
                     if not rs:
                         continue
                     lab = first_label(r[0] for r in rs)
-                    if lab == 'PASS' and self.qualified(qs, rs, fields):
+                    if lab == 'PASS' and self.numerator_held(qs, rs, fields):
+                        lab = 'BORDERLINE'    # the numerator holds a term the engine does not screen: hold, never PASS
+                        rs = [(lab, r[1], r[2], r[3] + ' (numerator holds an unscreened or unapplied term: held, never PASS)', r[4]) for r in rs]
+                    elif lab == 'PASS' and self.qualified(qs, rs, fields):
                         continue    # an open term beside the stated value: the test cannot read PASS (§C5)
                     hit = next(r for r in rs if r[0] == lab)
                     comps.setdefault((lead, b), []).append((tname, lab, hit, [r[4] for r in rs]))
@@ -1470,7 +1506,21 @@ def pct(x):
     return f'{x * 100:.1f}%'
 
 
+READING_DENS = {'total_assets_or_market_cap': ['total_assets', 'higher_of_total_assets_and_market_cap'],
+                'revenue_readings': ['total_revenue', 'revenue_plus_other_income']}   # one denominator, two readings, decided only where both agree
+
+
 def denom(co, den, w):
+    if den in READING_DENS:
+        if w == 'higher_of_total_assets_and_market_cap':
+            ta, mc = co.get('total_assets'), (co.get('mcap') or {}).get('spot')
+            return None if ta is None or mc is None else max(ta, mc)
+        return denom(co, w, 'spot')
+    if den == 'total_tangible_assets':          # total assets less goodwill and the other intangible assets (CMDA-Q3)
+        ta = co.get('total_assets')
+        if MUTANT == 'tangible-missing-zero':
+            return None if ta is None else ta - co.get('intangibles', 0)
+        return None if ta is None or co.get('intangibles') is None else ta - co['intangibles']      # an unread value is not zero
     if den in ('market_cap', 'market_value', 'market_cap_total_equity'):
         return (co.get('mcap') or {}).get(w)
     if den == 'total_assets':

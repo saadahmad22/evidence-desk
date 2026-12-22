@@ -146,6 +146,8 @@ def check(p, mods, labels, root=ROOT, name=None):
         if dup or gone or alien:
             e.append(f'(6) onboarding must cover every question once: twice {dup}, missing {gone}, unknown {alien}')
     rd = p.get('read')
+    if p.get('id') == 'quick' and not isinstance(rd, dict) and MUTANT != 'read_optional':
+        e.append('(11) a quick profile requires its `read` block (the reading pass: engine, prompt, tools, track, budget)')
     if rd is not None:
         if rd.get('tools') != ['read'] and MUTANT != 'tools_free':
             e.append(f'(7) read.tools is {rd.get("tools")!r}: the reading pass has one read-only tool and no fetch, search or browser')
@@ -203,6 +205,7 @@ def selftest():
     probe('measured names a missing file', lambda p: p.update(measured='tokens/none.json'), '(5)')
     probe('a question dropped', lambda p: p['onboarding']['not_asked'].pop(), '(6)')
     probe('a question twice', lambda p: p['onboarding']['ask'].append('q3'), '(6)')
+    probe('quick without its read block', lambda p: p.pop('read'), '(11)')
     probe('a fetch tool in the reading pass', lambda p: p['read'].update(tools=['read', 'fetch']), '(7)')
     probe('a typed token cap', lambda p: p['read']['budget'].update(read_tokens=5000), '(9)')
     with tempfile.TemporaryDirectory() as td:                    # (9) a figure that is not the measured cap

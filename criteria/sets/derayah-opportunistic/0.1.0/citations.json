@@ -1,0 +1,148 @@
+{
+ "_note": "Every quote behind derayah-opportunistic@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/derayah-opportunistic/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "DRYO-C1",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "إجمالي الديون التقليدية مقسومة على إجمالي أصول الشركة تساوي أو تزيد عن ‪%30",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: total conventional debt divided by the company's total assets equal to or above 30% fails (so under 30% passes)"
+  },
+  {
+   "id": "DRYO-C2",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "مجموع النقد بالضافة إلى األوراق املالية التي تحمل فوائد محرمة مقسوما على إجمالي األصول يساوي أو يزيد عن‬ ‫‪%30",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: the total of cash plus securities bearing prohibited interest, divided by total assets, equal to or above 30% fails; the text's \"cash\" is unqualified"
+  },
+  {
+   "id": "DRYO-C3",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "الدخل املتحصل من استثمارات غير متوافقة مع األحكام والضوابط الشرعية يساوي أو يزيد عن ‪.%5",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: income from investments not compliant with the Shariah rules and controls equal to or above 5% fails; no denominator is stated"
+  },
+  {
+   "id": "DRYO-C4",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "بمجرد أن تجتاز الشركات املحددة الفحص األولي املنصوص عليه أعاله‪ ،‬سيتم إجراء تحليل مفصل لتقاريرهم املالية (آخر تقرير‬ ‫مالي مدقق)‪ .‬وبناء عليه ال يجوز االستثمار في الشركات ذات النسب املالية التالية‪:‬‬ ‫‬‫‪-‬‬ ‫إجمالي الديون التقليدية مقسومة على إجمالي أصول الشركة تساوي أو تزيد عن ‪%30",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "data basis: once a company passes the initial (activity) screen, a detailed analysis of its financial reports, the latest audited report; then the three ratio limits (page 49)"
+  },
+  {
+   "id": "DRYO-C5",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "يجب تجنيب الدخل غير املشروع وإيداعه في حساب خاص لصرفه في األعمال الخيرية ويتم التطهير حسب الخطوات اآلتية‪:‬‬ ‫ تحديد مقدار الدخل غير املشروع لكل شركة تم االستثمار فيها‪.‬‬‫‪-‬‬ ‫تقسيم مقدار الدخل غير املشروع للشركة على العدد الكلي ألسهمها للحصول على حصة السهم من الدخل غير‬ ‫املشروع‪.‬‬ ‫‪-‬‬ ‫ضرب ناتج القسمة في عدد أسهم الشركة التي تم االستثمار فيها ليتم حساب إجمالي الدخل غير املشروع الناتج من‬ ‫االستثمار في الشركة‪.‬‬ ‫‪-‬‬ ‫تكرار نفس الخطوات لكل شركة تم االستثمار فيها‪.‬‬ ‫ ضم الدخل غير املشروع لجميع الشركات التي تم االستثمار فيها وتحويله إلى حساب األعمال الخيرية‪.‬‬‫‪ .5‬املراجعة الدورية‬ ‫يجب تدقيق معامالت الصندوق من قبل فريق التدقيق الشرعي مرة واحدة في السنة للتأكد من امتثالها لضوابط ومعايير هيئة الرقابة الشرعية‪.‬‬ ‫دراية املالية ‪www.derayah.com‬‬ ‫ت ‪ | +966 11 299 8000‬ف ‪+966 11 419 6498‬‬ ‫‪p a g e | 49",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the non-compliant income is set aside in a special account and spent on charity: the income per company divided by its total shares, times the shares held, summed over every company (five steps; page 49)"
+  },
+  {
+   "id": "DRYO-C6",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "املراجعة الدورية‬ ‫يجب تدقيق معامالت الصندوق من قبل فريق التدقيق الشرعي مرة واحدة في السنة للتأكد من امتثالها لضوابط ومعايير هيئة الرقابة الشرعية‪.‬‬ ‫دراية املالية ‪www.derayah.com‬‬ ‫ت ‪ | +966 11 299 8000‬ف ‪+966 11 419 6498‬‬ ‫‪p a g e | 49",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: the fund's dealings are audited by the Shariah audit team once a year for compliance with the committee's rules (page 49)"
+  },
+  {
+   "id": "DRYO-C7",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "األوراق املالية الصادرة عن املؤسسات التي صلب عملها أحد املجاالت اآلتية أو التي تحقق أكثر من ‪ ٪5‬من إيراداتها السنوية‬ ‫(تر ً‬ ‫اكميا) من واحد أو أكثر من اآلتي‪:‬‬ ‫‪-‬‬ ‫الشركات العاملة في الخدمات املالية التي تشارك في القراض أو توزيع املنتجات القائمة على أساس الفائدة‪ .‬ويشمل ذلك‬ ‫الوسطاء املاليين مثل البنوك التقليدية وشركات التأمين التقليدية والقراض القائم على الفائدة (باستثناء النوافذ‬ ‫السالمية)‪.‬‬ ‫‪-‬‬ ‫صناعة أو توزيع املواد الكحولية والتبغ؛‬ ‫‪-‬‬ ‫الشركات العاملة في عمليات املراهنة واملقامرة مثل الكازينوهات أو الشركات املصنعة ومزودي ماكينات القمار؛‬ ‫‪-‬‬ ‫النتاج‪ ،‬أو التعبئة‪ ،‬أو املعالجة‪ ،‬أو أي نشاط آخر يتعلق بلحوم الخنازير واألطعمة واملشروبات غير الحالل؛‬ ‫‪-‬‬ ‫شركات التكنولوجيا الحيوية العاملة في التالعب بالوراثة البشرية وتغييرها وتحويرها واستنساخها؛ باستثناء الشركات‬ ‫التي تشارك في البحوث الطبية‪.‬‬ ‫دراية املالية ‪www.derayah.com‬‬ ‫ت ‪ | +966 11 299 8000‬ف ‪+966 11 419 6498‬‬ ‫‪p a g e | 48‬‬ ‫‪-‬‬ ‫األنشطة الترفيهية غير املتوافقة مع األحكام والضوابط الشرعية‪ ،‬كتشغيل املسارح السينمائية‪ ،‬وتأليف وإنتاج وتوزيع‬ ‫أو بيع املوسيقى أو املواد الباحية‪ ،‬وتشغيل محطات التلفزيون أو الذاعة غير املتوافقة مع األحكام والضوابط الشرعية؛‬ ‫و‬ ‫‪-‬‬ ‫أية أنشطة أخرى غير مسموح بها بموجب األحكام والضوابط الشرعية‪ ،‬على النحو الذي تحدده هيئة الرقابة الشرعية‪.‬‬ ‫مالحظة‪ :‬في حال الشك يجب استشارة هيئة الرقابة الشرعية فيما إذا كان االستثمار يندرج ضمن أي من الفئات املذكورة أعاله‬ ‫أم ال‪ .‬حينها يجب مراجعة كل استثمار على حدة",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: no investing in securities of institutions whose core business is one of the listed fields, or which earn more than 5% of annual revenue (cumulatively) from one or more of them; the seven entries; in doubt the committee is consulted, case by case (pages 47-48)"
+  },
+  {
+   "id": "DRYO-C8",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "ال يجوز بيع وشراء األسهم بأي أداة من األدوات االستثمارية التالية‪:‬‬ ‫‪-‬‬ ‫عقود املستقبليات ‪futures.‬‬ ‫‪-‬‬ ‫عقود االختيارات ‪options‬‬ ‫‪-‬‬ ‫عقود املناقلة ‪swap.‬‬ ‫‪-‬‬ ‫األسهم املمتازة‪.‬‬ ‫ املشتقات ‪derivatives",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: no buying or selling shares by futures, options, swaps, preferred shares or derivatives (page 49)"
+  },
+  {
+   "id": "DRYO-C9",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "p a g e | 47‬‬ ‫امللحق رقم (‪ :)1‬املعاييرالشرعية‬ ‫•‬ ‫يجب على مدير الصندوق في جميع األوقات ‪ -‬إضافة إلى أي قيود أخرى لالستثمار ُن ّ‬ ‫ص عليها هنا‪ -‬أن يستثمر في األنشطة واألدوات‬ ‫املتوافقة مع األحكام والضوابط الشرعية فقط‪ ،‬وال يجوز له االستثمار في األنشطة واالوراق املالية غير املتوافقة مع األحكام‬ ‫والضوابط الشرعية‪.‬‬ ‫•‬ ‫يجب مراجعة جميع الصفقات االستثمارية للصندوق واملوافقة عليها من قبل هيئة الرقابة الشرعية قبل تنفيذها‪.‬‬ ‫•‬ ‫يجب استثمار السيولة النقدية للصندوق في أدوات متوافقة مع األحكام والضوابط الشرعية‪.‬‬ ‫•‬ ‫يجب أن تكون جميع العقود واالتفاقيات املنفذة من قبل مدير الصندوق متوافقة مع األحكام والضوابط الشرعية‪.‬‬ ‫•‬ ‫يجوز للصندوق أن يستثمر فيما يلي‪:‬‬ ‫‪-‬‬ ‫معامالت املرابحة املتوافقة مع األحكام والضوابط الشرعية‪.‬‬ ‫‪-‬‬ ‫صناديق املرابحة املتوافقة مع األحكام والضوابط الشرعية واملدارة من قبل مدير استثمار لديه هيئة رقابة شرعية‬ ‫تشرف على أنشطته‪.‬‬ ‫‪-‬‬ ‫الصكوك املتوافقة مع األحكام والضوابط الشرعية واملعتمدة من قبل هيئة رقابة شرعية تشرف على أنشطتها‪.‬‬ ‫‪-‬‬ ‫صناديق الصكوك املتوافقة مع األحكام والضوابط الشرعية واملدارة من قبل مدير استثمار لديه هيئة رقابة شرعية‬ ‫تشرف على أنشطته‪.‬‬ ‫•‬ ‫يجب أال يستثمر الصندوق أو يستحوذ على السندات التقليدية واألسهم املمتازة واألدوات املالية املبنية على أسعار الفائدة مثل‬ ‫الخيارات والعقود اآلجلة واملقايضة أو األدوات املالية املماثلة‪ .‬بالضافة إلى ذلك‪ ،‬ال ُيسمح للصندوق باملتاجرة في األسهم على أساس‬ ‫الهامش‪ ،‬إال إذا كان هيكل العملية متوا ً‬ ‫ً‬ ‫ومعتمدا من قبل هيئة الرقابة الشرعية",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9 and B6: the fund's cash only in compliant instruments; compliant murabaha, sukuk and their funds; no conventional bonds, preferred shares or interest-rate-based instruments; margin only where the structure is compliant and the committee approves; every investment deal approved by the committee before execution (page 47)"
+  },
+  {
+   "id": "DRYO-C10",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "p a g e | 13‬‬ ‫َ‬ ‫ج‪ .‬ال يوجد ضمان ملاكي الوحدات بأن اداء الصندوق سوف يتكرر أو يماثل ألداء صناديق دراية‪.‬‬ ‫ً‬ ‫د‪ .‬إن االستثمار في الصندوق ال يعد إيداعا لدى أي بنك محلي‪.‬‬ ‫ه‪ .‬ينطوي االستثمار في الصندوق على قدر مرتفع من املخاطر وهو مالئم فقط للمستثمرين القادرين على فهم واستيعاب املخاطر‬ ‫االقتصادية الستثماراتهم في الصندوق دون التعرض لعواقب كبيرة‪ .‬وحيث أن الصندوق معرض لتقلبات السوق فإن سعر الوحدة قد‬ ‫ينقص كما أن من املحتمل أال يحصل مالك الوحدات‪ ،‬عند استرداده للوحدات‪ ،‬على كامل املبلغ الذي قام باستثماره‪ .‬ال يضمن مدير‬ ‫الصندوق املبالغ األصلية املستثمرة وكذلك ال يضمن أية عائدات وال يوجد هناك ضمان بتحقيق أهداف االستثمار‪ .‬وبناءا عليه فإنه‬ ‫يتوجب على املستثمرين املحتملين تقييم االعتبارات التالية واملخاطر األخرى بعناية قبل القدام على االستثمار في الصندوق‬ ‫و‪ .‬قائمة املخاطر الرئيسية لالستثمار في الصندوق‪:‬‬ ‫املخاطر املتعلقة بطبيعة االستثمار‪ :‬ينطوي االستثمار في الصندوق على قدر كبير من املخاطر كما يتطلب التزاما حسبما هو مبين في هذه الشروط‬ ‫واألحكام‪ ،‬مع عدم تقديم أي ضمان بتحقيق عائد على رأس املال املستثمر‪ .‬قد ال يكون الصندوق قادرا على تحقيق عوائد إيجابية على استثماراته‪.‬‬ ‫ً‬ ‫قد يكون من غير املمكن بيع أصول الصندوق أو التصرف فيها‪ ،‬بشكل آخر‪ ،‬بسعر يعتبره مدير الصندوق على أنه يمثل قيمة عادلة",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B6: if a holding's Shariah status changes the fund may be forced to dispose of it in unfavourable markets or at a price the manager thinks is not fair value (risk factors, page 13); no deadline"
+  },
+  {
+   "id": "DRYO-C11",
+   "tier": "publisher",
+   "url": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "quote": "p a g e | 39‬‬ ‫‪ .25‬لجنة الرقابة الشرعية‬ ‫قام مدير الصندوق بتعيين شركة دار املراجعة الشرعية كمستشار شرعي (\"املستشار الشرعي\")‪ ،‬لإلشراف وتقديم املشورة بشأن مدى‬ ‫توافق أعمال الصندوق مع الضوابط واملعايير الشرعية",
+   "reference": "https://web.derayah.com/wp-content/uploads/2024/08/Derayah-Opportunistic-Saudi-Equity-Fund-TnC-1026-.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "78340de78339de173077069191d2d43052685008fe62f22b4bc873fa127792ec",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "section 25 (page 39): the manager appointed a Shariah adviser to supervise and advise on the fund's compliance with the Shariah rules and standards"
+  }
+ ]
+}

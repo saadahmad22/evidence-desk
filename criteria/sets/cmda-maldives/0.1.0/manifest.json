@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.cmda-maldives",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Maldives Capital Market Development Authority's Regulation on Shariah Screening of Equity Securities, No. 2013/R-55 of 2013-07-21 (English text, Government Gazette vol. 42 no. 109): revenue from an impermissible element <= 5% of total revenue, interest-bearing debts <= 33% of total tangible assets, interest-bearing receivables and securities <= 33% of total assets, and an activity test on core business or a substantial part; purification is the issuer's duty; a regulator's screen, never CMDA's classification",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "cmda-b1-30"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2013-07",
+  "term_prefix": "CMDA",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/cmda-maldives/0.1.0/evals/eval.py"
+  ]
+ }
+}

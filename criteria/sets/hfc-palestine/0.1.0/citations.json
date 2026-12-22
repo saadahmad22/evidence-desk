@@ -1,0 +1,109 @@
+{
+ "_note": "Every quote behind hfc-palestine@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/hfc-palestine/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "HFCP-C1",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=201",
+   "quote": "103/1 :‬‬ ‫‪‬‬ ‫اﻟﻣواﻓق‪2013/3/28 :‬م‬ ‫ﺣﻛم اﻟﺗﻌﺎﻣل ﺑﺄﺳﻬم ﺷرﻛﺔ ﯾﺑﻠﻎ إﺟﻣﺎل اﻗﺗراﺿﻬﺎ ﺑﺎﻟرﺑﺎ أﻗل ﻣن ‪%30‬‬ ‫اﻟﺳؤال‪ :‬ﻣﺎ ﺣﻛم اﻟﺗﻌﺎﻣـل ﺑﺄﺳـﻬم ﺷـرﻛﺔ ﯾﺑﻠـﻎ إﺟﻣـﺎل اﻗﺗراﺿـﻬﺎ ﺑﺎﻟرﺑـﺎ أﻗـل ﻣـن ‪ %30‬ﻣـن اﻟﻘﯾﻣـﺔ اﻟـﺳوﻗﯾﺔ ﻟﻣﺟﻣـوع أﺳـﻬﻣﻬﺎ‪ ،‬وﻻ‬ ‫ﯾﺗﺟﺎوز ﻣﻘدار اﻟﻧﺎﺗﺞ ﻣن ﻋﻧﺻر ﻣﺣرم ‪ %5‬ﻣن إﺟﻣﺎﻟﻲ إﯾراداﺗﻬﺎ‪ .‬ﺣﺳب ﻣﺎ ﺗﻔﺗﻲ ﺑﻪ ﺑﻌض ﻣراﻛز اﻟﻔﺗوى؟‬ ‫‪  ‬‬ ‫ﻓﻬذا اﻟﺳؤال ﯾﻧدرج ﺗﺣت ﻧوع ﻣن أﻧواع اﻟﺷرﻛﺎت اﻟﻣﺳﻣﻰ ﺑﺎﻟﺷرﻛﺎت اﻟﻣﺧﺗﻠطﺔ‪ ،‬واﻟﺗﻲ ﯾﺧﺗﻠط ﻓﻲ أﺳﻬﻣﻬﺎ اﻟﺣﻼل واﻟﺣرام‪ ،‬وﻫذﻩ‬ ‫اﻟﺷرﻛﺎت أﺻل ﻋﻣﻠﻬﺎ ﯾﻛون ﻓﻲ اﻟﻣﺑﺎح‪ ،‬وﻟﻛﻧﻬﺎ ﺗﺗﻌﺎﻣل ﺑﺎﻟﺣرام ﻓﻲ ﺑﻌض أﻧﺷطﺗﻬﺎ‪ ،‬واﻟﺣرام ﻓﯾﻬﺎ ﯾﺳﯾر‪.‬‬ ‫وﻫذا اﻟﻧوع ﻣن اﻟﺷرﻛﺎت‪ ،‬ﺗﻌرض ﻟﻣﻧﺎﻗﺷﺗﻬﺎ ﻋدد ﻣن اﻟﻧدوات‪ ،‬وﻫﯾﺋﺎت اﻟرﻗﺎﺑﺔ اﻟﺷرﻋﯾﺔ ﻟﻠﺑﻧوك‪ ،‬واﻟﺷرﻛﺎت‪ ،‬وﻟﻠﻌﻠﻣﺎء اﻟﻣﻌﺎﺻرﯾن‬ ‫ﻓﻲ ﺣﻛﻣﻬﺎ أﻗوال‪ :‬ﻓﻣﻧﻬم ﻣن أﺟﺎز اﻟﺗﻌﺎﻣل واﻻﻛﺗﺗﺎب ﺑﻣﺛل ﻫذﻩ اﻟﺷرﻛﺎت‪ ،‬وﻣﻧﻬم ﻣن ﻣﻧﻊ؛ وﺑﻌد اﻻطﻼع ﻋﻠﻰ أﻗوال اﻟﻔرﯾﻘﯾن وآراﺋﻬم‪،‬‬ ‫وﻣﺎ اﺳﺗﻧدوا إﻟﯾﻪ ﻣن أدﻟﺔ‪ ،‬ﻧرى أن اﻟﻣﺟﯾزﯾن اﺳﺗﻧدوا إﻟﻰ أدﻟﺔ اﺟﺗﻬﺎدﯾﺔ‪ ،‬وﻻ ﯾوﺟد دﻟﯾل ﺷرﻋﻲ ﻋﻠﻰ اﻟﻧﺳب اﻟﻣذﻛورة ﻓﻲ اﻟﺳؤال‪ ،‬وﻋﻠﻰ‬ ‫ﻫذا ﻧﻘول ﺑﺗﺣرﯾم اﻟﺗﻌﺎﻣل ﺑﻣﺛل ﻫذا اﻟﻧوع ﻣن اﻟﺷرﻛﺎت",
+   "reference": "https://www.darifta.ps/majles/show.php?id=201",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "f4b3ae888008c69bad413eedf01a8becd14827964f61e9ee779c2fe31a54a5f0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1-B3: resolution 103/1 (2013-03-28) is asked about a 30%-of-market-value borrowing tolerance and a 5%-of-revenue prohibited-element tolerance, finds no Shariah evidence for the stated ratios, and prohibits dealing in such a company's shares"
+  },
+  {
+   "id": "HFCP-C2",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=201",
+   "quote": "275:‬‬ ‫وﻓﻲ اﻟﺣدﯾث اﻟﻧﺑوي ﻋن ﺟﺎﺑر ﺑن ﻋﺑد اﷲ – رﺿﻲ اﷲ ﻋﻧﻬﻣﺎ ‪ -‬ﻗﺎل‪) :‬ﻟَﻌ‪‬ﻦ‪ ‬ﺭ‪‬ﺳ‪‬ﻮﻝُ ﺍﻟﻠَّﻪ‪- ‬ﺻﻠﻰ ﺍ‪ ‬ﻋﻠﻴﻪ ﻭﺳﻠﻢ‪ -‬ﺁﻛ‪‬ﻞَ ﺍﻟﺮِّﺑ‪‬ﺎ ﻭ‪‬ﻣ‪‬ﻮﻛ‪‬ﻠَﻪ‪‬‬ ‫ﻭ‪‬ﻛَﺎﺗ‪‬ﺒ‪‬ﻪ‪ ‬ﻭ‪‬ﺷ‪‬ﺎﻫ‪‬ﺪ‪‬ﻳ‪‬ﻪ‪ ،‬ﻭ‪‬ﻗَﺎﻝَ‪ :‬ﻫ‪‬ﻢ‪ ‬ﺳ‪‬ﻮ‪‬ﺍﺀ‪) (‬ﺻﺣﯾﺢ ﻣﺳﻠم‪ ،‬ﻛﺗﺎب اﻟﻣﺳﺎﻗﺎة‪ ،‬ﺑﺎب ﻟﻌن آﻛل اﻟرﺑﺎ وﻣؤﻛﻠﻪ(‪ .‬ﻓﻬذﻩ اﻟﻧﺻوص وﻏﯾرﻫﺎ‪ ،‬ﺗﻔﯾد ﺣرﻣﺔ ﻗﻠﯾل اﻟرﺑﺎ‬ ‫وﻛﺛﯾرﻩ‪ ،‬ﺑل ﻋد اﻟرﺳول‪ ،‬ﺻﻠﻰ اﷲ ﻋﻠﯾﻪ وﺳﻠم‪ ،‬اﻟرﺑﺎ ﻣن اﻟﺳﺑﻊ اﻟﻣوﺑﻘﺎت اﻟﻣﻬﻠﻛﺎت‪.‬‬ ‫وأﻣﺎم ﻫذﻩ اﻟﻧﺻوص‪ ،‬ﻻ ﯾﻣﻛن اﻟﺗذرع ﻟﺟواز اﻟرﺑﺎ اﻟﻘﻠﯾل ﺑﺎﻟﺿرورة واﻟﻣﺻﻠﺣﺔ ﺗﺎرة‪ ،‬وﺑﻌﻣوم اﻟﺑﻠوى‪ ،‬وأن اﻟﻌﺑرة ﻟﻠﻐﺎﻟب ﺗﺎرة أﺧرى‪،‬‬ ‫وﻫذﻩ اﻷدﻟﺔ ﻣن ﻋﻣوﻣﯾﺎت اﻟﻘواﻋد اﻟﻔﻘﻬﯾﺔ‪ ،‬ﻻ ﺗﺻﻣد أﻣﺎم اﻷدﻟﺔ اﻟﺻرﯾﺣﺔ اﻟﻘطﻌﯾﺔ اﻟﺧﺎﺻﺔ اﻟﻣﺣرﻣﺔ ﻟﻠرﺑﺎ‪.‬‬ ‫وﺑﻧﺎءً ﻋﻠﯾﻪ؛ ﯾوﺻﻲ اﻟﻣﺟﻠس ﺑﺗﺣري اﻟدﻗﺔ ﻓﻲ ﺗﺗﺑﻊ اﻟﺣﻼل واﻟﺣرام واﻟﺗﺧﻠص ﻣن اﻟﻣﺎل اﻟﺣرام‪ ،‬اﻟذي ﻧﺗﺞ ﺟراء ﻫذا اﻟﺗﻌﺎﻣل",
+   "reference": "https://www.darifta.ps/majles/show.php?id=201",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "f4b3ae888008c69bad413eedf01a8becd14827964f61e9ee779c2fe31a54a5f0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1-B3 and B5: riba is prohibited, little or much (the Quran 2:275 and the hadith on the cursing of the one who consumes, pays, records and witnesses it); the Council recommends getting rid of the haram money that resulted from the dealing (103/1)"
+  },
+  {
+   "id": "HFCP-C3",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=250",
+   "quote": "سب ﻟمجلس اﻹﻓتاء اﻷعلى ﻓي جلسته رقم ‪ 103‬بتارخ ‪2013/3/28‬م ْ‬ ‫اﻟتﻌامل أسهم شر ة يبلغ إجماﻟي اقتراضها اﻟرا أقل من ‪ %30‬من اﻟﻘ مة اﻟسوق ة ﻟمجمل أسهمها‪ ،‬وﻻ يتجاوز‬ ‫مﻘدار اﻟناتج من عنصر محرم ‪ %5‬من إجماﻟي إيراداتها‪ ،‬وتضمن اﻟجواب تحرم اﻟتﻌامل مع مثل تلك اﻟشر ة‪ ،‬ﻷن‬ ‫اﻟرا محرم قليله و ثيره‪ٕ ،‬واجا ة اﻟسؤال اﻟحاﻟي تتﻘاطع مع سؤال اﻟجلسة اﻟمذ ورة ﻓي تحر م اﻟتﻌامل أسهم اﻟشر ات‬ ‫اﻟمﻘتَرض اﻟرا أو‬ ‫اﻫمة اﻟمختلطة اﻟتي تتﻌامل مع اﻟرا اقتراضاً أو إقراضاً صرف اﻟنظر عن مﻘدار اﻟمال ُ‬ ‫اﻟم َس َ‬ ‫ُ‬ ‫ﻘرض ه‪ ،‬أو عن نس ة ناتج اﻟشر ة من اﻟﻌنصر اﻟمحرم‪ ،‬ﻓاﻟشر ة اﻟتي تتﻌامل اﻟرا وﻟو قل َحرم اﻟتﻌامل مﻌها‪،‬‬ ‫اﻟم َ‬ ‫ُ‬ ‫ِ‬ ‫ِ‬ ‫صﱠلى ﷲُ َعَل ْ ِه َو َسﱠل َم‬ ‫ﻷن قليل اﻟرا غير مغتفر",
+   "reference": "https://www.darifta.ps/majles/show.php?id=250",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "981dba0d2820313c7b76059c44feafb79cc80b0fc9c4a73cacae19f0a3625f7b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1-B3: resolution 143/1 (2016-08-18) restates 103/1 and prohibits dealing in the shares of a mixed company that deals in riba by borrowing or lending, whatever the amount lent or the share of its income from the prohibited element: even a little riba is not forgiven"
+  },
+  {
+   "id": "HFCP-C4",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=240",
+   "quote": "133/1 :‬‬ ‫الموافق‪2015/31/22 :‬م‬ ‫حكم زكاة األسهم‬ ‫ما حكم زكاة األسهم؟‬ ‫سيدنا محمد األمين‪ ،‬وعلى آله وصحبه أجمعين وبعد‪،‬‬ ‫الحمد هلل رب العالمين‪ ،‬والصالة والسالم على ّ‬ ‫فإن زكاة األسهم من نوازل العصر التي ال بد فيها من بيان اآلتي‪:‬‬ ‫أوالا‪ :‬مفهوم السهم لغةا يعني النصيب‪ ،‬واصطالح ا‪ :‬هو مقدار محدد من رأسمال الشركة المساهمة وذو قيمة مالية متغيرة قابل‬ ‫للتداول بالبيع والشراء‪.‬‬ ‫ثاني ا‪:‬القيمة المالية للسهم‪ :‬للسهم قيم مالية مختلفة منها‪:‬‬ ‫ القيمة االسمية‪ :‬وهي قيمته عند تأسيس الشركة‪ ،‬وتكون مدونة في شهادة (وثيقة) السهم‪.‬‬‫ القيمة الحقيقية‪ :‬وهي قيمته حال تصفية الشركة‪ ،‬وتقسيم موجوداتها على عدد األسهم‪.‬‬‫‪ -‬القيمة السوقية‪ :‬وهي قيمته التي يباع بها في السوق‪ ،‬وتكون متغيرة بحسب العرض والطلب‪.‬‬ ‫ثالثا‪ :‬تداول األسهم في السوق‪:‬‬ ‫األسهم كالسلع تباع وتشترى وقابلة للتداول في السوق‪ ،‬فهي احدى الوسائل الحديثة الجائزة في التجارة وتنمية األموال‪ ،‬ما لم يكن‬ ‫نشاطها التجاري في محرم شرع",
+   "reference": "https://www.darifta.ps/majles/show.php?id=240",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "55dae2756209dfbdf175e8844dda3d80de136a79c4cd7539436ac42754afd113",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B4: resolution 133/1 (2015-10-22): shares are like goods, bought and sold and tradable in the market, unless the company's business is in something prohibited"
+  },
+  {
+   "id": "HFCP-C5",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=450",
+   "quote": "وفيما يتعلق بأسهم الشركات المصرفية والمالية‪ ،‬فحكمها يتعلق بتكييفها‪ ،‬إذ يرى فريق من الفقهاء المعاصرين أنها عروض تجارة كونها‬ ‫تتداول بأسعار سوقية منفصلة عن واقع الشركة المصدرة لها‪ ،‬وبحسب هذا التكييف ال حرمة في تداول أسهم البنك اإلسالمي دون النظر‬ ‫إلى موجوداته [ األسهم والسندات وأحكامها في الفقه اإلسالمي ص ‪.]188‬‬ ‫فيما يرى فريق آخر أن األسهم حصة شائعة من موجودات الشركة‪ ،‬فإذا غلبت األعيان والمنافع جاز تداولها‪ ،‬وإن غلبت النقود‪ ،‬وجب‬ ‫مراعاة أحكام الصرف عند تداولها كالتقابض والفورية والتماثل عند اتحاد الجنس‪ ،‬وإن غلبت الديون روعيت أحكامها‪ ،‬وضابط الغلبة الزيادة‬ ‫عن النصف [ األسهم والسندات وأحكامها في الفقه اإلسالمي ص ‪ ،188‬وحكم تداول أسهم الشركات التي في مرحلة التأسيس ص‪.]7‬‬ ‫غير أن الواقع الذي تشهده البنوك اإلسالمية‪ ،‬أن األسهم تمثل نشاطاً تجارياً قائماً على تقليب المال في عمليات المرابحة واإلجارة‬ ‫المنتهية بالتمليك واالستثمار العقاري‪ ،‬ومال البنك تابع لتلك األسهم التجارية‪ ،‬فتحكم المسألة بقاعدة (التابع تابع) التي ينبغي مراعاتها‪،‬‬ ‫فيكون السهم عندها ممثالً لنسبة شائعة في المؤسسة المالية التي تمارس النشاط التجاري والتحويلي‪.‬‬ ‫وبناء على ذلك؛ فإن مجلس اإلفتاء األعلى يرى جواز شراء أسهم البنوك اإلسالمية وبيعها وتداولها‪ ،‬والمساهمة في البنوك اإلسالمية‬ ‫عمالً بقاعدة (التابع تابع) باعتبار المال تابعاً لألنشطة التجارية واألعيان التابعة للبنك‪ ،‬بغض النظر عن نسبة كل منها",
+   "reference": "https://www.darifta.ps/majles/show.php?id=450",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "14ccbaf1913636af77b4fc443a9d4af7c7df4e06632adbe5c0c6f7dce24f3145",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B4 and B7: resolution 218/1 (2023-06-15) records two views on bank shares (a trade good; or a share of the assets, with the predominance of more than half deciding) and permits buying, selling and trading the shares of Islamic banks whatever the proportion of money and assets, by the rule that the dependent follows the principal"
+  },
+  {
+   "id": "HFCP-C6",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=450",
+   "quote": "رقم ‪ 133/1‬بتاريخ ‪2015/10/22‬م‪ :‬أن األسهم كالسلع تباع وتشترى‪ ،‬ويجوز التعامل بها في الشركات التي يخلو نشاطها‬ ‫التجاري من محرم شرع",
+   "reference": "https://www.darifta.ps/majles/show.php?id=450",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "14ccbaf1913636af77b4fc443a9d4af7c7df4e06632adbe5c0c6f7dce24f3145",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B4: 218/1 restates 133/1 (2015-10-22): shares are like goods; dealing in them is lawful in companies whose commercial activity is free of the prohibited"
+  },
+  {
+   "id": "HFCP-C7",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=428",
+   "quote": "واإلقراض واإلجارة لألسهم في ذلك سواء‪ ،‬من حيث الحكم الشرعي‪ ،‬لما تم بيانه في سياق النص‪.‬‬ ‫الرقم‪15/2022/392 :‬‬ ‫التاريخ‪ /2 :‬ربيع اآلخر ‪1444/‬هرر‬ ‫قرار‪211/1 :‬‬ ‫الموافق‪/27 :‬تش ين األول‪2022/‬م‬ ‫الراجح‪ :‬من خال ل ما سبق يتبين أن ما ذهب إليه الحنابلة في المعتمد عندهم هو ال اجح‪ ،‬فيجوز ق ض كل عين يجوز بيعها‪ ،‬سواء‬ ‫كانت مما تضبط بالصفة ويجوز فيها السلم‪ ،‬أم لم تكن كذلك‪ ،‬ومنها األسهم",
+   "reference": "https://www.darifta.ps/majles/show.php?id=428",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "d55a755bd20918804ac86c28d3df4eaac5964926e8487ecd016af8d6ec078a23",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: resolution 211/1 (2022-10-27): lending and leasing shares are alike in ruling, and lending is valid of every thing that may be sold, shares included"
+  },
+  {
+   "id": "HFCP-C8",
+   "tier": "publisher",
+   "url": "https://www.darifta.ps/majles/show.php?id=247",
+   "quote": "وﻻ يجوز تأجير عقار أو ب عه إلى بنك يتعامل الرا أو إلى طرف‬ ‫محرمة؛ ﻷن في ذلك تعاوناً على اﻹثم والعدوان‪ ،‬وﷲ تعالى قول‪﴿ :‬وتعاونوا على الﱪ والتقوى‬ ‫علم مس قاً أنه س ستخدمه في أعمال ّ‬ ‫ِ‬ ‫ِ‬ ‫الرِ َا ومو له َوَ ِاتَ ُه‬ ‫وﻻ تعاونوا على اﻹثم والعدوان﴾ ]المائدة‪ ،[2 :",
+   "reference": "https://www.darifta.ps/majles/show.php?id=247",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "6abb73657f13f4ad463e30174efd6d9ed9029b09f5930c5ed4cb33afbfdd4be0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B8: resolution 112/1 (2013-12-26): leasing or selling a property to a bank that deals in riba, or to a party known beforehand to use it in prohibited work, is not permitted, as cooperation in sin"
+  }
+ ]
+}

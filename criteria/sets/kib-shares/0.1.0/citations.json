@@ -1,0 +1,243 @@
+{
+ "_note": "Every quote behind kib-shares@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/kib-shares/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "KIB-C1",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "ونح ـوه‪.‬‬ ‫ً ـا قصي ـرَ األج ـل‪%33 ،‬‬ ‫ً ـا طوي ـلَ األج ـل أم قرض‬ ‫ـي المبل ـغ المقت ـرض بالرب ـا؛ س ـواء أكان قرض‬ ‫‪ -2‬أال يبل ـغ إجمال ُّ‬ ‫مـن القيمـة السـوقية (‪ )market cap‬لمجمـوع أسـهم الشـركة‪ ،‬علمً ـا بـأن االقتـراضَ بالربـا حـرامٌ مهمـا كان‬ ‫مبلغـه",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: the total amount borrowed at riba, long or short term, must not reach 33% of the market cap of all the company's shares; borrowing at riba is forbidden at any amount"
+  },
+  {
+   "id": "KIB-C2",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "أال يبل ـغ إجمال ـي المبل ـغ الم ـودع بالرب ـا؛ س ـواء أكان ـت م ـدة اإلي ـداع قصي ـرة أو متوس ـطة أو طويل ـة‪%33 ،‬‬ ‫مــن القيمــة الســوقية (‪ )market cap‬لمجمــوع أســهم الشــركة‪ .‬علمً ــا بــأن اإليــداعَ بالربــا حــرامٌ مهمــا كان‬ ‫مبلغ ـه",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: the total amount deposited at riba, any term, must not reach 33% of the same market cap"
+  },
+  {
+   "id": "KIB-C3",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": " -4‬أن ال يتجــاوز مقــدار اإليــراد الناتــج مــن عنصــر محــرم نســبة ‪ %5‬مــن إجمالــي إيــرادات الشــركة؛ ســواء‬ ‫أكان هـذا اإليـراد ناتجً ـا عـن ممارسـة نشـاط محـرم أم عـن تملـك لمحـرم‪ .‬وإذا لـم يتـم اإلفصـاح عـن بعـض‬ ‫اإلي ـرادات‪ ،‬فيجته ـد ف ـي معرفته ـا ويراع ـى جان ـب االحتي ـاط",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: revenue from a prohibited element must not exceed 5% of the company's total revenues; undisclosed revenue is estimated with caution, the cautious side taken (KIB-Q5)"
+  },
+  {
+   "id": "KIB-C4",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": " -5‬يرجع في تحديد هذه النسب إلى آخر ميزانية أو مركز مالي مدقق",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "data basis: the latest audited balance sheet or financial position"
+  },
+  {
+   "id": "KIB-C5",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": " -6‬يج ـب التخل ـص مم ـا يخ ـص الس ـهم م ـن اإلي ـراد المح ـرم ال ـذي خال ـط عوائ ـد تل ـك األس ـهم‪ ،‬عل ـى أن يت ـم‬ ‫تجنيبهـا إلـى صنـدوق الخيـرات‪ ،‬ويكـون إنفاقهـا فـي أوجـه البـر",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the share's portion of the prohibited revenue is set aside to the charity fund and spent on charitable causes"
+  },
+  {
+   "id": "KIB-C6",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "2014/07‬‬ ‫ضوابط‬ ‫ِ‬ ‫السؤال‪:‬‬ ‫ما هي سياسة التعامل مع صندوق الخيرات؟‬ ‫باإلش ـارة إل ـى ق ـرار هيئ ـة الفت ـوى والرقاب ـة الش ـرعية رق ـم ‪ ،2011/ 04‬فيم ـا يتعل ـق ببن ـد غرام ـة التأخي ـر‪ ،‬وإل ـى‬ ‫ق ـرار هيئ ـة الفت ـوى والرقاب ـة الش ـرعية ‪ 2013/22‬بإنفاقه ـا والتخل ـص منه ـا قب ـل نهاي ـة الميزاني ـة الس ـنوية‬ ‫الختاميـة للبنـك‪ ،‬وبنـاءً علـى قـرار هيئـة الفتـوى رقـم ‪ 2014/4‬بتقديـم المديـر التنفيـذي إلدارة شـئون مجلـس‬ ‫اإلدارة الئح ًـة بسياس ـات اإلنف ـاق المقترح ـة لعرضه ـا عل ـى الهيئ ـة الش ـرعية والنظ ـر ف ـي اعتماده ـا‪ -‬فق ـد‬ ‫ت ـم إق ـرار إط ـاق اس ـم (صن ـدوق الخي ـرات) عل ـى األم ـوال المجنب ـة المتحصل ـة مم ـا يل ـي‪( :‬غرام ـات التأخي ـر‪،‬‬ ‫والفوائ ـد‪ ،‬والكس ـب غي ـر المش ـروع)‪.‬‬ ‫يتم التعامل مع أموال (صندوق الخيرات) وفق اآلتي‪:‬‬ ‫ال يكــون التصــرف بأمــوال صنــدوق الخيــرات بمــا يعــود علــى البنــك أو موظفيــه أو عمالئــه بنفــع",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the charity fund's money is never spent to the benefit of the bank, its staff or its customers (2014/07)"
+  },
+  {
+   "id": "KIB-C7",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": " -7‬علـى إدارة االسـتثمار اعتمـادُ مكتـبٍ متخصـص لتزويـد البنـك بقائمـة أسـهم الشـركات المتوافقـة دور يّ ـا",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B11 basis: a specialist office supplies the bank a periodic list of compliant shares; the list is not published"
+  },
+  {
+   "id": "KIB-C8",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "ضوابط االستثمار في األسهم المتوافقة (قرار رقم ‪)2011/05‬‬ ‫السؤال‪:‬‬ ‫م ـا الحك ـم الش ـرعي ف ـي االس ـتثمار بأس ـهم الش ـركات المتوافق ـة م ـع أح ـكام الش ـريعة اإلس ـامية؟ وذل ـك‬ ‫به ـدف توزي ـع مخاط ـر االس ـتثمار واالس ـتفادة م ـن جن ـي أرب ـاح تتناس ـب وتل ـك المخاط ـر‪.‬‬ ‫الجواب‪:‬‬ ‫بعد المناقشة قررت الهيئة الشرعية اآلتـي‪:‬‬ ‫األص ـل حرم ـة المس ـاهمة والتعام ـل (االس ـتثمار أو المتاج ـرة) ف ـي أس ـهم ش ـركات تتعام ـل أحيانً ـا بالرب ـا أو‬ ‫نحـوه مـن المحرمـات‪ ،‬مـع كـون أصـل نشـاطها مباحً ـا",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "Resolution 2011/05, Controls for investing in compliant shares: the preamble: shares of companies that sometimes deal in riba or the like are forbidden, though the basic activity is permissible, save on the conditions that follow"
+  },
+  {
+   "id": "KIB-C9",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": " -1‬أن ال تنــصَّ الشــركة فــي نظامهــا األساســي أن مــن أهدافهــا التعامــل بالربــا‪ ،‬أو التعامــل بالمحرمــات‬ ‫كالخنزي ـر ونح ـوه",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the company's articles must not state riba dealing or prohibited things such as pork among its objectives"
+  },
+  {
+   "id": "KIB-C10",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": " -2‬ال يُقب ـل ره ـنُ أس ـهم الش ـركات الت ـي يك ـون أص ـل نش ـاطها غي ـر مش ـروع كالبن ـوك التقليدي ـة",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: conventional banks and conventional insurers are named as companies whose basic activity is unlawful (2005/98 (2))"
+  },
+  {
+   "id": "KIB-C11",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "2014/15‬‬ ‫السؤال‪:‬‬ ‫ما حكم استخدام المؤشر (‪ )msci‬اإلسالمي لغرض شراء أسهم استثمارات؟‬ ‫الجواب‪:‬‬ ‫بعد المناقشة قررت الهيئة الشرعية اآلتـي‪:‬‬ ‫ال مانــع مــن دخــول البنــك فــي أســهم اســتثمارات خاضعــة لمؤشــرات إســامية معتمــدة مــن هيئــات",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the index route (2014/15): the bank may hold shares subject to Islamic indices approved by Shariah bodies"
+  },
+  {
+   "id": "KIB-C12",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "المؤشــر (‪ )msci‬اإلســامي أم مؤشــر األيوفــي أم مؤشــر داو جونــز اإلســامي",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the index route names the MSCI Islamic, the AAOIFI and the Dow Jones Islamic indices (KIB-Q8)"
+  },
+  {
+   "id": "KIB-C13",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "2023/22‬‬ ‫حكم استبدال نقاط ‪ kib reward‬بالذهب والفضة واشتراكات تطبيقات األغاني‪:‬‬ ‫السؤال‪:‬‬ ‫ما هو رأي الهيئة الشرعية في استبدال نقاط ‪ kib reward‬مع الذهب أو الفضة أو تطبيقات األغاني؟‬ ‫الجواب‪:‬‬ ‫بعد المناقشة قررت هيئة الرقابة الشرعية اآلتي‪:‬‬ ‫أكدت الهيئة الشرعية على ضرورة االلتزام باآلتي‪:‬‬ ‫‪\u0007.1‬مـن المسـتقر عليـه فقهـاء أن مـن شـروط تبـادل وتبايـع الذهـب والفضـة بالنقـود أن يكـون تقابضـا فـي‬ ‫مجلـس العقـد ‪ ,‬وال يصـح االخـال بـه‪ ,‬وعليـه فـإن مكافـأة اسـتبدال النقـاط ‪ kib reward‬بالذهـب والفضـة‬ ‫عبـر االنترنـت غيـر جائـز إلخاللـه بشـرط التقابـض المطلـوب فـي تبـادل الذهـب والفضـة‪.‬‬ ‫‪\u0007.2‬اسـتبدال النقـاط ‪ kib reward‬فـي اشـتراكات تطبيقـات األغانـي (مثـال تطبيـق أنغامـي) غيـر جائـزة",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the board barred song-app subscriptions as rewards for a doubt of Shariah non-compliance (2023/22; a product ruling, KIB-Q7)"
+  },
+  {
+   "id": "KIB-C14",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "quote": "وفــق القــرار رقــم ‪.2011/05",
+   "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c785d83ca8f8e4b8b9d14794365d61860f5ab345a29689f09facc04538cc805c",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "a 2018 resolution (2018/12) applies the standards of Resolution 2011/05 again; nothing amends it"
+  },
+  {
+   "id": "KIB-C15",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/home/Personal.html",
+   "quote": "كتاب الفتاوى علاقات المستثمرين افصاحات افصاحات رأس المال إفصاحات lcr إفصاحات nsfr",
+   "reference": "https://www.kib.com.kw/home/Personal.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "05eb55080d4ca1a4eeb8a417a807870247add7d7a29401296bcfbd010166b630",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "97624b00d8e8adecd34c2eefff0d552eb7ff502551ddb53519ad11e76ba9b22c"
+   },
+   "supports": "KIB's page menu lists the fatwa book (the English page's link is the PDF itself)"
+  },
+  {
+   "id": "KIB-C16",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/home/Personal/about-us.html",
+   "quote": "كتاب الفتاوى علاقات المستثمرين افصاحات افصاحات رأس المال إفصاحات lcr إفصاحات nsfr",
+   "reference": "https://www.kib.com.kw/home/Personal/about-us.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c33d3d86078a49b353ab6665ec657fb1d149c7323fcd0c174f74fdb451186ca0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "aff8c49f93abbe211b270261546cba3104f9a07aabeccfac6cb18a9b531efe98"
+   },
+   "supports": "KIB's page menu lists the fatwa book (the English page's link is the PDF itself)"
+  },
+  {
+   "id": "KIB-C17",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/home/Personal/about-us/Corporate-Governance.html",
+   "quote": "كتاب الفتاوى علاقات المستثمرين افصاحات افصاحات رأس المال إفصاحات lcr إفصاحات nsfr",
+   "reference": "https://www.kib.com.kw/home/Personal/about-us/Corporate-Governance.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "aa1ad42a245f498f6e6cd22e429fad565718c565d22b0ee8ad078b65c67b3cf9",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "1e4e92a034786e6256b868951c6e616612ce02d42077a12e991ec10637b83757"
+   },
+   "supports": "KIB's page menu lists the fatwa book (the English page's link is the PDF itself)"
+  },
+  {
+   "id": "KIB-C18",
+   "tier": "publisher",
+   "url": "https://www.kib.com.kw/en/home/Personal.html",
+   "quote": "fatwa booklet",
+   "reference": "https://www.kib.com.kw/en/home/Personal.html",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "086004ef184e4c17c014591de17919f51e42bb4f94f08cd4aca407fe3242ad5f",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "4d505a07fb8ca44e9b6037ff0b96768929828be976b66a5dc2fcf6df21bff544"
+   },
+   "supports": "KIB's English page links the Fatwa Booklet"
+  }
+ ]
+}

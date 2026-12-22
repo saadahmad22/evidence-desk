@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.iifa-oic",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "The International Islamic Fiqh Academy (OIC, Jeddah), its Council's resolutions on shares (No. 63, 1992; Nos. 77 and 87, which postponed the question; No. 130, 2003; No. 226, 2018) with its rulings on bonds, deposits, insurance, options, indices and hedging: no debt, deposit or interest-income tolerance (a defined zero), no illiquid floor for an operating company; a fiqh academy's general rulings, no market named, no list; will pass few companies.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "unsourced-deposits",
+   "dangling-citation",
+   "unsourced-income"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2025-05-08",
+  "term_prefix": "IIFA",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/iifa-oic/0.1.0/evals/eval.py"
+  ]
+ }
+}

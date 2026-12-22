@@ -1,0 +1,497 @@
+{
+ "set": "edge-alamin@0.1.0",
+ "header": {
+  "standard": "EDGE AMC (Bangladesh), the Shariah charter of its EDGE Al-Amin Shariah Consumer Fund, with the fund's English summary of 2026-08-19",
+  "source": "http://www.edgeamc.com/pdfs/EDGEALAMIN/shariah-charter.pdf",
+  "published": "undated (the charter's file title reads 'edited 5-2-2023'); the English summary 2026-08-19; the compliance report year to 2026-06-30",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's page as served that day; sha256 in citations.json; the charter and the report hold no readable text layer)",
+  "reading": "the charter http://www.edgeamc.com/pdfs/EDGEALAMIN/shariah-charter.pdf, the English summary http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology, the report http://www.edgeamc.com/pdfs/EDGEALAMIN/Compliance_Report_2026_06_30.pdf and the fund page http://www.edgeamc.com/edge-alamin-shariah-consumer-fund, read on 2026-12-21",
+  "label": "one fund's screen (Bangladesh)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "EDGE AMC, Shariah policy for buying shares from the capital market (the Shariah charter of the EDGE Al-Amin Shariah Consumer Fund, Bengali, 22 pp.; undated in the text), read through the fund's English summary of 2026-08-19",
+   "rule": "the standard; the charter governs, the summary restates its thresholds; the charter is Bengali with a text layer that drops conjuncts, so no quote of it is cited",
+   "where": "http://www.edgeamc.com/pdfs/EDGEALAMIN/shariah-charter.pdf",
+   "hierarchy_cites": [
+    "EDGE-C1",
+    "EDGE-C7",
+    "EDGE-C15"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the Shariah compliance report, year to 2026-06-30 (a scan)",
+   "rule": "restates the thresholds and records the fund's practice on a breach; no text layer, so no quote is cited; it words B3 over total revenue and puts non-permissible income over total assets in B2b: recorded, never applied",
+   "where": "http://www.edgeamc.com/pdfs/EDGEALAMIN/Compliance_Report_2026_06_30.pdf",
+   "hierarchy_cites": [
+    "EDGE-C5"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is named"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a dated edition of the charter, the charter's divestment procedures, or a ruling on income from Islamic-mode deposits",
+ "values": [
+  {
+   "block": "B1",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "EDGE-Q1",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree (as SPSH-Q1); loans, bonds, convertibles, hybrid and finance_lease counted; islamic_financing out",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "EDGE-C2"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.25,
+   "on_breach": "exclude",
+   "notes": [
+    "interest-bearing debt under 25% of the market capitalization of all the company's shares, 36-month average; Shariah-compliant financing out",
+    "the charter's first step is to seek companies with no interest borrowing, a holding with any permitted only temporarily, on need (EDGE-Q15, a note)"
+   ],
+   "cites": [
+    "EDGE-C2",
+    "EDGE-C1",
+    "EDGE-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter p3 item 1, p10, p13; English summary table"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q1",
+     "field": "open_lines",
+     "term": "B1's 'interest-based borrowing': which lines (leases; non-interest-bearing debt)",
+     "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree (as SPSH-Q1); loans, bonds, convertibles, hybrid and finance_lease counted; islamic_financing out",
+     "cites": [
+      "EDGE-C2"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q2",
+     "field": "denominator",
+     "term": "the 36-month average: daily or month-end values (its end date is the computation date); and a company listed for fewer than 36 months",
+     "interim": "as FRIR-Q1: daily closes and month-end values over the 36 months ending at the run's price date, decided only where both agree; a company listed for fewer than 36 months averaged over the months it has, labelled interim",
+     "cites": [
+      "EDGE-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "government_securities",
+    "money_market_funds",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "excluded_lines": [
+    "deposits_islamic",
+    "cash_islamic_account",
+    "sukuk_held"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "cash plus interest-bearing securities and savings under 30% of the same 36-month average; the line list is taken from S&P's (cash in hand, cash at interest-based banks, three-month deposits, short-term investments and short-term government bonds held for sale, non-Shariah funds held for sale); Islamic investments out",
+    "B2b, haram components and assets at most 15% of gross total assets, is a proposed sub-block with no engine block: EDGE-Q4, unscreened",
+    "the same need condition as B1 (EDGE-Q15, a note)"
+   ],
+   "cites": [
+    "EDGE-C4",
+    "EDGE-C1",
+    "EDGE-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter p3 item 3, p11, p13; English summary table"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q3",
+     "field": "numerator",
+     "term": "B2's non-earning cash: the adopted list names cash in hand and cash at interest-based banks, while p13 counts only interest-based cash",
+     "interim": "count all cash and deposits except those the filing shows held in Islamic accounts (caution; the adopted list); a silent filing presumed interest-bearing",
+     "cites": [
+      "EDGE-C4"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q4",
+     "field": "sub_block",
+     "term": "B2b's 'haram components/assets'",
+     "interim": "unscreened: B2b is not an engine block; the reading is B2's lines plus holdings of non-compliant shares and funds plus the identifiable assets of a segment in a B7 activity, over gross total assets, with the report's wording (B3's numerator over total assets) recorded beside it, never applied",
+     "cites": [
+      "EDGE-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "gain_noncompliant_derivatives"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "interest and other haram income under 5% of total (net) revenue; no majority test",
+    "income from Islamic deposits, sukuk and Islamic securities is a temporary caution in the charter (p16-17): the registry has no revenue line for it, so it is unscreened on that axis (EDGE-Q6)"
+   ],
+   "cites": [
+    "EDGE-C6",
+    "EDGE-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter p3 item 5, p17; English summary table"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q5",
+     "field": "denominator",
+     "term": "B3's denominator: 'total (net) revenue' in the rule, net profit after VAT and before tax in its reasoning",
+     "interim": "both readings: the engine's two, total revenue and total revenue plus other income, decided only where both agree; the profit-before-tax reading is not computed",
+     "cites": [
+      "EDGE-C6"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q6",
+     "field": "sub_block",
+     "term": "B3's Islamic-mode income: the text names this country's Islamic banks, sukuk and Islamic securities, as a temporary caution",
+     "interim": "unscreened: no registry revenue line holds income from Islamic deposits, sukuk or Islamic securities; revisable_if the publisher's board revises it",
+     "cites": [
+      "EDGE-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "edge-alamin@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The charter weighs and declines a liquid-asset floor and the par rule, following AAOIFI SS 59 clause 8/1 (pp18-20); it states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "the company's haram income (B3's numerator) from its income statement, owed in proportion to shares held, given away without reward, publicity or tax use; a holder who leaves before the statement is published is told the amount afterwards; per share or dividend-based is open (EDGE-Q10)",
+   "who_owes": "the holder",
+   "gains": "N/A·NOT SOURCED",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the English summary states no rule for a fund held; the charter's answer (the fund's own published figure) is in Bengali with no readable text layer. URL tried: http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology"
+   },
+   "cites": [
+    "EDGE-C10"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter pp17-18; English summary"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q10",
+     "field": "base",
+     "term": "B5's base: haram income per share x shares held (the charter), or dividends x the company's ratio (the report's practice)",
+     "interim": "both computed and the larger owed, both printed (as FTSEY-Q1)",
+     "cites": [
+      "EDGE-C10"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "buffer": "B1 only: a held company's debt risen for temporary reasons is tolerated up to 33%; above it the Shariah board decides",
+   "sale_timing": {
+    "text": "the fund's practice (the 2026 report: a breach watched for two quarters or more, then reclassified by the Shariah committee, with no new buys and a six-month grace period to sell) is a note, never a value"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "a new buy needs B1 under 25%"
+   ],
+   "cites": [
+    "EDGE-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter p22; English summary"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q9",
+     "field": "buffer",
+     "term": "B6: 'temporary reasons in the normal course of business', and what follows above 33% without a board",
+     "interim": "a held company with B1 at 25% or more and at most 33% stays held, with no new buys, printed as drift; above 33% it is FAIL (a fork has no board); a new buy needs B1 under 25%",
+     "cites": [
+      "EDGE-C9"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "alcohol and intoxicants, tobacco and narcotics included (production, import, marketing, packaging, transport)",
+    "non-halal meat",
+    "brothels, pubs, discos, casinos, housie (EDGE-Q8), pornography, hotels where unlawful acts occur",
+    "television and radio channels, cinema, music",
+    "work harming Islam and Muslims (EDGE-Q8)",
+    "conventional banks and insurers, MLM and similar gharar schemes (sole or fundamental business)"
+   ],
+   "notes": [
+    "core product or service for the first five entries; sole or fundamental business for the last; revenue below the main-purpose line goes to B3",
+    "no weapons or defence entry; a memorandum or articles declaring a haram activity fail (charter p2 item 4)"
+   ],
+   "cites": [
+    "EDGE-C11",
+    "EDGE-C12",
+    "EDGE-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter p6; English summary"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q7",
+     "field": "test",
+     "term": "B7's test: 'fundamental' product or business, with 'sole' in the p2 summary for class (2)",
+     "interim": "primary_purpose (largest segment, and more than half of revenue, decided only where both agree); revenue below it goes to B3",
+     "cites": [
+      "EDGE-C11",
+      "EDGE-C13"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q8",
+     "field": "sectors",
+     "term": "B7's 'harms Islam and Muslims', the 'etc.' in its lists, the reading of the Bengali word for housing as housie, and the board's power to bar any company",
+     "interim": "reported unscreened on that axis, never inferred (as SCMY-Q2); the named activities computed",
+     "cites": [
+      "EDGE-C12"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "edge-alamin@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The charter and its English summary state no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no investor-conduct rule is stated as a value; two notes, printed and never tested: stocks driven by speculation are avoided (EDGE-Q11), and a company with interest borrowing is bought only temporarily, on need, where no company without it serves (EDGE-Q15); a holder able to sway board decisions approves no interest transaction",
+     "cites": [
+      "EDGE-C14"
+     ]
+    }
+   ],
+   "cites": [
+    "EDGE-C14",
+    "EDGE-C5",
+    "EDGE-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter pp8, 11; English summary"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q14",
+     "field": "ipo_branch",
+     "term": "the IPO branch's up-to-33% 'on a special Shariah opinion'",
+     "interim": "unscreened: the IPO branch (applies_to ipo_subscription) is not built; its reading is 25% of total assets decides, above 25% and up to 33% BORDERLINE, above 33% FAIL",
+     "cites": [
+      "EDGE-C8"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q16",
+     "field": "ipo_branch",
+     "term": "the IPO branch's B2: its 36-month denominator does not exist before listing",
+     "interim": "unscreened: the IPO branch is not built; under it B2 reads OPEN (no denominator), so an IPO subscription cannot PASS under this set",
+     "cites": [
+      "EDGE-C8"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q11",
+     "field": "rules",
+     "term": "B9's stock-level speculation test",
+     "interim": "a note, never a value, as OJK-Q6",
+     "cites": [
+      "EDGE-C14"
+     ]
+    },
+    {
+     "term_id": "EDGE-Q15",
+     "field": "need",
+     "term": "the charter's need condition on B1 and B2: three steps in order, the first to seek companies with no interest borrowing, a company with it bought only if none is found, temporarily, on need",
+     "interim": "a note, never a value: printed on every B1 or B2 PASS whose numerator is above zero (EDGE-Q15: permitted only temporarily, on need, where no company without interest borrowing serves)",
+     "cites": [
+      "EDGE-C7"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B10",
+   "set": "edge-alamin@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "receivables"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.49,
+   "on_breach": "exclude",
+   "notes": [
+    "accounts receivable under 49% of the 36-month average market value of equity, no cash in the numerator; the pre-2023 S&P test"
+   ],
+   "cites": [
+    "EDGE-C3",
+    "EDGE-C1"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "charter p3 item 2, p20; English summary table"
+    ],
+    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+    "label": "VERIFIED (publisher's English summary, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "EDGE-Q13",
+     "field": "numerator",
+     "term": "B10's 'accounts receivable': trade only, or trade and other receivables",
+     "interim": "trade and other receivables (caution)",
+     "cites": [
+      "EDGE-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B11",
+   "set": "edge-alamin@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The fund's universe is its trust deed's mandate, a Bangladeshi exchange index, and no list of compliant companies is published in the charter."
+   }
+  }
+ ]
+}

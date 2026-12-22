@@ -24,3 +24,13 @@ None found: the methodology (v1.1, March 2024) and the factsheet (as on April 20
 links on 2026-12-21, print the values the design's table gives. The factsheet writes "AAOIR" where the methodology writes AAOIFI,
 and "capitalisation" where the methodology writes "capitalization": wording only. Neither text states a purification rule or a
 buffer, and the factsheet says "Islamic" institutions are not exempt from these screens (it names no exemption), unlike `ftse-idealratings`.
+
+## Fixtures held by the open debt term (2026-12-22)
+
+The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is FRIR-Q3: "interest-bearing debt": the methodology (5.1.2) names no instrument, and its interim is not one the engine applies. The fixtures were restated to the stricter verdict (PR 1274); nothing moved toward PASS.
+
+- `ex-fri1-alone`: PASS to BORDERLINE; the open term in the numerator is FRIR-Q3.
+- `ex-fri7-alone`: PASS to BORDERLINE; the open term in the numerator is FRIR-Q3.
+- `ex-fri1-all-dic-frir`: PASS to SPLIT·fr-idealratings; the open term in the numerator is FRIR-Q3.
+
+B1 also reads BORDERLINE, not PASS, in ex-fri3-alone, ex-fri4-alone, ex-fri5-alone, ex-fri3-all-dic-frir; their verdicts rest on a FAIL and do not move.

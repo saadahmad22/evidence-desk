@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.snb-capital",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "SNB Capital's Shariah committee, Shariah committee's investment controls, section 25(d) of its public funds' terms (a Saudi equity fund's terms notified 2026-08-20; the same text in a sector equity fund's terms of 2025-06-24): borrowing at riba and interest-bearing deposits each at most 33% of the greater of total assets and market value, non-compliant income at most 5% of total income, a sale within 90 days of a change of classification, insurers only under a Shariah committee of their own.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "snbc-b3-10"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-08-20",
+  "term_prefix": "SNBC",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/snb-capital/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -1,0 +1,397 @@
+{
+ "about": "derayah-opportunistic@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "derayah-opportunistic@0.1.0",
+ "companies": {
+  "EX-DO1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears all three tests with room: debt 20% of total assets, cash and interest-bearing securities 10%, interest income 0.4% of revenue",
+   "main_activity": "other"
+  },
+  "EX-DO2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): conventional debt 35% of total assets: B1 fails its 30% line",
+   "main_activity": "other"
+  },
+  "EX-DO3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 200,
+    "deposits_interest_bearing": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash 20% plus interest-bearing deposits 15% of total assets: B2 counts all cash and fails at 35%",
+   "main_activity": "other"
+  },
+  "EX-DO4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of the denominator",
+   "main_activity": "other"
+  },
+  "EX-DO5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: DRYO-Q1 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-DO6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): conventional debt exactly 30% of total assets: the text says equal to or above fails, so B1 fails here where a line of at most 30% would pass",
+   "main_activity": "other"
+  },
+  "EX-DO7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 20,
+    "rev_alcohol": 40
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 2% and alcohol revenue 4% of revenue: reading (a) of DRYO-Q2 counts 2%, reading (b) 6%, so the numerator reading splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-DO8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 310,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): conventional debt 31% of total assets: fails derayah-opportunistic (30% or more) and passes ftse-yasaar (under 33.333%), a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-DO9": {
+   "about": "invented (every figure invented): no figure in the run at all: every derayah-opportunistic test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-do1-alone",
+   "company": "EX-DO1",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "derayah-opportunistic": "PASS"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-do2-alone",
+   "company": "EX-DO2",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-do3-alone",
+   "company": "EX-DO3",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-do4-alone",
+   "company": "EX-DO4",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-do5-alone",
+   "company": "EX-DO5",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "derayah-opportunistic": "BORDERLINE"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-do6-alone",
+   "company": "EX-DO6",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-do7-alone",
+   "company": "EX-DO7",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "derayah-opportunistic": "BORDERLINE"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-do8-alone",
+   "company": "EX-DO8",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-do9-alone",
+   "company": "EX-DO9",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "derayah-opportunistic": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-do8-all-yasaar-dryo",
+   "company": "EX-DO8",
+   "sets": [
+    "ftse-yasaar",
+    "derayah-opportunistic"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ftse-yasaar,derayah-opportunistic",
+   "leads": {
+    "ftse-yasaar": "BORDERLINE",
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    },
+    "derayah-opportunistic": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

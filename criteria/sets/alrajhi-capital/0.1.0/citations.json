@@ -1,0 +1,214 @@
+{
+ "_note": "Every quote behind alrajhi-capital@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/alrajhi-capital/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "ALRC-C1",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "The total amount borrowed on a usurious basis—whether a long-term or short-term loan—must not exceed 33% of the Enterprise Value (EV), unless it is less than the total assets",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B1: borrowing at interest, long- or short-term, at most 33% of the enterprise value unless that is less than total assets (the English page)"
+  },
+  {
+   "id": "ALRC-C2",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/shariah-group/about-us-guidelines",
+   "quote": "ألا يتجاوز إجمالي المبلغ المقترض بالربا – سواء أكان قرضاً طويل الأجل أم قرضاً قصير الأجل- (33٪) من إجمالي القيمة المؤسسية (EV) ما لم تقل عن إجمالي الموجودات",
+   "reference": "https://alrajhi-capital.sa/shariah-group/about-us-guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e8c2ac2bb7ced8cd74250983f283bee09ae31503aff56790a9e5a36201a2d760",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "29865a1428663af4d08efec6641e8492b4fd6ace177d2f2096d0ff46c81bed2b,47b2375599c09c1b53510bb4b584671350600f8899995ba1f3364c4fdb3a245e,6dfe0c641af31881b6503d62d34d0cd78e8c42c2e0952faa984831f115f3e76c"
+   },
+   "supports": "B1 in the Arabic page, which governs: the same line (33%, enterprise value, total assets)"
+  },
+  {
+   "id": "ALRC-C3",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "The revenue derived from a prohibited element must not exceed 5% of the company's total revenue, whether that revenue results from interest-bearing investments, prohibited dealings, ownership of prohibited assets, or any other source",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B3: revenue from any prohibited element at most 5% of total revenue; interest counted"
+  },
+  {
+   "id": "ALRC-C4",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "Any suspicious or unclear earnings must be thoroughly investigated",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B3: suspicious or unclear earnings must be investigated; no method is stated"
+  },
+  {
+   "id": "ALRC-C5",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "These companies have permissible core activities but may be partially involved in prohibited dealings, such as usurious loans or interest-based deposits",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "type three: permissible core activities with some prohibited dealings, the class the two ratios govern"
+  },
+  {
+   "id": "ALRC-C6",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "Investment and trading are strictly prohibited for companies involved in illicit activities such as trading in wine, tobacco, pork, gambling, interest-based banking activities, illicit media, interest-bearing bonds, or those primarily involved in debt-related businesses",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B7: the type two list (an open 'such as' list)"
+  },
+  {
+   "id": "ALRC-C7",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "Trading in Type Two companies' shares is allowed only if needed; if there are joint-stock companies that avoid all prohibited dealings & meet the requirement, they should be used",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B9 note: the need rule (not tested)"
+  },
+  {
+   "id": "ALRC-C8",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "The above-mentioned specified ratios are based on ijtihad (juridical reasoning) and may be revised as necessary",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "the ratios are ijtihad and may be revised"
+  },
+  {
+   "id": "ALRC-C9",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "If a company's situation changes to the extent that the previous criteria no longer apply to them, the client must dispose of its shares once the capital originally invested has been recovered (no deduction from the sale price is required). If the capital has not yet been recovered, the client may wait until it is",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B6: on a breach, dispose of the shares once the capital is recovered; wait until then if not"
+  },
+  {
+   "id": "ALRC-C10",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "The company's activities and the allocated percentage for entry permits in investment and trading are reflected in the most recent financial statements issued for that purpose—whether annual, quarterly, or monthly—and regardless of whether they are audited or unaudited",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "data basis: the most recent statements issued, annual, quarterly or monthly, audited or not"
+  },
+  {
+   "id": "ALRC-C11",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "The trader (client) must calculate and exclude any prohibited element from profits ,by spending on charitable works based on what the company discloses in its financial statements—whether the company made a profit or loss, distributed dividends or not",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B5: the client excludes the prohibited element by spending on charitable works, on what the company discloses, dividend or not"
+  },
+  {
+   "id": "ALRC-C12",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "If the amount of the prohibited element cannot be determined, the client must make a diligent effort, seek expert advice, and adopt a precautionary stance",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B5: an amount that cannot be determined: diligent effort, expert advice, caution"
+  },
+  {
+   "id": "ALRC-C13",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "It is not permissible to participate in the establishment of companies whose objectives or activities involve illicit transactions",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "B9 note: no part in founding a company whose activity involves illicit transactions"
+  },
+  {
+   "id": "ALRC-C14",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf",
+   "quote": "يجب التخلص على من كان مالكا للأسهم حين صدور القوائم المالية النهائية، سواء كانت ربعية أو سنوية وزعت الشركة أرباحا أم لم توزع، وذلك في حالتي الاستثمار والمتاجرة. وعليه: فلا يلزم التخلص على من باع الأسهم قبل صدور تلك القوائم؛ لأنه لا يتبين العنصر المحرم إلا بعد صدورها، والبائع قد باعها بغرمها وغنمها. .٢يتم احتساب ما يجب على المتعامل التخلص منه: بقسمة مجموع الكسب المحرم للأوراق المالية على عدد تلك الأوراق، فيخرج ما يخص كل ورقة مالية منها، ثم يضرب الناتج بعدد الأوراق المالية المملوكة لذلك المتعامل، وما نتج فهو مقدار ما يجب التخلص منه. مثال: إذا كان عدد أسهم الشركة 100,000",
+   "reference": "https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "eed35d381fe39d741f7cf5acc5c04b2035668ada3264aff9ba9d5882f30aba45",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5, product control no. 6 (6.1-6.2): owed by whoever holds the shares when the final statements (quarterly or annual) are issued, dividend or not; the amount is the prohibited earnings divided by the shares, times the shares held (the worked example opens with 100,000 shares)"
+  },
+  {
+   "id": "ALRC-C15",
+   "tier": "publisher",
+   "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "quote": "To view the list of Sharia Compliant and Non-Compliant companies Q3-2026",
+   "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "4822b0ac417b5b4aa62fd669402fa2b8d106fa777125d557a30350a7881c2251",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "6d1679ef9f9cbc8db2856badc0c2372dbad7a5707a2370d6c6da0dc4e835e3f9"
+   },
+   "supports": "the page's quarterly list of Saudi-listed securities (Q3-2026): not built"
+  }
+ ]
+}

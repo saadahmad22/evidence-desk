@@ -61,12 +61,17 @@ def page_text(url):
     t = visible(body)
     return t if len(t) >= 800 else None               # a JS shell with no rendered text is unreachable, not a miss
 
+# A tag is `<` then a letter, `/`, `!` or `?`. A raw `<` before a space or digit ("< 30 %") is text: the old `<[^>]+>` ate every
+# word up to the next `>`. Mutant (selftest only): VC_MUTANT=old-tag restores the old pattern.
+TAG = r'<[^>]+>' if os.environ.get('VC_MUTANT') == 'old-tag' else r'<(?=[A-Za-z/!?])[^>]*>'
+
+
 def visible(body):
     """A page's visible text, lower-cased. Tags are stripped BEFORE entities are decoded: decoded first, an escaped '<'
     in the text ("Impure Revenue &lt;5%") opened a fake tag that ate every word up to the next '>', and a quote from a
     table cell came back PARTIAL. (Eating text can also join words that were never adjacent.)"""
     t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', body, flags=re.S)
-    t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    t = html.unescape(re.sub(TAG, ' ', t))
     return re.sub(r'\s+', ' ', t).lower()
 
 
@@ -122,7 +127,9 @@ def selftest():
     got = verdict('Impure Revenue <5% <5% … cap impure revenue at 5% & check ratios', t)[0]
     ok += got == 'VERIFIED'
     print(f"  {'ok ' if got == 'VERIFIED' else 'BAD'} VERIFIED  got {got:9} an escaped '<' in a table cell is text, not a tag")
+    raw = visible('<td>Debt &lt; 30 %</td><p>ratio < 30 % of assets, and income <5% of revenue</p><b>bold</b> end')
     checks = [
+        ('a raw "< 30 %" and "<5%" in the text is kept, not read as a tag', 'ratio < 30 % of assets' in raw and 'income <5% of revenue' in raw and 'bold end' in raw, True),
         ('an SEC refusal page is a wall, not the document',
          bool(WALL.search('<title>SEC.gov | Your Request Originates from an Undeclared Automated Tool</title>')), True),
         ('sec.gov is fetched with a declared agent (or not at all), never a browser string',

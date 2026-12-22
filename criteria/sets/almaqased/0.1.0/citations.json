@@ -1,0 +1,306 @@
+{
+ "_note": "Every quote behind almaqased@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/almaqased/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "ALMQ-C1",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "اقترضت و/أو استثمرت في محرم بما يزيد على ثلث إجمالي الموجودات، و/أو زادت إيراداتها المحرمة على 5% من إجمالي إيراداتها",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1, B2, B3: non-compliant (the class that FAILS): prohibited borrowing and/or investment over one third of total assets, and/or prohibited revenue over 5% of total revenue (para 14)"
+  },
+  {
+   "id": "ALMQ-C2",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "بنسبة لا تزيد على ثلث إجمالي الموجودات، ولا تزيد إيراداتها المحرمة على 5% من إجمالي إيراداتها",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1, B2, B3: mixed: at most one third of total assets and prohibited revenue at most 5% of total revenue (para 14)"
+  },
+  {
+   "id": "ALMQ-C3",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".14أنواع الشركات :يصنف جمهور العلماء المعاصرين الشركات المساهمة المدرجة أربعة أنواع: الشركة محرمة النشاط: ما كان نشاطها الرئيس محرما، كالبنوك التجارية التقليدية، ولو تمولت أو استثمرت في مباح",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: prohibited in activity: the main activity is prohibited, such as conventional commercial banks (para 14)"
+  },
+  {
+   "id": "ALMQ-C4",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".17شركات التأمين :يرى غالب جمهور العلماء على أن التأمين التجاري محرم في أصله، بخلاف التأمين التعاوني",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: commercial insurance is prohibited in its origin, cooperative insurance is not (para 17)"
+  },
+  {
+   "id": "ALMQ-C5",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".7ركائز الدراسة :ترتكز فتاوى جمهور العلماء المعاصرين في دراسة الشركات المدرجة على ثلاثة أمور :النشاط الرئيس للشركة، واستثماراتها، وطرق تمويلها. ولتوسع الشركات في استعمال المشتقات المالية، وأكثر ذلك لأغراض التحوط من المخاطر، أضافتها المنهجية ركيزة رابعة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the pillars: main activity, investments, financing; derivatives a fourth pillar (para 7): B7's main activity, ALMQ-Q5's derivatives"
+  },
+  {
+   "id": "ALMQ-C6",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".11تفسير مسميات التمويلات والاستثمارات :ما ورد بصيغة تدل على موافقته للضوابط الشرعية، كالمرابحة والتورق والإجارة ونحوها، يعد شرعيا. ما ورد بصيغة تدل على الأسلوب التقليدي يعد تقليديا. ما ورد مجملا مدمجا، كأن تجمع التمويلات التقليدية والمرابحات في مبلغ واحد دون إيضاح، يدرج ضمن التمويلات التقليدية احتياطا",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: financing worded murabaha, tawarruq, ijara is Shariah-compliant; conventional wording is conventional; an undivided or unexplained amount counts as conventional by caution (para 11)"
+  },
+  {
+   "id": "ALMQ-C7",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "إذا أفصحت الشركة عن ودائع تقليدية وأخرى إسلامية، وجمعت عوائدها في مبلغ واحد دون بيان نصيب كل منهما، تحتسب المنهجية نصف تلك العوائد ) (50%(ضمن الإيرادات المحرمة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: 50% of the returns on mixed conventional-and-Islamic deposits reported as one sum are prohibited revenue (para 12)"
+  },
+  {
+   "id": "ALMQ-C8",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".13دلالة مسمى \"العمولات\" :يجب أن يفرق بين العمولات التي هي عوائد على القروض والودائع التقليدية، وبين ما تسميه بعض الشركات عمولات وهو في حقيقته أجرة سعي أو نسبة من المبيعات مقابل أعمال مباحة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: commissions that are returns on loans and deposits count; commissions that are fees for permissible work do not (para 13)"
+  },
+  {
+   "id": "ALMQ-C9",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".19التمويل المقدم من المساهمين :إذا قدم أحد المساهمين تمويلا للشركة، يخصم من ذلك التمويل ما يعادل نسبة ملكية الممول فيها",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: financing from a shareholder is reduced by that shareholder's ownership share (para 19)"
+  },
+  {
+   "id": "ALMQ-C10",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".20صناديق ادخار الموظفين :دأبت كثير من الشركات المساهمة السعودية على إنشاء صناديق ادخارية لموظفيها. ولما كان غالب ما اطلع عليه مكتب المقاصد منها شرعيا، تبنت الدراسة شرعية تلك الصناديق",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: employee savings funds are taken as Shariah-compliant (para 20)"
+  },
+  {
+   "id": "ALMQ-C11",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".21اتفاقيات الاستثمار في الشركات الناشئة :تتبنى المنهجية جواز اتفاقيات ) (SAFEواتفاقيات )عقال( المستعملة في الاستثمار في الشركات الناشئة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: SAFE-form investments are not prohibited by their contract form (para 21)"
+  },
+  {
+   "id": "ALMQ-C12",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".18شركات القطاع العام )المملوكة لبيت المال( :",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B7: the public-sector heading (para 18)"
+  },
+  {
+   "id": "ALMQ-C13",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "لا يلزم تطبيق معايير التصنيف المذكورة في الفقرة ) (14على شركات القطاع العام",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "ALMQ-Q9: the para 14 classes need not be applied to public-sector companies (para 18)"
+  },
+  {
+   "id": "ALMQ-C14",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".22أسس احتساب مبلغ التطهير :التطهير الكامل :الأصل تطهير كامل مبلغ ما يجزم أو يغلب على الظن أنه دخل محرم",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the whole of what is certainly or probably prohibited income is purified (para 22)"
+  },
+  {
+   "id": "ALMQ-C15",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "التطهير بنسبة 0.25% :يطهر بنسبة ربع في المئة كل من :الإيرادات المدرجة تحت بند \"أخرى\" دون إفصاح، ومحافظ الأسهم السعودية وغير السعودية، وأرباح المشتقات",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: 0.25% of undisclosed other revenue, equity portfolios and derivatives' profits (para 22)"
+  },
+  {
+   "id": "ALMQ-C16",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "التطهير بنسبة 1% :تطهر الاستثمارات المحرمة، كالسندات والودائع التقليدية والاستثمار في الأنشطة المحرمة، بنسبة 1% من قيمتها. الحسابات الجارية :لما كانت الشركات تنتفع من البنوك قطعا، انتفاعا مباشرا أو غير مباشر، بسبب أرصدة حساباتها الجارية، تطهر هذه الأرصدة بنصف نسبة الفائدة السائدة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2, B5: prohibited investments (bonds, conventional deposits, investment in prohibited activities) are purified at 1% of their value; current-account balances at half the prevailing interest rate (para 22)"
+  },
+  {
+   "id": "ALMQ-C17",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".23مبلغ التطهير للسهم الواحد :يقسم مجموع مبالغ التطهير على عدد أسهم الشركة، بناء على أحدث قوائم مالية سنوية منشورة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the total divided by the number of shares, on the latest published annual statements (para 23)"
+  },
+  {
+   "id": "ALMQ-C18",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "مبلغ التطهير = )عدد الأسهم × مبلغ التطهير للسهم × عدد أيام التملك( ÷ 365",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: a holder for less than a year owes shares x per-share amount x days held, divided by 365 (para 23)"
+  },
+  {
+   "id": "ALMQ-C19",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".24صرف مبلغ التطهير :يؤكد العلماء أن مبلغ التطهير يخرج بنية التخلص منه في وجوه البر. وهو ليس زكاة ولا صدقة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: given to charitable causes with the intention of getting rid of it; not zakat or sadaqa (para 24)"
+  },
+  {
+   "id": "ALMQ-C20",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": "تعتمد الدراسة على القوائم المالية السنوية المدققة عن الفترة المنتهية في 31 ديسمبر 2025م",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "data basis: the audited annual statements for the period ended 31 December 2025 (para 2)"
+  },
+  {
+   "id": "ALMQ-C21",
+   "tier": "publisher",
+   "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "quote": ".1نطاق الدراسة :تشمل الدراسة جميع الشركات المساهمة والصناديق العقارية المتداولة المدرجة في السوق السعودية الرئيسية والموازية \"نمو\"، ما عدا البنوك التي لها هيئاتها الشرعية الخاصة",
+   "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a759842a9604bf71eada62655b4744a40e422ff5256bb82fdeb165e57f568a5e",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "scope: every joint-stock company and traded REIT on the Saudi main market and Nomu, banks with their own Shariah boards excepted (para 1)"
+  },
+  {
+   "id": "ALMQ-C22",
+   "tier": "publisher",
+   "url": "https://almaqased.net/cleansing-calculator/%d8%a7%d9%84%d9%85%d9%86%d9%87%d8%ac%d9%8a%d8%a9-%d9%81%d9%8a-%d8%af%d8%b1%d8%a7%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/",
+   "quote": "اقترضت و/أو استثمرت في محرم بما يزيد على ثلث إجمالي الموجودات، و/أو زادت إيراداتها المحرمة على 5% من إجمالي إيراداتها",
+   "reference": "https://almaqased.net/cleansing-calculator/%d8%a7%d9%84%d9%85%d9%86%d9%87%d8%ac%d9%8a%d8%a9-%d9%81%d9%8a-%d8%af%d8%b1%d8%a7%d8%b3%d8%a9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "214716bc580fa718fca70121859f5e2f50539819320219158b1c9ca42df73946",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "32cf172ea95b010c9c32ab0c4796d52b66d5fc60bc08a77561b38033cdb9c8f8"
+   },
+   "supports": "the undated methodology page, still the 2025 update: the same para 14 line (one edition behind)"
+  },
+  {
+   "id": "ALMQ-C23",
+   "tier": "publisher",
+   "url": "https://almaqased.net/cleansing-calculator/%d9%82%d9%88%d8%a7%d8%a6%d9%85-%d8%a7%d9%84%d8%aa%d8%ad%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a-%d9%84%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/",
+   "quote": "قائمة التحليل المالي لعام 2025 م",
+   "reference": "https://almaqased.net/cleansing-calculator/%d9%82%d9%88%d8%a7%d8%a6%d9%85-%d8%a7%d9%84%d8%aa%d8%ad%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a-%d9%84%d9%84%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "2ba1b0cf133c3e81cc6274ef5eb8a44769a4d3caac6e00dd4cc232b08bfa9bd1",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "17e998af3615c9a132f24c7e80a08348d3fd7946b635991eb8c8a788a347c81f"
+   },
+   "supports": "the centre's list of yearly studies: the list for 2025 is the latest listed (read 2026-12-21)"
+  }
+ ]
+}

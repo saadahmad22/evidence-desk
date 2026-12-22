@@ -57,7 +57,7 @@
    "liquid_lines": ["cash_non_earning", "deposits_interest_bearing", "money_market_funds", "government_securities", "commercial_paper", "debt_securities", "receivables"],
    "measure": "non-liquid assets ÷ total assets", "denominator": "total_assets", "comparator": "≥", "threshold": 0.30, "on_breach": "exclude",
    "b4b": {"comparator": ">", "measure": "price against net liquid assets per share (the par rule)", "formula": {"term_id": "DIC-Q3", "interim": "both readings, decided where they agree: liquid assets net of total liabilities, and PSX–Meezan's formula (total assets − non-liquid − long-term liabilities − current liabilities); the spread reported; straddling the comparator on the two readings is BORDERLINE (hold, never add)", "cites": ["DIC-C5"]}},
-   "notes": ["book values stand in for market values (a proxy, INFERRED); no 51% floor, no flag band"],
+   "notes": ["book values stand in for market values (a proxy, INFERRED); no majority floor, no flag band"],
    "cites": ["DIC-C4", "DIC-C5"],
    "rulings": ["illiquid-assets"],
    "threshold_decided_by": {"tier": "T2", "source": "determination §7 (AAOIFI SS-21 3/19, with T4 choosing between the two authorities DIC cites)", "label": "FROM REPO", "ruling": "illiquid-assets"},

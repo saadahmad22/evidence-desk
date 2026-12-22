@@ -179,13 +179,13 @@
     "fr-idealratings"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "fr-idealratings": "PASS"
+    "fr-idealratings": "BORDERLINE"
    },
    "tests": {
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
      "B10/ratio": "PASS"
@@ -225,7 +225,7 @@
    },
    "tests": {
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS",
      "B10/ratio": "PASS"
@@ -245,7 +245,7 @@
    },
    "tests": {
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
      "B10/ratio": "PASS"
@@ -265,7 +265,7 @@
    },
    "tests": {
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
      "B10/ratio": "FAIL"
@@ -299,13 +299,13 @@
     "fr-idealratings"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "fr-idealratings": "PASS"
+    "fr-idealratings": "BORDERLINE"
    },
    "tests": {
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
      "B10/ratio": "PASS"
@@ -334,7 +334,7 @@
      "B4/b4b": "PASS"
     },
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS",
      "B10/ratio": "PASS"
@@ -378,10 +378,10 @@
     "fr-idealratings"
    ],
    "policy": "all",
-   "combined": "PASS",
+   "combined": "SPLIT·fr-idealratings",
    "leads": {
     "dic-screen": "PASS",
-    "fr-idealratings": "PASS"
+    "fr-idealratings": "BORDERLINE"
    },
    "tests": {
     "dic-screen": {
@@ -392,7 +392,7 @@
      "B4/b4b": "PASS"
     },
     "fr-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
      "B10/ratio": "PASS"

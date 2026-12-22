@@ -88,3 +88,12 @@ changing a case.
 - Cases `ex-co2-dic-tr` (B3 4.4%) and `ex-co3-dic-tr` (B2 13.0% / 14.4%) pin the design's `+ topic-rulings` rows to the
   figure; `ex-co3-dic` pins DIC's own 25.0% / 27.8%. Mutants: `layer-ignored`, `layer-fills-wrong-way`,
   `layer-overwrites-parent`, `layer-moves-threshold`.
+
+## A numerator that holds an unscreened term never reads PASS (2026-12-22)
+A tested block (B1, B2, B3, B10) whose numerator holds a term the engine does not screen reads `BORDERLINE`, never `PASS` and
+never a silently dropped test: an `open_lines` entry whose interim is `unscreened` or `unapplied` (the lines are not
+counted), or a numerator open term whose interim says `unscreened` (PSX-Q6, NTASIS-Q2). A `FAIL` on the stated lines never
+moves. A numerator open term whose interim is `unapplied` beside stated lines holds the block too (2026-12-22, after the sets 20-25
+verify): the engine cannot tell a term that restates the stated lines from one that adds lines, so it fails closed. Selftest
+`gap:numerator-unapplied-tkbb-shares`, mutant `numerator-unapplied-passes`. Selftest `gap:numerator-unscreened-*`, mutant
+`numerator-open-passes` (the old drop).

@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.almaqased",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "The Almaqased Center for Economic Consultancy's methodology for studying listed companies (Riyadh), its 2026 update (paragraphs 1-25 of its 2026 report on the statements published for 2025): a company whose main activity is permitted and whose non-Shariah borrowing and non-Shariah investment are each at most one third of total assets and whose prohibited revenue is at most 5% of total revenue is mixed or pure; fixed-rate purification (the whole of prohibited income, 0.25% of some lines, 1% of prohibited investments); one market's yearly screen, applied to another filer only as the template's extension",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "almq-b3-6"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-10",
+  "term_prefix": "ALMQ",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/almaqased/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -1,0 +1,421 @@
+{
+ "set": "kib-shares@0.1.0",
+ "header": {
+  "standard": "Kuwait International Bank (KIB), Fatwa and Shariah Supervisory Board, Resolution 2011/05, Controls for investing in compliant shares, with Resolution 2014/15 (the index route), in the board's fatwa book, second edition (June 2024)",
+  "source": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+  "published": "2024-06 (the book's second edition; Resolution 2011/05)",
+  "verified": "2026-12-21 (every quote from the saved copies of the publisher's book and pages as served that day; sha256 of each text in citations.json)",
+  "reading": "the fatwa book https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf and KIB's home, About, Corporate Governance and English pages, read on 2026-12-21",
+  "label": "a bank board's screen (Kuwait)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "KIB Fatwa and Shariah Supervisory Board, Resolution 2011/05, Controls for investing in compliant shares, in the board's fatwa book, second edition (June 2024)",
+   "rule": "the standard",
+   "where": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+   "hierarchy_cites": [
+    "KIB-C8",
+    "KIB-C1",
+    "KIB-C2",
+    "KIB-C3",
+    "KIB-C4",
+    "KIB-C7"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "KIB's home, About, Corporate Governance and English pages, read 2026-12-21: each links this edition of the book and no other; Resolution 2018/12 applies 2011/05 again",
+   "rule": "shows the edition is current",
+   "where": "https://www.kib.com.kw/home/Personal.html",
+   "hierarchy_cites": [
+    "KIB-C15",
+    "KIB-C16",
+    "KIB-C17",
+    "KIB-C18",
+    "KIB-C14"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the fatwa book, or the board's own ruling on a term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "kib-shares@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "KIB-Q1",
+    "interim": "held, not applied by the engine: the market cap at the balance-sheet date of the latest audited statements is not a window the engine computes (KIB-Q1), so a B1 PASS on the run's price date reads BORDERLINE; finance_lease, operating_lease, lease_unspecified and hybrid (KIB-Q2) sit here, held with it",
+    "lines": [
+     "finance_lease",
+     "operating_lease",
+     "lease_unspecified",
+     "hybrid"
+    ]
+   },
+   "open_lines_cites": [
+    "KIB-C1"
+   ],
+   "denominator": "market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "the total amount borrowed at riba, long or short term, must not reach 33% of the market value of all the company's shares; no averaging",
+    "the market cap's date is open (KIB-Q1); islamic financing and sukuk issued are out",
+    "statements: the latest audited balance sheet (clause 5)"
+   ],
+   "cites": [
+    "KIB-C1",
+    "KIB-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 2011/05 (2), (5)"
+    ],
+    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "KIB-Q1",
+     "field": "windows",
+     "term": "the market cap's date (B1, B2): the text gives no window and no measurement date; its data basis dates the balance sheet only",
+     "interim": "market cap at the balance-sheet date of the latest audited statements, and at the run's price date. Each is computed, and the test is decided only where both agree (as FCNA-Q1 and SECLK-Q5); otherwise BORDERLINE",
+     "cites": [
+      "KIB-C1",
+      "KIB-C2",
+      "KIB-C4"
+     ]
+    },
+    {
+     "term_id": "KIB-Q2",
+     "field": "numerator_lines",
+     "term": "B1's lines beyond \"loans, long or short term\": bonds and notes issued at interest, convertibles, leases, preference shares issued",
+     "interim": "count `loans`, `bonds` (interest-bearing, issued) and `convertibles`, all borrowing at riba. Compute with and without `finance_lease`, `operating_lease`, `lease_unspecified` and `hybrid` (preference shares issued), decided only where both agree (as SPSH-Q1). `islamic_financing` and `sukuk_issued` are out",
+     "cites": [
+      "KIB-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "kib-shares@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing"
+   ],
+   "excluded_lines": [
+    "cash_non_earning",
+    "deposits_islamic",
+    "equity_securities"
+   ],
+   "open_lines": {
+    "term_id": "KIB-Q1",
+    "interim": "held, not applied by the engine: the market cap at the balance-sheet date (KIB-Q1) is not computed, so a B2 PASS reads BORDERLINE; money_market_funds, government_securities, commercial_paper, debt_securities and loans_and_notes_receivable (KIB-Q3) sit here, held with it",
+    "lines": [
+     "money_market_funds",
+     "government_securities",
+     "commercial_paper",
+     "debt_securities",
+     "loans_and_notes_receivable"
+    ]
+   },
+   "open_lines_cites": [
+    "KIB-C2"
+   ],
+   "denominator": "market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "the total amount deposited at riba, any term, must not reach 33% of the same market value",
+    "non-earning cash is out; a silent filing's deposit not called non-interest-bearing or Islamic counts (T4)",
+    "the market cap's date is open (KIB-Q1)"
+   ],
+   "cites": [
+    "KIB-C2",
+    "KIB-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 2011/05 (3), (5)"
+    ],
+    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "KIB-Q1",
+     "field": "windows",
+     "term": "the market cap's date (B1, B2): the text gives no window and no measurement date; its data basis dates the balance sheet only",
+     "interim": "market cap at the balance-sheet date of the latest audited statements, and at the run's price date. Each is computed, and the test is decided only where both agree (as FCNA-Q1 and SECLK-Q5); otherwise BORDERLINE",
+     "cites": [
+      "KIB-C1",
+      "KIB-C2",
+      "KIB-C4"
+     ]
+    },
+    {
+     "term_id": "KIB-Q3",
+     "field": "numerator_lines",
+     "term": "B2's numerator, \"the amount deposited at riba\": deposits only, or every interest-bearing asset",
+     "interim": "two readings: (a) `deposits_interest_bearing` only, the text's word; (b) adding `money_market_funds`, `government_securities`, `commercial_paper`, `debt_securities` and `loans_and_notes_receivable`. Decided only where both agree. `cash_non_earning`, `deposits_islamic` and `equity_securities` are out in both. The silent-filing default applies to both (a deposit not called non-interest-bearing or Islamic counts, T4)",
+     "cites": [
+      "KIB-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "kib-shares@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_pork",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_insurance_conventional",
+    "rev_cinema_film",
+    "rev_tobacco",
+    "rev_tobacco_retail",
+    "rev_weapons",
+    "rev_weapons_controversial",
+    "rev_weapons_nuclear"
+   ],
+   "open_lines": {
+    "term_id": "KIB-Q7",
+    "interim": "both readings: rev_music and rev_firearms_civilian (KIB-Q7), and income_other_unexplained (KIB-Q5, the cautious bound), counted and not counted, decided only where both agree; rev_cinema_film, rev_tobacco, rev_tobacco_retail and the weapons lines are counted (the text counts revenue from any prohibited element)",
+    "lines": [
+     "rev_music",
+     "rev_firearms_civilian",
+     "income_other_unexplained"
+    ]
+   },
+   "open_lines_cites": [
+    "KIB-C3",
+    "KIB-C13"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "revenue from a prohibited element, from practising a prohibited activity or from owning a prohibited thing, at most 5% of the company's total revenues; interest counted; no majority test",
+    "undisclosed revenue is estimated with caution (KIB-Q5)",
+    "the text says total revenues; the denominator is read two ways (KIB-Q4)"
+   ],
+   "cites": [
+    "KIB-C3",
+    "KIB-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 2011/05 (4), (5)"
+    ],
+    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "KIB-Q4",
+     "field": "denominator",
+     "term": "B3's denominator, إجمالي إيرادات الشركة (\"the company's total revenues\")",
+     "interim": "total revenue, and total revenue plus other income (interest included), decided only where both agree (as FTSEIR-Q1 and SECLK-Q4)",
+     "cites": [
+      "KIB-C3"
+     ]
+    },
+    {
+     "term_id": "KIB-Q5",
+     "field": "numerator_lines",
+     "term": "B3's undisclosed revenue: \"effort is made to know it, with caution\"",
+     "interim": "where a filing does not split a line or segment that contains prohibited revenue, count the whole line (the cautious bound) and print it OPEN, never zero without saying so. A company that fails only on that bound is BORDERLINE, never PASS or FAIL (as OJK-Q4)",
+     "cites": [
+      "KIB-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "kib-shares@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The conditions of Resolution 2011/05 are a closed list with no illiquid-assets floor; SS-21's 3/19 is not adopted."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "kib-shares@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "the larger of (a) the company's prohibited revenue per share x shares held, for each audited financial period during which the shares were held, pro rata by days held, and (b) dividends received x the company's own B3 share (KIB-Q6); gains OPEN",
+   "who_owes": "the holder (the bank, for its own share investments)",
+   "gains": "not settled: printed, the amount OPEN, never zero (KIB-Q6)",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the resolution states no rule for a fund held. URL tried: https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf"
+   },
+   "cites": [
+    "KIB-C5",
+    "KIB-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 2011/05 (6)",
+     "Resolution 2014/07"
+    ],
+    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "KIB-Q6",
+     "field": "base",
+     "term": "B5's timing and base beyond \"the share's portion\": when it is owed, and whether \"returns\" (عوائد) reach capital gains",
+     "interim": "owe the larger of (a) the company's prohibited revenue per share × shares held, for each audited financial period during which the shares were held, pro rata by days held; and (b) dividends received × the company's own B3 share. The larger is owed as FTSEY-Q1 and SECLK-Q7 owe theirs; B5 is never filled from another set. Gains: print \"purification of gains not settled (KIB 2011/05)\", the amount OPEN, never zero. The destination: charitable causes, never to the holder's benefit (2014/07)",
+     "cites": [
+      "KIB-C5",
+      "KIB-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "kib-shares@0.1.0",
+   "status": "not_sourced",
+   "searched": "The resolution states no buffer; at purchase and on a drift sale: N/A·NOT SOURCED. URL tried: https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf"
+  },
+  {
+   "block": "B7",
+   "set": "kib-shares@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "riba-based dealing: conventional banks (2005/98 (2))",
+    "conventional insurance (2005/98 (2))",
+    "pork",
+    "alcohol, gambling and adult entertainment (\"and the like\")",
+    "tobacco, music, cinema and film, and weapons: computed in and out (KIB-Q7)"
+   ],
+   "notes": [
+    "the basic activity must be permissible (the preamble); undefined, so §3.1's primary_purpose",
+    "an articles test is separate: the company's charter or objects clause, as filed, must not name riba dealing or a prohibited good as an objective (clause 1); not computed by the engine, a filing read by hand (KIB-Q7)",
+    "revenue below the core-business line counts in B3",
+    "entity scope: consolidated"
+   ],
+   "cites": [
+    "KIB-C8",
+    "KIB-C9",
+    "KIB-C10",
+    "KIB-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 2011/05 preamble, (1)",
+     "Resolution 2005/98 (2)"
+    ],
+    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "KIB-Q7",
+     "field": "sectors",
+     "term": "B7's list (\"prohibited things like pork and the like\") and its test (\"the basic activity is permissible\")",
+     "interim": "**Test:** core §3.1's rule for an undefined `primary_purpose`: compute both readings (the largest revenue segment; more than half of revenue), decided only where both agree. Revenue below that line counts in B3. **Counted:** `act_banking_interest` (riba dealing, named; conventional banks, 2005/98 (2)), `act_insurance_conventional` (2005/98 (2)), `act_pork` (named), and the prohibitions \"and the like\" plainly reaches: `act_alcohol`, `act_gambling`, `act_adult_entertainment`. **Computed in and out, decided only where both agree:** `act_tobacco`, `act_music`, `act_cinema_film`, the weapons ids. Music leans in: in 2023/22 the board barred song-app subscriptions as rewards for \"a doubt\" of Shariah non-compliance and for reputational risk, but that is a product ruling, not a screen. Anything else per §C5, as `ftse-yasaar`'s non-exhaustive list is. **The articles test:** a separate check that fails only where the company's charter or objects clause, as filed, names riba-based dealing or a prohibited good as an objective. A US charter's \"any lawful business\" passes it",
+     "cites": [
+      "KIB-C8",
+      "KIB-C9",
+      "KIB-C10",
+      "KIB-C13"
+     ]
+    },
+    {
+     "term_id": "KIB-Q8",
+     "field": "index_route",
+     "term": "2014/15's index route: whether, for an investor screening by 2011/05, a share \"subject to\" an approved Islamic index passes whatever its own ratios; and what \"the AAOIFI index\" is",
+     "interim": "not applied. The verdict is 2011/05's. Where a company fails `kib-shares` but passes an enabled `msci-islamic-m` or `djim`, the line prints as information that KIB's board also accepts shares subject to an approved Islamic index (2014/15), never turning a FAIL into a PASS. The tool's verdict under another set is not the index's certificate. \"The AAOIFI index\" is not identified, so nothing is printed for it",
+     "cites": [
+      "KIB-C11",
+      "KIB-C12"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "kib-shares@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "Resolution 2011/05 states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "kib-shares@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The share resolutions state no investor-conduct rule."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "kib-shares@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "Resolution 2011/05 has no cash-and-receivables ceiling."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "kib-shares@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The specialist office's periodic list (2011/05 (7)) is unnamed and unpublished; no list is carried as a block."
+   }
+  }
+ ]
+}

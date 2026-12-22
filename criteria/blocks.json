@@ -53,7 +53,7 @@
   {"id": "B11", "name": "published_list", "test": "published list", "applies_to": "list sets (OQ 14g); a religious screening set carries no B11 value",
    "fields": ["list_id", "publisher", "url", "edition", "categories", "match_rule", "entity_scope", "max_age_days", "on_breach"]}
  ],
- "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "larger_of_market_cap_and_total_assets", "total_revenue", "total_income", "revenue_plus_other_income"],
+ "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "total_revenue", "total_income", "revenue_plus_other_income", "total_tangible_assets", "total_assets_or_market_cap", "revenue_readings", "larger_of_market_cap_and_total_assets"],
  "windows": ["spot", "avg_36m_month_end", "avg_24m_month_end", "avg_12m_month_end"],
  "lines": {
   "cash_non_earning":            {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "cash_non_earning"},
@@ -108,7 +108,26 @@
   "rev_gold_silver_deferred":           {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_spyware":                        {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_oil_gas_arctic":                 {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
-  "rev_palm_oil":                       {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"}
+  "rev_palm_oil":                       {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "accrued_interest_payable":          {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "related_party_debt_interest_bearing": {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "supply_chain_finance_conventional": {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "derivative_liabilities":            {"block": ["B1"], "screen_class": "debt", "sub_class": null},
+  "islamic_financing":                 {"block": ["B1"], "screen_class": "excluded", "sub_class": null},
+  "sukuk_issued":                      {"block": ["B1"], "screen_class": "excluded", "sub_class": null},
+  "derivative_assets":                 {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": null},
+  "crypto_assets":                     {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": null},
+  "deposits_islamic":                  {"block": ["B2"], "screen_class": "excluded", "sub_class": null},
+  "cash_islamic_account":              {"block": ["B2"], "screen_class": "excluded", "sub_class": null},
+  "sukuk_held":                        {"block": ["B2"], "screen_class": "excluded", "sub_class": null},
+  "rev_tobacco_retail":                {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_services_to_noncompliant":      {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_rent_noncompliant_tenant":      {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "rev_ads_impermissible_clients":     {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "fx_forward_income":                 {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "crypto_income":                     {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "gain_noncompliant_derivatives":     {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
+  "income_other_unexplained":          {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"}
  },
  "lines_note": "design/criteria-detail.md §1. The SEC screen emits interest_bearing, review, debt, hybrid, finance_lease, operating_lease, lease and excluded today; the NEW sub-classes (cash_non_earning, deposits, securities, financing_receivable, lease_receivable with a contract flag, and B3's revenue classification filled from the filing's segments with E-ids) are what a value names. The lines later sets need (Islamic accounts, sukuk, the term split, OJK's lines) join with those sets at §8.3 step 4.",
  "b7_tests": {

@@ -34,10 +34,11 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'criteria'))
 FX = HERE / 'fixtures'
 EXP = FX / 'e2e' / 'expected'
+FINDINGS = FX / 'e2e' / 'findings'
 DATE = '2026-12-01'
 MUTANT = None
-LAYERS = ['profile', 'setup', 'input', 'criteria', 'output', 'zero_model']
-S_PATH = ['run_s.py', 'screen_to_evidence.py', 'sec_balance_sheet_screen.py', 'verify_citations.py', 'evidence_to_citations.py',
+LAYERS = ['profile', 'setup', 'input', 'criteria', 'output', 'none_chosen', 'read', 'refresh', 'zero_model']
+S_PATH = ['run_s.py', 'run_quick_read.py', 'refresh_suggestion.py', 'setup_check.py', 'screen_to_evidence.py', 'sec_balance_sheet_screen.py', 'verify_citations.py', 'evidence_to_citations.py',
           'audit_count.py', 'tokens.py', 'profile_check.py', '../criteria/evaluate.py']
 MODEL_RX = re.compile(r'(?m)^\s*(?:import|from)\s+(?:anthropic|openai|claude_agent_sdk|google\.generativeai)\b'
                       r'|api\.anthropic\.com|api\.openai\.com|/v1/messages\b|\[\s*[\'"]claude[\'"]|\bclaude\s+-p\b|ANTHROPIC_API_KEY')
@@ -65,29 +66,30 @@ def same(layer, name, got, perturb):
     return True, name
 
 
-def quick_path(files, key, cat):
+def quick_path(files, key, cat, none=False):
     """Lay the quick path's standard over row 4's five-set fork: one set (the profile's sets.max is 1), no overlay, no policy,
     no tuned set. The fork then passes both setup_check.py and profile_check.py's quick limit."""
     files = dict(files)
-    files['INPUTS/standard.md'] = 'SETS: dic-screen@0.1.0\n'
+    import setup_check
+    files['INPUTS/standard.md'] = (f'SETS: dic-screen@0.1.0 ({setup_check.FALLBACK})\n' if none else 'SETS: dic-screen@0.1.0\n')
     lock = json.loads(files['modules.lock.json'])
     lock['modules'] = [m for m in lock['modules'] if m['id'] == 'criteria.dic-screen']
     files['modules.lock.json'] = json.dumps(lock)
     for k in [k for k in files if k.startswith('criteria/sets/')]:
         del files[k]
     files['LEDGER/adjustment.md'] = 'STANDARD RULE: larger amount (dic-screen)\n'
-    key = {'sets': ['dic-screen'], 'overlays': [], 'ranked': [], 'policy': None, 'thresholds': None, 'tuned': {}, 'disposal': None,
+    key = {'sets': [] if none else ['dic-screen'], 'overlays': [], 'ranked': [], 'policy': None, 'thresholds': None, 'tuned': {}, 'disposal': None,
            'investment_case': key['investment_case'], 'no_browser': True, 'fund_url': key['fund_url'], 'standard_rule': 'larger amount'}
     return files, key
 
 
-def build_fork(tmp):
+def build_fork(tmp, none=False, name='fork'):
     """The invented fork: setup_check's good fork on disk, the invented portfolio table and run log laid over it."""
     import setup_check
     cat = setup_check._fixture_catalogue(tmp)
     files, key = setup_check._good(cat)
-    files, key = quick_path(files, key, cat)
-    fork = Path(tmp) / 'fork'
+    files, key = quick_path(files, key, cat, none)
+    fork = Path(tmp) / name
     for rel, txt in files.items():
         (fork / rel).parent.mkdir(parents=True, exist_ok=True)
         (fork / rel).write_text(txt)
@@ -95,7 +97,7 @@ def build_fork(tmp):
     (fork / 'INPUTS/portfolio.md').write_text(files['INPUTS/portfolio.md'] + '\n' + table)
     (fork / 'LEDGER').mkdir(exist_ok=True)
     shutil.copy(FX / 'run_s/fork/LEDGER/run_log.md', fork / 'LEDGER/run_log.md')
-    (Path(tmp) / 'key.json').write_text(json.dumps({'setup': key}))
+    (Path(tmp) / f'{name}-key.json').write_text(json.dumps({'setup': key}))
     return fork, cat
 
 
@@ -109,7 +111,7 @@ def run_layers(perturb=None, regen=False):
         # setup
         try:
             fork, cat = build_fork(tmp)
-            r = subprocess.run([sys.executable, '-B', str(HERE / 'setup_check.py'), str(fork), '--key', str(Path(tmp) / 'key.json'),
+            r = subprocess.run([sys.executable, '-B', str(HERE / 'setup_check.py'), str(fork), '--key', str(Path(tmp) / 'fork-key.json'),
                                 '--catalogue', str(cat.root)], capture_output=True, text=True)
             out.append(('setup', r.returncode == 0 and perturb != 'setup', (r.stdout.strip().splitlines() or ['no output'])[-1]))
         except Exception as e:  # noqa: BLE001
@@ -138,10 +140,11 @@ def run_layers(perturb=None, regen=False):
         ok1, d1 = same('criteria', 'verdicts.json', verd, perturb)
         ok2, d2 = same('criteria', 'results.json', full, perturb)
         out.append(('criteria', ok1 and ok2, d1 if not ok1 else d2))
-        # output
+        # output (the chosen-set fork: the S report, ending with the refresh suggestion, and the run log row)
+        text = None
         if fork is not None:
             try:
-                rep, row = run_s.run(fork, DATE, screen_dir=FX / 'run_s/screens', verify=False)
+                rep, row = run_s.run(fork, DATE, screen_dir=FX / 'run_s/screens', verify=False, findings=FINDINGS)
                 text = rep.read_text()
                 import audit_count
                 rd_ = audit_count.rederive(text)
@@ -157,6 +160,44 @@ def run_layers(perturb=None, regen=False):
                 out.append(('output', False, f'the S job failed: {type(e).__name__}: {e}'))
         else:
             out.append(('output', False, 'no fork to run the S job on'))
+        # none_chosen: a second fork on the path where no set was chosen: setup passes, the S job prints "no set chosen" and DIC applies
+        try:
+            tmp2 = Path(tmp) / 'second'
+            tmp2.mkdir()
+            fork_n, cat_n = build_fork(tmp2, none=True, name='fork-none')
+            r = subprocess.run([sys.executable, '-B', str(HERE / 'setup_check.py'), str(fork_n), '--key', str(tmp2 / 'fork-none-key.json'),
+                                '--catalogue', str(cat_n.root)], capture_output=True, text=True)
+            rep_n, _ = run_s.run(fork_n, DATE, screen_dir=FX / 'run_s/screens', verify=False, findings=FINDINGS)
+            tn = rep_n.read_text()
+            if regen:
+                (EXP / f'RUN_S-none-chosen-{DATE}.md').write_text(tn)
+            ok1, d1 = same('none_chosen', f'RUN_S-none-chosen-{DATE}.md', tn, perturb)
+            said = 'no set chosen: DIC applies' in tn
+            out.append(('none_chosen', r.returncode == 0 and ok1 and said, d1 if not ok1 else
+                        ('setup_check: ' + (r.stdout.strip().splitlines() or ['no output'])[-1]) if r.returncode else
+                        ('the report prints "no set chosen"' if said else 'the report does not say no set was chosen')))
+        except Exception as e:  # noqa: BLE001
+            out.append(('none_chosen', False, f'the none-chosen fork failed: {type(e).__name__}: {e}'))
+        # read: the reading pass's plan on the invented findings, code only (no model is called)
+        try:
+            import run_quick_read
+            plan = json.dumps(run_quick_read.build_plans(fork, DATE, FINDINGS, ROOT / 'profiles/quick.json'), indent=1, ensure_ascii=False, sort_keys=True)
+            if regen:
+                (EXP / 'read_plan.json').write_text(plan)
+            ok1, d1 = same('read', 'read_plan.json', plan, perturb)
+            out.append(('read', ok1, d1))
+        except Exception as e:  # noqa: BLE001
+            out.append(('read', False, f'the reading plan failed: {type(e).__name__}: {e}'))
+        # refresh: the S report (no reading ran) ends with the refresh suggestion, sound against the files that source it
+        if text is None:
+            out.append(('refresh', False, 'no S report to check'))
+        else:
+            import refresh_suggestion
+            t = text
+            if perturb == 'refresh':
+                t = text[:text.index(refresh_suggestion.HEAD)]
+            errs = refresh_suggestion.check(t)
+            out.append(('refresh', not errs, 'the S report ends with the refresh suggestion' if not errs else errs[0]))
         # zero_model
         out.append(('zero_model',) + zero_model(tmp, fork, perturb))
     finally:
@@ -188,17 +229,24 @@ def zero_model(tmp, fork, perturb):
     (stub / 'claude').chmod(0o755)
     env = {**os.environ, 'PATH': f'{stub}:{os.environ.get("PATH", "")}'}
     env.pop('ANTHROPIC_API_KEY', None)
-    fork2 = Path(tmp) / 'fork2'
-    shutil.copytree(FX / 'run_s/fork', fork2)
-    r = subprocess.run([sys.executable, '-B', str(HERE / 'run_s.py'), '--fork', str(fork2), '--date', DATE,
-                        '--screen-dir', str(FX / 'run_s/screens'), '--offline'], capture_output=True, text=True, env=env)
+    fork2 = Path(tmp) / 'fork2'                              # the e2e fork itself (SETS: line, findings), so the S job runs as shipped
+    if fork is None:
+        return False, 'no fork to run the S job on'
+    shutil.copytree(fork, fork2)
+    d2 = '2026-12-02'
+    r = subprocess.run([sys.executable, '-B', str(HERE / 'run_s.py'), '--fork', str(fork2), '--date', d2,
+                        '--screen-dir', str(FX / 'run_s/screens'), '--findings', str(FINDINGS), '--offline'],
+                       capture_output=True, text=True, env=env)
+    if r.returncode == 0:                                    # and the reading pass's plan builder, beside it
+        r = subprocess.run([sys.executable, '-B', str(HERE / 'run_quick_read.py'), '--fork', str(fork2), '--date', d2,
+                            '--findings', str(FINDINGS)], capture_output=True, text=True, env=env)
     if perturb == 'zero_model_runtime':                      # the S job is made to start `claude`, as a planted model call would
-        subprocess.run(['claude'], env=env, capture_output=True)
+        subprocess.run([str(stub / 'claude')], env=env, capture_output=True)   # the stub by absolute path, never a lookup
     if r.returncode != 0:
         return False, f'the S job did not run: {r.stdout[-200:]}{r.stderr[-200:]}'
     if marker.exists() and MUTANT != 'marker_blind':
         return False, 'the S job ran `claude`'
-    return True, f'no model client in {len(S_PATH)} scripts; the S job ran with a stub `claude` on PATH and never started it'
+    return True, f'no model client in {len(S_PATH)} scripts; the S job and the reading plan ran with a stub `claude` on PATH and never started it'
 
 
 def first_failure(results):

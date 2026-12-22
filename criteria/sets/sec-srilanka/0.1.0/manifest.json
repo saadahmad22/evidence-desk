@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.sec-srilanka",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Sri Lanka SEC's Standard Shariah Compliant Securities Screening Methodology (developed by the SEC's accredited Shariah scholars; enclosure of directive SEC/DDG/2026/02/50 of 2026-02-26, first issued 2024-09-05 with the same values): impermissible income < 5% of total income, interest-bearing borrowings < 33% of total assets or market capitalization (whichever is higher; the document's table reads total assets alone), impermissible investments < 33% of total assets, a 70% liquidity ratio (open), and a core-business activity test; a regulator's national standard, never a certified whitelist",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "seclk-b3-10"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-02",
+  "term_prefix": "SECLK",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/sec-srilanka/0.1.0/evals/eval.py"
+  ]
+ }
+}

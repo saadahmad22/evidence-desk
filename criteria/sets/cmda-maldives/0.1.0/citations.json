@@ -1,0 +1,330 @@
+{
+ "_note": "Every quote behind cmda-maldives@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/cmda-maldives/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "CMDA-C1",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "These regulations prescribe the criteria, formulated with the advice of the Shriah Advisory Council of Capital Market Development Authority",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the criteria are the Authority's own, formulated with its Shariah advisory body (s.1)"
+  },
+  {
+   "id": "CMDA-C2",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Regulation Number: 2013/R-55 Date: 21 July 2013",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the edition: Regulation No. 2013/R-55 of 21 July 2013"
+  },
+  {
+   "id": "CMDA-C3",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "to be used in assessing shariah compliance of equity securities of listed companies and companies seeking a listing on the Exchange",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "scope: listed companies and companies seeking a listing on the Exchange (s.1)"
+  },
+  {
+   "id": "CMDA-C4",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "None of the following activities are the core business or a substantial part of the business of the company",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the activity test, core business or a substantial part (s.4(a)1)"
+  },
+  {
+   "id": "CMDA-C5",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Financial services based on riba (interest)",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: item (a), riba-based financial services (s.4(a)1)"
+  },
+  {
+   "id": "CMDA-C6",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "b. Gambling",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: item (b), gambling (s.4(a)1)"
+  },
+  {
+   "id": "CMDA-C7",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Manufacture or sale of non-halal products or related products",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: item (c), non-halal products or related products (s.4(a)1)"
+  },
+  {
+   "id": "CMDA-C8",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Any other activities deemed non-permissible according to the Shari’ah principles.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: item (d), the catch-all (s.4(a)1)"
+  },
+  {
+   "id": "CMDA-C9",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Where the company is compliant under subsection (a) but have the elements stated in subsection (a) in the business of the ... the criteria stated in section 5 of these regulations shall apply.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the reach of s.5's tests (s.4(b)); CMDA-Q1"
+  },
+  {
+   "id": "CMDA-C10",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Where the business of the company consists of any of the elements stated in subsection (a) of section 4, the following criteria apply to screening of such companies",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the reach of s.5's tests (s.5(a)); CMDA-Q1"
+  },
+  {
+   "id": "CMDA-C11",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The revenue generated from business which consists any of the elements stated in subsection (a) of section 4, does not exceed 5% of the total revenue of the company.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: revenue from an s.4(a) element does not exceed 5% of total revenue (s.5(a)1)"
+  },
+  {
+   "id": "CMDA-C12",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The total amount of interest bearing debts of the company does not exceed 33% of the total tangible assets.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: interest-bearing debts do not exceed 33% of total tangible assets (s.5(a)2)"
+  },
+  {
+   "id": "CMDA-C13",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The total amount of interest bearing receivables does not exceed 33% of the total assets.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: interest-bearing receivables do not exceed 33% of total assets (s.5(a)3)"
+  },
+  {
+   "id": "CMDA-C14",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Interest bearing account receivables + interest bearing securities",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: the formula's numerator, interest-bearing account receivables plus interest-bearing securities (s.5(a)3)"
+  },
+  {
+   "id": "CMDA-C15",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "revenue shall be contributed for charitable purposes. The company shall submit to the Authority a plan, acceptable to the Authority, on how it would contribute such amounts for charitable purposes.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the issuer contributes the non-compliant revenue to charity under a plan the Authority accepts (s.5(b)); CMDA-Q10"
+  },
+  {
+   "id": "CMDA-C16",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "These funds shall only be used for the purpose of fulfilling the social responsibility of the company",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the tainted-income account is used only for social responsibility (s.8)"
+  },
+  {
+   "id": "CMDA-C17",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The company shall submit to the Authority a detailed report of these funds once a year.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: a yearly report of the tainted funds (s.8)"
+  },
+  {
+   "id": "CMDA-C18",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "Annual report including latest audited financial statements",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: the first screen is on the annual report with the latest audited statements (s.6)"
+  },
+  {
+   "id": "CMDA-C19",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "shall be subjected to further screening semiannually",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: re-screened twice a year (s.7(a))"
+  },
+  {
+   "id": "CMDA-C20",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "it shall be classified as a ‘disqualified company’",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: a company that no longer meets the criteria is a disqualified company (s.7(a))"
+  },
+  {
+   "id": "CMDA-C21",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The reasons for disqualification shall be communicated to the company in writing.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: reasons in writing (s.7(a))"
+  },
+  {
+   "id": "CMDA-C22",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The quarterly report required pursuant to the ... continuing disclosure obligations of the issuers",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: re-screens use the quarterly report (s.7(b)1); CMDA-Q9"
+  },
+  {
+   "id": "CMDA-C23",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The Authority shall publicly disclose the results of screening.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the results are published (s.10)"
+  },
+  {
+   "id": "CMDA-C24",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "These regulations shall commence on the date of publication in the official gazette.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "in force from the date of gazette publication (s.12)"
+  },
+  {
+   "id": "CMDA-C25",
+   "tier": "publisher",
+   "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "quote": "The companies seeking screening under these regulations shall pay to the Authority a prescribed fee for the purpose of screening.",
+   "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1c258eabd82bba5f144d9c221f6cc6451076c777e88bcc62ecf06dc0a910428f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "a company seeking screening pays the Authority's fee (s.9): the Authority's own process, not reproduced"
+  }
+ ]
+}

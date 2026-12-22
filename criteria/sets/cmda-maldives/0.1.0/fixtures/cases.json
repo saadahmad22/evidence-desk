@@ -1,0 +1,440 @@
+{
+ "about": "cmda-maldives@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "cmda-maldives@0.1.0",
+ "companies": {
+  "EX-CMDA1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 200,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "cash_non_earning": 100,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the design's EX-CMDA1: debt 30% of total assets with goodwill and intangibles at 20% of total assets, so 37.5% of total tangible assets, interest income 0.5% of revenue, conventional cash 10%: B1 fails here and passes a total-assets set",
+   "main_activity": "other"
+  },
+  "EX-CMDA2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 0,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 400,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the design's EX-CMDA2: 40% of total assets in non-interest-bearing current accounts and no interest-bearing receivables or securities: B2 passes since non-earning cash is out",
+   "main_activity": "other"
+  },
+  "EX-CMDA3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 50,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears every test with room: debt 150 of tangible assets 950 is 15.8%, interest-bearing securities 10%, interest income 0.4% of revenue",
+   "main_activity": "other"
+  },
+  "EX-CMDA4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 0,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 150,
+    "debt_securities": 250,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-bearing securities 400 of total assets 1000 is 40%: B2 fails its 33% line",
+   "main_activity": "other"
+  },
+  "EX-CMDA5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 0,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_gambling": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): gambling revenue 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of total revenue",
+   "main_activity": "other"
+  },
+  "EX-CMDA6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 0,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_interest": 52
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: the two readings of CMDA-Q6 split, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-CMDA7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 0,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 200,
+    "deposits_interest_bearing": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-bearing securities 20% of total assets, deposits 15%: B2 passes without the deposits and fails with them, the two readings of CMDA-Q4 split, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-CMDA8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 0,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "government_securities": 100,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a gambling company: 60% of revenue is the largest segment and more than half of revenue, the FAIL is B3 (gambling income past its limit); B7 is stated in the package but has no engine entries, so it is listed unscreened, never read",
+   "main_activity": "act_gambling",
+   "activities": {
+    "act_gambling": {
+     "largest_segment": true
+    }
+   }
+  },
+  "EX-CMDA9": {
+   "about": "invented (every figure invented): no figure in the run at all: every CMDA test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-cmda1-alone",
+   "company": "EX-CMDA1",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda2-alone",
+   "company": "EX-CMDA2",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "cmda-maldives": "PASS"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda3-alone",
+   "company": "EX-CMDA3",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "cmda-maldives": "PASS"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda4-alone",
+   "company": "EX-CMDA4",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda5-alone",
+   "company": "EX-CMDA5",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda6-alone",
+   "company": "EX-CMDA6",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "cmda-maldives": "BORDERLINE"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda7-alone",
+   "company": "EX-CMDA7",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "cmda-maldives": "BORDERLINE"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda8-alone",
+   "company": "EX-CMDA8",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda9-alone",
+   "company": "EX-CMDA9",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "cmda-maldives": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda1-all-psx-cmda",
+   "company": "EX-CMDA1",
+   "sets": [
+    "psx-meezan",
+    "cmda-maldives"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan,cmda-maldives",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "cmda-maldives": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda2-all-psx-cmda",
+   "company": "EX-CMDA2",
+   "sets": [
+    "psx-meezan",
+    "cmda-maldives"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·psx-meezan",
+   "leads": {
+    "psx-meezan": "BORDERLINE",
+    "cmda-maldives": "PASS"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

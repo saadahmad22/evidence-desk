@@ -1,0 +1,503 @@
+{
+ "set": "bbi-sase@0.1.0",
+ "header": {
+  "standard": "Bosna Bank International (BBI), Shariah Board, BBI-SASE lista kompanija (the criteria of the list behind the SASE Islamic Index), Bosnian with BBI's English version, and its 2016 brief Ukratko o metodologiji",
+  "source": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+  "published": "2025-12 (the page as modified); the same lines in the 2016 brief",
+  "verified": "2026-12-21 (every quote from the saved copies of the publisher's pages and PDF as served that day; sha256 of each text in citations.json)",
+  "reading": "the Bosnian page https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/, the English page https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/ and the 2016 brief http://www.sase.ba/v1/Indexi/Ukratko%20o%20metodologiji%20BBI.pdf, read on 2026-12-21; SASE's UP-027 edition 1.2 (https://www.sase.ba/v1/Indexi/Metodologija_2026_SASE-BBI.pdf) is the index's own rule, not carried as blocks",
+  "label": "a bank board's list criteria for one exchange; prints publisher_scope",
+  "publisher_scope": "BBI states that these criteria apply only to companies listed on SASE and cannot be considered general criteria: every verdict line under this set is the tool's reading applied outside that scope (core §6.2's line form)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "BBI's own page, BBI-SASE lista kompanija (Bosnian governs; BBI's English version beside it), as modified December 2025",
+   "rule": "the standard",
+   "where": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "hierarchy_cites": [
+    "BBI-C17",
+    "BBI-C19",
+    "BBI-C20",
+    "BBI-C21",
+    "BBI-C22",
+    "BBI-C23"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "BBI's 2016 brief, Ukratko o metodologiji: the same ten lines",
+   "rule": "confirms the page's lines are unchanged since the index's launch",
+   "where": "http://www.sase.ba/v1/Indexi/Ukratko%20o%20metodologiji%20BBI.pdf",
+   "hierarchy_cites": [
+    "BBI-C28"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "SASE's UP-027 edition 1.2, the index's own rule (applied 2026-07-01), not carried as blocks",
+   "rule": "names the edition of the index the list feeds",
+   "where": "https://www.sase.ba/v1/Indexi/Metodologija_2026_SASE-BBI.pdf",
+   "hierarchy_cites": [
+    "BBI-C30"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the BBI-SASE criteria, or the Shariah Board's own ruling on a term",
+ "values": [
+  {
+   "block": "B1",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "BBI-Q1",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree (as SPSH-Q1)",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "BBI-C1"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33333,
+   "on_breach": "exclude",
+   "notes": [
+    "financial liabilities on which the company pays interest, over total assets; islamic financing and sukuk issued pay no interest and are out",
+    "no averaging; statements per BBI-Q9"
+   ],
+   "cites": [
+    "BBI-C1",
+    "BBI-C2",
+    "BBI-C29"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, financial criteria 1"
+    ],
+    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "BBI-Q1",
+     "field": "numerator_lines",
+     "term": "B1's \"financial liabilities on which the company pays interest\": which lines",
+     "interim": "loans, bonds, convertibles, hybrid and finance_lease counted; operating_lease and lease_unspecified computed in and out, decided only where both agree (as SPSH-Q1); islamic_financing and sukuk_issued out",
+     "cites": [
+      "BBI-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "cash_islamic_account",
+    "deposits_islamic",
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities",
+    "loans_and_notes_receivable"
+   ],
+   "open_lines": {
+    "term_id": "BBI-Q2",
+    "interim": "both readings: lease_receivable lines counted and not counted, decided only where both agree",
+    "lines": [
+     "lessor_net_investment_fixed_rent",
+     "fixed_price_instalment_receivable",
+     "mixed_financing_receivables"
+    ]
+   },
+   "open_lines_cites": [
+    "BBI-C3"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33333,
+   "on_breach": "exclude",
+   "notes": [
+    "the sum of cash and interest-bearing items: all cash is counted, Islamic accounts included, since the text counts cash whole",
+    "no averaging"
+   ],
+   "cites": [
+    "BBI-C3",
+    "BBI-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, financial criteria 2"
+    ],
+    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "BBI-Q2",
+     "field": "numerator_lines",
+     "term": "B2's \"interest-bearing items in the assets\": which lines",
+     "interim": "all cash counted (cash_non_earning, cash_islamic_account and deposits_islamic included), plus deposits_interest_bearing, money_market_funds, government_securities, commercial_paper, debt_securities and loans_and_notes_receivable; lease_receivable lines computed in and out, decided only where both agree",
+     "cites": [
+      "BBI-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_pork",
+    "rev_gambling",
+    "rev_tobacco",
+    "rev_adult_entertainment",
+    "rev_cinema_film",
+    "rev_music",
+    "rev_insurance_conventional",
+    "rev_food_species",
+    "rev_lending_high_cost",
+    "rev_late_charges",
+    "gain_noncompliant_derivatives",
+    "fx_forward_income",
+    "income_other_unexplained"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "income from activities prohibited in Islamic economics, over the company's total income; revenue from a B7 activity below the core-business line counts here",
+    "interest income counted by caution (BBI-Q4): each B3 line prints `interest income counted (BBI-Q4)`",
+    "the Bosnian says ukupnog prihoda (total revenue), BBI's English says total income: both readings (BBI-Q3)",
+    "\"activities that are prohibited\" counts every B3 classification line and the B7 activity lines the set names (food not slaughtered by the rules, high-cost lending), and unexplained income, never drops them (fail closed)"
+   ],
+   "cites": [
+    "BBI-C7",
+    "BBI-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, financial criteria 4"
+    ],
+    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "BBI-Q3",
+     "field": "denominator",
+     "term": "B3's and B5's denominator: ukupnog prihoda, \"total income\" in BBI's English",
+     "interim": "total revenue, and total revenue plus other income, decided only where both agree (as FTSEIR-Q1)",
+     "cites": [
+      "BBI-C7",
+      "BBI-C8"
+     ]
+    },
+    {
+     "term_id": "BBI-Q4",
+     "field": "numerator_lines",
+     "term": "B3's numerator: whether a non-financial company's interest income counts",
+     "interim": "counted (rev_interest) by caution (T4) and by the burden rule: conventional finance is the first activity the text names",
+     "cites": [
+      "BBI-C7",
+      "BBI-C11"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "bbi-sase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "None of the four tests is an illiquid-assets floor; B10's 50% ceiling on cash plus receivables is its mirror."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "dividends received × the company's prohibited-income share of total income for the year before the dividend; also dividends plus realised gains × that share, the larger owed (BBI-Q10); the text says \"at least\", so the figure is a floor",
+   "who_owes": "the shareholder",
+   "gains": "not stated: computed both ways (BBI-Q10)",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the page states no rule for a fund held. URL tried: https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/"
+   },
+   "cites": [
+    "BBI-C24",
+    "BBI-C25",
+    "BBI-C26"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, Pročišćavanje imetka"
+    ],
+    "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "BBI-Q10",
+     "field": "base",
+     "term": "B5's base: \"earnings on such shares\" and \"income from shares\": dividends only, or realised gains too",
+     "interim": "dividends received × the company's B3 share for the year before the dividend (the larger where BBI-Q3's readings differ); also dividends plus realised gains × that share; the larger owed (as FTSEY-Q1); the \"at least\" printed: the figure is a floor",
+     "cites": [
+      "BBI-C24",
+      "BBI-C26"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "months": 12,
+    "text": "the list is updated at least once a year"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "no buffer or grace is stated; at purchase and on a drift sale: N/A·NOT SOURCED"
+   ],
+   "cites": [
+    "BBI-C18"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, financial criteria"
+    ],
+    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "conventional finance: conventional banking and insurance",
+    "alcohol: production, packaging, processing, sale, distribution, marketing or any other related activity",
+    "pork and other non-halal food (BBI-Q8): production, packaging, processing, sale, distribution, marketing or any other related activity",
+    "entertainment: casino, gambling, cinema, music, pornography",
+    "hotels that do not have a halal certificate (BBI-Q7)",
+    "tobacco: production or sale"
+   ],
+   "notes": [
+    "core (main) business, osnovna djelatnost; weapons, defence and cannabis are not named",
+    "the list is \"not definitive, a basic guide\" (BBI-Q5): an activity the text does not name is unscreened on that axis, never passed",
+    "entity scope: consolidated"
+   ],
+   "cites": [
+    "BBI-C9",
+    "BBI-C10",
+    "BBI-C11",
+    "BBI-C12",
+    "BBI-C13",
+    "BBI-C14",
+    "BBI-C15",
+    "BBI-C16"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, basic criteria"
+    ],
+    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "BBI-Q5",
+     "field": "sectors",
+     "term": "B7's list, \"not definitive, a basic guide\"; and B3's \"activities prohibited in Islamic economics\", which may reach beyond it",
+     "interim": "the activity ids of the B7 row are counted; a company with revenue in another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) is reported unscreened on that axis, never passed silently (as FTSEY-Q2)",
+     "cites": [
+      "BBI-C16"
+     ]
+    },
+    {
+     "term_id": "BBI-Q6",
+     "field": "test",
+     "term": "B7's test, osnovna djelatnost (main / core activity)",
+     "interim": "primary_purpose, §C5's interim: the largest revenue segment, and more than half of revenue, decided only where both agree; revenue from the activity below that line goes to B3",
+     "cites": [
+      "BBI-C9",
+      "BBI-C10"
+     ]
+    },
+    {
+     "term_id": "BBI-Q7",
+     "field": "sectors",
+     "term": "\"hotels that do not have a halal certificate\": which certificate, and how a filing shows it",
+     "interim": "a company whose primary purpose is operating hotels is excluded unless its own filing states that its hotels hold a halal certificate from a named certifier (the burden rule); where only some are certified, BORDERLINE",
+     "cites": [
+      "BBI-C14"
+     ]
+    },
+    {
+     "term_id": "BBI-Q8",
+     "field": "sectors",
+     "term": "\"other non-halal food\": which foods",
+     "interim": "pork, and other non-halal food, counted on the whole chain (production, packaging, processing, sale, distribution, marketing or any other related activity); meat and poultry and products made with them whose filing states no halal certification (the burden rule); other foods are not counted; revenue below the core-business line goes to B3",
+     "cites": [
+      "BBI-C13"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "bbi-sase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "None of the four financial tests is a counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no investor-conduct rule is stated as a value; a note: the holder should object at the shareholders' meeting to practices Islam prohibits, and one outvoted is not responsible for them (printed in the description, never tested)",
+     "cites": [
+      "BBI-C27"
+     ]
+    }
+   ],
+   "cites": [
+    "BBI-C27"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, Pročišćavanje imetka"
+    ],
+    "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "bbi-sase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "receivables",
+    "cash_non_earning",
+    "cash_islamic_account",
+    "deposits_islamic",
+    "deposits_interest_bearing"
+   ],
+   "open_lines": {
+    "term_id": "BBI-Q11",
+    "interim": "both readings: loans_and_notes_receivable, lease_receivable lines and other receivables computed in and out, decided only where both agree",
+    "lines": [
+     "loans_and_notes_receivable",
+     "lessor_net_investment_fixed_rent",
+     "fixed_price_instalment_receivable",
+     "mixed_financing_receivables"
+    ]
+   },
+   "open_lines_cites": [
+    "BBI-C5"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.5,
+   "on_breach": "exclude",
+   "notes": [
+    "cash and receivables over total assets; no averaging; trade receivables counted"
+   ],
+   "cites": [
+    "BBI-C5",
+    "BBI-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "BBI-SASE page, financial criteria 3"
+    ],
+    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "BBI-Q11",
+     "field": "numerator_lines",
+     "term": "B10's potraživanja (receivables): trade only, or all receivables",
+     "interim": "trade receivables counted; loans_and_notes_receivable, lease_receivable lines and other receivables computed in and out, decided only where both agree",
+     "cites": [
+      "BBI-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B11",
+   "set": "bbi-sase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "BBI's list names SASE-listed companies only; no published list is carried as a block."
+   }
+  }
+ ]
+}

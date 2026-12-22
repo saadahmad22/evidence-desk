@@ -134,7 +134,28 @@
     ],
     "url": "https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf",
     "label": "VERIFIED (publisher's PDF, 2026-11-15)"
-   }
+   },
+   "open_lines": {
+    "term_id": "AAOIFI-Q1",
+    "interim": "both readings: income_other_unexplained counted and not counted, decided only where both agree",
+    "lines": [
+     "income_other_unexplained"
+    ]
+   },
+   "open_lines_cites": [
+    "AAOIFI-C12"
+   ],
+   "open_terms": [
+    {
+     "term_id": "AAOIFI-Q1",
+     "field": "open_lines",
+     "term": "\"an undisclosed source is to be identified with due care\" (B3), with no method",
+     "interim": "an income line the filing does not explain (other income with no breakdown) is computed in and out of B3's numerator, decided only where both agree",
+     "cites": [
+      "AAOIFI-C12"
+     ]
+    }
+   ]
   },
   {
    "block": "B4",

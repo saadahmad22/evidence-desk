@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.edge-alamin",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "EDGE AMC's Shariah charter for its Al-Amin Shariah Consumer Fund (Bangladesh), as the fund's English summary of 2026-08-19 restates it: interest-bearing debt under 25% of the 36-month average market capitalization, interest-bearing cash and securities under 30%, accounts receivable under 49%, haram assets at most 15% of gross assets, haram income under 5% of net revenue; a debt ratio up to 33% tolerated on a temporary rise; one fund's screen, applied to another filer only as the template's extension",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "edge-b1-30"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2023-02",
+  "term_prefix": "EDGE",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/edge-alamin/0.1.0/evals/eval.py"
+  ]
+ }
+}

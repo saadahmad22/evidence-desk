@@ -1,0 +1,422 @@
+{
+ "_note": "Every quote behind bbi-sase@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bbi-sase/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "BBI-C1",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Financial liabilities on which the company pays interest must be less than 33.333% of total assets",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B1: interest-bearing financial liabilities under 33.333% of total assets"
+  },
+  {
+   "id": "BBI-C2",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Finansijske obaveze na koje kompanija plaća kamatu moraju biti manje od 33,333% ukupne imovine",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B1 in the publisher's Bosnian: the Bosnian governs"
+  },
+  {
+   "id": "BBI-C3",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "The sum of cash and interest-bearing items in the company’s assets must be less than 33.333% of total assets",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B2: cash and interest-bearing items under 33.333% of total assets"
+  },
+  {
+   "id": "BBI-C4",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Suma novca i kamatonosnih stavki u aktivi kompanije mora biti manja od 33,333% ukupne imovine",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B2 in Bosnian"
+  },
+  {
+   "id": "BBI-C5",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "The sum of the company’s cash and receivables must be less than 50% of its total assets",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B10: cash and receivables under 50% of total assets"
+  },
+  {
+   "id": "BBI-C6",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Suma novca i potraživanja kompanije mora biti manja od 50% ukupne imovine",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B10 in Bosnian"
+  },
+  {
+   "id": "BBI-C7",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Income from activities that are prohibited in the Islamic economy must be less than 5% of the company’s total income",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B3: income from prohibited activities under 5% of total income"
+  },
+  {
+   "id": "BBI-C8",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Prihod od djelatnosti koje su u islamskoj ekonomiji zabranjene mora biti manji od 5% ukupnog prihoda kompanije",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B3 in Bosnian: ukupnog prihoda (total revenue; the English says total income) (BBI-Q3)"
+  },
+  {
+   "id": "BBI-C9",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Companies whose main activity is one of the following activities will be considered incompatible with the principles of Islamic economics",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: main (core) activity (BBI-Q6)"
+  },
+  {
+   "id": "BBI-C10",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Kompanije čija je osnovna djelatnost neka od sljedećih djelatnosti smatrat će se nekompatibilnim sa principima islamske ekonomije",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B7 in Bosnian: osnovna djelatnost"
+  },
+  {
+   "id": "BBI-C11",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Conventional finance – conventional banking and insurance",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: conventional banking and insurance"
+  },
+  {
+   "id": "BBI-C12",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Production, packaging, processing, sale, distribution, marketing or any other activity related to alcohol",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: alcohol, the whole chain"
+  },
+  {
+   "id": "BBI-C13",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Production, packaging, processing, sale, distribution, marketing or any other activities related to pork and production of other non-halal food",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: pork and other non-halal food, the whole chain (BBI-Q8)"
+  },
+  {
+   "id": "BBI-C14",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "The entertainment industry (casino, gambling, cinema, music, pornography), and hotels that do not have a halal certificate",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: entertainment and hotels without a halal certificate (BBI-Q7)"
+  },
+  {
+   "id": "BBI-C15",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "Production or sale of tobacco",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: tobacco, production or sale"
+  },
+  {
+   "id": "BBI-C16",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "This list of activities is not definitive and serves only as a basic guide for filtering the activities of companies",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B7: the list is a basic guide, not definitive (BBI-Q5)"
+  },
+  {
+   "id": "BBI-C17",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "A company must prove the compliance of its operations with the principles of Islamic economics in order to be on the List",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "burden of proof on the company; the list is its result"
+  },
+  {
+   "id": "BBI-C18",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "The list is updated at least once a year",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B6: the list is updated at least once a year"
+  },
+  {
+   "id": "BBI-C19",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "These criteria apply only to companies listed on SASE",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "publisher_scope: the criteria apply only to SASE-listed companies"
+  },
+  {
+   "id": "BBI-C20",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "These criteria cannot be considered as general criteria for compliance of any company’s operations with the principles of Islamic economy",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "publisher_scope: not general criteria"
+  },
+  {
+   "id": "BBI-C21",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Ovi kriteriji se primjenjuju samo na kompanije koje kotiraju na SASE",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "publisher_scope in Bosnian"
+  },
+  {
+   "id": "BBI-C22",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Ovi kriteriji ne mogu se smatrati općim kriterijima usklađenosti poslovanja bilo koje firme sa principima islamske ekonomije",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "publisher_scope in Bosnian"
+  },
+  {
+   "id": "BBI-C23",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "The list is updated in accordance with new information collected from the companies’ financial reports, as well as information on the activities and income structure of the companies",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "data basis: the companies' financial reports and information on activities and income structure (BBI-Q9)"
+  },
+  {
+   "id": "BBI-C24",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "najmanje onaj procenat svog prihoda od dionica koliko iznosi procenat nedozvoljenog prihoda u ukupnom prihodu kompanije",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B5: at least the percentage of one's income from shares equal to the impermissible share of the company's total income (BBI-Q10)"
+  },
+  {
+   "id": "BBI-C25",
+   "tier": "publisher",
+   "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "quote": "In the case that the company has a certain part of haram income that is less than 5% of the total income, the adopted methodology requires that the earnings on such shares must go through the process of purification",
+   "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "8a493faa0be48d40cf2ef4d58db1a3c853bf8157b135283761d29943b7c3be71",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "7804ddf348afb570adf0775236c72d849a5e6ca4b0124c07c5f3d79b9060a764"
+   },
+   "supports": "B5: earnings on such shares are purified"
+  },
+  {
+   "id": "BBI-C26",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Investitor mora podijeliti 3% prihoda, odnosno 30KM, u dobrotvorne svrhe",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B5: the worked example, 3% of a 1,000 KM dividend is 30 KM, from the company's previous year"
+  },
+  {
+   "id": "BBI-C27",
+   "tier": "publisher",
+   "url": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "quote": "Investitor koji nastoji svoje investicije uskladiti sa principima islamske ekonomije treba na skupštini dioničara izraziti svoje protivljenje praksama u kompaniji koje su islamom zabranjene",
+   "reference": "https://bbi.ba/pravna-lica/investicije/bbi-sase-lista-kompanija/",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bff29a9cc973242821357a59f82f55dc6d187384596f1dfba5ba0a11f69417e3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "9c46c58ef9c9c675ddc2e38f98aff45dd13088829ae563218d77f09bf2509655"
+   },
+   "supports": "B9 note: object at the shareholders' meeting; not tested"
+  },
+  {
+   "id": "BBI-C28",
+   "tier": "publisher",
+   "url": "http://www.sase.ba/v1/Indexi/Ukratko%20o%20metodologiji%20BBI.pdf",
+   "quote": "Kompanije se smatraju neusklađenim sa principima islamske ekonomije sve dok se ne dokaže da zadovoljavaju te principe",
+   "reference": "http://www.sase.ba/v1/Indexi/Ukratko%20o%20metodologiji%20BBI.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "008105c057e2db6e56459374521459f371c6a946bea0a0308674fce7c92fbf65",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the 2016 brief: a company is non-compliant until shown compliant (the burden rule)"
+  },
+  {
+   "id": "BBI-C29",
+   "tier": "publisher",
+   "url": "http://www.sase.ba/v1/Indexi/Ukratko%20o%20metodologiji%20BBI.pdf",
+   "quote": "Finansijske obaveze na koje kompanija plaća kamatu moraju biti manje od 33,333% ukupne imovine",
+   "reference": "http://www.sase.ba/v1/Indexi/Ukratko%20o%20metodologiji%20BBI.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "008105c057e2db6e56459374521459f371c6a946bea0a0308674fce7c92fbf65",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the 2016 brief states the same B1 line: unchanged since 2016"
+  },
+  {
+   "id": "BBI-C30",
+   "tier": "publisher",
+   "url": "https://www.sase.ba/v1/Indexi/Metodologija_2026_SASE-BBI.pdf",
+   "quote": "Šifra: UP-027-1.2 Vlasnik: UPRAVA SASE OB-002-1.1 Datum primjene: 01.07.2026.",
+   "reference": "https://www.sase.ba/v1/Indexi/Metodologija_2026_SASE-BBI.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "137de86712a44e80d67fdaf774ff7213288aac44e663d2abba89132e78a01f73",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "SASE's UP-027 edition 1.2 applies from 2026-07-01 (the index rule; not carried as blocks)"
+  }
+ ]
+}

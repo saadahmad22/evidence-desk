@@ -1,0 +1,379 @@
+{
+ "about": "taurus-ethical@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "taurus-ethical@0.1.0",
+ "companies": {
+  "EX-TA1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 15% of total assets, interest income 1.0% of revenue: inside both screens",
+   "main_activity": "other"
+  },
+  "EX-TA2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 280,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 28% of total assets: B1 fails the 25% line, where aaoifi-ss21 (30% of a market value of 1000) passes: a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-TA3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 60
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 60 on revenue 1000 is 6.0% or 5.5% with other income 100: B3 fails the 4% line on both readings",
+   "main_activity": "other"
+  },
+  "EX-TA4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 42
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 100
+   },
+   "about": "invented (every figure invented): interest income 42 on revenue 1000 is 4.2% but 3.8% on revenue plus other income 1100: TAUR-Q4 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-TA5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "operating_lease": 150,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 15% of total assets without the operating lease and 30% with it: TAUR-Q2 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-TA6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 35,
+    "rev_late_charges": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 3.5% of revenue, 4.5% with late charges counted: TAUR-Q3 splits, BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-TA7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "rev_interest": 40
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt exactly 25% and interest income exactly 4% of revenue: the framework says should not exceed, so both lines pass at the limit",
+   "main_activity": "other"
+  },
+  "EX-TA8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a company with no interest-bearing debt or interest income shown",
+   "main_activity": "other"
+  },
+  "EX-TA9": {
+   "about": "invented (every figure invented): no figure in the run at all: every Taurus Ethical test is N/A"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ta1-alone",
+   "company": "EX-TA1",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "taurus-ethical": "BORDERLINE"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta2-alone",
+   "company": "EX-TA2",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "taurus-ethical": "FAIL"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta3-alone",
+   "company": "EX-TA3",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "taurus-ethical": "FAIL"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ta4-alone",
+   "company": "EX-TA4",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "taurus-ethical": "BORDERLINE"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta5-alone",
+   "company": "EX-TA5",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "taurus-ethical": "BORDERLINE"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta6-alone",
+   "company": "EX-TA6",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "taurus-ethical": "BORDERLINE"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta7-alone",
+   "company": "EX-TA7",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "taurus-ethical": "BORDERLINE"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta8-alone",
+   "company": "EX-TA8",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "taurus-ethical": "BORDERLINE"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ta9-alone",
+   "company": "EX-TA9",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "taurus-ethical": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-ta2-all-aaoifi-taur",
+   "company": "EX-TA2",
+   "sets": [
+    "aaoifi-ss21",
+    "taurus-ethical"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·taurus-ethical",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "taurus-ethical": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "taurus-ethical": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

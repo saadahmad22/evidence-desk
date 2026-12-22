@@ -207,7 +207,8 @@ def check(pkg):
                 p = f'{thr * 100:.3f}'.rstrip('0').rstrip('.') + '%'      # three places: a printed 33.333% is not 33.33%
                 # the threshold at its own printed precision, as a whole number token ("33%" is not inside "33.333%"), in a quote
                 # that is not marked superseded_by (a number only a superseded text prints is no longer the standard)
-                tok = re.compile(r'(?<![\d.])' + re.escape(p) + r'(?!\d)')
+                # right-to-left text prints the sign first ("%33"): that form reads the same
+                tok = re.compile(r'(?<![\d.])' + re.escape(p) + r'(?!\d)|%' + re.escape(p[:-1]) + r'(?![\d.])')
                 inq = any(tok.search(quote_now(cits.get(c) or {})) for c in cs
                           if not (cits.get(c) or {}).get('superseded_by'))
                 ruled = (v.get('threshold_decided_by') or {}).get('ruling')

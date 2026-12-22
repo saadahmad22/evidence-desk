@@ -46,7 +46,7 @@ dic-screen has no receivables and cash test
   - interest income counts: a lawful business that deposits surplus money at interest stays permissible while the impermissible part does not exceed 5% of revenue (DIC 179, paraphrased in R-det)
   - offensive-weapons revenue, weapon-dedicated parts included, is prohibited income here (determination §5)
 - B4 sources: DIC-C4, DIC-C5; rulings: illiquid-assets; threshold decided at T2 (determination §7 (AAOIFI SS-21 3/19, with T4 choosing between the two authorities DIC cites))
-  - book values stand in for market values (a proxy, INFERRED); no 51% floor, no flag band
+  - book values stand in for market values (a proxy, INFERRED); no majority floor, no flag band
 
 ```
 READINGS:  B1: every window must pass (spot, avg_36m_month_end)

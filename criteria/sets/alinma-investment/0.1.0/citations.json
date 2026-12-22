@@ -1,0 +1,122 @@
+{
+ "_note": "Every quote behind alinma-investment@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/alinma-investment/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "ALNM-C1",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "أال يتجاوز إجمالي حجم النشاط أو العنصر المحرم –استثمارا كان أو تملكا لمحرم أو إيداعا بالفائدة الربوية‪-‬نسبة قدرها (‪)%33.3‬‬ ‫ً‬ ‫من إجمالي موجودات الشركة أو من متوسط قيمتها السوقية آلخر اثني عشر شهرا أيهما أكبر‪ ،‬ويتم التعرف على ذلك في‬ ‫جانب الموجودات من قائمة المركز المالي للشركة‪ ،‬تحت اسم استثمارات أو أصول أو نقد",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B2: the total of the prohibited activity or element, an investment, the ownership of a prohibited thing or an interest-bearing deposit, at most 33.3% of total assets or the average market value of the last 12 months, whichever is greater; read on the assets side under investments, assets or cash (first control)"
+  },
+  {
+   "id": "ALNM-C2",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "أال يتجاوز مقدار اإليراد الناتج من التعامل المحرم (‪ )%5‬من إجمالي إيراد الشركة‪ ،‬سواءٌ أكان هذا اإليراد ناتجا عن استثمار بفائدة‬ ‫ربوية أو ممارسة لنشاط محرم أو تملك لمحرم أو غير ذلك‪ .‬وإذا لم يتم اإلفصاح عن بعض اإليرادات فيجتهد في معرفتها‪ ،‬ويراعى‬ ‫‪‬‬ ‫في ذلك جانب االحتياط‪ ،‬ويتم التعرف على ذلك في جانب اإليرادات من قائمة الدخل للشركة",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B3: revenue from the prohibited dealing at most 5% of the company's total revenue, whether from interest-bearing investment, a prohibited activity, owning a prohibited thing or otherwise; undisclosed revenue is estimated with caution; read in the income statement (second control)"
+  },
+  {
+   "id": "ALNM-C3",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "أال يتجاوز إجمالي المبلغ المقترض بالربا ‪-‬سواء أكان قرضا طويل األجل أم قرضا قصير األجل‪-‬نسبة (‪ )%33.3‬من إجمالي موجودات‬ ‫ً‬ ‫الشركة أو من متوسط قيمتها السوقية آلخر اثني عشر شهرا أيهما أكبر‪ ،‬ويتم التعرف على هذا الضابط في جانب المطلوبات‬ ‫في قائمة المركز المالي",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B1: the total amount borrowed at riba, long- or short-term, at most 33.3% of total assets or the average market value of the last 12 months, whichever is greater; read on the liabilities side (third control)"
+  },
+  {
+   "id": "ALNM-C4",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "يلتزم مدير الصندوق باألحكام والضوابط الصادرة من لجنة الرقابة الشرعية في جميع تعامالت الصندوق‪ ،‬وأبرزها ما يأتي‪:‬‬ ‫‪-‬‬ ‫ال يجوز لمدير الصندوق االستثمار والتعامل في أسهم الشركات المساهمة ذات األغراض واألنشطة المحرمة‪.‬‬ ‫‪-‬‬ ‫بالنسبة للشركات المساهمة ذات األغراض واألنشطة المباحة التي قد تتعامل باإليداع أو االقتراض بالفائدة الربوية‪ ،‬فإن االستثمار فيها‬ ‫يخضع للضوابط اآلتية‪:‬‬ ‫‪‬‬ ‫‪‬‬ ‫ً‬ ‫ً‬ ‫ً‬ ‫أال يتجاوز إجمالي حجم النشاط أو العنصر المحرم –استثمارا كان أو تملكا لمحرم أو إيداعا بالفائدة الربوية‪-‬نسبة قدرها (‪)%33.3",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the manager is bound by the committee's rulings, 'the most prominent of them' (ALNM-Q9); no investing in companies of prohibited purposes and activities (B7); the ratios apply to companies of permissible activity that sometimes deal at riba"
+  },
+  {
+   "id": "ALNM-C5",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "ما ورد ذكره من الضوابط مبني على االجتهاد وخاضع إلعادة النظر حسب االقتضاء‪ ،‬وحينئذٍ فإنه في حال تغير اجتهاد لجنة الرقابة الشرعية‬ ‫‪-‬‬ ‫في ضوابط االستثمار في األسهم‪ ،‬فإن مدير الصندوق يلتزم بتلك الضوابط فيما يجد من استثمارات الصندوق‪.‬‬ ‫َّ‬ ‫فيما يتعلق بصفقات المرابحة فإن الصندوق يلتزم بتطبيق األحكام والضوابط الشرعية وتنفيذ الصفقات وفق اإلجراءات المعتمدة من‬ ‫لجنة الرقابة الشرعية للصندوق‪.‬‬ ‫‪-‬‬ ‫َّ‬ ‫فيما يتعلق بالصناديق االستثمارية فإن الصندو ق لن يستثمر في أي منها إال بعد الحصول على موافقة لجنة الرقابة الشرعية على‬ ‫الدخول فيه‪.‬‬ ‫‪‬‬ ‫الرقابة الدورية على الصندوق‪:‬‬ ‫ُ‬ ‫تتم دراسة الشركات السعودية المساهمة المدرجة في األسواق السعودية المختلفة بشكل دوري للتأكد من توافقها مع الضوابط الشرعية‬ ‫ً‬ ‫المعتمدة لدى لجنة الرقابة الشرعية‪ .‬وفي حال خروج أي من الشركات التي يملك الصندوق أسهما فيها عن هذه الضوابط الشرعية‬ ‫ً‬ ‫فسيتوقف مدير الصندوق فورا عن شراء أي أسهم جديدة فيها‪ ،‬ويبيع ما يملكه من أسهمها في أقرب وقتٍ بما يضمن مصالح الصندوق‪.‬‬ ‫‪‬‬ ‫اإلجراءات المتبعة في حال عدم التوافق مع المعايير الشرعية‪:‬‬ ‫في حال وجود إيرادات محرمة في الشركات التي جرى االستثمار فيها؛ فإن مدير الصندوق يلتزم بالتخلص من اإليراد المحرم حسب ما تقرره‬ ‫لجنة الرقابة الشرعية للصندوق في مقدار ما يجب التخلص منه والجهة التي يصرف فيها‪.‬‬ ‫‪ .26‬الموزع",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the closing clauses: the controls are ijtihad and may change, a changed control binds new investments only; murabaha under the committee's procedures; other funds only with its approval; the periodic study of listed companies, new buys stop at once and the holding is sold as soon as possible; prohibited revenue disposed of as the committee decides (section 25(d), up to the distributor's heading, no. 26)"
+  },
+  {
+   "id": "ALNM-C6",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "يحق للصندوق الحصول على تمويل وبالحد األقصى المسموح به مع االلتزام بالئحة صناديق االستثمار والتعاميم والضوابط والمتطلبات‬ ‫النظامية ذات العالقة‪.‬‬ ‫‪‬‬ ‫‪‬‬ ‫يلتزم الصندوق بالقيود المفروضة بالئحة صناديق االستثمار والتعاميم والضوابط والمتطلبات النظامية ذات العالقة‪.‬‬ ‫يقوم مدير الصندوق بتحديث مجال استثمار الصندوق بشكل ربع سنوي‪ ،‬بهدف إعادة تقييم الشركات المدرجة من حيث التوافق مع الضوابط‬ ‫الشرعية‪.‬‬ ‫‪‬‬ ‫يحق للصندوق االستثمار في أية ورقة مالية مصدرة من قبل مدير الصندوق أو من قبل أي من تابعيه مع ما يتوافق مع استراتيجيات االستثمار‬ ‫في الصندوق‪.‬‬ ‫صفحة ‪ 9‬من ‪30",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: the fund may take financing up to the regulations' maximum; the manager updates the fund's universe quarterly to reassess the listed companies for Shariah compliance (section 3(a)); page 9 of 30"
+  },
+  {
+   "id": "ALNM-C7",
+   "tier": "publisher",
+   "url": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "quote": "قد يتم استخدام عقود المشتقات المتوافقة مع الضوابط الشرعية لتحقيق أهداف الصندوق وألغراض التحوط من مخاطر تقلب األسعار‪ ،‬أيهما‬ ‫ينطبق‪ ،‬بما ال يخالف أهداف الصندوق االستثمارية‪.‬‬ ‫ص‪.‬‬ ‫أي إعفاءات توافق عليها هيئة السوق المالية بشأن أي قيود أو حدود على االستثمار‪:‬‬ ‫ال يوجد‪.‬‬ ‫‪.4",
+   "reference": "https://alinmacapital.com/-/media/Project/Alinma/PDF/Endowment-Investment-Funds/fundamental-changes/non---fundamental-changes-to-Alinma/0511-1-01-002.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "7ebc76b0a698a8a7330ccae4ee924f8c0c0dca0b683c4716475f8e9917dc3441",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B9: derivatives only if compliant with the Shariah controls, to meet the fund's objectives or to hedge price risk (section 3(f))"
+  },
+  {
+   "id": "ALNM-C8",
+   "tier": "publisher",
+   "url": "https://cma.gov.sa/Market/imf/Documents/0511-1-23-100.pdf",
+   "quote": "أال يتجاوز إجمالي المبلغ المقترض بالربا ‪-‬سواء أكان قرضا طويل األجل أم قرضا قصير األجل‪-‬نسبة (‪ )%33.3‬من إجمالي‬ ‫ً‬ ‫موجودات الشركة أو من متوسط قيمتها السوقية آلخر اثني عشر شهرا أيهما أكبر‪ ،‬ويتم التعرف على هذا الضابط‬ ‫في جانب المطلوبات في قائمة المركز المالي",
+   "reference": "https://cma.gov.sa/Market/imf/Documents/0511-1-23-100.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "92bfc7897608103ae097a3f19a7d5735bf12a8a09c0bf3679f95e1b7d8501300",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the same B1 control in a second equity fund's terms (updated 2026-03-02)"
+  },
+  {
+   "id": "ALNM-C9",
+   "tier": "publisher",
+   "url": "https://cma.gov.sa/Market/imf/Documents/0511-1-23-100.pdf",
+   "quote": "أال يتجاوز مقدار اإليراد الناتج من التعامل المحرم (‪ )%5‬من إجمالي إيراد الشركة‪،‬‬ ‫استثمار بفائدة ربوية أو ممارسة لنشاط محرم أو تملك لمحرم أو غير ذلك‪ .‬وإذا لم يتم اإلفصاح عن بعض اإليرادات‬ ‫فيجتهد في معرفتها‪ ،‬ويراعى في ذلك جانب االحتياط",
+   "reference": "https://cma.gov.sa/Market/imf/Documents/0511-1-23-100.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "92bfc7897608103ae097a3f19a7d5735bf12a8a09c0bf3679f95e1b7d8501300",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the same B3 control in the second fund's terms"
+  }
+ ]
+}

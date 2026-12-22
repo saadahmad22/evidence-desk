@@ -508,6 +508,27 @@
    ],
    "main_activity": "other",
    "about": "invented EX-ETH5n: EX-ETH5 with the subsidiary written \"Limited\", a near match the list does not carry exactly: held, never failed"
+  },
+  "EX-NLOSS": {
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "rev_interest": 60,
+    "rev_weapons": -30
+   },
+   "about": "invented EX-NLOSS (iifa-oic-like): interest 60 and a loss line -30 on revenue 1000; VERIFY-b32 engine MUST-FIX; every figure invented",
+   "main_activity": "other"
+  },
+  "EX-NEG": {
+   "revenue": {
+    "total": -100
+   },
+   "lines": {
+    "rev_interest": 5
+   },
+   "about": "invented EX-NEG: negative total revenue, interest 5; VERIFY-b32 engine MUST-FIX; every figure invented",
+   "main_activity": "other"
   }
  },
  "cases": [
@@ -1665,6 +1686,40 @@
     "fixture-b11"
    ],
    "today": "2026-11-15"
+  },
+  {
+   "id": "ex-net-dic",
+   "company": "EX-NLOSS",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ],
+   "note": "a loss line never offsets a prohibited one: 60/1000 = 6% against 5%, not 3% net"
+  },
+  {
+   "id": "ex-neg-dic",
+   "company": "EX-NEG",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "N/A·NOTFOUND",
+   "differs": [],
+   "leads": null,
+   "blocks": [
+    "B3"
+   ],
+   "note": "a base at or below zero is not a base"
   }
  ]
 }

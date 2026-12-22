@@ -1,0 +1,463 @@
+{
+ "about": "hfc-palestine@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "hfc-palestine@0.1.0",
+ "companies": {
+  "EX-HF1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): no loans, no interest-bearing deposits and no interest income: B1-B3 pass at their zero; B4, B7 and B8 are unscreened",
+   "main_activity": "other"
+  },
+  "EX-HF2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 10,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): loans 10 on total assets 1000 (1%): the Council rejects the 30% tolerance (103/1), so B1 fails on any amount",
+   "main_activity": "other"
+  },
+  "EX-HF3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 5,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): an interest-bearing deposit of 5: B2 fails at zero (143/1)",
+   "main_activity": "other"
+  },
+  "EX-HF4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 1
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 1 on revenue 1000 (0.1%): B3 fails at zero, where the 5% sets pass it (103/1)",
+   "main_activity": "other"
+  },
+  "EX-HF5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "sukuk_issued": 50,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): sukuk issued of 50 whose structure the filing does not name: HFCP-Q1 counts it in one reading and not the other, so B1 is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-HF6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "cash_non_earning": 100,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): cash of 100 the filing calls non-interest-bearing: HFCP-Q2 reads it in and out, so B2 is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-HF7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "rev_alcohol": 20,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol revenue of 20: HFCP-Q3 counts it in one reading and not the other, so B3 is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-HF8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "lessor_net_investment_fixed_rent": 30,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a lessor receivable of 30: HFCP-Q2 reads it in and out, so B2 is BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-HF9": {
+   "about": "invented (every figure invented): no figure in the run at all: every hfc-palestine test is N/A"
+  },
+  "EX-HF10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 290,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): loans 290 on total assets and market value 1000 (29%): within aaoifi-ss21 (30% of market value) and over this set at zero: a SPLIT",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-hf1-alone",
+   "company": "EX-HF1",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "hfc-palestine": "PASS"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf2-alone",
+   "company": "EX-HF2",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf3-alone",
+   "company": "EX-HF3",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf4-alone",
+   "company": "EX-HF4",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-hf5-alone",
+   "company": "EX-HF5",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "hfc-palestine": "BORDERLINE"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf6-alone",
+   "company": "EX-HF6",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "hfc-palestine": "BORDERLINE"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf7-alone",
+   "company": "EX-HF7",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-hf8-alone",
+   "company": "EX-HF8",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "hfc-palestine": "BORDERLINE"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf9-alone",
+   "company": "EX-HF9",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "hfc-palestine": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-hf10-alone",
+   "company": "EX-HF10",
+   "sets": [
+    "hfc-palestine"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "hfc-palestine": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf10-all-ss21-hfcp",
+   "company": "EX-HF10",
+   "sets": [
+    "aaoifi-ss21",
+    "hfc-palestine"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·hfc-palestine",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "hfc-palestine": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-hf2-all-ss21-hfcp",
+   "company": "EX-HF2",
+   "sets": [
+    "aaoifi-ss21",
+    "hfc-palestine"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·hfc-palestine",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "hfc-palestine": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "hfc-palestine": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

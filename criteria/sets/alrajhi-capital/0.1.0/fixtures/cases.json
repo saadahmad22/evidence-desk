@@ -1,0 +1,512 @@
+{
+ "about": "alrajhi-capital@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "alrajhi-capital@0.1.0",
+ "companies": {
+  "EX-AC1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 15% of total assets, interest income 0.4% of revenue: B3 passes; B1 passes on both denominator readings"
+  },
+  "EX-AC2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 35% of total assets and of market capitalization: B1 fails on both denominator readings"
+  },
+  "EX-AC9": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 2000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 35% of total assets but 17.5% of a market capitalization twice as large: the two denominator readings split, BORDERLINE"
+  },
+  "EX-AC10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 320,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 32% of total assets and of market capitalization: alrajhi-capital passes its 33% line where aaoifi-ss21 fails its 30% line, a SPLIT"
+  },
+  "EX-AC3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0%: B3 fails its 5% line"
+  },
+  "EX-AC4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income exactly 5.0% of revenue: B3 passes its at-most-5% line, where a set that fails at 5% would not"
+  },
+  "EX-AC5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 51
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 5.1% of revenue: B3 fails"
+  },
+  "EX-AC6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): borrowing 25% without the operating lease and 35% with it: ALRC-Q4 splits"
+  },
+  "EX-AC7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a company with no interest-bearing borrowing and no interest income"
+  },
+  "EX-AC8": {
+   "about": "invented (every figure invented): no figure in the run at all: every Al Rajhi test is N/A"
+  },
+  "EX-AC11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 200,
+    "avg_36m_month_end": 200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): total assets 1000, market capitalization 200, borrowing 300 (EV about 500 is below total assets): 30% of both computed denominators but 60% of EV, so B1 must not read PASS (ALRC-Q2)"
+  },
+  "EX-AC12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 30,
+    "income_other_unexplained": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the unexplained line and 6.0% with it (ALRC-Q5), BORDERLINE"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ac1-alone",
+   "company": "EX-AC1",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac2-alone",
+   "company": "EX-AC2",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alrajhi-capital": "FAIL"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac3-alone",
+   "company": "EX-AC3",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alrajhi-capital": "FAIL"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ac4-alone",
+   "company": "EX-AC4",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac5-alone",
+   "company": "EX-AC5",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alrajhi-capital": "FAIL"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ac6-alone",
+   "company": "EX-AC6",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac7-alone",
+   "company": "EX-AC7",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac8-alone",
+   "company": "EX-AC8",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "alrajhi-capital": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-ac9-alone",
+   "company": "EX-AC9",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac10-alone",
+   "company": "EX-AC10",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac10-all-aaoifi-alrc",
+   "company": "EX-AC10",
+   "sets": [
+    "aaoifi-ss21",
+    "alrajhi-capital"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·aaoifi-ss21,alrajhi-capital",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac3-all-aaoifi-alrc",
+   "company": "EX-AC3",
+   "sets": [
+    "aaoifi-ss21",
+    "alrajhi-capital"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "alrajhi-capital": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS"
+    },
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ac11-alone",
+   "company": "EX-AC11",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ac12-alone",
+   "company": "EX-AC12",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "alrajhi-capital": "BORDERLINE"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  }
+ ]
+}

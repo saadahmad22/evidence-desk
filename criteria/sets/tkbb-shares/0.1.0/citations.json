@@ -1,0 +1,798 @@
+{
+ "_note": "Every quote behind tkbb-shares@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/tkbb-shares/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "TKBB-C1",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "the total interest-bearing liabilities (e.g., loans or bonds issued) must not exceed 33% of the company’s total assets.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: interest-bearing liabilities must not exceed 33% of total assets (Standard 3.1.1, TKBB English)"
+  },
+  {
+   "id": "TKBB-C2",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "assets and rights held in interest-bearing accounts (e.g., deposits or bonds) due to operational necessity must not exceed 33% of the company’s total assets.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: interest-bearing assets must not exceed 33% of total assets (Standard 3.1.1)"
+  },
+  {
+   "id": "TKBB-C3",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Mandatory deposits in interest-bearing accounts required by legal regulations are excluded from this limit and are evaluated within the framework of necessity.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: deposits the law requires are outside the limit (Standard 3.1.1)"
+  },
+  {
+   "id": "TKBB-C4",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay%20Senedi%20I%CC%87hrac%C4%B1%20ve%20Al%C4%B1m-Sat%C4%B1m%C4%B1%20Standard%C4%B1.pdf",
+   "quote": "şirketin toplam varlıklarının %33’ünü ... aşmamalıdır",
+   "reference": "https://tkbb.org.tr/upload/Pay%20Senedi%20I%CC%87hrac%C4%B1%20ve%20Al%C4%B1m-Sat%C4%B1m%C4%B1%20Standard%C4%B1.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "067853aa4a9169a03e55f8ab32f8ced6994757388839108fd421ecf9b568c0a6",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the Turkish text of Standard 3.1.1"
+  },
+  {
+   "id": "TKBB-C5",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Income derived from interest-based transactions due to legal requirements or operational necessity, along with other impermissible income, must not exceed 5% of the company’s total income.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: impermissible income must not exceed 5% of total income (Standard 3.1.2)"
+  },
+  {
+   "id": "TKBB-C6",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "provided that the income from such tobacco-related activities, combined with other impermissible income, does not exceed 5% of the company’s total income.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: tobacco retail within the 5% (Standard 3.2)"
+  },
+  {
+   "id": "TKBB-C7",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "provided the income from these activities, combined with other impermissible income, does not exceed 5% of the company’s total income.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: services to, and rent from, non-compliant businesses within the 5% (Standard 3.3)"
+  },
+  {
+   "id": "TKBB-C8",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "The latest semi-annual and annual financial statements are used to determine whether a company complies with the principles and ratios outlined above.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: the latest semi-annual and annual statements (Standard 3.4); TKBB-Q1"
+  },
+  {
+   "id": "TKBB-C9",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "provided that the amount of excess does not exceed 10% of the given ratio, in such cases, compliance is evaluated at the next review.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: an excess of up to 10% of the ratio is evaluated at the next review (Standard 3.5)"
+  },
+  {
+   "id": "TKBB-C10",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "If any of the three criteria are exceeded in any proportion in the subsequent period, the shares will lose their compliance with participation finance principles.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: at the next review an excess of any size fails (Standard 3.5)"
+  },
+  {
+   "id": "TKBB-C11",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Shareholders of companies that earn impermissible income must purify their income at the end of the financial period by eliminating the impermissible portion of their earnings.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: holders purify at the end of the financial period (Standard 3.6)"
+  },
+  {
+   "id": "TKBB-C12",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "the proportion of cash and/or receivables relative to other assets is not taken into consideration.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4 and B10: no cash or receivables floor (Standard 4.1)"
+  },
+  {
+   "id": "TKBB-C13",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Production and trade of alcoholic beverages, Production and trade of narcotics not intended for medical purposes, Gambling and gambling-equivalent activities, Production and trade of pork and pork products, Interest-based financial transactions, Publications contrary to morality and Islamic values, Entertainment, hospitality, and similar activities that conflict with Islamic values, Activities causing significant harm to the environment and living beings, Biological or genetic activities aimed at altering human nature, Production, wholesale trade, and distribution of tobacco products harmful to health.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the primary examples of prohibited activities (Standard 1.2)"
+  },
+  {
+   "id": "TKBB-C14",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "The prohibited activities listed in Article 1.2 must not be included among the areas of activity stated in the company’s articles of association. Furthermore, even if not explicitly mentioned in the articles of association, the company must not engage in such activities in practice.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: neither in the articles nor in practice (Standard 1.3); TKBB-Q12"
+  },
+  {
+   "id": "TKBB-C15",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "The articles of association and actual activities of the legal entity shareholders and subsidiaries of a company are treated as equivalent to the articles of association and activities of the company itself.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: legal-entity shareholders and subsidiaries count (Standard 1.4); TKBB-Q10"
+  },
+  {
+   "id": "TKBB-C16",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "publicly declare through their authorized bodies or officials that they openly support actions violating fundamental Islamic values, human rights, in particular the right to life, and human dignity, will not be deemed compliant with participation finance principles.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B8: public political support (Standard 1.5); TKBB-Q6"
+  },
+  {
+   "id": "TKBB-C17",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "will lose this status as of the registration date if they engage in activities prohibited under Articles 1.2 and 1.5",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6/B7: an activity breach fails at once (Standard 1.6)"
+  },
+  {
+   "id": "TKBB-C18",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Issuing preferred shares that grant the holder priority in profit distribution or during liquidation is not permissible.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: a profit or liquidation privilege fails the issuer (Standard 1.8); TKBB-Q7"
+  },
+  {
+   "id": "TKBB-C19",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "purchasing shares using interest-based loans is not permissible. Transactions involving margin sales, where an interest-based loan is taken from a brokerage and the shares are pledged as collateral, are subject to the same ruling.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: no purchase on interest-based loans or on margin (Standard 2.3)"
+  },
+  {
+   "id": "TKBB-C20",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Selling shares that one does not own (short selling) is not permissible.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: no short selling (Standard 2.4)"
+  },
+  {
+   "id": "TKBB-C21",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Derivatives such as futures, options, and swaps involving shares are not permissible.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: no futures, options or swaps on shares (Standard 2.7)"
+  },
+  {
+   "id": "TKBB-C22",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "It is not permissible to loan shares.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: no share lending (Standard 2.8)"
+  },
+  {
+   "id": "TKBB-C23",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "It is permissible to subject shares to a pledge contract.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: pledging allowed (Standard 2.9)"
+  },
+  {
+   "id": "TKBB-C24",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Shares cannot be the subject of a lease contract.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: no leasing of shares (Standard 2.10)"
+  },
+  {
+   "id": "TKBB-C25",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "It is permissible to lend (ariyah) shares for the purpose of being pledged.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: a free loan of shares to be pledged allowed (Standard 2.11)"
+  },
+  {
+   "id": "TKBB-C26",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "quote": "Shares can be traded either on a spot (cash) basis or on a deferred basis.",
+   "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c01c5a4ef6ff3c183f030a2e4fef201a3f7cd2880bd0824219d396ea8f079bf2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: deferred purchase allowed (Standard 2.2)"
+  },
+  {
+   "id": "TKBB-C27",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "kira sertifikası, sukuk gibi faizsiz sayılan borçlanma araçları hariç ihraç edilen tüm borçlanma araçları, içinde faiz barındıran tüm ilişkili veya ilişkili olmayan taraflara borçlar Standart hükümleri çerçevesinde katılım finansı ilkelerine uygun olmayan borçlar olarak değerlendirilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the debts that count (Guide 6.1)"
+  },
+  {
+   "id": "TKBB-C28",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Ticari borçların genelde şirket faaliyetleri gereği ilişkili taraflarla yapılan borçlanmalar olduğu ve içinde faiz unsuru barındırmadığı değerlendirilmektedir. Ancak yazılı sözleşme hükümleri gereği içinde faiz unsuru barındıran borçlanmalar katılım finansı ilkelerine uygun olmayan borçlar olarak değerlendirilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: trade payables are out unless a written contract makes them interest-bearing (Guide 6.1)"
+  },
+  {
+   "id": "TKBB-C29",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Katılım finansı ilkelerine uygun olarak değerlendirilen başlıca borçlar kiralama işlemlerinden borçlar, finansal kiralama işlemlerinden borçlar, katılım bankalarından alınmış krediler ve kira sertifikası, sukuk vb. faizsiz finansal araçlarda yapılmış ihraçlar gibi içinde faiz unsuru ... barındırmayan borçlardır.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: leases, finance leases, participation-bank credit and sukuk are out (Guide 6.2)"
+  },
+  {
+   "id": "TKBB-C30",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Faaliyetleri gereği yapılan sözleşmelerin sona erdiğinde TÜFE oranında nemalandırılarak geri ödenen güvence bedelleri bu kapsamda katılım finansı ilkelerine uygun sayılır.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: CPI-indexed security deposits are out (Guide 6.2)"
+  },
+  {
+   "id": "TKBB-C31",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Şirket mali tablolarını konsolide olarak ilan ediyorsa Standart kapsamında değerlendirilen faaliyetlerdeki tutarlar da konsolide olarak değerlendirilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1-B3: consolidated where consolidated (Guide 7)"
+  },
+  {
+   "id": "TKBB-C32",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "faiz geliri elde edilen Kur Korumalı Mevduat dahil vadeli mevduat, bono, tahvil, eurobond ve faiz barındıran diğer her türlü finansal araçlardaki tutarlar, türev araç pozisyonları ve tüm kripto varlıklar, katılım esaslı olmayan ortaklık payları ve fonlar, katılım finansı ilkelerine uygun olmayan varlıklar olarak değerlendirilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: the assets that count (Guide 5.1); TKBB-Q9"
+  },
+  {
+   "id": "TKBB-C33",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Katılım finansı ilkelerine uygun olarak değerlendirilen başlıca varlıklar; çekler, kasa, vadesiz mevduat hesapları, katılım esaslı yatırım araçlarındaki (kira sertifikası, sukuk, Kur Korumalı olanlar dahil katılım bankalarında tutulan hesaplar) tutarlar ve kredi kartları ve borsada işlem görsün veya görmesin katılım finansı ilkelerine uygun faaliyet gösteren ortaklık payları ve katılım esaslı fonlardır.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: the assets that stay out (Guide 5.2)"
+  },
+  {
+   "id": "TKBB-C34",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "bu oranın dışında ve zaruret hükümleri çerçevesinde değerlendirilir",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: deposits the law requires are assessed outside the ratio (Guide 5.2)"
+  },
+  {
+   "id": "TKBB-C35",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "ve bu gelirlerin, diğer uygun olmayan gelirlerle beraber şirketin toplam gelirine oranının %5’i aşması halinde ilgili şirket katılım finansı ilkelerine uygun olarak değerlendirilmez",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the income classes that fail a company above 5% (Guide 3.2)"
+  },
+  {
+   "id": "TKBB-C36",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Otel, restoran, kafe, lokanta ve market benzeri işletmeler kapsamında sağlığa zararlı tütün ürünlerinin perakende satışı",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: retail tobacco (Guide 3.2.2)"
+  },
+  {
+   "id": "TKBB-C37",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Ana faaliyet alanı katılım finansı ilke ve standartlarına uygun olmayan işletmelere, bu ana faaliyetlerini doğrudan ya da dolaylı olarak gerçekleştirmelerine yönelik hizmetlerden elde edilen gelirler uygun olmayan gelir kabul edilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: services to non-compliant businesses (Guide 3.2.3)"
+  },
+  {
+   "id": "TKBB-C38",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Bir şirketin bir kiracısının mahzurlu gelir miktarı oransal olarak belirlenebiliyorsa bu kiracıdan alınan kira gelirinin aynı oranı; belirlenemiyorsa %25’i o şirket için mahzurlu gelir kabul edilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: rent from a non-compliant tenant: its share, else 25% (Guide 3.2.4); TKBB-Q11"
+  },
+  {
+   "id": "TKBB-C39",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Bir kiracının (içki satıcısı vb.) gelirinin büyük oranda mahzurlu olduğu biliniyorsa bu kiracıdan alınan kira gelirinin tamamı o şirket için mahzurlu gelir kabul edilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: all the rent from a tenant largely impermissible (Guide 3.2.4); TKBB-Q11"
+  },
+  {
+   "id": "TKBB-C40",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Alkollü içki/gıda üretimi veya satışı yapan şirketlerden reklam, marka, sponsorluk ve aracılık",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: advertising and brokerage income from impermissible clients (Guide 3.2.5)"
+  },
+  {
+   "id": "TKBB-C41",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "iştirakten elde edilen ve şirketin gelir tablosundaki “Özkaynak yöntemiyle değerlenen yatırımların kârlarından paylar” ... kaleminde yer alan tutar, iştirakin uygun olmayan gelirler oranı ile çarpılarak, şirketin uygun olmayan gelirlerine eklenir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the equity-method share times the investee's ratio (Guide 3.3)"
+  },
+  {
+   "id": "TKBB-C42",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "faiz içerme şüphesinden dolayı meşru gelirler kapsamında değerlendirilmez",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: unexplained non-sales income is not counted as permissible (Guide 4.1)"
+  },
+  {
+   "id": "TKBB-C43",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "faiz barındıran mevduattan ve bono, tahvil, eurobond gibi faizli gelir barındıran tüm menkul kıymetlerden, para ve para hükmündeki varlıklar arasında yapılan vadeli işlemlerden elde edilen gelirler Standart hükümleri çerçevesinde katılım finansı ilkelerine uygun olmayan gelirler olarak değerlendirilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: interest and forward-exchange income counts (Guide 4.1)"
+  },
+  {
+   "id": "TKBB-C44",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Şirketin toplam geliri ilgili hesap dönemine ait mali tablosundaki “Hasılat”, “Esas Faaliyetlerden Diğer Gelirler”, “Finansman Gelirleri”, “Yatırım Faaliyetlerinden Gelirler” ve mevcutsa “Finans Sektörü Faaliyetleri Hasılatı” ve “Özkaynak Yöntemiyle Değerlenen Yatırımların Karlarından (Zararlarından) Paylar” kalemlerinde yer alan tutarların toplamı olarak hesaplamalarda dikkate alınır.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: total income, the denominator (Guide 4.3); TKBB-Q2"
+  },
+  {
+   "id": "TKBB-C45",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Özkaynak Yöntemiyle Değerlenen Yatırımların Karlarından (Zararlarından) Paylar” kaleminde sadece kar bulunuyorsa toplam dahil edilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the equity-method share only if positive (Guide 4.3); TKBB-Q2"
+  },
+  {
+   "id": "TKBB-C46",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Standartta yer alan herhangi bir oranın %10 üzerinde aşılması durumunda ise bir sonraki gözden geçirmeye kadar beklenmeksizin dönem sonunda ilgili şirketin katılım finansı ilke ve standartlarına uygun olmadığı kabul edilir.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: an excess above 10% fails at the period end (Guide 8)"
+  },
+  {
+   "id": "TKBB-C47",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "bağımsız denetimden geçmiş 6 aylık veya 12 aylık finansal tablolar üzerinden yapılır",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: audited six-month or twelve-month statements (Guide 8); TKBB-Q1"
+  },
+  {
+   "id": "TKBB-C48",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Esas sözleşmelerinde Standart 1.2. ve 1.5. maddelerinde yer alan yasakları yapabilecekleri yönünde değişikliğe gittiği ya da fiilen bu yasaklara aykırı faaliyetlerde bulunduğu tespit edilen şirketler, dönem sonu beklenmeksizin bu durum gerçekleştiği andan itibaren katılım finansı ilke ve standartlarına uygunluklarını kaybederler.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6/B7: an activity breach fails at once (Guide 8)"
+  },
+  {
+   "id": "TKBB-C49",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Katılım esaslılar hariç finans sektöründe faaliyet gösteren aracı kurum, emeklililik şirketleri, finansal kiralama ve faktoring şirketleri, finansman şirketleri, mevduat ve yatırım bankaları, portföy yönetim şirketleri, sigorta şirketleri ve varlık yönetim şirketleri ise katılım finansı ilkelerine uygun kabul edilmezler.",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: conventional finance, insurance, leasing, factoring, brokerage and asset management fail (Guide 8)"
+  },
+  {
+   "id": "TKBB-C50",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "ilgili şirket doğrudan katılım finansı ilkelerine aykırı kabul edilir",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the company is deemed directly contrary to participation finance principles (Guide 3.1)"
+  },
+  {
+   "id": "TKBB-C51",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "bu türden faaliyetleri yürüten şirketlere ortak olunabileceğine yönelik ibareler",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: articles wording that the company may become a partner in such companies (Guide 1.A); TKBB-Q12"
+  },
+  {
+   "id": "TKBB-C52",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "gelecekte uygulanma ihtimali de gözetilerek",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: written privileges count even if unused (Guide 2.1); TKBB-Q7"
+  },
+  {
+   "id": "TKBB-C53",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "quote": "Bar, club, disko, diskotek, gazino, gece kulübü işletme gibi İslami değerlerle bağdaşmayan eğlence faaliyetleri",
+   "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bcfb7c87ac648098f43cef40eb1ff89047e7dd1b2996999100e61e7ff75ffd0b",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: bars, clubs, discos, casinos, nightclubs (Guide 1.A)"
+  },
+  {
+   "id": "TKBB-C54",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "pay senedinin elde bulundurulduğu süre mali dönem süresine bölünür",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the time the share was held over the length of the financial period (purification guide 3)"
+  },
+  {
+   "id": "TKBB-C55",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "Toplam gelir hesaplandığında zarar oluştuğu durumlarda da standardın 3.2.1. maddesinde yer alan “…şirketin kâr veya zarar etmiş olması arasında bir fark yoktur” prensibi gereği mahzurlu gelirlerin mali dönem sonunda arındırılması gerekir.",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: owed in a loss year as well (purification guide 1)"
+  },
+  {
+   "id": "TKBB-C56",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "Arındırmanın bağımsız denetimden geçmiş 6 aylık mali raporlama dönemleri sonunda yapılması gerekir.",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: at each audited six-month period end (purification guide 2)"
+  },
+  {
+   "id": "TKBB-C57",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "Her mali dönem sonunda arındırma yapıldığından dolayı ayrıca temettü ile ilgili bir arındırma yapmaya gerek yoktur.",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: no separate dividend purification (purification guide 4)"
+  },
+  {
+   "id": "TKBB-C58",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "Mahzurlu gelirlere dahil olan faiz gelirlerinin hesaplanmasında; her mali dönemde oluşan enflasyon oranı, dönem boyunca hesaplarda tutulan ortalama ana para ile çarpılarak, ilgili dönemin faiz gelirinden düşülebilir.",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: interest net of inflation times the average principal (purification guide 5); TKBB-Q8"
+  },
+  {
+   "id": "TKBB-C59",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "Endeksten çıkan şirketlerin pay senetleriyle ilgili arındırma işlemi de yukarıdaki maddelere göre yapılır.",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5/B6: purification for the time held is still owed after a company leaves the index (purification guide 8)"
+  },
+  {
+   "id": "TKBB-C60",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "quote": "Arındırılması gereken kazanç, şirketin mahzurlu gelirlerinden pay senedi başına düşen miktardır.",
+   "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a96915ea48b9a60462f42833ecda84444e829170fa009dc4f0efe67dc6a1c7f0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the base is the impermissible income per share (purification guide, Standard 3.2.1)"
+  },
+  {
+   "id": "TKBB-C61",
+   "tier": "publisher",
+   "url": "https://tkbb.org.tr/merkezi-danisma-komitesi/kararlar/Global_Endeks_Degerlendirmeleri_Hk",
+   "quote": "Katılım finansı ilkelerine uygunluk açısından şirketlerin yurtiçi veya yurtdışında faaliyet göstermesi arasında bir fark yoktur.",
+   "reference": "https://tkbb.org.tr/merkezi-danisma-komitesi/kararlar/Global_Endeks_Degerlendirmeleri_Hk",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bbe2b19af39a2c04dfe68974d2f227a7a13fc9e55775c3bee235dfd485c9e1c9",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "applying it abroad: decision No. 49 (2022-04-21), domestic or foreign makes no difference"
+  }
+ ]
+}

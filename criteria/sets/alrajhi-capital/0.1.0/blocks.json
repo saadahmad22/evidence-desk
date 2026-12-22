@@ -1,0 +1,371 @@
+{
+ "set": "alrajhi-capital@0.1.0",
+ "header": {
+  "standard": "Al Rajhi Capital, Shariah Board, Shariah guidelines for trading and investment in securities (the Arabic page and its English version), with product control no. 6 for B5",
+  "source": "https://alrajhi-capital.sa/shariah-group/about-us-guidelines",
+  "published": "undated (the page names no edition; its list is for Q3 2026); product control no. 6 dated 2022-08",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's page or PDF as served that day; sha256 of each text in citations.json)",
+  "reading": "the Arabic page https://alrajhi-capital.sa/shariah-group/about-us-guidelines, the English page https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines and product control no. 6 https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf, read on 2026-12-21",
+  "label": "a brokerage board's screen (Saudi)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Al Rajhi Capital's Shariah Board, Shariah guidelines for trading and investment in securities (the page, Arabic and English, undated; its list is for Q3 2026)",
+   "rule": "the standard; the Arabic page governs, the English version agrees with it on B1 and B3 as read on 2026-12-21",
+   "where": "https://alrajhi-capital.sa/shariah-group/about-us-guidelines",
+   "hierarchy_cites": [
+    "ALRC-C2",
+    "ALRC-C8",
+    "ALRC-C15",
+    "ALRC-C10"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "Product control no. 6, the mechanism for calculating the prohibited element (2022-08)",
+   "rule": "the purification mechanism; it still restates an earlier B1 (30% of market value unless below book value, 90 days to sell), which the page no longer holds: the page governs",
+   "where": "https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf",
+   "hierarchy_cites": [
+    "ALRC-C14"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is named"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a dated edition of the guidelines, a statement of the enterprise-value lines, or a ruling on which text governs",
+ "values": [
+  {
+   "block": "B1",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "ALRC-Q2",
+    "interim": "held, not applied by the engine: EV is not computed, and a reading of the clause (33% of EV alone; or any interest-bearing borrowing barred where EV is below total assets) can fail a company the two computed denominators pass, so a B1 PASS reads BORDERLINE; operating_lease and lease_unspecified (ALRC-Q4) sit here, held with it",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "ALRC-C1"
+   ],
+   "denominator": "total_assets_or_market_cap",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "the total amount borrowed at interest, long- or short-term, at most 33% of the enterprise value (EV), unless EV is less than total assets (then total assets); interest-based borrowing is forbidden whatever its amount, a note",
+    "the engine has no enterprise-value denominator: the denominator is read two ways, total assets and the higher of total assets and market capitalization, decided only where both agree (ALRC-Q2)"
+   ],
+   "cites": [
+    "ALRC-C1",
+    "ALRC-C2",
+    "ALRC-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Al Rajhi Capital guidelines page, type three, first condition"
+    ],
+    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALRC-Q2",
+     "field": "denominator",
+     "term": "EV, and what \"unless it is less than total assets\" does: EV's lines are not given",
+     "interim": "EV is not computed (the engine has no EV denominator): the denominator is read two ways, total assets, which EV never falls below under the text's own fallback, and the higher of total assets and market capitalization, decided only where both agree; a company with net debt may FAIL here where its EV would pass it, never the reverse",
+     "cites": [
+      "ALRC-C1",
+      "ALRC-C2"
+     ]
+    },
+    {
+     "term_id": "ALRC-Q4",
+     "field": "open_lines",
+     "term": "B1's lines: \"the total amount borrowed on a usurious basis, long-term or short-term\"",
+     "interim": "as SPSH-Q1: loans, bonds, convertibles, hybrid and finance_lease counted; operating_lease and lease_unspecified computed in and out, decided only where both agree; islamic_financing and sukuk_issued out",
+     "cites": [
+      "ALRC-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The conditions list states no deposits or securities ratio; interest-bearing deposits reach the screen through their income, in B3."
+   }
+  },
+  {
+   "block": "B3",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "open_lines": {
+    "term_id": "ALRC-Q5",
+    "interim": "both readings: income_other_unexplained counted and not counted, decided only where both agree",
+    "lines": [
+     "income_other_unexplained"
+    ]
+   },
+   "open_lines_cites": [
+    "ALRC-C4"
+   ],
+   "interest_income": "counted",
+   "denominator": "total_revenue",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "revenue from any prohibited element (interest-bearing investment, a prohibited dealing, ownership of something prohibited, or any other source) at most 5% of the company's total revenue; interest counted",
+    "suspicious or unclear earnings must be investigated; the page states no method (ALRC-Q5)"
+   ],
+   "cites": [
+    "ALRC-C3",
+    "ALRC-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Al Rajhi Capital guidelines page, type three, second condition"
+    ],
+    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALRC-Q5",
+     "field": "open_lines",
+     "term": "\"suspicious or unclear profits\" (B3), which must be identified, with no method",
+     "interim": "an income line the filing does not explain (other income with no breakdown) is computed in and out of B3's numerator, decided only where both agree",
+     "cites": [
+      "ALRC-C4"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The conditions list states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "owed by whoever holds the shares when the final statements (quarterly or annual) are issued, dividend or not, investing or trading; not owed by a holder who sold before; amount = the company's prohibited earnings divided by its shares, times the shares held (no. 6, 6.1-6.2); spent on charitable works; gains are not in the base",
+   "who_owes": "the holder when the final statements are issued",
+   "gains": "not in the base",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the page states no rule for a fund held. URL tried: https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines"
+   },
+   "cites": [
+    "ALRC-C11",
+    "ALRC-C12",
+    "ALRC-C14"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Al Rajhi Capital guidelines page; product control no. 6, 6.1-6.2"
+    ],
+    "url": "https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALRC-Q9",
+     "field": "base",
+     "term": "B5's period: a holder owes at the issue of each final statement, quarterly or annual: whether the annual statement's base is the whole year (counting the first three quarters twice for a holder who held throughout) or only the quarter not yet counted",
+     "interim": "both computed, the larger owed, both printed (the house rule for a B5 term, as SPSH-Q3): (A) each statement's whole-period prohibited revenue; (B) each quarter once, the annual statement bringing the year less the three quarters",
+     "cites": [
+      "ALRC-C14"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "text": "on a breach, dispose of the shares once the capital originally invested is recovered; if it is not, wait until it is (dividends in the waiting period count as capital after the prohibited element); no deadline"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "no buffer or band is stated; the current page sets no deadline (the design's days-limit and product control no. 6's are not on it)"
+   ],
+   "cites": [
+    "ALRC-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Al Rajhi Capital guidelines page, type three, the change-of-situation condition"
+    ],
+    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "alcohol (wine)",
+    "tobacco",
+    "pork",
+    "gambling",
+    "interest-based banks",
+    "companies of mujun (licentiousness) and obscene films (ALRC-Q7)",
+    "investment funds in interest-bearing bonds (proposed act_bond_fund_conventional)",
+    "companies specialised in trading debts (proposed act_debt_trading)"
+   ],
+   "notes": [
+    "the company's purposes and activities (aghrad wa-anshita); the list is \"such as\", open (ALRC-Q6); revenue below the main-purpose line goes to B3",
+    "weapons, defence and conventional insurance are not named",
+    "the page's quarterly list of Saudi-listed securities is not built"
+   ],
+   "cites": [
+    "ALRC-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Al Rajhi Capital guidelines page, type two"
+    ],
+    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALRC-Q6",
+     "field": "test",
+     "term": "B7's test, \"purposes and activities\" (aghrad, a company's stated objects, which a US charter's \"any lawful purpose\" cannot settle), and the open class of \"such as\"",
+     "interim": "primary_purpose, the closest word: two readings, decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; an activity the vocabulary marks non-compliant under no listed name is treated per §C5, as ftse-yasaar's non-exhaustive list is",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    {
+     "term_id": "ALRC-Q7",
+     "field": "sectors",
+     "term": "\"companies of mujun (licentiousness) and obscene films\": its reach; the English page renders it \"illicit media\"",
+     "interim": "act_adult_entertainment counted; act_music and act_cinema_film computed in and out, decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The conditions list states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no investor-conduct rule is stated as a value; two notes, printed and never tested: trading in type two companies' shares is permitted only where needed, and companies that avoid prohibited dealings should be used where they meet the need (ALRC-Q10); no part in founding a company whose activity involves illicit transactions",
+     "cites": [
+      "ALRC-C7",
+      "ALRC-C13"
+     ]
+    }
+   ],
+   "cites": [
+    "ALRC-C7",
+    "ALRC-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Al Rajhi Capital guidelines page"
+    ],
+    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "ALRC-Q10",
+     "field": "rules",
+     "term": "the need rule: no test is given for \"need\", or for when riba-avoiding companies \"fill\" it",
+     "interim": "a note, never a value: printed at setup and once in each run under the set: `alrajhi-capital: permitted only where needed; prefer companies that avoid riba (ALRC-Q10, not tested)`",
+     "cites": [
+      "ALRC-C7"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B10",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The conditions list states no receivables-and-cash ratio."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "alrajhi-capital@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The publisher's quarterly list covers Saudi-listed securities by exchange symbol only; a US filer is never on it, and it is not built."
+   }
+  }
+ ]
+}

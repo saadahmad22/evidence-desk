@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.bse500-shariah",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "BSE Index Services' BSE 500 SHARIAH Index Methodology (August 2026), its Shariah screens supplied by ShariahCap LLP: debt under 25% of total assets, non-permissible revenue (all interest income included) under 3% of total revenue (4% until 2025-09-19), and eight activities excluded where they are the core business, screened quarterly on the BSE 500's common stocks.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "bsesh-b1-30"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-08",
+  "term_prefix": "BSESH",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/bse500-shariah/0.1.0/evals/eval.py"
+  ]
+ }
+}

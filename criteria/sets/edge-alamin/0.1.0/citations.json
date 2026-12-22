@@ -1,0 +1,215 @@
+{
+ "_note": "Every quote behind edge-alamin@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/edge-alamin/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "EDGE-C1",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "EDGE Al-Amin Threshold (36-month average)",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "the summary's table: every threshold is a 36-month average"
+  },
+  {
+   "id": "EDGE-C2",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Interest-bearing debt Less than 25% of market capitalization",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B1: interest-bearing debt under 25% of market capitalization, 36-month average"
+  },
+  {
+   "id": "EDGE-C3",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Accounts receivable Less than 49% of market capitalization",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B10: accounts receivable under 49% of market capitalization, 36-month average"
+  },
+  {
+   "id": "EDGE-C4",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Interest-bearing cash & securities Less than 30% of market capitalization",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B2: interest-bearing cash and securities under 30% of market capitalization, 36-month average"
+  },
+  {
+   "id": "EDGE-C5",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Haram (impermissible) assets No more than 15% of gross assets",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B2b: haram assets at most 15% of gross assets (not built: EDGE-Q4)"
+  },
+  {
+   "id": "EDGE-C6",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Interest & other haram income Less than 5% of net revenue",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B3: interest and other haram income under 5% of net revenue"
+  },
+  {
+   "id": "EDGE-C7",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "A company breaching even one of these thresholds is excluded from the fund's eligible universe.",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "one breach excludes"
+  },
+  {
+   "id": "EDGE-C8",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "For IPO investments, the debt test is applied slightly differently — measured against total assets rather than market capitalization, with a temporary allowance of up to 33% recognized in specific, board-reviewed circumstances",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "the IPO branch: debt against total assets, up to 33% in board-reviewed cases (not built: EDGE-Q14)"
+  },
+  {
+   "id": "EDGE-C9",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "if a company's interest-bearing debt rises temporarily due to normal business fluctuations, a ratio of up to 33% is treated as tolerable rather than triggering an immediate sale. Beyond that, the matter is escalated to the Shariah Board",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B6: a temporary rise in debt up to 33% tolerated; beyond it the Shariah Board decides"
+  },
+  {
+   "id": "EDGE-C10",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "EDGE Al-Amin calculates the exact proportion of impermissible income in each period from the fund's income statement, then donates that portion in full, without claiming any tax benefit, reward, or promotional credit for doing so.",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B5: the impermissible proportion of income from the income statement, donated in full"
+  },
+  {
+   "id": "EDGE-C11",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Companies whose core product or service is itself impermissible. This includes producers, importers, or marketers of alcohol and intoxicants; non-halal meat; and providers of clearly immoral services such as gambling venues, adult entertainment, or facilities built around illicit activity.",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B7: core product or service impermissible"
+  },
+  {
+   "id": "EDGE-C12",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "It also covers entertainment media businesses — television and radio channels, cinema, and music production — along with any company engaged in activity judged harmful to Islam or Muslims, even where its core product is technically halal.",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B7: entertainment media, and activity harmful to Islam or Muslims"
+  },
+  {
+   "id": "EDGE-C13",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "Companies whose sole or primary business is interest (riba) or excessive uncertainty (gharar). Conventional commercial banks, traditional (non-Islamic) insurance companies, and MLM-style or similarly structured businesses fall into this category",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B7: sole or primary business interest or gharar: conventional banks and insurers, MLM"
+  },
+  {
+   "id": "EDGE-C14",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "the fund avoids taking speculative positions itself, and avoids stocks that show clear signs of being driven by speculative trading rather than fundamentals",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "B9: no speculative positions; stocks driven by speculation avoided"
+  },
+  {
+   "id": "EDGE-C15",
+   "tier": "publisher",
+   "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "quote": "EDGE Al-Amin's Shariah Board didn't invent these thresholds from scratch. The methodology was built by reviewing the S&P DSEX Shariah Methodology and AAOIFI standards",
+   "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "1d211a9c5213c7cd4634f5aea2e2c74c9899bc02b07f126f1eb52913aff12bbf",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "609a77581f4f09ecafb7e1f6fedd3d38a5fe7c0a7a51c9856f9bdb48c5c96601"
+   },
+   "supports": "the thresholds are calibrated from the S&P DSEX Shariah methodology and AAOIFI"
+  }
+ ]
+}

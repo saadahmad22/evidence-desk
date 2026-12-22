@@ -1,0 +1,22 @@
+{
+ "company": "EX-AAA",
+ "set": "dic-screen@0.1.0",
+ "tests": [
+  {
+   "block": "B3",
+   "test": "ratio",
+   "status": "PASS",
+   "value": "20.0%",
+   "comparator": "<",
+   "threshold": 0.3,
+   "inputs": [
+    {"e_id": "E1", "field": "total_assets", "value": 800000000, "url": "https://filings.example.org/EX-AAA/R2.htm", "quote": "Total assets 800,000", "as_of": "2026-03-31"}
+   ]
+  }
+ ],
+ "verdict": "PASS",
+ "reasoning": "B3 passes on the March balance sheet (E1). An invented finding for an invented company.",
+ "case_for": ["Invented: the balance sheet carries little debt (E1)"],
+ "case_against": ["Invented: the finding rests on the March filing, one quarter old (E1)"],
+ "as_of": "2026-03-31"
+}

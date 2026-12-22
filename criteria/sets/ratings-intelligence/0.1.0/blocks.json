@@ -1,0 +1,299 @@
+{
+ "set": "ratings-intelligence@0.1.0",
+ "header": {
+  "standard": "Ratings Intelligence, Shariah Screening Criteria For Equities, from its Shariah Screening Services page: a screening vendor's market-wide house screen, set by its own Shariah supervisory board",
+  "source": "https://www.ratingsintelligence.com/shariah-screening.html",
+  "published": "2026-09-09 (the page's Last-Modified; the vendor keeps no list of editions)",
+  "verified": "2026-12-21 (every quote from the saved copy of the vendor's page as served that day; sha256 in citations.json)",
+  "reading": "the vendor's page https://www.ratingsintelligence.com/shariah-screening.html, read on 2026-12-21; its history (the 2025-01-16 to 2026-09-06 text counted interest in B3) is in the cover, not a value source",
+  "label": "a screening vendor's house screen"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Ratings Intelligence, Shariah Screening Criteria For Equities (its Shariah Screening Services page), undated; the vendor's own text, not the S&P methodology",
+   "rule": "the standard",
+   "where": "https://www.ratingsintelligence.com/shariah-screening.html",
+   "hierarchy_cites": [
+    "RI-C1",
+    "RI-C2",
+    "RI-C3",
+    "RI-C4",
+    "RI-C7"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "N/A·NOT SOURCED",
+   "rule": "the vendor's board page was saved; no value rests on it"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a Ratings Intelligence text that states the 5% test with interest income included, or whose markup the citation check can read",
+ "values": [
+  {
+   "block": "B1",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "not_sourced",
+   "searched": "the ceiling of Leverage Compliance is printed in the page's HTML inside markup (a raw less-than sign) that the citation check's visible-text rule strips, so no quote of the visible text holds it; it is not filled from the design. Numerator, averaging and lines are quoted below. URL tried: https://www.ratingsintelligence.com/shariah-screening.html",
+   "partial": {
+    "numerator": {
+     "text": "debt as the page lists it: long-term, short-term and current-portion interest-bearing debt as disclosed by management, plus overdrafts and bridge loans; out: non-interest-bearing operating liabilities, Islamic debt, non-interest-bearing debt, a sovereign body's non-interest loans. RI-Q1: count loans, bonds, convertibles, hybrid and finance_lease. islamic_financing, sukuk_issued and non-interest-bearing debt stay out, as the text says. Compute with and without operating_lease and lease_unspecified, decided only where both agree (as SPSH-Q1). Denominator, RI-Q2: the market value of equity as the moving average daily closing price over the window times total shares outstanding; daily closes over the window ending at the last close before the screen date, times shares outstanding from the latest filing's cover, each with its E-id",
+     "cites": [
+      "RI-C5",
+      "RI-C6"
+     ]
+    },
+    "denominator": {
+     "value": "market_cap",
+     "cites": [
+      "RI-C4",
+      "RI-C9"
+     ]
+    }
+   }
+  },
+  {
+   "block": "B2",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "not_sourced",
+   "searched": "the ceiling of Cash Compliance is printed in the page's HTML inside markup that the citation check's visible-text rule strips: the same cause as B1. Numerator and averaging are quoted below. URL tried: https://www.ratingsintelligence.com/shariah-screening.html",
+   "partial": {
+    "numerator": {
+     "text": "cash plus interest-bearing securities as a closed sum of nine lines, all cash counted (cash in hand and current accounts included): cash deposits, term deposits, short-term interest-based securities, marketable securities, short-term investments held for sale or trading, government bonds classified as short-term investments, and mutual and equity funds held for sale or trading; Islamic investments out. RI-Q3: the nine lines as a closed sum, equity funds held for trading included as written; long-term debt securities out; marketable securities on two readings (all of them; debt securities only), decided only where both agree; Islamic investments out where the filing identifies them. Denominator: the same average market value of equity as B1 (RI-Q2)",
+     "cites": [
+      "RI-C8"
+     ]
+    },
+    "denominator": {
+     "value": "market_cap",
+     "cites": [
+      "RI-C7",
+      "RI-C9"
+     ]
+    }
+   }
+  },
+  {
+   "block": "B3",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_alcohol",
+    "rev_pork",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_tobacco",
+    "rev_gold_silver_deferred",
+    "rev_advertising_excluded",
+    "rev_music",
+    "rev_cinema_film",
+    "rev_insurance_conventional",
+    "rev_impermissible_activity"
+   ],
+   "interest_income": "excluded",
+   "denominator": "revenue_readings",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "non-permissible income other than interest income, over revenue; interest income is left out of the numerator and of the denominator's second reading (the text states interest out twice)",
+    "the same 5% is B7's tolerance"
+   ],
+   "cites": [
+    "RI-C1",
+    "RI-C2"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Non-Permissible Revenue Tolerance Threshold"
+    ],
+    "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "RI-Q4",
+     "field": "denominator",
+     "term": "B3's \"revenue\" (total revenue, or revenue plus other income), and whether \"non-permissible income\" includes non-permissible investment income (B5's list names it)",
+     "interim": "numerator: B7-sector revenue plus non-permissible investment income (gains, dividends and equity-method income from non-compliant holdings), interest out. Denominator: total revenue, and total revenue plus other income with interest income left out (the text's \"total business incomes (excluding interest income)\"), decided only where both agree (as FTSEIR-Q1)",
+     "cites": [
+      "RI-C1",
+      "RI-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The page states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "dividends received × the dividend purification ratio: non-permissible revenue, interest income included, over total revenue, on the sixteen listed lines, from the latest annual report (else detailed quarterly reports or the prospectus); who owes it, and gains: N/A·NOT SOURCED",
+   "who_owes": "N/A·NOT SOURCED",
+   "gains": "N/A·NOT SOURCED",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the page states no rule for a fund held. URL tried: https://www.ratingsintelligence.com/shariah-screening.html"
+   },
+   "cites": [
+    "RI-C10",
+    "RI-C11",
+    "RI-C12",
+    "RI-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Dividend & Purification Ratio"
+    ],
+    "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B6",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "not_sourced",
+   "searched": "The page states no buffer, band or grace; stocks are reviewed daily, as its data basis says. URL tried: https://www.ratingsintelligence.com/shariah-screening.html"
+  },
+  {
+   "block": "B7",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "defined",
+   "test": "revenue_share",
+   "comparator": "<",
+   "threshold": 0.05,
+   "denominator": "total_revenue",
+   "sectors": [
+    "alcohol (the whole chain, sales to the alcohol industry included; a landlord apportioned by the floor area its tenants use)",
+    "conventional financial services (Islamic banks, institutions and insurers excepted on four conditions; a converting company counted compliant on four criteria)",
+    "gambling",
+    "pork",
+    "pornography (adult-themed games and abusive content included)",
+    "tobacco (tobacco-funded research and cigarette paper included)",
+    "advertising of the named and all other non-Islamic activities",
+    "media and entertainment (music, movies, television shows, cinemas; news, newspapers, sports, children's and educational channels, text advertising and animation excepted)",
+    "gold and silver traded as cash on a deferred basis (an exploration-stage company with hedged output fails; so does one with a derivative loss that hedged more than one-third of its output)"
+   ],
+   "notes": [
+    "a share of revenue below the tolerance, through B3",
+    "no weapons or defence, cannabis or e-cigarette entry",
+    "entity scope not stated: consolidated; the page's unconsolidated rule is for certain regions (Japan and India) only"
+   ],
+   "cites": [
+    "RI-C1",
+    "RI-C14",
+    "RI-C15",
+    "RI-C16",
+    "RI-C17",
+    "RI-C18",
+    "RI-C19",
+    "RI-C20",
+    "RI-C21",
+    "RI-C22",
+    "RI-C23",
+    "RI-C24"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Business sector screening",
+     "Non-Permissible Revenue Tolerance Threshold"
+    ],
+    "url": "https://www.ratingsintelligence.com/shariah-screening.html",
+    "label": "VERIFIED (publisher's document, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "RI-Q5",
+     "field": "sectors",
+     "term": "B7's open words: advertising of \"all other non-Islamic activities\", \"abusive/offensive\" content, and \"revenue from advertising and media businesses\" (all advertising revenue, or only content that contravenes Islam); also the landlord rule's floor area, which filings rarely give",
+     "interim": "the named activities counted. The rest is reported unscreened on that axis (§C5's default, as SPSH-Q6). Advertising revenue on two readings (all of it outside the excepted channels and text ads; ads for the named activities only), decided only where both agree. A landlord's rent from tenants in an excluded activity, where the filing gives no area, prints OPEN, never zero without saying so (as OJK-Q4)",
+     "cites": [
+      "RI-C22",
+      "RI-C23",
+      "RI-C15",
+      "RI-C20"
+     ]
+    },
+    {
+     "term_id": "RI-Q6",
+     "field": "sectors",
+     "term": "the converting-company rule: how a filing shows a \"complete roadmap\" within the board's time frame",
+     "interim": "counted compliant only where the company's own annual report carries its Shariah board's approval of the conversion roadmap and its supervision. Otherwise screened as conventional finance",
+     "cites": [
+      "RI-C17",
+      "RI-C16"
+     ]
+    },
+    {
+     "term_id": "RI-Q7",
+     "field": "exceptions",
+     "term": "the exemption of a \"fully Shariah-compliant\" company from the accounting screens (no list; board approval)",
+     "interim": "not taken: B1-B2 run on every company, and one that would pass only through the exemption is BORDERLINE (as SPSH-Q4)",
+     "cites": [
+      "RI-C16"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The page has no counterparty rule; sales to the alcohol industry are counted in B3."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The page states no investor-conduct rule."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The page has no receivables or cash ceiling; the earlier receivables test is not in the served text."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "ratings-intelligence@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The vendor's list is a web service; no list is carried as a block."
+   }
+  }
+ ]
+}

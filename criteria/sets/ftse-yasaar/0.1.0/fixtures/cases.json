@@ -168,16 +168,16 @@
     "ftse-yasaar"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "ftse-yasaar": "PASS"
+    "ftse-yasaar": "BORDERLINE"
    },
    "tests": {
     "ftse-yasaar": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   },
@@ -197,7 +197,7 @@
      "B1/ratio": "FAIL",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   },
@@ -214,10 +214,10 @@
    },
    "tests": {
     "ftse-yasaar": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   },
@@ -234,10 +234,10 @@
    },
    "tests": {
     "ftse-yasaar": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   },
@@ -254,7 +254,7 @@
    },
    "tests": {
     "ftse-yasaar": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
      "B10/ratio": "FAIL"
@@ -288,16 +288,16 @@
     "ftse-yasaar"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "ftse-yasaar": "PASS"
+    "ftse-yasaar": "BORDERLINE"
    },
    "tests": {
     "ftse-yasaar": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   },
@@ -323,10 +323,10 @@
      "B4/b4b": "PASS"
     },
     "ftse-yasaar": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   },
@@ -355,7 +355,7 @@
      "B1/ratio": "FAIL",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
-     "B10/ratio": "PASS"
+     "B10/ratio": "BORDERLINE"
     }
    }
   }

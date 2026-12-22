@@ -1,0 +1,561 @@
+{
+ "_note": "Every quote behind nifty-tasis@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/nifty-tasis/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "NTASIS-C1",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Interest based-debt should be less than or equal to 25% of Total Assets",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B1: interest-based debt <= 25% of total assets (NSE section 34, TASIS norms)"
+  },
+  {
+   "id": "NTASIS-C2",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/23",
+   "quote": "total debt to total assets should be less than or equal to 25%",
+   "reference": "https://tasis.in/faqquestion/12/16/0/23",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a17616d9f0597d033c1967453fc8c4f3bf65a66c4b2dc9d2b8786f882ddee09f",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "52e0fc5628b87dba6c9859a99408de819ebc816e4c0987d959ea167928e352e4"
+   },
+   "supports": "B1 in TASIS's own FAQ answer of 2022-09-06"
+  },
+  {
+   "id": "NTASIS-C3",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/51",
+   "quote": "tasis has an upper tolerance limit of 25%",
+   "reference": "https://tasis.in/faqquestion/12/16/0/51",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e1d5efb504960a14a2a099aa0c372d6321fc7994dd40c4cc58dda28291032d92",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "426e5d8cc81e83d62057f20d22eb0c5887fbc7110b6b0758f4fb759701cc8ef5"
+   },
+   "supports": "B1: TASIS's limit is 25%; most agencies use 33%"
+  },
+  {
+   "id": "NTASIS-C4",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/51",
+   "quote": "tasis norms (including even its definition of debt itself) are generally more stringent than those of screening agencies across the globe",
+   "reference": "https://tasis.in/faqquestion/12/16/0/51",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e1d5efb504960a14a2a099aa0c372d6321fc7994dd40c4cc58dda28291032d92",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "426e5d8cc81e83d62057f20d22eb0c5887fbc7110b6b0758f4fb759701cc8ef5"
+   },
+   "supports": "B1: TASIS's definition of debt is stricter and is not published (NTASIS-Q1)"
+  },
+  {
+   "id": "NTASIS-C5",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Interest income plus returns from interest-based investments should be less than or equal to 2.5% of the total income",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B3: interest income plus returns from interest-based investments <= 2.5% of total income"
+  },
+  {
+   "id": "NTASIS-C6",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/23",
+   "quote": "total interest income to total income should be less than or equal to 2.5% (earlier 3%)",
+   "reference": "https://tasis.in/faqquestion/12/16/0/23",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a17616d9f0597d033c1967453fc8c4f3bf65a66c4b2dc9d2b8786f882ddee09f",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "52e0fc5628b87dba6c9859a99408de819ebc816e4c0987d959ea167928e352e4"
+   },
+   "supports": "B3 in TASIS's FAQ answer; earlier 3%"
+  },
+  {
+   "id": "NTASIS-C7",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/52",
+   "quote": "tasis adds an additional 7.5% of interest-based investment to the reported interest income to derive the total interest income",
+   "reference": "https://tasis.in/faqquestion/12/16/0/52",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "59d06aa92d0dc2b272dbedd26b2876a24f566aeff32a564326a6f3dbb27113de",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "058f3389eea27ef4f8b1e13b46306e0365f51d3d71962c9a9de5b6148337c26a"
+   },
+   "supports": "B3: the imputed return, 7.5% of interest-based investments (NTASIS-Q2)"
+  },
+  {
+   "id": "NTASIS-C8",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/52",
+   "quote": "money market instruments and units of liquid or income oriented mutual funds",
+   "reference": "https://tasis.in/faqquestion/12/16/0/52",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "59d06aa92d0dc2b272dbedd26b2876a24f566aeff32a564326a6f3dbb27113de",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "058f3389eea27ef4f8b1e13b46306e0365f51d3d71962c9a9de5b6148337c26a"
+   },
+   "supports": "B3: which investments (NTASIS-Q3)"
+  },
+  {
+   "id": "NTASIS-C9",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Receivables plus cash and bank balances should be less than or equal to 90% of Total Assets",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B10: receivables plus cash and bank balances <= 90% of total assets"
+  },
+  {
+   "id": "NTASIS-C10",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/23",
+   "quote": "total liquid asset to total assets should be less than or equal to 90%",
+   "reference": "https://tasis.in/faqquestion/12/16/0/23",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a17616d9f0597d033c1967453fc8c4f3bf65a66c4b2dc9d2b8786f882ddee09f",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "52e0fc5628b87dba6c9859a99408de819ebc816e4c0987d959ea167928e352e4"
+   },
+   "supports": "B10 in TASIS's FAQ answer: 'total liquid asset' (NTASIS-Q10)"
+  },
+  {
+   "id": "NTASIS-C11",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "all companies which are primarily into the following activities are screened out on the business parameter",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: primarily into (NTASIS-Q5)"
+  },
+  {
+   "id": "NTASIS-C12",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Conventional financial services such as banks, insurance companies, finance and investment companies, stock broking etc.",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: conventional financial services"
+  },
+  {
+   "id": "NTASIS-C13",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Production, sale and marketing of food & beverages such as Pork, Alcohol, Tobacco and such other items etc.",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: pork, alcohol, tobacco and such other items"
+  },
+  {
+   "id": "NTASIS-C14",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Companies involved in production or distribution of vulgar entertainment, such as film and other recreational activities where vulgarity, promiscuity is a part and parcel of the business undertaken / promoted",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: vulgar entertainment"
+  },
+  {
+   "id": "NTASIS-C15",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Hotels and restaurants (providing products or entertainment not permitted under Shariah)",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: hotels and restaurants providing what is not permitted"
+  },
+  {
+   "id": "NTASIS-C16",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "Gambling, Narcotic drugs, etc.",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: gambling and narcotics"
+  },
+  {
+   "id": "NTASIS-C17",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "companies engaged in promoting promiscuity, violence, vulgarity and businesses affecting the environment are also considered Shariah non-compliant",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B7: promiscuity, violence, vulgarity, the environment (NTASIS-Q8)"
+  },
+  {
+   "id": "NTASIS-C18",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/10/0/10",
+   "quote": "conventional life insurance, interest based banking, stock broking etc alcohol animation content provider asset mang. services auto finance services banking services diversified financial services exhibition of films hotels and restaurants",
+   "reference": "https://tasis.in/faqquestion/12/10/0/10",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "06e663967502716d07b10edea842130bed9a366eca5326ed604a4c66ab647ae0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "a1015c251dd5a0b610e18b308c6ed14e6066d1d99058d84ee2e9c81d266502e4"
+   },
+   "supports": "B7: TASIS's list of industries, first part"
+  },
+  {
+   "id": "NTASIS-C19",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/10/0/10",
+   "quote": "media-broadcasting media-content other asset financing services other fee based financial services other financial services other fund based financial services other recreational & allied services poultry & meat products production & distribution of films securities broking tobacco products tourism",
+   "reference": "https://tasis.in/faqquestion/12/10/0/10",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "06e663967502716d07b10edea842130bed9a366eca5326ed604a4c66ab647ae0",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "a1015c251dd5a0b610e18b308c6ed14e6066d1d99058d84ee2e9c81d266502e4"
+   },
+   "supports": "B7: TASIS's list of industries, second part (poultry and meat unqualified, NTASIS-Q8)"
+  },
+  {
+   "id": "NTASIS-C20",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/10/0/42",
+   "quote": "unless the business restricts itself to news and comments on politics, sports, current affairs, science and technology, literature, commerce, business and management",
+   "reference": "https://tasis.in/faqquestion/12/10/0/42",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "397bec0dc7f4a30ed658516c844b87101d28e6b1f113a0a6ea53ae907a33d4b1",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "4306761ad1c3999b5cda5a3c7ed2d842555869fefbf0e5942627222d680c1f48"
+   },
+   "supports": "B7: media confined to news and comment is excepted"
+  },
+  {
+   "id": "NTASIS-C21",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/11/0/12",
+   "quote": "if the income from the non-compliant businesses along with that of the main company, exceeds 3% of the total income of the parent company ‘s income on consolidated basis",
+   "reference": "https://tasis.in/faqquestion/12/11/0/12",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "034a4c28c9fe86249154886bcc35c4678e1f7b1cc5946b449c9a34b1fdc411f1",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "b080799d99ddccdd27fea91147dd412149a43fb3935536ba9a2803d65abc419b"
+   },
+   "supports": "B7: secondary businesses, 3% of consolidated total income (NTASIS-Q6)"
+  },
+  {
+   "id": "NTASIS-C22",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/11/23/0/81",
+   "quote": "this company has made a strategic investment in a non-compliant business whose income if added to the impure income will cross 3% of the total income",
+   "reference": "https://tasis.in/faqquestion/11/23/0/81",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "45f72a6fd50f9db237c8c0ae8e5fcce3463d494335348a7c6a5cfdc47e77f513",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "e958788058314a5e9f50cabea42fb723927d375acd2860bd7a3cb8e928ba14ee"
+   },
+   "supports": "B7: strategic investments, 3% of total income (NTASIS-Q7)"
+  },
+  {
+   "id": "NTASIS-C23",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/10/0/60",
+   "quote": "it companies developing software are considered as shariah compliant unless they are working exclusively for developing software for non-compliant businesses only",
+   "reference": "https://tasis.in/faqquestion/12/10/0/60",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ffcbc3949ec2a1859b005adea12e3832fae95c8f4141ef93c4569e471818577b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "e1d2c4a236fead7cec323b8ec86386649e86d840f7abd331901b1446ebf0d142"
+   },
+   "supports": "B8: software for non-compliant businesses passes unless exclusive"
+  },
+  {
+   "id": "NTASIS-C24",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/64",
+   "quote": "we evaluate shariah status of equities based on their audited annual reports",
+   "reference": "https://tasis.in/faqquestion/12/16/0/64",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5f9e17427b9d2c18089b6c0d3f3fa01f6e679ab595e2d5c8fae34a012885565",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "753788f4bd026aeddba504cbfa32382358b3ee712ae5af0617fc72383439ec62"
+   },
+   "supports": "data basis: audited annual reports; quarterly reports are not used"
+  },
+  {
+   "id": "NTASIS-C25",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/64",
+   "quote": "quarterly reports are unaudited and hence shariah status cannot be evaluated on an unaudited report",
+   "reference": "https://tasis.in/faqquestion/12/16/0/64",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "c5f9e17427b9d2c18089b6c0d3f3fa01f6e679ab595e2d5c8fae34a012885565",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "753788f4bd026aeddba504cbfa32382358b3ee712ae5af0617fc72383439ec62"
+   },
+   "supports": "data basis: no quarterly report"
+  },
+  {
+   "id": "NTASIS-C26",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/12/16/0/72",
+   "quote": "valid for a maximum period of 3 years from the date of the report",
+   "reference": "https://tasis.in/faqquestion/12/16/0/72",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "0c6fa98190fe5b4a54514237ce8543f8e3592877900c9ac4f946331df40ad6df",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "b823b6869e986b5984fee5f64e90ec62c651f1a9b09aa2688af3f94e2e49a02d"
+   },
+   "supports": "B6: a status lapses after at most 3 years"
+  },
+  {
+   "id": "NTASIS-C27",
+   "tier": "publisher",
+   "url": "https://storagetasisbiz.blob.core.windows.net/tasiscontainer/05102022_063356574.pdf",
+   "quote": "Total Impure Income ¼ Interest Income þ k% of Interest-based Investments",
+   "reference": "https://storagetasisbiz.blob.core.windows.net/tasiscontainer/05102022_063356574.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "16bb44101a5ae7663b51d6643d220d25490be20437e722e0cc00699711e7502b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: the formula's impure income"
+  },
+  {
+   "id": "NTASIS-C28",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/3/0/0/30",
+   "quote": "pro-rated over the pro rata period for which the shares were held in his portfolio by that investor",
+   "reference": "https://tasis.in/faqquestion/3/0/0/30",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "ebda4fa0d9b45bf2075c90161f39ab02d8cd87d5976a86d9acb677649a740fdc",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "f6c0b29d16f3a837b17c1c89c78c326d8a1b75b24784391f6fc4a6ad0ae3dc60"
+   },
+   "supports": "B5: pro rata over the holding period"
+  },
+  {
+   "id": "NTASIS-C29",
+   "tier": "publisher",
+   "url": "https://storagetasisbiz.blob.core.windows.net/tasiscontainer/05102022_063356574.pdf",
+   "quote": "irrespective of whether the company or the investor made",
+   "reference": "https://storagetasisbiz.blob.core.windows.net/tasiscontainer/05102022_063356574.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "16bb44101a5ae7663b51d6643d220d25490be20437e722e0cc00699711e7502b",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: owed whether or not a dividend is paid"
+  },
+  {
+   "id": "NTASIS-C30",
+   "tier": "publisher",
+   "url": "https://storagetasisbiz.blob.core.windows.net/tasiscontainer/04102022_131305504.pdf",
+   "quote": "(i.e., the purging amount per unit of the security held per day)",
+   "reference": "https://storagetasisbiz.blob.core.windows.net/tasiscontainer/04102022_131305504.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "0c0c8836f8f2d276557645446aa4a2fe647d676c1786c404fd991eb114ea6167",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "B5: a fund held: the fund's own per-unit-per-day ratio"
+  },
+  {
+   "id": "NTASIS-C31",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/14/24/0/88",
+   "quote": "investors holding stocks that are deemed shariah non-compliant should consider selling them immediately at the prevailing market price",
+   "reference": "https://tasis.in/faqquestion/14/24/0/88",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "67f62fe88bc6e4927e1cb808cc1c949d8c0a14d9e6616ba4515da6c82e2d092a",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "75c78f68aca5142c3815d59f93a9db0967986330672132a945fe772f0ee41354"
+   },
+   "supports": "B6: IPO promise broken: consider selling immediately"
+  },
+  {
+   "id": "NTASIS-C32",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/14/24/0/86",
+   "quote": "it is advisable to wait for the completion of a full financial year before considering selling your stock",
+   "reference": "https://tasis.in/faqquestion/14/24/0/86",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "255ae63098033023243de434d6fa30f1fc7c10b0a2466c1a1b92b512e2b83e84",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "3ebd8c69d0e721778c9838cf8a05ecaa135ab76f72270dca15ae582f06899a97"
+   },
+   "supports": "B9: a fresh-issue IPO allotment is held a full financial year"
+  },
+  {
+   "id": "NTASIS-C33",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/14/24/0/86",
+   "quote": "investors who participate in such ipos solely for the purpose of obtaining listing gains are essentially engaging in speculation",
+   "reference": "https://tasis.in/faqquestion/14/24/0/86",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "255ae63098033023243de434d6fa30f1fc7c10b0a2466c1a1b92b512e2b83e84",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "3ebd8c69d0e721778c9838cf8a05ecaa135ab76f72270dca15ae582f06899a97"
+   },
+   "supports": "B9: subscribing only for listing gains is speculation"
+  },
+  {
+   "id": "NTASIS-C34",
+   "tier": "publisher",
+   "url": "https://tasis.in/faqquestion/16/25/11/34",
+   "quote": "tasis shariah board has allowed use of derivatives only in exceptional cases and only for rebalancing in situations of unavailability of actual stocks",
+   "reference": "https://tasis.in/faqquestion/16/25/11/34",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "00ba2489e81c0d6d454ea6e6691b9d106120a8525478c603b3ca4093c7173e55",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "fb32ea2dcebf9a4907696406ee1fcb9db3d24e47e20b7abd341134df55cd9f99"
+   },
+   "supports": "B9: a fund's derivatives, recorded; not an investor's allowance"
+  },
+  {
+   "id": "NTASIS-C35",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/indices/equity/thematic-indices/nifty50-shariah",
+   "quote": "nifty shariah 25",
+   "reference": "https://www.niftyindices.com/indices/equity/thematic-indices/nifty50-shariah",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "f6c2c41b44fc3a6496fa3a417473f1da6033d631d9dcc0acb3464a248f7c6f06",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "b333d2a35507f22fd5b70b606e7664529cf6b120e02a7f093657859ed7e133e4"
+   },
+   "supports": "NSE's NIFTY50 Shariah page names the Shariah indices"
+  },
+  {
+   "id": "NTASIS-C36",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/resources/index-methodology",
+   "quote": "nifty shariah 25",
+   "reference": "https://www.niftyindices.com/resources/index-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a0db1279485c52fcd01547bbff67b131f4ff2b578845c7345e3f1b97575dcea3",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "0d7db83578b177c3db819bc7e4d15fa2d7091e3e03ccb15103a5817e735380cf"
+   },
+   "supports": "NSE's methodology page lists the Shariah index"
+  },
+  {
+   "id": "NTASIS-C37",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "NSE Indices Limited has contracted with Taqwaa Advisory and Shariah Investment Solutions (TASIS) to provide the Shariah screens and filter the stocks based on these screens",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "the publisher contracts TASIS to supply the screens"
+  },
+  {
+   "id": "NTASIS-C38",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "TASIS has adopted financial screening norms based on annual consolidated financials",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "data basis: annual consolidated financials"
+  },
+  {
+   "id": "NTASIS-C39",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "quote": "investors are required to purge the pro rata portion of interest income accrued on their holding of shares in a company",
+   "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "e6da55f7b0716196e1cd838c5433deb439c5957e1b720bfd04b66188b9683e99",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it",
+    "design_sha256_of_file": "978027bdad9e0602d61c21f8bbf729a38fe161de114d24a11445918c9415cf2a"
+   },
+   "supports": "B5: purge the pro rata portion of interest income (NTASIS-Q9)"
+  },
+  {
+   "id": "NTASIS-C40",
+   "tier": "publisher",
+   "url": "https://www.niftyindices.com/Methodology/Method_Nifty_Shariah_Indices.pdf",
+   "quote": "should be less than or equal to 3% of the total income",
+   "reference": "https://www.niftyindices.com/Methodology/Method_Nifty_Shariah_Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "bccfd51041d79f1ae930a3aae32f6af933fd65990c1f3799b34526520066b506",
+    "via": "saved copy of the page as fetched 2026-12-21, text made as scripts/verify_citations.py page_text makes it"
+   },
+   "supports": "the superseded January 2020 stand-alone text (carries the earlier 3%)"
+  }
+ ]
+}

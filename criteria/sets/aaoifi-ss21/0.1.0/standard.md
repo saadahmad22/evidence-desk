@@ -4,7 +4,7 @@ The set package's standard, in `INPUTS/standard.example.md`'s format. `/onboard`
 `INPUTS/standard.md` from the chosen packages: the region below is generated (`python3 criteria/render.py --into
 INPUTS/standard.md criteria/sets/aaoifi-ss21/0.1.0/`), and a recompose rewrites only generated regions. Every value is quoted in
 `citations.json` or decided by a ruling in `rulings/`; a value no source states reads N/A·NOT SOURCED. Not a fatwa and not
-investment advice: it reports what the body has published, read through the public REFERENCE files.
+investment advice: it reports what the body has published, read from the publisher's own documents.
 
 <!-- set:aaoifi-ss21@0.1.0 BEGIN -->
 ```
@@ -26,7 +26,7 @@ READ FROM:     SS-21 as served at the source URL on 2026-11-15 (B1-B4), and the 
 |---|---|---|---|---|---|
 | B1 | interest-bearing debt | ≤ 30% | loans, bonds | market_cap | exclude |
 | B2 | interest-bearing assets | ≤ 30% | deposits_interest_bearing | market_cap_total_equity | exclude |
-| B3 | impermissible income | ≤ 5% | rev_interest, rev_impermissible_activity; interest income counted | total_income | exclude |
+| B3 | impermissible income | ≤ 5% | rev_interest, rev_impermissible_activity; open (AAOIFI-Q1): income_other_unexplained; interest income counted | total_income | exclude |
 | B4 | illiquid floor | ≥ 30% | market value of tangible assets, benefits and rights ÷ total assets; liquid: cash_non_earning, deposits_interest_bearing, debt_securities, receivables | total_assets | N/A·NOT SOURCED |
 
 aaoifi-ss21 has no receivables and cash test
@@ -48,7 +48,8 @@ aaoifi-ss21 has no receivables and cash test
   - B4b (the par rule): N/A·NOT SOURCED: no SS-21 sentence on it is quoted
 
 ```
-READINGS:  one reading
+READINGS:  B3: while AAOIFI-Q1 is OPEN, its open lines are both readings: income_other_unexplained counted and not counted, decided only where both agree
+           B3: while AAOIFI-Q1 is OPEN, an income line the filing does not explain (other income with no breakdown) is computed in and out of B3's numerator, decided only where both agree
 ```
 
 ## Instrument and conduct rules (aaoifi-ss21)
@@ -73,5 +74,10 @@ DETERMINATION HIERARCHY   aaoifi-ss21@0.1.0
   T4  caution — only where the tiers above genuinely split; the entry says what it costs
 SUPERSEDED BY:  a revised edition of SS-21, or AAOIFI's own ruling on the term
 ```
-No open terms.
+```
+AAOIFI-Q1  B3 open lines: income_other_unexplained (also B3)
+    status:   OPEN
+    interim:  both readings: income_other_unexplained counted and not counted, decided only where both agree
+    cites:    AAOIFI-C12
+```
 <!-- set:aaoifi-ss21@0.1.0 END -->

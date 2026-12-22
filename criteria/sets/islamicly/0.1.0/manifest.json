@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.islamicly",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Islamicly's market-wide Shariah screen for its own platform, certified by its Shariah Control Committee (Annexure of 2026-07-28; its ratios and lines read from its main screening page and its board update): debt and cash-and-interest-bearing securities each under 30% of the 36-month average market value of equity, non-permissible income including all interest under 5% of total income, no drift band, 90 days to exit a holding that turns non-compliant; a screening vendor's screen, a configuration of the S&P Shariah text",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "isl-b1-40"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-07-28-annexure",
+  "term_prefix": "ISL",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/islamicly/0.1.0/evals/eval.py"
+  ]
+ }
+}

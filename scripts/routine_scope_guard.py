@@ -15,12 +15,15 @@ pushed, so both are in scope) and from REFERENCE/CLAUDE.md § 1 (dated research 
      REFERENCE/lookthrough_<date>.md (M4's look-through)
   Q  TESTS/RUN_Q-<date>.md · LEDGER/ run_log, last_run, allocation_rules · PR: trades, watchlist, INPUTS/portfolio.md
   B  DIGEST/<date>.md — the weekly brief, nothing else
+  S  (the quick profile's screen job) TESTS/RUN_S-<date>.md, TESTS/RUN_S-<date>-read.md and its .plan.json (added, never edited:
+     a run never overwrites a report) · LEDGER/run_log.md (one row appended); nothing else
   No routine writes REFERENCE/standard_research_<date>.md (the operator's own research into the standard) — a human commit.
 
 The enforced scope is that table's union for the research letters, not each letter's own row: a refused push loses a cloud
 run's evidence with its clone, so the line is drawn where the failure lives — a deletion, or a change to anything that is not
 run output — not at which letter wrote which ledger file:
   B          : add/modify DIGEST/ only
+  S          : ADD TESTS/RUN_S-<date>[-read].md|.plan.json; add/modify LEDGER/run_log.md; nothing else (no delete, no rename)
   W X D M Q  : add/modify LEDGER/ (never its CLAUDE.md or *.template.md), TESTS/ (never its CLAUDE.md),
                INPUTS/portfolio.md; ADD REFERENCE/lookthrough_*.md and REFERENCE/discovery_*.md (dated, never overwritten).
                Never delete, never rename, never touch rules, prompts, runners, scripts, hooks or OPERATOR.md.
@@ -42,10 +45,16 @@ RESEARCH = [
     (re.compile(r'^INPUTS/portfolio\.md$'), 'AM'),
     (re.compile(r'^REFERENCE/(lookthrough|discovery)_[^/]+\.md$'), 'A'),
 ]
-SCOPE = {'B': [(re.compile(r'^DIGEST/'), 'AM')]}
+# S, the quick profile's screen job (scripts/run_s.py; its reading pass writes beside it): its report, its reading and the plan the
+# reading was run from, and one run_log row. Narrower than the research letters: no other LEDGER file, no INPUTS, no REFERENCE.
+S_ROW = [
+    (re.compile(r'^TESTS/RUN_S-\d{4}-\d\d-\d\d(-read)?\.(md|plan\.json)$'), 'A'),
+    (re.compile(r'^LEDGER/run_log\.md$'), 'AM'),
+]
+SCOPE = {'B': [(re.compile(r'^DIGEST/'), 'AM')], 'S': S_ROW}
 for L in 'WXDMQ':
     SCOPE[L] = RESEARCH
-SUBJ = re.compile(r'^([BWXDMQ])-\d{4}-\d\d-\d\d')
+SUBJ = re.compile(r'^([BWXDMQS])-\d{4}-\d\d-\d\d')
 
 
 def allowed(letter, status, path):
@@ -73,7 +82,34 @@ def changes(sha, first):
     return out
 
 
+def selftest():
+    """The S row, case by case (the research rows are exercised by scripts/harness-selftest.sh on real commits)."""
+    cases = [
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01.md', True), ('S', 'A', 'TESTS/RUN_S-2026-02-01-read.md', True),
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01-read.plan.json', True), ('S', 'M', 'LEDGER/run_log.md', True), ('S', 'A', 'LEDGER/run_log.md', True),
+        ('S', 'M', 'TESTS/RUN_S-2026-02-01.md', False),          # a report is never overwritten
+        ('S', 'D', 'TESTS/RUN_S-2026-02-01.md', False), ('S', 'D', 'LEDGER/run_log.md', False),
+        ('S', 'A', 'TESTS/RUN_W-2026-02-01.md', False),           # another letter's report
+        ('S', 'M', 'LEDGER/signals.md', False), ('S', 'M', 'INPUTS/portfolio.md', False), ('S', 'M', 'INPUTS/standard.md', False),
+        ('S', 'A', 'REFERENCE/lookthrough_2026-02-01.md', False), ('S', 'M', 'PROMPTS/quick_read.md', False),
+        ('S', 'M', 'scripts/run_s.py', False), ('S', 'M', '.github/workflows/s.yml', False), ('S', 'M', 'TESTS/CLAUDE.md', False),
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01-read.md.bak', False),
+        ('W', 'M', 'LEDGER/signals.md', True), ('B', 'M', 'LEDGER/run_log.md', False),
+    ]
+    bad = [f'{L} {st} {p}: allowed={allowed(L, st, p)}, wanted {want}' for L, st, p, want in cases if allowed(L, st, p) != want]
+    for subj, want in (('S-2026-02-01: screen', 'S'), ('S-2026-02-01', 'S'), ('Screen-2026-02-01', None), ('s-2026-02-01: x', None)):
+        m = SUBJ.match(subj)
+        if (m.group(1) if m else None) != want:
+            bad.append(f'subject {subj!r} read as {m.group(1) if m else None}, wanted {want}')
+    for m in bad:
+        print('  ' + m)
+    print(('selftest FAIL: ' + str(len(bad)) + ' wrong') if bad else 'selftest ok: routine_scope_guard S row')
+    return 1 if bad else 0
+
+
 def main():
+    if sys.argv[1:] == ['--selftest']:
+        return selftest()
     revs = sys.argv[1:] or ['origin/main..HEAD']
     if len(revs) == 1 and '..' not in revs[0]:
         c = revs[0]

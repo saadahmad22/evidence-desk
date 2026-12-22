@@ -18,6 +18,9 @@ TEMPLATE = os.path.normpath(os.path.join(MOD, '..', '..', '..'))
 L, T = 'src/activity_lens.py', 'src/terms.json'
 
 MUTANTS = {
+    # -- the tag strip
+    'the old tag pattern, which ate "< 30 %" up to the next ">"':
+        (L, "TAG = r'<(?=[A-Za-z/!?])[^>]*>'", "TAG = r'<[^>]+>'"),
     # -- the lens kind's two
     'invented-number (an AFSC count taken from the rows read, not the page)':
         (L, "    n = int(m_n.group(1))\n    short = set(", "    n = body.count('<div class=\"views-row\">')\n    short = set("),

@@ -174,13 +174,13 @@
     "ftse-idealratings"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "ftse-idealratings": "PASS"
+    "ftse-idealratings": "BORDERLINE"
    },
    "tests": {
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
     }
@@ -212,13 +212,13 @@
     "ftse-idealratings"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "ftse-idealratings": "PASS"
+    "ftse-idealratings": "BORDERLINE"
    },
    "tests": {
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
     }
@@ -237,7 +237,7 @@
    },
    "tests": {
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS"
     }
@@ -256,7 +256,7 @@
    },
    "tests": {
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL"
     }
@@ -288,13 +288,13 @@
     "ftse-idealratings"
    ],
    "policy": "single",
-   "combined": "PASS",
+   "combined": "BORDERLINE",
    "leads": {
-    "ftse-idealratings": "PASS"
+    "ftse-idealratings": "BORDERLINE"
    },
    "tests": {
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
     }
@@ -322,7 +322,7 @@
      "B4/b4b": "PASS"
     },
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "FAIL",
      "B3/ratio": "PASS"
     }
@@ -336,10 +336,10 @@
     "ftse-idealratings"
    ],
    "policy": "all",
-   "combined": "SPLIT·dic-screen",
+   "combined": "SPLIT·dic-screen,ftse-idealratings",
    "leads": {
     "dic-screen": "FAIL",
-    "ftse-idealratings": "PASS"
+    "ftse-idealratings": "BORDERLINE"
    },
    "tests": {
     "dic-screen": {
@@ -350,7 +350,7 @@
      "B4/b4b": "PASS"
     },
     "ftse-idealratings": {
-     "B1/ratio": "PASS",
+     "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
     }

@@ -1,0 +1,486 @@
+{
+ "_note": "Every quote behind sec-srilanka@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/sec-srilanka/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "SECLK-C1",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "The following method is reviewed and recommended to the SEC by the six accredited scholars as the most suitable technique to execute the screening for the Sri Lankan market.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the method is the SEC's accredited scholars' recommendation to the Commission"
+  },
+  {
+   "id": "SECLK-C2",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Each security (Ordinary Share) shall undergo a two-tier screening of qualitative and quantitative approach",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "scope: ordinary shares, a two-tier screen (B7 then B1-B4); B9"
+  },
+  {
+   "id": "SECLK-C3",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "the securities will be classified as Shari’ah-compliant if their business activities and financial ratios are below these benchmarks",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "a security is compliant if its activities and ratios are below the benchmarks"
+  },
+  {
+   "id": "SECLK-C4",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Any company that is mainly involved in the following core business activities is considered impermissible",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: core business, \"mainly involved\" (A)"
+  },
+  {
+   "id": "SECLK-C5",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Financial services based on Riba (Interest)",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: riba-based financial services"
+  },
+  {
+   "id": "SECLK-C6",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Conventional insurance",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: conventional insurance"
+  },
+  {
+   "id": "SECLK-C7",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Manufacture or sale of non-halal products or related products",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: non-halal products or related products"
+  },
+  {
+   "id": "SECLK-C8",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Gaming and gambling",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: gaming and gambling"
+  },
+  {
+   "id": "SECLK-C9",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Entertainment activities that are non-permissible according to Shari’ah",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: non-permissible entertainment"
+  },
+  {
+   "id": "SECLK-C10",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Manufacture or sale of tobacco-based products or related products",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: tobacco-based products or related products"
+  },
+  {
+   "id": "SECLK-C11",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Arms and ammunition",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: arms and ammunition (no defence exception stated)"
+  },
+  {
+   "id": "SECLK-C12",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Stock broking or share trading on Shari’ah non-compliant securities",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: stock broking or share trading in non-compliant securities"
+  },
+  {
+   "id": "SECLK-C13",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Other activities deemed non-permissible as determined by the accredited Shari’ah scholars of the SEC.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: other activities the scholars deem non-permissible (SECLK-Q10)"
+  },
+  {
+   "id": "SECLK-C14",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "shall consider the qualitative aspect which involves public perception or image of the company’s activities from the perspective of Shari’ah rules and principles",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the public-perception test at sign-off (SECLK-Q11)"
+  },
+  {
+   "id": "SECLK-C15",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "If any such impermissible activity is known but does not constitute their core business, the accredited scholars of the SEC, may or may not consider such businesses to be excluded until their portion of income in the total revenue is proved.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "non-core activity: the scholars' discretion (A(b)); measured through B3 (SECLK-Q9)"
+  },
+  {
+   "id": "SECLK-C16",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Impermissible Income/ Total Income < 5%",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: impermissible income under 5% of total income (B(i))"
+  },
+  {
+   "id": "SECLK-C17",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Impermissible Income includes income from gambling, income from interest based transactions, income from Gharar (Uncertainty) based transactions i.e. derivatives, insurance claim reimbursement from a conventional insurance company, any penalty charged on late payment in credit sale, income from casinos, addictive drugs, alcohol, dividend income from above mentioned businesses or companies which have been declared Shari’ah Non-Compliant",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: the income classes (B(i))"
+  },
+  {
+   "id": "SECLK-C18",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Purification Amount = (Total Dividend Received / Number of Shares Owned * Percentage of Impermissible Income)",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the dividend purification formula (SECLK-Q7)"
+  },
+  {
+   "id": "SECLK-C19",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "It has two elements. Impermissible income in a) Dividend Distributed and b) Capital Gain.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: two elements, dividends and capital gain"
+  },
+  {
+   "id": "SECLK-C20",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Investors shall consult their equity brokers for purification of impermissible income of capital gain.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: gains, \"consult their equity brokers\" (SECLK-Q8)"
+  },
+  {
+   "id": "SECLK-C21",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "the publisher shall advise the investors the dividend purification ratio/amount bi-annually which shall be endorsed by the accredited Shari’ah scholars of the SEC",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the publisher advises the ratio twice a year, endorsed by the scholars"
+  },
+  {
+   "id": "SECLK-C22",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Interest Bearing Borrowings/ Total Assets or Market Capitalization** < 33% **(whichever is higher)",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: interest-bearing borrowings under 33% of total assets or market capitalization, whichever is higher (B(ii), the body)"
+  },
+  {
+   "id": "SECLK-C23",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Interest Bearing Borrowings/Total Assets < 33%",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the reference table reads total assets alone (SECLK-Q14)"
+  },
+  {
+   "id": "SECLK-C24",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Interest-bearing borrowings, in this case, is classified as any interest-bearing debt including Bonds, TFCs, Commercial Paper, Conventional Bank Loans, Finance Lease, Hire Purchase, issuing preference shares etc.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the debt lines (SECLK-Q12)"
+  },
+  {
+   "id": "SECLK-C25",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Debt only includes interest-bearing debt whereas Islamic financing or sukuk is excluded from the calculation.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: Islamic financing and sukuk are out"
+  },
+  {
+   "id": "SECLK-C26",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Impermissible Investment or deposit / Total Asset < 33%",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: impermissible investment or deposit under 33% of total assets (B(iii))"
+  },
+  {
+   "id": "SECLK-C27",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Impermissible Investments, include investments in conventional mutual funds, conventional money market instruments, Commercial Paper, interest bearing bank deposits, Bonds, PIBs, FIB, T-Bills, CoIs, CoDs, TFCs, DSCs, NSS, derivatives etc.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: the investment lines (SECLK-Q13)"
+  },
+  {
+   "id": "SECLK-C28",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Illiquid Asset/Total Asset < 70%",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: the body reads illiquid asset over total asset under 70% (SECLK-Q1)"
+  },
+  {
+   "id": "SECLK-C29",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Liquid Asset/Total Asset < 70%",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: the reference table reads liquid asset over total asset under 70%, citing AAOIFI (SECLK-Q1)"
+  },
+  {
+   "id": "SECLK-C30",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "the main purpose of this ratio is to avoid trading in debt",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: the ratio's purpose (SECLK-Q1)"
+  },
+  {
+   "id": "SECLK-C31",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Liquid assets include Cash & cash equivalent, Short-term deposits, Other financial assets, Receivables, Trade receivables, Tax receivables/ returns etc.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: the liquid-asset lines (SECLK-Q2)"
+  },
+  {
+   "id": "SECLK-C32",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Cash only includes cash placed in conventional accounts and instruments, whereas cash placed in Islamic accounts and instruments is excluded from the calculation.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: Islamic cash is excluded from the calculation (SECLK-Q2)"
+  },
+  {
+   "id": "SECLK-C33",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "the accredited scholars by the SEC may look at any exceptions based on the nature of certain industries, that need to be considered specially for the service industry",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B4: an industry exception at the scholars' discretion (SECLK-Q3)"
+  },
+  {
+   "id": "SECLK-C34",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "The cumulative accounts will be adopted for screening methodology.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis: the cumulative accounts (SECLK-Q6)"
+  },
+  {
+   "id": "SECLK-C35",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "The publication of the whitelist securities shall be carried out bi-annually by the publisher.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: the whitelist is published twice a year"
+  },
+  {
+   "id": "SECLK-C36",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "shall be revised every three years by the accredited scholars of the SEC",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the method is revised every three years"
+  },
+  {
+   "id": "SECLK-C37",
+   "tier": "publisher",
+   "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "quote": "Three accredited Shari’ah scholars of the SEC shall sign off the publication of whitelist securities of any publisher.",
+   "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "30f617308a5e131bd0a8f4dc3fd5dd513c1a03ea98a4455d23a95ef9af8cca30",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "sign-off: three scholars in this text (the 2026 directive's own clause reads two); the tool reproduces neither"
+  }
+ ]
+}

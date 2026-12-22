@@ -1,0 +1,376 @@
+{
+ "set": "taurus-ethical@0.1.0",
+ "header": {
+  "standard": "Taurus Asset Management Company Ltd, Scheme Information Document of the Taurus Ethical Fund, Ethical Investment Framework (pp. 41-42)",
+  "source": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+  "published": "2025-11-28 (the SID); addenda 2026-03-06 and 2026-09-30; the advisor's certificate 2026-07-07",
+  "verified": "2026-12-21 (every quote from the saved copy of the publisher's SID as served that day; sha256 in citations.json; the certificate holds no text layer)",
+  "reading": "the SID https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf, the BSE 500 Shariah methodology https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf and the certificate https://www.taurusmutualfund.com/sites/default/files/2026-07/Taurus_Shariah_Audit_Certificate_2025_26_0.pdf, read on 2026-12-21",
+  "label": "one fund's Shariah and Jain screen (India); its meat, poultry and leather exclusions are the fund's"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Taurus Asset Management Company Ltd, Scheme Information Document, Taurus Ethical Fund (2025-11-28), Ethical Investment Framework pp. 41-42, with addenda 13/2025-26 (2026-03-06) and 06/2026-27 (2026-09-30), neither changing a block",
+   "rule": "the standard; the SID governs the KIM, whose risk factors still describe the pre-2025 universe",
+   "where": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+   "hierarchy_cites": [
+    "TAUR-C1",
+    "TAUR-C2",
+    "TAUR-C7"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the Shariah advisor's certificate SC/TAMCO/2026/01 (2026-07-07), a 2-page scan with no text layer",
+   "rule": "B5's per-unit rate formula; not quotable, so B5 reads N/A·NOT SOURCED (TAUR-Q8)",
+   "where": "https://www.taurusmutualfund.com/sites/default/files/2026-07/Taurus_Shariah_Audit_Certificate_2025_26_0.pdf",
+   "hierarchy_cites": [
+    "TAUR-C8"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is named"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "an addendum that changes the framework, a statement of the exit timeframe, or the advisor's certificate in text form",
+ "values": [
+  {
+   "block": "B1",
+   "set": "taurus-ethical@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "TAUR-Q2",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree; loans, bonds, convertibles, hybrid (at principal) and finance_lease counted; islamic_financing and sukuk_issued out; deposits_accepted is not a registry line and is not counted",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "TAUR-C1"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.25,
+   "on_breach": "exclude",
+   "notes": [
+    "interest-bearing borrowing and debt at most 25% of the company's total assets (Framework 2, p. 42); no window or averaging stated: the latest audited annual consolidated statements, year-end balances (TAUR-Q5)"
+   ],
+   "cites": [
+    "TAUR-C1",
+    "TAUR-C3"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SID Ethical Investment Framework 2, p. 42"
+    ],
+    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+    "label": "VERIFIED (publisher's SID, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "TAUR-Q2",
+     "field": "open_lines",
+     "term": "B1's 'interest-bearing borrowing and debt': which lines",
+     "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree; loans, bonds, convertibles, hybrid (at principal) and finance_lease counted; islamic_financing and sukuk_issued out",
+     "cites": [
+      "TAUR-C1"
+     ]
+    },
+    {
+     "term_id": "TAUR-Q5",
+     "field": "denominator",
+     "term": "the data basis: which statements, as of when, and whether anything is averaged",
+     "interim": "the latest audited annual consolidated statements (for a US filer, the latest 10-K): year-end balances for B1, the fiscal year's flows for B3, no averaging; labelled the template's reading",
+     "cites": [
+      "TAUR-C1",
+      "TAUR-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "taurus-ethical@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The framework's financial screen is a closed list of two criteria (p. 42): debt and interest income; it states no ratio of interest-bearing assets."
+   }
+  },
+  {
+   "block": "B3",
+   "set": "taurus-ethical@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest"
+   ],
+   "open_lines": {
+    "term_id": "TAUR-Q3",
+    "interim": "both readings: rev_late_charges counted and not counted, decided only where both agree; rev_interest, operating and non-operating, gross, always counted; interest-linked income from fixed-income holdings is held under TAUR-Q3's numerator term",
+    "lines": [
+     "rev_late_charges"
+    ]
+   },
+   "open_lines_cites": [
+    "TAUR-C2"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.04,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "interest and interest-linked income at most 4% of total income (Framework 2, p. 42); interest only: any income from a B7 activity fails B7 instead; no imputed return, no majority test",
+    "the framework calls itself 'in line with BSE500 Shariah Index criteria'; the index's methodology reads under 3% of total revenue on all non-permissible revenue, interest included, since 2025-09-19 (under 4% before): the SID's 4% is the index's earlier value, on another numerator and denominator; the SID's value is carried (TAUR-Q10)"
+   ],
+   "cites": [
+    "TAUR-C2",
+    "TAUR-C3",
+    "TAUR-C15"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SID Ethical Investment Framework 2, p. 42"
+    ],
+    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+    "label": "VERIFIED (publisher's SID, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "TAUR-Q3",
+     "field": "numerator_lines",
+     "term": "B3's 'interest-linked income'",
+     "interim": "held, not applied by the engine: interest-linked income from fixed-income holdings (the proposed line rev_interest_bearing_investment_income, which the design computes in and out, decided only where both agree) has no registry line, so a B3 PASS reads BORDERLINE until the line is built; a FAIL stands; rev_late_charges is read in and out (open_lines)",
+     "cites": [
+      "TAUR-C2"
+     ]
+    },
+    {
+     "term_id": "TAUR-Q4",
+     "field": "denominator",
+     "term": "'total income', B3's denominator: in Indian accounts a statement line, revenue from operations plus other income",
+     "interim": "both readings: revenue plus other income, and revenue alone, decided only where both agree (as NTASIS-Q4)",
+     "cites": [
+      "TAUR-C2"
+     ]
+    },
+    {
+     "term_id": "TAUR-Q10",
+     "field": "label",
+     "term": "the label 'in line with BSE500 Shariah Index criteria' (p. 42), and the KIM's stale statement that the fund invests only in the BSE 500 Shariah compliant universe",
+     "interim": "the SID's stated values govern: B1 agrees in value with the index (25% of total assets); the index's B3 has been under 3% of total revenue on all non-permissible revenue, interest included, since 2025-09-19 (under 4% before); no index value is carried into this set, and index membership is index construction and is not carried",
+     "cites": [
+      "TAUR-C14",
+      "TAUR-C15",
+      "TAUR-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "taurus-ethical@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The framework states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "taurus-ethical@0.1.0",
+   "status": "not_sourced",
+   "searched": "The advisor's certificate SC/TAMCO/2026/01 (the per-unit rate: the fund's interest income, divided by average units and by 365, times units held and days held, TAUR-Q8) is a two-page scan with no text layer, so no quote of it can be checked; the SID states no purification rule. URL tried: https://www.taurusmutualfund.com/sites/default/files/2026-07/Taurus_Shariah_Audit_Certificate_2025_26_0.pdf ; URL tried: https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf"
+  },
+  {
+   "block": "B6",
+   "set": "taurus-ethical@0.1.0",
+   "status": "defined",
+   "buffer": "none: a holding that fails is removed from the portfolio within a stipulated timeframe, which the text does not state (TAUR-Q7)",
+   "sale_timing": {
+    "text": "within a stipulated timeframe: not stated by the set"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "the verdict is FAIL at the first failing screen, with no buffer; the line prints: exit timeframe not stated by the set"
+   ],
+   "cites": [
+    "TAUR-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SID Ethical Investment Framework, p. 42"
+    ],
+    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+    "label": "VERIFIED (publisher's SID, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "TAUR-Q7",
+     "field": "sale_timing",
+     "term": "B6's exit timeframe ('stipulated timeframe', p. 42; 'prescribed time limit', p. 22)",
+     "interim": "FAIL at the first failing screen, with no buffer; the line prints 'exit timeframe not stated by the set'; what a sale owes: N/A·NOT SOURCED",
+     "cites": [
+      "TAUR-C7"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B7",
+   "set": "taurus-ethical@0.1.0",
+   "status": "defined",
+   "test": "any_tie",
+   "sectors": [
+    "alcohol",
+    "gambling",
+    "tobacco",
+    "vulgar entertainment",
+    "film exhibition",
+    "media broadcasting and content (music is reached through content)",
+    "film production and distribution",
+    "mainstream or conventional financial service providers",
+    "narcotic substances",
+    "meat, poultry and leather industries"
+   ],
+   "notes": [
+    "the text's 'drive income from' and 'deriving income from' (pp. 41-42): any income from the activity; the exclusions follow Shariah and Jain principles together",
+    "weapons and defence are not in the framework; the strategy section (p. 22) adds animation content providers, non-halal food and beverages, animal products, weapons and 'anything largely harmful to society' as a sector test (TAUR-Q1)"
+   ],
+   "cites": [
+    "TAUR-C4",
+    "TAUR-C5",
+    "TAUR-C6"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SID Ethical Investment Framework 1, pp. 41-42"
+    ],
+    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+    "label": "VERIFIED (publisher's SID, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "TAUR-Q1",
+     "field": "sectors",
+     "term": "two sets of exclusions in one SID: the framework's income test and the strategy section's Shariah and Jain lists, a sector test; only the strategy lists name animation content providers, non-halal food and beverages, animal products, weapons and 'anything largely harmful to society'",
+     "interim": "the framework's entries are applied as written (any_tie); the strategy-only entries are computed as primary_purpose entries (two readings), and a company that fails on them alone is BORDERLINE; 'anything largely harmful to society' is reported unscreened on that axis",
+     "cites": [
+      "TAUR-C9",
+      "TAUR-C10"
+     ]
+    },
+    {
+     "term_id": "TAUR-Q6",
+     "field": "sectors",
+     "term": "B7's scope words: 'vulgar entertainment' and 'media broadcasting and content' have no edges; 'narcotic substances' may or may not reach licensed medicines; for meat, poultry and leather the links of the chain are not said; 'conventional financial service providers' leaves out Islamic ones",
+     "interim": "each name is mapped to the closest activity id; every link of the chain where the filing shows revenue from the activity; revenue shown with no segment figures prints OPEN; licensed medical narcotics computed in and out, decided only where both agree; a segment that lends, insures, brokers or manages assets conventionally counts; treasury interest does not (it is B3's), nor a provider whose own filing carries a Shariah board's report on all its operations",
+     "cites": [
+      "TAUR-C4",
+      "TAUR-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "taurus-ethical@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The framework states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "taurus-ethical@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "the fund's own rules (p. 20): no short selling or securities lending; no equity derivatives for non-hedging purposes; no securitised debt; hedging and interest-bearing cash are not ruled on (TAUR-Q9)",
+     "cites": [
+      "TAUR-C11",
+      "TAUR-C12",
+      "TAUR-C13"
+     ]
+    }
+   ],
+   "cites": [
+    "TAUR-C11",
+    "TAUR-C12",
+    "TAUR-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SID investment restrictions, p. 20"
+    ],
+    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
+    "label": "VERIFIED (publisher's SID, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "TAUR-Q9",
+     "field": "rules",
+     "term": "B9 rules the current SID does not state: derivatives used for hedging, and interest-bearing cash (the no-interest cash rule was dropped in March 2025)",
+     "interim": "no derivatives; interest-bearing cash off where it can be switched off, and any interest received given away in full; common shares only (caution, T4)",
+     "cites": [
+      "TAUR-C12"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B10",
+   "set": "taurus-ethical@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The framework states no receivables-and-cash ratio."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "taurus-ethical@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "The framework names no published list; the BSE 500 Shariah index's universe is index construction, holds no US filer and is not carried."
+   }
+  }
+ ]
+}

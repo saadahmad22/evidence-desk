@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.tkbb-shares",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Türkiye's participation-finance share standard: TKBB's Central Advisory Committee's Pay Senedi İhracı ve Alım-Satımı Standardı (Participation Finance Standards No. 1, version of 2024-07-18, with TKBB's English translation), its Guide for identifying companies that comply with participation finance principles (undated) and its purification guide (2023-07-13): interest-bearing debt <= 33% and interest-bearing and non-compliant assets <= 33% of total assets, impermissible income <= 5% of total income, no illiquid floor, an any-tie activity test, a 10% grace band, and purification owed by time held; applied to companies abroad by decision No. 49; a Shariah board's screen, market-wide",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "tkbb-b2-35"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2024-07-18+guide+purif-2023-07-13",
+  "term_prefix": "TKBB",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/tkbb-shares/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -638,6 +638,9 @@ def main():
                 got = {'body': None, 'error': None, 'raised': f'{type(e).__name__}: {e}'}
             check(got['body'] is None and got['error'] and type(exc).__name__ in got['error'],
                   f"{type(exc).__name__} not recorded as a failed lookup: {got}")
+    with section('text() keeps a raw "<" as text'):
+        got = al.text('<p>Revenue < 30 % of total, <b>gaming</b> not > 5</p>')
+        check(got == 'Revenue < 30 % of total, gaming not > 5', f'text() read {got!r}')
     with section('main() searches to the date it is given, never the calendar'):
         try:
             with tempfile.TemporaryDirectory() as d:

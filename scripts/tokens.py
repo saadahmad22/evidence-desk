@@ -142,6 +142,17 @@ def per_name(path, job, kind=None):
     return int(round(statistics.median(vals)))
 
 
+def describe(path, job, kind=None):
+    """(tokens per name, runs counted, latest run date) for the refresh suggestion's source line, or None when per_name gives no
+    figure (so a source is only ever named for a figure that exists). Same refusals as per_name."""
+    fig = per_name(path, job, kind)
+    if fig == NOT_MEASURED:
+        return None
+    doc, _ = load(path)
+    runs = [r for r in usable(doc, job, kind) if r['names'] > 0]
+    return fig, len(runs), max(r['date'] for r in runs)
+
+
 def cap(path, job, kind=None):
     """Proposed per-plan cap: the largest plan over at least MIN_RUNS runs of one case and kind, plus 25%."""
     doc, errs = load(path)
@@ -212,6 +223,8 @@ def _selftest(work):
     mixed = write([mk_run(0), mk_run(1), mk_run(2), mk_run(3, kind='live'), mk_run(4, kind='live'), mk_run(5, kind='live')])
     expect('fixture and live not merged', per_name(mixed, 'quick-read'), NOT_MEASURED)
     expect('one kind named', per_name(mixed, 'quick-read', 'live'), 250)
+    expect('describe: figure, runs, latest date', describe(good, 'quick-read'), (250, 3, '2026-12-01'))
+    expect('describe: no figure, no source', describe(write([mk_run(0)]), 'quick-read'), None)
     expect('cap = largest plan + 25%', cap(good, 'quick-read'), int(500 * 1.25) + 1)
     expect('cap needs three runs of one case', cap(write([mk_run(0), mk_run(1), mk_run(2, case='c2')]), 'quick-read'), NOT_MEASURED)
     expect('unaccepted file gives no figure', per_name(write([mk_run(0, usage={})] * 1), 'quick-read'), NOT_MEASURED)
