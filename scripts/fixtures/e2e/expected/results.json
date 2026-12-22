@@ -1,0 +1,53 @@
+{
+ "EX-AAA": {
+  "combined": "N/A·NOTFOUND",
+  "differs": [],
+  "leads": {
+   "dic-screen": {
+    "basis": "B1: denominator market_cap (spot) not in this run",
+    "block": "B1",
+    "carrier": "dic-screen",
+    "split_id": "dic-screen",
+    "status": "N/A·NOTFOUND",
+    "test": "ratio",
+    "tests": [
+     {
+      "basis": "B1: denominator market_cap (spot) not in this run",
+      "block": "B1",
+      "status": "N/A·NOTFOUND",
+      "test": "ratio"
+     },
+     {
+      "basis": "B2: denominator market_cap (spot) not in this run",
+      "block": "B2",
+      "status": "N/A·NOTFOUND",
+      "test": "ratio"
+     },
+     {
+      "basis": "B3: denominator total_revenue (-) not in this run",
+      "block": "B3",
+      "status": "N/A·NOTFOUND",
+      "test": "ratio"
+     },
+     {
+      "basis": "B4: non-liquid or total assets not in the filing",
+      "block": "B4",
+      "status": "N/A·NOTFOUND",
+      "test": "floor"
+     },
+     {
+      "basis": "B4b: total assets, non-liquid assets or liabilities not in this run",
+      "block": "B4",
+      "status": "N/A·NOTFOUND",
+      "test": "b4b"
+     }
+    ],
+    "unscreened": [
+     "B8 rules (dic-screen: DIC-Q5, unscreened on that axis)"
+    ]
+   }
+  },
+  "policy": "all",
+  "screening": "N/A·NOTFOUND"
+ }
+}

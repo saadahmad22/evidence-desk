@@ -1,0 +1,305 @@
+{
+ "about": "ethics-weapons@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A). The shipped set's threshold is open, so a count or share test holds; evals/eval.py fills the operator's value in a copy of the package and checks the verdicts, and adds a disposal rule to a copy, labelled `disposal`.",
+ "package": "ethics-weapons@0.1.0",
+ "companies": {
+  "EX-WPN1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_weapons": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): a tie to cluster munitions is found",
+   "activities": {
+    "act_weapons_controversial": {
+     "tie": true
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    }
+   }
+  },
+  "EX-WPN2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_weapons": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): no tie to controversial weapons, produces nuclear warheads",
+   "activities": {
+    "act_weapons_controversial": {
+     "tie": false
+    },
+    "act_weapons_nuclear": {
+     "producer": true
+    }
+   }
+  },
+  "EX-WPN3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_weapons": 200
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): no controversial or nuclear finding; conventional weapons 200 of 1,000 revenue",
+   "activities": {
+    "act_weapons_controversial": {
+     "tie": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    }
+   }
+  },
+  "EX-WPN4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_weapons": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): no controversial or nuclear finding; no weapons revenue",
+   "activities": {
+    "act_weapons_controversial": {
+     "tie": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    }
+   }
+  },
+  "EX-WPN5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): a tie to controversial weapons is not read in this run"
+  },
+  "EX-WPN6": {
+   "about": "invented (every figure invented): no figure and no finding in the run at all: every weapons test is unresolved",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-wpn1-alone-1",
+   "company": "EX-WPN1",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn2-alone-2",
+   "company": "EX-WPN2",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn3-alone-3",
+   "company": "EX-WPN3",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn4-alone-4",
+   "company": "EX-WPN4",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn5-alone-5",
+   "company": "EX-WPN5",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn6-alone-na",
+   "company": "EX-WPN6",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn1-all-dic-split",
+   "company": "EX-WPN1",
+   "sets": [
+    "dic-screen",
+    "ethics-weapons"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ethics-weapons",
+   "leads": {
+    "dic-screen": "PASS",
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  }
+ ]
+}

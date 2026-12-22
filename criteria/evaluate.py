@@ -54,7 +54,8 @@ HERE = Path(__file__).resolve().parent
 MUTANT = os.environ.get('EVALUATE_MUTANT', '')
 
 DISPLAY = {'dic-screen': 'DIC', 'fcna': 'FCNA', 'aaoifi-ss21': 'AAOIFI SS-21', 'psx-meezan': 'PSX–Meezan',
-           'msci-islamic-m': 'MSCI Islamic M-Series', 'ftse-yasaar': 'FTSE–Yasaar', 'dfm-shares': 'DFM'}
+           'msci-islamic-m': 'MSCI Islamic M-Series', 'ftse-yasaar': 'FTSE–Yasaar', 'dfm-shares': 'DFM',
+           'ftse-idealratings': 'FTSE IdealRatings', 'fr-idealratings': 'FR IdealRatings', 'sc-malaysia-sac': 'SC Malaysia SAC'}
 
 # ---------------------------------------------------------------- labels
 PREC = ['FAIL', 'N/A', 'ACTIVITY-UNRESOLVED', 'BORDERLINE', 'UNRATED', 'PASS']
@@ -1474,6 +1475,9 @@ def denom(co, den, w):
         return (co.get('mcap') or {}).get(w)
     if den == 'total_assets':
         return co.get('total_assets')
+    if den == 'larger_of_market_cap_and_total_assets':      # ftse-idealratings 4.4: total assets where the average market cap is below them
+        m, t = (co.get('mcap') or {}).get(w), co.get('total_assets')
+        return None if m is None or t is None else max(m, t)
     if den == 'total_revenue':
         return (co.get('revenue') or {}).get('total')
     if den in ('total_income', 'revenue_plus_other_income'):

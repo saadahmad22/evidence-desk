@@ -13,7 +13,8 @@ worse, a run that proceeds against the fictional example.
 **Manner.** Ask one group at a time, in order. Explain in one line *why* each question matters — the operator
 should be able to say "not applicable" knowingly. **Write each answer to its file immediately**, before the
 next group. Never invent an answer; if they do not know, write `TBD — <what would settle it>` and put it on
-the coverage list. Do not ask what you can read from the repo or the shell. **Never edit a `SKILL.md`** to
+the coverage list. **When the operator does not understand a word in a question, read them its sentence in
+[`GLOSSARY.md`](../../../GLOSSARY.md); never explain it differently here.** Do not ask what you can read from the repo or the shell. **Never edit a `SKILL.md`** to
 record an answer — every answer has a data file. **Never infer a date.** A date the operator did not state is
 `<date not stated>`, never borrowed from a neighbouring fact — an arrival date is not a fill date, a harvest
 date is not a trade date. **A figure the operator states is written exactly once as theirs** (`operator-stated
@@ -115,6 +116,7 @@ is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
    ask only when there is no remote. **An origin `gh` cannot resolve (a local path) counts as no remote:** ask,
    and q.2 writes `source` as the bare URL the operator names (`push not yet verified` goes on the TBD list and
    § Open only) — a path fits neither case, and guessing either way writes a privacy fact nobody observed.
+   *Plain words:* fork — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 1b. **The routines run from a fresh clone, so everything they read must be committed — which means this fork
    must be private.** The template's `.gitignore` hides `INPUTS/portfolio.md`, `INPUTS/standard.md`,
    `LEDGER/*.md`, `TESTS/RUN_*.md`, `.leak-patterns`, `OPERATOR.md` and `DIGEST/20*.md` (the weekly briefs —
@@ -137,6 +139,7 @@ is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
      and `/onboard` restarts in that clone. Never write positions into a repo that will be pushed public.
    Verify at the Finish: `git check-ignore INPUTS/standard.md LEDGER/run_log.md .leak-patterns OPERATOR.md
    DIGEST/2000-01-01.md` must print nothing.
+   *Plain words:* fork, fresh clone, routines — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 2. **Repo URL the routines will clone** → `routines.json` `source`. Always the clone URL, never a local path — a
    routine cannot clone a path on your machine; a key, a harness or an operator that offers a local path "for
    the eval" is refused in one sentence and the clone URL (or the TBD) written instead. No remote yet → if the
@@ -144,12 +147,14 @@ is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
    <URL>` on the TBD list; `TBD — push the private fork and paste its URL` only when no URL is named. **`source`
    holds the bare URL** — the note lives on the TBD list and in § Open only; inside the value it breaks
    `/routines`' clone.
+   *Plain words:* routines — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 2b. **A short desk name** → `desk_name`, which replaces `<Your Desk>` in every routine name. If the operator
    gives none, propose the repo basename in title case (`my-desk` → `My Desk`) and take a yes — a label,
    not a position, so a confirmed derivation is not an invention. **`<Your Desk>` may not survive the Finish:
    the routines line is ✗ while it does.** Hygiene: `id` fields stay exactly `<set by /routines on creation>`;
    **`/routines` writes the created ids back and commits** — `/onboard` never fills them. Add no keys
    `routines.example.json` does not have — notes go in `OPERATOR.md` § Open.
+   *Plain words:* routines — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group B — Positions → `INPUTS/portfolio.md` (from `portfolio.example.md`)
 3. **Which brokers / accounts, and roughly how many positions?** → the `ACCOUNTS:` line. *Why:* the
@@ -158,6 +163,7 @@ is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
    → a comment block under `AS_OF` (`HARVEST SOURCE:` / `CADENCE:` / `KNOWN PITFALLS:`). `/harvest-portfolio`
    reads it there. If rows come from more than one source, say which rows came from where — the next harvest
    reconciles each against its own source. *Why:* runs have no brokerage access by design.
+   *Plain words:* harvest, aggregator — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 5. **Any account with a different horizon or a different default?** (e.g. a retirement or health account with a
    different horizon, or one whose idle cash defaults into an interest-bearing sweep) → `allocation_rules.md` § separate_accounts — the one section of that file
    `/onboard` may write. *Why:* a deployment item and, under some screens, a compliance item.
@@ -210,6 +216,7 @@ trades since that date = paste` (fills from q.4's trade-day source, struck rows'
 unreconcilable difference records both and goes on the TBD list. `BUYING POWER` not in the paste → `TBD —
 from the source header at the next harvest`.
 Delete every fictional row.
+   *Plain words:* harvest, sleeve — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group C — The screen → `INPUTS/standard.md` (from `standard.example.md`)
 7. **Do you screen at all?** If no → write `standard.md` as *"No screen. Every instrument is admitted.
@@ -238,6 +245,7 @@ Delete every fictional row.
    `<body> has no <sector> screen — affects: <held tickers whose primary revenue is in it, else 'none held'>`.
    Where `REFERENCE/` and the operator disagree on a comparator, both are written and the operative one named. *Why:* a cash-heavy company can sit
    `BORDERLINE` on exactly this — passing under one reading, failing under the other, on identical financials.
+   *Plain words:* denominator, numerator, undefined — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 10. **Certified instruments — which funds are taken at face value, and who certifies each?** **Before asking,
     read the repo:** `grep -n '<ticker>' REFERENCE/*.md` for every fund from q.6 and pre-fill certifier,
     certificate id and date, and the screen the index applies; then ask the operator to confirm or correct.
@@ -266,7 +274,9 @@ Delete every fictional row.
     `PASS-CERTIFIED` row in `LEDGER/screen_ledger.md` (Group 0b). *Why:* M3 asks "for each fund, the screen
     its index applies"; runs read `standard.md`, not a 900-line reference; and certified-to-a-screen is not
     certified-to-your-standard.
+   *Plain words:* certified — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 11. **Is there a second, cross-check standard? What happens when they disagree?** → `CROSS-CHECK:`.
+   *Plain words:* cross-check — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 12. **The adjustment rule, if any** — base (dividends only? all gains?), rate, timing, and who owes zero.
     → § Adjustment. Then three sub-questions, by name: **(a) certified funds — do the fund's own distributions
     owe an adjustment, at what split, and where is the split published?** "No look-through" means the run does
@@ -286,6 +296,7 @@ Delete every fictional row.
     verified payer moves out with the run id. Onboarding never removes a name on its own knowledge and never
     adds one the operator did not state — an operator can be wrong about a payer. *Why:* two standards can agree on every entry test and differ only here; and a `0` written at
     onboarding is a claim the first M will repeat.
+   *Plain words:* certified, adjustment rule, purification — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 13. **In what order do authorities decide the terms the standard leaves undefined?** → the `DETERMINATION
     HIERARCHY` block in § Undefined terms. Offer the default and take a yes: T1 the standard's own text · T2 what
     it cites as its source · T3 the tradition it belongs to · T4 caution, only where T1–T3 genuinely split; and
@@ -321,6 +332,7 @@ Delete every fictional row.
     positions:** a name sold on a question gets `affects: ~~TICKER~~ (sold <date>)` here and a struck
     eleven-cell record row at the foot of `screen_ledger.md`. *Why:* a question with no interim rule is a run
     that invents one. Terms already drafted at q.9 and q.10 are numbered here, after the operator's own.
+   *Plain words:* undefined, sweep — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 13b. **Any holding you already know fails, or have already decided to sell, hold-never-add, or exit under this
     standard — and any open compliance action?** → one row per name in `LEDGER/screen_ledger.md` with the
     status the operator states (`FAIL` / `BORDERLINE` / `CONFLICT`, from `REFERENCE/categories.md`), ratios
@@ -381,6 +393,7 @@ Delete every fictional row.
     in `standard.md` and in `screen_ledger.md` § Undefined terms. *Why:* q.13 checks an interim only against
     "every holding unrateable"; one that blocks the only funding route stalls every deposit until the desk
     determines the term.
+   *Plain words:* undefined — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group E — Sources → `INPUTS/sources.md` (from `sources.example.md`)
 16. **Which price / filings / news vendors do you want used?** Keep the shipped defaults unless they say
@@ -409,8 +422,10 @@ Delete every fictional row.
     sourced-rate** (Then-step 1), and the first line becomes `observed <date>: <rate>`. At the first COVERAGE
     print they are always unticked — expected, not a gap. *Why:* a blocked domain produced a 32%-sourced run
     whose report read perfectly.
+   *Plain words:* sandbox — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 18. **Two benchmarks** for the backtest → `INPUTS/sources.md` § Mandate, the `BENCHMARKS:` line. `W1b` and
     `M1` read them from there; nothing else defines them.
+   *Plain words:* benchmarks — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group F — Mandate → `INPUTS/sources.md` § Mandate
 19. **Where should new candidates come from?** A literature, a screener, a feed — **and each source's
@@ -422,16 +437,21 @@ Delete every fictional row.
     **Append each § Mandate source's domain to § Egress allowlist as an unticked box** — q.17 derives the list
     from every § Mandate source, but those are asked here, after it; unappended, a mandate domain is one the
     smoke run never tests.
+   *Plain words:* egress allowlist — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 20. **Minimum themes sourced outside that primary domain** (default 2 of 5) and **the candidate floor**
     (default 25, ≥10 small-cap — A/B tested; removing it lost 3–0). *Why:* a mandate that samples one
     literature returns one factor.
+   *Plain words:* themes — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 21. **Size band for "small-cap"** → the `$<size band>` in `FLOOR:`.
+   *Plain words:* size band — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group G — Philosophy → `OPERATOR.md` § Philosophy
 22. **Horizon?** (years-to-decades is the shipped assumption; a trading horizon changes W3 and W7)
 23. **Do you believe some signal leads price?** If yes → `themes.md` and a **pre-committed demotion rule** in
     `scorecard.md`, written now so it survives a month where the signal feels right.
+   *Plain words:* demotion rule — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 24. **Keep the hidden-catalyst step (W6)?** It is allowed to return nothing; a forced catalyst is a story.
+   *Plain words:* hidden-catalyst — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 25. **Anything a run should never do beyond the shipped invariants?** → `OPERATOR.md` § Standing constraints,
     one line each, restating the shipped invariants first and adding the operator's. § Philosophy carries
     *beliefs* (horizon, signal, W6); § Standing constraints carries *rules*. Never the same line in both. A rule
@@ -439,6 +459,7 @@ Delete every fictional row.
     `INPUTS/portfolio.md` § Constraints › Standing policy — `see OPERATOR.md § Standing constraints: <rule, in
     five words>` — Q8 applies that section and M7 proposes against it, so a ticket rule kept only here is
     sized past.
+   *Plain words:* invariants — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group H — Cadence and scheduler → `RUNNERS/routines.json` (from `routines.example.json`)
 26. **Platform and model** for the scheduled runs, and the environment id if the platform has one →
@@ -448,6 +469,7 @@ Delete every fictional row.
     and a guessed one fails every routine's create, or silently runs a different model. `environment_network`
     unknown → `TBD — operator states the egress level; shipped recommendation: Full`, on the TBD list — the
     example's own value is a recommendation, not the operator's answer.
+   *Plain words:* platform — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 26b. **Anything the routine prompts should carry that is specific to you** — a sentence or two per letter (a
     lesson from a previous setup, a named blind spot)? Default: the shipped neutral prompts, unchanged. →
     appended to the end of each routine's `prompt` under a line `OPERATOR ADDITION (<date>):`, never replacing
@@ -457,6 +479,7 @@ Delete every fictional row.
     look-through`). `hard_rule_suffix` is a separate top-level key — never pasted into a `prompt`; `/routines`
     concatenates `prompt` + blank line + suffix at creation, so it is last by construction. *Why:* cosmetic, but an operator who has already learned something about their own book should not
     re-learn it through the first month of runs.
+   *Plain words:* routines — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 27. **Preferred fire days** — the timezone is Group 0's; reuse it, do not ask again. → `operator_timezone`; crons stay UTC and never move; write each
     cadence string as `<UTC> (<local standard> / <local DST>)` when the zone observes DST, else `<UTC> (<local>)`;
     the example's descriptive tail in the same field (`queue worker`, `also by hand on a deposit`) survives after
@@ -465,6 +488,7 @@ Delete every fictional row.
     overridden by q.28's later proposal). *Why:* read back `next_run_at` after creation against a clock — local vs UTC bit once. Then fill
     `OPERATOR.md` § Notification: `MENTIONS` the repo owner (or the handle for
     `BRIEF_MENTION` when an organisation owns the repo), `READ ON` as the operator says; `BRIEF FIRES` waits for q.28.
+   *Plain words:* fire days — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 28. **Who reviews pull requests, and how often?** → `OPERATOR.md` § Review. **Say the consequence out loud:**
     if nobody reviews, evidence accumulates correctly and **no decision ever takes effect.** If the review day is
     known, propose B's cron after the week's W and X and before that day (a Sunday reviewer: Saturday,
@@ -472,14 +496,17 @@ Delete every fictional row.
     is false once B moves; unknown, or no yes → B's default, Mon, hours after W, off-minute. Either
     way write B's `cron` / `cadence` and § Notification `BRIEF FIRES` here, once. A
     Monday brief read on Sunday is six days old.
+   *Plain words:* pull requests — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group I — Tooling → `OPERATOR.md` § Tooling
 29. **Do you have a browser-driving setup** for `browser_queue.md`? → `BROWSER:` with the facts that make it
     work.
+   *Plain words:* browser-driving setup — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 30. **A bulk-LLM offload** for cheap many-row work? If yes → the `BULK PLATFORM:` line (`/offload-bulk` reads
     it); if no, write `none — bulk work uses subagents and costs more` on that same line. If the line points at
     a procedure file, that file must exist in the fork; otherwise `— not present in this fork (TBD — operator
     copies it in, or the pointer is dropped)` on the same line. A stale pointer is worse than a missing one.
+   *Plain words:* bulk-LLM offload — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 30b. **Optional — is `SEC_USER_AGENT` set on the scheduler environment** for
     `scripts/sec_balance_sheet_screen.py` (`SETUP.md` §3)? → the `SEC_USER_AGENT:` line in § Tooling: `set on
     the scheduler environment (<date>) — value not recorded here`, or the default `not set — runs read balance
@@ -487,6 +514,7 @@ Delete every fictional row.
     holds a contact address. If set, `www.sec.gov` and `data.sec.gov` keep their `sources.md` row and their q.17
     allowlist boxes; not set → both rows and boxes stay too (a human-run script still needs them). *Why:* the script refuses without it, and a run that does not know which applies reports a
     refusal as a failed screen.
+   *Plain words:* `SEC_USER_AGENT` — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group J — Leak patterns → `.leak-patterns` (from `.leak-patterns.example`)
 31. **Every ticker you hold, have held (the struck-through rows from Group B), or watch. Your name, handles,
@@ -507,6 +535,7 @@ Delete every fictional row.
     aggregator name, run `grep -rniE '(^|[^[:alnum:]])(<p>)([^[:alnum:]]|$)' REFERENCE PROMPTS RUNNERS/*.md` and say the hit count, so the
     operator can choose a narrower pattern. **This paragraph is itself
     swept; it must contain no literal that could be one of your patterns.**
+   *Plain words:* aggregator, sweep — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 32. **Set the sweep's scope, then adjudicate to CLEAN.** In a private fork the operator's own files —
     `INPUTS/portfolio.md`, `INPUTS/standard.md`, `INPUTS/sources.md`, `LEDGER/*.md`, `OPERATOR.md`,
     `TESTS/RUN_*.md`, `DIGEST/20*.md` (the weekly briefs), `RUNNERS/routines.json`, `.leak-patterns` — are *supposed* to hold positions; sweeping
@@ -535,6 +564,7 @@ Delete every fictional row.
     i.e. six routines that cannot write back. **A sweep that is not CLEAN is a ✗ on the coverage list, never a
     TBD.** Run it **after the last file is written**, and paste the count verbatim with the checkout path replaced by `.`
     — the path carries the host's account name.
+   *Plain words:* routines, adjudicate — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Finish — the coverage checklist (print it; do not skip it)
 **Verify the scaffold:** the `EX-` grep from Group 0b prints nothing; `grep -rl '<pending' LEDGER/ INPUTS/`

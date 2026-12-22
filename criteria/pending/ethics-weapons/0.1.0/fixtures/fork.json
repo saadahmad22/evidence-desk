@@ -1,0 +1,66 @@
+{
+ "about": "ethics-weapons@0.1.0 with the operator's value filled in a copy (criteria/ethics_eval.py): the verdict evaluate.py gives each fixture company there. The shipped package holds the value open.",
+ "fill": {
+  "act_weapons_controversial": {},
+  "act_weapons_nuclear": {},
+  "act_weapons_conventional": {
+   "share.threshold": 0.05
+  }
+ },
+ "cases": [
+  {
+   "company": "EX-WPN1",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_weapons_controversial": "FAIL",
+    "B7/act_weapons_conventional": "PASS",
+    "B7/act_weapons_nuclear": "PASS"
+   }
+  },
+  {
+   "company": "EX-WPN2",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_weapons_controversial": "PASS",
+    "B7/act_weapons_conventional": "PASS",
+    "B7/act_weapons_nuclear": "FAIL"
+   }
+  },
+  {
+   "company": "EX-WPN3",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_weapons_controversial": "PASS",
+    "B7/act_weapons_conventional": "FAIL",
+    "B7/act_weapons_nuclear": "PASS"
+   }
+  },
+  {
+   "company": "EX-WPN4",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_weapons_controversial": "PASS",
+    "B7/act_weapons_conventional": "PASS",
+    "B7/act_weapons_nuclear": "PASS"
+   }
+  },
+  {
+   "company": "EX-WPN5",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "tests": {
+    "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+    "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+    "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+   }
+  },
+  {
+   "company": "EX-WPN6",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "tests": {
+    "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+    "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+    "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+   }
+  }
+ ]
+}

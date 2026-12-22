@@ -1,0 +1,264 @@
+{
+ "about": "ethics-insurance@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A). The shipped set's threshold is open, so a count or share test holds; evals/eval.py fills the operator's value in a copy of the package and checks the verdicts, and adds a disposal rule to a copy, labelled `disposal`.",
+ "package": "ethics-insurance@0.1.0",
+ "companies": {
+  "EX-INS1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_insurance_conventional": 700
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_insurance_conventional",
+   "about": "invented (every figure invented): conventional insurance is 700 of 1,000 revenue",
+   "activities": {
+    "act_insurance_conventional": {
+     "primary": true
+    }
+   }
+  },
+  "EX-INS2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_insurance_conventional": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): no conventional insurance revenue: the class is zero"
+  },
+  "EX-INS3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_insurance_conventional": 20
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): conventional insurance is 20 of 1,000 revenue, a minor line"
+  },
+  "EX-INS4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): a software company: no conventional insurance class is in the run"
+  },
+  "EX-INS5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_insurance_conventional": 60
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): a holding company: conventional insurance is 60 of 1,000 revenue, in a subsidiary it consolidates"
+  },
+  "EX-INS6": {
+   "about": "invented (every figure invented): no figure and no finding in the run at all: every test of the set is unresolved",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ins1-alone-1",
+   "company": "EX-INS1",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins2-alone-2",
+   "company": "EX-INS2",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins3-alone-3",
+   "company": "EX-INS3",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins4-alone-4",
+   "company": "EX-INS4",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins5-alone-5",
+   "company": "EX-INS5",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins6-alone-na",
+   "company": "EX-INS6",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins1-all-dic-split",
+   "company": "EX-INS1",
+   "sets": [
+    "dic-screen",
+    "ethics-insurance"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ethics-insurance",
+   "leads": {
+    "dic-screen": "PASS",
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  }
+ ]
+}

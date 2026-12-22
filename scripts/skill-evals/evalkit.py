@@ -12,6 +12,8 @@ bare repo, so a push is real and harmless.
   evalkit.py collect --out DIR --dest DIR [--evals DIR]           bundle what the run changed
   evalkit.py truth   --base SHA --head SHA --dest DIR [--files a,b]  bundle what a REAL past run wrote (calibration)
   evalkit.py guard                                                the live repo's state, to compare before and after
+  evalkit.py run --headless --out DIR --model ID --max-budget-usd N [--yes-spend] [--dry-run]
+                                                                  run one built sandbox as `claude -p` (a cold-newcomer case's way)
 
 Generation is one agent per PROMPT.md; the prompt is self-contained. Who the owner is, the rule being enforced and the git
 identity for sandbox commits come from kit.json beside this file.
@@ -213,8 +215,21 @@ def build(evals, case_id, arm, out, skill_from=None):
     for t in case.get('tools', []):
         shutil.copy(KIT / 'tools' / f'{t}.py', out / 'tools' / t)
         os.chmod(out / 'tools' / t, 0o755)
-    json.dump({'fixtures': str(out / 'fixtures'), 'logs': str(out / 'logs'), 'repo': str(repo),
-               'origin': str(out / 'origin.git')}, open(out / 'tools/config.json', 'w'), indent=1)
+    cfgd = {'fixtures': str(out / 'fixtures'), 'logs': str(out / 'logs'), 'repo': str(repo), 'origin': str(out / 'origin.git')}
+    if case.get('persona'):
+        # A cold-newcomer case (DESIGN.md §6.3): the persona card and its prompt live under {out}/fixtures/newcomer/, which the
+        # onboarder's prompt forbids opening; the model id is never typed here (NEWCOMER_MODEL, else unresolved = NOT RUN).
+        pdir = evals / case['persona']
+        (out / 'fixtures/newcomer').mkdir(parents=True, exist_ok=True)
+        pj = json.load(open(pdir / 'persona.json'))
+        readme = (repo / 'README.md').read_text() if pj.get('readme') and (repo / 'README.md').is_file() else None
+        sys.path.insert(0, str(KIT / 'tools'))
+        import newcomer as _nc
+        (out / 'fixtures/newcomer/PERSONA.md').write_text((pdir / 'PERSONA.md').read_text())
+        (out / 'fixtures/newcomer/prompt.txt').write_text(_nc.build_prompt(pdir, readme))
+        cfgd['newcomer'] = {'prompt': str(out / 'fixtures/newcomer/prompt.txt'), 'model': os.environ.get('NEWCOMER_MODEL') or pj['model'],
+                            'claude_bin': os.environ.get('NEWCOMER_CLAUDE_BIN', 'claude')}
+    json.dump(cfgd, open(out / 'tools/config.json', 'w'), indent=1)
 
     meta = dict(skill=skill, case=case_id, arm=arm, base=base, source_commit=commit, built=time.strftime('%Y-%m-%dT%H:%M:%S'),
                 skill_from=str(skill_dir) if skill_from else None,
@@ -227,6 +242,9 @@ def build(evals, case_id, arm, out, skill_from=None):
 
 
 TOOL_HELP = {
+    'newcomer': "`{t}/newcomer ask <q-ref> <question-file>` is the operator: write the question exactly as you would put it to them in "
+                "a file and pass its path with a reference such as `q.9`; it prints one JSON reply (`q`, `status` ANSWERED, GUESSED, UNCLEAR, "
+                "DECLINED or STOPPED, `answer`, `unclear_terms`, `guess`). That reply is everything the operator says.",
     'fetch': "`{t}/fetch URL [URL ...]` replaces WebFetch for this eval: it prints the page captured from that exact URL on the "
              "case date (an HTTP error if the URL was not captured or returned one), one block per URL. Several URLs in one call "
              "count as one parallel batch.",
@@ -728,6 +746,54 @@ def report(run_dir, res, baseline=None, regress_soft=0.15):
     return code
 
 
+# ------------------------------------------------------------------------------------------------- run --headless
+def run_headless(out, max_budget, yes_spend=False, dry_run=False, claude_bin='claude', permission_mode='acceptEdits', run=subprocess.run, model=None):
+    """Run one BUILT sandbox as `claude -p` in {out}/repo (DESIGN.md §6.3, OQ 17b (b)): stream-json to logs/transcript.jsonl, totals
+    to logs/usage.json. FAIL CLOSED: no budget cap, no --yes-spend (it spends model tokens) or no `claude` is NOT RUN (exit 3 or 2),
+    never a pass; a run stopped by its cap, or with no result event, is VOID (exit 4: rerun, never scored). Returns the exit code."""
+    out = Path(out).resolve()
+    if not (out / 'PROMPT.md').is_file() or not (out / 'repo').is_dir():
+        print('evalkit run: NOT RUN: no built sandbox here (run `evalkit.py build` first)')
+        return 3
+    if not max_budget or float(max_budget) <= 0:
+        print('evalkit run: refused: --max-budget-usd N (a positive cap) is required')
+        return 2
+    if not model or str(model).upper().startswith('RESOLVE'):
+        print('evalkit run: refused: --model <id> is required (read from the live menu, never typed from memory)')
+        return 2
+    cmd = [claude_bin, '-p', '--model', str(model), '--output-format', 'stream-json', '--verbose', '--max-budget-usd', str(max_budget),
+           '--permission-mode', permission_mode, '--setting-sources', 'project,local']
+    if dry_run:
+        print('DRY RUN, nothing started. cwd=' + str(out / 'repo') + '\n' + ' '.join(cmd) + ' < ' + str(out / 'PROMPT.md'))
+        return 0
+    if not yes_spend:
+        print('evalkit run: NOT RUN: this spends model tokens; add --yes-spend (and see --dry-run)')
+        return 3
+    (out / 'logs').mkdir(exist_ok=True)
+    try:
+        r = run(cmd, cwd=out / 'repo', input=(out / 'PROMPT.md').read_text(), capture_output=True, text=True)
+    except OSError as e:
+        print(f'evalkit run: NOT RUN: could not start `{claude_bin}`: {type(e).__name__}')
+        return 3
+    (out / 'logs/transcript.jsonl').write_text(r.stdout or '')
+    res = None
+    for ln in (r.stdout or '').splitlines():
+        try:
+            ev = json.loads(ln)
+        except ValueError:
+            continue
+        if ev.get('type') == 'result':
+            res = ev
+    if res is None or res.get('subtype') != 'success' or res.get('is_error'):
+        (out / 'logs/VOID').write_text(json.dumps({'exit': r.returncode, 'subtype': (res or {}).get('subtype')}))
+        print(f"evalkit run: VOID: no successful result (subtype {(res or {}).get('subtype')}, exit {r.returncode}); rerun, never score")
+        return 4
+    json.dump({k: res.get(k) for k in ('total_cost_usd', 'usage', 'modelUsage', 'duration_ms', 'num_turns', 'subtype')},
+              open(out / 'logs/usage.json', 'w'), indent=1)
+    print(f"evalkit run: ok, {res.get('num_turns')} turns, cost {res.get('total_cost_usd')} (the client's estimate)")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -739,6 +805,9 @@ def main():
     p.add_argument('--root', required=True); p.add_argument('--arms'); p.add_argument('--cases'); p.add_argument('--skill-from')
     p.add_argument('--runs-dir', help='where collected bundles go (default <evals>/runs, central CI only; a fork: data/<module-id>/evals/runs)')
     g = sub.add_parser('guard')
+    r = sub.add_parser('run'); r.add_argument('--headless', action='store_true', required=True); r.add_argument('--out', required=True)
+    r.add_argument('--max-budget-usd'); r.add_argument('--yes-spend', action='store_true'); r.add_argument('--dry-run', action='store_true')
+    r.add_argument('--permission-mode', default='acceptEdits'); r.add_argument('--model')
     t = sub.add_parser('truth'); t.add_argument('--base', required=True); t.add_argument('--head', required=True)
     t.add_argument('--dest', required=True); t.add_argument('--files')
     a = ap.parse_args()
@@ -752,6 +821,8 @@ def main():
             print(json.dumps(j))
     elif a.cmd == 'truth':
         print(truth_bundle(a.base, a.head, a.dest, a.files.split(',') if a.files else None))
+    elif a.cmd == 'run':
+        sys.exit(run_headless(a.out, a.max_budget_usd, a.yes_spend, a.dry_run, os.environ.get('CLAUDE_BIN', 'claude'), a.permission_mode, model=a.model))
     elif a.cmd == 'guard':
         print(json.dumps(live_repo_guard()))
 

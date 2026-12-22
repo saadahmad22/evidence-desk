@@ -1,5 +1,7 @@
 # Setup — about 30 minutes, most of it filling in your positions
 
+> Project words such as fork, routine, sleeve or screen are each explained in one plain sentence in [`GLOSSARY.md`](GLOSSARY.md).
+
 You need: a GitHub account with `gh` authenticated, `python3`, an agent that can run on a schedule with web access,
 and your holdings.
 

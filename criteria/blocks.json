@@ -53,7 +53,7 @@
   {"id": "B11", "name": "published_list", "test": "published list", "applies_to": "list sets (OQ 14g); a religious screening set carries no B11 value",
    "fields": ["list_id", "publisher", "url", "edition", "categories", "match_rule", "entity_scope", "max_age_days", "on_breach"]}
  ],
- "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "total_revenue", "total_income", "revenue_plus_other_income"],
+ "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "larger_of_market_cap_and_total_assets", "total_revenue", "total_income", "revenue_plus_other_income"],
  "windows": ["spot", "avg_36m_month_end", "avg_24m_month_end", "avg_12m_month_end"],
  "lines": {
   "cash_non_earning":            {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "cash_non_earning"},

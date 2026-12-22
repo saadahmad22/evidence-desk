@@ -1,0 +1,74 @@
+# scripts/glossary_terms.txt: the project words the /onboard questions use, one per line (read by glossary_check.py).
+# Both ways: every term here must have a GLOSSARY.md entry, and every structural token glossary_check.py finds in a
+# question (a backtick field name, an ALL-CAPS label, a run-step id, an N/A code, E-id) must be listed here.
+# Plain-English words the project uses in its own sense are curated here by hand: add one when a question gains it.
+fork
+routine
+routines
+scheduler
+sleeve
+harvest
+aggregator
+screen
+standard
+certified
+cross-check
+adjustment rule
+purification
+numerator
+denominator
+undefined
+determination
+egress allowlist
+sandbox
+benchmark
+backtest
+primary domain
+themes
+hidden-catalyst
+invariants
+run host
+leak sweep
+leak pattern
+lane 2
+pull request
+desk
+ledger
+cron
+ticker
+candidate floor
+bulk-LLM offload
+browser-driving setup
+smoke run
+small-cap
+horizon
+fire days
+tax treatment
+signal
+hold-never-add
+cadence
+demotion rule
+in force or only proposed
+trigger
+placement and funding rules
+sweep
+scope
+clean
+w6
+platform
+margin
+share lending
+interest-bearing cash programs
+readings
+spread
+breach
+lends
+purification split
+probation trigger
+trade ticket
+cap by factor
+daily holdings file
+clone
+size band
+compliance action
+adjudicate

@@ -1,0 +1,185 @@
+{
+ "set": "ethics-insurance@0.1.0",
+ "display": "ethics-insurance",
+ "binding": "overlay",
+ "framework": "ethical",
+ "authority": "template",
+ "values_kind": "scaffold",
+ "header": {
+  "standard": "ethics-insurance scaffold: conventional insurance (an overlay)",
+  "source": "N/A·NOT SOURCED (a scaffold: the template defines the activity and the test; every threshold is the operator's)",
+  "published": "N/A·NOT SOURCED (no publisher: the menu's sources carry their own dates)",
+  "verified": "2026-12-21 (each menu source quoted from the page as served that day; sha256 of its text in citations.json)",
+  "reading": "the menu's pages, each read on 2026-12-21: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the operator's own value, labelled user-authored",
+   "rule": "the standard",
+   "where": "the fork's copy of this scaffold"
+  },
+  {
+   "tier": "T2",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no second source is read for this set"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "the operator's own edition in the fork (`<set-id>+local`), or a new version of this scaffold",
+ "values": [
+  {
+   "block": "B1",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B2",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B3",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B4",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B6",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B7",
+   "set": "ethics-insurance@0.1.0",
+   "status": "open",
+   "term_id": "INS-Q1",
+   "term": "whether conventional insurance alone or all insurance excludes a company, and by what test",
+   "interim": "none: held until the operator fills the value",
+   "test": "per entry (entries)",
+   "sectors": [
+    "conventional insurance revenue as a share of total revenue; option: all insurance, takaful included"
+   ],
+   "entries": {
+    "act_insurance_conventional": {
+     "test": "revenue_share",
+     "share": {
+      "numerator_classes": [
+       "rev_insurance_conventional"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": null
+     },
+     "entity_scope": "consolidated",
+     "text": "conventional insurance revenue over total revenue",
+     "status": "open",
+     "term_id": "INS-Q1",
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+    }
+   },
+   "menu": [
+    {
+     "test": "revenue_share",
+     "threshold": 0.05,
+     "label": "FTSE Yasaar's 5% of total revenue line (its conventional-finance sector), applied here to conventional insurance revenue only",
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+     "label_status": "F",
+     "cites": [
+      "INS-C1",
+      "INS-C2"
+     ]
+    },
+    {
+     "threshold": "operator",
+     "label": "all insurance, takaful included, or my own rule (user-authored)"
+    }
+   ],
+   "cites": [
+    "INS-C1",
+    "INS-C2"
+   ],
+   "open_terms": [
+    {
+     "term_id": "INS-Q2",
+     "field": "sectors",
+     "term": "a \"core business\" test or an all-insurance scope: no source on the menu defines either",
+     "interim": "none: held until the operator states the test",
+     "cites": [
+      "INS-C1"
+     ]
+    }
+   ],
+   "revisable_if": "the operator chooses the scope and the test"
+  },
+  {
+   "block": "B8",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "ethics-insurance@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-insurance carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a business activity."
+   }
+  }
+ ]
+}

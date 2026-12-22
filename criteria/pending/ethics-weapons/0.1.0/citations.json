@@ -1,0 +1,44 @@
+{
+ "_note": "Menu citations of ethics-weapons@0.1.0, fetched 2026-12-21.",
+ "citations": [
+  {
+   "id": "WPN-C1",
+   "tier": "msci",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Screened_Indexes_Methodology_20260217.pdf",
+   "quote": "All companies with any tie to Controversial Weapons (cluster munitions, landmines, depleted uranium weapons, biological/chemical weapons, blinding lasers,",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Screened_Indexes_Methodology_20260217.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "384e420b6b89207076794b20a2dd3de7ddab3d2f4657ff57984e643fb41af9ad",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "menu tier 1: controversial weapons, any tie (MSCI Screened Indexes Methodology, February 2026)"
+  },
+  {
+   "id": "WPN-C2",
+   "tier": "msci",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Screened_Indexes_Methodology_20260217.pdf",
+   "quote": "All companies that manufacture nuclear warheads and/or whole nuclear missiles.",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Screened_Indexes_Methodology_20260217.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "384e420b6b89207076794b20a2dd3de7ddab3d2f4657ff57984e643fb41af9ad",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "menu tier 2: nuclear weapons, producer (MSCI Screened, February 2026)"
+  },
+  {
+   "id": "WPN-C3",
+   "tier": "usccb",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%202021%20(003).pdf",
+   "quote": "Policy III. 1: The USCCB will not invest in firms that derive any revenue from the production of weapons inconsistent with Catholic teaching on war (e.g., biological and chemical weapons, landmines, nuclear weapons, weapons of mass destruction, etc.).",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%202021%20(003).pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "b4469a5b6f5ae44371a6aed5f5ddf47be4f2252611ef8f7824618774c6e68a01",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "menu tiers 1-2: any revenue from the production of such weapons (USCCB Policy III.1)"
+  }
+ ]
+}

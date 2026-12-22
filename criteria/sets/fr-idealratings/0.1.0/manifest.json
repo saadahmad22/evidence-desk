@@ -1,0 +1,71 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.fr-idealratings",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "FR IdealRatings Islamic Indices Index Methodology v1.1 (March 2024) with its Shariah mandate screening criteria factsheet: interest-bearing debt, and cash, deposits and interest-bearing investments, each <= 30% of the 12-month average market cap; non-compliant and interest income <= 5% of total income; cash, deposits and receivables <= 67% of total assets; no preferred shares",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "dangling-citation"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2024-03",
+  "term_prefix": "FRIR",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/fr-idealratings/0.1.0/evals/eval.py"
+  ]
+ }
+}

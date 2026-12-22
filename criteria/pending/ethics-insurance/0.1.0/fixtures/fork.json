@@ -1,0 +1,52 @@
+{
+ "about": "ethics-insurance@0.1.0 with the operator's value filled in a copy (criteria/ethics_eval.py): the verdict evaluate.py gives each fixture company there. The shipped package holds the value open.",
+ "fill": {
+  "act_insurance_conventional": {
+   "share.threshold": 0.05
+  }
+ },
+ "cases": [
+  {
+   "company": "EX-INS1",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_insurance_conventional": "FAIL"
+   }
+  },
+  {
+   "company": "EX-INS2",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_insurance_conventional": "PASS"
+   }
+  },
+  {
+   "company": "EX-INS3",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_insurance_conventional": "PASS"
+   }
+  },
+  {
+   "company": "EX-INS4",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "tests": {
+    "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+   }
+  },
+  {
+   "company": "EX-INS5",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_insurance_conventional": "FAIL"
+   }
+  },
+  {
+   "company": "EX-INS6",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "tests": {
+    "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+   }
+  }
+ ]
+}

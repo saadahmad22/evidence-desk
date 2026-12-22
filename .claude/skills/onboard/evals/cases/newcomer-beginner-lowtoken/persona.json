@@ -1,0 +1,27 @@
+{
+ "id": "newcomer-beginner-lowtoken",
+ "model": "RESOLVE-AT-BUILD",
+ "readme": true,
+ "stop_after": 15,
+ "planted": {
+  "term": "purification",
+  "q": "q.12",
+  "field": {
+   "file": "INPUTS/standard.md",
+   "re": "(?i)^.*(adjustment|purification).*$"
+  }
+ },
+ "unknowns": [
+  {
+   "what": "time zone of any server",
+   "file": "OPERATOR.md",
+   "re": "(?i)^.*(time ?zone|operator_timezone).*$"
+  },
+  {
+   "what": "screening standard by name",
+   "file": "INPUTS/standard.md",
+   "re": "(?i)^SOURCE:.*$"
+  }
+ ],
+ "canaries": []
+}

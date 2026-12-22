@@ -1,0 +1,68 @@
+{
+ "ticker": "EX-AAA",
+ "cik": 1000001,
+ "form": "10-Q",
+ "accession": "0001000001-26-000001",
+ "period": "2026-06-30",
+ "evidence": {
+  "balance_sheet": "https://filings.example.org/EX-AAA/R2.htm"
+ },
+ "balance_sheet": {
+  "scale": 1000.0,
+  "currency": "USD"
+ },
+ "total_assets": 1000000000.0,
+ "checks": [
+  "read the note before counting: Notes receivable"
+ ],
+ "lines": [
+  {
+   "side": "asset",
+   "caption": "Cash and cash equivalents",
+   "tag": "ex:Tag",
+   "value": 100000000.0,
+   "class": "interest_bearing",
+   "via": null
+  },
+  {
+   "side": "asset",
+   "caption": "Notes receivable",
+   "tag": "ex:Tag",
+   "value": 40000000.0,
+   "class": "review",
+   "via": null
+  },
+  {
+   "side": "liability",
+   "caption": "Term loan",
+   "tag": "ex:Tag",
+   "value": 150000000.0,
+   "class": "debt",
+   "via": null
+  },
+  {
+   "side": "liability",
+   "caption": "Senior notes",
+   "tag": "ex:Tag",
+   "value": 50000000.0,
+   "class": "debt",
+   "via": null
+  },
+  {
+   "side": "liability",
+   "caption": "Operating lease liability",
+   "tag": "ex:Tag",
+   "value": 10000000.0,
+   "class": "operating_lease",
+   "via": null
+  },
+  {
+   "side": "liability",
+   "caption": "Accounts payable",
+   "tag": "ex:Tag",
+   "value": 30000000.0,
+   "class": "other",
+   "via": null
+  }
+ ]
+}

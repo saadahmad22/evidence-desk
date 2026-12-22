@@ -1,0 +1,52 @@
+{
+ "about": "ethics-banking@0.1.0 with the operator's value filled in a copy (criteria/ethics_eval.py): the verdict evaluate.py gives each fixture company there. The shipped package holds the value open.",
+ "fill": {
+  "act_banking_interest": {
+   "share.threshold": 0.05
+  }
+ },
+ "cases": [
+  {
+   "company": "EX-BNK1",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_banking_interest": "FAIL"
+   }
+  },
+  {
+   "company": "EX-BNK2",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_banking_interest": "PASS"
+   }
+  },
+  {
+   "company": "EX-BNK3",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_banking_interest": "PASS"
+   }
+  },
+  {
+   "company": "EX-BNK4",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_banking_interest": "PASS"
+   }
+  },
+  {
+   "company": "EX-BNK5",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_banking_interest": "FAIL"
+   }
+  },
+  {
+   "company": "EX-BNK6",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "tests": {
+    "B7/act_banking_interest": "ACTIVITY-UNRESOLVED"
+   }
+  }
+ ]
+}

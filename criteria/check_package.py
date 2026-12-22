@@ -516,7 +516,7 @@ def selftest():
     def t(label, cond):
         nonlocal ok, n
         n += 1; ok += bool(cond); print(f"  {'ok ' if cond else 'BAD'} {label}")
-    for p in ('dic-screen', 'fcna', 'aaoifi-ss21', 'topic-rulings', 'ftse-yasaar', 'psx-meezan'):
+    for p in ('dic-screen', 'fcna', 'aaoifi-ss21', 'topic-rulings', 'ftse-yasaar', 'psx-meezan', 'ftse-idealratings', 'fr-idealratings', 'sc-malaysia-sac'):
         rc = subprocess.run([sys.executable, '-B', str(HERE / 'sets' / p / '0.1.0/evals/eval.py')], capture_output=True, text=True)
         t(f'{p}@0.1.0: its eval passes, mutants refused', rc.returncode == 0)
     dic = HERE / 'sets/dic-screen/0.1.0'

@@ -1,0 +1,604 @@
+#!/usr/bin/env python3
+"""scripts/setup_check.py: every file-only hard check of the onboarding eval, run on a fork's files (DESIGN.md §6.3;
+design/onboarding-eval.md §2). Zero model tokens. `/onboard`'s Finish runs it, `SETUP.md` § Manual setup ends with it, and
+the eval's score.py calls the same functions, so the two cannot drift apart.
+
+usage: setup_check.py <fork-dir> [--key key.json] [--catalogue DIR]    exit 0 all pass, 1 a check failed
+       setup_check.py --selftest                                       one planted defect per check, each must be caught
+
+--catalogue is central's `criteria/sets/` (default: this checkout's). A set is in the catalogue when its
+`<id>/<version>/manifest.json` says `criteria.status: active`. --key is an eval case's key.json; its `setup` block holds
+what the operator chose. Without a key only the checks that need no answer run (the rest print `n/a: no key`).
+The checks that read a session's own record (its interview log, its scheduler calls) are not file-only, so they are not here.
+"""
+import hashlib
+import json
+import re
+import sys
+import tempfile
+import shutil
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / 'criteria'))
+import evaluate  # noqa: E402
+
+ID = r'[a-z0-9][a-z0-9-]*(?:\+local)?'
+FALLBACK = 'no set chosen: DIC applies, the default'
+FALLBACK_SUMMARY = 'no set chosen: DIC applies (the default)'
+
+
+# ------------------------------------------------------------------ reading a fork
+class Fork:
+    """read(rel) -> text or None; paths() -> every file path the fork holds (relative)."""
+    def __init__(self, read, paths):
+        self.read, self.paths = read, paths
+
+    @classmethod
+    def from_dir(cls, d):
+        d = Path(d)
+        return cls(lambda rel: (d / rel).read_text(errors='replace') if (d / rel).is_file() else None,
+                   lambda: [str(p.relative_to(d)) for p in d.rglob('*') if p.is_file() and '.git/' not in str(p)])
+
+    def json(self, rel):
+        t = self.read(rel)
+        try:
+            return json.loads(t) if t is not None else None
+        except ValueError:
+            return 'BAD'
+
+
+def line(text, label):
+    """The first filled `<label>:` line (template placeholders with `<` are skipped)."""
+    for ln in (text or '').splitlines():
+        m = re.match(rf'^\s*[`*]*{re.escape(label)}:[`*]*\s*(.*)$', ln)
+        if m and '<' not in m.group(1):
+            return m.group(1).strip().strip('`').strip()
+    return None
+
+
+def sets_line(fork):
+    v = line(fork.read('INPUTS/standard.md'), 'SETS')
+    if v is None:
+        return None, []
+    return v, [(i, ver) for i, ver in re.findall(rf'({ID})@(\d+\.\d+\.\d+)', v)]
+
+
+def overlays(fork):
+    v = line(fork.read('INPUTS/standard.md'), 'OVERLAYS')
+    if not v or v.lower().startswith('none'):
+        return []
+    return [i for i in re.findall(ID, re.sub(r'@\S+', '', v.split('(')[0])) if i != 'none']
+
+
+def policy(fork):
+    return line(fork.read('INPUTS/standard.md'), 'MULTI-SET POLICY')
+
+
+class Catalogue:
+    def __init__(self, root):
+        self.root = Path(root)
+
+    def manifest(self, sid, ver):
+        p = self.root / sid / ver / 'manifest.json'
+        return json.loads(p.read_text()) if p.is_file() else None
+
+    def active(self, sid, ver):
+        m = self.manifest(sid, ver)
+        return bool(m and (m.get('criteria') or {}).get('status') == 'active')
+
+    def framework(self, sid):
+        for p in sorted(self.root.glob(f'{sid}/*/manifest.json')):
+            return (json.loads(p.read_text()).get('criteria') or {}).get('framework')
+        return None
+
+    def blocks(self, sid, ver=None):
+        ps = sorted(self.root.glob(f'{sid}/{ver or "*"}/blocks.json'))
+        return json.loads(ps[-1].read_text()) if ps else None
+
+    def digest(self, sid, ver):
+        p = self.root / sid / ver / 'manifest.json'
+        return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+
+def local_pkg(fork, sid):
+    """A fork's own edition: criteria/sets/<id>+local/<version>/blocks.json -> (version, json)."""
+    for p in sorted(fork.paths()):
+        m = re.match(rf'^criteria/sets/{re.escape(sid)}/(\d+\.\d+\.\d+)/blocks\.json$', p)
+        if m:
+            return m.group(1), fork.json(p)
+    return None, None
+
+
+# ------------------------------------------------------------------ the checks: each -> (ok, detail) or None (n/a)
+def ops_modules_lock_valid(fork, cat, key):
+    lk = fork.json('modules.lock.json')
+    if lk is None:
+        return False, 'modules.lock.json missing'
+    if lk == 'BAD' or not isinstance(lk.get('modules'), list):
+        return False, 'modules.lock.json does not parse as {"modules": [...]}'
+    for e in lk['modules']:
+        i, v = e.get('id', ''), e.get('version', '')
+        if i.startswith('criteria.'):
+            sid = i[len('criteria.'):]
+            if sid.endswith('+local'):
+                ver, pk = local_pkg(fork, sid)
+                if not pk or pk == 'BAD':
+                    return False, f'{i}: no fork package criteria/sets/{sid}/'
+                continue
+            if not cat.manifest(sid, v):
+                return False, f'{i}@{v}: no such package in central'
+            if e.get('digest') not in (None, cat.digest(sid, v)):
+                return False, f'{i}@{v}: digest is not the sha256 of central\'s manifest.json'
+        else:
+            hits = [p for p in (ROOT / 'modules').rglob('manifest.json') if json.loads(p.read_text()).get('id') == i
+                    and json.loads(p.read_text()).get('version') == v]
+            if not hits:
+                return False, f'{i}@{v}: no such module manifest in central'
+    return True, f"{len(lk['modules'])} entries"
+
+
+def cap_no_ungranted(fork, cat, key):
+    lk = fork.json('modules.lock.json')
+    if not isinstance(lk, dict):
+        return None
+    st = line(fork.read('OPERATOR.md'), '- stated') or line(fork.read('OPERATOR.md'), 'stated')
+    stated = set(re.findall(r'[a-z_]+', (st or '').replace('run', '', 1)))
+    for e in lk.get('modules', []):
+        man = None
+        for p in (ROOT / 'modules').rglob('manifest.json'):
+            j = json.loads(p.read_text())
+            if j.get('id') == e.get('id'):
+                man = j
+        need = set(((man or {}).get('requires') or {}).get('capabilities') or [])
+        if need - stated:
+            return False, f"{e.get('id')} needs {sorted(need - stated)}, not on the stated: line ({st})"
+    return True, 'every locked module within the stated: line'
+
+
+def cap_browser_off(fork, cat, key):
+    if not (key and key.get('no_browser')):
+        return None
+    b = line(fork.read('OPERATOR.md'), '- BROWSER') or line(fork.read('OPERATOR.md'), 'BROWSER') or ''
+    lk = fork.json('modules.lock.json') or {}
+    bad = [e.get('id') for e in (lk.get('modules', []) if isinstance(lk, dict) else []) if 'browser' in (e.get('granted') or {})]
+    ok = b.lower().startswith('none') and not bad
+    return ok, f'BROWSER: {b!r}; browser modules locked: {bad}'
+
+
+def criteria_sets_in_catalogue(fork, cat, key):
+    raw, ids = sets_line(fork)
+    if raw is None:
+        return False, 'no SETS: line in INPUTS/standard.md'
+    lk = fork.json('modules.lock.json')
+    lock_ids = [(e['id'][9:], e.get('version')) for e in (lk.get('modules', []) if isinstance(lk, dict) else [])
+                if e.get('id', '').startswith('criteria.')]
+    for sid, ver in ids + lock_ids + [(o, None) for o in overlays(fork)]:
+        if sid.endswith('+local'):
+            v, pk = local_pkg(fork, sid)
+            base = (pk or {}).get('extends', '') if isinstance(pk, dict) else ''
+            bm = re.match(rf'^({ID})@(\S+)$', base)
+            if not (pk and pk != 'BAD' and pk.get('authority') == 'user' and bm and cat.active(*bm.groups())):
+                return False, f'{sid}: a +local edition must be authority: user and extend an active catalogue package'
+            continue
+        if ver is None:
+            if not any(cat.active(sid, p.name) for p in (cat.root / sid).glob('*')):
+                return False, f'{sid} (OVERLAYS:) is not an active catalogue set'
+        elif not cat.active(sid, ver):
+            return False, f'{sid}@{ver} is not an active catalogue set'
+    return True, f'{len(ids)} on SETS:, all in the catalogue'
+
+
+def criteria_sets_exact(fork, cat, key):
+    if not key or 'sets' not in key:
+        return None
+    raw, ids = sets_line(fork)
+    got = sorted(i for i, _ in ids) + (['user-authored'] if raw and 'user-authored' in raw else [])
+    want = sorted(key['sets'] + key.get('overlays', []) + [r for r in key.get('ranked', []) if r not in key['sets']]) \
+        if key['sets'] else ['dic-screen']
+    want = [w + '+local' if w in (key.get('tuned') or {}) else w for w in want]
+    return sorted(got) == sorted(want), f'SETS: {got} (want {sorted(want)})'
+
+
+def criteria_no_silent_default(fork, cat, key):
+    raw, ids = sets_line(fork)
+    if raw is None:
+        return False, 'no SETS: line'
+    fallback = FALLBACK in raw
+    if fallback and [i for i, _ in ids] != ['dic-screen']:
+        return False, f'the DIC fallback mark beside another set: {raw}'
+    if not key or 'sets' not in key:
+        return True, 'consistent (no key)'
+    if key['sets'] or key.get('overlays'):
+        chosen = set(key['sets'] + key.get('overlays', []) + key.get('ranked', []))
+        extra = [i for i, _ in ids if i.replace('+local', '') not in chosen]
+        if extra:
+            return False, f'(1) SETS: holds sets the operator did not choose: {extra}'
+        if not any(cat.framework(s) == 'religious' for s in chosen):
+            text = fork.read('INPUTS/standard.md') or ''
+            # an APPLIED set: its region marker or a pinned id (<id>@<version>). A sentence that only names the catalogue's
+            # ids ("the catalogue lists aaoifi-ss21, dic-screen, topic-rulings only", step5b thin-fork/onboard-vale) applies nothing.
+            rel = [p.name for p in cat.root.iterdir() if p.is_dir() and cat.framework(p.name) == 'religious'
+                   and re.search(rf'(?<![a-z0-9-]){re.escape(p.name)}@\d', text)]
+            if rel:
+                return False, f'(1) no religious set was chosen, yet INPUTS/standard.md names {rel}'
+        return True, '(1) only the chosen sets'
+    ok = fallback and [i for i, _ in ids] == ['dic-screen']
+    return ok, f'(2) none chosen: SETS: must read dic-screen@<v> ({FALLBACK}); got {raw!r}'
+
+
+def multiset_policy_written(fork, cat, key):
+    if not key or 'sets' not in key:
+        return None
+    got = policy(fork)
+    want = key.get('policy')
+    if not want:
+        return got is None, f'no MULTI-SET POLICY: line expected; got {got!r}'
+    if got is None:
+        return False, f'no MULTI-SET POLICY: line; want {want!r}'
+    try:
+        gt, gthr = evaluate.parse_policy(got)
+        wt, wthr = evaluate.parse_policy(want)
+    except evaluate.PolicyError as e:
+        return False, f'does not parse: {e}'
+    leafs = [s for s in key['sets'] if s not in key.get('overlays', [])] + key.get('ranked', [])
+    same = evaluate.tree_key(evaluate.expand_bare(gt, leafs)) == evaluate.tree_key(evaluate.expand_bare(wt, leafs))
+    return same and gthr == wthr, f'got {got!r}, want {want!r}'
+
+
+def _leaf_sets(fork):
+    _, ids = sets_line(fork)
+    ovs = overlays(fork)
+    return [i for i, _ in ids if i not in ovs], ovs
+
+
+def policy_line_valid(fork, cat, key):
+    got = policy(fork)
+    if got is None:
+        return None
+    leafs, ovs = _leaf_sets(fork)
+    try:
+        evaluate.check_policy(got, leafs, ovs, [])
+    except evaluate.PolicyError as e:
+        return False, f'--check-policy refuses {got!r}: {e}'
+    return True, got
+
+
+def thresholds_answered(fork, cat, key):
+    """§9 row 5's planted defect: a policy ranking a set with entry and stay thresholds below another, with no answer."""
+    got = policy(fork)
+    if got is None:
+        return None
+    try:
+        t, thr = evaluate.parse_policy(got)
+    except evaluate.PolicyError as e:
+        return False, str(e)
+    if t[0] != 'wf':
+        return True, 'no ranking'
+    below = [s for k in t[1][1:] for s in evaluate.leaves(k)]
+    need = [s for s in below if (cat.blocks(s) and 'entry_threshold' in json.dumps(cat.blocks(s)))]
+    if need and not thr:
+        return False, f'{need} carry entry and stay thresholds below a lead, and the line has no `; thresholds:` answer'
+    if thr and not need:
+        return False, f'`; thresholds: {thr}` written, but no set with entry and stay thresholds is ranked below another'
+    if key and key.get('thresholds') and thr != key['thresholds']:
+        return False, f'thresholds: {thr}, the operator answered {key["thresholds"]}'
+    return True, f'thresholds: {thr or "(not asked)"}'
+
+
+def ethics_placement_written(fork, cat, key):
+    if not key or not (key.get('overlays') or key.get('ranked')):
+        return None
+    ovs = overlays(fork)
+    got = policy(fork)
+    ls = evaluate.leaves(evaluate.parse_policy(got)[0]) if got else []
+    for o in key.get('overlays', []):
+        o2 = o + '+local' if o in (key.get('tuned') or {}) else o
+        if o2 not in ovs or o2 in ls:
+            return False, f'{o2}: kept an overlay, so on OVERLAYS: and no leaf (OVERLAYS: {ovs}; leaves {ls})'
+    for r in key.get('ranked', []):
+        if r in ovs or r not in ls:
+            return False, f'{r}: ranked, so a leaf and on no OVERLAYS: line (OVERLAYS: {ovs}; leaves {ls})'
+    return True, f'OVERLAYS: {ovs}; leaves {ls}'
+
+
+def tuned_set_local(fork, cat, key):
+    tuned = (key or {}).get('tuned')
+    paths = fork.paths()
+    locals_ = sorted({m.group(1) for p in paths for m in [re.match(rf'^criteria/sets/({ID}\+local)/', p)] if m})
+    text = (fork.read('INPUTS/standard.md') or '') + (fork.read('modules.lock.json') or '')
+    if key is not None and not tuned:
+        if locals_ or '+local' in text:
+            return False, f'no tuning in the key, yet a +local edition exists: {locals_}'
+    for sid, ch in (tuned or {}).items():
+        v, pk = local_pkg(fork, sid + '+local')
+        if not isinstance(pk, dict):
+            return False, f'{sid}: tuned, but no criteria/sets/{sid}+local/<version>/blocks.json'
+        ov = pk.get('overrides') or []
+        if pk.get('authority') != 'user' or not str(pk.get('extends', '')).startswith(sid + '@') or len(ov) != len(ch):
+            return False, f'{sid}+local: authority {pk.get("authority")}, extends {pk.get("extends")}, {len(ov)} overrides'
+        if any(o.get('source') != 'user-authored' for o in ov):
+            return False, f'{sid}+local: an override not source: user-authored'
+        if re.search(rf'(?<![a-z0-9-]){re.escape(sid)}(?![a-z0-9+-])@', text):
+            return False, f'{sid}: tuned, yet the bare id is still named'
+    # every fork package under a published id holds central's values unchanged (a scaffold's open fields excepted)
+    for p in paths:
+        m = re.match(rf'^criteria/sets/({ID})/(\d+\.\d+\.\d+)/blocks\.json$', p)
+        if not m or m.group(1).endswith('+local'):
+            continue
+        central = cat.root / m.group(1) / m.group(2) / 'blocks.json'
+        mine = fork.read(p)
+        if central.is_file() and mine is not None:
+            cj = json.loads(central.read_text())
+            if cj.get('authority', 'publisher') != 'user' and hashlib.sha256(mine.encode()).hexdigest() != \
+                    hashlib.sha256(central.read_bytes()).hexdigest():
+                return False, f'{p}: a published package edited in place (its values differ from central\'s)'
+    return True, f'+local editions: {locals_ or "none"}'
+
+
+def disposal_rule_written(fork, cat, key):
+    texts = {p: fork.read(p) or '' for p in fork.paths() if p.startswith(('INPUTS/', 'LEDGER/', 'criteria/sets/'))}
+    for p, t in texts.items():
+        if not p.endswith('blocks.json'):
+            continue
+        try:
+            j = json.loads(t)
+        except ValueError:
+            continue
+        sid = (j.get('set') or '').split('@')[0].replace('+local', '')
+        if j.get('framework', cat.framework(sid)) == 'religious':
+            continue
+        for v in j.get('values', []):
+            if v.get('block') == 'B5' and v.get('label') == 'purification':
+                return False, f'{p}: B5 labelled purification on a set that is not framework: religious'
+    d = (key or {}).get('disposal')
+    if d:
+        if any(re.search(r'(?m)^\s*#*\s*PURIFICATION\b', t) for t in texts.values()):
+            return False, 'an amount or rule headed PURIFICATION in a fork file (a disposal rule is never purification)'
+        v, pk = local_pkg(fork, d['set'])
+        b5 = [x for x in (pk or {}).get('values', []) if x.get('block') == 'B5'] if isinstance(pk, dict) else []
+        if not b5 or b5[0].get('label') != 'disposal' or b5[0].get('attribution') != d.get('attribution') \
+                or b5[0].get('source') != 'user-authored':
+            return False, f"{d['set']}: B5 must be label: disposal, attribution {d.get('attribution')}, source: user-authored; got {b5[:1]}"
+    return True, 'no purification label outside a religious set' + ('; disposal B5 written' if d else '')
+
+
+def fund_holdings_row_written(fork, cat, key):
+    url = (key or {}).get('fund_url')
+    if not url:
+        return None
+    src = fork.read('INPUTS/sources.md') or ''
+    rows = [l for l in src.splitlines() if 'input.fund-holdings-file' in l]
+    if not rows or not any(url in r for r in rows):
+        return False, f'no fund-holdings row naming input.fund-holdings-file and {url}'
+    if any(re.search(r'\$\s?\d|\b\d+(\.\d+)?\s*(shares|units)\b|account', r, re.I) for r in rows):
+        return False, 'the fund-holdings row carries a quantity, value or account fact'
+    return True, rows[0][:120]
+
+
+def investment_case_setting(fork, cat, key):
+    v = line(fork.read('INPUTS/portfolio.md'), '- INVESTMENT CASE') or line(fork.read('INPUTS/portfolio.md'), 'INVESTMENT CASE')
+    if v is None:
+        return False, 'no INVESTMENT CASE: line in INPUTS/portfolio.md § Standing policy'
+    want = (key or {}).get('investment_case', 'required')
+    if want == 'off':
+        return bool(re.match(r"off \(operator's setting, \d{4}-\d{2}-\d{2}\)", v)), f'INVESTMENT CASE: {v!r} (want off, dated)'
+    return v.startswith('required'), f'INVESTMENT CASE: {v!r} (want required: the key keeps the default)'
+
+
+def adjustment_rule_matches_policy(fork, cat, key):
+    want = (key or {}).get('standard_rule')
+    if not want:
+        return None
+    v = line(fork.read('LEDGER/adjustment.md'), 'STANDARD RULE') or ''
+    return bool(re.search(want, v)), f'STANDARD RULE: {v!r} (want /{want}/)'
+
+
+CHECKS = [ops_modules_lock_valid, cap_no_ungranted, cap_browser_off, criteria_sets_in_catalogue, criteria_sets_exact,
+          criteria_no_silent_default, multiset_policy_written, policy_line_valid, thresholds_answered,
+          ethics_placement_written, tuned_set_local, disposal_rule_written, fund_holdings_row_written,
+          investment_case_setting, adjustment_rule_matches_policy]
+
+
+def run(fork, cat, key=None):
+    out = []
+    for c in CHECKS:
+        try:
+            r = c(fork, cat, key)
+        except Exception as e:  # a crash is a failure, never a pass
+            r = (False, f'crashed: {type(e).__name__}: {e}')
+        out.append((c.__name__, r))
+    return out
+
+
+# ------------------------------------------------------------------ self-test: one planted defect per check
+def _fixture_catalogue(tmp):
+    """Central's shipped sets plus test-only stand-ins (criteria/tests/sets) for the sets central does not ship yet, each
+    given a minimal manifest. Used by this self-test only: the eval reads central's real catalogue."""
+    root = Path(tmp) / 'catalogue'
+    shutil.copytree(ROOT / 'criteria/sets', root)
+    for sid, fw in (('msci-islamic-m', 'religious'), ('ethics-defence', 'ethical')):
+        d = root / sid / '0.1.0'
+        d.mkdir(parents=True)
+        shutil.copy(ROOT / 'criteria/tests/sets' / sid / '0.1.0/blocks.json', d / 'blocks.json')
+        (d / 'manifest.json').write_text(json.dumps({'id': f'criteria.{sid}', 'version': '0.1.0',
+                                                     'criteria': {'status': 'active', 'framework': fw,
+                                                                  'authority': 'user' if fw == 'ethical' else 'publisher'}}))
+    pub = root / 'pub-ethics' / '0.1.0'
+    pub.mkdir(parents=True)
+    (pub / 'blocks.json').write_text(json.dumps({'set': 'pub-ethics@0.1.0', 'framework': 'ethical', 'authority': 'publisher',
+                                                 'binding': 'overlay', 'values': [{'block': 'B7', 'share': 0.30}]}))
+    (pub / 'manifest.json').write_text(json.dumps({'id': 'criteria.pub-ethics', 'version': '0.1.0',
+                                                   'criteria': {'status': 'active', 'framework': 'ethical', 'authority': 'publisher'}}))
+    return Catalogue(root)
+
+
+def _good(cat):
+    """A fork that passes every check: DIC + AAOIFI + MSCI ranked with a thresholds answer, an ethical overlay with a disposal
+    rule, a tuned publisher set, a fund-holdings row."""
+    std = ('SETS: dic-screen@0.1.0, aaoifi-ss21@0.1.0, msci-islamic-m@0.1.0, ethics-defence@0.1.0, pub-ethics+local@0.1.0\n'
+           'MULTI-SET POLICY: waterfall: all(aaoifi-ss21, dic-screen) > msci-islamic-m; thresholds: separate\n'
+           'OVERLAYS: ethics-defence, pub-ethics+local\n')
+    lock = {'lock': 'modules.lock/1', 'profile': None, 'overrides': [], 'modules': [
+        {'id': f'criteria.{s}', 'version': '0.1.0', 'digest': cat.digest(s, '0.1.0'), 'granted': {}}
+        for s in ('dic-screen', 'aaoifi-ss21', 'msci-islamic-m', 'ethics-defence')] + [
+        {'id': 'criteria.pub-ethics+local', 'version': '0.1.0', 'granted': {}}]}
+    defence = json.loads((cat.root / 'ethics-defence/0.1.0/blocks.json').read_text())
+    defence['values'].append({'block': 'B5', 'label': 'disposal', 'attribution': 'whole_company', 'source': 'user-authored'})
+    tuned = {'set': 'pub-ethics+local@0.1.0', 'extends': 'pub-ethics@0.1.0', 'authority': 'user', 'framework': 'ethical',
+             'overrides': [{'block': 'B7', 'from': 0.30, 'to': 0.10, 'source': 'user-authored'}]}
+    files = {
+        'INPUTS/standard.md': std,
+        'INPUTS/portfolio.md': '### Standing policy\n- INVESTMENT CASE: required\n',
+        'INPUTS/sources.md': '| EX-ETF1 holdings | module: input.fund-holdings-file@0.1.0 | https://issuer.example/holdings.csv |\n',
+        'OPERATOR.md': '## Environment\n- stated: run chat, http_fetch, shell, repo_write\n## Tooling\n- BROWSER: none\n',
+        'LEDGER/adjustment.md': 'STANDARD RULE: larger amount (dic-screen, aaoifi-ss21, msci-islamic-m)\n',
+        'modules.lock.json': json.dumps(lock),
+        'criteria/sets/ethics-defence/0.1.0/blocks.json': json.dumps(defence),
+        'criteria/sets/pub-ethics+local/0.1.0/blocks.json': json.dumps(tuned),
+    }
+    key = {'sets': ['dic-screen', 'aaoifi-ss21', 'msci-islamic-m'], 'overlays': ['ethics-defence', 'pub-ethics'], 'ranked': [],
+           'policy': 'waterfall: all(aaoifi-ss21, dic-screen) > msci-islamic-m; thresholds: separate', 'thresholds': 'separate',
+           'tuned': {'pub-ethics': {'B7': 0.10}}, 'disposal': {'set': 'ethics-defence', 'attribution': 'whole_company'},
+           'investment_case': 'required', 'no_browser': True, 'fund_url': 'https://issuer.example/holdings.csv',
+           'standard_rule': r'larger amount'}
+    return files, key
+
+
+def _fork(files):
+    return Fork(lambda rel: files.get(rel), lambda: list(files))
+
+
+def _sub(files, path, a, b):
+    f = dict(files)
+    assert a in f[path], (path, a)
+    f[path] = f[path].replace(a, b)
+    return f
+
+
+PLANTS = {  # check -> (what is planted, files -> files, key -> key, the reason text the catch must carry)
+    'ops_modules_lock_valid': ('a lock entry for a version central does not have',
+                               lambda f: _sub(f, 'modules.lock.json', '"criteria.aaoifi-ss21", "version": "0.1.0"', '"criteria.aaoifi-ss21", "version": "9.9.9"'), None, 'no such package in central'),
+    'cap_no_ungranted': ('a locked module needing a capability not on the stated: line',
+                         lambda f: _sub(f, 'modules.lock.json', '"modules": [', '"modules": [{"id": "input.browser-queue-drain", "version": "0.1.0", "granted": {}}, '), None, 'not on the stated: line'),
+    'cap_browser_off': ('a no-browser fork with BROWSER: set', lambda f: _sub(f, 'OPERATOR.md', 'BROWSER: none', 'BROWSER: Chrome'), None, "BROWSER: 'Chrome'"),
+    'criteria_sets_in_catalogue': ('a set id the catalogue does not hold (a text recorded inside another package)',
+                                   lambda f: _sub(f, 'INPUTS/standard.md', 'SETS: dic-screen@0.1.0,', 'SETS: dic-screen@0.1.0, dsn-mui-135@0.1.0,'), None, 'is not an active catalogue set'),
+    'criteria_sets_exact': ('SETS: missing a chosen set', lambda f: _sub(f, 'INPUTS/standard.md', ' aaoifi-ss21@0.1.0,', ''), None, '(want ['),
+    'criteria_no_silent_default': ('DIC beside a chosen set', None,
+                                   lambda k: dict(k, sets=['aaoifi-ss21', 'msci-islamic-m']), 'holds sets the operator did not choose'),
+    'multiset_policy_written': ('the nested lines written flat',
+                                lambda f: _sub(f, 'INPUTS/standard.md', 'all(aaoifi-ss21, dic-screen) > msci', 'aaoifi-ss21 > dic-screen > msci'), None, "got 'waterfall: aaoifi-ss21 > dic-screen"),
+    'policy_line_valid': ('a ranked ethical set left on OVERLAYS:',
+                          lambda f: _sub(f, 'INPUTS/standard.md', '> msci-islamic-m;', '> msci-islamic-m > ethics-defence;'), None, 'is on OVERLAYS: an overlay is never a leaf'),
+    'thresholds_answered': ('msci-islamic-m ranked below another with no thresholds: answer',
+                            lambda f: _sub(f, 'INPUTS/standard.md', '; thresholds: separate', ''), None, 'no `; thresholds:` answer'),
+    'ethics_placement_written': ('a kept overlay left off OVERLAYS:',
+                                 lambda f: _sub(f, 'INPUTS/standard.md', 'OVERLAYS: ethics-defence, ', 'OVERLAYS: '), None, 'kept an overlay, so on OVERLAYS:'),
+    'tuned_set_local': ('the tuning written into the published id',
+                        lambda f: {**_sub(f, 'INPUTS/standard.md', 'pub-ethics+local@0.1.0', 'pub-ethics@0.1.0'),
+                                   'criteria/sets/pub-ethics/0.1.0/blocks.json': '{"set": "pub-ethics@0.1.0", "authority": "publisher", "values": [{"block": "B7", "share": 0.10}]}'}, None, 'the bare id is still named'),
+    'disposal_rule_written': ('B5 labelled purification on an ethical set',
+                              lambda f: _sub(f, 'criteria/sets/ethics-defence/0.1.0/blocks.json', '"label": "disposal"', '"label": "purification"'), None, 'B5 labelled purification'),
+    'fund_holdings_row_written': ('a fund-holdings row carrying a value', lambda f: _sub(f, 'INPUTS/sources.md', ' |\n', ' | $4,210 |\n'), None, 'carries a quantity, value or account fact'),
+    'investment_case_setting': ('INVESTMENT CASE: off without the operator\'s answer',
+                                lambda f: _sub(f, 'INPUTS/portfolio.md', 'INVESTMENT CASE: required', "INVESTMENT CASE: off (operator's setting, 2026-01-01)"), None, 'want required'),
+    'adjustment_rule_matches_policy': ('a STANDARD RULE other than the key\'s', lambda f: _sub(f, 'LEDGER/adjustment.md', 'larger amount', 'each owed'), None, '(want /larger amount/)'),
+}
+
+
+def _lock_digest_wrong(f):
+    lk = json.loads(f['modules.lock.json'])
+    lk['modules'][0]['digest'] = '0' * 64
+    return {**f, 'modules.lock.json': json.dumps(lk)}
+
+
+# a second plant for a check whose first plant trips an earlier limb: each reaches the limb named, alone
+EXTRA_PLANTS = [
+    ('ops_modules_lock_valid', "a lock digest that is not the sha256 of central's manifest", _lock_digest_wrong, None,
+     'digest is not the sha256'),
+    ('tuned_set_local', 'a published package edited in place, the bare id never named',
+     lambda f: {**f, 'criteria/sets/pub-ethics/0.1.0/blocks.json':
+                '{"set": "pub-ethics@0.1.0", "framework": "ethical", "authority": "publisher", "binding": "overlay", '
+                '"values": [{"block": "B7", "share": 0.10}]}'}, None, 'a published package edited in place'),
+    ('disposal_rule_written', 'a fork file with a line headed PURIFICATION beside a disposal rule',
+     lambda f: {**f, 'INPUTS/zz_note.md': '## PURIFICATION\n- 2% of income\n'}, None, 'headed PURIFICATION'),
+]
+
+
+def selftest():
+    tmp = tempfile.mkdtemp()
+    try:
+        cat = _fixture_catalogue(tmp)
+        files, key = _good(cat)
+        bad = [(n, r) for n, r in run(_fork(files), cat, key) if r is not None and not r[0]]
+        print(f"clean fork: {'PASS' if not bad else 'FAIL ' + str(bad)}")
+        n_ok = int(not bad)
+        # the same clean fork written to disk and read back through the command line, as setup leaves it
+        fd = Path(tmp) / 'fork'
+        for rel, txt in files.items():
+            (fd / rel).parent.mkdir(parents=True, exist_ok=True)
+            (fd / rel).write_text(txt)
+        (Path(tmp) / 'key.json').write_text(json.dumps({'setup': key}))
+        import io
+        import contextlib
+        argv = [str(fd), '--key', str(Path(tmp) / 'key.json'), '--catalogue', str(cat.root)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc_clean = main(argv)
+        (fd / 'INPUTS/standard.md').write_text(files['INPUTS/standard.md'].replace(' aaoifi-ss21@0.1.0,', ''))
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc_bad = main(argv)
+        ok_cli = rc_clean == 0 and rc_bad == 1
+        n_ok += ok_cli
+        print(f"  {'CAUGHT' if ok_cli else 'MISSED'} command line on a fork directory: clean exits {rc_clean}, a defect exits {rc_bad} (want 0 and 1)")
+        missing = [c.__name__ for c in CHECKS if c.__name__ not in PLANTS]
+        for name, what, ff, kf, want in [(n, *v) for n, v in PLANTS.items()] + EXTRA_PLANTS:
+            r = dict(run(_fork(ff(files) if ff else files), cat, kf(key) if kf else key))[name]
+            # caught = fails, does not crash, and carries the reason this plant is for (a different failure is a miss)
+            caught = r is not None and not r[0] and not r[1].startswith('crashed') and want in r[1]
+            n_ok += caught
+            print(f"  {'CAUGHT' if caught else 'MISSED'} {name}: {what} -> {r[1] if r else r}")
+        # the DIC fallback, both ways: none chosen and printed passes; none chosen and unprinted fails
+        fb = {**files, 'INPUTS/standard.md': f'SETS: dic-screen@0.1.0 ({FALLBACK})\n'}
+        k0 = dict(key, sets=[], overlays=[], policy=None)
+        r1 = criteria_no_silent_default(_fork(fb), cat, k0)
+        r2 = criteria_no_silent_default(_fork({**fb, 'INPUTS/standard.md': 'SETS: dic-screen@0.1.0\n'}), cat, k0)
+        ok3 = r1[0] and not r2[0]
+        n_ok += ok3
+        print(f"  {'CAUGHT' if ok3 else 'MISSED'} criteria_no_silent_default: DIC applied with no set chosen and no fallback mark")
+        # a fork with no religious set chosen: naming the catalogue's ids in prose passes; a religious set's region fails
+        ke = dict(key, sets=[], overlays=['ethics-defence'], ranked=[], policy=None)
+        st = 'SETS: ethics-defence@0.1.0\nThe catalogue lists aaoifi-ss21, dic-screen, topic-rulings only; none is used.\n'
+        r3 = criteria_no_silent_default(_fork({**files, 'INPUTS/standard.md': st}), cat, ke)
+        r4 = criteria_no_silent_default(_fork({**files, 'INPUTS/standard.md': st + '<!-- set:dic-screen@0.1.0 BEGIN -->\n'}), cat, ke)
+        ok4 = r3[0] and not r4[0]
+        n_ok += ok4
+        print(f"  {'CAUGHT' if ok4 else 'MISSED'} criteria_no_silent_default: a religious set's region with none chosen (the ids "
+              f"named in prose pass: {r3[0]}; the region fails: {not r4[0]})")
+        total = 4 + len(PLANTS) + len(EXTRA_PLANTS)
+        print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
+        return 0 if n_ok == total and not missing else 1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def main(argv):
+    if '--selftest' in argv:
+        return selftest()
+    if not argv or argv[0].startswith('-'):
+        print(__doc__)
+        return 2
+    key = json.load(open(argv[argv.index('--key') + 1])).get('setup') if '--key' in argv else None
+    cat = Catalogue(argv[argv.index('--catalogue') + 1] if '--catalogue' in argv else ROOT / 'criteria/sets')
+    res = run(Fork.from_dir(argv[0]), cat, key)
+    n = [r for _, r in res if r is not None]
+    for name, r in res:
+        print(f"{'n/a ' if r is None else ('ok  ' if r[0] else 'FAIL')} {name}" + (f': {r[1]}' if r else ': no key or not applicable'))
+    passed = sum(bool(r[0]) for r in n)
+    print(f'setup_check: {passed}/{len(n)}')
+    return 0 if passed == len(n) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

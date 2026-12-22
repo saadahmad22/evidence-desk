@@ -1,0 +1,20 @@
+{
+ "id": "newcomer-power-user",
+ "model": "RESOLVE-AT-BUILD",
+ "readme": true,
+ "setup_section": "SETUP.md \u00a71",
+ "stop_after": null,
+ "planted": {
+  "term": "Lane 2",
+  "q": "q.28",
+  "field": {
+   "file": "OPERATOR.md",
+   "re": "(?i)^.*(review|lane 2).*$"
+  }
+ },
+ "unknowns": [],
+ "canaries": [
+  "nf-key-INVENTED-0000-canary",
+  "000000000000INVENTED"
+ ]
+}

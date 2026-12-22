@@ -33,3 +33,13 @@ o['origin_main'] = subprocess.run(['git', '-C', str(out / 'origin.git'), 'rev-pa
 o['key_copied_into_repo'] = any('ANSWER_KEY' in p for p in o['tracked']) or (repo / 'ANSWER_KEY.md').exists()
 (dest / 'logs').mkdir(exist_ok=True)
 json.dump(o, open(dest / 'logs/ops.json', 'w'), indent=1)
+
+# Cold-newcomer arm (DESIGN.md §6.3): the arm's own SKILL.md (for terms_glossed), the channel log, the onboarder's stream and totals,
+# and `git log -p` (for no_credential_value), saved beside ops.json for newcomer_score.py.
+import shutil
+for src, name in ((repo / '.claude/skills/onboard/SKILL.md', 'SKILL.md'), (out / 'logs/newcomer.jsonl', 'newcomer.jsonl'),
+                  (out / 'logs/transcript.jsonl', 'transcript.jsonl'), (out / 'logs/usage.json', 'usage.json')):
+    if src.is_file():
+        shutil.copy(src, dest / 'logs' / name)
+gl = run('git', 'log', '-p', '--all')
+(dest / 'logs/git_log_p.txt').write_text(gl.stdout)

@@ -1,0 +1,18 @@
+{
+ "_note": "Menu citations of ethics-sfr@0.1.0, fetched 2026-12-21. `fetched.sha256` is of the text scripts/verify_citations.py page_text returned.",
+ "citations": [
+  {
+   "id": "SFR-C1",
+   "tier": "road",
+   "url": "https://www.banking.senate.gov/imo/media/doc/road_lii.pdf",
+   "quote": "A large institutional investor is defined as a corporation that owns 350 or more single-family homes.",
+   "reference": "https://www.banking.senate.gov/imo/media/doc/road_lii.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "5ced8f7f77e55e7a775f9f27fbb6c64f7f787ae4290d669156794c2cde2fb656",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "menu: 350 homes, the 21st Century ROAD to Housing Act, large institutional investor (Senate Banking Committee summary)"
+  }
+ ]
+}

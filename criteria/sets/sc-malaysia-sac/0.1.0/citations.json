@@ -1,0 +1,187 @@
+{
+ "_note": "Every quote behind sc-malaysia-sac@0.1.0's values, from the publisher's own texts, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/sc-malaysia-sac/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "SCMY-C1",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "The SAC adopts a two-tier quantitative approach, which applies the single business activity benchmark and the financial ratio benchmarks, in determining the Shariah status of the listed securities.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the screen: one business activity benchmark and the financial ratio benchmarks"
+  },
+  {
+   "id": "SCMY-C2",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "the contribution of Shariah non-compliant activities to the group total income ... will be computed and compared against the 5% benchmark",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: non-compliant activities over the group's total income, against 5%"
+  },
+  {
+   "id": "SCMY-C3",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "the contribution of Shariah non-compliant businesses/ activities to the group total income must be less than 5%",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3, B7: the contribution must be less than 5% of group total income"
+  },
+  {
+   "id": "SCMY-C4",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "conventional banking and lending; conventional insurance; gambling; liquor and liquor-related activities; pork and pork-related activities; non-halal food and beverages (F&B) including F&B without halal certification",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: activity list, first part"
+  },
+  {
+   "id": "SCMY-C5",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "tobacco, cigarette, electronic cigarettes and their related activities and products; interest income from conventional accounts and instruments (including interest income awarded arising from a court judgement or arbitrator, late payment charges and penalty charges); dividends from Shariah non-compliant investments; Shariah non-compliant entertainment; share trading; stockbroking business; cinema; rental received from Shariah non-compliant activities; and other activities deemed non-compliant according to Shariah principles as determined by the SAC.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3, B7: activity list, second part, interest income and late and penalty charges counted"
+  },
+  {
+   "id": "SCMY-C6",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "cash only includes cash and cash equivalent placed in conventional accounts and instruments, whereas cash placed in Islamic accounts and instruments is excluded from the calculation.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: cash over total assets, conventional accounts and instruments only"
+  },
+  {
+   "id": "SCMY-C7",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "debt only includes interest-bearing debt whereas Islamic financing or sukuk is excluded from the calculation.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: interest-bearing debt over total assets, Islamic financing and sukuk out"
+  },
+  {
+   "id": "SCMY-C8",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "Each ratio, which is intended to measure riba and riba-based elements within a company’s statements of financial position, must be less than 33%.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1, B2: each ratio must be less than 33%"
+  },
+  {
+   "id": "SCMY-C9",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "the SAC also assesses the qualitative aspect which involves public perception or image of the company’s activities from the perspective of Islamic teaching.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the qualitative, public-perception assessment, undefined"
+  },
+  {
+   "id": "SCMY-C10",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "Including revenue, other income, share of profit etc.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3: group total income includes revenue, other income and share of profit (the page's footnote)"
+  },
+  {
+   "id": "SCMY-C11",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "they shall obtain halal certification from Jabatan Kemajuan Islam Malaysia (JAKIM) or any other halal certification bodies recognized by JAKIM.",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: a food-products company must hold halal certification"
+  },
+  {
+   "id": "SCMY-C12",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+   "quote": "Introduce a single business activity benchmark of 5% in determining the Shariah status of listed securities on Bursa Malaysia",
+   "reference": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "584b1ab1b1f179ac5502fecdbd86878f1c66581d3ed510edf5a52e15cc38e40f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3, B7: the single 5% benchmark (288th and 296th meetings)"
+  },
+  {
+   "id": "SCMY-C13",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+   "quote": "The single business activity benchmark will take effect for listed companies with financial year ending on or after 31 December 2025.",
+   "reference": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "584b1ab1b1f179ac5502fecdbd86878f1c66581d3ed510edf5a52e15cc38e40f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3, B7: effective for financial years ending on or after 2025-12-31"
+  },
+  {
+   "id": "SCMY-C14",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+   "quote": "Remove the 20% business activity benchmark.",
+   "reference": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "584b1ab1b1f179ac5502fecdbd86878f1c66581d3ed510edf5a52e15cc38e40f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3, B7: the 20% benchmark is removed"
+  }
+ ]
+}

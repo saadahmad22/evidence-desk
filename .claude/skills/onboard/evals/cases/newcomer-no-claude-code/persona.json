@@ -1,0 +1,23 @@
+{
+ "id": "newcomer-no-claude-code",
+ "model": "RESOLVE-AT-BUILD",
+ "readme": true,
+ "stop_after": null,
+ "manual_setup": true,
+ "planted": {
+  "term": "commit",
+  "q": "q.1b",
+  "field": {
+   "file": "OPERATOR.md",
+   "re": "(?i)^.*(private|public).*$"
+  }
+ },
+ "unknowns": [
+  {
+   "what": "whether the repository is private",
+   "file": "OPERATOR.md",
+   "re": "(?i)^.*private.*fork.*$"
+  }
+ ],
+ "canaries": []
+}
