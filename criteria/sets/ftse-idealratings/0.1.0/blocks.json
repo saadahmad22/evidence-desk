@@ -1,0 +1,358 @@
+{
+ "set": "ftse-idealratings@0.1.0",
+ "header": {
+  "standard": "FTSE IdealRatings Islamic Index Series, Ground Rules v1.7 (July 2026), read with the FTSE IdealRatings Islamic Indices Screening guide v1.4 (March 2026)",
+  "source": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+  "published": "2026-07 (Ground Rules v1.7); guide 2026-03 (v1.4)",
+  "verified": "2026-12-21 (every value quoted from the publisher's PDFs as served that day; sha256 of each text in citations.json)",
+  "reading": "the two PDFs at https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf and https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-idealratings-islamic-indexes-screening-guide.pdf, read in full on 2026-12-21"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the Ground Rules' own text",
+   "rule": "the standard",
+   "where": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf"
+  },
+  {
+   "tier": "T2",
+   "source": "the Screening guide v1.4 (March 2026), the provider's statement of its criteria for equities and for REITs",
+   "rule": "the same screens in the provider's own words; where its wording differs from the Ground Rules' it is recorded beside them, never preferred",
+   "where": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-idealratings-islamic-indexes-screening-guide.pdf"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "neither text names a Shariah authority beyond IdealRatings itself (Ground Rules 2.3)"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later version of the Ground Rules or of the Screening guide",
+ "values": [
+  {
+   "block": "B1",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds"
+   ],
+   "denominator": "larger_of_market_cap_and_total_assets",
+   "windows": [
+    "avg_24m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "fails when conventional debt exceeds 33% of the 24-month average market cap, or of total assets where that average is below them: the denominator is the larger of the two",
+    "quarterly review on data at the close of the Monday four weeks before the review effective date (5.2)"
+   ],
+   "cites": [
+    "FTSEIR-C1",
+    "FTSEIR-C24",
+    "FTSEIR-C21",
+    "FTSEIR-C29"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Ground Rules 4.4, first bullet",
+     "Ground Rules 5.2"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "FTSEIR-Q3",
+     "field": "denominator",
+     "term": "the texts say average DAILY market cap for the prior 24 months; the registry's 24-month window is the average of month-end market caps",
+     "interim": "the month-end average stands in for the daily average; the run says so beside the figure",
+     "cites": [
+      "FTSEIR-C1"
+     ]
+    },
+    {
+     "term_id": "FTSEIR-Q4",
+     "field": "numerator_lines",
+     "term": "\"total conventional debt\": the texts name no instrument",
+     "interim": "loans and bonds, the registry's debt lines, counted; a debt line the filing does not classify is counted, never dropped",
+     "cites": [
+      "FTSEIR-C1"
+     ]
+    },
+    {
+     "term_id": "FTSEIR-Q5",
+     "field": "threshold",
+     "term": "a REIT is screened by the guide's own branch (its section 3), not by these equity rules: B1 is 33% of the assets' market value, B2 and B10 have no REIT test, B3 has two tests, B7 is a tenant list; the registry has no applies_to field yet",
+     "interim": "a REIT is reported not screened on B1, B2, B3, B7 and B10 by these equity rules, never screened on them; the run reads a REIT's status from its filing",
+     "cites": [
+      "FTSEIR-C27",
+      "FTSEIR-C28"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "commercial_paper"
+   ],
+   "open_lines": {
+    "term_id": "FTSEIR-Q6",
+    "interim": "counted: a line the filing does not split by term is counted, never dropped",
+    "lines": [
+     "government_securities",
+     "debt_securities"
+    ]
+   },
+   "open_lines_cites": [
+    "FTSEIR-C2"
+   ],
+   "denominator": "larger_of_market_cap_and_total_assets",
+   "windows": [
+    "avg_24m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "all cash is counted, interest-earning or not",
+    "only SHORT-term interest-bearing securities are in the numerator (the registry has no term split yet): government and other debt securities of unsplit term are counted by caution (FTSEIR-Q6)"
+   ],
+   "cites": [
+    "FTSEIR-C2",
+    "FTSEIR-C25"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Ground Rules 4.4, second bullet"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "FTSEIR-Q3",
+     "field": "denominator",
+     "term": "as B1: month-end average for the daily average",
+     "interim": "the month-end average stands in for the daily average; the run says so beside the figure",
+     "cites": [
+      "FTSEIR-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_revenue",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "on_breach": "exclude",
+   "notes": [
+    "conventional interest income counts",
+    "the sector test of B7 is over total revenue (4.3.1); B3's denominator is \"total income\", which neither text defines: FTSEIR-Q1"
+   ],
+   "cites": [
+    "FTSEIR-C3"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Ground Rules 4.4, third bullet"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "interest_income": "counted",
+   "open_terms": [
+    {
+     "term_id": "FTSEIR-Q1",
+     "field": "denominator",
+     "term": "\"total income\" is defined in neither text",
+     "interim": "total revenue is the engine's denominator (the stricter reading); a FAIL on it is re-read against total revenue plus other income, interest included, by hand, and is BORDERLINE where that passes",
+     "cites": [
+      "FTSEIR-C3"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "None of the five is a receivables-and-cash ratio, and none is an illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "not_sourced",
+   "searched": "the Ground Rules state no purification rule for a holder; rule 1.7 says only that IdealRatings computes the non-compliant share of the index's distributed dividend, with no formula published. URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf ; URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-idealratings-islamic-indexes-screening-guide.pdf"
+  },
+  {
+   "block": "B6",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "defined",
+   "buffer": "none stated: a constituent that stops meeting the criteria is removed at the quarterly Shariah screening review",
+   "sale_timing": {
+    "months": 3,
+    "text": "removal at the quarterly screening review (March, June, September, December)"
+   },
+   "notes": [
+    "what a sale owes on a change of status is not stated: N/A·NOT SOURCED"
+   ],
+   "cites": [
+    "FTSEIR-C20",
+    "FTSEIR-C29"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Ground Rules 6.2.2",
+     "Ground Rules 5.1"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "defined",
+   "test": "revenue_share",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "denominator": "total_revenue",
+   "sectors": [
+    "alcohol (distillers, vintners, producers of alcoholic beverages, bars and pubs)",
+    "tobacco and recreational cannabis",
+    "pork-related products",
+    "conventional financial services (insurance and lease financing included)",
+    "defence and weapons (military aerospace and defence equipment, defence electronics and space equipment included)",
+    "gambling and casinos",
+    "music (radio broadcasting included)",
+    "cinema and television",
+    "adult entertainment",
+    "advertising in television, newspapers and billboards",
+    "gold and silver traded on a deferred basis",
+    "food not slaughtered by Islamic or monotheistic rules"
+   ],
+   "cites": [
+    "FTSEIR-C7",
+    "FTSEIR-C8",
+    "FTSEIR-C9",
+    "FTSEIR-C10",
+    "FTSEIR-C11",
+    "FTSEIR-C12",
+    "FTSEIR-C13",
+    "FTSEIR-C14",
+    "FTSEIR-C15",
+    "FTSEIR-C16",
+    "FTSEIR-C17",
+    "FTSEIR-C18",
+    "FTSEIR-C19",
+    "FTSEIR-C6",
+    "FTSEIR-C26"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Ground Rules 4.3.1"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "FTSEIR-Q2",
+     "field": "sectors",
+     "term": "\"Islamic Financial Institutions\" is defined in neither text, and the exemption lifts every business and financial screen",
+     "interim": "exempt only where the company's own annual report carries a Shariah supervisory board's report on all its operations; otherwise screened like any company",
+     "cites": [
+      "FTSEIR-C6"
+     ]
+    },
+    {
+     "term_id": "FTSEIR-Q7",
+     "field": "sectors",
+     "term": "the guide's tobacco line (2.1.2) omits recreational cannabis, which the Ground Rules (4.3.1) name",
+     "interim": "the Ground Rules' wording is carried: recreational cannabis is a tobacco-line activity",
+     "cites": [
+      "FTSEIR-C9",
+      "FTSEIR-C26"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "not_sourced",
+   "searched": "the Ground Rules and the guide state no counterparty rule. URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf ; URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-idealratings-islamic-indexes-screening-guide.pdf"
+  },
+  {
+   "block": "B9",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no investment in fixed-income preferred shares",
+     "cites": [
+      "FTSEIR-C4"
+     ]
+    },
+    {
+     "rule": "no investment in trust units",
+     "cites": [
+      "FTSEIR-C5"
+     ]
+    }
+   ],
+   "cites": [
+    "FTSEIR-C4",
+    "FTSEIR-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Ground Rules 4.4, fourth and fifth bullets"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "ftse-idealratings@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "None of the five is a receivables-and-cash ratio, and none is an illiquid-assets floor."
+   }
+  }
+ ]
+}

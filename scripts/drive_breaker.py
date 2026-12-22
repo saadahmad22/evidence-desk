@@ -14,7 +14,8 @@ before every wave, and an orchestrator asks it before launching a drive.
   STOP unreadable  exit 2  (no log argument, a missing or unreadable file, a --col that is not in the header, a repeated header name,
                             a row with more or fewer fields than the header (any row, not only the last --window), a --window below 1
                             or not larger than --max (it could never stop), a --good or --bad list with an empty item ('no,'),
-                            --min 0 without --allow-empty, a value in the last --window rows that is in neither --bad nor --good
+                            --min 0 without --allow-empty, a value that is in BOTH --good and --bad (the lists overlap: it could be
+                            read either way, so neither is taken), a value in the last --window rows that is in neither --bad nor --good
                             (a blank cell included), or fewer than --min rows: fail closed. An empty log (header only) is not a GO,
                             unless --allow-empty, for a drive's very first wave; --allow-empty allows nothing else)
 Fields are split on tabs only: a quote character in a cell is plain text, never a quoted field.
@@ -38,6 +39,8 @@ def decide(rows, col, bad, window, mx, mn, allow_empty=False, good=None, fields=
     """Fail closed: a value in neither the bad nor the good list (a blank cell, a missing field, a spelling the log's writer
     invented) is no reading, so STOP unreadable names it, never counts it as clean."""
     good = vals(GOOD) if good is None else good
+    if bad & good and MUTANT != 'overlapok':
+        return 'STOP unreadable (--good and --bad share a value)', 2
     if rows is None or (rows and col not in rows[0]) or (fields is not None and col not in fields and MUTANT != 'nofields'):
         return 'STOP unreadable', 2
     if window < 1:
@@ -97,7 +100,10 @@ def selftest():
         ('an unknown spelling is no reading', mk(['error'] + ['no'] * 19), 2),
         ('a ragged row is no reading', mk(['no'] * 19) + [{'name': 'N19'}], 2),
     ]
-    ok = True
+    line, code = decide(mk(['x'] * 3 + ['no'] * 17), 'escalated', {'x', 'yes'}, 20, 2, 5, good={'x', 'no'})
+    ok0 = code == 2
+    print('ok  ' if ok0 else 'FAIL', 'a value in both --bad and --good is unreadable, not counted either way ->', line)
+    ok = ok0
     for label, rows, want in cases:
         line, code = decide(rows, 'escalated', B, 20, 2, 5)
         good = code == want

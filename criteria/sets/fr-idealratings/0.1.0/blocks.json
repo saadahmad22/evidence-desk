@@ -1,0 +1,324 @@
+{
+ "set": "fr-idealratings@0.1.0",
+ "header": {
+  "standard": "FR IdealRatings Islamic Indices, Index Methodology v1.1 (March 2024), with its Shariah mandate screening criteria factsheet (as on April 2024)",
+  "source": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+  "published": "2024-03 (methodology v1.1); factsheet as on 2024-04",
+  "verified": "2026-12-21 (every value quoted from the publisher's PDFs as served that day, at the series' own undated links; sha256 of each text in citations.json)",
+  "reading": "the two PDFs at https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf and https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf, read in full on 2026-12-21"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the FR IdealRatings methodology's own text, on AAOIFI's Shariah mandate",
+   "rule": "the standard",
+   "where": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf"
+  },
+  {
+   "tier": "T2",
+   "source": "the Shariah mandate screening criteria factsheet (as on April 2024)",
+   "rule": "the same screens in the provider's factsheet; where its wording differs it is recorded beside the methodology's, never preferred",
+   "where": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "the methodology names three scholars and the AAOIFI mandate and states no tradition beyond that"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later version of the methodology, or FTSE Russell's replacement of the series",
+ "values": [
+  {
+   "block": "B1",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_12m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "\"should not exceed\": 30% passes",
+    "12-month average market cap, not total assets"
+   ],
+   "cites": [
+    "FRIR-C1",
+    "FRIR-C9"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 5.1.2, first bullet"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "FRIR-Q2",
+     "field": "denominator",
+     "term": "the text says the PRECEDING 12-month average market capitalization without saying daily or month-end; the registry's window is the average of month-end market caps",
+     "interim": "the month-end average stands in; the run says so beside the figure",
+     "cites": [
+      "FRIR-C1"
+     ]
+    },
+    {
+     "term_id": "FRIR-Q3",
+     "field": "numerator_lines",
+     "term": "\"interest-bearing debt\": the text names no instrument",
+     "interim": "loans and bonds, the registry's debt lines, counted; a debt line the filing does not classify is counted, never dropped",
+     "cites": [
+      "FRIR-C1"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_12m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "all cash and deposits are counted, interest-earning or not, with interest-bearing investments of any maturity (the text names no term)"
+   ],
+   "cites": [
+    "FRIR-C2"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 5.1.2, second bullet"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "FRIR-Q2",
+     "field": "denominator",
+     "term": "the text says the PRECEDING 12-month average market capitalization without saying daily or month-end; the registry's window is the average of month-end market caps",
+     "interim": "the month-end average stands in; the run says so beside the figure",
+     "cites": [
+      "FRIR-C2"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_income",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "on_breach": "exclude",
+   "notes": [
+    "operating and non-operating interest income both count",
+    "B7's activity list is tested inside this one test, over the same total income (5.1.1)"
+   ],
+   "cites": [
+    "FRIR-C4"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 5.1.1"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "interest_income": "counted",
+   "open_terms": [
+    {
+     "term_id": "FRIR-Q1",
+     "field": "denominator",
+     "term": "\"total income\" is the sum of total revenue or sales and operating and non-operating interest; the registry's total income is revenue plus other income",
+     "interim": "the registry's total income, with non-operating interest taken from other income; where the filing reports it elsewhere the run adds it by hand and says so",
+     "cites": [
+      "FRIR-C4"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "fr-idealratings@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "None of the three is an illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "fr-idealratings@0.1.0",
+   "status": "not_sourced",
+   "searched": "the methodology and the factsheet state no purification rule. URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf ; URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf"
+  },
+  {
+   "block": "B6",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "buffer": "none stated: the screening is repeated quarterly",
+   "sale_timing": {
+    "text": "screened quarterly; what a change of status requires of a holder is not stated"
+   },
+   "notes": [
+    "what a sale owes on a change of status is not stated: N/A·NOT SOURCED"
+   ],
+   "cites": [
+    "FRIR-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 3.3"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "test": "revenue_share",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "denominator": "total_income",
+   "sectors": [
+    "adult entertainment",
+    "alcohol",
+    "cinema and broadcasting",
+    "conventional insurance",
+    "conventional financial services",
+    "defence",
+    "gambling",
+    "hotels",
+    "music",
+    "operating and non-operating interest income",
+    "pork",
+    "tobacco"
+   ],
+   "cites": [
+    "FRIR-C4",
+    "FRIR-C5",
+    "FRIR-C7"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 5.1.1"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "FRIR-Q4",
+     "field": "sectors",
+     "term": "the twelve source names are not defined (what counts as defence, hotels, or cinema and broadcasting)",
+     "interim": "a company the run cannot place for or against a name is reported OPEN on that axis, never passed",
+     "cites": [
+      "FRIR-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "fr-idealratings@0.1.0",
+   "status": "not_sourced",
+   "searched": "the methodology and the factsheet state no counterparty rule. URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf ; URL tried: https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf"
+  },
+  {
+   "block": "B9",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "preferred shares are non-compliant",
+     "cites": [
+      "FRIR-C6",
+      "FRIR-C11"
+     ]
+    }
+   ],
+   "cites": [
+    "FRIR-C6",
+    "FRIR-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 5.1.3"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "fr-idealratings@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "receivables",
+    "cash_non_earning",
+    "deposits_interest_bearing"
+   ],
+   "denominator": "total_assets",
+   "comparator": "≤",
+   "threshold": 0.67,
+   "on_breach": "exclude",
+   "notes": [
+    "cash, deposits and receivables over total assets; no averaging"
+   ],
+   "cites": [
+    "FRIR-C3",
+    "FRIR-C10"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "methodology 5.1.2, third bullet"
+    ],
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+    "label": "VERIFIED (publisher's PDF, 2026-12-21)"
+   }
+  }
+ ]
+}

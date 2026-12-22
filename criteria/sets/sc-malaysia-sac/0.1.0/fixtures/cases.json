@@ -1,0 +1,388 @@
+{
+ "about": "sc-malaysia-sac@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "sc-malaysia-sac@0.1.0",
+ "companies": {
+  "EX-SCM1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): clears every SC Malaysia test with room: debt 12.5% and conventional cash 18.8% of total assets 800; interest 1% of total income",
+   "main_activity": "other"
+  },
+  "EX-SCM2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): debt 300 is 37.5% of total assets 800: B1's < 33% fails",
+   "main_activity": "other"
+  },
+  "EX-SCM3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 700,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 100,
+    "government_securities": 100,
+    "commercial_paper": 40,
+    "cash_non_earning": 60,
+    "receivables": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 200
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): cash 60, deposits 100 and T-bills and commercial paper 140 are 300 of total assets 700, 42.9%: B2's < 33% fails (the design's EX-CO1 balance sheet)",
+   "main_activity": "other"
+  },
+  "EX-SCM4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 15,
+    "rev_impermissible_activity": 10
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): interest 15 and impermissible activity 10 are 25 of total income 500, exactly 5%: B3's < 5% fails at the line (a <= test would pass)",
+   "main_activity": "other"
+  },
+  "EX-SCM5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 264,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): debt 264 is exactly 33% of total assets 800: B1's < 33% fails at the line (a <= test would pass)",
+   "main_activity": "other"
+  },
+  "EX-SCM6": {
+   "about": "invented (every figure invented): no figure in the run at all: every SC Malaysia test is N/A",
+   "main_activity": "other"
+  },
+  "EX-SCM7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 20
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 450,
+    "other_income": 50
+   },
+   "about": "invented (every figure invented): revenue 450 and other income 50 make total income 500: interest 20 is 4% of it, 4.4% of revenue alone; share of profit is not in this run: B3 passes",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-scm1-alone",
+   "company": "EX-SCM1",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "sc-malaysia-sac": "PASS"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm2-alone",
+   "company": "EX-SCM2",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm3-alone",
+   "company": "EX-SCM3",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm4-alone",
+   "company": "EX-SCM4",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-scm5-alone",
+   "company": "EX-SCM5",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm6-alone",
+   "company": "EX-SCM6",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "sc-malaysia-sac": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-scm7-alone",
+   "company": "EX-SCM7",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "sc-malaysia-sac": "PASS"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm3-all-dic-scmy",
+   "company": "EX-SCM3",
+   "sets": [
+    "dic-screen",
+    "sc-malaysia-sac"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·sc-malaysia-sac",
+   "leads": {
+    "dic-screen": "PASS",
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "sc-malaysia-sac": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm5-all-dic-scmy",
+   "company": "EX-SCM5",
+   "sets": [
+    "dic-screen",
+    "sc-malaysia-sac"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·sc-malaysia-sac",
+   "leads": {
+    "dic-screen": "PASS",
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "sc-malaysia-sac": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm1-all-dic-scmy",
+   "company": "EX-SCM1",
+   "sets": [
+    "dic-screen",
+    "sc-malaysia-sac"
+   ],
+   "policy": "all",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen": "PASS",
+    "sc-malaysia-sac": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "sc-malaysia-sac": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

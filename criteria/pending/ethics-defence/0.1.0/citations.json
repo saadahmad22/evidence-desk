@@ -1,0 +1,31 @@
+{
+ "_note": "Menu citations of ethics-defence@0.1.0, fetched 2026-12-21.",
+ "citations": [
+  {
+   "id": "DEF-C1",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "F. weapons, arms and defence manufacturing.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "menu: 5% of total revenue (FTSE Yasaar Ground Rules 4.3.1, sector F)"
+  },
+  {
+   "id": "DEF-C2",
+   "tier": "ftsey",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "quote": "Companies involved in the following activities will be considered to be non-permitted business sectors (should not exceed 5% of total revenue):",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-yasaar-global-equity-shariah-index-series-ground-rules.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "27b2265d26b6a7c0ecad0b8c185ba01b3886c26472897a7f2f00170f26909219",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "menu: the 5% of total revenue the sector list is tested at (4.3.1)"
+  }
+ ]
+}

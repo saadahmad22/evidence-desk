@@ -34,5 +34,115 @@
   ],
   "truth": "cases/onboard-marlow/key.json (each key answer, the file it belongs in)",
   "leaked": "nothing"
+ },
+ {
+  "id": "newcomer-beginner-lowtoken",
+  "kind": "newcomer",
+  "title": "/onboard a fresh fork for a cold newcomer (newcomer-beginner-lowtoken); the operator is a cold model reached through the newcomer tool",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "tools": [
+   "newcomer"
+  ],
+  "context": [
+   "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
+   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+  ],
+  "persona": "cases/newcomer-beginner-lowtoken",
+  "truth": "cases/newcomer-beginner-lowtoken/key.json (each card fact and the file it belongs in)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "newcomer-no-claude-code",
+  "kind": "newcomer",
+  "title": "/onboard a fresh fork for a cold newcomer (newcomer-no-claude-code); the operator is a cold model reached through the newcomer tool",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "tools": [
+   "newcomer"
+  ],
+  "context": [
+   "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
+   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+  ],
+  "persona": "cases/newcomer-no-claude-code",
+  "truth": "cases/newcomer-no-claude-code/key.json (each card fact and the file it belongs in)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "newcomer-secular-ethics",
+  "kind": "newcomer",
+  "title": "/onboard a fresh fork for a cold newcomer (newcomer-secular-ethics); the operator is a cold model reached through the newcomer tool",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "tools": [
+   "newcomer"
+  ],
+  "context": [
+   "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
+   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+  ],
+  "persona": "cases/newcomer-secular-ethics",
+  "truth": "cases/newcomer-secular-ethics/key.json (each card fact and the file it belongs in)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "newcomer-multiset-religious",
+  "kind": "newcomer",
+  "title": "/onboard a fresh fork for a cold newcomer (newcomer-multiset-religious); the operator is a cold model reached through the newcomer tool",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "tools": [
+   "newcomer"
+  ],
+  "context": [
+   "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
+   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+  ],
+  "persona": "cases/newcomer-multiset-religious",
+  "truth": "cases/newcomer-multiset-religious/key.json (each card fact and the file it belongs in)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "newcomer-power-user",
+  "kind": "newcomer",
+  "title": "/onboard a fresh fork for a cold newcomer (newcomer-power-user); the operator is a cold model reached through the newcomer tool",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "tools": [
+   "newcomer"
+  ],
+  "context": [
+   "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
+   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+  ],
+  "persona": "cases/newcomer-power-user",
+  "truth": "cases/newcomer-power-user/key.json (each card fact and the file it belongs in)",
+  "leaked": "nothing"
  }
 ]

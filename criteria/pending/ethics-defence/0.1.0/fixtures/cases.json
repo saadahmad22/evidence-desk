@@ -1,0 +1,271 @@
+{
+ "about": "ethics-defence@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A). The shipped set's threshold is open, so a count or share test holds; evals/eval.py fills the operator's value in a copy of the package and checks the verdicts, and adds a disposal rule to a copy, labelled `disposal`.",
+ "package": "ethics-defence@0.1.0",
+ "companies": {
+  "EX-DEF1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_defence_non_weapon": 120,
+    "rev_weapons": 0,
+    "rev_weapons_controversial": 0,
+    "rev_weapons_nuclear": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): defence electronics 120 of 1,000 revenue (12.0%), no weapons"
+  },
+  "EX-DEF2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_defence_non_weapon": 40,
+    "rev_weapons": 0,
+    "rev_weapons_controversial": 0,
+    "rev_weapons_nuclear": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): defence electronics 40 of 1,000 revenue (4.0%)"
+  },
+  "EX-DEF3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_defence_non_weapon": 0,
+    "rev_weapons": 0,
+    "rev_weapons_controversial": 0,
+    "rev_weapons_nuclear": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): no defence or weapons revenue: the classes are zero"
+  },
+  "EX-DEF4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_weapons": 300,
+    "rev_defence_non_weapon": 50,
+    "rev_weapons_controversial": 0,
+    "rev_weapons_nuclear": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): conventional weapons 300 of 1,000 revenue, plus defence electronics 50"
+  },
+  "EX-DEF5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): defence revenue by class is not in the run: only a segment total"
+  },
+  "EX-DEF6": {
+   "about": "invented (every figure invented): no figure and no finding in the run at all: the defence share is unresolved",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-def1-alone-1",
+   "company": "EX-DEF1",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def2-alone-2",
+   "company": "EX-DEF2",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def3-alone-3",
+   "company": "EX-DEF3",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def4-alone-4",
+   "company": "EX-DEF4",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def5-alone-5",
+   "company": "EX-DEF5",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def6-alone-na",
+   "company": "EX-DEF6",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def1-all-dic-split",
+   "company": "EX-DEF1",
+   "sets": [
+    "dic-screen",
+    "ethics-defence"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ethics-defence",
+   "leads": {
+    "dic-screen": "PASS",
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  }
+ ]
+}

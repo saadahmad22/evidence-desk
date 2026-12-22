@@ -1,0 +1,403 @@
+{
+ "about": "fr-idealratings@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "fr-idealratings@0.1.0",
+ "companies": {
+  "EX-FRI1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): clears every FR IdealRatings test with room: debt 10%, cash and deposits 15% of the 12-month average market cap 1,000; receivables and cash 31% of total assets 800",
+   "main_activity": "other"
+  },
+  "EX-FRI2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 310,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): debt 310 on a 12-month average market cap of 1,000 is 31%: B1's <= 30% fails",
+   "main_activity": "other"
+  },
+  "EX-FRI3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 900,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 50,
+    "deposits_interest_bearing": 150,
+    "government_securities": 80,
+    "cash_non_earning": 100,
+    "receivables": 100,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): cash 100, deposits 150 and T-bills 80 are 330 of 1,000, 33%: B2's <= 30% fails (a 33% line would pass it)",
+   "main_activity": "other"
+  },
+  "EX-FRI4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 20,
+    "rev_impermissible_activity": 10
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): interest 20 and impermissible activity 10 on total income 500 is 6%: B3's <= 5% fails",
+   "main_activity": "other"
+  },
+  "EX-FRI5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 100,
+    "receivables": 440,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): receivables 440 plus cash 100 and deposits 0 are 540 of total assets 800, 67.5%: B10's <= 67% fails",
+   "main_activity": "other"
+  },
+  "EX-FRI6": {
+   "about": "invented (every figure invented): no figure in the run at all: every FR IdealRatings test is N/A",
+   "main_activity": "other"
+  },
+  "EX-FRI7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 386,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): debt 300 is exactly 30% of 1,000, and receivables, cash and deposits 536 are exactly 67% of total assets 800: B1 and B10 pass at the line (a < test would fail)",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-fri1-alone",
+   "company": "EX-FRI1",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "fr-idealratings": "PASS"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri2-alone",
+   "company": "EX-FRI2",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "fr-idealratings": "FAIL"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri3-alone",
+   "company": "EX-FRI3",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "fr-idealratings": "FAIL"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri4-alone",
+   "company": "EX-FRI4",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "fr-idealratings": "FAIL"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri5-alone",
+   "company": "EX-FRI5",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "fr-idealratings": "FAIL"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-fri6-alone",
+   "company": "EX-FRI6",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "fr-idealratings": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B10/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-fri7-alone",
+   "company": "EX-FRI7",
+   "sets": [
+    "fr-idealratings"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "fr-idealratings": "PASS"
+   },
+   "tests": {
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri3-all-dic-frir",
+   "company": "EX-FRI3",
+   "sets": [
+    "dic-screen",
+    "fr-idealratings"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·fr-idealratings",
+   "leads": {
+    "dic-screen": "PASS",
+    "fr-idealratings": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri2-all-dic-frir",
+   "company": "EX-FRI2",
+   "sets": [
+    "dic-screen",
+    "fr-idealratings"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL",
+    "fr-idealratings": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "fr-idealratings": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fri1-all-dic-frir",
+   "company": "EX-FRI1",
+   "sets": [
+    "dic-screen",
+    "fr-idealratings"
+   ],
+   "policy": "all",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen": "PASS",
+    "fr-idealratings": "PASS"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "fr-idealratings": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

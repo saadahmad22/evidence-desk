@@ -1,0 +1,156 @@
+{
+ "profile": "profile/1",
+ "id": "quick",
+ "version": "0.1.0",
+ "summary": "The S job's deterministic pre-screen of the names the operator lists, then one capped reading, on the operator's own engine, of what central already holds on each.",
+ "tier": "R2",
+ "requires": {
+  "capabilities": [
+   "shell",
+   "http_fetch",
+   "repo_write",
+   "git_hooks",
+   "repo_actions"
+  ],
+  "drop_on_host": {
+   "ci-schedule": {
+    "capabilities": [
+     "git_hooks"
+    ],
+    "wall": "routine-scope-guard.yml"
+   }
+  },
+  "keys": [
+   {
+    "env": "SEC_USER_AGENT",
+    "required": true
+   }
+  ]
+ },
+ "modules": [
+  {
+   "id": "input.sec-filings",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "input.prices-monthly",
+   "version": "^0.1.0",
+   "optional": true,
+   "until": "OQ 10b-ii"
+  },
+  {
+   "id": "output.run-report",
+   "version": "^0.2.0"
+  },
+  {
+   "id": "output.notify-render",
+   "version": "^0.1.0"
+  }
+ ],
+ "sets": {
+  "offer": "catalogue",
+  "enable": "opt_in",
+  "none_chosen": "dic-screen@0.1.0",
+  "max": 1
+ },
+ "routines": [],
+ "jobs": [
+  {
+   "letter": "S",
+   "host": "manual | ci-schedule",
+   "host_tier": "R0",
+   "cron": "<operator's choice, UTC>",
+   "modules": [
+    "input.sec-filings",
+    "input.prices-monthly",
+    "output.run-report"
+   ],
+   "writes_lane": 1
+  }
+ ],
+ "read": {
+  "engine": null,
+  "prompt": "PROMPTS/quick_read.md",
+  "reasoning": "highest",
+  "tools": [
+   "read"
+  ],
+  "track": "dic-screen@0.1.0",
+  "writes": "TESTS/RUN_S-<date>-read.md",
+  "budget": {
+   "read_tokens": null
+  }
+ },
+ "onboarding": {
+  "ask": [
+   "profile",
+   "q0.1",
+   "q0.2",
+   "q0.3",
+   "q0.4",
+   "q1",
+   "q1b",
+   "q2",
+   "tz",
+   "q6",
+   "q7",
+   "q8",
+   "q10",
+   "q26",
+   "q27",
+   "q30b",
+   "q31",
+   "q32"
+  ],
+  "accept_defaults": [
+   "q2b",
+   "q9",
+   "q13",
+   "q16"
+  ],
+  "not_asked": [
+   "q3",
+   "q4",
+   "q5",
+   "q6b",
+   "q11",
+   "q12",
+   "q13b",
+   "q13c",
+   "q14",
+   "q15",
+   "q15b",
+   "q17",
+   "q18",
+   "q19",
+   "q20",
+   "q21",
+   "q22",
+   "q23",
+   "q24",
+   "q25",
+   "q26b",
+   "q28",
+   "q29",
+   "q30"
+  ]
+ },
+ "notify": {
+  "channel": "github-issue",
+  "body": "summary",
+  "events": [
+   "s-report",
+   "scope-violation"
+  ]
+ },
+ "cannot": [
+  "no research: the reading pass has no fetch, search or browser tool; no ticket, investment case or brief",
+  "no reading where central holds no finding (N/A·NOFINDING); no PASS unless B3 and B7 come from a finding that re-verifies",
+  "market-value tests N/A·NOTOOL until a price module",
+  "review lines explained, never decided: BORDERLINE",
+  "SEC registrants only",
+  "no browser or second model; Claude hooks only in a reading pass on Claude Code",
+  "certified funds only with a named board"
+ ],
+ "measured": null
+}

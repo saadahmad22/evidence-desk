@@ -1,0 +1,163 @@
+{
+ "profile": "profile/1",
+ "id": "full",
+ "version": "0.1.0",
+ "summary": "The whole tool, as the template runs today: all six routines, lenses, cold reviews, the coverage worker.",
+ "tier": "R2",
+ "requires": {
+  "capabilities": [
+   "chat",
+   "http_fetch",
+   "shell",
+   "repo_write",
+   "git_hooks",
+   "claude_hooks",
+   "subagents",
+   "workflow",
+   "repo_actions",
+   "scheduler"
+  ],
+  "keys": [
+   {
+    "env": "SEC_USER_AGENT",
+    "required": true
+   }
+  ]
+ },
+ "modules": [
+  {
+   "id": "input.sec-filings",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "input.prices-monthly",
+   "version": "^0.1.0",
+   "optional": true,
+   "until": "OQ 10b-ii"
+  },
+  {
+   "id": "output.ledger-patch",
+   "version": "^0.2.0"
+  },
+  {
+   "id": "output.ticket",
+   "version": "^0.2.0"
+  },
+  {
+   "id": "output.digest-weekly",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "output.brief-notify",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "reasoning.routine-w",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "reasoning.routine-x",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "output.run-report",
+   "version": "^0.2.0"
+  },
+  {
+   "id": "output.notify-render",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "reasoning.routine-d",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "reasoning.routine-m",
+   "version": "^0.1.0"
+  },
+  {
+   "id": "reasoning.routine-q",
+   "version": "^0.1.0"
+  }
+ ],
+ "sets": {
+  "offer": "catalogue",
+  "enable": "opt_in",
+  "none_chosen": "dic-screen@0.1.0",
+  "max": null
+ },
+ "routines": [
+  "W",
+  "X",
+  "D",
+  "M",
+  "Q",
+  "B"
+ ],
+ "jobs": [],
+ "onboarding": {
+  "ask": [
+   "profile",
+   "q0.1",
+   "q0.2",
+   "q0.3",
+   "q0.4",
+   "tz",
+   "q1",
+   "q1b",
+   "q2",
+   "q2b",
+   "q3",
+   "q4",
+   "q5",
+   "q6",
+   "q6b",
+   "q7",
+   "q8",
+   "q9",
+   "q10",
+   "q11",
+   "q12",
+   "q13",
+   "q13b",
+   "q13c",
+   "q14",
+   "q15",
+   "q15b",
+   "q16",
+   "q17",
+   "q18",
+   "q19",
+   "q20",
+   "q21",
+   "q22",
+   "q23",
+   "q24",
+   "q25",
+   "q26",
+   "q26b",
+   "q27",
+   "q28",
+   "q29",
+   "q30",
+   "q30b",
+   "q31",
+   "q32"
+  ],
+  "accept_defaults": [],
+  "not_asked": []
+ },
+ "notify": {
+  "channel": "github-issue",
+  "body": "summary",
+  "events": [
+   "brief"
+  ]
+ },
+ "cannot": [
+  "no wall bypass",
+  "no order placement",
+  "no self-scheduling"
+ ],
+ "measured": null
+}

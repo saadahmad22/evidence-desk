@@ -1,5 +1,8 @@
 # evidence-desk — an evidence-disciplined portfolio research system
 
+> Any project word you do not know (fork, routine, sleeve, screen and the rest) is explained in one plain sentence in
+> **[`GLOSSARY.md`](GLOSSARY.md)**.
+
 Five research prompts run on a schedule against a written contract. Each run leaves a dated report, a state
 patch the next run reads, and an audit line saying what fraction of its numbers came from a source it actually
 fetched. A sixth routine reads what they wrote and turns it into the one page the operator reads each week.

@@ -1,5 +1,7 @@
 # Contributing
 
+> Project words such as fork, routine, sleeve or screen are each explained in one plain sentence in [`GLOSSARY.md`](GLOSSARY.md).
+
 > **Draft for legal review.** A lawyer reads this wording before it ships (DESIGN.md §5, row 2a). Nothing here is legal advice.
 
 ## The condition of use

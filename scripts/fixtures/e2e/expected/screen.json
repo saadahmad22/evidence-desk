@@ -1,0 +1,72 @@
+{
+ "screen": "screen/1",
+ "tickers": [
+  {
+   "ticker": "EX-AAA",
+   "status": "READ",
+   "as_of": "2026-06-30",
+   "elines": [
+    "[E1] tool=script module=input.sec-filings@0.1.0 kind=filing access=public url=https://filings.example.org/EX-AAA/R2.htm quote=\"Total assets 1,000,000\" value=1000000000 subject=EX-AAA as_of=2026-06-30",
+    "[E2] tool=script module=input.sec-filings@0.1.0 kind=filing access=public url=https://filings.example.org/EX-AAA/R2.htm quote=\"Cash and cash equivalents 100,000\" value=100000000 subject=EX-AAA as_of=2026-06-30",
+    "[E3] tool=script module=input.sec-filings@0.1.0 kind=filing access=public url=https://filings.example.org/EX-AAA/R2.htm quote=\"Notes receivable 40,000\" value=40000000 subject=EX-AAA as_of=2026-06-30",
+    "[E4] tool=script module=input.sec-filings@0.1.0 kind=filing access=public url=https://filings.example.org/EX-AAA/R2.htm quote=\"Term loan 150,000\" value=150000000 subject=EX-AAA as_of=2026-06-30",
+    "[E5] tool=script module=input.sec-filings@0.1.0 kind=filing access=public url=https://filings.example.org/EX-AAA/R2.htm quote=\"Senior notes 50,000\" value=50000000 subject=EX-AAA as_of=2026-06-30",
+    "[E6] tool=script module=input.sec-filings@0.1.0 kind=filing access=public url=https://filings.example.org/EX-AAA/R2.htm quote=\"Operating lease liability 10,000\" value=10000000 subject=EX-AAA as_of=2026-06-30"
+   ],
+   "calcs": [
+    {
+     "name": "debt_total",
+     "expr": "E4+E5",
+     "value": 200000000.0
+    },
+    {
+     "name": "ib_total",
+     "expr": "E2",
+     "value": 100000000.0
+    },
+    {
+     "name": "debt_numerator_over_total_assets",
+     "expr": "(E4+E5)/E1",
+     "value": 0.2,
+     "note": "of TOTAL ASSETS, information only: DIC divides by market capitalisation"
+    },
+    {
+     "name": "interest_bearing_over_total_assets",
+     "expr": "(E2)/E1",
+     "value": 0.1,
+     "note": "of TOTAL ASSETS, information only: DIC divides by market capitalisation"
+    }
+   ],
+   "gaps": [
+    "N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted",
+    "not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)",
+    "screen check: read the note before counting: Notes receivable",
+    "market-value tests: N/A·NOTOOL (no price module: the market-value tests are not decided here)"
+   ],
+   "company": {
+    "total_assets": 1000000000.0,
+    "lines": {
+     "loans": 200000000.0,
+     "deposits_interest_bearing": 100000000.0
+    },
+    "main_activity": "other",
+    "about": "EX-AAA: from the screen, E-lines E1..E6"
+   },
+   "checks": [
+    "read the note before counting: Notes receivable"
+   ],
+   "ta_id": "E1"
+  },
+  {
+   "ticker": "EX-BBB",
+   "status": "N/A·NOFILING",
+   "gaps": [
+    "N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)"
+   ],
+   "elines": [],
+   "calcs": [],
+   "company": null,
+   "checks": []
+  }
+ ]
+}

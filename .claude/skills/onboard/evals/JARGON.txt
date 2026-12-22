@@ -1,0 +1,35 @@
+# Project words a newcomer is not told (design/onboarding-eval.md §1; DESIGN.md §6.3). One term per line; '#' starts a comment.
+# Each term has a GLOSSARY.md entry of at most two sentences, and a user-facing file must gloss it where it first uses it.
+# The live newcomer arm adds the words it finds missed (confusion_count's unclear_terms): add each here and in GLOSSARY.md.
+fork
+fresh clone
+routines
+harvest
+aggregator
+sleeve
+denominator
+numerator
+certified
+cross-check
+adjustment rule
+purification
+undefined
+sandbox
+egress allowlist
+backtest
+benchmarks
+themes
+primary domain
+candidate floor
+size band
+demotion rule
+hidden-catalyst
+invariants
+platform
+fire days
+pull requests
+browser-driving setup
+bulk-LLM offload
+SEC_USER_AGENT
+sweep
+adjudicate

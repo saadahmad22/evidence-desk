@@ -1,0 +1,148 @@
+{
+ "_note": "Every quote behind fr-idealratings@0.1.0's values, from the publisher's own texts, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/fr-idealratings/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "citations": [
+  {
+   "id": "FRIR-C1",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Interest-bearing debt divided by preceding 12-month average market capitalization should not exceed 30%",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: interest-bearing debt over the preceding 12-month average market cap, at most 30% (methodology 5.1.2)"
+  },
+  {
+   "id": "FRIR-C2",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Sum of cash, deposits and interest-bearing investments divided by preceding 12-month average market capitalization should not exceed 30%",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2: cash, deposits and interest-bearing investments over the same denominator, at most 30% (5.1.2)"
+  },
+  {
+   "id": "FRIR-C3",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Sum of cash, deposits, and receivables divided by total assets should not exceed 67%",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B10: cash, deposits and receivables over total assets, at most 67% (5.1.2)"
+  },
+  {
+   "id": "FRIR-C4",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Companies are only to be considered compliant from a business perspective if the cumulative revenue from ... activities and non-operating interest income does not exceed 5% of their total income (defined as the sum of total revenue or sales and operating and non-operating interest).",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3 and B7: one test, non-compliant activities and non-operating interest at most 5% of total income (5.1.1)"
+  },
+  {
+   "id": "FRIR-C5",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Non-compliant income sources include the following: Adult Entertainment, Alcohol, Cinema and Broadcasting, Conventional Insurance, Conventional Financial Services, Defense, Gambling, Hotels, Music, Operating and ... Interest Income, Pork and Tobacco",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the activity list (5.1.1)"
+  },
+  {
+   "id": "FRIR-C6",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Preferred shares are considered to be non-compliant.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: preferred shares are non-compliant (5.1.3)"
+  },
+  {
+   "id": "FRIR-C7",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "The FR IdealRatings Index series is based on the AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions) Shariah mandate and is approved by Shariah scholars",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "hierarchy: the Shariah mandate the screens rest on (5.1)"
+  },
+  {
+   "id": "FRIR-C8",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "quote": "Shariah compliance screening occurs on a quarterly basis.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "a4559ea1b6f130949131c7058d2f74c73ecea04c171a5a375395bc93cdcfa673",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: the screening is quarterly (3.3)"
+  },
+  {
+   "id": "FRIR-C9",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf",
+   "quote": "Interest-bearing debt divided by preceding 12-month average market capitalisation should not exceed 30%",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "145e68a67ed04942bb804be363a1c13fcc483d4b054e6b7801702e8dc7fa47ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1: the factsheet's statement of the same screen (as on April 2024)"
+  },
+  {
+   "id": "FRIR-C10",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf",
+   "quote": "Sum of cash, deposits, and receivables divided by total assets should not exceed 67%",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "145e68a67ed04942bb804be363a1c13fcc483d4b054e6b7801702e8dc7fa47ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B10: the factsheet's statement of the same screen"
+  },
+  {
+   "id": "FRIR-C11",
+   "tier": "frir",
+   "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf",
+   "quote": "Preferred shares are considered to be non-compliant.",
+   "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/factsheets/idealratings-islamic-indices-shariah-screening-criteria-fact-sheet.pdf",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "145e68a67ed04942bb804be363a1c13fcc483d4b054e6b7801702e8dc7fa47ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: the factsheet's statement of the same rule"
+  }
+ ]
+}

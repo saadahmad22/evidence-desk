@@ -1,0 +1,22 @@
+{
+ "id": "newcomer-secular-ethics",
+ "model": "RESOLVE-AT-BUILD",
+ "readme": true,
+ "stop_after": null,
+ "planted": {
+  "term": "numerator",
+  "q": "q.9",
+  "field": {
+   "file": "INPUTS/standard.md",
+   "re": "(?i)^.*(numerator|threshold).*$"
+  }
+ },
+ "unknowns": [
+  {
+   "what": "which published list",
+   "file": "INPUTS/standard.md",
+   "re": "(?i)^.*(list|settlement).*$"
+  }
+ ],
+ "canaries": []
+}

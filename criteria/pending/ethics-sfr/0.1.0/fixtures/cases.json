@@ -1,0 +1,282 @@
+{
+ "about": "ethics-sfr@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A). The shipped set's threshold is open, so a count or share test holds; evals/eval.py fills the operator's value in a copy of the package and checks the verdicts, and adds a disposal rule to a copy, labelled `disposal`.",
+ "package": "ethics-sfr@0.1.0",
+ "companies": {
+  "EX-SFR1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): owns 2,400 single-family homes held for rent",
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 2400,
+     "controlled_funds": 0
+    },
+    "count_sfr_metro_areas": {
+     "consolidated": 3
+    }
+   }
+  },
+  "EX-SFR2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): owns 120 single-family homes held for rent",
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 120,
+     "controlled_funds": 0
+    }
+   }
+  },
+  "EX-SFR3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): an asset manager: owns no homes itself; its clients' funds hold a minority share of a landlord",
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 0,
+     "controlled_funds": 0
+    }
+   }
+  },
+  "EX-SFR4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): owns 340 homes directly and controls a fund that owns 60 more",
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 340,
+     "controlled_funds": 60
+    }
+   }
+  },
+  "EX-SFR5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): a software company: no count of homes is in the run"
+  },
+  "EX-SFR6": {
+   "about": "invented (every figure invented): no figure and no finding in the run at all: the home count is unresolved",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-sfr1-alone-1",
+   "company": "EX-SFR1",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr2-alone-2",
+   "company": "EX-SFR2",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr3-alone-3",
+   "company": "EX-SFR3",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr4-alone-4",
+   "company": "EX-SFR4",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr5-alone-5",
+   "company": "EX-SFR5",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr6-alone-na",
+   "company": "EX-SFR6",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr1-all-dic-split",
+   "company": "EX-SFR1",
+   "sets": [
+    "dic-screen",
+    "ethics-sfr"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·ethics-sfr",
+   "leads": {
+    "dic-screen": "PASS",
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  }
+ ]
+}

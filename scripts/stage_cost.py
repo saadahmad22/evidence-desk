@@ -9,6 +9,7 @@ session's stream-json log, once its process has exited, and fails closed.
 Prints one line per log: GO|STOP <name>: first <tokens>, calls <n>, $<usd>. Exit 0 GO; 1 STOP (a limit passed, the session ended in
 error, or the process exited nonzero); 2 STOP unreadable. first = input + cache read + cache write of the session's first model call.
 usd = the last result's total_cost_usd (list prices; it is cumulative). The limits must each be finite and >= 0, else exit 2.
+Every path taken from argv prints with the same ASCII-only rule as a reason (no length cut), so a file name with a newline cannot split a line.
 first is the first real top-level call (not synthetic, not a subagent's) before the first result. When turn 0 has no real call, first is
 the first real call of a later turn, in file order; when the session has none at all (it ended in error) first is 0.
 
@@ -43,18 +44,21 @@ the writer's machine. A result ends a turn, not the session, so a session is one
         unreadable.
   Result. is_error must be a bool. If any result has is_error true or subtype not success, the verdict is STOP (exit 1): "session ended in
     error (<reason>)" when the last result erred, "a turn ended in error (<reason>)" when only an earlier turn did. With several errored
-    turns the last one is named. The reason, printed with control characters (below 0x20, and 0x7f) replaced by "?" and cut at 80
-    characters, so a log cannot forge a line of output, is
+    turns the last one is named. The reason, printed as ASCII only (anything outside 0x20-0x7e, controls
+    and non-ASCII alike, replaced by "?") and cut at 80 characters, so a log cannot forge a line of output, is
     terminal_reason when present, else "is_error" when is_error is true, else the subtype. A clean result (is_error false, subtype success)
     has a terminal_reason that is absent, null or "completed"; any other value is unreadable.
   Calls. A top-level assistant record is a call unless its model is <synthetic>. It has a message object with a non-empty string id and a
-    usage object whose input_tokens is an int >= 0 (not a bool) and whose cache_read_input_tokens and cache_creation_input_tokens are
-    absent, null or an int >= 0. At least one call, unless the session ended in error.
+    usage object whose input_tokens is an int from 0 to 10**15 (not a bool) and whose cache_read_input_tokens and
+    cache_creation_input_tokens are absent, null or such an int (a larger count is unreadable, never a crash). At least one call, unless the session ended in error.
 calls = distinct call ids across all turns. first = the context of the first call before the first result.
 """
 import argparse, contextlib, io, json, math, os, sys, tempfile
 
 MUTANT = None
+
+
+MAX_TOKENS = 10 ** 15   # far above any real context; a count past it is a corrupt log, and a bigger one cannot be printed or halved
 
 
 class Unreadable(Exception):
@@ -73,8 +77,8 @@ def tokens(u):
         if MUTANT == 'r3_tokens':
             t += v if isinstance(v, int) and not isinstance(v, bool) else 0
             continue
-        if isinstance(v, bool) or not isinstance(v, int) or v < 0:
-            raise Unreadable(f'{k} is not a non-negative int')
+        if isinstance(v, bool) or not isinstance(v, int) or v < 0 or (v > MAX_TOKENS and MUTANT != 'z9_nobound'):
+            raise Unreadable(f'{k} is not a non-negative int of at most {MAX_TOKENS}')
         t += v
     return t
 
@@ -87,7 +91,7 @@ def cread(u):
 TAIL_SYSTEM = ('background_tasks_changed', 'session_writes_lost', 'task_notification', 'task_started', 'task_summary', 'task_updated')
 
 
-def safe(r):
+def safe(r, n=80):
     """A reason taken from a log, fit to print: only printable ASCII (0x20-0x7e) is kept; every other code point (C0 and C1 controls,
     0x7f, U+2028 and U+2029, lone surrogates, any other non-ASCII) becomes ?, at most 80 characters. So no splitlines()-style reader
     sees a second line, and printing never raises or writes a raw byte, in any locale."""
@@ -104,7 +108,16 @@ def safe(r):
         if MUTANT == 'z8_nonascii':
             return o < 32 or o == 127 or 0x80 <= o <= 0x9f or o in (0x2028, 0x2029)
         return not 32 <= o <= 126
-    return ''.join('?' if bad(c) else c for c in r)[:130 if MUTANT == 'z8_cut130' else 80]
+    return ''.join('?' if bad(c) else c for c in r)[:(130 if MUTANT == 'z8_cut130' else n)]
+
+
+def pp(p):
+    """A path from argv as it may be printed: the same ASCII-only rule as a reason, no length cut, so a name with a newline cannot split a line."""
+    return p if MUTANT == 'z9_rawpath' else safe(p, None)
+
+
+def nm(p):
+    return pp(os.path.basename(p))
 
 
 def read_log(path):
@@ -178,7 +191,7 @@ def read_log(path):
                 raise Unreadable('is_error is not a bool')
             tr = j.get('terminal_reason')
             bad_res = (ie is True or j.get('subtype') != 'success') and MUTANT != 'g6_iserror'
-            if not bad_res and (isinstance(tr, str) and tr != 'completed' if MUTANT == 'z4_nonstr' else tr not in (None, 'completed')) and MUTANT != 'z4_termreason':
+            if not bad_res and (isinstance(tr, str) and tr != 'completed' if MUTANT == 'z4_nonstr' else tr not in (None, 'completed', *(('',) if MUTANT == 'z9_emptyreason' else ()))) and MUTANT != 'z4_termreason':
                 raise Unreadable('a clean result whose terminal_reason is not completed')
             if not bad_res:
                 errs.append(None)
@@ -268,14 +281,14 @@ def exit_status(codes, i):
 def shared(logs, codes):
     rows, out, code = [], [], 0
     for i, p in enumerate(logs):
-        n, ec = os.path.basename(p), exit_status(codes, i)
+        n, ec = nm(p), exit_status(codes, i)
         if ec is None:
-            out.append(f'STOP unreadable {p}: read only after the process exits; pass its exit code'); code = 2; rows.append(None); continue
+            out.append(f'STOP unreadable {pp(p)}: read only after the process exits; pass its exit code'); code = 2; rows.append(None); continue
         if ec != 0 and MUTANT != 'x2_exitzero':
             out.append(f'STOP {n}: process exited with code {ec}'); code = max(code, 1); rows.append(None); continue
         r = read(p)
         if r is None:
-            out.append(f'STOP unreadable {p}'); code = 2; rows.append(None); continue
+            out.append(f'STOP unreadable {pp(p)}'); code = 2; rows.append(None); continue
         if r[5] is not None:
             out.append(f'STOP {n}: {r[5]}'); code = max(code, 1); rows.append(None); continue
         rows.append((r[4][1], r[4][0]) if MUTANT == 'shared_sub' else (r[1], r[0]))
@@ -288,9 +301,9 @@ def shared(logs, codes):
             continue
         r, t = rows[i]
         if ref is None:
-            out[i] = f'STOP {os.path.basename(p)}: no reference (the first call is not usable)'; code = max(code, 1); continue
+            out[i] = f'STOP {nm(p)}: no reference (the first call is not usable)'; code = max(code, 1); continue
         ok = i == 0 or (r > ref[1] / 2 if MUTANT == 'z5_half' else r >= ref[1] / 2) or MUTANT == 'blind'
-        out[i] = f"{'GO' if ok else 'STOP'} {os.path.basename(p)}: read {r} of {t} from cache" + ('' if i else ' (first call)')
+        out[i] = f"{'GO' if ok else 'STOP'} {nm(p)}: read {r} of {t} from cache" + ('' if i else ' (first call)')
         code = max(code, 0 if ok else 1)
     if MUTANT == 'y3_worst':   # first failing log decides, the rest are not judged
         code = next((c for c, o in ((2 if 'unreadable' in o else 1, o) for o in out) if o.startswith('STOP')), 0)
@@ -302,13 +315,13 @@ def judge(logs, codes, first, calls, usd, total):
     for i, p in enumerate(logs):
         ec = exit_status(codes, i)
         if ec is None:
-            out.append(f'STOP unreadable {p}: read only after the process exits; pass its exit code'); unread += 1
+            out.append(f'STOP unreadable {pp(p)}: read only after the process exits; pass its exit code'); unread += 1
             code = 2 if MUTANT != 'open' else code; continue
         if ec != 0 and MUTANT != 'x2_exitzero':
-            out.append(f'STOP {os.path.basename(p)}: process exited with code {ec}'); unread += 1; code = max(code, 1); continue
+            out.append(f'STOP {nm(p)}: process exited with code {ec}'); unread += 1; code = max(code, 1); continue
         r = read(p)
         if r is None:
-            out.append(f'STOP unreadable {p}'); unread += 1; code = 2 if MUTANT != 'open' else code; continue
+            out.append(f'STOP unreadable {pp(p)}'); unread += 1; code = 2 if MUTANT != 'open' else code; continue
         why = [w for w, bad in ((f'first context {r[0]} > {first}', r[0] > first), (f'{r[2]} calls > {calls}', r[2] > calls),
                                 (f'${r[3]:.2f} > ${usd}', r[3] > usd)) if bad and MUTANT != 'never']
         if r[5] is not None:
@@ -316,7 +329,7 @@ def judge(logs, codes, first, calls, usd, total):
         if r[5] is None or MUTANT != 'z6_errcost':
             spent += r[3]
         code = max(code, 1) if why else code
-        out.append(f"{'STOP' if why else 'GO'} {os.path.basename(p)}: first {r[0]}, calls {r[2]}, ${r[3]:.2f}" + (' | ' + '; '.join(why) if why else ''))
+        out.append(f"{'STOP' if why else 'GO'} {nm(p)}: first {r[0]}, calls {r[2]}, ${r[3]:.2f}" + (' | ' + '; '.join(why) if why else ''))
     if total is not None and unread and MUTANT != 'g9_total':
         out.append(f'STOP total unknown: {unread} log(s) of {len(logs)} not read'); code = max(code, 1)
     elif total is not None and spent > total:
@@ -581,6 +594,37 @@ def selftest():
         chk('main --shared unshared pair', main(['--shared', a, c, '--exit-code', '0'])[0], 1)
         chk('main --shared shared pair', main(['--shared', a, b, '--exit-code', '0'])[0], 0)
         chk('main --shared without exit code', main(['--shared', a, b])[0], 2)
+        # counts too big to print or halve are unreadable, never a traceback (4301 digits past the int-to-str limit; an int past float range)
+        def bigraw(n, v):   # a count of v digits ('9' * v) written as text: json.dumps refuses an int that long
+            row = json.dumps(call1({'input_tokens': 111, 'cache_read_input_tokens': 222, 'cache_creation_input_tokens': 333}, 'b'))
+            for k in ('111', '222', '333'):
+                row = row.replace(k, '9' * v)
+            return raw(n, row, res(1))
+        for n, v in (('4300 digits in each of three fields (sum is 4301 digits)', 4300), ('400 digits (past float range)', 400), ('16 digits (just over the bound)', 16)):
+            try:
+                bg = bigraw('big', v)
+                got = (J([bg])[0], shared([a, bg], [0])[0])
+            except Exception:
+                got = 'crash'
+            chk(f'a token count of {n} is STOP unreadable, no crash', got, (2, 2))
+        chk('a token count at the bound reads', J([raw('atb', call1({'input_tokens': MAX_TOKENS}, 'b'), res(1))])[0], 1)
+        real_judge = judge
+        def boom(*args):
+            raise OverflowError('a count too big to halve')
+        globals()['judge'] = boom
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = main([ok, '--exit-code', '0'])
+        except Exception:
+            got = 'crash'
+        finally:
+            globals()['judge'] = real_judge
+        chk('main: a log that makes the check raise answers STOP unreadable, exit 2', got[0] if isinstance(got, tuple) else got, 2)
+        # a path from argv is printed as ASCII on one line
+        nl = raw('x\nGO fake line\r\u2028y', call1(good), res(1, is_error=True, terminal_reason='max_turns'))
+        for nn, (cc, oo) in (('judge', judge([nl], [0], 50000, 30, 3, None)), ('shared', shared([a, nl], [0])), ('missing', judge([d + '/no\nGO fake'], [0], 50000, 30, 3, None))):
+            chk(f'a file name with a newline cannot split a {nn} line', (len('\n'.join(oo).splitlines()), '\n'.join(oo).isascii(), any(l.startswith('GO fake') for l in '\n'.join(oo).split('\n'))), (len(oo), True, False))
+        chk('a clean result with terminal_reason "" is unreadable', J([raw('tre', call1(good), res(0.5, terminal_reason=''))])[0], 2)
     print('selftest', f'PASS ({N[0]} cases)' if not bad else f'FAIL {bad}')
     return not bad
 
@@ -589,7 +633,7 @@ MUTANTS = ['never', 'open', 'blind', 'subagents', 'shared_sub', 'sub_inkey', 'r1
            'r5_half', 'g2_noinput', 'g3_noinit', 'g3_initorder', 'g3_sid', 'g3_sidempty', 'g4_emptyid', 'g5_resparent', 'g6_iserror', 'g7_utf8',
            'g8_parent', 'g9_total', 'g9_limits', 'g9_selftest', 'x1_noexit', 'x2_exitzero', 'x3_sidall', 'x4_index', 'x5_costdec', 'x6_lastusd',
            'x7_synth', 'x8_aftersub', 'x9_boolerr', 'y1_reason', 'y2_brace', 'y3_worst', 'y4_initcount', 'y5_orderresult',
-           'z1_sharedlims', 'z2_isreason', 'z2_phrase', 'z3_tailany', 'z3_nolife', 'z3_anysys', 'z3_anystate', 'z3_subany', 'z4_termreason', 'z4_nonstr', 'z7_firstreason', 'z8_rawreason', 'z8_keepcr', 'z8_keep7f', 'z8_noc1', 'z8_cut130', 'z8_nonascii', 'z5_subinit', 'z5_firstsub', 'z5_half', 'z6_errcost']
+           'z1_sharedlims', 'z2_isreason', 'z2_phrase', 'z3_tailany', 'z3_nolife', 'z3_anysys', 'z3_anystate', 'z3_subany', 'z4_termreason', 'z4_nonstr', 'z7_firstreason', 'z8_rawreason', 'z8_keepcr', 'z8_keep7f', 'z8_noc1', 'z8_cut130', 'z8_nonascii', 'z5_subinit', 'z5_firstsub', 'z5_half', 'z6_errcost', 'z9_rawpath', 'z9_nobound', 'z9_nonet', 'z9_emptyreason']
 
 
 def main(argv):
@@ -618,9 +662,14 @@ def main(argv):
         return 2, ['STOP unreadable (no logs given)']
     if len(x.exit_code) > 1 and len(x.exit_code) != len(x.logs):
         return 2, ['STOP usage: --exit-code once, or once per log']
-    if x.shared:
-        return shared(x.logs, x.exit_code)
-    return judge(x.logs, x.exit_code, mf, mc, mu, x.max_total_usd)
+    try:
+        if x.shared:
+            return shared(x.logs, x.exit_code)
+        return judge(x.logs, x.exit_code, mf, mc, mu, x.max_total_usd)
+    except Exception as e:   # a crash is never a verdict: whatever a log makes this raise, the answer is STOP unreadable, exit 2, not a traceback
+        if MUTANT == 'z9_nonet':
+            raise
+        return 2, [f'STOP unreadable (internal error: {type(e).__name__})']
 
 
 if __name__ == '__main__':

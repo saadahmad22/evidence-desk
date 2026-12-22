@@ -1,0 +1,71 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.ftse-idealratings",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "FTSE IdealRatings Islamic Index Series Ground Rules v1.7 (July 2026) with the Screening guide v1.4 (March 2026): conventional debt, and cash plus short-term interest-bearing securities, each <= 33% of the larger of the 24-month average market cap and total assets; interest and non-compliant income <= 5% of total income; no fixed-income preferred shares",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "dangling-citation"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2026-07+guide-2026-03",
+  "term_prefix": "FTSEIR",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/ftse-idealratings/0.1.0/evals/eval.py"
+  ]
+ }
+}

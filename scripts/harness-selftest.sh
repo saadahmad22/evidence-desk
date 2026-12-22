@@ -848,16 +848,42 @@ PY
 else ck 1 matcher-cases.tsv "missing — the hooks' comments promise it is scored"; fi
 echo "── scripts (offline)"
 # Each script carries its own fixtures, built from the one mistake it is most likely to make (LESSONS §33, §34).
-for s in traced_share sec_balance_sheet_screen verify_citations module_check evidence_to_citations build_catalog run_mutants new_module drive_breaker stage_cost stream_census; do
+for s in traced_share sec_balance_sheet_screen verify_citations module_check evidence_to_citations build_catalog run_mutants new_module drive_breaker stage_cost stream_census setup_check glossary_check tokens profile_check screen_to_evidence run_s e2e_check; do
   python3 -B "scripts/$s.py" --selftest >"$O" 2>&1; ck $? "$s.py" "--selftest: $(tail -1 "$O" | cut -c1-60)"
 done
+# The glossary's live check on the shipped tree (every project word an onboarding question uses has an entry, every question
+# reaches the GLOSSARY link; selftest above plants the defects), and setup_check on its own help (the command line parses).
+python3 -B scripts/glossary_check.py >"$O" 2>&1; ck $? glossary_check.py "the shipped tree: $(tail -1 "$O")"
+# The cold-newcomer arm (design §8.3 step 5c, TODO row 6): the jargon check on the shipped tree and its selftest (one planted defect per
+# rule), the channel against a fake claude, the scorer on the invented example runs and the three newcomer mutants, and the headless
+# runner's fail-closed cases with a mutant (a budget-capped run scored as a success). No model is called.
+python3 -B .claude/skills/onboard/evals/terms_check.py >"$O" 2>&1; ck $? terms_check.py "the shipped tree (every user-facing file): $(tail -1 "$O")"
+python3 -B .claude/skills/onboard/evals/terms_check.py --selftest >"$O" 2>&1; ck $? terms_check.py "--selftest: $(tail -1 "$O")"
+python3 -B scripts/skill-evals/tools/newcomer.py --selftest >"$O" 2>&1; ck $? newcomer.py "--selftest: $(tail -1 "$O")"
+python3 -B .claude/skills/onboard/evals/newcomer_score.py --selftest >"$O" 2>&1; ck $? newcomer_score.py "--selftest (personas, mutants, planted defects): $(tail -1 "$O")"
+python3 -B scripts/skill-evals/tests/test_headless.py >"$O" 2>&1; ck $? evalkit.py "run --headless fail-closed cases: $(tail -1 "$O")"
+python3 -B scripts/skill-evals/tests/test_headless.py --mutant >"$O" 2>&1; [ $? != 0 ]; ck $? evalkit.py "run --headless mutant (a budget-capped run scored as a success) caught"
+# Row 5a: the profiles pass their six refusals and the S path runs setup to run report, no model, each layer's output equal to its
+# expected copy (the mutants of both are in the loop below).
+python3 -B scripts/profile_check.py >"$O" 2>&1; ck $? profile_check.py "the shipped profiles: $(tail -1 "$O")"
+python3 -B scripts/e2e_check.py >"$O" 2>&1; ck $? e2e_check.py "$(tail -1 "$O")"
 # The run controls (LESSONS §66-68): the breaker and the stage-cost check above; the two waits that spend no model tokens here,
-# each with its mutants (start_at waits for the next whole minute and runs its suite several times, so this takes about 150 s).
-for s in test_start_when test_start_at; do
-  bash "scripts/$s.sh" >"$O" 2>&1; ck $? "$s.sh" "$(grep -c '^PASS' "$O") PASS lines, last: $(tail -1 "$O" | cut -c1-50)"
-done
+# each with its mutants (start_at waits for the next whole minute; each script runs its mutants side by side).
+# Each is run with the script under test under sh and under dash (TSH), where dash is installed.
+# The four runs go side by side: they are nearly all waiting. A run that left no exit code fails.
+W="$(mktemp -d)"; wp=""
+for s in test_start_when test_start_at; do for tsh in sh dash; do
+  command -v "$tsh" >/dev/null 2>&1 || continue
+  ( TSH="$tsh" JOBS=6 bash "scripts/$s.sh" >"$W/$s.$tsh" 2>&1; echo $? >"$W/$s.$tsh.rc" ) & wp="$wp $!"
+done; done
+for p in $wp; do wait "$p"; done
+for s in test_start_when test_start_at; do for tsh in sh dash; do
+  command -v "$tsh" >/dev/null 2>&1 || { echo "  SKIP $s.sh under $tsh: not installed"; continue; }
+  O2="$W/$s.$tsh"; ck "$(cat "$O2.rc" 2>/dev/null || echo 1)" "$s.sh under $tsh" "$(grep -c '^PASS' "$O2") PASS lines, last: $(tail -1 "$O2" | cut -c1-50)"
+done; done
+rm -rf "$W"
 # Their mutants: each must make the selftest print "selftest FAIL" and exit 1. A crash is not a catch.
-for sm in drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother; do
+for sm in drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped profile_check:cap_free e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind; do
   python3 -B "scripts/${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
   [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "${sm%%:*}.py" "mutant ${sm#*:} caught"
 done

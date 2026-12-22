@@ -1,0 +1,303 @@
+{
+ "set": "sc-malaysia-sac@0.1.0",
+ "header": {
+  "standard": "Securities Commission Malaysia, Shariah Advisory Council: Shariah-Compliant Securities Screening Methodology, with the single 5% business activity benchmark of the SAC's 288th (2025-02-24) and 296th (2025-11-13) meetings",
+  "source": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+  "published": "the page carries no edition date; the resolution is dated 2025-11-13, in effect for financial years ending on or after 2025-12-31",
+  "verified": "2026-12-21 (the page's visible text as served that day, sha256 in citations.json; the resolution PDF)",
+  "reading": "the page at https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology and the resolution at https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9, read in full on 2026-12-21"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the Securities Commission Malaysia's methodology page",
+   "rule": "the standard",
+   "where": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology"
+  },
+  {
+   "tier": "T2",
+   "source": "the SAC's resolution of its 288th and 296th meetings",
+   "rule": "the single 5% business activity benchmark and its effective date",
+   "where": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "the page does not say which statements it reads or when"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the page, or a later resolution of the Shariah Advisory Council",
+ "values": [
+  {
+   "block": "B1",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "interest-bearing debt only: Islamic financing and sukuk are out of the numerator",
+    "no averaging stated"
+   ],
+   "cites": [
+    "SCMY-C7",
+    "SCMY-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "page, financial ratio benchmarks (ii)"
+    ],
+    "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+    "label": "VERIFIED (publisher's page and resolution, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SCMY-Q1",
+     "field": "denominator",
+     "term": "the page does not say which financial statements the ratios read or when",
+     "interim": "the latest audited annual statements; the run names the statement date beside the figure",
+     "cites": [
+      "SCMY-C8"
+     ]
+    },
+    {
+     "term_id": "SCMY-Q5",
+     "field": "numerator_lines",
+     "term": "the registry has no lines yet for Islamic financing or sukuk, and the page names no debt instrument",
+     "interim": "loans and bonds, counted; a financing the filing does not mark as Islamic financing or sukuk is counted as interest-bearing, never dropped",
+     "cites": [
+      "SCMY-C7"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "money_market_funds"
+   ],
+   "open_lines": {
+    "term_id": "SCMY-Q4",
+    "interim": "counted: a short-term instrument the filing does not call a cash equivalent is counted, never dropped",
+    "lines": [
+     "government_securities",
+     "commercial_paper"
+    ]
+   },
+   "open_lines_cites": [
+    "SCMY-C6"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.33,
+   "on_breach": "exclude",
+   "notes": [
+    "cash and cash equivalent in conventional accounts and instruments; cash in Islamic accounts and instruments is out",
+    "the registry has no Islamic-account line yet: a placement the filing does not mark as Islamic is counted as conventional"
+   ],
+   "cites": [
+    "SCMY-C6",
+    "SCMY-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "page, financial ratio benchmarks (i)"
+    ],
+    "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+    "label": "VERIFIED (publisher's page and resolution, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SCMY-Q1",
+     "field": "denominator",
+     "term": "the page does not say which financial statements the ratios read or when",
+     "interim": "the latest audited annual statements; the run names the statement date beside the figure",
+     "cites": [
+      "SCMY-C8"
+     ]
+    },
+    {
+     "term_id": "SCMY-Q5",
+     "field": "numerator_lines",
+     "term": "the registry has no lines yet for cash in Islamic accounts and instruments",
+     "interim": "a placement the filing does not mark as Islamic is counted as conventional, never dropped",
+     "cites": [
+      "SCMY-C6"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_late_charges",
+    "rev_impermissible_activity"
+   ],
+   "denominator": "total_income",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "<",
+   "threshold": 0.05,
+   "on_breach": "exclude",
+   "notes": [
+    "interest income from conventional accounts and instruments, with late payment and penalty charges, counts; so do dividends from non-compliant investments and rent from non-compliant activities",
+    "the single 5% benchmark: the 20% benchmark is removed; in effect for financial years ending on or after 2025-12-31"
+   ],
+   "cites": [
+    "SCMY-C2",
+    "SCMY-C3",
+    "SCMY-C5",
+    "SCMY-C12",
+    "SCMY-C13",
+    "SCMY-C14"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "SAC 288th and 296th meetings, resolution (1) and (2)",
+     "page, business activity benchmark"
+    ],
+    "url": "https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9",
+    "label": "VERIFIED (publisher's page and resolution, 2026-12-21)"
+   },
+   "interest_income": "counted",
+   "open_terms": [
+    {
+     "term_id": "SCMY-Q3",
+     "field": "denominator",
+     "term": "the group's total income includes share of profit (the page's footnote), which the registry's total income (revenue plus other income) does not carry",
+     "interim": "the registry's total income; a share of profit the filing reports is added by hand and the run says so",
+     "cites": [
+      "SCMY-C10"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "Neither is a receivables-and-cash ratio, and neither is an illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "not_sourced",
+   "searched": "the page and the resolution state no purification rule. URL tried: https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology ; URL tried: https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9"
+  },
+  {
+   "block": "B6",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "not_sourced",
+   "searched": "the page and the resolution state no drift, buffer or sale-timing rule for a holder. URL tried: https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology ; URL tried: https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9"
+  },
+  {
+   "block": "B7",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "defined",
+   "test": "revenue_share",
+   "comparator": "<",
+   "threshold": 0.05,
+   "denominator": "total_income",
+   "sectors": [
+    "conventional banking and lending",
+    "conventional insurance",
+    "gambling",
+    "liquor and liquor-related activities",
+    "pork and pork-related activities",
+    "non-halal food and beverages, food and beverages without halal certification included",
+    "tobacco, cigarettes, electronic cigarettes and their related activities and products",
+    "interest income from conventional accounts and instruments",
+    "dividends from Shariah non-compliant investments",
+    "Shariah non-compliant entertainment",
+    "share trading",
+    "stockbroking business",
+    "cinema",
+    "rental received from Shariah non-compliant activities",
+    "other activities deemed non-compliant according to Shariah principles as determined by the SAC"
+   ],
+   "cites": [
+    "SCMY-C1",
+    "SCMY-C3",
+    "SCMY-C4",
+    "SCMY-C5",
+    "SCMY-C11"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "page, business activity benchmark"
+    ],
+    "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+    "label": "VERIFIED (publisher's page and resolution, 2026-12-21)"
+   },
+   "open_terms": [
+    {
+     "term_id": "SCMY-Q2",
+     "field": "sectors",
+     "term": "the public-perception test: the page names a qualitative assessment of the company's activities from the perspective of Islamic teaching and defines neither the test nor its measure",
+     "interim": "unscreened on that axis, never passed; the activity list above is the tested screen",
+     "cites": [
+      "SCMY-C9"
+     ]
+    },
+    {
+     "term_id": "SCMY-Q6",
+     "field": "sectors",
+     "term": "\"other activities deemed non-compliant ... as determined by the SAC\": the SAC's determinations are not on the page",
+     "interim": "an activity the page does not name is unscreened on that axis, never passed",
+     "cites": [
+      "SCMY-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "not_sourced",
+   "searched": "the page and the resolution state no counterparty rule. URL tried: https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology ; URL tried: https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9"
+  },
+  {
+   "block": "B9",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "not_sourced",
+   "searched": "the page and the resolution are screening texts and state no conduct rule for a holder. URL tried: https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology ; URL tried: https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9"
+  },
+  {
+   "block": "B10",
+   "set": "sc-malaysia-sac@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "Neither is a receivables-and-cash ratio, and neither is an illiquid-assets floor."
+   }
+  }
+ ]
+}

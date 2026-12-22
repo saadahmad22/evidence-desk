@@ -1,0 +1,78 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.ethics-weapons",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Excludes weapons makers in three tiers the operator picks: controversial weapons (any tie), nuclear weapons (producer), conventional weapons (the operator's share of revenue)",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "dangling-citation",
+   "silent-threshold",
+   "ratio-on-ethical",
+   "disposal-called-purification",
+   "disposal-no-max-age",
+   "disposal-by-revenue-share"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "derived",
+  "term_prefix": "WPN",
+  "authority": "template",
+  "framework": "ethical",
+  "values": "scaffold",
+  "binding": "overlay"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/pending/ethics-weapons/0.1.0/evals/eval.py"
+  ]
+ }
+}

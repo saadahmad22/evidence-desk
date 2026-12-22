@@ -15,7 +15,7 @@ session id, a cost, a message or a tab or newline from a log. A line that does n
 record breaks a reader rule is counted in badjson and skipped; the run goes on.
 Why: stage_cost.py (LESSONS §68) accepts only shapes a real writer produces; this is how those shapes are found, not assumed.
 """
-import collections, contextlib, glob, io, json, math, os, sys, tempfile
+import builtins, collections, contextlib, glob, io, json, math, os, sys, tempfile
 
 # The CLI's record types and subtypes, listed from the stream logs on the writer's machine (the two error result subtypes and
 # stream_event are in the CLI's documented set but not in those logs).
@@ -33,7 +33,7 @@ def lab(v, known):
         return str(v)
     if v is None:
         return '-'
-    if isinstance(v, str) and (v in known or MUTANT == 'noallow' or (MUTANT == 'casefold' and v.lower() in known)):
+    if isinstance(v, str) and (v in known or MUTANT == 'noallow' or (MUTANT == 'casefold' and v.lower() in known) or (MUTANT == 'strip' and v.strip() in known)):
         return v
     return '<other>' if MUTANT != 'subraw' or known is KNOWN_TYPES else str(v)
 
@@ -150,6 +150,8 @@ def selftest():
         N[0] += 1
         if not ok:
             bad.append(name)
+    chk('lab(): a known word with whitespace around it, or a tab or newline inside, is <other>, never printed',
+        [lab(v, KNOWN_TYPES) for v in (' system', 'system ', 'system\n', '\tsystem', 'sys tem', 'system\x00')] == ['<other>'] * 6 and lab('system', KNOWN_TYPES) == 'system')
     with tempfile.TemporaryDirectory() as d:
         def w(n, *lines):
             with open(os.path.join(d, n), 'w') as fh:
@@ -229,15 +231,17 @@ def selftest():
         for nm in ('a_good', 'b_locked'):
             with open(os.path.join(d, nm), 'w') as fh:
                 fh.write(ok_line)
-        os.chmod(os.path.join(d, 'b_locked'), 0)
+        # the read is made to fail here, not by the file's mode: root reads a mode-000 file, and a cloud machine runs as root
+        def locked(path, *a, **k):
+            if os.path.basename(str(path)) == 'b_locked':
+                raise PermissionError(13, 'Permission denied', str(path))
+            return builtins.open(path, *a, **k)
+        globals()['open'] = locked
         try:
             out, n = census([d + '/*'])
         finally:
-            os.chmod(os.path.join(d, 'b_locked'), 0o600)
-        if os.access(os.path.join(d, 'b_locked'), os.R_OK) and os.geteuid() == 0:
-            N[0] += 1   # root reads a mode-000 file: the case cannot be built here
-        else:
-            chk('an unreadable file counts as unreadable, not as not a stream log', '1\tunreadable file' in out and '0\tnot a stream log' in out and n == 1)
+            del globals()['open']
+        chk('an unreadable file counts as unreadable, not as not a stream log', '1\tunreadable file' in out and '0\tnot a stream log' in out and n == 1)
     print('selftest', f'PASS ({N[0]} cases)' if not bad else f'FAIL {bad}')
     return not bad
 
@@ -250,8 +254,8 @@ def main(argv):
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['--selftest']:
-        if sys.argv[2:] not in ([], *(['--mutant', m] for m in ('rawlabel', 'subraw', 'nocatch', 'noallow', 'casefold', 'dbgpath', 'lateinf', 'unreadasother'))):
-            sys.exit('usage: stream_census.py --selftest [--mutant rawlabel|subraw|nocatch|noallow|casefold|dbgpath|lateinf|unreadasother]')
+        if sys.argv[2:] not in ([], *(['--mutant', m] for m in ('rawlabel', 'subraw', 'nocatch', 'noallow', 'casefold', 'dbgpath', 'lateinf', 'unreadasother', 'strip'))):
+            sys.exit('usage: stream_census.py --selftest [--mutant rawlabel|subraw|nocatch|noallow|casefold|dbgpath|lateinf|unreadasother|strip]')
         MUTANT = sys.argv[3] if sys.argv[2:] else None
         sys.exit(0 if selftest() else 1)
     main(sys.argv[1:])

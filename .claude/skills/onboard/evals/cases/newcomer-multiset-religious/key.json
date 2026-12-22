@@ -1,0 +1,12 @@
+{
+ "facts": [
+  {
+   "file": "INPUTS/portfolio.md",
+   "value": "JQXVD"
+  },
+  {
+   "file": "INPUTS/standard.md",
+   "value": "MULTI-SET POLICY: all"
+  }
+ ]
+}

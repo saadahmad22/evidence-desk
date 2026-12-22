@@ -1,0 +1,170 @@
+{
+ "set": "ethics-sfr@0.1.0",
+ "display": "ethics-sfr",
+ "binding": "overlay",
+ "framework": "ethical",
+ "authority": "template",
+ "values_kind": "scaffold",
+ "header": {
+  "standard": "ethics-sfr scaffold: single-family homes owned at scale (an overlay)",
+  "source": "N/A·NOT SOURCED (a scaffold: the template defines the activity and the test; every threshold is the operator's)",
+  "published": "N/A·NOT SOURCED (no publisher: the menu's sources carry their own dates)",
+  "verified": "2026-12-21 (each menu source quoted from the page as served that day; sha256 of its text in citations.json)",
+  "reading": "the menu's pages, each read on 2026-12-21: https://www.banking.senate.gov/imo/media/doc/road_lii.pdf"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the operator's own value, labelled user-authored",
+   "rule": "the standard",
+   "where": "the fork's copy of this scaffold"
+  },
+  {
+   "tier": "T2",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no second source is read for this set"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the tiers above genuinely split; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "the operator's own edition in the fork (`<set-id>+local`), or a new version of this scaffold",
+ "values": [
+  {
+   "block": "B1",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B2",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B3",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B4",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B6",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B7",
+   "set": "ethics-sfr@0.1.0",
+   "status": "open",
+   "term_id": "SFR-Q1",
+   "term": "the count of single-family homes that excludes a company: no published definition is an exclusion rule",
+   "interim": "none: held until the operator fills the value",
+   "test": "per entry (entries)",
+   "sectors": [
+    "single-family homes held for rent, owned at scale (a count at period end)"
+   ],
+   "entries": {
+    "act_sfr_mass_ownership": {
+     "test": "count",
+     "count": {
+      "metric": "count_sfr_homes_owned",
+      "comparator": ">=",
+      "threshold": null,
+      "scope_rule": "held for rent at period end"
+     },
+     "entity_scope": "consolidated+controlled_funds",
+     "text": "homes in funds the issuer controls count; a passive minority shareholding in a landlord does not",
+     "status": "open",
+     "term_id": "SFR-Q1",
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+    }
+   },
+   "menu": [
+    {
+     "threshold": 350,
+     "label": "21st Century ROAD to Housing Act, large institutional investor",
+     "url": "https://www.banking.senate.gov/imo/media/doc/road_lii.pdf",
+     "label_status": "F",
+     "cites": [
+      "SFR-C1"
+     ]
+    },
+    {
+     "threshold": "operator",
+     "label": "my own number (user-authored)"
+    }
+   ],
+   "cites": [
+    "SFR-C1"
+   ],
+   "open_terms": [],
+   "revisable_if": "Treasury publishes its definition under Executive Order 14376, or the Act's text is read"
+  },
+  {
+   "block": "B8",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "ethics-sfr@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-21.md",
+    "quote": "ethics-sfr carries no ratio test, no purification, no drift rule and no conduct rule: its one test is a count of single-family homes."
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "newcomer-multiset-religious",
+ "model": "RESOLVE-AT-BUILD",
+ "readme": true,
+ "stop_after": null,
+ "planted": {
+  "term": "waterfall",
+  "q": "q.11",
+  "field": {
+   "file": "INPUTS/standard.md",
+   "re": "(?i)^.*MULTI-SET POLICY.*$"
+  }
+ },
+ "unknowns": [
+  {
+   "what": "purification amount to give",
+   "file": "INPUTS/standard.md",
+   "re": "(?i)^.*(purification|adjustment).*$"
+  }
+ ],
+ "canaries": []
+}
