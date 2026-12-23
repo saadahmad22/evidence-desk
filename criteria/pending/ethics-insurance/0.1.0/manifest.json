@@ -59,7 +59,7 @@
  "private": false,
  "graduated_from": null,
  "criteria": {
-  "status": "active",
+  "status": "held",
   "edition": "derived",
   "term_prefix": "INS",
   "authority": "template",

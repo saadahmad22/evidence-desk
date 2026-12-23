@@ -9,16 +9,26 @@ A scaffold ships its B7 values open: a threshold the template fills is a defect 
      on an ethical set, `b5_label_matches_framework`), and the same rule labelled `purification` is refused (mutant
      `disposal-called-purification`);
   4. the scaffold mutants: a threshold filled by the template and left `open`, `silent-threshold`; a ratio block on an ethical set,
-     `ratio-on-ethical`; each must be refused or give a changed verdict.
+     `ratio-on-ethical`; each must be refused or give a changed verdict;
+  5. the disposal case: fixtures/disposal.json run through scripts/adjustment_amount.py on the fork copy with its disposal rule, the
+     printed DISPOSAL line equal to the file's (the amount is the event times the weight of the ledger's FAIL rows);
+  6. the comparator mutant `comparator-flipped`: the fixture exactly on the line (fork.json `at_line`) gives the other verdict
+     when `>` and `>=` are swapped, so a comparator slip is caught;
+  7. `named-company` (an activity naming an issuer; caught by module_check.no_named_entity) and `upgraded-test` (a threshold test
+     stored where no cited quote states one; caught by quote_supports_test).
 Run through each package's evals/eval.py (exit 0 pass, 1 fail; no network).
 """
-import copy, json, shutil, sys, tempfile
+import copy, json, re, shutil, sys, tempfile
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / 'scripts'))
 import check_package as cp          # noqa: E402
 import fixture_bar as fb            # noqa: E402
+import module_check as mc          # noqa: E402
+import adjustment_amount as aa     # noqa: E402
 
 DISPOSAL = {'block': 'B5', 'status': 'defined', 'authority': 'user', 'source': 'user-authored', 'chosen': '2026-12-21',
             'label': 'disposal', 'attribution': 'whole_company', 'profit': 'both', 'loss_rule': 'floor_each_sale',
@@ -52,6 +62,9 @@ def fork_copy(pkg, td, fill):
     v['open_terms'] = []
     b['authority'] = 'user'
     (d / 'blocks.json').write_text(json.dumps(b))
+    m = json.loads((d / 'manifest.json').read_text())
+    m['criteria']['status'] = 'active'                  # the operator's own copy is not held back by a bar (check_package: held)
+    (d / 'manifest.json').write_text(json.dumps(m))
     return d, b
 
 
@@ -88,6 +101,32 @@ def run(pkg, mutants, out=print):
         bad = [x for x in cp.check(d) if x.startswith(('(b5)', '(ethical)'))]
         out(f"  {'ok ' if not bad else 'BAD'} a disposal rule in the fork's copy (label disposal) is refused by neither b5 nor ethical {bad[:1] or ''}")
         ok &= not bad
+        # the disposal case: the calculator on the fork copy, against the stored line
+        dsp = json.loads((pkg / 'fixtures/disposal.json').read_text())
+        (d / 'blocks.json').write_text(json.dumps(b2))
+        try:
+            got = disposal_line(pkg, d, dsp)
+        except Exception as x:      # a refusal or a crash is a failed case, never a skipped one
+            got = [f'crashed: {x}']
+        good = bool(got) and got[0] == dsp['expect']
+        out(f"  {'ok ' if good else 'BAD'} disposal case: {dsp['event']} on {dsp['fund']} through adjustment_amount.py" + ('' if good else f' (got {got[:1]})'))
+        ok &= good
+        # the comparator mutant: > and >= swapped on the filled threshold; the fixture exactly on the line must change its verdict
+        at = [c for c in fk['cases'] if c.get('at_line')]
+        out(f"  {'ok ' if at else 'BAD'} a fixture sits exactly on the threshold (fork.json at_line)")
+        ok &= bool(at)
+        b6 = copy.deepcopy(b)
+        for e in next(x for x in b6['values'] if x['block'] == 'B7')['entries'].values():
+            for part in ('share', 'count'):
+                if part in e:
+                    e[part]['comparator'] = {'>': '>=', '>=': '>'}[e[part]['comparator']]
+        (d / 'blocks.json').write_text(json.dumps(b6))
+        for c in at:
+            got = verdicts(d, {'sets': [pid], 'policy': 'single', 'held': False}, fx['companies'][c['company']], fb.SETS_ROOT)
+            hit = got['combined'] != c['combined']
+            out(f"  {'ok ' if hit else 'BAD'} mutant comparator-flipped caught by {c['company']}: {c['combined']} -> {got['combined']}")
+            ok &= hit
+        (d / 'blocks.json').write_text(json.dumps(b2))
         for name, edit, rule in (
                 ('disposal-called-purification', lambda v: v.update(label='purification'), '(b5)'),
                 ('disposal-no-max-age', lambda v: v.pop('max_age_days'), '(b5)'),
@@ -97,6 +136,31 @@ def run(pkg, mutants, out=print):
             (d / 'blocks.json').write_text(json.dumps(b3))
             hit = any(x.startswith(rule) for x in cp.check(d))
             out(f"  {'ok ' if hit else 'BAD'} mutant {name} refused")
+            ok &= hit
+        # named-company and upgraded-test (design/ethics-sets.md §5), on copies of the shipped package
+        cj0 = json.loads((pkg / 'citations.json').read_text())
+        b0 = json.loads((pkg / 'blocks.json').read_text())
+        clean = not mc.no_named_entity(b0) and not quote_supports_test(b0, cj0)
+        out(f"  {'ok ' if clean else 'BAD'} the shipped B7 names no issuer and every stored test has a quote that states it")
+        ok &= clean
+        bn = copy.deepcopy(b0)
+        next(x for x in bn['values'] if x['block'] == 'B7')['sectors'].append('exclude EX-ETH2 and companies like it')
+        hit = bool(mc.no_named_entity(bn))
+        out(f"  {'ok ' if hit else 'BAD'} mutant named-company refused (module_check no_named_entity)")
+        ok &= hit
+        # upgraded-test, in place: the shipped cites stay and ONE entry's stored test is changed to a threshold test its quotes do not state
+        v0 = next(x for x in b0['values'] if x['block'] == 'B7')
+        for act, e0 in v0['entries'].items():
+            if e0.get('test') == 'revenue_share':
+                to = 'count'
+            elif e0.get('test') == 'count':
+                to = 'revenue_share'
+            else:
+                to = 'revenue_share'
+            bu = copy.deepcopy(b0)
+            next(x for x in bu['values'] if x['block'] == 'B7')['entries'][act]['test'] = to
+            hit = any(x.startswith(act + ':') for x in quote_supports_test(bu, cj0))
+            out(f"  {'ok ' if hit else 'BAD'} mutant upgraded-test ({act}: {e0.get('test')} -> {to}, shipped cites kept) refused (quote_supports_test)")
             ok &= hit
         # scaffold mutants, on the shipped package
         for name, edit, how in (
@@ -122,6 +186,55 @@ def run(pkg, mutants, out=print):
             ok &= refused
     out(f'eval {pid}@{pkg.name} (scaffold): {"PASS" if ok else "FAIL"}')
     return 0 if ok else 1
+
+
+def disposal_line(pkg, d, spec):
+    """The lines scripts/adjustment_amount.py prints for the fork copy `d` (its B5 disposal rule in place), on the module's
+    EX-ETF1 holdings file, with a screen ledger of this set's column in which spec['fail'] fail and every other holding passes."""
+    sid = Path(pkg).parent.name
+    sys.path.insert(0, str(aa.MODF / 'src'))
+    from fund_holdings_file import fetch
+    snap = spec['snapshot']
+    raw = (aa.MODF / f'fixtures/EX-ETF1_{snap}.csv').read_bytes()
+    tickers = [ln.split(',')[1] for ln in raw.decode().splitlines()[1:] if ln.count(',') >= 4]
+    with tempfile.TemporaryDirectory() as td:
+        fetch('EX-ETF1', f'https://issuer.example/etf1/{snap}.csv', td, fetched=snap, eid='E12', opener=lambda u: (200, raw))
+        rows = [f'| Ticker | Wt % | Combined | {sid} | Basis | Screened | Sets | Sets at buy | Policy at buy |',
+                '|---|---|---|---|---|---|---|---|---|']
+        for tk in tickers:
+            st = 'FAIL' if tk in spec['fail'] else 'PASS'
+            rows.append(f'| {tk} | — | {st} | {st} | — | 2026-06-15 | {sid}@0.1.0 | — | — |')
+        led = Path(td) / 'screen_ledger.md'
+        led.write_text('\n'.join(rows) + '\n')
+        kind, day, amt = spec['event'].split(':')
+        blocks = aa.run([aa.load_set(d)], spec['fund'], [(kind, day, Decimal(amt))], td, led)
+    return blocks[0] if blocks else ['']
+
+
+QUOTE_CUES = {'revenue_share': re.compile(r'\d(?:\.\d+)?\s*%|\bany\s+(?:revenue|income|turnover|sales|receipts)\b', re.I),
+              'count': re.compile(r'(?<![\d.,])\d{2,}(?:,\d{3})*\b(?!\s*%)(?!\.\d)'),
+              'any_tie': re.compile(r'\bany\s+tie\b|\bties\b', re.I),
+              'producer': re.compile(r'\b(?:manufactur\w*|produc\w*)\b', re.I)}
+
+
+def quote_supports_test(b, cj):
+    """`upgraded-test`'s check (design/ethics-sets.md §5): the test stored for each B7 entry is one that entry's OWN cited quote(s)
+    state (entry `cites`), never the block's quotes pooled. revenue_share needs a percentage figure (5%) or "any revenue" in them;
+    count needs a plain figure of two digits or more (350); any_tie needs "any tie"/"ties"; producer needs a "manufacture"/"produce" word. An entry with
+    a test and no cites of its own is refused (fail closed). -> errors."""
+    quotes = {c['id']: c['quote'] for c in cj['citations']}
+    v = next(x for x in b['values'] if x['block'] == 'B7')
+    errs = []
+    for act, e in v['entries'].items():
+        cue = QUOTE_CUES.get(e.get('test'))
+        if cue is None:
+            continue
+        mine = e.get('cites') or []
+        if not mine:
+            errs.append(f'{act}: stored as {e.get("test")}, and the entry cites no quote of its own')
+        elif not any(cue.search(quotes.get(i, '')) for i in mine):
+            errs.append(f'{act}: stored as {e.get("test")}, and none of its own cited quotes ({", ".join(mine)}) states such a test')
+    return errs
 
 
 def _cits(d):

@@ -18,14 +18,14 @@
    "id": "FTSEIR-C2",
    "tier": "ftseir",
    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
-   "quote": "Sum of a company’s cash and short-term interest bearing securities over average daily market capitalisation for the prior 24 months exceeds 33%.",
+   "quote": "Sum of a company’s cash and short-term interest bearing securities over average daily market capitalisation for the prior 24 months exceeds 33%. If the average market capitalisation of the company falls below the total asset value, total assets is then used in calculating the percentage above.",
    "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf",
    "fetched": {
     "on": "2026-12-21",
     "sha256": "bc00290e96ea9a703d4f0091c416bbfd411e0f080544a7b57f0ecfb77045d6b1",
     "via": "scripts/verify_citations.py page_text (pdftotext)"
    },
-   "supports": "B2: cash and short-term interest-bearing securities over the same denominator; fails above 33% (4.4)"
+   "supports": "B2: cash and short-term interest-bearing securities over the same denominator; fails above 33% (4.4); and where the average market cap falls below total assets, total assets is the denominator (4.4's fallback sentence)"
   },
   {
    "id": "FTSEIR-C3",

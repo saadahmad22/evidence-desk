@@ -3,6 +3,8 @@
 Five scaffold packages (`ethics-sfr`, `ethics-defence`, `ethics-insurance`, `ethics-banking`, `ethics-weapons`, each `@0.1.0`) are
 built here, not under `criteria/sets/`, because they meet every bar of TODO row 2 but one.
 
+**Held:** each manifest carries `criteria.status: held` while it is here. `check_package.py` refuses `held` outside `criteria/pending/` and refuses `active` inside it; `module_check.py` admits `held` only from under `criteria/pending/`. Promotion sets it back to `active`.
+
 **What passes** (each, offline, while held here; the catalogue entry comes on promotion, since `build_catalog.py` reads `criteria/sets/` only): `module_check.py` admits the manifest; `check_package.py` passes (with `--online`, when the publisher
 answers); `evals/eval.py` passes; `verify_citations.py` verifies every quote (`ethics-weapons` WPN-C1 and WPN-C2, an msci.com PDF, were UNREACHABLE from one machine on 2026-12-21 and verbatim when fetched by another, p.11); `fixture_bar.py` finds six invented `EX-` companies and
 one `SPLIT` beside `dic-screen`; the B5 label rule and its mutants are caught by the eval (`criteria/ethics_eval.py`).

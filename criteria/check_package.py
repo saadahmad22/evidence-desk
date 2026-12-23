@@ -155,6 +155,11 @@ def check(pkg):
     crit = m.get('criteria') or {}
     prefix = crit.get('term_prefix', '')
     sid = f"{m.get('id', '').split('.', 1)[-1]}@{m.get('version')}"
+    pend = any(a == 'criteria' and c == 'pending' for a, c in zip(pkg.resolve().parts, pkg.resolve().parts[1:]))
+    if crit.get('status') == 'held' and not pend:
+        r('held', 'criteria.status: held is only for a package under criteria/pending/; a set in criteria/sets/ is active')
+    if pend and crit.get('status') != 'held':
+        r('held', f'a package under criteria/pending/ is held back by a bar: criteria.status is {crit.get("status")!r}, not held')
     if b.get('set') != sid:
         r('layout', f'blocks.json names {b.get("set")!r}, the manifest {sid!r}')
     cits = {}
@@ -598,6 +603,17 @@ def selftest():
             b = json.load(open(d / 'blocks.json')); fn(b); json.dump(b, open(d / 'blocks.json', 'w'))
             got = [x for x in check(d) if any(x.startswith(f'({r})') for r in rule.split('|'))]
             t(f'{"refused" if want else "admitted"} ({rule}): {label}', bool(got) == want)
+    # criteria.status: held belongs to criteria/pending/ and only there
+    with tempfile.TemporaryDirectory() as td:
+        d = Path(td) / 'criteria/sets/x/0.1.0'; shutil.copytree(dic, d)
+        m = json.load(open(d / 'manifest.json')); m['criteria']['status'] = 'held'
+        json.dump(m, open(d / 'manifest.json', 'w'))
+        t('refused (held): a set under criteria/sets/ at status held', any(x.startswith('(held)') for x in check(d)))
+        d2 = Path(td) / 'criteria/pending/x/0.1.0'; shutil.copytree(dic, d2)
+        t('refused (held): a package under criteria/pending/ at status active', any(x.startswith('(held)') for x in check(d2)))
+        m['criteria']['status'] = 'held'
+        json.dump(m, open(d2 / 'manifest.json', 'w'))
+        t('admitted (held): a package under criteria/pending/ at status held', not any(x.startswith('(held)') for x in check(d2)))
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 

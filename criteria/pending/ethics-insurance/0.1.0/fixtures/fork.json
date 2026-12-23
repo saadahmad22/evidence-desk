@@ -47,6 +47,14 @@
    "tests": {
     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
    }
+  },
+  {
+   "company": "EX-INS7",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_insurance_conventional": "PASS"
+   },
+   "at_line": true
   }
  ]
 }

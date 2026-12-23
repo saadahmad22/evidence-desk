@@ -61,6 +61,16 @@
     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
    }
+  },
+  {
+   "company": "EX-WPN7",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_weapons_controversial": "PASS",
+    "B7/act_weapons_nuclear": "PASS",
+    "B7/act_weapons_conventional": "PASS"
+   },
+   "at_line": true
   }
  ]
 }

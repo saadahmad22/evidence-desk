@@ -47,6 +47,14 @@
    "tests": {
     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
    }
+  },
+  {
+   "company": "EX-SFR7",
+   "combined": "FAIL",
+   "tests": {
+    "B7/act_sfr_mass_ownership": "FAIL"
+   },
+   "at_line": true
   }
  ]
 }

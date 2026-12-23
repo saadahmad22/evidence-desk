@@ -29,6 +29,7 @@ D, F, A = 'dic-screen', 'fcna', 'aaoifi-ss21'
 # each mutant -> the checks that must catch it (the design's "Caught by" column)
 MUTANTS = {
     'loss-line-offsets': ['case:ex-net-dic'],
+    'denominator-smaller-of': ['denom:larger-of'],
     'nonpositive-base-passes': ['case:ex-neg-dic'],
     'waterfall-hides-differs': ['case:ex-co6-wf'],
     'waterfall-no-fallthrough': ['case:ex-co4-wf-fcna', 'plan:ex-co6-b4'],
@@ -254,6 +255,19 @@ def layer_checks(ev):
     return res
 
 
+def denom_larger_of(ev):
+    """larger_of_market_cap_and_total_assets: the larger of the two, in both orderings, and none when either is unread."""
+    errs = []
+    for mc, ta, want in ((900, 400, 900), (400, 900, 900), (500, 500, 500)):
+        got = ev.denom({'mcap': {'spot': mc}, 'total_assets': ta}, 'larger_of_market_cap_and_total_assets', 'spot')
+        if got != want:
+            errs.append(f'mcap {mc}, assets {ta}: got {got}, want {want}')
+    for co in ({'total_assets': 400}, {'mcap': {'spot': 400}}):
+        if ev.denom(co, 'larger_of_market_cap_and_total_assets', 'spot') is not None:
+            errs.append(f'an unread side gave a denominator: {co}')
+    return errs
+
+
 def checks(ev, verbose=True):
     """-> {check id: [errors]}; an empty list is a pass."""
     cj = json.loads((HERE / 'cases.json').read_text())
@@ -271,6 +285,7 @@ def checks(ev, verbose=True):
         res['ranked:' + line] = pol(ev, line, S3, (), (rk,), want)
     res['ranked:on-overlays-too'] = pol(ev, 'waterfall: dic-screen > ethics-defence', [D, 'ethics-defence'],
                                         ['ethics-defence'], ('ethics-defence',), 2)
+    res['denom:larger-of'] = denom_larger_of(ev)
     res.update(b7_checks(ev))
     res.update(open_beside_checks(ev))
     res.update(engine_gap_checks(ev))

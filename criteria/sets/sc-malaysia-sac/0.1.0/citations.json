@@ -182,6 +182,19 @@
     "via": "scripts/verify_citations.py page_text (pdftotext)"
    },
    "supports": "B3, B7: the 20% benchmark is removed"
+  },
+  {
+   "id": "SCMY-C15",
+   "tier": "scmy",
+   "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "quote": "Cash over total assets ... Debt over total assets",
+   "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
+   "fetched": {
+    "on": "2026-12-21",
+    "sha256": "938ea553de108ec607f4bfd1e0397b110fdaf3d0202ddc0fd5932c38441dbab0",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1, B2: the two financial ratio benchmarks are headed 'Cash over total assets' and 'Debt over total assets' (total assets is the denominator)"
   }
  ]
 }

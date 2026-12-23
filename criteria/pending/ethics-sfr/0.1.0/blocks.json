@@ -115,7 +115,10 @@
      "text": "homes in funds the issuer controls count; a passive minority shareholding in a landlord does not",
      "status": "open",
      "term_id": "SFR-Q1",
-     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before",
+     "cites": [
+      "SFR-C1"
+     ]
     }
    },
    "menu": [

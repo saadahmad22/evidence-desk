@@ -21,7 +21,8 @@ SCMY-C11 scmy         VERIFIED    5/5   https://www.sc.com.my/development/icm/sh
 SCMY-C12 scmy         VERIFIED    5/5   https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9
 SCMY-C13 scmy         VERIFIED    6/6   https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9
 SCMY-C14 scmy         VERIFIED    1/1   https://www.sc.com.my/api/documentms/download.ashx?id=9043d9d8-5ecf-400f-86ea-d4f5d22edae9
-SUMMARY 14 citations | VERIFIED 14 | distinct URLs 2
+SCMY-C15 scmy         VERIFIED    0/1   https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology
+SUMMARY 15 citations | VERIFIED 15 | distinct URLs 2
 EXIT 0: every citation VERIFIED
 ```
 

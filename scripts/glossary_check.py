@@ -20,8 +20,8 @@ A word has an entry when a GLOSSARY.md table row's first column, after dropping 
 and removing a parenthesis, holds it (case-insensitive, a plural `s` ignored).
 
 THE CITES. Every GLOSSARY.md row's third column is `path:line` (relative to the template root; several separated by `; `):
-the file must exist, the line must be in it, and one part of the term (or its singular) must appear within three lines of
-it. So a wrong definition is checkable at its source, and a cite moved to an unrelated line is caught.
+the file must exist, the line must be in it, and EVERY part of the term must appear, as a whole word (a final `s` allowed
+either way), within three lines of one of its cites (whitespace collapsed, so a term wrapped across lines still reads). So a wrong definition is checkable at its source, and a cite moved to an unrelated line is caught.
 
 THE LINK: GLOSSARY.md is linked from README.md, and from SKILL.md's `**Manner.**` paragraph, which comes before every
 question.
@@ -41,6 +41,7 @@ IDENT = re.compile(r'^[A-Za-z0-9_-]+:?$')
 CAPS = re.compile(r'^[A-Z][A-Z0-9 &_-]*[A-Z]:?$')
 STEP = re.compile(r'(?<![\w/.·-])([A-Z]\d{1,2}[a-z]?)(?![\w-])')
 NACODE = re.compile(r'N/A·[A-Z_]+')
+NACODE_SPACED = re.compile(r'^N/A·[A-Z_]+(?: [A-Z_]+)*$')  # only a whole backtick span may hold a space
 CITE = re.compile(r'^([\w./-]+):(\d+)$')
 
 
@@ -73,13 +74,17 @@ def questions(skill_text):
 def structural(text):
     """The structural tokens (as written) of one question's text, by the rule in the docstring."""
     found = set()
-    for s in re.findall(r'`([^`]+)`', text):
+    spans = re.findall(r'`([^`]+)`', text)
+    for s in spans:
+        if NACODE_SPACED.match(s):
+            found.add(s)
+            continue
         if IDENT.match(s) and (('_' in s) or s.endswith(':') or (s.isupper() and len(s) > 2)):
             found.add(s.rstrip(':'))
         elif ' ' in s and CAPS.match(s):
             found.add(s.rstrip(':'))
     found |= set(STEP.findall(text))
-    found |= set(NACODE.findall(text))
+    found |= set(NACODE.findall(re.sub(r'`[^`]+`', ' ', text)))
     if re.search(r'\bE-ids?\b', text):
         found.add('E-id')
     return found
@@ -114,6 +119,12 @@ def has(have, w):
     return w in have or (w.endswith('s') and w[:-1] in have) or (w + 's') in have
 
 
+def word_in(k, text):
+    """True when term k (or k less a final s, or k plus s) stands in text as a whole word, not inside a longer one."""
+    forms = {k} | ({k[:-1]} if k.endswith('s') else set()) | {k + 's'}
+    return any(f and re.search(rf'(?<![\w]){re.escape(f)}(?![\w])', text) for f in forms)
+
+
 def check_cites(root, gl_text):
     problems = []
     cache = {}
@@ -123,8 +134,8 @@ def check_cites(root, gl_text):
             problems.append(f'GLOSSARY.md:{ln} {term}: no source cite (third column, path:line)')
             continue
         keys = [p.lower() for p in parts(cell)]
-        keys += [k[:-1] for k in keys if k.endswith('s')]
-        anchored, bad = False, False
+        found = {k: False for k in keys}
+        bad = False
         for c in cite.split(';'):
             m = CITE.match(c.strip())
             if not m or '..' in m.group(1) or m.group(1).startswith('/'):
@@ -143,10 +154,13 @@ def check_cites(root, gl_text):
                 problems.append(f'GLOSSARY.md:{ln} {term}: cited line {n} is past the end of {m.group(1)}')
                 bad = True
                 continue
-            near = ' '.join(lines[max(0, n - 4):n + 3]).lower().replace('`', '')
-            anchored |= any(k and k in near for k in keys)
-        if not anchored and not bad:
-            problems.append(f'GLOSSARY.md:{ln} {term}: no cited line has the term within three lines')
+            near = re.sub(r'\s+', ' ', ' '.join(lines[max(0, n - 4):n + 3]).lower().replace('`', ''))
+            for k in keys:
+                found[k] = found[k] or word_in(k, near)
+        if not bad:
+            for k, hit in found.items():
+                if not hit:
+                    problems.append(f'GLOSSARY.md:{ln} {term}: no cited line has the term "{k}" within three lines')
     return problems
 
 
@@ -256,6 +270,26 @@ def selftest():
                '**A short desk name (step Z9b)**'), '"Z9b"')
         mutant('new-na-code', 'a question gains an N/A code', sub(SKILL, '**A short desk name**',
                '**A short desk name (`N/A·ZZQUUX`)**'), '"N/A·ZZQUUX"')
+        def plant_then(rel, text, then):
+            def f(d):
+                (d / rel).write_text(text)
+                then(d)
+            return f
+
+        mutant('cite-substring', 'an entry is anchored only by its term inside a longer word (row 11 b)',
+               plant_then('ZZ_sub.md', 'the sandboxing step\n', recite('sandbox', 'ZZ_sub.md:1')),
+               'term "sandbox" within three lines')
+        mutant('cite-one-term-of-row', 'one term of a two-term row has no cite near it (row 11 b)',
+               recite('certified fund / certified', '.claude/skills/onboard/SKILL.md:249'),
+               'term "certified fund" within three lines')
+        mutant('na-code-with-space', 'a question gains an undefined N/A code whose first word is defined (row 11 c)',
+               sub(SKILL, '**A short desk name**', '**A short desk name (`N/A·NOTFOUND ZZQUUX`)**'), '"N/A·NOTFOUND ZZQUUX"')
+        d = fresh('na-code-defined-with-space')
+        sub(SKILL, '**A short desk name**', '**A short desk name (`N/A·NOT SOURCED`)**')(d)
+        p = check(d)
+        total += 1
+        ok += not p
+        print(f"  {'ok    ' if not p else 'FAILED'} a question using the defined `N/A·NOT SOURCED` passes" + (f': {p[:2]}' if p else ''))
         mutant('group0-token', 'a Group 0 bullet gains an identifier (Group 0 must be read)',
                sub(SKILL, '- **Fix TODAY once.**', '- **Fix TODAY once (`ZZ_ZERO`).**'), '"ZZ_ZERO" (q.0.1')
         mutant('wrapped-bold', 'a question whose bold lead wraps onto the next line still has its words read',

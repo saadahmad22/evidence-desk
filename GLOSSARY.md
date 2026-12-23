@@ -24,7 +24,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | interim rule | What the runs do with an undefined term until it is decided; for example, compute it both ways and report the gap. | .claude/skills/onboard/SKILL.md:318 |
 | purification | Giving away the share of income a religious screen says came from a forbidden source; the tool shows an estimate, never an amount owed. | .claude/skills/onboard/SKILL.md:285 |
 | disposal rule | The same idea for an ethical or secular set: an estimate of income you may choose to give away, never called purification. | DESIGN.md:25 |
-| certified fund / certified | A fund whose own scholars' board says it passes a screen; the desk takes it at face value only when that board is named. | .claude/skills/onboard/SKILL.md:249 |
+| certified fund / certified | A fund whose own scholars' board says it passes a screen; the desk takes it at face value only when that board is named. | .claude/skills/onboard/SKILL.md:249; .claude/skills/onboard/SKILL.md:273 |
 | `UNRATED` | Not screened yet, or a fund with no named certifying board; nothing is assumed, and the first weekly run starts the screen. | .claude/skills/onboard/SKILL.md:257 |
 | `N/A·NOT SOURCED` | No public source states this value, so it is shown as missing, never guessed. | DESIGN.md:261 |
 | `+local` | Your own edited copy of a published ethical set, called `<set-id>+local`; the published set itself is never edited. | DESIGN.md:202 |
@@ -135,7 +135,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | `M3` | The monthly step that says what each holding actually does, and for a fund, which screen its index applies. | PROMPTS/M_monthly.md:21 |
 | `M4` | The monthly step that looks inside each fund, from the issuer's own daily file, to show what you own twice and how concentrated the book is. | PROMPTS/M_monthly.md:24 |
 | `M7` | The monthly step that proposes a rebalance: current against target weights, specific trades, and what you are choosing not to do. | PROMPTS/M_monthly.md:64 |
-| `Q1`, `Q8` | `Q1` is the numbering of undefined terms in your standard (`Q1`, `Q2`, and so on); the allocation run's first step carries the same label. `Q8` is the step that q.15b and q.25 say applies your standing constraints, but the shipped allocation prompt numbers its steps `Q1` to `Q5` only, so this id points at no step yet (TODO row 11). | .claude/skills/onboard/SKILL.md:305; PROMPTS/Q_allocation.md:11; .claude/skills/onboard/SKILL.md:384 |
+| `Q1`, `Q8` | `Q1` is the numbering of undefined terms in your standard (`Q1`, `Q2`, and so on); the allocation prompt's first step carries the same label. `Q8` is step 8 of the quarterly routine (`RUNNERS/routine_Q.md`), the step that applies your standing constraints in `INPUTS/portfolio.md` § Constraints. | .claude/skills/onboard/SKILL.md:305; PROMPTS/Q_allocation.md:11; RUNNERS/routine_Q.md:24; .claude/skills/onboard/SKILL.md:384 |
 | `T1`, `T2`, `T3`, `T4` | The four tiers of authority for deciding an undefined term, strongest first: the standard's own text, what it points to, the tradition it belongs to, and caution. | INPUTS/standard.example.md:68 |
 | `W1` | The weekly step that scans your literature source and states how many issues it expected and how many it opened. | PROMPTS/W_weekly.md:49 |
 | `W1b` | The weekly step that tests each theme's basket of stocks against your benchmarks since the theme was first seen. | PROMPTS/W_weekly.md:70 |

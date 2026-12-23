@@ -111,7 +111,10 @@
      "text": "any tie to controversial weapons",
      "status": "open",
      "term_id": "WPN-Q1",
-     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before",
+     "cites": [
+      "WPN-C1"
+     ]
     },
     "act_weapons_nuclear": {
      "test": "producer",
@@ -119,7 +122,10 @@
      "text": "produces nuclear weapons or their dedicated components",
      "status": "open",
      "term_id": "WPN-Q1",
-     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before",
+     "cites": [
+      "WPN-C2"
+     ]
     },
     "act_weapons_conventional": {
      "test": "revenue_share",
@@ -136,7 +142,10 @@
      "entity_scope": "consolidated",
      "text": "conventional weapons revenue over total revenue",
      "status": "open",
-     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before",
+     "cites": [
+      "WPN-C3"
+     ]
     }
    },
    "menu": [

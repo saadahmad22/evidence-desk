@@ -129,6 +129,30 @@
   "EX-INS6": {
    "about": "invented (every figure invented): no figure and no finding in the run at all: every test of the set is unresolved",
    "main_activity": "other"
+  },
+  "EX-INS7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_insurance_conventional": 50
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): conventional insurance revenue 50 of 1,000 (exactly 5.0%), the line"
   }
  },
  "cases": [
@@ -220,6 +244,23 @@
   {
    "id": "ex-ins6-alone-na",
    "company": "EX-INS6",
+   "sets": [
+    "ethics-insurance"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-insurance": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-insurance": {
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ins7-alone-line",
+   "company": "EX-INS7",
    "sets": [
     "ethics-insurance"
    ],

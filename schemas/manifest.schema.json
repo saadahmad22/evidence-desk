@@ -370,7 +370,10 @@
    "type": "object",
    "properties": {
     "status": {
-     "const": "active"
+     "enum": [
+      "active",
+      "held"
+     ]
     },
     "publisher_state": {
      "type": "string"

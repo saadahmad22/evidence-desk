@@ -1527,6 +1527,8 @@ def denom(co, den, w):
         return co.get('total_assets')
     if den == 'larger_of_market_cap_and_total_assets':      # ftse-idealratings 4.4: total assets where the average market cap is below them
         m, t = (co.get('mcap') or {}).get(w), co.get('total_assets')
+        if MUTANT == 'denominator-smaller-of':
+            return None if m is None or t is None else min(m, t)
         return None if m is None or t is None else max(m, t)
     if den == 'total_revenue':
         return (co.get('revenue') or {}).get('total')

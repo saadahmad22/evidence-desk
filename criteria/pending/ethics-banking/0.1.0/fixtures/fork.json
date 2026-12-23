@@ -47,6 +47,14 @@
    "tests": {
     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED"
    }
+  },
+  {
+   "company": "EX-BNK7",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_banking_interest": "PASS"
+   },
+   "at_line": true
   }
  ]
 }

@@ -156,6 +156,38 @@
   "EX-WPN6": {
    "about": "invented (every figure invented): no figure and no finding in the run at all: every weapons test is unresolved",
    "main_activity": "other"
+  },
+  "EX-WPN7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_weapons": 50
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): conventional weapons revenue 50 of 1,000 (exactly 5.0%), the line; no controversial tie, no nuclear production",
+   "activities": {
+    "act_weapons_controversial": {
+     "tie": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    }
+   }
   }
  },
  "cases": [
@@ -257,6 +289,25 @@
   {
    "id": "ex-wpn6-alone-na",
    "company": "EX-WPN6",
+   "sets": [
+    "ethics-weapons"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-weapons": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-weapons": {
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-wpn7-alone-line",
+   "company": "EX-WPN7",
    "sets": [
     "ethics-weapons"
    ],

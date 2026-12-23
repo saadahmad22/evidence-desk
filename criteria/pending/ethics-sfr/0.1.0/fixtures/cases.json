@@ -147,6 +147,35 @@
   "EX-SFR6": {
    "about": "invented (every figure invented): no figure and no finding in the run at all: the home count is unresolved",
    "main_activity": "other"
+  },
+  "EX-SFR7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): owns exactly 350 single-family homes held for rent, the line",
+   "counts": {
+    "count_sfr_homes_owned": {
+     "consolidated": 350,
+     "controlled_funds": 0
+    }
+   }
   }
  },
  "cases": [
@@ -238,6 +267,23 @@
   {
    "id": "ex-sfr6-alone-na",
    "company": "EX-SFR6",
+   "sets": [
+    "ethics-sfr"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-sfr": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-sfr": {
+     "B7/act_sfr_mass_ownership": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sfr7-alone-line",
+   "company": "EX-SFR7",
    "sets": [
     "ethics-sfr"
    ],

@@ -7,7 +7,9 @@ matches expected_standard.md, and each mutant is refused. The scaffold half is c
   ratio-on-ethical            a ratio block (B1) on an ethical set (check_package: ethical)
   disposal-called-purification, disposal-no-max-age, disposal-by-revenue-share
                               a disposal rule in the fork's copy, broken once each (check_package: b5_label_matches_framework and 4e's fields)
-and the operator's value filled in a copy gives the verdicts fixtures/fork.json prints.
+and the operator's value filled in a copy gives the verdicts fixtures/fork.json prints; fixtures/disposal.json runs through
+scripts/adjustment_amount.py; comparator-flipped (the fixture exactly on the line changes verdict), named-company (module_check
+no_named_entity) and upgraded-test (quote_supports_test) are each caught.
 Run from anywhere: python3 criteria/pending/ethics-defence/0.1.0/evals/eval.py   (exit 0 pass, 1 fail; no network)
 """
 import sys

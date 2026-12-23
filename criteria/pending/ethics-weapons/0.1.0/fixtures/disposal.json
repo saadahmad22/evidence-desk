@@ -1,0 +1,11 @@
+{
+ "about": "ethics-weapons@0.1.0's disposal case (design/ethics-sets.md section 3 Disposal (B5), section 4): the fork copy's disposal rule through scripts/adjustment_amount.py on the module's invented EX-ETF1 holdings file; `fail` are the ledger's FAIL rows in this set's column, every other holding passes. criteria/ethics_eval.py runs it.",
+ "fund": "EX-ETF1",
+ "snapshot": "2026-06-30",
+ "event": "distribution:2026-07-01:150.00",
+ "fail": [
+  "EX-ETH1",
+  "EX-ETH6"
+ ],
+ "expect": "DISPOSAL (ethics-weapons), estimate  EX-ETF1  distribution 2026-07-01  $150.00 \u00d7 4.3% = $6.45 \u27e8CALC\u27e9"
+}

@@ -16,7 +16,9 @@ What it checks (the numbers are §2.4's):
       refused in central without `graduated_from`; every requires.schemas entry has its file in schemas/; every
       input/output `schema` is a listed v1 schema (`<Name>/<n>`) or a §2.3 section label; a Lane 2 output needs
       `human_merge: true` (a setup module's `bootstrap: operator_push` output excepted); a criteria set is required at
-      an exact version; a criteria module carries its `criteria` block with `status: active`.
+      an exact version; a criteria module carries its `criteria` block with `status: active`
+      (`held` only for a set under criteria/pending/, refused in criteria/sets/), and no B7 or B11 value names an issuer
+      (`no_named_entity`, DESIGN.md §3.6).
   (3) eval.mutants holds at least the kind's mutant set for its implementation (`chat` among its capabilities: model;
       otherwise script; a notifier: its role).
   (4) evidence_rules.tags is a subset of E, LEDGER, CALC: a fourth namespace (⟨model⟩, ⟨DRAFT⟩) is refused.
@@ -184,8 +186,10 @@ def proof(m, mdir, root=ROOT, where='central'):
     return out
 
 
-def check(m, root=ROOT, where='central', sources=None):
-    """The refusals for one manifest (a dict), each '(<check>) <reason>'. Empty: admitted."""
+def check(m, root=ROOT, where='central', sources=None, folder=None, tickers=None, names=None):
+    """The refusals for one manifest (a dict), each '(<check>) <reason>'. Empty: admitted. `folder` is the manifest's own folder when
+    known: a criteria set at `status: held` is admitted only from under criteria/pending/ (a scaffold held back by one bar), never
+    from criteria/sets/, and its blocks.json is read by no_named_entity."""
     kinds, caps, schema = load_registries(Path(root), where)
     out = []
     r = lambda n, msg: out.append(f'({n}) {msg}')
@@ -259,6 +263,20 @@ def check(m, root=ROOT, where='central', sources=None):
             r(1, f'requires.modules: criteria set {d["id"]} must be pinned exactly, not {d["version"]}')
     if layer == 'criteria' and kind == 'set' and 'criteria' not in m:
         r(1, 'a criteria set carries its criteria block (status: active, edition, term_prefix, authority, framework)')
+    if layer == 'criteria' and kind == 'set' and (m.get('criteria') or {}).get('status') == 'held' and not in_pending(folder):
+        r(1, 'criteria.status: held is only for a set under criteria/pending/ (held back by one bar); a set in criteria/sets/ is active')
+    if layer == 'criteria' and kind == 'set':
+        # fail closed: the named-entity check reads blocks.json, so an unknown folder or a missing file is a refusal, never a skip
+        if folder is None or not (Path(folder) / 'blocks.json').is_file():
+            r(1, '(no_named_entity) the set\'s folder or its blocks.json is unknown, so no definition was read')
+        else:
+            try:
+                blocks = json.load(open(Path(folder) / 'blocks.json'))
+            except (OSError, ValueError) as e:
+                r(1, f'unreadable blocks.json: {e}')
+            else:
+                for x in no_named_entity(blocks, tickers=tickers, names=names):
+                    r(1, f'(no_named_entity) {x}')
     # (3) the kind's mutant set
     if entry:
         if kind == 'notifier':
@@ -286,6 +304,56 @@ def check(m, root=ROOT, where='central', sources=None):
             for h in egress:
                 if h.lower() not in ok:
                     r(5, f'egress host {h!r} is not on the egress allowlist in {sources}')
+    return out
+
+
+def in_pending(folder):
+    """True when the folder sits under a criteria/pending/ folder (an unknown folder is not pending: fail closed)."""
+    if folder is None:
+        return False
+    parts = Path(folder).resolve().parts
+    return any(a == 'criteria' and b == 'pending' for a, b in zip(parts, parts[1:]))
+
+
+NAMED_ENTITY = re.compile(r'\bEX-[A-Za-z0-9]+\b|\$[A-Z]{1,5}\b|\b(?:ticker|tickers|symbol|cusip|isin)\b|\bcompan(?:y|ies)\s+like\s+(?:it|them)\b|'
+                          r'\b(?:and|or)\s+(?:similar|other)\s+compan(?:y|ies)\s+(?:to|like)\b', re.I)
+NE_SKIP = {'cites', 'menu', 'decided_by', 'basis', 'notes', 'open_terms', 'revisable_if', 'block', 'set', 'term_id', 'status'}
+
+
+def no_named_entity(blocks, tickers=None, names=None):
+    """DESIGN.md §3.6: an activity is defined by what a company does, never by who it is. Refuses any B7 or B11 value whose
+    definition (its text, sectors, entries and lists) names an issuer: an `EX-` fixture name, a `$TICKER`, the word ticker,
+    "and companies like it", and, with a tickers file (load_tickers), any real ticker or issuer name. The publisher's own
+    wording in `menu`, `cites`, `decided_by`, `basis`, `notes` and `open_terms` is a source, not a definition, and is skipped.
+    Returns the refusals, each naming the path and the hit."""
+    out = []
+
+    def walk(x, path):
+        if isinstance(x, str):
+            m = NAMED_ENTITY.search(x)
+            hit = m.group(0) if m else None
+            if not hit and tickers is not None:
+                w = re.findall(r'[a-z0-9&]+(?:-[a-z0-9]+)*', x.lower())
+                for n in range(1, 7):
+                    for i in range(len(w) - n + 1):
+                        g = ' '.join(w[i:i + n])
+                        if (n == 1 and g in tickers and g not in TB_WORDS and len(g) > 1) or g in (names or ()):
+                            hit = g; break
+                    if hit:
+                        break
+            if hit:
+                out.append(f'{path}: names an issuer ({hit!r}): {x[:60]!r}')
+        elif isinstance(x, dict):
+            for k, v in x.items():
+                if k not in NE_SKIP:
+                    walk(v, f'{path}.{k}')
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f'{path}[{i}]')
+
+    for v in (blocks.get('values') or []):
+        if isinstance(v, dict) and v.get('block') in ('B7', 'B11'):
+            walk(v, v['block'])
     return out
 
 
@@ -417,10 +485,50 @@ def selftest():
                 m['criteria'].pop('status')
             else:
                 m['criteria']['status'] = st
-            refusals = check(m)
+            refusals = check(m, folder=cm.parent)
             passed = (not refusals) if want_ok else any(x.startswith('(1)') for x in refusals)
             n += 1; ok += passed
             print(f"  {'ok ' if passed else 'BAD'} {label}: {'admitted' if not refusals else refusals[0][:110]}")
+    # criteria.status: held (a scaffold under criteria/pending/) and no_named_entity (DESIGN.md §3.6)
+    pm = ROOT / 'criteria/pending/ethics-defence/0.1.0/manifest.json'
+    if pm.exists():
+        pf = pm.parent
+        held_m = json.loads(pm.read_text())
+        for label, folder, want_ok in (('a held set under criteria/pending/ is admitted', pf, True),
+                                       ('a held set under criteria/sets/ is refused', ROOT / 'criteria/sets/ethics-defence/0.1.0', False),
+                                       ('a held set whose folder is unknown is refused', None, False)):
+            refusals = check(held_m, folder=folder)
+            passed = (not refusals) if want_ok else any(x.startswith('(1)') and 'held' in x for x in refusals)
+            n += 1; ok += passed
+            print(f"  {'ok ' if passed else 'BAD'} {label}: {'admitted' if not refusals else refusals[0][:110]}")
+        bl = json.loads((pf / 'blocks.json').read_text())
+        bad = copy.deepcopy(bl)
+        b7 = next(v for v in bad['values'] if v['block'] == 'B7')
+        b7['sectors'].append('exclude EX-ETH2 and companies like it')
+        for label, blk, want_hit in (('a B7 with no company named: no_named_entity admits it', bl, False),
+                                     ('a B7 naming EX-ETH2 ("and companies like it"): no_named_entity refuses it', bad, True)):
+            hit = bool(no_named_entity(blk))
+            n += 1; ok += hit == want_hit
+            print(f"  {'ok ' if hit == want_hit else 'BAD'} {label}")
+        # the real-name branch: an invented name list, threaded through check() as main() passes it
+        with tempfile.TemporaryDirectory() as td2:
+            fd = Path(td2) / 'criteria/pending/s/0.1.0'
+            fd.mkdir(parents=True)
+            # no `EX-`, `$` or "ticker" in these texts, so only the threaded list can catch them (the always-on pattern cannot)
+            tk_, nm_set = {'zqvx'}, {'zorvex holdings'}
+            for nm_, blk_, lists, want in (('named', 'exclude Zorvex Holdings and its subsidiaries', True, True),
+                                           ('ticker', 'exclude zqvx and its subsidiaries', True, True),
+                                           ('named, no list given', 'exclude Zorvex Holdings and its subsidiaries', False, False),
+                                           ('clean', 'exclude a maker of the activity', True, False)):
+                b_ = copy.deepcopy(bl)
+                next(v for v in b_['values'] if v['block'] == 'B7')['sectors'].append(blk_)
+                (fd / 'blocks.json').write_text(json.dumps(b_))
+                kw = {'tickers': tk_, 'names': nm_set} if lists else {}
+                refused = any('no_named_entity' in x for x in check(held_m, folder=fd, **kw))
+                n += 1; ok += refused == want
+                print(f"  {'ok ' if refused == want else 'BAD'} an invented name list ({nm_}): check() {'refuses' if want else 'passes'} the B7 text")
+        n += 1; ok += any('no_named_entity' in x for x in check(held_m, folder=None))
+        print(f"  {'ok ' if any('no_named_entity' in x for x in check(held_m, folder=None)) else 'BAD'} a set with no folder: no_named_entity refuses (fails closed)")
     # check (2), on a throwaway eval folder whose score.py exits with the code its run folder names
     with tempfile.TemporaryDirectory() as td:
         ev = Path(td) / 'evals'
@@ -874,7 +982,7 @@ def main(argv):
             m = json.load(open(f))
         except (OSError, ValueError) as e:
             print(f'REFUSED {f}: (1) unreadable manifest: {e}'); bad += 1; continue
-        refusals = check(m, where=where, sources=sources)
+        refusals = check(m, where=where, sources=sources, folder=Path(f).resolve().parent, tickers=tk, names=nm)
         if do_proof and not refusals:
             refusals = proof(m, Path(f).resolve().parent, where=where)
         if refusals:

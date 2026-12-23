@@ -125,6 +125,29 @@
   "EX-BNK6": {
    "about": "invented (every figure invented): no figure and no finding in the run at all: every test of the set is unresolved",
    "main_activity": "other"
+  },
+  "EX-BNK7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 50
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): conventional-interest revenue 50 of 1,000 (exactly 5.0%), the line"
   }
  },
  "cases": [
@@ -216,6 +239,23 @@
   {
    "id": "ex-bnk6-alone-na",
    "company": "EX-BNK6",
+   "sets": [
+    "ethics-banking"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-banking": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-banking": {
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-bnk7-alone-line",
+   "company": "EX-BNK7",
    "sets": [
     "ethics-banking"
    ],

@@ -136,6 +136,33 @@
   "EX-DEF6": {
    "about": "invented (every figure invented): no figure and no finding in the run at all: the defence share is unresolved",
    "main_activity": "other"
+  },
+  "EX-DEF7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_defence_non_weapon": 50,
+    "rev_weapons": 0,
+    "rev_weapons_controversial": 0,
+    "rev_weapons_nuclear": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): defence revenue 50 of 1,000 (exactly 5.0%), the line"
   }
  },
  "cases": [
@@ -227,6 +254,23 @@
   {
    "id": "ex-def6-alone-na",
    "company": "EX-DEF6",
+   "sets": [
+    "ethics-defence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ethics-defence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ethics-defence": {
+     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-def7-alone-line",
+   "company": "EX-DEF7",
    "sets": [
     "ethics-defence"
    ],

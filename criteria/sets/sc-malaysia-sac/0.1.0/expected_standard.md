@@ -25,10 +25,10 @@ READ FROM:     the page at https://www.sc.com.my/development/icm/shariah-complia
 sc-malaysia-sac has no illiquid floor test
 sc-malaysia-sac has no receivables and cash test
 
-- B1 sources: SCMY-C7, SCMY-C8
+- B1 sources: SCMY-C7, SCMY-C8, SCMY-C15
   - interest-bearing debt only: Islamic financing and sukuk are out of the numerator
   - no averaging stated
-- B2 sources: SCMY-C6, SCMY-C8
+- B2 sources: SCMY-C6, SCMY-C8, SCMY-C15
   - cash and cash equivalent in conventional accounts and instruments; cash in Islamic accounts and instruments is out
   - the registry has no Islamic-account line yet: a placement the filing does not mark as Islamic is counted as conventional
 - B3 sources: SCMY-C2, SCMY-C3, SCMY-C5, SCMY-C12, SCMY-C13, SCMY-C14

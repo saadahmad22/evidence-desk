@@ -8,7 +8,7 @@ Exit **0**.
 
 ```
 FTSEIR-C1 ftseir       VERIFIED    12/12  https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf
-FTSEIR-C2 ftseir       VERIFIED    7/7   https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf
+FTSEIR-C2 ftseir       VERIFIED    15/15  https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf
 FTSEIR-C3 ftseir       VERIFIED    8/8   https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf
 FTSEIR-C4 ftseir       VERIFIED    2/2   https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf
 FTSEIR-C5 ftseir       VERIFIED    1/1   https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-idealratings-islamic-index-series-ground-rules.pdf

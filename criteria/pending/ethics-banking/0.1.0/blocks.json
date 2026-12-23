@@ -117,7 +117,11 @@
      "text": "interest-based banking revenue (interest income) over total revenue",
      "status": "open",
      "term_id": "BNK-Q1",
-     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before",
+     "cites": [
+      "BNK-C1",
+      "BNK-C2"
+     ]
     }
    },
    "menu": [

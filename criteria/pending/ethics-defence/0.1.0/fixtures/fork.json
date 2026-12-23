@@ -47,6 +47,14 @@
    "tests": {
     "B7/act_defence_non_weapon": "ACTIVITY-UNRESOLVED"
    }
+  },
+  {
+   "company": "EX-DEF7",
+   "combined": "PASS",
+   "tests": {
+    "B7/act_defence_non_weapon": "PASS"
+   },
+   "at_line": true
   }
  ]
 }

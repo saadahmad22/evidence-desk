@@ -72,6 +72,15 @@ ethics-weapons carries no ratio test, no purification, no drift rule and no cond
 ### ojk-des, s-and-p-shariah, djim: NOT REACHED
 - OJK, POJK 8/2025 (Indonesian and English texts), PADK 40/PADK.04/2025 and OJK's two regulation pages (the four URLs DESIGN.md §3.3 lists as ojk-id, ojk-en, ojk-padk40 and ojk-page, all under https://ojk.go.id): each answered "Request Rejected. The requested URL was rejected" (a web-application-firewall block) on 2026-12-21. Nothing was read; no package is built.
 - S&P Dow Jones Indices, the S&P Shariah Indices and DJIM methodology PDFs and the two 2026-08-20 announcements (https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-shariah-indices.pdf, https://www.spglobal.com/spdji/en/documents/methodologies/methodology-dj-islamic-market-indices.pdf and the two announcement PDFs under https://www.spglobal.com/spdji/en/documents/indexnews/announcements/): each answered HTTP 403 with an error page on 2026-12-21. Nothing was read; no package is built.
+- URLs tried on 2026-12-21, in full, one per line (each from DESIGN.md §3.3's link list, by that name):
+  - ojk-id: https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf
+  - ojk-en: https://www.ojk.go.id/en/regulasi/Documents/Pages/POJK-8-2025/POJK%208%202025%20The%20Issuance%20of%20the%20Sharia%20Securities%20List%20and%20the%20Foreign%20Sharia%20Securities%20List.pdf
+  - ojk-padk40: https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf
+  - ojk-page: https://ojk.go.id/id/regulasi/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri.aspx
+  - sp-live: https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-shariah-indices.pdf
+  - djim-live: https://www.spglobal.com/spdji/en/documents/methodologies/methodology-dj-islamic-market-indices.pdf
+  - spsh-a: https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260820-1484595/1484595_sp-shariah-indices-update-20260820.pdf
+  - djim-a: https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260820-1484596/1484596_djim-indices-update-20260820.pdf
 
 ## What the FTSE IdealRatings Ground Rules' financial screens do not contain
 FTSE IdealRatings Ground Rules v1.7, rule 4.4, lists five financial screens: conventional debt, cash and short-term interest-bearing securities, non-permissible income, no fixed-income preferred shares and no trust units. None of the five is a receivables-and-cash ratio, and none is an illiquid-assets floor.

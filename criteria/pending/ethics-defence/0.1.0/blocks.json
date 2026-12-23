@@ -120,7 +120,11 @@
      "text": "defence revenue, every weapons class included, over total revenue",
      "status": "open",
      "term_id": "DEF-Q1",
-     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before"
+     "interim": "none: held, never added, until the operator fills the value; a scaffold is not enabled before",
+     "cites": [
+      "DEF-C1",
+      "DEF-C2"
+     ]
     }
    },
    "menu": [
