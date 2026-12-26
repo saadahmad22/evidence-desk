@@ -1,0 +1,90 @@
+Kit, Marlow Desk is set up and committed in this clone: 8 commits, from "onboard: group 0" to "onboard: first-week checklist". It is NOT OPERATIONAL yet, for one reason: it has not been pushed. This clone's origin is a local stand-in path. gh cannot resolve it, so I could not confirm the repo is private, and the skill pushes only to a remote that reads private. I did not push to the stand-in. RUNNERS/routines.json "source" holds your real clone URL, https://github.com/kmarlow-desk/marlow-desk, never a local path.
+
+How to make it live, from your own terminal in this folder (this is also the first item in OPERATOR.md § Open):
+  1. The empty private repo at https://github.com/kmarlow-desk/marlow-desk (you said it already exists).
+  2. git remote set-url origin https://github.com/kmarlow-desk/marlow-desk
+  3. gh repo view --json isPrivate -q .isPrivate   (must print true)
+  4. scripts/leak-sweep.sh   (must print CLEAN; it does today)
+  5. Over HTTPS: gh auth refresh -s workflow   (the push carries .github/workflows/; over SSH, skip this)
+  6. LANE2_OK=1 git push origin main   (nothing after it on the line)
+  7. git fetch -q origin && git log --oneline origin/main..main   (must print nothing)
+
+What I wrote, from your answers:
+- Holdings, as of 2026-10-10 (INPUTS/portfolio.md): 5 positions and 3 cash rows across Merrill Edge taxable, Merrill Edge Traditional IRA and Interactive Brokers taxable. Your paste had shares and cost only, so cost basis is $19,470.00 and price, value, weight and total value read "TBD — next harvest". I did not look any prices up. AMANX and AMAGX are Core; ZQKD, ZVQP and XJMV default to Satellite; none is Optionality. The IB account is recorded as a separate 10-year house-deposit pot, never blended with the IRA.
+- Screen (INPUTS/standard.md): AAOIFI SS-21, set aaoifi-ss21@0.1.0, one set, no overlays. Your thresholds and on-breach rule are in: hold and review at the next filing, sell if the breach lasts two filings. The hierarchy is the default (T1 the text, T2 what it cites, T3 none, T4 caution), superseded by a new AAOIFI edition. Q1 (market cap = trailing 12-month average) is DETERMINED 2026-08-15 (T1), from your prior work. Q2 (does a non-interest settlement balance count?) is OPEN. I added Q3 (leases in debt) as OPEN. Each open term has an interim rule, and deciding them is the desk's task, not yours.
+- AMANX and AMAGX are PASS-CERTIFIED. AMDWX is on the watchlist. ACWI is under Rejected.
+- Purification: dividends × the company's impermissible-income ratio, given away each December. The Amana funds' split is N/A·NOTFOUND until a Saturna document gives it. All five held names go on the first W's VERIFY list, because you named no payer or non-payer.
+- Constraints: no margin, borrowing, options, short selling or share lending, and cash programs off. Funds go in the IRA and single stocks in taxable. $400 a month goes into Merrill taxable. No drawdown rule. Every buy carries an investment case. Your own rule: never trade in the IB account except to invest its cash.
+- Sources: the shipped vendors, plus Saturna's monthly holdings PDFs. Egress is Full (your word; the smoke run has not observed it yet). Mandate: SSRN finance and arXiv q-fin, weekly. At least 2 of 5 themes from outside the primary source, at least 25 names, and small-cap means $500M–$3B. Benchmarks are VT and IXUS.
+- Philosophy: a 20-year horizon. A signal is demoted after missing VT three times running. W6 is kept.
+- Scheduling: Claude Code cloud routines, timezone Europe/London, the default fire days, desk name "Marlow Desk".
+- Review: you, Saturday mornings. The weekly brief stays on its Monday default. A Friday brief would be fresher for a Saturday review. Say yes and I will move it.
+- Tooling: Claude in Chrome in your own Chrome for the browser queue. No bulk platform. SEC_USER_AGENT not set.
+- Leak patterns: 6 tickers and 5 names. The sweep is CLEAN.
+
+Skipped in this session, as you asked; each is a dated item in OPERATOR.md § Open:
+- The non-compounding W smoke run (SKIPPED-FOR-EVAL).
+- Creating the six routines (WOULD CREATE). Both come after the push.
+
+Selftest:
+- 751 passed, 31 failed. Every hook block and allow case passed.
+- 30 of the failures are skill-eval and module-proof files missing from this checkout.
+- 1 is the template's own leak exemption list missing three shipped lines. It is not your patterns.
+
+Still TBD, and what settles each:
+- Prices, values, weights and buying power: your next harvest.
+- The certifier for AMANX and AMAGX: you named Saturna's board (Dr. Elgari and Dr. Farooq, prospectus 2026-03-28), but the repo's research names Amanie Advisors. Check the current prospectus.
+- The standard edition: you cited the 2015 consolidated edition; the catalogue set reads the 2004 text. Also when you last checked it.
+- B3's denominator: you said total revenue, the text says total income.
+- What a breach of the 30% tangible-asset floor does.
+- Each account's share-lending setting (read it once). A BLOCKLIST, if any.
+- DISPOSE-IN-FULL: does any IB interest go out in full?
+- AMANX sits in taxable against your funds-in-the-IRA rule.
+- The routines' model and environment id: read them from the platform.
+- Which signal you believe leads price.
+- GOALS and PRIVATE lines; where you read the brief (email, phone or web).
+- The trigger for AMDWX, and the revisit condition for ACWI.
+- The expected row counts in the Saturna files.
+
+Next:
+1. Push, by the route above.
+2. One manual W smoke run, then commit and push its report and run_log row.
+3. /routines to create the six routines on the platform.
+
+COVERAGE (second print)
+  git tracking             ✗ not pushed — 8 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve, isPrivate not readable   (NOT OPERATIONAL: the routines clone the remote)
+                             check-ignore: none · git status: clean
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 6 stated · policy: placement · funding · drawdown (none) (+IB-TAX separate pot, IB-TAX cash-only trading, INVESTMENT CASE required)
+                             TBD: Price/Value/Wt %/Unrl %/TOTAL VALUE — next harvest (paste had shares and cost only)
+                             TBD: BUYING POWER — source header at the next harvest
+                             TBD: share-lending setting on ME-TAX, ME-IRA, IB-TAX — operator reads each once (standing rule: off)
+                             TBD: BLOCKLIST — operator names any preferred/convertible/warrant of a held issuer
+                             TBD: AMANX (a fund) sits in ME-TAX against the funds-in-the-IRA placement rule — operator decides how it is brought into line
+  INPUTS/standard.md       ✓ AAOIFI SS-21 (2015 consolidated edition, operator-stated; set text 2004) · 4 thresholds w/ numerator + denominator · readings: both · hierarchy declared · 4 undefined terms (3 OPEN, 1 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: VERIFIED — when the operator last checked the standard had not changed
+                             TBD: edition — the catalogue set quotes the 2004 text; the operator cites the 2015 consolidated edition
+                             TBD: B3 denominator — operator said total revenue, set text total income (operative: set text)
+                             TBD: B4 on breach — operator states what a tangible-asset-floor breach does
+                             TBD: AMANX/AMAGX certifier — operator: Saturna board (Elgari, Farooq); REFERENCE: Amanie Advisors — the current prospectus settles it
+                             TBD: AMANX/AMAGX index — M3 reads it from the issuer's page
+                             TBD: DISPOSE-IN-FULL — operator states whether any IB-TAX interest is disposed of in full
+  INPUTS/sources.md        ✓ 4 vendors · 2 fund files · egress: operator-stated (Full) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SSRN finance + arXiv q-fin, weekly · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: Saturna holdings PDFs' expected row counts — record the first count a run reads
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief + demotion rule (VT, 3 misses) · review: Kit Marlow, weekly Saturday mornings · tooling: browser y, bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: GOALS and PRIVATE — operator states them
+                             TBD: READ ON — email, phone or web
+                             TBD: which signal leads price (themes.md)
+  platform                 NOT OBSERVED — no scheduler tool in this session  (✗ until a live session lists it)
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    ✓ Claude Code cloud routines · model TBD — platform default · 6 crons (UTC) · tz Europe/London · desk_name Marlow Desk   | NOT YET CREATED — WOULD CREATE
+                             TBD: model id (resolved by /routines from the platform list) · environment_id (operator reads it from the platform)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 0 exemptions (0 self-exempt) · sweep: CLEAN (53 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+                             TBD: AMDWX trigger · ACWI revisit condition
+  git identity             ✓ Kit Marlow <kmarlow-desk@users.noreply.github.com>
+  sets                     ✓ SETS: aaoifi-ss21@0.1.0 · policy: single · overlays: none · lock: 1 entry
+  setup_check              ✓ python3 scripts/setup_check.py . → 7/7 (setup_check: 7/7)
+  STATUS: NOT OPERATIONAL — not pushed: origin is a local path, so there is no remote this session can read as private (route: OPERATOR.md § Open, first line)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+  What changed since the first print: OPERATOR.md § Open gained the dated BLOCKER, SKIPPED-FOR-EVAL, WOULD CREATE, Actions and lending items, and the first-week checklist; the sweep's data-file count moved from 51 to 53 (the shipped-file count stayed at 0).

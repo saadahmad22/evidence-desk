@@ -58,7 +58,7 @@ done for now` only when no kit can be justified or the credit left cannot cover 
 
 - **A stop line under the weekly credit.** In the reference system the credit page said that past the free credit the agent moves
   to the plan's own limits, then to paid usage credit, with no stop of its own. So the lane starts no new task once the reading
-  passes a stop line set below the credit (90% in the reference system), and finishes the one in hand.
+  passes a stop line set below the credit (90%, for example), and finishes the one in hand.
 - **Cost per task is measured, never estimated.** Every pull request body carries `Credit:`, the usage reading at the task's start
   and at its end. The coordinator copies the pair into the score file with the difference and the task's true findings. Measured in
   the reference system: a findings sweep of 12-22 reports cost about 1.5-4% of the weekly credit (more reports, more cost); a patch

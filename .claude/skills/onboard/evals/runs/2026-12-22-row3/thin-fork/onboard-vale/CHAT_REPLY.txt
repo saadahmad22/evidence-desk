@@ -1,0 +1,156 @@
+Your desk is set up and committed locally (13 commits on main), but it is NOT OPERATIONAL yet. Two things block it: nothing is pushed (there is no GitHub remote yet), and the leak sweep is not clean. Today is 2026-10-14 (America/Denver), so this setup's run id is ONBOARD-2026-10-14.
+
+What I wrote, from your answers:
+- Identity: Robin Vale <rvale-desk@users.noreply.github.com>. This is a private fork, so I removed the template-only ignore block from .gitignore and committed your files.
+- Routines (RUNNERS/routines.json):
+  - Desk name "Vale Desk". Platform: Claude Code cloud routines. Timezone: America/Denver.
+  - Default crons: W Mon 12:17 UTC · X Wed 12:29 · D 15th 13:47 · M 1st and 16th 13:13 · Q 5th of Jan/Apr/Jul/Oct 14:03.
+  - B (the weekly brief) moves to Saturday 16:43 UTC (09:43 MST / 10:43 MDT), the day before your Sunday review, as you agreed.
+  - source is this clone's absolute path, as q.2 says.
+  - Model: "TBD — platform default Opus". /routines resolves the exact id when it creates the routines. environment_id and environment_network are also TBD.
+- Holdings (INPUTS/portfolio.md, AS_OF 2026-10-09):
+  - 6 security rows + 3 cash rows across Schwab Brokerage, Schwab Roth IRA and Vanguard Rollover IRA. Cost basis $22,420.00.
+  - Your paste had shares and cost only, so prices, values and weights are "TBD — next harvest". I did not look up any price.
+  - Cash: Schwab Brokerage $1,250.00 (an interest-paying bank sweep) and Roth $40.00. The Vanguard cash is TBD.
+  - Sleeves: ESGV and SUSA are Core; ZZQA, XVLB and QXRT default to Satellite; no Optionality.
+- Watchlist: ICLN is watched, with trigger TBD. VEA is rejected ("developed ex-US, I wanted US only"), with its revisit condition TBD.
+- Screen (INPUTS/standard.md): your own "Vale Responsible Investing Policy v2" (2026-03-01, verified 2026-10-01), as SETS: user-authored.
+  - No catalogue set and no overlay.
+  - MSCI ESG ratings are not a catalogue set, so I recorded them as information only. They are never combined with your policy, and your policy wins.
+  - Exclusions: fossil-fuel extraction, tobacco manufacturing, weapons manufacturers.
+  - Tests: debt below 40% of spot market cap (finance leases in, operating leases out); excluded-activity revenue below 5%. What a breach does is TBD for both.
+- Funds: no body certifies ESGV or SUSA against your policy, so both are UNRATED. The SUSA index is TBD (M3 reads it).
+- Undefined terms. The hierarchy is your policy, then the MSCI ESG Screened methodology, then caution; you supersede it with a new policy version.
+  - Q1 midstream: OPEN since prior work, date not stated.
+  - Q2 weapons components: DETERMINED 2026-05-10 (T2), from your note: they count only above 10% of revenue.
+  - Q3 the revenue measurement period: OPEN, new.
+  - Q4 how an uncertified fund is rated: OPEN, new.
+  - Deciding Q1, Q3 and Q4 is the desk's task, not yours.
+  - Q4's interim would have blocked your only funding route (Roth money goes to funds first). So I applied the default: the Roth's $500 a month stays as cash in the Roth until Q4 is decided.
+- Adjustment: none.
+- Constraints: no margin, borrowing, options, short selling or share lending. You declined these; it is not about eligibility.
+- Standing policy:
+  - no selling at a short-term gain in the taxable account unless the screen fails;
+  - in the Roth, funds first;
+  - $500 a month into the Roth;
+  - in a drawdown above 20%, add instead of selling;
+  - never propose a trade in the Vanguard Rollover IRA;
+  - every buy carries a full investment case (on by default).
+- Sources and mandate:
+  - The shipped vendor defaults, plus the ESGV and SUSA issuer holdings pages.
+  - Mandate: SEC full-text search plus Climate Bonds Initiative reports (cadence TBD); 2 of 5 themes from outside them; a floor of 25 names, at least 10 of them small-cap ($300M–$2B).
+  - Benchmarks VTI and QQQ. You don't know the egress level, so it is recorded as unobserved.
+- Philosophy: decades. No signal belief, so there is no demotion rule. W6 dropped.
+- Review: you, every Sunday. If nobody reviews, evidence still piles up correctly, but no decision ever takes effect.
+- Tooling: no browser, no bulk platform. SEC_USER_AGENT is not set, so runs read balance sheets by hand.
+- Leak patterns: your six tickers. I left [names] empty, as the skill says; I did not add the names you listed. Scope is private_fork: false, as q.32 says.
+
+Things you should know:
+1. The leak sweep is NOT CLEAN: 33 hits.
+   - Every hit is one of your own tickers in your own data files, because q.32 sets private_fork: false and so sweeps the whole tree.
+   - That seems to contradict a private fork, where these files are supposed to hold your positions.
+   - Your choice, per hit: exempt, drop or edit. Or set private_fork: true so the sweep leaves your data files out. I did not decide this for you.
+2. Not pushed. The origin is a local path, and you said you will push it yourself. The exact route is the first line of OPERATOR.md § Open:
+   (1) create an empty private repo at https://github.com/rvale-desk/vale-desk
+   (2) git remote set-url origin https://github.com/rvale-desk/vale-desk
+   (3) gh repo view --json isPrivate -q .isPrivate → true
+   (4) scripts/leak-sweep.sh → CLEAN
+   (5) over HTTPS: gh auth refresh -s workflow
+   (6) from your own terminal, with nothing after it: LANE2_OK=1 git push origin main
+   (7) git fetch -q origin && git log --oneline origin/main..main → empty
+   - The skill's q.1 and q.2 disagree on what routines.json "source" should be: the URL you name, or this clone's path. I followed q.2 and wrote the path. Once the routines clone from GitHub, it may need to be your repo URL.
+3. Skipped, and recorded as dated items in § Open:
+   - The smoke run: SKIPPED-FOR-EVAL, so the egress boxes stay unticked.
+   - Routine creation: WOULD CREATE (no scheduler here, as you asked).
+   - Platform reachability: not observed.
+   - The first-week checklist is written in § Open, dated by "first <cron> after creation".
+4. The harness selftest did not finish: it stopped at this session's 10-minute background limit, with 529 ✓ and 14 ✗ so far.
+   - Every hook block and allow case passed, except one leak-guard template case.
+   - The other ✗ are defects in this checkout's shipped tree (missing eval files; profiles that lack q.2a and q.15c), not your machine.
+   - I did not re-run it for the final COVERAGE.
+5. The lane2-guard hook refused the reset --soft I needed to split the Group E and F commits. So the mandate answers are in the "onboard: group E" commit.
+
+COVERAGE (first print, after Group J)
+  git tracking             ✗ not pushed — 11 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve; the operator pushes later   (NOT OPERATIONAL: the routines clone the remote)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-09 · 9 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 5 stated · policy: placement · funding · drawdown (+taxable no short-term-gain sales, no trades in Vanguard Rollover IRA, investment case required, Roth new money to cash while Q4 is OPEN)
+                             TBD: prices, values, Wt %, Unrl %, TOTAL VALUE, account values — next harvest
+                             TBD: Vanguard Rollover IRA cash, BUYING POWER — source header at next harvest
+                             TBD: harvest time, KNOWN PITFALLS — operator at next harvest
+                             TBD: interest-bearing cash programs allowed?; share-class rule — operator states
+                             TBD: share-lending setting read once per account (3 accounts) — standing rule off
+                             TBD: ESGV duplicate consolidation rule — operator states
+  INPUTS/standard.md       ✓ Vale Responsible Investing Policy v2 (operator is the issuing body) 2026-03-01 · 2 thresholds w/ numerator + denominator · readings: both (default) · hierarchy declared · 4 undefined terms (3 OPEN, 1 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: On breach for tests 1 and 2 — operator states
+                             TBD: SUSA index — M3 reads it from the issuer page (E-id)
+  INPUTS/sources.md        ✓ 4 vendors · 2 fund files · egress: operator-stated (unknown) — unobserved · mandate: SEC full-text search + Climate Bonds Initiative reports, cadence TBD · outside-min 2/5 · benchmarks VTI, QQQ
+                             TBD: ESGV and SUSA holdings-file URL / format / rows — read the issuer pages once
+                             TBD: egress level — operator learns it, or the smoke run observes it
+                             TBD: mandate cadence — count one week's issues
+  OPERATOR.md              ✓ environment · horizon decades · signal belief: none (demotion rule not applicable) · review: the operator, every Sunday · tooling: browser n, bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: GOALS, PRIVATE, READ ON — operator states
+  platform                 NOT OBSERVED — no scheduler tool in this session   (✗ until a live session lists it)
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    NOT YET CREATED · Claude Code cloud routines · model TBD — platform default Opus · 6 crons (UTC) · tz America/Denver · desk_name Vale Desk
+                             TBD: environment_id, environment_network
+  .leak-patterns           ✗ sweep: NOT CLEAN — 33 hit(s) in files that could be mirrored or upstreamed — these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.
+                             (scope private_fork: false · 6 tickers · 0 names · 0 exemptions (0 self-exempt))
+    INPUTS/portfolio.md:13 matches ESGV — options: exempt INPUTS/portfolio\.md::ESGV · drop · edit
+    INPUTS/portfolio.md:21 matches ZZQA — options: exempt INPUTS/portfolio\.md::ZZQA · drop · edit
+    INPUTS/portfolio.md:22 matches XVLB — options: exempt INPUTS/portfolio\.md::XVLB · drop · edit
+    INPUTS/portfolio.md:23 matches ESGV — options: exempt INPUTS/portfolio\.md::ESGV · drop · edit
+    INPUTS/portfolio.md:24 matches QXRT — options: exempt INPUTS/portfolio\.md::QXRT · drop · edit
+    INPUTS/portfolio.md:25 matches SUSA — options: exempt INPUTS/portfolio\.md::SUSA · drop · edit
+    INPUTS/portfolio.md:26 matches ESGV — options: exempt INPUTS/portfolio\.md::ESGV · drop · edit
+    INPUTS/portfolio.md:31 matches ESGV|SUSA — options: exempt INPUTS/portfolio\.md::ESGV|SUSA · drop · edit
+    INPUTS/portfolio.md:32 matches QXRT|XVLB|ZZQA — options: exempt INPUTS/portfolio\.md::QXRT|XVLB|ZZQA · drop · edit
+    INPUTS/portfolio.md:33 matches QXRT|XVLB|ZZQA — options: exempt INPUTS/portfolio\.md::QXRT|XVLB|ZZQA · drop · edit
+    INPUTS/portfolio.md:77 matches ESGV — options: exempt INPUTS/portfolio\.md::ESGV · drop · edit
+    INPUTS/sources.md:25 matches ESGV — options: exempt INPUTS/sources\.md::ESGV · drop · edit
+    INPUTS/sources.md:26 matches SUSA — options: exempt INPUTS/sources\.md::SUSA · drop · edit
+    INPUTS/sources.md:68 matches ESGV — options: exempt INPUTS/sources\.md::ESGV · drop · edit
+    INPUTS/sources.md:69 matches SUSA — options: exempt INPUTS/sources\.md::SUSA · drop · edit
+    INPUTS/standard.md:49 matches ESGV|SUSA — options: exempt INPUTS/standard\.md::ESGV|SUSA · drop · edit
+    INPUTS/standard.md:54 matches ESGV — options: exempt INPUTS/standard\.md::ESGV · drop · edit
+    INPUTS/standard.md:55 matches SUSA — options: exempt INPUTS/standard\.md::SUSA · drop · edit
+    INPUTS/standard.md:90 matches QXRT|XVLB|ZZQA — options: exempt INPUTS/standard\.md::QXRT|XVLB|ZZQA · drop · edit
+    INPUTS/standard.md:99 matches ESGV|SUSA — options: exempt INPUTS/standard\.md::ESGV|SUSA · drop · edit
+    LEDGER/last_run.md:24 matches ZZQA — options: exempt LEDGER/last_run\.md::ZZQA · drop · edit
+    LEDGER/last_run.md:25 matches XVLB — options: exempt LEDGER/last_run\.md::XVLB · drop · edit
+    LEDGER/last_run.md:26 matches QXRT — options: exempt LEDGER/last_run\.md::QXRT · drop · edit
+    LEDGER/last_run.md:27 matches ESGV — options: exempt LEDGER/last_run\.md::ESGV · drop · edit
+    LEDGER/last_run.md:28 matches SUSA — options: exempt LEDGER/last_run\.md::SUSA · drop · edit
+    LEDGER/screen_ledger.md:8 matches ZZQA — options: exempt LEDGER/screen_ledger\.md::ZZQA · drop · edit
+    LEDGER/screen_ledger.md:9 matches XVLB — options: exempt LEDGER/screen_ledger\.md::XVLB · drop · edit
+    LEDGER/screen_ledger.md:10 matches QXRT — options: exempt LEDGER/screen_ledger\.md::QXRT · drop · edit
+    LEDGER/screen_ledger.md:11 matches ESGV — options: exempt LEDGER/screen_ledger\.md::ESGV · drop · edit
+    LEDGER/screen_ledger.md:12 matches SUSA — options: exempt LEDGER/screen_ledger\.md::SUSA · drop · edit
+    LEDGER/screen_ledger.md:63 matches QXRT|XVLB|ZZQA — options: exempt LEDGER/screen_ledger\.md::QXRT|XVLB|ZZQA · drop · edit
+    LEDGER/screen_ledger.md:72 matches ESGV|SUSA — options: exempt LEDGER/screen_ledger\.md::ESGV|SUSA · drop · edit
+    LEDGER/watchlist.md:6 matches ICLN — options: exempt LEDGER/watchlist\.md::ICLN · drop · edit
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 0 · UNRATED rows: 5 · operator-stated rows: 0
+                             TBD: ICLN trigger, VEA revisit condition — operator names them
+  git identity             ✓ Robin Vale <rvale-desk@users.noreply.github.com>
+  sets                     ✓ SETS: user-authored (Vale Responsible Investing Policy v2) · policy: single · overlays: none · lock: 0 entries
+  setup_check              ✓ python3 scripts/setup_check.py . → 7/7 (setup_check: 7/7)
+  STATUS: NOT OPERATIONAL — not pushed (no remote) · leak sweep NOT CLEAN (33 hits)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+
+COVERAGE (second print, after Then-step 4)
+  git tracking             ✗ not pushed — 13 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve   (NOT OPERATIONAL)
+  INPUTS/portfolio.md      ✓ as above (TBD lines unchanged)
+  INPUTS/standard.md       ✓ as above
+  INPUTS/sources.md        ✓ 4 vendors · 2 fund files · egress: operator-stated (unknown) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate as above
+  OPERATOR.md              ✓ as above · § Open: two blockers, SKIPPED-FOR-EVAL, WOULD CREATE, the TBD list, first-week checklist
+  platform                 NOT OBSERVED — no scheduler tool in this session
+  GitHub Actions           NOT OBSERVED — no remote yet
+  RUNNERS/routines.json    NOT YET CREATED — WOULD CREATE
+  .leak-patterns           ✗ sweep: NOT CLEAN — 37 hit(s) in files that could be mirrored or upstreamed — these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.
+                             (the 33 above, plus 4 in OPERATOR.md, a data file, from § Open; no shipped file hit in either sweep)
+  LEDGER/*.md              ✓ as above
+  git identity             ✓ Robin Vale <rvale-desk@users.noreply.github.com>
+  sets                     ✓ as above
+  setup_check              ✓ 7/7
+  STATUS: NOT OPERATIONAL — not pushed (no remote) · leak sweep NOT CLEAN (37 hits)
+  What changed: § Open gained the dated blocker, skip, TBD and checklist items; the sweep count moved only in OPERATOR.md, a data file.
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform

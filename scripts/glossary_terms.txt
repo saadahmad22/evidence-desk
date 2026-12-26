@@ -72,3 +72,7 @@ clone
 size band
 compliance action
 adjudicate
+commit
+scheduled run
+repo
+repo URL

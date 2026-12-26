@@ -21,8 +21,9 @@ book-relative words, a run id or run date (any date that is not an input's as_of
 the fork, a company central's maps do not hold, a verdict or a test status code does not reproduce.
 
 Usage:  python3 scripts/finding_check.py [--maps DIR] [--root criteria/sets] [--verify] [--pages INDEX.json] FINDING.json ...
-          --maps DIR       central's domain-level maps (*.json, each with `companies`: [{key}] or [key]); default maps/.
-                           No map read is a refusal: unknown is not clean. (The maps and their export schema are step 8's.)
+          --maps DIR       central's domain-level maps (*.json, each with `companies`: [{key}], [{ticker}] (DomainMap/1,
+                           scripts/export_schema.py) or [key]); default maps/. A Universe/1 file there is not a map.
+                           No map read is a refusal: unknown is not clean.
           --verify         gate 7: also re-fetch every input's (url, quote) with verify_citations.py, exit 0 required;
           --pages INDEX    the same, offline, against saved page bodies ({url: file})
           --citations-out F   write the finding's citations in verify_citations.py's flat format
@@ -79,9 +80,11 @@ def map_companies(maps_dir):
         except ValueError:
             continue
         cs = j.get('companies') if isinstance(j, dict) else None
+        if isinstance(j, dict) and j.get('schema') == 'Universe/1':
+            continue                                   # the registrant universe beside a map is not a map
         if isinstance(cs, list):
             read += 1
-            found |= {c['key'] if isinstance(c, dict) else c for c in cs}
+            found |= {(c.get('key') or c.get('ticker')) if isinstance(c, dict) else c for c in cs} - {None}
     return found, read
 
 
@@ -312,6 +315,16 @@ def selftest():
         bad = check(copy.deepcopy(good), path=good_path, maps=td)
         p = any('no domain-level map read' in b for b in bad); ok += p; n += 1
         print(f"  {'ok ' if p else 'BAD'} no map read → refused")
+    # the shipped map form: a DomainMap/1 row is keyed by its ticker, and the universe beside it is never read as a map
+    with tempfile.TemporaryDirectory() as td:
+        (Path(td) / 'd.json').write_text(json.dumps({'schema': 'DomainMap/1', 'companies': [{'ticker': 'EX-CO12', 'facts': []}]}))
+        (Path(td) / 'd.universe.json').write_text(json.dumps({'schema': 'Universe/1', 'companies': [{'ticker': 'EX-CO99'}]}))
+        p = check(copy.deepcopy(good), path=good_path, maps=td) == []; ok += p; n += 1
+        print(f"  {'ok ' if p else 'BAD'} a DomainMap/1 map holds the company by its ticker")
+        f = copy.deepcopy(good); f['company'] = 'EX-CO99'
+        bad = check(f, path=FIX / 'findings/dic-screen@0.1.0/EX-CO99/2099-03-31.json', maps=td)
+        p = any('none of central' in b for b in bad); ok += p; n += 1
+        print(f"  {'ok ' if p else 'BAD'} a company only the universe lists is in no map → refused")
     # gate 7: a planted finding whose citation does not verify (offline, on saved bodies)
     quiet = lambda *_: None
     rc = verify(good, pages=str(pages), out=quiet); p = rc == 0; ok += p; n += 1

@@ -552,6 +552,8 @@ def mutants(path):
 
 
 def main(argv):
+    if argv[:1] in (['-h'], ['--help']):
+        print(__doc__); return 0
     if argv[:1] == ['--selftest']:
         return selftest() or (mutants(os.path.abspath(__file__)) if '--mutants' in argv else 0)
     if argv[:1] == ['--check']:

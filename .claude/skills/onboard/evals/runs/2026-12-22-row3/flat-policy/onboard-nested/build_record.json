@@ -1,0 +1,10 @@
+{
+ "skill": "onboard",
+ "case": "onboard-nested",
+ "arm": "flat-policy",
+ "base": "0f3eb486e234e3e50bddf283ea0ef75eeedc766a",
+ "source_commit": "BUILD-COMMIT",
+ "built": "2026-12-22T16:39:47",
+ "skill_from": "/private/tmp/onb-row3-run07/skill/onboard",
+ "skill_rev": "sha256:c5163512fed0"
+}

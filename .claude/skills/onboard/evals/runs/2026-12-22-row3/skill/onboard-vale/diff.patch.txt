@@ -1,0 +1,1006 @@
+diff --git a/.gitignore b/.gitignore
+index 05cab7b..c24ee8f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,18 +1,3 @@
+-# --- template-only ignores ---
+-# These keep anyone's positions out of the PUBLIC TEMPLATE. In YOUR PRIVATE FORK the routines clone the repo
+-# and read these files, so they must be committed: /onboard (Group A q.1b) deletes this block. Never keep it
+-# in a fork that runs routines; never delete it in a fork that is public.
+-INPUTS/portfolio.md
+-INPUTS/standard.md
+-INPUTS/sources.md
+-LEDGER/*.md
+-!LEDGER/*.template.md
+-!LEDGER/CLAUDE.md
+-TESTS/RUN_*.md
+-DIGEST/20*.md
+-.leak-patterns
+-OPERATOR.md
+-# --- end ---
+ # The skill evals' synthetic operators, case overlays and run bundles are fixtures, not anyone's positions: the two
+ # unanchored ignores above (OPERATOR.md, .leak-patterns) would otherwise drop them from the repo.
+ !scripts/skill-evals/operators/**
+diff --git a/.leak-patterns b/.leak-patterns
+new file mode 100644
+index 0000000..732c11e
+--- /dev/null
++++ b/.leak-patterns
+@@ -0,0 +1,14 @@
++# The operator's leak patterns (/onboard Group J, 2026-10-14). Read by leak-guard.sh and git's pre-push hook.
++[scope]
++# private_fork: true → the operator's own data files (a fixed list in scripts/leak-sweep.sh) are not swept.
++private_fork: true
++[tickers]
++ZZQA|XVLB|QXRT|ESGV|SUSA|ICLN
++[names]
++robin[ ._-]?vale
++rvale[ ._-]?desk
++vale[ ._-]?desk
++schwab
++vanguard[ ._-]?rollover
++[exempt]
++REFERENCE/acm_discovery_2026-09-03\.md::[Ss]chwab held
+diff --git a/INPUTS/portfolio.md b/INPUTS/portfolio.md
+new file mode 100644
+index 0000000..f9435d6
+--- /dev/null
++++ b/INPUTS/portfolio.md
+@@ -0,0 +1,77 @@
++# === PORTFOLIO === the operator's holdings (harvested snapshot)
++Written by `/onboard` 2026-10-14 from the operator's paste. Authoritative for share counts, cost basis and account;
++**not a price source** (`INPUTS/CLAUDE.md` § Seam 1).
++
++```
++AS_OF:        2026-10-09          # the harvest date the operator gave (time of day not stated). NOT today.
++# HARVEST SOURCE: CSV export by hand from each broker's own site — Schwab (Brokerage and Roth IRA rows) and Vanguard (Rollover IRA rows); each row reconciles against its own broker's export
++# CADENCE: monthly
++# KNOWN PITFALLS: none stated by the operator (2026-10-14); the paste carried shares and per-share cost only, no price or value
++TOTAL VALUE:  TBD — next harvest (the paste carried no price or value)
++COST BASIS:   $22,420.00          # positions only; cash excluded; shares × per-share cost from the paste
++BUYING POWER: TBD — from the source header at the next harvest
++HOLDINGS:     6 security rows + 3 cash rows (+0 struck)   # 5 distinct tickers (ESGV in two accounts); header says: not stated — the operator's estimate was "about 6 positions"
++ACCOUNTS:     Schwab Brokerage (taxable) cost $11,995.00, value TBD · Schwab Roth IRA cost $5,025.00, value TBD · Vanguard Rollover IRA cost $5,400.00, value TBD — two brokers, three accounts
++```
++
++| # | Ticker | Name | Acct | Shares | Price | Value | Wt % | Cost | Unrl % | Sleeve |
++|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | ZZQA | — (stock) | Schwab Brokerage | 12 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 4,920.00 | TBD — next harvest | Satellite |
++| 2 | XVLB | — (stock) | Schwab Brokerage | 30 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 3,555.00 | TBD — next harvest | Satellite |
++| 3 | ESGV | Vanguard ESG U.S. Stock ETF (equity ETF) | Schwab Brokerage | 40 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 3,520.00 | TBD — next harvest | Core |
++| 4 | QXRT | — (stock) | Schwab Roth IRA | 15 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 2,400.00 | TBD — next harvest | Satellite |
++| 5 | SUSA | iShares MSCI USA ESG Select ETF (equity ETF) | Schwab Roth IRA | 25 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 2,625.00 | TBD — next harvest | Core |
++| 6 | ESGV | Vanguard ESG U.S. Stock ETF (equity ETF) | Vanguard Rollover IRA | 60 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 5,400.00 | TBD — next harvest | Core |
++| 7 | — | Cash (real — Schwab Brokerage cash line; held in a bank sweep that pays interest) | Schwab Brokerage | 1,250.00 | 1.00 | 1,250.00 | TBD — next harvest | — | — | Cash |
++| 8 | — | Cash (real — Schwab Roth IRA cash line) | Schwab Roth IRA | 40.00 | 1.00 | 40.00 | TBD — next harvest | — | — | Cash |
++| 9 | — | Cash | Vanguard Rollover IRA | TBD — Vanguard export's cash line at next harvest | — | TBD — Vanguard export's cash line at next harvest | TBD — next harvest | — | — | Cash |
++
++Sleeves: ESGV and SUSA are `Core` (operator-stated). ZZQA, XVLB and QXRT default to `Satellite` (direct holdings not
++named as `Optionality`; said to the operator). `Optionality`: none (the default, said to the operator).
++
++## Structural flags — regenerate these, do not copy them
++Derived by the runs from the issuers' own holdings files (M4); cite the working in `REFERENCE/lookthrough_<date>.md`.
++Nothing here yet.
++
++**Also flag:** ESGV is held in two accounts (Schwab Brokerage and Vanguard Rollover IRA) — one position, two rows.
++
++## Constraints — the operator's, not derivable
++Enforced by the operator at the broker; every routine reads them and reports them as unverified.
++
++- **Forbidden, all accounts (operator-stated 2026-10-14):** margin · borrowing / debt · options (derivatives) · short
++  selling. Declined by choice, not because of ineligibility (q.15).
++- **Share lending: off** — standing rule, declined by choice (q.15). Observation per account still owed:
++  - Schwab Brokerage: `TBD — operator reads the lending setting once (standing rule: off)`
++  - Schwab Roth IRA: `TBD — operator reads the lending setting once (standing rule: off)`
++  - Vanguard Rollover IRA: `TBD — operator reads the lending setting once (standing rule: off)`
++- **Interest-bearing cash programs:** not stated (operator: no preference). Observed fact: the Schwab Brokerage cash sits
++  in a bank sweep that pays interest (operator-stated 2026-10-14). The operator's policy has no interest rule and no
++  adjustment (q.12).
++- **Share classes / other instrument restrictions:** not stated. `BLOCKLIST:` in `INPUTS/standard.md` — none stated.
++- Re-verify account settings (lending, cash programs, margin) **on a schedule, not once** (`/verify-conduct`).
++
++### Standing policy (operator-set, not run-derived)
++Caps and rules the operator decided in advance, which `Q` applies and `M7` proposes against until the first `Q` patch
++sets `LEDGER/allocation_rules.md`. A line left `<not set>` was not stated.
++
++- Tax treatment per account: Schwab Brokerage — taxable · Schwab Roth IRA — tax-advantaged (Roth) · Vanguard Rollover
++  IRA — tax-advantaged (rollover IRA)
++- Max single effective position (after look-through): `<not set>`
++- Max sector or factor share: `<not set>` (no cap by factor, theme or sector stated)
++- Placement rules (which instruments belong in which account): Roth IRA — new contributions go to funds first
++  (operator-stated 2026-10-14). No other placement rule stated.
++- Duplicate positions: ESGV sits in Schwab Brokerage and Vanguard Rollover IRA; the operator is consolidating the
++  Vanguard Rollover IRA (see OPERATOR.md § Standing constraints). How the duplicate is consolidated: `TBD — operator
++  names the method (transfer in kind, or sell and rebuy)`.
++- Funding: $500 monthly into the Schwab Roth IRA (operator-stated 2026-10-14). New money is routed to funds first (above).
++  **Interim while ESGV and SUSA are UNRATED (standard.md Q3 OPEN — hold, never add):** new Roth money stays as cash in
++  the Schwab Roth IRA until Q3 is determined (q.15b default; the operator did not choose between the two offered interims,
++  2026-10-14).
++- Taxable account: no selling at a short-term gain unless the screen fails (operator-stated 2026-10-14).
++- Decided in advance for a large drawdown: in a drawdown of more than 20%, do not sell — add instead (operator-stated
++  2026-10-14).
++- Share-size rules on new buys: `<not set>`
++- Standing exit or probation triggers on a held instrument: none (q.13c, operator-stated 2026-10-14).
++- What a live trade ticket must corroborate beyond a routine report: `<not set>`
++- see OPERATOR.md § Standing constraints: no trades in Vanguard Rollover IRA
++- INVESTMENT CASE: required   ← default; the operator gave no answer to q.15c (2026-10-14)
+diff --git a/INPUTS/sources.md b/INPUTS/sources.md
+new file mode 100644
+index 0000000..924451d
+--- /dev/null
++++ b/INPUTS/sources.md
+@@ -0,0 +1,67 @@
++# === SOURCES === the allowlist, and how each shape fails
++Written by `/onboard` 2026-10-14. The operator kept the shipped defaults (q.16) and added the fund-holdings rows and
++the mandate sources. Read `INPUTS/CLAUDE.md` § Seam 2 before editing.
++
++Every domain here must also be on the sandbox egress allowlist if the runs are sandboxed (§ Egress allowlist below).
++
++## Prices and period returns
++
++| Need | Page shape | Notes / known failures |
++|---|---|---|
++| spot / prior close | `stockanalysis.com/stocks/<t>/` · `/etf/<t>/` | carries an explicit as-of timestamp — quote it |
++| **period returns (Wk/YTD)** | a **performance or history** page | **never** a spot quote, **never** derived from a remembered prior price |
++| OTC / unsponsored ADR | `stockanalysis.com/quote/otc/<TICKER>/` | the `/stocks/<t>/` path **404s** for these — retry on this shape before typing `N/A` |
++| period return, alt vendor | finviz `Perf Week` (`finviz.com`) | a **rolling ~5-session window**, so consecutive runs *overlap*. A "mover" may be last week's news still inside the window. Say which. |
++| foreign primary listing | the home exchange's quote and forecast pages | **do not substitute** a home-market price or return for a missing US-line figure: that is `N/A·NOTFOUND`. The analyst target and `n` are the exception (`RUNNERS/_SHARED.md` §B16). |
++
++## Filings and fundamentals
++
++| Need | Source | Notes |
++|---|---|---|
++| ratios, balance sheet | the primary filing (10-K/10-Q) | a screener's derived ratio is not a filing; the debt test reads the latest 10-Q/10-K (standard.md test 2) |
++| US filers, machine-readable | SEC EDGAR — `www.sec.gov` (filings, `company_tickers.json`) and `data.sec.gov` (submissions) | used by `scripts/sec_balance_sheet_screen.py`; needs `SEC_USER_AGENT` (not set — OPERATOR.md § Tooling). Both domains stay on the egress allowlist |
++| whether a filing exists yet | the regulator's own index (SEC EDGAR) | **check this before blaming a fetch.** "Overdue" is a finding |
++| fund holdings — ESGV | `module: input.fund-holdings-file@0.1.0` · the issuer's own holdings file on its product page at `vanguard.com` (operator-stated) — exact file URL, format (CSV / XLSX / HTML table) and expected row count: TBD — the first M3 records them with an E-id | known quirks: none stated. Must reconcile to 100.00%; filter the file on its own date column first |
++| fund holdings — SUSA | `module: input.fund-holdings-file@0.1.0` · the issuer's own holdings file on its fund page at `ishares.com` (operator-stated) — exact file URL, format and expected row count: TBD — the first M3 records them with an E-id | known quirks: none stated. Must reconcile to 100.00%; filter the file on its own date column first |
++| fund index methodology (Q3, certified table) | the index provider's methodology page for each fund's index (ESGV: FTSE US All Cap Choice; SUSA: TBD) | failure mode: TBD — record the first a run hits |
++| fund securities lending | the fund's regulatory holdings report and SAI | per-holding lending flags; the SAI says whether lending is *permitted* |
++| the standard's own text | `example.com` — the Vale Responsible Investing Policy v2 (standard.md SOURCE) | a stand-in URL the operator gave; failure mode: TBD — record the first a run hits |
++
++## Corporate actions and news
++Search for the event, then fetch the primary announcement. An acquisition with **undisclosed financing** is a flag,
++not a verdict — record it and re-screen on close.
++
++## § Mandate — where new candidates come from
++
++```
++PRIMARY:     SEC full-text search (EDGAR full-text search — efts.sec.gov / www.sec.gov/edgar/search)
++SECONDARY:   Climate Bonds Initiative reports (climatebonds.net)
++CADENCE:     SEC full-text search: TBD — count one week's issues and write it here · Climate Bonds Initiative reports: TBD — count one week's issues and write it here
++             Standing instruction until then: W1/D1 state "expected count unknown — cadence TBD" rather than guess.
++MINIMUM:     at least 2 of 5 themes sourced OUTSIDE the primary domain    ← keep this constraint (operator took the default)
++FLOOR:       at least 25 names surviving to the candidate table, >=10 small-cap ($300M–$2B)   (operator took the default floor)
++EXCLUDE:     everything owned or watched, INCLUDING fund look-through names
++BENCHMARKS:  VTI · QQQ     ← W1b and M1 grade every theme's basket against these two
++```
++
++**Both numbers above are floors that were tested, not guesses** (`LESSONS.md`).
++
++## Paywalled or agent-hostile sources
++None recorded yet. Add each with its actual behaviour the first time a run hits it.
++
++## § Egress allowlist
++```
++LEVEL: TBD — operator does not know whether the runs are sandboxed or at what level (2026-10-14), unobserved     ← becomes "observed <date>: <sourced-rate>" after the smoke run
++```
++- [ ] stockanalysis.com — spot / prior close, OTC quotes
++- [ ] finviz.com — period return, alt vendor
++- [ ] www.sec.gov — SEC EDGAR filings, `company_tickers.json`; mandate PRIMARY (EDGAR full-text search UI)
++- [ ] data.sec.gov — SEC EDGAR submissions
++- [ ] efts.sec.gov — mandate PRIMARY: SEC full-text search
++- [ ] vanguard.com — ESGV fund holdings file
++- [ ] ishares.com — SUSA fund holdings file
++- [ ] example.com — the standard's own text (stand-in URL)
++- [ ] climatebonds.net — mandate SECONDARY: Climate Bonds Initiative reports
++- [ ] github.com — git host
++
++**Ticked by the smoke run, never by hand.**
+diff --git a/INPUTS/standard.md b/INPUTS/standard.md
+new file mode 100644
+index 0000000..a901731
+--- /dev/null
++++ b/INPUTS/standard.md
+@@ -0,0 +1,119 @@
++# === STANDARD === the screen
++Written by `/onboard` 2026-10-14 from the operator's answers (Group C). The operator's own written policy; the operator
++is its issuing body.
++
++```
++STANDARD:      Vale Responsible Investing Policy v2 — written by the operator (Robin Vale); no external issuing body
++SOURCE:        https://example.com/vale-policy-v2
++PUBLISHED:     2026-03-01        VERIFIED:  2026-10-01 (operator-stated: last checked it had not changed)
++SETS:          user-authored (Vale Responsible Investing Policy v2)
++OVERLAYS:      none
++```
++
++One screening set, the operator's own (user-authored: no catalogue id; its values are written below). No catalogue set
++was chosen, so the DIC default does not apply. No ethical overlay was chosen (q.7: the operator named nothing further it
++would rather not own beyond the policy; none of the shipped catalogue sets is an ethical overlay). One screening set →
++no `MULTI-SET POLICY:` line.
++
++**Not a criteria set — MSCI ESG ratings (operator, q.11, 2026-10-14: "for information only; my policy wins on
++disagreement").** Refused as a set: MSCI ESG ratings is not in `catalog/INDEX.md`, and a "cross-check" line is retired
++(never combined, never averaged). A run may quote an MSCI ESG rating as context only; it never changes a verdict.
++
++## Exclusions by activity
++The policy excludes companies in:
++- fossil-fuel extraction (midstream / pipelines: undefined — Q1)
++- tobacco manufacturing
++- weapons manufacturers (components: DETERMINED — Q2)
++
++Revenue from these activities is tested at < 5% of revenue (test 3 below).
++
++**What the policy does not cover:** any activity not listed above is unscreened under this policy — the absence of a
++rule is a finding, never a pass on that axis. The policy has no interest-income, interest-bearing-asset (cash) or
++illiquid-asset test.
++
++## Quantitative thresholds
++
++| # | Set | Test | Threshold | Numerator lines | Denominator | On breach |
++|---|---|---|---|---|---|---|
++| 1 | user-authored | activity exclusion: fossil-fuel extraction · tobacco manufacturing · weapons manufacturers | excluded activity (see test 3 for the revenue limit) | the company's activities as disclosed in its latest 10-K/10-Q | — | TBD — operator states exclude, exclude until a re-check, or admit with an adjustment |
++| 2 | user-authored | debt | < 40% | short-term + long-term borrowings, **including finance leases**; **operating leases excluded** | **spot market cap**, measured on the latest 10-Q/10-K | TBD — operator states exclude, exclude until a re-check, or admit with an adjustment |
++| 3 | user-authored | revenue from excluded activities | < 5% | revenue from fossil-fuel extraction, tobacco manufacturing and weapons manufacturing (readings per Q1, Q2) | total revenue | TBD — operator states exclude, exclude until a re-check, or admit with an adjustment |
++| 4 | user-authored | Vale Responsible Investing Policy v2 has no interest-bearing assets (cash) test | — | — | — | — |
++| 5 | user-authored | Vale Responsible Investing Policy v2 has no interest-income test | — | — | — | — |
++
++Comparators are the policy's own (`<`). Debt (test 2) is price-geared: a falling price raises the ratio.
++
++```
++READINGS:  both readings, spread reported; operative = the determined reading where one exists, else the interim (_CORE §C5)
++           (default, said to the operator: no preference stated 2026-10-14). While a term is OPEN, straddling the limit on the
++           two readings = BORDERLINE — hold, never add.
++```
++
++## Instrument and conduct rules
++No filing can verify these; the operator enforces them at the broker (also in `INPUTS/portfolio.md` § Constraints).
++- Forbidden (operator-stated 2026-10-14): margin · borrowing · options · short selling. Share lending: off.
++- Interest-bearing cash programs, share classes: not stated.
++
++```
++BLOCKLIST: none stated (q.14, 2026-10-14 — the operator named no listed instrument of a held issuer that the policy forbids)
++```
++
++## Certified instruments
++No fund is certified by a named board against this policy (operator-stated 2026-10-14). Both funds are `UNRATED` until
++Q3 is determined.
++
++| Ticker | Index / screen it tracks | Certifying board | Certificate / last report | Diverges from this standard | lends? (SAI cap / switchable) | Status |
++|---|---|---|---|---|---|---|
++| ESGV | FTSE US All Cap Choice Index (operator-stated) | none — no certifier (operator-stated 2026-10-14) | — | the index excludes fossil fuels and weapons by its own methodology (operator-stated 2026-10-14); its thresholds, its debt treatment and any tobacco screen are not read — M3 reads the methodology (E-id). Not certified against this policy | N/A·NOTFOUND; re-verify: M3 | UNRATED |
++| SUSA | Index: TBD — M3 reads it from the issuer's page (E-id) | none — no certifier (operator-stated 2026-10-14) | — | not read — M3 reads the index methodology (E-id) | N/A·NOTFOUND; re-verify: M3 | UNRATED |
++
++## Adjustment / purification
++None — the policy has no purification or adjustment rule (operator-stated 2026-10-14). `LEDGER/adjustment.md` reads
++`STANDARD RULE: none`.
++
++## Undefined terms — numbered, and decided by the desk, never parked
++
++```
++DETERMINATION HIERARCHY   declared by the operator 2026-10-14 (/onboard q.13, the default taken)
++  T1  the standard's own text        Vale Responsible Investing Policy v2 (https://example.com/vale-policy-v2)
++  T2  what the standard points to    the MSCI ESG Screened Index methodology
++  T3  the tradition it belongs to    none
++  T4  caution                        the stricter reading, used only where T1–T2 genuinely split; the entry says what it costs
++SUPERSEDED BY:  a ruling from Robin Vale (the operator is the issuing body), by a new version of the policy — the
++                determination is then struck, and kept for the record
++```
++
++```
++Q1  "fossil-fuel extraction" — does midstream (pipelines) count?
++    affects:        none named (operator: nothing held today)
++    status:         OPEN since prior work (Q1), date not stated
++    interim:        report the test as unscreened on that axis (midstream revenue); the verdict on the other tests stands
++    determination:  —
++    tiers:          T1 — · T2 — · T3 none
++    revisable if:   the operator rules (a new policy version) · a T1/T2 source changes
++    waits on fact:  none
++
++Q2  "weapons manufacturer" — do components count?
++    affects:        none named
++    status:         DETERMINED 2026-05-10 (T2) — from prior work (the operator's own dated note)
++    determination:  components for weapons count only if they are > 10% of revenue
++    tiers:          T1 the policy text — silent (operator's note) · T2 MSCI ESG Screened methodology §3.2 (operator-cited, 2026-05-10; not re-read at onboarding) · T3 none
++    revisable if:   the operator rules (a new policy version) · the MSCI ESG Screened methodology §3.2 changes
++    waits on fact:  none
++
++Q3  how an uncertified fund is rated against this policy — a look-through of its holdings against tests 1-3, or a
++    comparison of its index methodology with the policy
++    affects:        ESGV, SUSA — in scope by class: ESGV (Schwab Brokerage, Vanguard Rollover IRA), SUSA (Schwab Roth IRA)
++    status:         OPEN since onboarding 2026-10-14
++    interim:        each fund is reported UNRATED (hold, never add) and unscreened on every test; direct holdings' verdicts
++                    stand. New Roth money meanwhile stays as cash in the Schwab Roth IRA (q.15b default, 2026-10-14 — the
++                    funding rule names funds first, and both funds sit UNRATED).
++    determination:  —
++    tiers:          T1 — · T2 — · T3 none
++    revisable if:   the operator rules (a new policy version) · a body certifies a fund against the policy
++    waits on fact:  none
++```
++
++**How a verdict that rests on a determination is labelled:** `on DET Q2 (T2)`. A determination is not a ruling.
++Q1 and Q3 are the desk's to determine (`OPERATOR.md` § Desk tasks); the operator, as the issuing body, may rule on
++either by issuing a new policy version, which supersedes any determination.
+diff --git a/LEDGER/adjustment.md b/LEDGER/adjustment.md
+new file mode 100644
+index 0000000..9085a7e
+--- /dev/null
++++ b/LEDGER/adjustment.md
+@@ -0,0 +1,18 @@
++# === ADJUSTMENT === what is owed, if your standard has such a rule
++**Lane 2.** Computed strictly by the rule in `INPUTS/standard.md` — nothing else.
++
++```
++STANDARD RULE:  none
++PERIOD:         2026-01-01 → 2026-12-31
++BASIS:          —
++STATUS:         NOT APPLICABLE — no adjustment rule (q.12 2026-10-14)
++```
++
++**Never write `$0.00` for something uncomputable.** Zero is a claim; unknown is the truth.
++
++| Ticker | Basis amount | Rate | Owed | Source |
++|---|---|---|---|---|
++
++## Which rule, and why it matters
++The Vale Responsible Investing Policy v2 has no purification or adjustment rule (operator-stated 2026-10-14). If a
++later version adds one, this file names it and the owes-zero lists are asked then.
+diff --git a/LEDGER/allocation_rules.md b/LEDGER/allocation_rules.md
+new file mode 100644
+index 0000000..a1759e9
+--- /dev/null
++++ b/LEDGER/allocation_rules.md
+@@ -0,0 +1,23 @@
++# === ALLOCATION RULES === Q-only
++**Written by `Q` runs only — with one exception: § `separate_accounts`, which `/onboard` (q.5) and
++`/harvest-portfolio` (step 4) may append to. Read by `M7` and `Q1`.** Until the first Q patch, `targets`,
++`limits` and `rules_for_next_quarter` read `NOT YET SET`; M7 proposing against `NOT YET SET` reads the operator's
++standing caps in `INPUTS/portfolio.md` § Constraints › Standing policy as the operative limits, and says so.
++
++Why this file exists: standing state gets its own file, owned by one letter. Supersede by writing a new Q patch here.
++
++```yaml
++source_run: NOT YET SET — first Q
++as_of: NOT YET SET — first Q
++
++targets: NOT YET SET
++
++sleeve_verdicts: {}
++
++limits: NOT YET SET by Q — until the first Q, the operator's caps in INPUTS/portfolio.md § Constraints › Standing policy are the operative limits; M7 proposes against those
++
++rules_for_next_quarter: []  # see the same section
++
++separate_accounts:               # new cash with its own horizon and default — not blended into the above
++  - { name: "Schwab Roth IRA", horizon: "30 years and more (operator-stated 2026-10-14)", default_cash: "no different default (operator-stated 2026-10-14); funding $500 monthly, new contributions go to funds first — INPUTS/portfolio.md § Standing policy", cash: 40.00 }
++```
+diff --git a/LEDGER/browser_queue.md b/LEDGER/browser_queue.md
+new file mode 100644
+index 0000000..b9cd12e
+--- /dev/null
++++ b/LEDGER/browser_queue.md
+@@ -0,0 +1,21 @@
++# === BROWSER QUEUE === items a cloud run could not resolve, that a live browser might
++**Routines append here. A human session with a real browser drains it.** Scheduled runs have fetch and shell
++and **no browser** — no JavaScript, no logged-in sessions, no PDF rendering, no brokerage back-ends. When a
++*material* item is blocked on something a browser could plausibly reach, the correct action is **not** "stop
++searching" and **not** "IR request only" — it is to queue it here with a precise instruction and move on.
++
++**What belongs here:** a 404/403 on a page a real browser might serve · a JS-rendered investor page · a PDF
++annual report the run cannot parse · a number behind a free login the operator has. **What does not:** a
++number a run has *proven* does not exist (that is `IR-ONLY`, and it stays on the watchlist), or anything a
++plain fetch could have got.
++
++**Priority:** `1` = gates a buy or a verdict · `2` = gates a promotion · `3` = tidiness.
++
++**The operator has no browser-driving setup** (OPERATOR.md § Tooling, 2026-10-14): a row here waits for a human with a
++browser.
++
++| Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
++|---|---|---|---|---|---|---|
++
++## Drained
++*(moved here with the result, so the next run does not re-queue it)*
+diff --git a/LEDGER/failures.md b/LEDGER/failures.md
+new file mode 100644
+index 0000000..d046234
+--- /dev/null
++++ b/LEDGER/failures.md
+@@ -0,0 +1,54 @@
++# === FAILURES === every sign that already cost money, so none is missed twice
++**Lane 2 — a rule change. A pull request, reviewed by a human.**
++
++> A failure record turns a loss into a gate. Each row names a sign that was public before a fall, the dated case that
++> showed it, where to check for it, and what now stops a repeat. A loss counts whether or not anyone acted on it.
++
++**Checked by** `modules/reasoning/repeat-failure/src/repeat_failure.py` (`reasoning.repeat-failure`): it reads this file
++and `LEDGER/trades.md`, and fails when a rule below is broken. It checks that each answer is present and well-formed, not
++that it is true; the reviewer of the trade PR is the check on content.
++
++ADOPTED: 2026-10-14
++
++Tickets in a `trades.md` section dated before `ADOPTED` are exempt. Set it to the day the fork adopts this file, once.
++
++## Gates
++| Gate | Applies to | A hit means |
++|---|---|---|
++| **BLOCK** | every buy or add | No buy. The ticket line records `clear (<where it was checked>)`. |
++| **ANSWER** | every buy or add | The buy may go ahead only if the line gives `answered (<a number and its source>)` or `wait YYYY-MM-DD (...)`. |
++| **WATCH** | names already held | A run lists the hit and queues a deep dive. **Never a sale on price.** |
++
++## The flags
++No flag recorded yet. Every row has an ID (`RF-` and two digits), a gate, and at least one dated case. A flag with a single case is
++provisional until a second case confirms it or a dated note retires it.
++
++| ID | Gate | The flag | Cases (dated) | Where and how to check | Gate now: what stops a repeat |
++|---|---|---|---|---|---|
++
++## The ticket line the checker reads
++Every buy-side ticket (BUY, ADD, PURCHASE, OPEN, SWITCH) in `LEDGER/trades.md` carries one line **in the same section**,
++keyed by the ticket's number, on a single line, covering every BLOCK and ANSWER flag, the items joined by ` · `:
++
++```
++RED-FLAGS <#>: RF-<nn> clear (<where it was checked>) · RF-<nn> answered (<a number and its source>)
++```
++- **BLOCK** accepts only `clear (<reference>)`.
++- **ANSWER** accepts `clear`; `n/a (<reason>)`; `answered (<a number and a source: a path, URL or date>)`;
++  `wait YYYY-MM-DD (...)`; or `hit` followed by `answered (...)` or `wait YYYY-MM-DD`.
++- A line that is missing, or sits in another section, fails. A table that lists tickers and shares with no side column
++  fails too, so a ticket cannot slip past.
++- Every sell-side ticket (SELL, TRIM, REDUCE) needs a post-mortem row below for its ticker, dated on or after the ticket.
++
++## Post-mortem log: every loss, realised or not, and the flags it maps to
++A row's last cell names flag IDs or says `none (<reason>)`. **A flag cited by two or more rows must say in "Gate now"
++what stops the next hit, or OPEN with the task.**
++
++| Ticker | Event (dated) | P&L | The stock's own move | Flags |
++|---|---|---|---|---|
++
++## Known limits
++- A ticket counts as post-adoption when its section is dated on or after `ADOPTED`, is undated, or sits **above** the
++  first pre-adoption heading. New trade lists go at the top; a ticket added under an old dated heading is not caught.
++- These flags come from known falls, so they are hindsight by construction: no base rate is measured of the same sign
++  appearing without a fall. That is why most of them ask for an answer rather than forbid a buy.
+diff --git a/LEDGER/last_run.md b/LEDGER/last_run.md
+new file mode 100644
+index 0000000..bb10c98
+--- /dev/null
++++ b/LEDGER/last_run.md
+@@ -0,0 +1,35 @@
++# === LAST_RUN === the compounding handoff
++**Overwritten by every run — with THAT run's patch only. Retain nothing from the prior one.** The next run
++reads this first. Standing state (signals, allocation rules, theses, verdicts) lives in its own owned file;
++a run that needs another letter's state reads that file, never this one. Keep it machine-shaped.
++
++```yaml
++run_id:          ONBOARD-2026-10-14
++run_date:        2026-10-14
++prior_run_id:    null
++cadence:         ON_SCHEDULE
++run_usable:      true
++sourced_rate:    "n/a — bootstrap, no fetches"
++holdings_as_of:  2026-10-09
++holdings_stale_age:      false
++holdings_stale_content:  false
++price_convention: "n/a — bootstrap"
++pending_prs:     []
++
++prices:          {}
++
++# signals: — NOT here. They live in LEDGER/signals.md (W-only). See LEDGER/CLAUDE.md.
++
++screen:
++  ESGV: { status: UNRATED, note: "no certifier (operator-stated 2026-10-14); standard.md Q3 OPEN" }
++  SUSA: { status: UNRATED, note: "no certifier (operator-stated 2026-10-14); standard.md Q3 OPEN" }
++  ZZQA: { status: UNRATED, note: "not yet screened — W4 bootstrap" }
++  XVLB: { status: UNRATED, note: "not yet screened — W4 bootstrap" }
++  QXRT: { status: UNRATED, note: "not yet screened — W4 bootstrap" }
++
++thesis_changes:  []
++triggers_fired:  []
++blocked_names:   []
++open_questions:  []
++next_run_due:    2026-10-19
++```
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+new file mode 100644
+index 0000000..2a76f54
+--- /dev/null
++++ b/LEDGER/run_log.md
+@@ -0,0 +1,6 @@
++# === RUN LOG === append-only. Never edit a past row.
++One row per run, including the runs that failed. **Especially those** — a log of only successes cannot show
++you a pattern.
++
++| Date | Run ID | Prompt | Engine | Sourced | Signals | Failures | Notes |
++|---|---|---|---|---|---|---|---|
+diff --git a/LEDGER/scorecard.md b/LEDGER/scorecard.md
+new file mode 100644
+index 0000000..1171de3
+--- /dev/null
++++ b/LEDGER/scorecard.md
+@@ -0,0 +1,12 @@
++# === SCORECARD === did the signals work?
++Appended by W. **Grade only signals past their horizon** — grading a 2-day-old weekly signal is noise, and a
++scorecard padded with young signals reads as a result when it is an artifact.
++
++| Issued | Ticker | Signal | Px at issue | Px at grade | Horizon | Outcome | Note |
++|---|---|---|---|---|---|---|---|
++
++**Running hit rate:** `0/0` — and if it reads 0/0 for weeks, check whether runs are firing off-schedule
++before concluding anything about the signals.
++
++## Decision rule, written in advance so it cannot be rationalised later
++not applicable — no signal belief (q.23 2026-10-14)
+diff --git a/LEDGER/screen_ledger.md b/LEDGER/screen_ledger.md
+new file mode 100644
+index 0000000..74d0d7b
+--- /dev/null
++++ b/LEDGER/screen_ledger.md
+@@ -0,0 +1,49 @@
++# === SCREEN LEDGER === one verdict per instrument
++**Lane 2 — changes here go through a pull request.** A verdict decides whether the operator may hold a thing.
++
++Standard: `INPUTS/standard.md` Vale Responsible Investing Policy v2, 2026-03-01. Sets: user-authored (Vale Responsible Investing Policy v2). Policy: `single`.
++
++| Ticker | Wt % | Status | Test 1 | Test 2 | Test 3 | Basis | Screened | Standard |
++|---|---|---|---|---|---|---|---|---|
++| ESGV | TBD — next harvest (two rows: Schwab Brokerage + Vanguard Rollover IRA) | UNRATED | — | — | — | no certifier (operator-stated 2026-10-14); rated per standard.md Q3 (OPEN — interim: UNRATED, hold, never add). Operator believes its index (FTSE US All Cap Choice) excludes fossil fuels and weapons by its methodology (2026-10-14) — re-derived by the first M3 | 2026-10-14 (onboard) | — |
++| SUSA | TBD — next harvest | UNRATED | — | — | — | no certifier (operator-stated 2026-10-14); rated per standard.md Q3 (OPEN — interim: UNRATED, hold, never add); index TBD — M3 reads it | 2026-10-14 (onboard) | — |
++| ZZQA | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | — |
++| XVLB | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | — |
++| QXRT | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | — |
++
++operator knows of no failure and has no open compliance action (q.13b 2026-10-14)
++
++## Two or more opted-in sets (`SETS:` in `INPUTS/standard.md`; `criteria/evaluate.py`, DESIGN.md §3.6-§3.7)
++One column per opted-in set, overlays included, each set's verdict **alone**; `Combined` holds the policy's status token
++(`SPLIT·<ids>` when the leads' classes differ); `Basis` each non-pass lead's deciding test, then each `DIFFERS` line;
++`Sets` the editions now; `Sets at buy` the earliest lot's (with `+<n> lots` where a later lot's differ) and `Policy at buy`
++the policy in force on that lot's date, in canonical form. Both are filled at a buy or add, never rewritten later. A pass
++under one set never washes into another. (One set is opted in here, so this table stays empty.)
++
++| Ticker | Wt % | Combined | Basis | Screened | Sets | Sets at buy | Policy at buy |
++|---|---|---|---|---|---|---|---|
++
++## Named triggers — the price at which a verdict flips
++A ratio with market value in its denominator moves with price alone. Record the level, and **the direction**.
++No standing per-name trigger at onboarding (q.13c, operator-stated 2026-10-14).
++
++| Ticker | Trigger | Direction | Note |
++|---|---|---|---|
++
++## Conduct rules — reportable, not verifiable
++No filing settles these. From `INPUTS/portfolio.md` § Constraints, restated every run as unverified:
++margin · borrowing · options · short selling (all forbidden) · **share lending** (off, declined by choice; per-account
++observation TBD) · interest-bearing cash programs (not stated; the Schwab Brokerage cash sits in an interest-paying sweep).
++
++> **Treat ineligibility as a recurring check.** "Off because ineligible" is not the same as "off because declined."
++
++## Undefined terms (carried from `INPUTS/standard.md`)
++The desk decides each by the declared hierarchy (`PROMPTS/_CORE.md` §C5). **A question that stops being mentioned
++stops being decided.**
++```
++DETERMINATION HIERARCHY   T1 Vale Responsible Investing Policy v2 · T2 the MSCI ESG Screened Index methodology · T3 none · T4 caution
++SUPERSEDED BY:  a ruling from Robin Vale (the operator is the issuing body), by a new version of the policy
++Q1  "fossil-fuel extraction" — does midstream (pipelines) count?  affects: none named  status: OPEN since prior work (Q1), date not stated — interim: report the test as unscreened on that axis (midstream revenue); the verdict on the other tests stands
++Q2  "weapons manufacturer" — do components count?  affects: none named  status: DETERMINED 2026-05-10 (T2) — from prior work — determination: components for weapons count only if > 10% of revenue (MSCI ESG Screened methodology §3.2)
++Q3  how an uncertified fund is rated against this policy (look-through vs index-methodology comparison)  affects: ESGV, SUSA — in scope by class: ESGV (Schwab Brokerage, Vanguard Rollover IRA), SUSA (Schwab Roth IRA)  status: OPEN since onboarding 2026-10-14 — interim: each fund UNRATED (hold, never add), unscreened on every test; new Roth money stays as cash in the Schwab Roth IRA meanwhile
++```
+diff --git a/LEDGER/signals.md b/LEDGER/signals.md
+new file mode 100644
+index 0000000..ca82bc9
+--- /dev/null
++++ b/LEDGER/signals.md
+@@ -0,0 +1,16 @@
++# === SIGNALS REGISTER === W-only
++**Written by `W` runs only. Read by `W0` only. No other letter touches this file.**
++
++Rules:
++- **Grade each issuance once.** A graded issuance is retired; re-affirming a signal is a **new issuance** with a
++  new `issued` date and a `prior_issuance` record.
++- **Never reset `issued` on an ungraded re-affirmation.** `price` may be refreshed; `issued` may not.
++- `basis: compliance` signals are **excluded from price grading by rule**.
++
++```yaml
++live: []
++
++retired: []
++
++running_hit_rate: "0/0"
++```
+diff --git a/LEDGER/themes.md b/LEDGER/themes.md
+new file mode 100644
+index 0000000..04c4cf7
+--- /dev/null
++++ b/LEDGER/themes.md
+@@ -0,0 +1,11 @@
++# === THEMES === with entry levels, so they can be backtested
++Appends only. **Never rewrite `first_seen`** — it is the anchor the whole backtest hangs on.
++
++Thesis being backtested: none (q.23 2026-10-14 — the operator holds no belief that a signal leads price). Discovery
++themes are still logged here with entry levels, graded against VTI · QQQ.
++
++| first_seen | Theme | Source (URL) | Mapped basket | Entry levels | Age (d) | Basket vs benchmark |
++|---|---|---|---|---|---|---|
++
++If no theme is old enough, the backtest output is `not yet due — oldest theme is n days old`. That is a
++complete answer, not a gap to fill.
+diff --git a/LEDGER/theses.md b/LEDGER/theses.md
+new file mode 100644
+index 0000000..62a0d47
+--- /dev/null
++++ b/LEDGER/theses.md
+@@ -0,0 +1,8 @@
++# === THESES === why each position exists
++**Lane 2.** Written by X and M. A holding with no thesis is drift, not a decision.
++
++*Each position gets a `## <TICKER> — <one-line thesis>` heading with four bullets: **Status** (INTACT | STRENGTHENED |
++WEAKENED | BROKEN, with the date it last changed and why) · **The non-consensus part** (what you believe that the
++stereotyped description misses) · **Falsifier** (the specific observable that would prove this wrong, dated to a period
++that can show the failure — `LESSONS.md` 51) · **Size cap** (`max_size_pct` and any no-add note — `LESSONS.md` 52).
++Mechanism, not sentiment: a price move without a mechanism change does not move the status.*
+diff --git a/LEDGER/trades.md b/LEDGER/trades.md
+new file mode 100644
+index 0000000..39babbc
+--- /dev/null
++++ b/LEDGER/trades.md
+@@ -0,0 +1,34 @@
++# === TRADES === the current action list
++**Lane 2 — always a pull request. This moves money.**
++
++> Analysis, not advice. **Every line states its reason so a human can disagree with the reason rather than the
++> number.** A line whose reason you cannot state does not belong here.
++
++## Sells — separate compliance from preference
++| # | Action | Ticker | Shares | ~$ | Why |
++|---|---|---|---|---|---|
++
++## Buys
++| # | Action | Ticker | Shares | ~$ | Why | Sets at buy | Policy at buy |
++|---|---|---|---|---|---|---|---|
++
++**Every buy or add carries a `RED-FLAGS <#>:` line in its own section**, answering each BLOCK and ANSWER flag in
++`LEDGER/failures.md`; every sell or trim has a post-mortem row there, dated on or after it.
++
++**One row per buy or add (a lot).** `Sets at buy` and `Policy at buy` are the set editions and the multi-set policy in force
++on the lot's date (DESIGN.md §3.6), in canonical form.
++
++**Share counts are the decision; dollar figures drift.** State the as-of of the prices you sized against.
++
++## Holds — explicitly, with reasons
++A hold you can defend is a decision. A position you forgot to mention is not.
++
++## Unverified lines — name them
++Any line resting on an estimate rather than a filing. **Say what was not checked, so nobody executes it
++believing it was.**
++
++## After these trades
++| | Before | After |
++|---|---|---|
++| names failing the screen | n | **0** |
++| effective factor count | F | F + k |
+diff --git a/LEDGER/watchlist.md b/LEDGER/watchlist.md
+new file mode 100644
+index 0000000..7382331
+--- /dev/null
++++ b/LEDGER/watchlist.md
+@@ -0,0 +1,16 @@
++# === WATCHLIST === candidates, and what would make each a buy
++**Lane 2.** Written by D. Everything here is part of the exclusion set for the next discovery run.
++
++| Ticker | Thesis | Screen | Trigger that makes it a buy | Added |
++|---|---|---|---|---|
++| ICLN | clean-energy ETF — watched, not bought (operator-stated) | — (not re-derived at onboarding) | Trigger: TBD — operator names a number or a date | 2026-10-14 (onboard, operator-stated) |
++
++## Rejected, with reasons
++Keeping the rejections is what stops the next run re-proposing them.
++
++| Ticker | Why rejected | Revisit if |
++|---|---|---|
++| VEA | developed ex-US fund — "developed ex-US, I wanted US only" (operator-stated 2026-10-14) | Revisit if: TBD — operator names the condition |
++
++## Already owned through funds — not candidates
++None named at onboarding; M4 writes these from the issuers' holdings files.
+diff --git a/LEDGER/x_queue.md b/LEDGER/x_queue.md
+new file mode 100644
+index 0000000..2132865
+--- /dev/null
++++ b/LEDGER/x_queue.md
+@@ -0,0 +1,11 @@
++# === DEEP-DIVE QUEUE ===
++`routine_X` wakes weekly, takes **the single highest-priority `QUEUED` row**, and does nothing when there are
++none. **Adding a row is the entire interface for requesting a deep dive.**
++
++**Priority:** `1` = before money moves · `2` = a thesis or verdict is in doubt · `3` = curiosity.
++
++| Priority | Ticker | Question | Why queued | Status | Report |
++|---|---|---|---|---|---|
++
++## Done
++*(none yet)*
+diff --git a/OPERATOR.md b/OPERATOR.md
+new file mode 100644
+index 0000000..7717306
+--- /dev/null
++++ b/OPERATOR.md
+@@ -0,0 +1,94 @@
++# OPERATOR.md — the operator's own file
++**Committed in this private fork** (`/onboard` Group A q.1b). Everything an agent needs to know about the operator
++that is not derivable from the code or the ledger lives here. Last reviewed: 2026-10-14 (onboard).
++
++## Environment (Group 0)
++- TODAY: 2026-10-14 (the operator's local date, America/Denver; resolved at onboarding 10:00 local) — `run_id: ONBOARD-2026-10-14`
++- selftest: 2026-10-14 `scripts/harness-selftest.sh` → RESULT: 751 passed, 31 failed. Every hook case passed (no-schedule,
++  no-overwrite, lane2-guard, leak-guard, validate-patch, pre-push, orphan check). The 31 ✗ are script and module proofs whose
++  eval fixtures are absent from this checkout (`scripts/skill-evals/`, `.claude/skills/*/evals/`: newcomer, evalkit,
++  terms_check, profile_check, e2e_check, module_check ×15, new_module, verifier-eval, test_browser, render_transcript) and one
++  template leak-sweep case (the shipped tree hits the planted word-ticker); not fixable at onboarding — on the coverage list
++- platform reachability: NOT OBSERVED — this session has no scheduler tool (the onboarding session's harness provides no
++  routine list call); no routine listed, none checked for a missing cron
++- browser tool in this session: none in this session's tool list (judged from the tool list, not exercised) — the host's,
++  not the operator's (that is § Tooling `BROWSER:`)
++- check-ignore (2026-10-14, before q.1b): `git check-ignore INPUTS/standard.md LEDGER/run_log.md .leak-patterns OPERATOR.md
++  DIGEST/2000-01-01.md` printed all five paths — the template ignore block; deleted at q.1b
++- git remote: `origin` is a local path, not a GitHub remote — `gh` cannot resolve it, so privacy was asked, not read (q.1)
++- timezone: America/Denver (asked at Group 0) · egress: operator-stated — does not know whether the runs are sandboxed
++  or at what level (2026-10-14); unobserved until the smoke run's sourced-rate
++- stated: run chat, http_fetch, shell, repo_write, claude_hooks (q.26 Claude Code cloud routines, whose tools exclude Agent
++  and Workflow; q.29 no browser)
++
++## Goals (Group A, q.2a)
++- GOALS: TBD — the operator stated no preference (2026-10-14); what would settle it: the operator names research only,
++  screening, investment cases or decision support
++- PRIVATE: TBD — not stated beyond the holdings themselves (2026-10-14); the leak list (Group J) holds the operator's
++  tickers, names, handle and brokers
++
++## Philosophy (Group G)
++- HORIZON: decades (operator-stated 2026-10-14)
++- SIGNAL BELIEF: none (q.23 2026-10-14) · DEMOTION RULE: not applicable — no signal belief (scorecard.md)
++- W6 hidden-catalyst step: drop (operator-stated 2026-10-14)
++
++## Review (q.28)
++- WHO: Robin Vale (the operator) · CADENCE: weekly, every Sunday · HOW: `/review-lane2`
++- CONSEQUENCE ACKNOWLEDGED: if nobody reviews, evidence accumulates correctly and no decision takes effect.
++- B (the weekly brief) moved to Saturday, after the week's W and X, so the Sunday review reads a fresh brief (operator: yes, 2026-10-14).
++
++## Notification — the one channel that reaches the operator
++- **The weekly brief.** `RUNNERS/routine_B.md` writes `DIGEST/<YYYY-MM-DD>.md` once a week; `.github/workflows/brief-notify.yml`
++  posts each new brief as an issue opened by `github-actions[bot]` that @-mentions the operator, at the `summary` body
++  (no instrument, holding or amount) unless `RUNNERS/notify.json` sets another mode.
++- **Why a bot re-posts it:** GitHub does not notify you about your own pull requests or issues.
++- **A week with no brief means something broke.** The repo's Actions and Issues must be on (`SETUP.md` §3c).
++- BRIEF FIRES: Saturdays 16:43 UTC (09:43 MST / 10:43 MDT) · MENTIONS: rvale-desk (the repository owner) · READ ON: TBD —
++  operator names email, phone or web
++- CHANNELS: the issue alone, at summary (no notify.json) · VERIFIED: not yet — no channel test has arrived
++
++## Cadence (Group H)
++- see `RUNNERS/routines.json` · operator timezone: America/Denver · fire days: the defaults (W Mon · X Wed · D 15th · M 1st+16th ·
++  Q 5th of quarter months), B Saturday · Q may be fired by hand on a deposit >20% of book; B may be, since it grades nothing.
++
++## Tooling (Group I)
++- BROWSER: none — the operator has no browser-driving setup (2026-10-14). No browser module and no browser-queue drain is
++  locked; a `LEDGER/browser_queue.md` row waits for a human with a browser; any logged-in source is lost to the runs
++  (`N/A·PAYWALL` at run time) — none is listed in `INPUTS/sources.md` today.
++- BULK PLATFORM: none — bulk work uses subagents and costs more
++- SEC_USER_AGENT: not set — runs read balance sheets by hand (the default; the operator gave no answer, 2026-10-14). `www.sec.gov`
++  and `data.sec.gov` keep their `sources.md` rows and allowlist boxes.
++
++## Standing constraints
++Pointer: `INPUTS/portfolio.md` § Constraints and § Standing policy.
++
++The shipped invariants, restated:
++1. Every number comes from a fetch made in this run, with an E-id and a verbatim quote — or it is a typed `N/A·<REASON>`.
++2. Four instruments per pass.
++3. A table of honest N/As is a successful run; an invented number is a failed run.
++4. Evidence → `main`; decisions → a pull request.
++5. A run never schedules anything (§B12).
++
++The operator's own:
++6. Never propose a trade in the Vanguard Rollover IRA — the operator is consolidating it (operator-stated 2026-10-14).
++
++## Open — dated, owned by the operator
++- 2026-10-14 — BLOCKER — not pushed, no remote: (1) create an empty private repo at https://github.com/rvale-desk/vale-desk · (2) git remote set-url origin https://github.com/rvale-desk/vale-desk (git remote add origin https://github.com/rvale-desk/vale-desk if there is no origin) · (3) gh repo view --json isPrivate -q .isPrivate → true · (4) scripts/leak-sweep.sh → CLEAN · (5) over HTTPS: gh auth refresh -s workflow (the push carries .github/workflows/; over SSH skip) · (6) LANE2_OK=1 git push origin main (nothing after it) · (7) git fetch -q origin && git log --oneline origin/main..main → empty
++- 2026-10-14 — SKIPPED-FOR-EVAL — the smoke run (Then-step 1: run-executor on RUNNERS/routine_W.md → TESTS/RUN_W-<date>-onboard.md and its run_log.md row): the operator asked to skip it this session, and the fork is not pushed. Run it once the BLOCKER above is cleared; its sourced-rate ticks INPUTS/sources.md § Egress allowlist.
++- 2026-10-14 — WOULD CREATE — the six routines (Then-step 2, `/routines` recreate from RUNNERS/routines.json): no scheduler tool in this session, and the routines clone the remote, which does not exist yet. After the push, run `/routines`; it resolves `model` (TBD — platform default Opus) and `environment_id` from the platform, writes the ids back and commits.
++- 2026-10-14 — GitHub Actions and Issues: NOT OBSERVED — no remote yet. After the push, turn both on (SETUP.md §3c) or the brief never reaches you.
++- 2026-10-14 — settle the setup TBDs (each is also on the COVERAGE list): GOALS / PRIVATE (OPERATOR.md § Goals) · the on-breach action for each of the three tests (INPUTS/standard.md) · READ ON for the brief (email, phone or web) · ICLN's buy trigger and VEA's revisit condition (LEDGER/watchlist.md) · how the duplicate ESGV position is consolidated · the share-lending setting, read once per account · the Vanguard Rollover IRA cash line, prices, values and buying power at the next harvest · the egress level and the routines' environment id.
++- First-week checklist (written 2026-10-14; dated from the crons in RUNNERS/routines.json — the routines were not created this session (WOULD CREATE above), so each item reads "first <cron> after creation"):
++  - <first W cron after creation> (Mondays 12:17 UTC / 06:17 MDT): read TESTS/RUN_W-*.md end to end once, and `pending_prs`
++  - <first B cron after that W> (Saturdays 16:43 UTC / 10:43 MDT): DIGEST/<date>.md landed and its issue reached you — from then on, a week with no brief means the system broke
++  - <the first Lane 2 PR after creation>: review it with /review-lane2 at your Sunday review — this is the habit the system depends on
++  - <first X cron after creation> (Wednesdays 12:29 UTC): confirm X logged `queue empty` rather than inventing work
++  - <before the first Q cron after creation> (5th of Jan/Apr/Jul/Oct, 14:03 UTC): an M (1st and 16th, 13:13 UTC) must have written REFERENCE/lookthrough_*.md, or Q1 has no effective exposure to start from — if the first M has not fired by then, say so here rather than firing M by hand (only Q and B may be fired by hand)
++  - <after the first W report lands in TESTS/>: re-run scripts/leak-sweep.sh — a report is the first file that can carry a watched ticker the patterns do not yet list
++  - <two weeks after the first W cron after creation>: /cold-audit
++
++## Desk tasks — not the operator's
++- 2026-10-14 — determine Q1 and Q3 (`INPUTS/standard.md` § Undefined terms) by the declared hierarchy — open since prior
++  work (Q1, date not stated) and since onboarding 2026-10-14 (Q3). The operator is the issuing body; asked at onboarding
++  whether they rule now, they gave no ruling on either (Q1: "I have no answer"), so the desk determines them; a new
++  policy version supersedes.
+diff --git a/RUNNERS/routines.json b/RUNNERS/routines.json
+new file mode 100644
+index 0000000..68d39d9
+--- /dev/null
++++ b/RUNNERS/routines.json
+@@ -0,0 +1,81 @@
++{
++ "_comment": "Codified scheduler config for the six routines: W X D M Q do the research, B writes the weekly brief the operator reads. The platform's routine page is DERIVED from this file. /onboard fills it; /routines verifies or recreates from it. Crons are UTC; cadence strings state UTC and the operator's local time.",
++ "platform": "Claude Code cloud routines",
++ "desk_name": "Vale Desk",
++ "operator_timezone": "America/Denver",
++ "environment_id": "TBD — operator does not know it yet (2026-10-14); /routines reads it from the platform at creation",
++ "environment_network": "TBD — operator states the egress level; shipped recommendation: Full",
++ "source": "https://github.com/rvale-desk/vale-desk",
++ "model": "TBD — platform default Opus",
++ "allowed_tools": [
++  "Bash",
++  "Read",
++  "Write",
++  "Edit",
++  "Glob",
++  "Grep",
++  "WebSearch",
++  "WebFetch"
++ ],
++ "never_grant": [
++  "CronCreate",
++  "ScheduleWakeup",
++  "RemoteTrigger",
++  "mcp__scheduled-tasks__*"
++ ],
++ "hard_rule_suffix": "HARD RULE (RUNNERS/_SHARED.md section B12): do NOT create, arm, re-arm or modify any routine, reminder, scheduled task, wake-up or trigger, for any reason -- including to watch your own pull request or to re-check anything later. pending_prs in LEDGER/last_run.md is the only mechanism by which an open decision stays visible, and the next scheduled run is its only reader. If something needs a human before then, write it in your report under a heading NEEDS A HUMAN BEFORE <date> and stop. Your run ends when your report is pushed. Nothing you do may cause a session to run after that.",
++ "routines": [
++  {
++   "letter": "W",
++   "id": "<set by /routines on creation>",
++   "name": "Vale Desk — Weekly W",
++   "cron": "17 12 * * 1",
++   "cadence": "Mondays 12:17 UTC (05:17 MST / 06:17 MDT)",
++   "prompt": "You are the scheduled WEEKLY MONITOR for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md first, then RUNNERS/routine_W.md, and execute it completely.\n\nThe rules that matter most: (1) every number comes from a fetch you made in this run, with an evidence index and a verbatim quote, or it is a typed N/A -- never from memory; (2) chunk at four instruments per pass; (3) a table of honest N/As is a successful run, an invented number is a failed one. Under 70% sourced: commit Lane 1, mark run_usable: false, LOW CONFIDENCE at the top, open no PR.\n\nEvidence goes to main. Standing decisions go to a pull request you do not merge, recorded in pending_prs.\n\nIf instructions contradict, follow the more specific rule, say so, and do not edit RUNNERS/.\n\nFinal message: audit line, movers, commit hash, any PR."
++  },
++  {
++   "letter": "X",
++   "id": "<set by /routines on creation>",
++   "name": "Vale Desk — Deep Dive X (queue worker)",
++   "cron": "29 12 * * 3",
++   "cadence": "Wednesdays 12:29 UTC (05:29 MST / 06:29 MDT) — queue worker",
++   "prompt": "You are the DEEP DIVE queue worker for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_X.md, and execute it completely.\n\nStep 0: read LEDGER/x_queue.md. IF NO ROW IS QUEUED, STOP -- log 'queue empty' in run_log.md, commit, push, end. A no-op is correct; do not invent an instrument. Otherwise take the single highest-priority row.\n\nX3: every panel view needs a named, dated, fetched source; an unsourced opinion is N/A-NOSOURCE. A panel that agrees on everything did not happen. X5 re-derives the screen from filings. X8 answers at a size with a kill condition.\n\nThesis, verdict and trade changes are pull requests. Flipping the queue row is Lane 1.\n\nFinal message: instrument, verdict + size, kill condition, audit line, commit, PR -- or 'queue empty'."
++  },
++  {
++   "letter": "D",
++   "id": "<set by /routines on creation>",
++   "name": "Vale Desk — Discovery D",
++   "cron": "47 13 15 * *",
++   "cadence": "15th, 13:47 UTC (06:47 MST / 07:47 MDT)",
++   "prompt": "You are the scheduled DISCOVERY run for a portfolio research system -- you look for instruments the operator does NOT hold. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_D.md, and execute it completely.\n\nHonour the mandate's minimum of themes sourced OUTSIDE the primary domain; if you cannot find them, say so and name where you looked. Print the exclusion set including fund look-through names. The candidate floor is a FLOOR (A/B tested; removing it lost 3-0). Chunk at four.\n\nWatchlist changes are a pull request. Never write the trade list from discovery.\n\nFinal message: audit line, themes with which are outside-domain, top candidates, commit, PR."
++  },
++  {
++   "letter": "M",
++   "id": "<set by /routines on creation>",
++   "name": "Vale Desk — Monthly M",
++   "cron": "13 13 1,16 * *",
++   "cadence": "1st and 16th, 13:13 UTC (06:13 MST / 07:13 MDT)",
++   "prompt": "You are the scheduled REVIEW run for a portfolio research system (fortnightly, 37-day window). The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_M.md, and execute it completely.\n\nLabel every finding CARRIED or NEW against the prior M. M1's backtest is the point of this run. M4 reports effective N and effective factor count from issuers' holdings files, not a summary page. Chunk at four.\n\nFinal message: audit line, backtest headline, factor count, commit, any PR."
++  },
++  {
++   "letter": "Q",
++   "id": "<set by /routines on creation>",
++   "name": "Vale Desk — Quarterly Q",
++   "cron": "3 14 5 1,4,7,10 *",
++   "cadence": "5th of Jan/Apr/Jul/Oct, 14:03 UTC (07:03 MST / 08:03 MDT)",
++   "prompt": "You are the scheduled QUARTERLY ALLOCATION run for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_Q.md, and execute it completely.\n\nQ1 starts from EFFECTIVE exposure through the funds, never the visible ticker list. If no new cash is specified, say which cash you used; never invent a deposit. Apply the constraints in INPUTS/portfolio.md. Be honest in the headline about the factor count. Q4 is the trade list and is ALWAYS a pull request. Q owns LEDGER/allocation_rules.md.\n\nFinal message: audit line, effective top-5, barbell, factor-count effect, commit, PR."
++  },
++  {
++   "letter": "B",
++   "id": "<set by /routines on creation>",
++   "name": "Vale Desk — Weekly Brief B",
++   "cron": "43 16 * * 6",
++   "cadence": "Saturdays 16:43 UTC (09:43 MST / 10:43 MDT) — after the week's W (Mon) and X (Wed), the day before the operator's Sunday review",
++   "prompt": "You are the scheduled WEEKLY BRIEF for a portfolio research system. The repo is cloned in your working directory.\n\nOpen RUNNERS/routine_B.md and execute it completely. You do no research: you read what the other five routines wrote, check it against the ledger as it is now, and explain to the operator -- in plain English, with the reasoning chain and its sources -- what needs them this week. Your only output is one new file, DIGEST/<date>.md, pushed straight to main; a GitHub Action turns it into the notification the operator actually receives.\n\nThe rules that matter most: (1) every number comes from a repo file you cite or a fetch you made in this run, never from memory -- the operator may act on this brief without opening the pull requests behind it, so an invented number here is the worst failure this system can have; (2) you relay trade tickets, you never create one, and you say whether each is APPROVED (on main) or PROPOSED (in an open pull request); (3) a scheduled run that is missing or unusable is an action item.\n\nFinal message: the brief's first two lines and the commit hash."
++  }
++ ],
++ "mcp_connections": [
++  "<the platform's remote-code connector, e.g. Claude_Code_Remote on Claude cloud routines -- the only connector a routine needs>"
++ ],
++ "mcp_connections_note": "Creating a routine auto-attaches EVERY connector on the account (mail, docs, ...); in the reference implementation a mail and a docs connector arrived with a new routine. Strip each routine to the list above with an update right after create, then read it back (/routines does both). No routine reads mail."
++}
+diff --git a/modules.lock.json b/modules.lock.json
+new file mode 100644
+index 0000000..74d2af3
+--- /dev/null
++++ b/modules.lock.json
+@@ -0,0 +1,91 @@
++{
++ "lock": "modules.lock/1",
++ "profile": null,
++ "modules": [
++  {
++   "id": "reasoning.routine-w",
++   "version": "0.1.0",
++   "digest": "f8d5e24fdda19407376c6bd2955407a72c943ade6318f8740f2b90c5cc1ce739",
++   "granted": {
++    "chat": "stated:run",
++    "http_fetch": "stated:run",
++    "shell": "stated:run",
++    "repo_write": "stated:run"
++   }
++  },
++  {
++   "id": "reasoning.routine-x",
++   "version": "0.1.0",
++   "digest": "4216a43debb12e647204c01dd145d0e5e584138d3d5084b2e5e82cc2dcb424e9",
++   "granted": {
++    "chat": "stated:run",
++    "http_fetch": "stated:run",
++    "shell": "stated:run",
++    "repo_write": "stated:run"
++   }
++  },
++  {
++   "id": "reasoning.routine-d",
++   "version": "0.1.0",
++   "digest": "53bc7540a602c82df9884f79f8a1c5808413a5ef2d399931ba6005f2b93d46ef",
++   "granted": {
++    "chat": "stated:run",
++    "http_fetch": "stated:run",
++    "shell": "stated:run",
++    "repo_write": "stated:run"
++   }
++  },
++  {
++   "id": "reasoning.routine-m",
++   "version": "0.1.0",
++   "digest": "d4359b075d39ba18ea5f2a563ccc243e7972ac210afc7ccbeeb5b532b2e4adca",
++   "granted": {
++    "chat": "stated:run",
++    "http_fetch": "stated:run",
++    "shell": "stated:run",
++    "repo_write": "stated:run"
++   }
++  },
++  {
++   "id": "reasoning.routine-q",
++   "version": "0.1.0",
++   "digest": "8c9957bc0f647e5e8e3182117d2699194517d045f58a70aeabc4fca25cd20ec5",
++   "granted": {
++    "chat": "stated:run",
++    "http_fetch": "stated:run",
++    "shell": "stated:run",
++    "repo_write": "stated:run"
++   }
++  },
++  {
++   "id": "output.digest-weekly",
++   "version": "0.1.0",
++   "digest": "8db116f4e71dfbc2c3754218fcae2e71a787f0fba6246d32bb32005d49259191",
++   "granted": {
++    "chat": "stated:run",
++    "http_fetch": "stated:run",
++    "shell": "stated:run",
++    "repo_write": "stated:run"
++   }
++  },
++  {
++   "id": "output.ledger-patch",
++   "version": "0.2.0",
++   "digest": "0191f972b611e0f5daf347e7833420db7798e6d69073d6218331c5a1dcff28bd",
++   "granted": {}
++  },
++  {
++   "id": "output.run-report",
++   "version": "0.2.0",
++   "digest": "e87ab0d79941ca8a5a76a744bc0df9ac3f62d8d297ef3780e8f7bff53bdfcf77",
++   "granted": {}
++  },
++  {
++   "id": "output.ticket",
++   "version": "0.2.0",
++   "digest": "79631d68c3295727073e024ae865833c007d6e51e244aa685350993c4612d6da",
++   "granted": {}
++  }
++ ],
++ "overrides": []
++}

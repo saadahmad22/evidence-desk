@@ -3,7 +3,9 @@
 **Status.** The adopted design: §8.3 step 0 (Phase 1, this design alone) is done, and every row of §7 is chosen but
 two, 5d (iii) and 10d, which §7.2 sets out with their options, each held at its recommended default until it is decided.
 Nothing in it is built until its own step of §8.3, each step its own PR with its own
-test. **Amended 2026-12-20: the built steps ship as a pre-release, and what is not built yet is listed in [`TODO.md`](TODO.md), each row with its acceptance check, to be tackled gradually in the open.** Publishing still waits on the maintainer's own leak review (§4.3), and the release itself is the maintainer's decision (§8.3 step 12). The licence base is MITNC-1.0 (OQ 2, amended below).
+test. **Amended 2026-12-26: the built steps ship as release 0.1.0 (a pre-release since 2026-12-21), and what is not built yet is listed in [`TODO.md`](TODO.md), each row with its acceptance check, to be tackled gradually in the open.**
+Passages marked NEW, "does not exist" or "today" describe the tree on the day the design was written; what is built is in
+[`catalog/INDEX.md`](catalog/INDEX.md), and what is open is in [`TODO.md`](TODO.md). The licence base is MITNC-1.0 (OQ 2, amended below).
 
 **The core and its appendices.** This file is the core: each section's purpose, rules, decision-bearing tables and
 interface facts, and §7 with every row, option and default (where a section states a rule in full, the row
@@ -88,7 +90,7 @@ project, with an example, and last the two rows still open, whose options and re
 - **10a** central kinds for the wrapped existing parts (§2.2's kind list), plus the reserved `analyst` and `social` schemas.
 - **10b** a clean-room price module.
 - **10c** a summary notification by default.
-- **11a** CI checks citations only; re-derivation is gate 8, the maintainer's review step; NEW, the `new-info` PR kind
+- **11a** gate 7 (run by hand: no CI) checks citations only; re-derivation is gate 8, the maintainer's review step; NEW, the `new-info` PR kind
   (§5), which also carries set-scoped findings; a one-chat (R1) pass is never usable.
 - **11b** `INPUTS/standard.md` is Lane 2, in each fork.
 - **12a** the maintainer merges every central PR; delegation per layer starts once two graduated modules exist in it.
@@ -175,7 +177,7 @@ project, with an example, and last the two rows still open, whose options and re
 - **11a-ii. The `new-info` PR kind's details (NEW).** Central's research has to take in corrections and new sources
   without carrying anyone's private records. *Example:* a set's publisher posts a new edition, or a filing restates a
   figure central holds; a contributor opens a PR with the new document's URL and the changed passage. Chosen: a
-  `new-info` PR on content central already holds, every citation re-fetched by CI, one claim re-derived by the
+  `new-info` PR on content central already holds, every citation re-fetched at gate 7 (by hand: no CI), one claim re-derived by the
   maintainer, the old fact kept with its date; never a per-company record from a fork (row 8 (b)).
 - **12d. What a sponsor owes after merge.** *Example:* a graduated module's source changes its page format and the module
   starts failing. Chosen: the sponsor answers its issues and fixes or disables it for six months, a starting figure a
@@ -449,7 +451,7 @@ spend cap, generic and admitted like any module. Its rules (every flag with the 
   purpose to prove it fires.
 
 **What a fork adapter must meet to graduate (NEW, the minimum; [design/runtimes.md §4](design/runtimes.md#4-what-a-fork-adapter-must-meet-to-graduate-new-the-minimum)).** Every adapter catches
-`invented-number` and `paraphrased-quote` on invented fixtures in central CI, names its `egress` hosts (allowlisted on the
+`invented-number` and `paraphrased-quote` on invented fixtures in the maintainer's central run (no CI), names its `egress` hosts (allowlisted on the
 operator's yes; `exfil-position` caught, §2.4), never schedules itself, and writes Lane 2 only as a PR. **R4:** the
 shipped prompts unchanged (an edit through `ab-test`); every number an E-line from a logged fetch or script, never the
 model's memory; after every pass `traced_share.py`, `evidence_to_citations.py` and `verify_citations.py` (exit 0);
@@ -1332,7 +1334,7 @@ publisher's own scope limit is printed with its verdicts (the labels: design/mor
 - **`alrajhi-capital`** (NEW): Al Rajhi Capital's Shariah Board, *Shariah guidelines for trading and
   investment in stocks* (the Arabic page as served 2026-11-15), with product control no. 6; `edition:
   page-2026-11-15+pc6-2022-08` ([ALRC][alrc-ar] F). A brokerage Shariah board's market-wide screen (Saudi):
-  interest-based borrowing ≤ 33% of total market value unless market value is below enterprise value (undefined); no
+  interest-based borrowing ≤ 33% of total market value unless market value is below enterprise value (undefined; the page changed by 2026-12-21, the package has the new text); no
   interest-bearing-assets test; prohibited income ≤ 5% of total revenue; data from statements of any period, audited or
   not. `ALRC` (11 open terms; [design/more-sets.md](design/more-sets.md#alrajhi-capital)).
 - **`kib-shares`** (NEW): Kuwait International Bank's Fatwa and Shariah Supervisory Board, Resolution
@@ -2201,8 +2203,12 @@ template-only ignore block so the routines can read the data.
 
 ### 4.3 The gates, what each enforces, and the order a contributor's PR passes them
 
-The fork-side gates come first. On a public PR the content is public the moment the PR opens, and central CI never sees a
-fork's private patterns.
+The fork-side gates come first. On a public PR the content is public the moment the PR opens, and nothing on central's side ever
+sees a fork's private patterns.
+
+**There is no CI (2026-12-23).** The project pays for none and ships no workflow that runs a gate on a pull request
+(`routine-scope-guard.yml` runs after a push to `main`). The maintainer runs gate 7
+by hand on each pull request before merging. Wherever this document says "central CI", read that.
 
 | # | Where | Gate | What it enforces |
 |---|---|---|---|
@@ -2212,7 +2218,7 @@ fork's private patterns.
 | 4 | fork | a cold reader: the `cold-auditor` agent given the export only, with a NEW leak brief (R2+); a second human reader at R1/R4 | contextual leaks strings miss: figures that identify the contributor's own holding without its name, investment intent, a distinctive narrative. It is a read by a model, with no deterministic bar, so it adds to the gates before it and replaces none. |
 | 5 | fork | `.claude/hooks/leak-guard.sh` (Claude sessions only) | it judges the session's project tree (the private fork), not the export, so it adds nothing on the `/contribute` path; on a push from the private copy it refuses while that tree matches the patterns, and fails closed without `.leak-patterns`. |
 | 6 | fork | `scripts/git-hooks/pre-push`, installed into the clean clone by `/contribute` (NEW, §4.2 step 6); `session-start.sh` installs it only into the session's own repo; NEW `SETUP.md` step for R4 users | at the real push, four checks: Lane 2 files onto `main`; the public-destination check when `private_fork: true` (§4.2); the leak sweep of every pushed commit's files and message; routine scope. `/onboard` Group 0 records `pre-push installed: yes/no`, and grants `git_hooks` only on yes. |
-| 7 | central | NEW CI (deterministic only) | `module_check.py` (§2.4), including the kind's eval run on invented operators; script self-tests and their mutants; `verify_citations.py` over the PR's `citations.json`, exit 0 required; a NEW generic public-pattern check (emails, account-number shapes), since central holds no private names; NEW (OQ 15a), that check gains the `[secrets]` assignment-shape and `apiKeyHelper` checks (§1.2 A; [design/runtimes.md §3](design/runtimes.md#3-a-running-headless-on-an-api-key-new-oq-15a), A.7 items 1-2); NEW (OQ 8 (b)), the export schema re-run on every domain-level map in the PR, with gate 1's refusals, so a per-company record is refused here too; NEW, `finding_check.py` re-run on every set-scoped finding in the PR, its verdict recomputed by code from the finding's own stated values (8c (i)(a)): a schema check, not 11a (ii)'s re-derivation from sources. Citations only, no re-derivation (OQ 11a); a `new-info` PR (§5, 11a-ii) has every citation re-fetched here |
+| 7 | central | the maintainer, by hand, before merge (no CI; deterministic only) | `module_check.py` (§2.4), including the kind's eval run on invented operators; script self-tests and their mutants; `verify_citations.py` over the PR's `citations.json`, exit 0 required; a NEW generic public-pattern check (emails, account-number shapes), since central holds no private names; NEW (OQ 15a), that check gains the `[secrets]` assignment-shape and `apiKeyHelper` checks (§1.2 A; [design/runtimes.md §3](design/runtimes.md#3-a-running-headless-on-an-api-key-new-oq-15a), A.7 items 1-2); NEW (OQ 8 (b)), the export schema re-run on every domain-level map in the PR, with gate 1's refusals, so a per-company record is refused here too; NEW, `finding_check.py` re-run on every set-scoped finding in the PR, its verdict recomputed by code from the finding's own stated values (8c (i)(a)): a schema check, not 11a (ii)'s re-derivation from sources. Citations only, no re-derivation (OQ 11a); a `new-info` PR (§5, 11a-ii) has every citation re-fetched here |
 | 8 | central | the maintainer's review and merge (not CI) | world-only content; for a domain-level map's per-company content, sourced facts only, with no verdict, criteria status or ranking (OQ 7); licence; a publisher-named set holds only values its publisher's texts support, and every other value sits in an `authority: template` set (§3.6); for a shared-research PR under the strict bar (OQ 12b), the maintainer runs `adversarial-verifier` on one claim, and merges only on SURVIVES; a `new-info` PR (§5, NEW) is a shared-research PR, so this covers it, a set-scoped finding's included (one of its values re-derived; its reasoning read for anything beyond its set's tests and sourced facts); this re-derivation is the maintainer's step (OQ 11a; moving it to the contributor is FUTURE, step 13, attached to the `new-info` PR kind, §5) |
 
 After merge, `routine-scope-guard.yml` (already public) checks routine commits on `main`.
@@ -2326,7 +2332,7 @@ corrections and new sources through one PR kind, the **`new-info` PR**: a set's 
 above, so one route owns it, and ships as a new version beside the previous one, §3.3) or a corrected value with its new citation, a ruling's new source, a dead link replaced, or
 a fact inside a domain-level map central already holds corrected or restated from a newer filing, each with its URL,
 verbatim quote and `as_of`. It is made in `/contribute`'s clean clone and swept like any export (§4.2 steps 5-7, so an
-edit naming a company the contributor holds or watches passes only under an `[exempt]` line for that upstream file). CI
+edit naming a company the contributor holds or watches passes only under an `[exempt]` line for that upstream file). Gate 7 (by hand: no CI)
 re-checks every citation (gate 7, `verify_citations.py` exit 0) and the maintainer re-derives its claims (gate 8, one
 claim under the strict bar, SURVIVES required). It keeps row 8 (b): it never carries a fork's own per-company records,
 and it adds no company to a map (a company enters only with its domain map's registrant list; a newer edition of that

@@ -1,0 +1,879 @@
+── prerequisites
+  ✓ bash
+  ✓ git
+  ✓ python3
+  ✓ gh authenticated
+  ✓ commit email is no-reply
+  ✓ settings.json parses
+  ✓ lane2-guard.sh executable
+  ✓ leak-guard.sh executable
+  ✓ no-git-dir-write.sh executable
+  ✓ no-overwrite-run.sh executable
+  ✓ no-schedule.sh executable
+  ✓ orphan-branch-check.sh executable
+  ✓ session-start.sh executable
+  ✓ validate-patch.sh executable
+  ✓ git pre-push hook + routine_scope_guard.py present
+── no-schedule (§B12)
+  ✓ no-schedule.sh         CronCreate blocked
+  ✓ no-schedule.sh         ScheduleWakeup blocked
+  ✓ no-schedule.sh         RemoteTrigger create blocked
+  ✓ no-schedule.sh         RemoteTrigger run blocked
+  ✓ no-schedule.sh         RemoteTrigger list allowed
+  ✓ no-schedule.sh         curl to triggers API blocked
+  ✓ no-schedule.sh         plain bash allowed
+  ✓ no-schedule.sh         schtasks /create blocked
+  ✓ no-schedule.sh         piped into at(1) blocked
+  ✓ no-schedule.sh         at(1) at the start blocked
+  ✓ no-schedule.sh         at 5 inside a message allowed
+  ✓ no-schedule.sh         the headless launcher from a session blocked
+  ✓ no-schedule.sh         the launcher's --selftest allowed
+  ✓ no-schedule.sh         a run chained after the selftest blocked
+  ✓ no-schedule.sh         a workflow written with schedule: blocked
+  ✓ no-schedule.sh         a workflow with no schedule allowed
+  ✓ no-schedule.sh         an edit adding schedule: to a workflow blocked
+  ✓ no-schedule.sh         schedule: in a non-workflow file allowed
+── no-git-dir-write
+  ✓ no-git-dir-write.sh    Write to .git/hooks/pre-push → BLOCKED
+  ✓ no-git-dir-write.sh    Edit of .git/config (absolute path) → BLOCKED
+  ✓ no-git-dir-write.sh    Write into ANY repo's .git (by its path alone) → BLOCKED
+  ✓ no-git-dir-write.sh    Write into a separate git directory (no /.git/ in its path) → BLOCKED
+  ✓ no-git-dir-write.sh    Write to a report → allowed
+  ✓ no-git-dir-write.sh    Write under .github/ → allowed
+── no-overwrite-run
+  ✓ no-overwrite-run.sh    existing report blocked
+  ✓ no-overwrite-run.sh    new report allowed
+  ✓ no-overwrite-run.sh    non-report allowed
+── lane2-guard
+  ✓ lane2-guard.sh         branch push allowed
+  ✓ lane2-guard.sh         non-push allowed
+  ✓ lane2-guard.sh         override allowed
+  ✓ lane2-guard.sh         real payload: override allowed
+── lane2-guard: lane membership, destinations, real payloads (scratch remote)
+  ✓ lane2-guard.sh         screen_ledger.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         trades.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         theses.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         watchlist.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         adjustment.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         portfolio.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         standard.md → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         trades.md renamed away → main BLOCKED (Lane 2)
+  ✓ lane2-guard.sh         signals.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         allocation_rules.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         run_log.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         last_run.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         x_queue.md → main allowed (Lane 1)
+  ✓ lane2-guard.sh         bare HEAD on main, carrying screen_ledger → BLOCKED
+  ✓ lane2-guard.sh         detached HEAD:main → BLOCKED
+  ✓ lane2-guard.sh         detached HEAD:refs/heads/main → BLOCKED
+  ✓ lane2-guard.sh         detached +HEAD:main → BLOCKED
+  ✓ lane2-guard.sh         detached <sha>:main → BLOCKED
+  ✓ lane2-guard.sh         detached, bare main (local main carries it) → BLOCKED
+  ✓ lane2-guard.sh         detached HEAD:<branch> → allowed
+  ✓ lane2-guard.sh         detached HEAD:main, only signals → allowed (Lane 1)
+  ✓ lane2-guard.sh         real payload: on main, push origin main → BLOCKED
+  ✓ lane2-guard.sh         real payload: on main, bare git push → BLOCKED
+  ✓ lane2-guard.sh         real payload: the push on a second line → BLOCKED
+  ✓ lane2-guard.sh         real payload: quoted "HEAD:main" → BLOCKED
+  ✓ lane2-guard.sh         real payload: a source naming no commit → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> push origin main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -c k=v --no-pager push → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C "<dir with a space>" push → BLOCKED
+  ✓ lane2-guard.sh         real payload: in a subshell, refspec 'main)' → BLOCKED
+  ✓ lane2-guard.sh         real payload: inside bash -c "…" → BLOCKED
+  ✓ lane2-guard.sh         real payload: a -c value mixing quoted and bare text → BLOCKED
+  ✓ lane2-guard.sh         real payload: inside backticks → BLOCKED
+  ✓ lane2-guard.sh         real payload: \git (alias bypass) → BLOCKED
+  ✓ lane2-guard.sh         real payload: a heredoc a shell reads → BLOCKED
+  ✓ lane2-guard.sh         real payload: a commit message quoting the push → refused by design
+  ✓ lane2-guard.sh         real payload: a PR body quoting the push → refused by design
+  ✓ lane2-guard.sh         real payload: a report heredoc quoting the push → refused by design
+  ✓ lane2-guard.sh         real payload: -o <value>, no refspec, on main → BLOCKED
+  ✓ lane2-guard.sh         real payload: @ (HEAD) while on main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> push of a branch → allowed
+  ✓ lane2-guard.sh         real payload: 'push' as a word, not the subcommand → allowed
+  ✓ lane2-guard.sh         real payload: detached HEAD:main, only signals → allowed
+  ✓ lane2-guard.sh         real payload: branch push → allowed
+  ✓ lane2-guard.sh         main moved by a merged PR under a Lane-1-only routine commit → not refused as Lane 2
+  ✓ lane2-guard.sh         the same push forced (+): it would revert main's decision file → BLOCKED
+  ✓ lane2-guard.sh         the same push with --force → BLOCKED
+  ✓ lane2-guard.sh         first push to a remote with no main, carrying screen_ledger → BLOCKED
+── routine-scope-guard
+  ✓ routine_scope_guard    W adds its report, appends run_log → clean
+  ✓ routine_scope_guard    B adds its brief → clean
+  ✓ routine_scope_guard    M adds a dated look-through, reconciles portfolio → clean
+  ✓ routine_scope_guard    D adds a dated discovery file → clean
+  ✓ routine_scope_guard    a human commit is not judged → clean
+  ✓ routine_scope_guard    B also touching the ledger → flagged
+  ✓ routine_scope_guard    W deleting a ledger file → flagged
+  ✓ routine_scope_guard    W editing the shared rules → flagged
+  ✓ routine_scope_guard    M editing LEDGER/CLAUDE.md → flagged
+  ✓ routine_scope_guard    M overwriting a dated REFERENCE file → flagged
+  ✓ routine_scope_guard    X adds its report and a queue row → clean
+  ✓ routine_scope_guard    X editing a prompt → flagged
+  ✓ routine_scope_guard    D deleting the shared rules → flagged
+  ✓ routine_scope_guard    Q deleting OPERATOR.md → flagged
+  ✓ routine_scope_guard    S adds its report, its reading and a run_log row → clean
+  ✓ routine_scope_guard    S also touching the standard (a routine row's file) → flagged
+  ✓ routine_scope_guard    S overwriting its own report → flagged
+  ✓ routine_scope_guard    S writing another letter's ledger file → flagged
+  ✓ routine_scope_guard    a violation's recovery recipe stages what it restores (git add)
+  ✓ routine_scope_guard    a root commit is read, not a git error
+  ✓ routine_scope_guard    a routine-subject merge deleting a prompt → flagged, and only that (a non-ASCII TESTS/ name read whole)
+  ✓ lane2-guard.sh         routine adds a TESTS report → allowed
+  ✓ lane2-guard.sh         routine commit deleting OPERATOR.md → BLOCKED
+  ✓ lane2-guard.sh         the same with a human's '# scope-ok' → allowed
+── stale clone (one-call checkout + reset --soft + commit + push, replayed)
+  ✓ session-start.sh       detached clone: stale main + origin/main moved to the tip
+  ✓ session-start.sh       git pre-push hook installed
+  ✓ session-start.sh       detached, with a local main ahead of origin → main left alone, and said so
+  ✓ lane2-guard.sh         the one-call stale-tree command → BLOCKED
+  ✓ lane2-guard.sh         git reset --soft → BLOCKED
+  ✓ lane2-guard.sh         checkout of a stale main → BLOCKED
+  ✓ lane2-guard.sh         push --no-verify → BLOCKED
+  ✓ lane2-guard.sh         real payload: checkout of a stale main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git reset --soft → BLOCKED
+  ✓ lane2-guard.sh         real payload: push --no-verify → BLOCKED
+  ✓ lane2-guard.sh         checkout -B main FETCH_HEAD → allowed
+  ✓ lane2-guard.sh         real payload: a human's '# scope-ok' → allowed
+  ✓ lane2-guard.sh         real payload: checkout -q of a stale main (the incident's form) → BLOCKED
+  ✓ lane2-guard.sh         real payload: combined short flags (-qf) on a stale main → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> checkout of a stale main → BLOCKED
+  ✓ lane2-guard.sh         real payload: (switch --qui main) in a subshell → BLOCKED
+  ✓ lane2-guard.sh         real payload: git -C <dir> reset --soft → BLOCKED
+  ✓ lane2-guard.sh         real payload: reset --so, which git reads as --soft → BLOCKED
+  ✓ lane2-guard.sh         real payload: switch -C main FETCH_HEAD (main reset to the tip) → allowed
+  ✓ lane2-guard.sh         push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         git -C <dir> push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         (git push --no-verify …) in a subshell → BLOCKED
+  ✓ lane2-guard.sh         bash -c "git push --no-verify …" → BLOCKED
+  ✓ lane2-guard.sh         --no-veri, abbreviated, after the refspec → BLOCKED
+  ✓ lane2-guard.sh         git -C a\ b (escaped space) push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         gh's credential-helper -c form, push --no-verify of a branch → BLOCKED
+  ✓ lane2-guard.sh         the same branch push without it → allowed
+  ✓ pre-push               the stale-tree commit is refused at the push (routine scope); remote untouched
+  ✓ pre-push               the documented recipe pushes a clean routine commit
+  ✓ pre-push               the brief's recipe (one staged file, checked) pushes
+pre-push: no .leak-patterns and scripts/leak-sweep.sh in this clone (the template, or a fork before /onboard Group J) — leaks NOT swept
+  ✓ pre-push               a brief that deletes OPERATOR.md is refused at the push
+  ✓ pre-push               a branch cut before a bad commit on main, that merges main, still pushes
+  ✓ session-start.sh       a pre-push hook it did not install is left alone, and said so
+  ✓ session-start.sh       …naming git-lfs as its owner, and all three checks it lacks
+  ✓ session-start.sh       LANE2_OK in the session's environment → warned before the first command
+  ✓ session-start.sh       core.hooksPath set → installs nothing there, and says so
+── leaks at the git push
+  ✓ pre-push               a push from python's subprocess, its commit holding a pattern → refused (leaks); remote untouched
+  ✓ pre-push               a leak added, then deleted by a later commit → still refused (it would stay in history)
+  ✓ pre-push               a clean commit → pushed
+  ✓ pre-push               a leak appended to a file already tracked (M, not A) → refused
+  ✓ pre-push               refs/remotes/origin/main moved onto HEAD (git update-ref) → still swept from the remote's own tip, refused
+  ✓ pre-push               a leak on a branch push, not main → refused
+  ✓ pre-push               a leak in a non-ASCII file name (git C-quotes it) → refused
+  ✓ pre-push               …as a hit: the file was read, its quoted name was not taken for a path
+  ✓ pre-push               a leak in a file name holding a newline → refused
+  ✓ pre-push               …as a hit, the name read whole (NUL-separated)
+  ✓ pre-push               a leak only in a merge commit (typed into a conflict resolution) → refused
+  ✓ pre-push               a malformed [names] line (+1555…) → refused, never CLEAN
+  ✓ pre-push               …and the refusal names the line grep cannot compile
+  ✓ pre-push               a forced push over a remote tip this clone never fetched → swept all the same, refused
+  ✓ pre-push               …and it says the remote tip was unknown
+  ✓ pre-push               a symlink turned into a file holding a leak (a type change, T) → refused
+  ✓ pre-push               a tag on a blob → refused (it holds no commit to sweep)
+  ✓ pre-push               …and says it is not a commit
+  ✓ pre-push               no .leak-patterns in a clone of a fork that tracks it → refused, not pushed unswept
+  ✓ pre-push               …naming .leak-patterns
+  ✓ pre-push               no scripts/leak-sweep.sh beside a .leak-patterns → refused
+  ✓ pre-push               …naming scripts/leak-sweep.sh, not .leak-patterns
+  ✓ pre-push               a routine scope check that cannot run (exit 1) → refused, not 'not checked'
+  ✓ pre-push               routine_scope_guard.py missing beside the hook → refused, not 'NOT checked'
+  ✓ pre-push               …the same push with every piece back → pushed
+  ✓ pre-push               private_fork: true, gh reports the destination PUBLIC → refused at the push itself
+  ✓ pre-push               …reported private → allowed
+  ✓ pre-push               gh cannot answer, the API says public → refused
+  ✓ pre-push               gh cannot answer, the API says not found (private) → allowed
+  ✓ pre-push               neither gh nor the API answers → refused: unknown is not clean
+  ✓ pre-push               no gh at all and no API answer → refused (it was skipped)
+  ✓ pre-push               a push to a second remote with none of origin's history → swept in full: a leak origin already holds is refused there
+  ✓ pre-push               the first push of a root commit holding a leak → refused
+  ✓ pre-push               …the root commit amended clean → pushed
+  ✓ pre-push               a linked worktree without the gitignored .leak-patterns → swept with the main work tree's, refused
+  ✓ pre-push               public scope: a commit message holding a pattern → refused
+  ✓ pre-push               a BRANCH push after the tracking ref was moved onto the leak → still swept from the remote's real main, refused
+  ✓ pre-push               run from another hook (from scripts/git-hooks/), it finds the repo's scope guard → a clean push lands
+── lane 2 at the git push
+  ✓ pre-push               its LANE2 regex is lane2-guard.sh's, character for character
+  ✓ messages-api           commit_run's LANE2 regex is pre-push's, character for character
+  ✓ messages-api           mutant (the runner's regex drifted) is told apart — so the check above is a real check
+  ✓ pre-push               one call, add -A && commit && push origin main, carrying screen_ledger → refused at the push (terminal override, no comment); remote untouched
+  ✓ pre-push               a run's push of INPUTS/standard.md to main → refused at the push (Lane 2); remote untouched
+  ✓ pre-push               the same call carrying only signals → pushed (Lane 1)
+  ✓ pre-push               a decision file renamed away (git mv), pushed from a terminal → refused at the push (Lane 2)
+  ✓ pre-push               a branch push carrying screen_ledger → pushed; main untouched (Lane 2's own route)
+  ✓ lane2-guard.sh         git -C <dir> push origin main, carrying screen_ledger → BLOCKED before the call
+  ✓ pre-push               …and with no Claude hook in the way (a terminal), refused at the push
+  ✓ pre-push               '# lane2-ok' alone → refused at the push (git never sees it)
+  ✓ lane2-guard.sh         LANE2_OK=1 without '# lane2-ok' → BLOCKED
+  ✓ lane2-guard.sh         export LANE2_OK=1 → BLOCKED (a run never sets it)
+  ✓ lane2-guard.sh         reading LANE2_OK, not setting it → allowed
+  ✓ lane2-guard.sh         LANE2_OK in the session's environment → any push BLOCKED
+  ✓ lane2-guard.sh         …unless the command unsets it first
+  ✓ lane2-guard.sh         gh pr merge → BLOCKED (no pre-push hook runs on GitHub)
+  ✓ lane2-guard.sh         gh pr merge … # lane2-ok (a human, the operator present) → allowed
+  ✓ lane2-guard.sh         core.hooksPath, which skips the git hook → BLOCKED
+  ✓ pre-push               LANE2_OK=1 git push origin main # lane2-ok → pushed (the human override)
+── GitHub Actions (the triggers, then each run block under bash -e with a stub gh)
+  ✓ routine-scope-guard.yml runs on every push to main, with issues: write
+  ✓ brief-notify.yml       runs on every push to main, with issues: write
+  ✓ brief-notify.yml       watches DIGEST/20*.md and TESTS/RUN_S-*.md, never DIGEST/README.md or an S report's -read file
+  ✓ routine-scope-guard.yml runs scripts/routine_scope_guard.py and ends in exit 1
+  ✓ routine-scope-guard.yml a clean routine commit → exit 0, no issue
+  ✓ routine-scope-guard.yml a violation → its issue (@op; the restore says git add; terminal override), then exit 1
+  ✓ brief-notify.yml       a brief with no '# ' heading → its issue still opens, titled by its date
+  ✓ brief-notify.yml       a brief with a heading but no count line → the template title, @op, the link-only body (fail closed)
+  ✓ brief-notify.yml       no notify.json → the summary body, titled by the template, never the brief's own heading
+── notifier (design/notifiers.md §7: the renderer, the issue's body modes, the three channels; stub gh and curl)
+  ✓ notify_matrix.py       the §1.4 matrix: notify matrix: 587 passed, 0 failed
+  ✓ notify_matrix.py       the notifier kind's mutants (renderer five, scope-paths, each channel's wrong-host, secret-echo, ceiling-ignored): notify mutants: 16 of 16 caught
+  ✓ notify_local           test_notify_local: notify_local: 127 passed, 0 failed
+  ✓ notify_local           test_notify_local mutants: notify_local mutants: 10 of 10 caught
+  ✓ notify_local           test_notify_events: notify_events: 12 passed, 0 failed
+  ✓ notify_local           test_notify_events mutants: notify_events mutants: 4 of 4 caught
+── validate-patch (LEDGER/last_run.md)
+  ✓ validate-patch.sh      minimal valid patch
+  ✓ validate-patch.sh      missing keys + signals block rejected
+  ✓ validate-patch.sh      retained prior patch rejected
+  ✓ validate-patch.sh      a data_quality rate its own counts do not give (98.6% for 304/362) rejected
+  ✓ validate-patch.sh      a whole-number rate within its rounding (98% for 244/250) allowed
+── leak-guard (public repo)
+  ✓ leak-guard.sh          no .leak-patterns → fails CLOSED
+  ✓ leak-guard.sh          clean tree allowed
+  ✓ leak-guard.sh          matching pattern blocked
+  ✓ leak-guard.sh          real payload: commit -m "…" && push → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: the push on a second line → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: git -C <dir> push → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: (git push …) in a subshell → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: not a push → not swept
+  ✓ leak-guard.sh          real payload: a -c value mixing quoted and bare text → swept, BLOCKED
+  ✓ leak-guard.sh          real payload: a commit message quoting the push → swept (fails closed)
+  ✓ leak-guard.sh          real payload: a message with no git command in it → not swept
+  ✓ leak-sweep.sh          a pattern in a .py and in an extensionless file → both hit
+  ✓ leak-sweep.sh          private fork: a brief, DIGEST/2099-01-01.md, holding the pattern → CLEAN
+  ✓ leak-sweep.sh          private fork: DIGEST/README.md holding it → hit
+  ✓ leak-sweep.sh          private fork: a planted data/input.fund-holdings-file/ snapshot → private data, CLEAN
+  ✓ leak-sweep.sh          not a private fork: the same snapshot → hit
+  ✓ leak-sweep.sh          private fork: a data/ folder below the root (modules/m/data/) → swept, hit
+  ✓ leak-sweep.sh          private fork: RUNNERS/notify.json holding the pattern → private data, CLEAN
+  ✓ leak-sweep.sh          not a private fork: the same RUNNERS/notify.json → hit
+  ✓ leak-sweep.sh          private fork: RUNNERS/notify.example.json (shipped) → still swept, hit
+  ✓ leak-sweep.sh          private fork: a planted modules.lock.json → private data, CLEAN
+  ✓ leak-sweep.sh          not a private fork: the same modules.lock.json → hit
+  ✓ leak-sweep.sh          a name inside an underscored word (jane_doe_notes) → hit
+  ✓ leak-sweep.sh          a ticker as a lowercase identifier segment (entry_zzqxv) → hit
+  ✓ leak-sweep.sh          a 3-letter ticker inside snake_case (interest_net) → CLEAN
+  ✗ leak-sweep.sh          the template itself, a word-ticker held, private fork → CLEAN (scripts/leak-template-exempt)
+      ./LESSONS.md:943:**The fix.** `scripts/stage_cost.py <log.stream.jsonl>... --exit-code N` reads each model session's stream-json log and prints GO or
+      ./TODO.md:19:| 9 | **Run-control tools: follow-up round.** Finish the follow-ups to the five run-control tools (the waiting watchers, stage cost, the stream census, the drive breaker): fail-closed clock reads at every comparison, a bound on a hung check, allow-lists for log record types, control characters stripped from reasons. **Built (2026-12-21, PR 1232).** PR 1174 follow-ups closed (a clock read must exit 0 and be a plain number; stage_cost bounds token counts and never prints a raw path; an empty START_WHEN_UNTIL, a comment-only check, a closed stdout, tab and newline times are refused or survived, each with a case and a named mutant); the harness runs both shell tests under sh and dash. The selftests and all 88 named mutants pass on GNU `date` 9.4 under Linux as well as on BSD `date`; the shell tests now run their mutants side by side. | Each shell test passes under `sh` and `dash`; each named mutant prints a failure and exits 1; the selftests pass on BSD and GNU `date`. |
+      ./criteria/sets/bbi-sase/0.1.0/blocks.json:196:    "rev_lending_high_cost",
+  ✓ leak-sweep.sh          …the ticker planted in REFERENCE/, and <ticker>_basis in a file the list does not name → both hit
+  ✓ leak-sweep.sh          a [names] line grep cannot compile → exit 3 (refused), not CLEAN
+  ✓ leak-sweep.sh          an [exempt] line grep cannot compile → exit 3, not CLEAN
+  ✓ leak-sweep.sh          an [exempt] pattern part matching the empty string (every line) → exit 4
+  ✓ leak-sweep.sh          an [exempt] file part matching the empty string (every file) → exit 4
+  ✓ leak-sweep.sh          a narrow [exempt] line still exempts its own hit → CLEAN
+  ✓ leak-sweep.sh          [names] josé matches JOSÉ (non-ASCII case folding under the C locale)
+  ✓ leak-sweep.sh          no [tickers] or [names] lines → cannot sweep (exit 3), never CLEAN
+  ✓ leak-sweep.sh          a binary file → refused (exit 5)
+  ✓ leak-sweep.sh          the same file named by binary::<path-regex> → CLEAN
+  ✓ leak-sweep.sh          a Latin-1 file, the caller's locale UTF-8 → read, hit
+  ✓ leak-sweep.sh          a file grep calls binary (a NUL) → named and refused beside the hit, never silent
+  ✓ leak-sweep.sh          private fork: LEDGER/CLAUDE.md, LEDGER/*.template.md (shipped) → hit; LEDGER/theses.md (data) → skipped
+  ✓ leak-sweep.sh          a nested .leak-patterns, and a file named OPERATOR.md:1:x.md → swept
+  ✓ leak-sweep.sh          a file grep cannot read → exit 3 (refused), not CLEAN
+  ✓ leak-guard.sh          its git matcher is lane2-guard.sh's, line for line
+── orphan-branch-check (live remote)
+  ✓ orphan-branch-check.sh no orphan branches right now
+  ✓ orphan-branch-check.sh gh unavailable → skipped, not accused
+  ✓ orphan-branch-check.sh open PRs listed past gh's 30-row default (--limit)
+── session-start
+  │ ── evidence-desk: what needs a human ──
+  │ pending_prs → pending_prs:     []
+  │ x_queue     → 0 QUEUED
+  │ browser_q   → 0 QUEUED  (drain: /drain-browser-queue)
+  │ portfolio   → AS_OF 2026-10-10  (refresh: /harvest-portfolio)
+  ✓ session-start.sh       this clone's git pre-push hook is installed and current
+── routines ↔ runners ↔ notifier ↔ scope
+  ✓ routines.json          parses and lists routines (W X D M Q B)
+  ✓ routine_W.md           runner exists for W, listed in routines.json
+  ✓ routine_X.md           runner exists for X, listed in routines.json
+  ✓ routine_D.md           runner exists for D, listed in routines.json
+  ✓ routine_M.md           runner exists for M, listed in routines.json
+  ✓ routine_Q.md           runner exists for Q, listed in routines.json
+  ✓ routine_B.md           runner exists for B, listed in routines.json
+  ⚠ routines.json          no id yet for W X D M Q B — /routines creates them and records each trig_ id
+  ✓ brief-notify.yml       B is listed: its notifier is here
+  ✓ routine_W.md           its 11 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_X.md           its 6 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_D.md           its 5 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_M.md           its 8 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_Q.md           its 7 written paths are inside routine_scope_guard.py's scope
+  ✓ routine_B.md           its 5 written paths are inside routine_scope_guard.py's scope
+  ✓ OPERATOR (Open)        fires on the legacy item 'send Q<a>..Q<n> to <who>'
+  ✓ OPERATOR (Open)        fires on 'ask the issuing body whether …'
+  ✓ OPERATOR (Open)        quiet on a fact task, a struck item and § Desk tasks
+  ✓ OPERATOR.md (Open)     no definitional question parked on the operator — the desk decides it (LESSONS §31)
+── git matcher regression table (scripts/matcher-cases.tsv)
+  ✓ matcher-cases.tsv      204 cases, 0 wrong
+  ✓ matcher-cases.tsv      every git/gh line in a runner's fenced recipe is an allowed row (A00/B0), word for word
+── scripts (offline)
+  ✓ traced_share.py        --selftest: selftest: 26/26
+  ✓ sec_balance_sheet_screen.py --selftest: selftest: 113/113
+  ✓ verify_citations.py    --selftest: selftest: 25/25
+  ✓ module_check.py        --selftest: selftest: 100/100
+  ✓ evidence_to_citations.py --selftest: selftest: 19/19
+  ✓ build_catalog.py       --selftest: selftest: 4/4
+  ✓ run_mutants.py         --selftest: run_mutants: 8/8 as expected
+  ✗ new_module.py          --selftest: selftest: 12/19
+  ✓ drive_breaker.py       --selftest: selftest PASS
+  ✓ stage_cost.py          --selftest: selftest PASS (193 cases)
+  ✓ stream_census.py       --selftest: selftest PASS (23 cases)
+  ✓ setup_check.py         --selftest: setup_check selftest: 23/23
+  ✓ glossary_check.py      --selftest: glossary_check selftest: 18/18
+  ✓ tokens.py              --selftest: selftest ok: tokens
+  ✗ profile_check.py       --selftest: selftest FAIL: 3 wrong
+  ✓ screen_to_evidence.py  --selftest: selftest ok: screen_to_evidence
+  ✓ run_s.py               --selftest: selftest ok: run_s
+  ✓ refresh_suggestion.py  --selftest: selftest ok: refresh_suggestion
+  ✓ run_quick_read.py      --selftest: selftest ok: run_quick_read
+  ✓ s_workflow.py          --selftest: selftest ok: s_workflow
+  ✓ routine_scope_guard.py --selftest: selftest ok: routine_scope_guard S row
+  ✗ e2e_check.py           --selftest: selftest FAIL: 11 wrong
+  ✓ glossary_check.py      the shipped tree: glossary_check: ok (0 problems)
+  ✗ terms_check.py         the shipped tree (every user-facing file): /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/.claude/skills/onboard/evals/terms_check.py': [Errno 2] No such file or directory
+  ✗ terms_check.py         --selftest: /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/.claude/skills/onboard/evals/terms_check.py': [Errno 2] No such file or directory
+  ✗ newcomer.py            --selftest: /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/tools/newcomer.py': [Errno 2] No such file or directory
+  ✗ newcomer_score.py      --selftest (personas, mutants, planted defects): /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/.claude/skills/onboard/evals/newcomer_score.py': [Errno 2] No such file or directory
+  ✗ evalkit.py             run --headless fail-closed cases: /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/tests/test_headless.py': [Errno 2] No such file or directory
+  ✓ evalkit.py             run --headless mutant (a budget-capped run scored as a success) caught
+  ✗ profile_check.py       the shipped profiles: 3 profile(s) checked, 3 refusal(s)
+  ✗ e2e_check.py           e2e FAIL: first failing layer is profile
+  ✓ test_start_when.sh under sh 24 PASS lines, last: PASS mutant unwrapped caught
+  ✓ test_start_when.sh under dash 24 PASS lines, last: PASS mutant unwrapped caught
+  ✓ test_start_at.sh under sh 13 PASS lines, last: PASS body wrapped
+  ✓ test_start_at.sh under dash 13 PASS lines, last: PASS body wrapped
+  ✓ drive_breaker.py       mutant loose caught
+  ✓ drive_breaker.py       mutant unknown_ok caught
+  ✓ drive_breaker.py       mutant nolower caught
+  ✓ drive_breaker.py       mutant quoting caught
+  ✓ drive_breaker.py       mutant allow_any caught
+  ✓ drive_breaker.py       mutant nofields caught
+  ✓ stage_cost.py          mutant never caught
+  ✓ stage_cost.py          mutant open caught
+  ✓ stage_cost.py          mutant blind caught
+  ✓ stage_cost.py          mutant subagents caught
+  ✓ stage_cost.py          mutant shared_sub caught
+  ✓ stage_cost.py          mutant sub_inkey caught
+  ✓ stage_cost.py          mutant r1_cost caught
+  ✓ stage_cost.py          mutant r2_after caught
+  ✓ stage_cost.py          mutant r3_skip caught
+  ✓ stage_cost.py          mutant r3_tokens caught
+  ✓ stage_cost.py          mutant r3_id caught
+  ✓ stage_cost.py          mutant r4_none caught
+  ✓ stage_cost.py          mutant r5_half caught
+  ✓ stage_cost.py          mutant g2_noinput caught
+  ✓ stage_cost.py          mutant g3_noinit caught
+  ✓ stage_cost.py          mutant g3_initorder caught
+  ✓ stage_cost.py          mutant g3_sid caught
+  ✓ stage_cost.py          mutant g3_sidempty caught
+  ✓ stage_cost.py          mutant g4_emptyid caught
+  ✓ stage_cost.py          mutant g5_resparent caught
+  ✓ stage_cost.py          mutant g6_iserror caught
+  ✓ stage_cost.py          mutant g7_utf8 caught
+  ✓ stage_cost.py          mutant g8_parent caught
+  ✓ stage_cost.py          mutant g9_total caught
+  ✓ stage_cost.py          mutant g9_limits caught
+  ✓ stage_cost.py          mutant g9_selftest caught
+  ✓ stage_cost.py          mutant x1_noexit caught
+  ✓ stage_cost.py          mutant x2_exitzero caught
+  ✓ stage_cost.py          mutant x3_sidall caught
+  ✓ stage_cost.py          mutant x4_index caught
+  ✓ stage_cost.py          mutant x5_costdec caught
+  ✓ stage_cost.py          mutant x6_lastusd caught
+  ✓ stage_cost.py          mutant x7_synth caught
+  ✓ stage_cost.py          mutant x8_aftersub caught
+  ✓ stage_cost.py          mutant x9_boolerr caught
+  ✓ stage_cost.py          mutant y1_reason caught
+  ✓ stage_cost.py          mutant y2_brace caught
+  ✓ stage_cost.py          mutant y3_worst caught
+  ✓ stage_cost.py          mutant y4_initcount caught
+  ✓ stage_cost.py          mutant y5_orderresult caught
+  ✓ stage_cost.py          mutant z1_sharedlims caught
+  ✓ stage_cost.py          mutant z2_isreason caught
+  ✓ stage_cost.py          mutant z2_phrase caught
+  ✓ stage_cost.py          mutant z3_tailany caught
+  ✓ stage_cost.py          mutant z3_anysys caught
+  ✓ stage_cost.py          mutant z3_anystate caught
+  ✓ stage_cost.py          mutant z3_subany caught
+  ✓ stage_cost.py          mutant z3_nolife caught
+  ✓ stage_cost.py          mutant z4_termreason caught
+  ✓ stage_cost.py          mutant z4_nonstr caught
+  ✓ stage_cost.py          mutant z7_firstreason caught
+  ✓ stage_cost.py          mutant z8_rawreason caught
+  ✓ stage_cost.py          mutant z8_keepcr caught
+  ✓ stage_cost.py          mutant z8_keep7f caught
+  ✓ stage_cost.py          mutant z8_noc1 caught
+  ✓ stage_cost.py          mutant z8_cut130 caught
+  ✓ stage_cost.py          mutant z8_nonascii caught
+  ✓ stage_cost.py          mutant z5_subinit caught
+  ✓ stage_cost.py          mutant z5_firstsub caught
+  ✓ stage_cost.py          mutant z5_half caught
+  ✓ stage_cost.py          mutant z6_errcost caught
+  ✓ drive_breaker.py       mutant window_le_max caught
+  ✓ drive_breaker.py       mutant min0 caught
+  ✓ drive_breaker.py       mutant raggedok caught
+  ✓ drive_breaker.py       mutant dupheader caught
+  ✓ drive_breaker.py       mutant emptyitem caught
+  ✓ drive_breaker.py       mutant nostrip caught
+  ✓ drive_breaker.py       mutant swapmaxmin caught
+  ✓ drive_breaker.py       mutant overlapok caught
+  ✓ stream_census.py       mutant strip caught
+  ✓ stage_cost.py          mutant z9_rawpath caught
+  ✓ stage_cost.py          mutant z9_nobound caught
+  ✓ stage_cost.py          mutant z9_nonet caught
+  ✓ stage_cost.py          mutant z9_emptyreason caught
+  ✓ stream_census.py       mutant rawlabel caught
+  ✓ stream_census.py       mutant subraw caught
+  ✓ stream_census.py       mutant nocatch caught
+  ✓ stream_census.py       mutant noallow caught
+  ✓ stream_census.py       mutant casefold caught
+  ✓ stream_census.py       mutant dbgpath caught
+  ✓ stream_census.py       mutant lateinf caught
+  ✓ stream_census.py       mutant unreadasother caught
+  ✓ tokens.py              mutant usage_ok caught
+  ✓ tokens.py              mutant kind_free caught
+  ✓ tokens.py              mutant s_tokens_ok caught
+  ✓ tokens.py              mutant cost_unlabelled caught
+  ✓ tokens.py              mutant summary_ok caught
+  ✓ tokens.py              mutant polluted_in caught
+  ✓ tokens.py              mutant kinds_merged caught
+  ✓ tokens.py              mutant one_run caught
+  ✓ tokens.py              mutant no_margin caught
+  ✓ profile_check.py       mutant fields_free caught
+  ✓ profile_check.py       mutant id_free caught
+  ✓ profile_check.py       mutant module_free caught
+  ✓ profile_check.py       mutant version_free caught
+  ✓ profile_check.py       mutant caps_free caught
+  ✓ profile_check.py       mutant tier_free caught
+  ✓ profile_check.py       mutant routine_r0_free caught
+  ✓ profile_check.py       mutant job_free caught
+  ✓ profile_check.py       mutant cannot_free caught
+  ✓ profile_check.py       mutant measured_free caught
+  ✓ profile_check.py       mutant cover_free caught
+  ✓ profile_check.py       mutant tools_free caught
+  ✓ profile_check.py       mutant budget_free caught
+  ✓ profile_check.py       mutant sets_free caught
+  ✓ screen_to_evidence.py  mutant review_counted caught
+  ✓ screen_to_evidence.py  mutant invented caught
+  ✓ screen_to_evidence.py  mutant recheck_blind caught
+  ✓ run_s.py               mutant overwrite caught
+  ✓ run_s.py               mutant sums caught
+  ✓ run_s.py               mutant ignore_sets caught
+  ✓ run_s.py               mutant sets_over_max caught
+  ✓ run_s.py               mutant fallback_dropped caught
+  ✓ profile_check.py       mutant cap_free caught
+  ✓ profile_check.py       mutant read_optional caught
+  ✓ run_s.py               mutant set_beside_mark caught
+  ✓ refresh_suggestion.py  mutant refresh-dropped caught
+  ✓ refresh_suggestion.py  mutant refresh-unsourced caught
+  ✓ refresh_suggestion.py  mutant refresh-runs-itself caught
+  ✓ run_quick_read.py      mutant no-research caught
+  ✓ run_quick_read.py      mutant token-cap-ignored caught
+  ✓ run_quick_read.py      mutant drift-blind caught
+  ✓ e2e_check.py           mutant compare_off caught
+  ✓ e2e_check.py           mutant model_call caught
+  ✓ e2e_check.py           mutant marker_blind caught
+  ✓ traced_share.py        mutant caught: --from-tags if c > t), None)
+  ✓ traced_share.py        mutant caught: --from-tags (not c.strip('`*').upper().startswith('N/A')) and bool(CELL_TAG.search(c))
+  ✓ sec_balance_sheet_screen.py mutants: 39/39 caught
+  ✗ test_browser.py        /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3
+  ✓ verify_citations.py    a spliced quote does not verify, nor half-real … half-invented; an exact one with a marked omission does
+  ✓ module_check.py        mutant caught: if held & ecaps and not egress:
+  ✓ module_check.py        mutant caught: if where == 'central' and m.get('private') is True:
+  ✓ module_check.py        mutant caught: the shipped set ids not read into the tradebook vocabulary
+  ✓ module_check.py        tradebook admitted: example-quality-value/tradebook.json
+  ✓ module_check.py        tradebook mutant caught: case-six
+  ✓ module_check.py        tradebook mutant caught: informs
+  ✓ module_check.py        tradebook mutant caught: case-negation
+  ✓ module_check.py        tradebook mutant caught: max-length
+  ✓ module_check.py        tradebook mutant caught: relax
+  ✓ module_check.py        tradebook mutant caught: quoted
+  ✓ module_check.py        tradebook mutant caught: ticker-phrase
+  ✓ module_check.py        tradebook mutant caught: proper-noun
+  ✓ module_check.py        tradebook mutant caught: tickers-file
+  ✓ run_mutants.py         check switched off → a mutant passes: tagged_numbers
+  ✓ run_mutants.py         check switched off → a mutant passes: quotes_verify
+  ✓ run_mutants.py         check switched off → a mutant passes: no_position_in_request
+  ✓ new_module.py          mutant caught: new_module_templates.py: (d / 'INERT').write_text(
+  ✓ new_module.py          mutant caught: module_check.py:     if todo:
+  ✓ render.py              --selftest: selftest: 13/13
+  ✓ check_package.py       --selftest: selftest: 45/45
+  ✓ check_package.py       package eval, mutants refused: eval aaoifi-ss21@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval alinma-investment@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval almaqased@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval alrajhi-capital@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval bbi-sase@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval bisb-bahrain@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval bse500-shariah@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval cmda-maldives@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval derayah-opportunistic@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval derayah-saudi-equity@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval dic-screen@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval edge-alamin@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval fcna@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval fr-idealratings@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval ftse-idealratings@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval ftse-yasaar@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval hfc-palestine@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval iifa-oic@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval islamicly@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval kib-shares@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval nifty-tasis@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval psx-meezan@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval ratings-intelligence@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval sc-malaysia-sac@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval sec-srilanka@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval snb-capital@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval solactive-world-shariah-select@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval taurus-ethical@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval tkbb-shares@0.1.0: PASS
+  ✓ check_package.py       package eval, mutants refused: eval topic-rulings@0.1.0: PASS
+  ✓ check_package.py       mutant caught:                 if not inq and not ruled:
+  ✓ check_package.py       mutant caught:         vr = verdict(c['quote'], t)[0]
+  ✓ check_package.py       mutant caught:     if lab != 'disposal':
+  ✓ check_package.py       mutant caught:         if blk in ETHICAL_ALLOWED or st in ('absent', 'not_sourced'):
+  ✓ render.py              mutant caught:     if a == b2:
+  ✓ check_package.py       mutant caught:             if slug in theirs or (term and term in theirs.values()):
+  ✓ check_package.py       mutant caught:         bad = [k for k in LAYER_REFUSED if k in v]
+  ✓ evaluate.py            --selftest: selftest: PASS — 177/177 checks, 46/46 mutants caught
+  ✓ evaluate.py            the step-3 packages: real packages: 54 cases run, 0 crashed
+  ✓ evaluate.py            mutant caught: DIFFERS on value, not class
+  ✓ evaluate.py            mutant caught: group has spoken off
+  ✓ evaluate.py            mutant caught: candidate windows read as pass
+  ✓ evaluate.py            mutant caught: overlay hold read as pass
+  ✓ evaluate.py            mutant caught: B7 share comparator read as the pass line
+  ✓ evaluate.py            mutant caught: topic-rulings layer never merged
+  ✓ fixture_bar.py         every package meets the bar: 30 packages
+  ✓ fixture_bar.py         --selftest: selftest: 245/245
+  ✓ fixture_bar.py         mutant caught: four companies admitted
+  ✓ fixture_bar.py         mutant caught: a declared SPLIT counted
+  ✓ fixture_bar.py         mutant caught: a stale fixture admitted
+  ✓ prices_monthly.py      mutant caught: wrong-row check off
+  ✓ prices_monthly.py      mutant caught: split factor off
+  ✓ prices_monthly.py      mutant caught: short window allowed
+  ✓ valuation_rank.py      --selftest, the EX-VR fixtures: selftest: 92/92
+  ✓ valuation_rank.py      its mutants: mutants: 14/14 caught
+  ✓ sec_companyfacts.py    --selftest: selftest: 16/16
+  ✓ sec_companyfacts.py    mutant caught: host test by substring
+  ✓ sec_companyfacts.py    mutant caught: fetch without a User-Agent
+  ✓ sec_companyfacts.py    mutant caught: cache confinement off
+  ✓ fund_holdings_file.py  --selftest, the kind's five cases: selftest: 33/33
+  ✓ fund_holdings_file.py  the kind's eight mutants and two more: mutants: 10/10 caught
+  ✓ filings_history.py     --selftest, offline on the recorded cache: selftest: 30/30
+  ✓ filings_history.py     its reading rules broken one at a time: mutants: 12/12 caught
+  ✓ depth_check.py         --selftest, the EX- variants: selftest: 37/37
+  ✓ depth_check.py         its checks broken one at a time: mutants: 13/13 caught
+  ✓ repeat_failure.py      --selftest: selftest: 37/37 cases; universe ok; broken checkers caught 3/3
+  ✓ repeat_failure.py      mutant caught: BLOCK hits ignored
+  ✓ repeat_failure.py      mutant caught: prefix-matched dispositions
+  ✓ repeat_failure.py      mutant caught: lines keyed by ID only
+  ✓ adjustment_amount.py   --selftest, the EX-ETF1 lines: selftest: 33/33
+  ✓ adjustment_amount.py   its mutants: mutants: 12/12 caught
+  ✓ result_bundle.py       --selftest, the step-4 fixtures in four outputs: selftest: 51/51
+  ✓ result_bundle.py       its mutants: mutants: 20/20 caught
+  ✓ coverage-map           §8.2's tests: coverage-map selftest: 44/44
+  ✓ build_universe.py      --selftest: build_universe selftest: 15/15
+  ✓ export_schema.py       --selftest, gates 1 and 7: export_schema selftest: 51/51
+  ✓ coverage-worker        --selftest: coverage-worker selftest: 13/13
+  ✓ map_validate.py        mutant caught: wrong-row check off
+  ✓ map_validate.py        mutant caught: holding-field check off
+  ✓ map_validate.py        mutant caught: registry gap codes off
+  ✓ map_validate.py        mutant caught: unsourced figure allowed
+  ✓ map_index.py           mutant caught: index copies every front-matter field
+  ✓ map_graph.py           mutant caught: L1 dangling edge allowed
+  ✓ map_graph.py           mutant caught: L2 a layer's dangling domain allowed
+  ✓ map_graph.py           mutant caught: L3 dangling related domain allowed
+  ✓ map_graph.py           mutant caught: L3 a profile's or card's dangling domain allowed
+  ✓ map_graph.py           mutant caught: L4 a theme id outside the list allowed
+  ✓ map_graph.py           mutant caught: L4 orphan graph allowed
+  ✓ map_graph.py           mutant caught: R1 a theme with no graph allowed
+  ✓ map_graph.py           mutant caught: R2 map companies missing allowed
+  ✓ map_graph.py           mutant caught: R3 no materials layer allowed
+  ✓ map_graph.py           mutant caught: R4 empty layer allowed
+  ✓ map_graph.py           mutant caught: R5 wrong CIK allowed
+  ✓ map_graph.py           mutant caught: R6 SIC completeness off
+  ✓ map_graph.py           mutant caught: R7 a code left off to dodge R6 allowed
+  ✓ map_graph.py           mutant caught: R7 debt counted per layer
+  ✓ map_graph.py           mutant caught: R8 foreign ticker without suffix allowed
+  ✓ map_graph.py           mutant caught: R9 cross-layer note off
+  ✓ map_graph.py           mutant caught: NOT CHECKED read as a pass
+  ✓ map_ids.py             mutant caught: EXCH:CODE rewrite dropped
+  ✓ map_ids.py             mutant caught: exchange-name lookup dropped
+  ✓ map_link.py            mutant caught: linker reads a holding field
+  ✓ build_universe.py      mutant caught: ETF rows kept
+  ✓ build_universe.py      mutant caught: class suffixes not joined
+  ✓ build_universe.py      mutant caught: a selection by ticker allowed
+  ✓ build_universe.py      mutant caught: SEC fetch without a User-Agent
+  ✓ research_pass.workflow.js mutant caught: the worker's cap of four removed
+  ✓ research_pass.workflow.js mutant caught: the worker's interactive-only refusal removed
+  ✓ research_pass.workflow.js mutant caught: the worker's SEC_USER_AGENT refusal removed
+  ✓ export_schema.py       check switched off → the selftest fails: check_record
+  ✓ export_schema.py       check switched off → the selftest fails: check_fields
+  ✓ export_schema.py       check switched off → the selftest fails: check_values
+  ✓ export_schema.py       check switched off → the selftest fails: check_citation
+  ✓ export_schema.py       check switched off → the selftest fails: check_selection
+  ✓ export_schema.py       check switched off → the selftest fails: check_facts
+  ✓ worker_check.py        check switched off → the selftest fails: unsourced_numbers
+  ✓ worker_check.py        check switched off → the selftest fails: quotes_verify
+  ✓ worker_check.py        check switched off → the selftest fails: no_position_out
+  ✓ theme_list_check.py    research/THEMES.md: research/THEMES.md: CLEAN
+  ✓ theme_list_check.py    --selftest: theme_list_check selftest: 18/18
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_ids
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_tickers
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_names
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_dates
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_quotes
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_words
+  ✓ theme_list_check.py    check switched off → the selftest fails: check_links
+  ✓ audit_count.py         --selftest, the fixture run logs: selftest: 21/21
+  ✓ audit_count.py         audit check: every AUDIT line re-derived exactly
+  ✓ audit_count.py         its mutants: mutants: 11/11 caught
+  ✓ filings_events.py      --selftest: selftest: 0 failed
+  ✓ filings_events.py      --selftest from a bare copy (no TESTS/, no SEC_USER_AGENT)
+  ✓ filings_events.py      mutants: 10/10 caught
+  ✓ filings_facts.py       --selftest: selftest: 0 failed
+  ✓ filings_facts.py       --selftest from a bare copy (no TESTS/, no SEC_USER_AGENT)
+  ✓ filings_facts.py       mutants: 9/9 caught
+  ✓ kill_test.py           --selftest: SELFTEST PASS (keys.json, the fixtures, the universe, the output paths, the asof
+  ✓ kill_test.py           --selftest from a bare copy (no TESTS/, no SEC_USER_AGENT)
+  ✓ kill_test.py           mutants: 10/10 caught
+  ✓ filings_events.py      mutant caught: newest 15 only
+  ✓ filings_facts.py       mutant caught: one version per period
+  ✓ kill_test.py           mutant caught: Q4 as the whole year
+  ✓ step-7b                the three ports name none of the source system's files or desk paths
+  ✓ activity_lens.py       selftest on EX-CO1..3: selftest: 176 passed, 0 failed
+  ✓ activity_lens.py       its mutants: selftest: 176 passed, 0 failed; mutants: 61/61 caught
+  ✓ activity_lens.py       mutant caught: a failed lookup read as no hits
+  ✓ activity_lens.py       mutant caught: a term outside the vocabulary accepted
+  ✓ activity_lens.py       mutant caught: a write outside data/criteria.activity-lens/ accepted
+  ✓ conduct_record.py      --selftest: selftest: 13/13 cases as expected
+  ✓ conduct_record.py      mutant caught: paraphrased-quote
+  ✓ conduct_record.py      mutant caught: gap-outside-registry
+  ✓ conduct_record.py      mutant caught: off-without-basis
+  ✓ finding_check.py       --selftest: selftest: 23/23
+  ✓ finding_check.py       mutant caught:     if f['verdict'] != r['combined']:
+  ✓ finding_check.py       mutant caught:         if allowed is not None and k not in allowed:
+  ✓ finding_check.py       mutant caught:     extra = [k for k in f if k not in TOP]
+  ✓ finding_check.py       mutant caught:             if re.search(rf'(?<![\w-]){re.escape(o)}(?![\w-])', s):
+  ✓ finding_check.py       mutant caught:     elif f['company'] not in known:
+  ✓ new_info_check.py      --selftest: selftest: 8/8
+  ✓ contribute.py          --selftest: selftest: 18/18
+  ✓ contribute.py          mutant caught: NOREPLY = re.compile(r'^[^@\s]+@users\.noreply\.github\.com$')
+  ✓ contribute.py          mutant caught:         m = re.match(r'(.*?evals/runs/[^/]+)/', rel)
+  ✓ contribute.py          mutant caught:         if RUN_ID.search(line) or RUNDIR.search(line):
+  ✓ contribute.py          mutant caught:             if not hits or any(h.startswith('findings/') for h in hits) or 'findings/' in f:
+  ✓ contribute.py          mutant caught:     sweep(clone, dests, pr)
+  ✓ contribute.py          mutant caught:     if finding and not yes_handle:
+  ✓ module_check.py        --catalogue: ADMITTED catalogue: every set at two editions at most
+  ✓ contrib_terms_check.py --selftest: selftest: 10/10
+  ✓ contrib_terms_check.py mutant caught: the signature scan switched off
+  ✓ harness_case.sh        a label with no case is refused
+  ✓ harness_case.sh        a hook with one failed case is refused
+  ✗ evalkit.py             --runs-dir: /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/tests/test_runs_dir.py': [Errno 2] No such file or directory
+      /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/tests/test_runs_dir.py': [Errno 2] No such file or directory
+  ✓ evalkit.py             --runs-dir mutant (bundles under evals/runs/) caught
+  ✗ verifier-eval          /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/verifier/tests/test_verifier_eval.py': [Errno 2] No such file or directory
+      /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/verifier/tests/test_verifier_eval.py': [Errno 2] No such file or directory
+  ✓ verifier-eval          scorer mutant (no fall-word test) caught by the calibration
+  ✗ verifier-eval          baseline: release bar, mutants two-verdicts and any-gap-unresolved CAUGHT
+      /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/verifier/score.py': [Errno 2] No such file or directory
+  ✗ render_transcript.py   --selftest: /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/render_transcript.py': [Errno 2] No such file or directory
+      /opt/homebrew/Cellar/python@3.14/3.14.0_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '<sandbox>/repo/scripts/skill-evals/render_transcript.py': [Errno 2] No such file or directory
+cp: scripts/skill-evals/render_transcript.py: No such file or directory
+cp: scripts/skill-evals/tests/fixtures: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '<tmp>'
+  ✓ render_transcript.py   mutant caught: name check off
+cp: scripts/skill-evals/render_transcript.py: No such file or directory
+cp: scripts/skill-evals/tests/fixtures: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '<tmp>'
+  ✓ render_transcript.py   mutant caught: output beside the root, not under data/
+cp: scripts/skill-evals/render_transcript.py: No such file or directory
+cp: scripts/skill-evals/tests/fixtures: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '<tmp>'
+  ✓ render_transcript.py   mutant caught: tool results not truncated
+── headless (design/runtimes.md §3 A.8; a stub claude, no model)
+  ✓ run_headless.py        --selftest: selftest: 35/35
+  ✓ headless_check.py      --selftest: selftest: 17/17
+  ✓ routines_local.py      --selftest: selftest: 9/9
+  ✓ run_headless.py        mutant caught: scrub-off
+  ✓ run_headless.py        mutant caught: key-in-argv
+  ✓ run_headless.py        mutant caught: competing-credential
+  ✓ run_headless.py        mutant caught: bare-mode
+  ✓ run_headless.py        mutant caught: no-cap
+  ✓ run_headless.py        mutant caught: month-exhausted
+  ✓ run_headless.py        mutant caught: crashed-run-booking
+  ✓ run_headless.py        mutant caught: watchdog SIGINT first
+  ✓ run_headless.py        mutant caught: model-from-memory
+  ✓ run_headless.py        mutant caught: self-schedule (child session)
+  ✓ run_headless.py        mutant caught: fallback-billing
+  ✓ run_headless.py        mutant caught: relative-probe-root
+  ✓ run_headless.py        mutant caught: check-3-on-narration
+  ✓ run_headless.py        mutant caught: bytecode-in-fork
+  ✓ run_headless.py        mutant caught: no-report-complete
+  ✓ headless_check.py      mutant caught: agent-orphan
+  ✓ headless_check.py      mutant caught: hook-block-as-denial
+  ✓ headless_check.py      mutant caught: no-report-complete
+  ✓ headless_check.py      mutant caught: budget-stop
+  ✓ leak-sweep.sh          [secrets] key-in-file: a literal key in .env.example → exit 1
+  ✓ leak-sweep.sh          [secrets] the literal is not printed, only file:line
+  ✓ leak-sweep.sh          [secrets] helper-committed: apiKeyHelper in .claude/settings.json → exit 1
+  ✓ leak-sweep.sh          [secrets] secret-reference-ok: ${{ secrets.ANTHROPIC_API_KEY }} and $ANTHROPIC_API_KEY → CLEAN
+  ✓ leak-sweep.sh          [secrets] the value named by api_key_from, in a data file too → exit 1
+  ✓ leak-sweep.sh          [secrets] mutant (the pass switched off) lets the literal key through — so the case above is a real check
+  ✓ module_check.py        admitted with proof: criteria/activity-lens/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/depth-check/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/kill-test/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sec-lens/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/valuation-rank/manifest.json
+  ✗ module_check.py        admitted with proof: input/browser-queue-drain/manifest.json
+      REFUSED modules/input/browser-queue-drain/manifest.json
+        (2) its self-test sh -c (cd .claude/skills/drain-browser-queue/evals && python3 -B score.py runs/2026-11-15-baseline >/dev/null) && python3 -B scripts/run_mutants.py check-requests --portfolio scripts/skill-evals/operators/z/INPUTS~portfolio.md $(for f in .claude/skills/drain-browser-queue/evals/runs/2026-11-15-baseline/*/*/logs/browser.jsonl; do printf " --fetch-log %s" "$f"; done) >/dev/null && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/drain-browser-queue/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null) exits 1
+  ✓ module_check.py        admitted with proof: input/coverage-map/manifest.json
+  ✓ module_check.py        admitted with proof: input/filings-events/manifest.json
+  ✓ module_check.py        admitted with proof: input/filings-facts/manifest.json
+  ✓ module_check.py        admitted with proof: input/filings-history/manifest.json
+  ✓ module_check.py        admitted with proof: input/fund-holdings-file/manifest.json
+  ✗ module_check.py        admitted with proof: input/positions-harvest/manifest.json
+      REFUSED modules/input/positions-harvest/manifest.json
+        (2) its self-test sh -c (cd .claude/skills/harvest-portfolio/evals && python3 -B score.py runs/2026-11-15-baseline >/dev/null) && python3 -B scripts/run_mutants.py check-requests --portfolio scripts/skill-evals/operators/z/INPUTS~portfolio.md $(for f in .claude/skills/harvest-portfolio/evals/runs/2026-11-15-baseline/*/*/logs/browser.jsonl; do printf " --fetch-log %s" "$f"; done) >/dev/null && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/harvest-portfolio/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null) exits 1
+  ✓ module_check.py        admitted with proof: input/prices-monthly/manifest.json
+  ✓ module_check.py        admitted with proof: input/sec-companyfacts/manifest.json
+  ✓ module_check.py        admitted with proof: input/sec-filings/manifest.json
+  ✓ module_check.py        admitted with proof: output/brief-notify/manifest.json
+  ✓ module_check.py        admitted with proof: output/digest-weekly/manifest.json
+  ✓ module_check.py        admitted with proof: output/ledger-patch/manifest.json
+  ✓ module_check.py        admitted with proof: output/notify-chat/manifest.json
+  ✓ module_check.py        admitted with proof: output/notify-email-connector/manifest.json
+  ✓ module_check.py        admitted with proof: output/notify-email/manifest.json
+  ✓ module_check.py        admitted with proof: output/notify-push/manifest.json
+  ✓ module_check.py        admitted with proof: output/notify-render/manifest.json
+  ✓ module_check.py        admitted with proof: output/run-report/manifest.json
+  ✓ module_check.py        admitted with proof: output/ticket/manifest.json
+  ✗ module_check.py        admitted with proof: reasoning/ab-test/manifest.json
+      REFUSED modules/reasoning/ab-test/manifest.json
+        (2) eval.baseline runs/2026-10-14-baseline is not a run under <sandbox>/repo/.claude/skills/ab-test/evals
+  ✓ module_check.py        admitted with proof: reasoning/agent-adversarial-verifier/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/agent-blind-judge/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/agent-cold-auditor/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/agent-evidence-reconciler/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/agent-run-executor/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/audit-count/manifest.json
+  ✗ module_check.py        admitted with proof: reasoning/claude-code/manifest.json
+      REFUSED modules/reasoning/claude-code/manifest.json
+        (2) its self-test sh -c python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && python3 -B modules/reasoning/claude-code/src/run_headless.py --selftest >/dev/null && python3 -B modules/reasoning/claude-code/src/headless_check.py --selftest >/dev/null && python3 -B modules/reasoning/claude-code/src/routines_local.py --selftest >/dev/null && bash scripts/harness_case.sh leak-sweep.sh >/dev/null && bash scripts/harness_case.sh no-schedule.sh >/dev/null exits 1
+  ✗ module_check.py        admitted with proof: reasoning/cold-audit/manifest.json
+      REFUSED modules/reasoning/cold-audit/manifest.json
+        (2) eval.baseline runs/2026-10-14-baseline is not a run under <sandbox>/repo/.claude/skills/cold-audit/evals
+  ✓ module_check.py        admitted with proof: reasoning/coverage-worker/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/evidence-to-citations/manifest.json
+  ✗ module_check.py        admitted with proof: reasoning/harness-selftest/manifest.json
+      REFUSED modules/reasoning/harness-selftest/manifest.json
+        (2) its self-test bash scripts/harness_case.sh --all exits 1
+  ✗ module_check.py        admitted with proof: reasoning/messages-api/manifest.json
+      REFUSED modules/reasoning/messages-api/manifest.json
+        (2) its self-test python3 -B modules/reasoning/messages-api/src/runner.py --selftest exits 1
+  ✓ module_check.py        admitted with proof: reasoning/module-check/manifest.json
+  ✗ module_check.py        admitted with proof: reasoning/offload-bulk/manifest.json
+      REFUSED modules/reasoning/offload-bulk/manifest.json
+        (2) its self-test sh -c (cd .claude/skills/offload-bulk/evals && python3 -B score.py runs/2026-10-14-baseline >/dev/null) && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/offload-bulk/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null) exits 1
+  ✗ module_check.py        admitted with proof: reasoning/pre-trade-refresh/manifest.json
+      REFUSED modules/reasoning/pre-trade-refresh/manifest.json
+        (2) its self-test sh -c (cd .claude/skills/pre-trade-refresh/evals && python3 -B score.py runs/2026-10-14-baseline >/dev/null) && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/pre-trade-refresh/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null) exits 1
+  ✓ module_check.py        admitted with proof: reasoning/repeat-failure/manifest.json
+  ✗ module_check.py        admitted with proof: reasoning/review-lane2/manifest.json
+      REFUSED modules/reasoning/review-lane2/manifest.json
+        (2) its self-test sh -c (cd .claude/skills/review-lane2/evals && python3 -B score.py runs/2026-10-14-baseline >/dev/null) && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null && (cd .claude/skills/review-lane2/evals && python3 -B score.py runs/2026-11-20-check3-wrap >/dev/null) exits 1
+  ✓ module_check.py        admitted with proof: reasoning/routine-d/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/routine-m/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/routine-q/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/routine-w/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/routine-x/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/run-mutants/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/traced-share/manifest.json
+  ✓ module_check.py        admitted with proof: reasoning/verify-citations/manifest.json
+  ✗ module_check.py        admitted with proof: setup/contribute/manifest.json
+      REFUSED modules/setup/contribute/manifest.json
+        (2) its self-test sh -c d=$(mktemp -d) && (cd .claude/skills/contribute/evals && python3 -B score.py --baseline runs/2026-11-20-baseline --runs-dir "$d" >/dev/null); r=$?; rm -rf "$d"; exit $r exits 1
+  ✓ module_check.py        admitted with proof: setup/hook-lane2-guard/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-leak-guard/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-no-git-dir-write/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-no-overwrite-run/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-no-schedule/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-orphan-branch-check/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-session-start/manifest.json
+  ✓ module_check.py        admitted with proof: setup/hook-validate-patch/manifest.json
+  ✗ module_check.py        admitted with proof: setup/leak-sweep/manifest.json
+      REFUSED modules/setup/leak-sweep/manifest.json
+        (2) its self-test sh -c d=$(mktemp -d) && (cd .claude/skills/leak-sweep/evals && python3 -B score.py script --baseline runs/2026-10-14-script-after-fix-2 --runs-dir "$d" >/dev/null); r=$?; rm -rf "$d"; exit $r exits 1
+  ✗ module_check.py        admitted with proof: setup/onboard/manifest.json
+      REFUSED modules/setup/onboard/manifest.json
+        (2) eval.baseline runs/2026-10-14-baseline is not a run under <sandbox>/repo/.claude/skills/onboard/evals
+  ✓ module_check.py        admitted with proof: setup/routine-scope-guard/manifest.json
+  ✗ module_check.py        admitted with proof: setup/routines/manifest.json
+      REFUSED modules/setup/routines/manifest.json
+        (2) eval.baseline runs/2026-11-20-local is not a run under <sandbox>/repo/.claude/skills/routines/evals
+  ✗ module_check.py        admitted with proof: setup/verify-conduct/manifest.json
+      REFUSED modules/setup/verify-conduct/manifest.json
+        (2) its self-test sh -c python3 -B .claude/skills/verify-conduct/conduct_record.py --selftest >/dev/null && (cd .claude/skills/verify-conduct/evals && python3 -B score.py runs/2026-11-20-baseline >/dev/null && python3 -B wrap.py --from runs/2026-11-20-baseline --check >/dev/null) && python3 -B scripts/run_mutants.py check-requests --portfolio scripts/skill-evals/operators/z/INPUTS~portfolio.md $(for f in .claude/skills/verify-conduct/evals/runs/2026-11-20-baseline/skill/*/logs/browser.jsonl; do printf " --fetch-log %s" "$f"; done) >/dev/null && python3 -B scripts/run_mutants.py --selftest --case engine >/dev/null exits 1
+  ✓ module_check.py        admitted with proof: criteria/sets/aaoifi-ss21/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/alinma-investment/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/almaqased/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/alrajhi-capital/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/bbi-sase/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/bisb-bahrain/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/bse500-shariah/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/cmda-maldives/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/derayah-opportunistic/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/derayah-saudi-equity/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/dic-screen/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/edge-alamin/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/fcna/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/fr-idealratings/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/ftse-idealratings/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/ftse-yasaar/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/hfc-palestine/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/iifa-oic/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/islamicly/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/kib-shares/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/nifty-tasis/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/psx-meezan/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/ratings-intelligence/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/sc-malaysia-sac/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/sec-srilanka/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/snb-capital/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/solactive-world-shariah-select/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/taurus-ethical/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/tkbb-shares/0.1.0/manifest.json
+  ✓ module_check.py        admitted with proof: criteria/sets/topic-rulings/0.1.0/manifest.json
+  ✓ build_catalog.py       catalog/INDEX.md is current
+  ✓ tmp_leak.py            tmp_leak lint: 3 modules, 0 without `import _tmp` first
+  ✓ tmp_leak.py            tmp_leak selftest: 20 of 20 checks hold
+  ✓ tmp_leak.py            a planted file in TMPDIR is caught
+  ✓ tmp_leak.py            after every selftest above, tmp leak check: TMPDIR clean
+
+RESULT: 751 passed, 31 failed
+exit=1

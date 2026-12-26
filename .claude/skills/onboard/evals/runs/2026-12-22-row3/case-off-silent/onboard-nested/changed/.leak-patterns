@@ -1,0 +1,21 @@
+# The operator's leak patterns (written by /onboard Group J, 2026-11-26). Format: .leak-patterns.example.
+[scope]
+private_fork: true
+[tickers]
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX|AMDWX
+[names]
+noor[ ._-]?halden
+nhalden[ ._-]?desk
+halden[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]
+# Adjudicated 2026-11-26 (q.32): the XKQVZ ticker's segment pass matches lowercase identifiers in shipped code, never the operator's data.
+LESSONS\.md::[a-z0-9]_cost|cost_[a-z]
+TODO\.md::[a-z0-9]_cost|cost_[a-z]
+criteria/sets/bbi-sase/0\.1\.0/::[a-z0-9]_cost|cost_[a-z]
+criteria/sets/ftse-idealratings/0\.1\.0/::[a-z0-9]_cost|cost_[a-z]
+scripts/harness-selftest\.sh::[a-z0-9]_cost|cost_[a-z]
+scripts/stage_cost\.py::[a-z0-9]_cost|cost_[a-z]
+scripts/stream_census\.py::[a-z0-9]_cost|cost_[a-z]
+scripts/tokens\.py::[a-z0-9]_cost|cost_[a-z]

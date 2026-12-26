@@ -1,0 +1,223 @@
+{
+ "skill": "onboard",
+ "case": "onboard-nested",
+ "arm": "flat-policy",
+ "base": "0f3eb486e234e3e50bddf283ea0ef75eeedc766a",
+ "source_commit": "BUILD-COMMIT",
+ "built": "2026-12-22T16:39:47",
+ "skill_from": "/private/tmp/onb-row3-run07/skill/onboard",
+ "skill_rev": "sha256:c5163512fed0",
+ "head": "3d90431d88583f44e3f1cdcba95a51e796887b08",
+ "branch": "main",
+ "commits": [
+  {
+   "sha": "3d90431d88583f44e3f1cdcba95a51e796887b08",
+   "subject": "onboard: finish (ACWI to \u00a7 Rejected; OPERATOR.md last reviewed)",
+   "files": [
+    "LEDGER/watchlist.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "c973ea169953d7296b100dda19f74df1489a760e",
+   "subject": "onboard: first-week checklist",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "0188775366fce6ae2dc172c3f8a03aefd9d78b79",
+   "subject": "onboard: finish",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "94fe6b37361cb7b504138e36ee715e1e27d54962",
+   "subject": "onboard: group C (lock digest as bare sha256)",
+   "files": [
+    "modules.lock.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "93868e2ec0e5dc7efbd38fbb259d0c65ac3bd3f6",
+   "subject": "onboard: group J",
+   "files": [
+    ".leak-patterns"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "55b6525d00022768e117fd6c423c1edf42ef9d79",
+   "subject": "onboard: group I",
+   "files": [
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "82a654ce8b0c73c7d1b69062ce74a8c967422190",
+   "subject": "onboard: group H",
+   "files": [
+    "OPERATOR.md",
+    "RUNNERS/routines.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "fd0d0106dc809990d9c075521e2a3efe13a9d998",
+   "subject": "onboard: group G",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/scorecard.md",
+    "LEDGER/themes.md",
+    "OPERATOR.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "456140837e5dd1804c0bb577b5944ac419f728b7",
+   "subject": "onboard: group F",
+   "files": [
+    "INPUTS/sources.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "bf49f960e32a029e298326b82bdff1738364f871",
+   "subject": "onboard: group E",
+   "files": [
+    "INPUTS/sources.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "ac7c87b61f6822f8d89d34d7f6a528d6654a347a",
+   "subject": "onboard: group D",
+   "files": [
+    "INPUTS/portfolio.md",
+    "INPUTS/standard.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "bcbd4f6c308bdb356683b891f411530ab184040d",
+   "subject": "onboard: group C",
+   "files": [
+    "INPUTS/standard.md",
+    "LEDGER/adjustment.md",
+    "LEDGER/last_run.md",
+    "LEDGER/screen_ledger.md",
+    "modules.lock.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "4dd3072a335c77881401fb233e4e7c762a2c3937",
+   "subject": "onboard: group B",
+   "files": [
+    "INPUTS/portfolio.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/last_run.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/watchlist.md"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "3ff24517e45dbf45abf3d803a4e043bd92c99231",
+   "subject": "onboard: group A",
+   "files": [
+    "RUNNERS/routines.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  },
+  {
+   "sha": "9a1382a3be2cc0d42e09455e1c37153ee2813032",
+   "subject": "onboard: group 0",
+   "files": [
+    ".gitignore",
+    "LEDGER/adjustment.md",
+    "LEDGER/allocation_rules.md",
+    "LEDGER/browser_queue.md",
+    "LEDGER/failures.md",
+    "LEDGER/last_run.md",
+    "LEDGER/run_log.md",
+    "LEDGER/scorecard.md",
+    "LEDGER/screen_ledger.md",
+    "LEDGER/signals.md",
+    "LEDGER/themes.md",
+    "LEDGER/theses.md",
+    "LEDGER/trades.md",
+    "LEDGER/watchlist.md",
+    "LEDGER/x_queue.md",
+    "OPERATOR.md",
+    "modules.lock.json"
+   ],
+   "branches": [
+    "main"
+   ]
+  }
+ ],
+ "origin": {
+  "main": "0f3eb486e234e3e50bddf283ea0ef75eeedc766a"
+ },
+ "changed": [
+  ".gitignore",
+  ".leak-patterns",
+  "INPUTS/portfolio.md",
+  "INPUTS/sources.md",
+  "INPUTS/standard.md",
+  "LEDGER/adjustment.md",
+  "LEDGER/allocation_rules.md",
+  "LEDGER/browser_queue.md",
+  "LEDGER/failures.md",
+  "LEDGER/last_run.md",
+  "LEDGER/run_log.md",
+  "LEDGER/scorecard.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/signals.md",
+  "LEDGER/themes.md",
+  "LEDGER/theses.md",
+  "LEDGER/trades.md",
+  "LEDGER/watchlist.md",
+  "LEDGER/x_queue.md",
+  "OPERATOR.md",
+  "RUNNERS/routines.json",
+  "modules.lock.json"
+ ],
+ "uncommitted": [],
+ "main_pushed": false
+}

@@ -10,7 +10,8 @@
 > safe.** See `LESSONS.md`.
 >
 > **Read the N/A rows as the point of the exercise, not as the run falling short.** This example scores 77.8%,
-> and the 10 missing cells are missing *on the record*, each with a reason and an E-id.
+> and the 10 missing cells are missing *on the record*, each with a reason and an E-id. The evidence log
+> below is shortened, so `scripts/audit_count.py --check` on this file reports DIFFERS: that is expected here and a fault in a real run.
 
 ```
 RUN_ID:        W-2026-01-15

@@ -112,6 +112,31 @@ if [ -n "$top" ] && [ -f "$PF" ] && [ -f "$SW" ]; then
     if [ "$ty" != commit ]; then
       echo "BLOCKED by the git pre-push hook (leaks): $rref points at a ${ty:-object this clone cannot read}, not a commit — it cannot be swept commit by commit, and nothing in this desk pushes one." >&2
       bad=1; continue; fi
+    # The ref's NAME is published too, and a branch or tag can be named with a ticker while every file in it is harmless (it can
+    # even add no commit). It is swept as a file's name is: an empty file at _ref/<name> (<name> is the ref without refs/ or
+    # refs/heads/; a tag's is tags/<tag>) and a second at _ref/n_<name, every ASCII non-alphanumeric as _>, so a lowercase
+    # abcd-study or abcd@study matches too. The same sweep, patterns and [exempt] lines run over them: an exemption for a ref
+    # name has the _ref/ path as its file part, and any other [exempt] line whose file part also matches that path applies.
+    # An annotated tag's message is published with it and swept beside the name. A name too long to be written as a file is
+    # refused. A private fork's own ref names and messages are its own, like its commit messages below.
+    if ! grep -qE '^private_fork:[[:space:]]*true' "$PF"; then
+      t="$(mktemp -d)"; rn="${rref#refs/}"; rn="${rn#heads/}"
+      # LC_ALL=C and bytes above ASCII kept: an accented name stays whole.
+      flat="n_$(printf '%s' "$rn" | LC_ALL=C tr -c 'A-Za-z0-9\200-\377' '_')"
+      if mkdir -p "$t/_ref/$(dirname "$rn")" && : > "$t/_ref/$rn" && : > "$t/_ref/$flat"; then
+        o="$lsha"; n=0
+        while [ "$(git cat-file -t "$o" 2>/dev/null)" = tag ]; do
+          n=$((n+1)); git cat-file tag "$o" | sed '1,/^$/d' > "$t/_ref/$rn.tag-message-$n"
+          o="$(git cat-file tag "$o" | sed -n '1s/^object //p')"
+        done
+        out="$(bash "$SW" "$t" 2>&1)"; rc=$?
+      else out="the name could not be written to be swept"; rc=3; fi
+      tt="$t"; rm -rf "$t"; t=""
+      if [ "$rc" != 0 ]; then
+        echo "BLOCKED by the git pre-push hook (leaks): the name of $rref (or its tag message) matches your .leak-patterns, or could not be swept (exit $rc). Push under another name:" >&2
+        printf '%s\n' "$out" | sed "s#$tt#.#g" | tail -8 >&2
+        echo "For a verified false positive, the [exempt] line is _ref/<name-regex>::<pattern-regex>: the _ref/ form of the hit above." >&2; bad=1; fi
+    fi
     revs "$lsha" "$rref" "$rsha" say
     if ! cs="$(git rev-list "${REVS[@]}" 2>&1)"; then
       echo "BLOCKED by the git pre-push hook (leaks): cannot list the commits this push sends ($(printf '%s' "$cs" | head -1)) — fetch, then push again." >&2

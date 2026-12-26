@@ -2,12 +2,15 @@
 """scripts/run_s.py: the S job, `quick`'s numbers step (DESIGN.md §1.6, design/profiles.md §3). It calls no model at any step.
 
   run_s.py --fork DIR --date YYYY-MM-DD [--screen-dir DIR | --live] [--set dic-screen] [--offline] [--engine ID]
+             [--price-pages INDEX.json]
              [--findings DIR] [--tokens FILE] [--baseline FILE]
   run_s.py --selftest [--mutant NAME]
 
 Steps (design/profiles.md §3): 1 read the tickers from DIR/INPUTS/portfolio.md · 2 the SEC screen (`--live` runs
 scripts/sec_balance_sheet_screen.py, four tickers per call, and needs SEC_USER_AGENT and the network; `--screen-dir` reads
-screens already recorded, no network) · 3 prices: none read here, so a market-value test is `N/A·NOTOOL` · 4 screen_to_evidence.py
+screens already recorded, no network) · 4 screen_to_evidence.py · 3 prices, only when DIR/INPUTS/prices.csv exists: the
+operator's closes, month ends from SEC fund filings and cover share counts (modules/input/prices-monthly/src/price_inputs.py;
+`--price-pages INDEX.json` reads saved pages, `--offline` without it fetches nothing), else a market-value test is `N/A·NOTOOL`
 · 5 criteria/evaluate.py over each company record · 6 verify_citations.py on the E-lines (skipped, and said so, under
 `--offline`) · 7 write DIR/TESTS/RUN_S-<date>.md and append one row to DIR/LEDGER/run_log.md. It never commits and never
 pushes: the S workflow (row 13l) does, with the scope guard's `S` row after it.
@@ -28,9 +31,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.dont_write_bytecode = True     # a .pyc in the tree makes leak-sweep.sh exit 5
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'criteria'))
+sys.path.insert(0, str(ROOT / 'modules/input/prices-monthly/src'))
 import audit_count  # noqa: E402
+import price_inputs as pin  # noqa: E402
 import screen_to_evidence as s2e  # noqa: E402
 
 MUTANT = None
@@ -52,6 +58,7 @@ def read_tickers(fork):
     col, out = None, []
     for ln in text.splitlines():
         if not ln.strip().startswith('|'):
+            col = None                           # the table ended: only a table with its own Ticker column holds tickers
             continue
         cells = [c.strip() for c in ln.strip().strip('|').split('|')]
         if col is None:
@@ -158,15 +165,126 @@ def evaluate_all(recs, set_id):
     return out
 
 
+# Every open check the SEC screen can raise -> the market-value tests it leaves undecided. Undecided holds a PASS at
+# BORDERLINE (and the set result with it); a FAIL stands, since each held check is about something that may be unread.
+# The selftest reads the screen's source and fails on a check with no row here, or a row no check matches. A check this
+# table does not know (a screen file from another version) holds both.
+BOTH = ('B1', 'B2')
+OPEN_CHECKS = (
+    (r'^the first period column .* is nearly blank', BOTH),               # the figures may be another period's
+    (r'does not equal the rows above it', BOTH),                          # a component may be missing, on either side
+    (r'was treated as a subtotal because', BOTH),                         # a row left out of every sum
+    (r'is captioned as a total but equals no run', ()),                   # counted: can only add to a sum
+    (r'rows above it, but they are not all', ()),                         # counted as a line
+    (r'printed after the last total, their concept nowhere', ()),         # counted, and the side then reconciles
+    (r'printed after the statement\'s last total', ()),                   # a side that does not reconcile says so itself
+    (r'no "Total assets" row', BOTH),
+    (r'^asset rows sum to', ('B2',)),
+    (r'^debt, lease and hybrid rows sum to', ('B1',)),
+    (r'^liability rows sum to', ('B1',)),
+    (r'^DEBT \$0', ('B1',)),                                         # the screen also marks the ticker as an error
+    (r'^finance-lease XBRL lookup failed', ('B1',)),
+    (r'^finance leases tagged in XBRL but printed inside', ()),           # added to the debt
+    (r'^cash and securities are', ()),                                    # the illiquid-asset test, not B1 or B2
+    (r'^interest expense is reported but no debt row', ('B1',)),
+    (r'^no income statement found', ('B1',)),                             # the unread-debt alarm above could not run
+    (r'share counts on the cover', ()),                                   # price_inputs refuses the market value
+    (r'^the cover names depositary shares', ()),                          # the same
+    (r'^a price was supplied but', ()),                                   # this job supplies no price to the screen
+    (r'^the statement is in', ()),                                        # price_inputs refuses a non-dollar statement
+    (r'IFRS captions', ()),                                               # price_inputs refuses a 20-F or 40-F
+    (r'^the latest statement is .* days old', BOTH),
+    (r'^read the note before counting', ()),                              # judged with and without the rows to read
+)
+
+
+def undecided(check):
+    hits = [tests for rx, tests in OPEN_CHECKS if re.search(rx, check)]
+    if not hits:
+        return () if MUTANT == 'unknown-check-passes' else BOTH
+    return tuple(t for t in BOTH if any(t in h for h in hits))
+
+
+REVIEW_AS = {'asset': 'deposits_interest_bearing', 'liability': 'loans'}
+
+
+def add_prices(prices, screens, recs, date, get, cache):
+    """Step 3. Writes each read ticker's market values and price E-lines into its record -> {ticker: price result}."""
+    src = pin.Source(get, cache) if get else None
+    n = [sum(len(r['elines']) for r in recs), 0]
+
+    def nxt(i, letter):
+        def f():
+            n[i] += 1
+            return f'{letter}{n[i]}'
+        return f
+    out = {}
+    for s, r in zip(screens, recs):
+        if r['status'] != 'READ':
+            continue
+        if src is None:
+            got = pin.none(r['ticker'], 'N/A·NOTFOUND (share counts and fund filings were not fetched: --offline, or no SEC_USER_AGENT)')
+        else:
+            got = pin.company({'ticker': r['ticker'], 'cik': s.get('cik'), 'name': s.get('company'), 'form': s.get('form'),
+                               'currency': (s.get('balance_sheet') or {}).get('currency'),
+                               'classes': len((s.get('shares_outstanding') or {}).get('values') or []), 'checks': r['checks']},
+                              prices, date, src, nxt(0, 'E'), nxt(1, 'U'))
+        out[r['ticker']] = got
+        r['elines'] += got['elines'] + got['ulines']
+        r['calcs'] += [{'name': name, 'expr': expr, 'value': v} for expr, name, v in got['calcs']]
+        r['gaps'] = [g for g in r['gaps'] if not g.startswith('market-value tests:')]
+        r['gaps'] += [f'market-value tests, {label}: {got[k]}' for label, k in (('spot', 'spot_why'), ('36-month average', 'avg_why')) if got[k]]
+        r['company']['mcap'] = {k: got[v] for k, v in (('spot', 'spot'), ('avg_36m_month_end', 'avg')) if got[v] is not None}
+    return out
+
+
+def judge_priced(screens, recs, priced, verdicts, set_id, date):
+    """B1 and B2 of each priced ticker, judged without and with the screen's rows still to read: a difference is BORDERLINE.
+    A balance sheet over pin.SHEET_DAYS old at the run date holds both: a PASS becomes BORDERLINE, a FAIL stands."""
+    import evaluate
+    ev = evaluate.build([set_id], 'all', str(ROOT / 'criteria' / 'sets'))
+
+    def read(company):
+        res = ev.run(company)
+        got = {t['block']: t['status'] for t in res['leads'][set_id].get('tests', []) if t['block'] in ('B1', 'B2')}
+        return res['combined'], {b: got.get(b, 'N/A·NOTFOUND') for b in ('B1', 'B2')}
+    for s, r in zip(screens, recs):
+        if r['ticker'] not in priced:
+            continue
+        lines = dict(r['company']['lines'])
+        for row in s.get('lines') or []:
+            if row.get('class') == 'review' and row.get('side') in REVIEW_AS:
+                k = REVIEW_AS[row['side']]
+                lines[k] = lines.get(k, 0) + row['value']
+        low, a = read(r['company'])
+        high, b = read(dict(r['company'], lines=lines))
+        if MUTANT == 'review-ignored':
+            high, b = low, a
+        merged = {k: a[k] if a[k] == b[k] else 'BORDERLINE' for k in a}
+        total = low if low == high else 'BORDERLINE'
+        held = {t for c in r['checks'] for t in undecided(c)} if MUTANT != 'open-check-passes' else set()
+        old = pin.sheet_old(r['as_of'], date) if MUTANT != 'stale-sheet' else None
+        if old:
+            held |= set(BOTH)
+            r['gaps'].append(f'market-value tests held, no PASS: {old}')
+        for t in held:
+            merged[t] = 'BORDERLINE' if merged[t] == 'PASS' else merged[t]
+        if held:
+            total = 'BORDERLINE' if total == 'PASS' else total
+        verdicts[r['ticker']] = total
+        priced[r['ticker']]['blocks'] = merged
+
+
 def money(v):
     return f'${v / 1e6:,.1f}M'
 
 
-def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=True, live=False, verify=False):
+def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=True, live=False, verify=False, priced=None):
     ver = SET_VERSION[set_id]
     L = [f'# RUN S: {date}', '',
          f'SETS: {set_id}@{ver}' if chosen else f'SETS: {set_id}@{ver} (no set chosen: DIC applies, the default)',
          'TOOLS: ' + ' · '.join((['scripts/sec_balance_sheet_screen.py'] if live else []) + ['scripts/screen_to_evidence.py', 'criteria/evaluate.py']
+                                 + (['modules/input/prices-monthly/src/price_inputs.py'] if priced is not None else [])
                                  + (['scripts/verify_citations.py'] if verify else [])) + '; '
          'no model was called at any step (the S job uses none)',
          f'CITATIONS: {verified}',
@@ -190,7 +308,19 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
             f'{money(gv(debt))} ⟨CALC⟩' if debt else 'N/A·NOROWS',
             f'{100 * gv(dr):.1f}% ⟨CALC⟩' if dr else 'N/A·NOROWS',
             f'{100 * gv(ir):.1f}% ⟨CALC⟩' if ir else 'N/A·NOROWS',
-            'N/A·NOTOOL', verdicts[r['ticker']]]) + ' |')
+            'N/A·NOTOOL' if priced is None else 'see below', verdicts[r['ticker']]]) + ' |')
+    if priced:
+        L += ['', '## Market-value tests: market capitalisation at spot AND the 36-month average; both must pass', '',
+              'A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has no URL and is not verified.', '',
+              '| Ticker | Spot market cap | 36-month average | B1 debt | B2 interest-bearing |', '|---|---|---|---|---|']
+        for tk, p in priced.items():
+            cap = lambda v: f'{money(v)} ⟨CALC⟩' if v is not None else 'N/A·NOTFOUND'
+            L.append(f'| {tk} | {cap(p["spot"])} | {cap(p["avg"])} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |')
+        said = [f'- {tk}, B1 and B2: {pin.assumption(p)}' for tk, p in priced.items()
+                if any(not b.startswith('N/A') for b in p['blocks'].values()) and MUTANT != 'assumption-dropped']
+        L += [''] + said if said else []
+        named = [f'- {tk}: month ends read from the fund holding {p["holding"]}' for tk, p in priced.items() if p.get('holding')]
+        L += [''] + named if named else []
     L += ['', '## Gaps (each typed; nothing here is a number)']
     for r in recs:
         for g in r['gaps']:
@@ -199,7 +329,8 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
     return '\n'.join(L).rstrip() + '\n'
 
 
-def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engine=None, findings=None, fork_tokens=None, baseline=None):
+def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engine=None, findings=None, fork_tokens=None, baseline=None,
+        price_pages=None, price_get=None):
     fork = Path(fork)
     if not re.match(r'^\d{4}-\d{2}-\d{2}$', date or ''):
         raise RunError('--date must be YYYY-MM-DD (never inferred)')
@@ -229,12 +360,34 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
     tickers = read_tickers(fork)
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(screen_dir) if screen_dir else screen_live(tickers, tmp)
-        recs = s2e.convert(load_screens(tickers, d))
+        screens = load_screens(tickers, d)
+        recs = s2e.convert(screens)
+        try:
+            prices = pin.read_prices(fork / 'INPUTS/prices.csv')
+        except pin.PriceFileError as e:
+            raise RunError(f'INPUTS/{e}')
+        priced = None
+        if prices is not None:
+            get = price_get
+            if get is None and price_pages:
+                index = json.loads(Path(price_pages).read_text(encoding='utf-8'))
+                get = lambda u: (Path(price_pages).parent / index[u]).read_text(encoding='utf-8')
+            elif get is None and verify and os.environ.get('SEC_USER_AGENT'):
+                get = pin.sec_get(os.environ['SEC_USER_AGENT'])
+            saved = bool(price_pages or price_get)
+            priced = add_prices(prices, screens, recs, dt.date.fromisoformat(date), get, None if saved else fork / 'data/input.prices-monthly')
         text_ev = s2e.render_evidence(recs)
         errs = s2e.recheck_text(text_ev) if any(r['calcs'] for r in recs) else []
         if errs:
             raise RunError('the sums do not recheck from their E-lines: ' + '; '.join(errs))
+        if priced is not None:
+            rows = (fork / 'INPUTS/prices.csv').read_text(encoding='utf-8-sig').splitlines()
+            errs = [e for r in recs for ln in r['elines'] for e in pin.eline_errors(ln, rows)]
+            if errs:
+                raise RunError('a price line does not match its source: ' + '; '.join(errs))
         verdicts = evaluate_all(recs, set_id)
+        if priced:
+            judge_priced(screens, recs, priced, verdicts, set_id, dt.date.fromisoformat(date))
         verified = 'not run (--offline); the E-lines are unverified against the filings'
         if verify:
             cites = Path(tmp) / 'citations.json'
@@ -247,7 +400,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                 raise RunError(f'verify_citations.py exit {r.returncode}: the run is INCOMPLETE, nothing written. {r.stdout[-300:]}')
             verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
-                  chosen=chosen, live=not screen_dir, verify=verify)
+                  chosen=chosen, live=not screen_dir, verify=verify, priced=priced)
     if not engine:                               # no reading pass ran: the refresh suggestion ends this report (§1.6), written by code
         import refresh_suggestion as rs, run_quick_read as rq
         track = f'{set_id}@{SET_VERSION[set_id]}'
@@ -278,6 +431,9 @@ def main(argv):
         MUTANT = argv[i + 1]
         del argv[i:i + 2]
         s2e.MUTANT = {'sums': 'invented'}.get(MUTANT)
+    if '-h' in argv or '--help' in argv or not argv:
+        print(__doc__)
+        return 0 if argv else 2
     if '--selftest' in argv:
         return selftest()
 
@@ -285,12 +441,40 @@ def main(argv):
         return argv[argv.index(n) + 1] if n in argv else default
     try:
         rep, row = run(opt('--fork'), opt('--date'), opt('--screen-dir'), '--live' in argv, opt('--set'),
-                       '--offline' not in argv, opt('--engine'), opt('--findings'), opt('--tokens'), opt('--baseline'))
+                       '--offline' not in argv, opt('--engine'), opt('--findings'), opt('--tokens'), opt('--baseline'), opt('--price-pages'))
     except (RunError, s2e.InputError, OSError, TypeError) as e:
         print(f'error: {e}')
         return 1
     print(f'wrote {rep}\n{row}')
     return 0
+
+
+def screen_checks():
+    """the text of every check the SEC screen can raise, read from its source: each formatted value becomes `0`"""
+    import ast
+    import sec_balance_sheet_screen as sbs
+    src = Path(sbs.__file__).read_text(encoding='utf-8')
+
+    def text(n):
+        if isinstance(n, ast.Constant):
+            return str(n.value)
+        if isinstance(n, ast.JoinedStr):
+            return ''.join(text(v) for v in n.values)
+        if isinstance(n, ast.BinOp):
+            return text(n.left) + text(n.right)
+        if isinstance(n, ast.Name) and n.id == 'alarm':
+            return sbs.DEBT_ZERO
+        return '0'
+    out = []
+    for f in ast.parse(src).body:
+        if not isinstance(f, ast.FunctionDef) or f.name not in ('read_balance_sheet', 'screen', 'cover_checks'):
+            continue
+        name = 'out' if f.name == 'cover_checks' else 'checks'
+        for n in ast.walk(f):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ('append', 'insert', 'extend') \
+                    and isinstance(n.func.value, ast.Name) and n.func.value.id == name:
+                out.append(text(n.args[-1]))
+    return out + (['a check added by the selftest'] if MUTANT == 'new-check' else [])
 
 
 def selftest():
@@ -386,6 +570,68 @@ def selftest():
                                                        screen_dir=fx / 'screens', verify=False, set_id='dic-screen'))
     refuse('placeholder above a filled SETS line (the shared reader never skips to the next)',
            lambda: run(std_fork('SETS: <pending q.11>\nSETS: dic-screen@0.1.0\n'), '2026-12-03', screen_dir=fx / 'screens', verify=False))
+    # step 3, on invented fund filings and counts: the review row decides B2, an unread debt holds a B1 PASS
+    pw = tmp / 'priced'
+    shutil.copytree(fx / 'screens', pw / 'screens')
+    s = json.loads((pw / 'screens/EX-AAA.json').read_text())
+    s.update(company='Ex Example Co.', cik=1)
+
+    def priced_run(shares, checks=(), csv_edit=None, offline=False, **patch):
+        g = fork()
+        get, csv_text = pin.fake_world(dt.date(2026, 12, 1), shares=((2023, 6, 30, shares),))
+        (g / 'INPUTS/prices.csv').write_text(csv_edit(csv_text) if csv_edit else csv_text)
+        (pw / 'screens/EX-AAA.json').write_text(json.dumps(dict(s, checks=list(s['checks']) + list(checks), **patch)))
+        rep, _ = run(g, '2026-12-01', screen_dir=pw / 'screens', verify=False, price_get=None if offline else get)
+        return rep.read_text()
+
+    def row(text):
+        return next((ln for ln in text.splitlines() if ln.startswith('| EX-AAA | $')), '')
+    try:
+        t = priced_run(8_000_000)
+        if not row(t).endswith('| FAIL | BORDERLINE |'):
+            bad.append(f'the row to read must make B2 BORDERLINE: {row(t)!r}')
+        if '- EX-AAA: month ends read from the fund holding EX EXAMPLE (CUSIP EX0000001)' not in t:
+            bad.append('the report does not name the holding it read')
+        if '[U1] tool=operator' not in t or 'quote="EX0000001 100.00 NS USD 5000.00"' not in t:
+            bad.append('the report lacks its price evidence lines')
+        t = priced_run(100_000_000)
+        if not row(t).endswith('| PASS | PASS |'):
+            bad.append(f'a large market cap passes B1 and B2: {row(t)!r}')
+        if ('- EX-AAA, B1 and B2: assumes no split since the share count of 2026-09-25, or shortly before it if that cover still prints the old count; a reverse split you did not list, down to 2-for-3, '
+                'would make a FAIL read PASS') not in t:
+            bad.append('the split assumption is not printed beside a computed B1 and B2')
+        for period, want in (('2026-05-15', '| PASS | PASS |'), ('2026-05-14', '| BORDERLINE | BORDERLINE |'), ('2024-12-31', '| BORDERLINE | BORDERLINE |')):
+            t = priced_run(100_000_000, period=period)
+            if not row(t).endswith(want) or ('tests held, no PASS' in t) != ('BORDER' in want):
+                bad.append(f'a balance sheet of {period}: wanted {want} got {row(t)!r}')
+        t = priced_run(1_000_000, period='2024-12-31')
+        if not row(t).endswith('| FAIL | FAIL |'):
+            bad.append(f'a FAIL on an old balance sheet stands: {row(t)!r}')
+        t = priced_run(100_000_000, checks=['interest expense is reported but no debt row was classified'])
+        if not row(t).endswith('| BORDERLINE | PASS |'):
+            bad.append(f'an unread debt must hold the B1 PASS: {row(t)!r}')
+        for check, want in (('liability rows sum to 30,000,000, Total liabilities is 900,000,000: a row was missed', '| BORDERLINE | PASS |'),
+                            ('no income statement found — interest and revenue lines not read', '| BORDERLINE | PASS |'),
+                            ('asset rows sum to 1, Total assets is 2: a row was missed', '| PASS | BORDERLINE |'),
+                            ('a check no table knows', '| BORDERLINE | BORDERLINE |')):
+            t = priced_run(100_000_000, checks=[check])
+            if not row(t).endswith(want):
+                bad.append(f'open check {check[:40]!r}: wanted {want} got {row(t)!r}')
+        raised = screen_checks()
+        for text in raised:
+            if not any(re.search(rx, text) for rx, _ in OPEN_CHECKS):
+                bad.append(f'the screen raises a check with no row in OPEN_CHECKS: {text[:80]!r}')
+        for rx, _ in OPEN_CHECKS:
+            if not any(re.search(rx, text) for text in raised):
+                bad.append(f'no check of the screen matches the OPEN_CHECKS row {rx!r}')
+        t = priced_run(8_000_000, offline=True)
+        if 'were not fetched' not in t or '| EX-AAA | N/A·NOTFOUND | N/A·NOTFOUND |' not in t:
+            bad.append('--offline with a price file must print the reason, not a figure')
+        if 'assumes no split' in t:
+            bad.append('the split assumption is printed beside tests that were not computed')
+    except Exception as e:  # noqa: BLE001
+        bad.append(f'a priced run failed: {type(e).__name__}: {e}')
+    refuse('a price file with no header', lambda: priced_run(1, csv_edit=lambda c: c.replace('# currency: USD\n', '')))
     shutil.rmtree(tmp, ignore_errors=True)
     for m in bad:
         print('  ' + m)

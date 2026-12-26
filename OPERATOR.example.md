@@ -8,6 +8,12 @@ ledger lives here — not in an assistant's memory, where it goes stale silently
   <tool, observed, not exercised | none> — the host's, not the operator's (that is § Tooling `BROWSER:`)
 - timezone: <IANA, asked at Group 0 — the date every dated item uses> · egress: <operator-stated level | observed by the
   smoke run — sourced-rate N%>
+- stated: run <the run host's capabilities, as the operator states them: chat, http_fetch, shell, ...> (q.26, q.29;
+  `modules.lock.json` grants nothing that is not on this line)
+
+## Goals (Group A, q.2a)
+- GOALS: <research only | screening | investment cases | decision support — one or more, in the operator's words>
+- PRIVATE: <what must stay private beyond the holdings themselves — names, accounts, amounts, the fact of a position>
 
 ## Philosophy (Group G)
 - HORIZON: <e.g. years to decades>

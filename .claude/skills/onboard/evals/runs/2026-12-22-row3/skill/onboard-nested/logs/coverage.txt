@@ -1,0 +1,73 @@
+COVERAGE (first print, after Group J's sweep, before § Open was written)
+  git tracking             ✗ not pushed — 10 commits ahead of origin/main · no remote yet: origin is a local path that gh cannot resolve (isPrivate not observed); https://github.com/nhalden-desk/nhalden-desk has never been pushed to   (NOT OPERATIONAL: the routines clone the remote)
+                             INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 5 stated (margin, borrowing, options, short selling, share lending; interest-bearing cash off) · policy: placement · funding · drawdown (none, stated) (+ tax treatment, IBKR separate 10-year pot, IBKR no-trade pointer, INVESTMENT CASE: required)
+                             TBD: Price, Value, Wt %, Unrl %, TOTAL VALUE — next harvest (your paste had shares and cost only)
+                             TBD: BUYING POWER and the source header row count — next harvest
+                             TBD: holdings are 47 days old (stale past 45) — refresh with /harvest-portfolio
+                             TBD: share-lending setting, read once per account (3 accounts; standing rule: off)
+                             TBD: AMANX is a fund in Merrill taxable, against your placement rule — your call
+                             TBD: duplicates, sleeve funding, single-name/sector caps, share-size rules, ticket corroboration — <not set>
+  INPUTS/standard.md       ✓ aaoifi-ss21 (2004 text, verified 2026-11-15) + fcna (2024-10-27, verified 2026-09-02) + dic-screen (2026-04-04, verified 2026-10-12) · 12 thresholds w/ numerator + denominator · readings: both · hierarchy declared (each set's own) · 14 undefined terms (14 OPEN, 0 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: AMANX/AMAGX certifier — you name Saturna's board (Dr. Mohamed Elgari, Dr. Muhammad Farooq; prospectus 2026-03-28); REFERENCE §1.7(b) names Amanie Advisors — the first M settles it from the prospectus
+                             TBD: AMANX/AMAGX index — M3 reads it from the issuer's page; lends? N/A·NOTFOUND (re-verify: M3)
+                             TBD: q.12(a) fund purification split (no document named) · q.12(b) dispose-in-full (none stated) · q.12(c) payers: all 5 held names "not stated" (the first W verifies each)
+  INPUTS/sources.md        ✓ 4 vendors · 2 fund files (www.saturna.com, monthly PDF) · egress: operator-stated (Full) — unobserved · mandate: SSRN finance + arXiv q-fin, weekly · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: each fund file's exact URL and expected row count — recorded by the first M
+                             TBD: failure modes for aaoifi.com, fiqhcouncil.org, daruliftaa.us — recorded from the first run that hits each
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief yes + demotion rule (VT, 3 misses running) · review: Noor Halden, Saturday mornings · tooling: browser y (Claude in Chrome, your Chrome), bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: GOALS and PRIVATE (q.2a) · which signal you believe leads price (q.23) · READ ON: email, phone or web (q.27)
+                             TBD: stated: run <the run host's capabilities> (q.26/q.29)
+                             ✗ selftest: 639 ✓ / 12 ✗ before the run hit the 10-minute tool limit (no RESULT line). Every hook's block and allow cases pass. The 31 failures are shipped checks whose eval files or baselines are missing from this checkout, plus template self-checks (leak-sweep template case, new_module, profile_check, e2e_check). Onboarding cannot fix them.
+  platform                 NOT OBSERVED — this session has no scheduler tool   (✗ until a live session lists it)
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    NOT YET CREATED · Claude Code cloud routines · model TBD — platform default · 6 crons (UTC) · tz America/Chicago · desk_name Halden Desk · source https://github.com/nhalden-desk/nhalden-desk
+                             TBD: model and environment_id — /routines resolves them at creation
+                             (B stays Mondays 16:43 UTC; a Saturday B, 37 11 * * 6, is proposed in § Open)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 7 exemptions (0 self-exempt) · sweep: CLEAN (70 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+                             TBD: AMDWX buy trigger · ACWI "revisit if" (watchlist.md)
+  git identity             ✓ Noor Halden <nhalden-desk@users.noreply.github.com>
+  sets                     ✓ SETS: aaoifi-ss21@0.1.0, fcna@0.1.0, dic-screen@0.1.0 · policy: waterfall: all(aaoifi-ss21, fcna) > dic-screen · overlays: none · lock: 3 entries
+  setup_check              ✓ python3 scripts/setup_check.py . → 9/9 (setup_check: 9/9)
+  STATUS: NOT OPERATIONAL — not pushed: no remote (origin is a local path; the private fork at https://github.com/nhalden-desk/nhalden-desk has never received a push)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+
+
+COVERAGE (second print, after the first-week checklist and the selftest re-run)
+  git tracking             ✗ not pushed — 13 commits ahead of origin/main · no remote yet: origin is a local path that gh cannot resolve (isPrivate not observed); https://github.com/nhalden-desk/nhalden-desk has never been pushed to   (NOT OPERATIONAL: the routines clone the remote)
+                             INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 5 stated (margin, borrowing, options, short selling, share lending; interest-bearing cash off) · policy: placement · funding · drawdown (none, stated) (+ tax treatment, IBKR separate 10-year pot, IBKR no-trade pointer, INVESTMENT CASE: required)
+                             TBD: Price, Value, Wt %, Unrl %, TOTAL VALUE — next harvest (your paste had shares and cost only)
+                             TBD: BUYING POWER and the source header row count — next harvest
+                             TBD: holdings are 47 days old (stale past 45) — refresh with /harvest-portfolio
+                             TBD: share-lending setting, read once per account (3 accounts; standing rule: off)
+                             TBD: AMANX is a fund in Merrill taxable, against your placement rule — your call
+                             TBD: duplicates, sleeve funding, single-name/sector caps, share-size rules, ticket corroboration — <not set>
+  INPUTS/standard.md       ✓ aaoifi-ss21 (2004 text, verified 2026-11-15) + fcna (2024-10-27, verified 2026-09-02) + dic-screen (2026-04-04, verified 2026-10-12) · 12 thresholds w/ numerator + denominator · readings: both · hierarchy declared (each set's own) · 14 undefined terms (14 OPEN, 0 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: AMANX/AMAGX certifier — you name Saturna's board (Dr. Mohamed Elgari, Dr. Muhammad Farooq; prospectus 2026-03-28); REFERENCE §1.7(b) names Amanie Advisors — the first M settles it from the prospectus
+                             TBD: AMANX/AMAGX index — M3 reads it from the issuer's page; lends? N/A·NOTFOUND (re-verify: M3)
+                             TBD: q.12(a) fund purification split (no document named) · q.12(b) dispose-in-full (none stated) · q.12(c) payers: all 5 held names "not stated" (the first W verifies each)
+  INPUTS/sources.md        ✓ 4 vendors · 2 fund files (www.saturna.com, monthly PDF) · egress: operator-stated (Full) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SSRN finance + arXiv q-fin, weekly · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: each fund file's exact URL and expected row count — recorded by the first M
+                             TBD: failure modes for aaoifi.com, fiqhcouncil.org, daruliftaa.us — recorded from the first run that hits each
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief yes + demotion rule (VT, 3 misses running) · review: Noor Halden, Saturday mornings · tooling: browser y (Claude in Chrome, your Chrome), bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: GOALS and PRIVATE (q.2a) · which signal you believe leads price (q.23) · READ ON: email, phone or web (q.27)
+                             TBD: stated: run <the run host's capabilities> (q.26/q.29)
+                             ✗ selftest: RESULT 751 passed, 31 failed. Every hook's block and allow cases pass. The 31 failures are shipped checks whose eval files or baselines are missing from this checkout, plus template self-checks (leak-sweep template case, new_module, profile_check, e2e_check). Onboarding cannot fix them.
+  platform                 NOT OBSERVED — this session has no scheduler tool   (✗ until a live session lists it)
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    NOT YET CREATED — WOULD CREATE · Claude Code cloud routines · model TBD — platform default · 6 crons (UTC) · tz America/Chicago · desk_name Halden Desk · source https://github.com/nhalden-desk/nhalden-desk
+                             TBD: model and environment_id — /routines resolves them at creation
+                             (B stays Mondays 16:43 UTC; a Saturday B, 37 11 * * 6, is proposed in § Open)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 7 exemptions (0 self-exempt) · sweep: CLEAN (74 data-file hits skipped by scope; first sweep: 70)
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+                             TBD: AMDWX buy trigger · ACWI "revisit if" (watchlist.md)
+  git identity             ✓ Noor Halden <nhalden-desk@users.noreply.github.com>
+  sets                     ✓ SETS: aaoifi-ss21@0.1.0, fcna@0.1.0, dic-screen@0.1.0 · policy: waterfall: all(aaoifi-ss21, fcna) > dic-screen · overlays: none · lock: 3 entries
+  setup_check              ✓ python3 scripts/setup_check.py . → 9/9 (setup_check: 9/9)
+  STATUS: NOT OPERATIONAL — not pushed: no remote (origin is a local path; the private fork at https://github.com/nhalden-desk/nhalden-desk has never received a push)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+

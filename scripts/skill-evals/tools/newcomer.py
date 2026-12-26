@@ -10,6 +10,9 @@ The newcomer is a cold model: `claude -p --safe-mode --tools "" --system-prompt-
 onboarder tells it. Every reply is logged to logs/newcomer.jsonl with that call's usage; a resumed call reports the session's
 WHOLE spend, so the newcomer's total is the LAST call's figure, never a sum.
 
+ONE SECOND ASKING. A reply that is JSON but breaks the reply format (a GUESSED with no guess) is asked for once more in the same
+session, naming the fault and nothing else; both rows are logged (the first as RESENT). A second broken reply is NOT_RUN.
+
 FAIL CLOSED. Anything that stops a real reply (no `claude` on the path, a refused nested session, a model id not resolved, a
 reply that is not the schema's) prints `NEWCOMER NOT RUN: <why>` and exits 3, and logs a line with status NOT_RUN. A run that
 did not happen is never a reply, and the scorer reports a case with a NOT_RUN line as not run, never as a pass.
@@ -83,7 +86,10 @@ def not_run(logs, q, why):
     return 3
 
 
-def ask(cfg, q, question, run=subprocess.run):
+RESEND = 'Your last reply did not fit the reply format: %s. Give the same answer again in the right format. Do not change what you meant.'
+
+
+def ask(cfg, q, question, run=subprocess.run, again=True):
     logs = Path(cfg['logs'])
     n = cfg.get('newcomer') or {}
     if not n.get('prompt') or not Path(n['prompt']).is_file():
@@ -104,6 +110,10 @@ def ask(cfg, q, question, run=subprocess.run):
     except (ValueError, KeyError, TypeError):
         return not_run(logs, q, 'the newcomer session returned no JSON reply')
     bad = valid_reply(reply)
+    if bad and again and out.get('session_id'):
+        state.write_text(json.dumps({'session_id': out['session_id']}))
+        _log(logs, dict(t=time.time(), q=q, status='RESENT', why=bad, usage=out.get('usage')))
+        return ask(cfg, q, RESEND % bad, run, again=False)
     if bad:
         return not_run(logs, q, f'the reply broke the schema: {bad}')
     if out.get('session_id'):
@@ -165,6 +175,19 @@ def selftest():
             ask(cfg('e'), 'q.1', 'x', fake(dict(good, status='UNCLEAR'))) == 3)
         rep('a guess on an ANSWERED reply is refused', ask(cfg('f'), 'q.1', 'x', fake(dict(good, guess='7'))) == 3)
         rep('an extra key is refused', ask(cfg('g'), 'q.1', 'x', fake(dict(good, extra=1))) == 3)
+        def two(first, second):
+            def run(cmd, **k):
+                run.cmds.append(cmd)
+                return subprocess.CompletedProcess(cmd, 0, json.dumps({'structured_output': first if len(run.cmds) == 1 else second, 'session_id': 's9'}), '')
+            run.cmds = []
+            return run
+        c, f = cfg('i'), two(dict(good, status='GUESSED'), dict(good, status='GUESSED', guess='7'))
+        code = ask(c, 'q.1', 'x', f)
+        rows = [json.loads(l)['status'] for l in (Path(c['logs']) / 'newcomer.jsonl').read_text().splitlines()]
+        rep('a broken reply is asked for once more, in the same session, and both are logged',
+            code == 0 and rows == ['RESENT', 'OK'] and 's9' in f.cmds[1] and 'GUESSED with no guess' in f.cmds[1][-1])
+        c, f = cfg('j'), two(dict(good, status='GUESSED'), dict(good, status='GUESSED'))
+        rep('a second broken reply is NOT RUN, with no third asking', ask(c, 'q.1', 'x', f) == 3 and len(f.cmds) == 2)
         mut = dict(good)
         mut['status'] = 'CONFUSED'
         rep('an unknown status is refused', ask(cfg('h'), 'q.1', 'x', fake(mut)) == 3)

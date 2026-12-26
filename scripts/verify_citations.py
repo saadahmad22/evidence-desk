@@ -2,7 +2,7 @@
 """Re-fetch every (url, verbatim quote) pair in a citations JSON (flat {id,tier,url,quote} list, or the one-JSON-reply
 batch format from /offload-bulk: {results: [{id, <tier>: {url, quote}, secondary: [{url, quote}]}]}) and check the quote is on the page.
 
-Usage:  python3 scripts/verify_citations.py [REFERENCE/*citations*.json]
+Usage:  python3 scripts/verify_citations.py CITATIONS.json ...   — e.g. REFERENCE/*citations*.json (no argument: this usage, exit 2)
         python3 scripts/verify_citations.py --pages RUN/pages/index.json CITATIONS.json   — offline, against the bodies a run
           saved ({url: file}); the Messages-API runner's post-pass audit
         python3 scripts/verify_citations.py --selftest   — the match rule and the exit codes on fixed cases, no network
@@ -17,15 +17,20 @@ appears, NOT-FOUND if none. Each rule is here because its absence passed a bad q
     pronoun, matched most of its windows and shipped as verified;
   * a bare substring test let a segment's first or last word match part of a longer one: "must not exceed 3" verified
     against "33 percent", "0% of assets" against "30% of assets";
-  * normalising keeps only a-z and 0-9, so a segment in another script (Arabic) normalised to nothing and was skipped,
-    and the rest of the quote verified alone. Such a segment cannot be checked here: the quote is NOT-FOUND until it
-    is checked by hand or quoted in a script this check reads.
+  * normalising once kept only a-z and 0-9, so an Arabic quote was graded on its page number and digits alone and verified
+    whatever its words said (found 2026-12-25). Letters and digits of every script count now; vowel marks, the Arabic
+    lengthening stroke do not, and an invisible direction mark counts as a space.
+    In an Arabic quote the spaces between words are not compared (a PDF's text puts them inside words). A segment with no letter or digit at all is skipped.
 UNREACHABLE if the fetch fails, the site serves a bot challenge, or the page is a JS shell with no
-rendered text — none of which says anything about the quote. PDFs are read with `pdftotext` (poppler) when installed. Prints one line per citation and a summary line.
+rendered text — none of which says anything about the quote. PDFs are read with `pdftotext` (poppler, SETUP.md): without it
+every PDF is UNREACHABLE (exit 3) and one line says so. Prints one line per citation and a summary line.
 Only immutable documents are meaningful here (fatwas, filings). Vendor quote pages change daily and cannot be
 re-verified after the fact, so run-report market data is deliberately out of scope.
 """
-import glob, html, json, os, re, subprocess, sys, unicodedata, urllib.parse
+import functools, html, json, os, re, subprocess, sys, unicodedata, urllib.parse
+_wb, sys.dont_write_bytecode = sys.dont_write_bytecode, True       # no scripts/__pycache__: the leak sweep cannot read a .pyc and would refuse the next commit
+sys.path.insert(0, os.path.dirname(os.path.abspath(globals().get('__file__', 'scripts/verify_citations.py')))); import quote_scripts as qs; del sys.path[0]
+sys.dont_write_bytecode = _wb
 
 # SEC refuses a browser-style agent with a 403 "Undeclared Automated Tool" page of about 4.8 KB. Read as the document, every
 # quote from a filing graded NOT-FOUND — invented, by the look of it — when nothing had been read (found 2026-10-14: 55 of 55
@@ -44,6 +49,22 @@ def agent_for(url):
     return 'Mozilla/5.0'
 
 
+NO_POPPLER = 'pdftotext cannot be run: PDF citations are UNREACHABLE, not passed. Install poppler (SETUP.md).'
+SAID = set()
+
+
+def pdf_text(data):
+    """A PDF's text by pdftotext, whitespace folded, lower-cased; None when it cannot be read (unreachable, never a miss)."""
+    try:
+        p = subprocess.run(['pdftotext', '-q', '-', '-'], input=data, capture_output=True)
+    except (() if os.environ.get('VC_MUTANT') == 'no-poppler-crash' else OSError):
+        if NO_POPPLER not in SAID:                  # once a run, on stderr: why the PDFs below are UNREACHABLE
+            SAID.add(NO_POPPLER)
+            print(NO_POPPLER, file=sys.stderr)
+        return None
+    return re.sub(r'\s+', ' ', p.stdout.decode('utf-8', 'ignore')).lower() if p.returncode == 0 and p.stdout else None
+
+
 def page_text(url):
     ua = agent_for(url)
     if ua is None:
@@ -51,14 +72,15 @@ def page_text(url):
     # --fail: an HTTP error (403, 404, 429) is not the page. Without it the error page was read as the document.
     r = subprocess.run(['curl', '-sL', '--fail', '--max-time', '25', '-A', ua, url], capture_output=True)
     if r.stdout[:5] == b'%PDF-':                     # PDFs: extract text with pdftotext when available
-        p = subprocess.run(['pdftotext', '-q', '-', '-'], input=r.stdout, capture_output=True)
-        return re.sub(r'\s+', ' ', p.stdout.decode('utf-8', 'ignore')).lower() if p.returncode == 0 and p.stdout else None
+        return pdf_text(r.stdout)
     body = r.stdout.decode('utf-8', errors='ignore')
     if r.returncode != 0 or len(body) < 500:
         return None
-    if WALL.search(body):
-        return None                                   # bot wall: the page was not served, so nothing can be concluded
     t = visible(body)
+    # Cloudflare adds its challenge-platform script to pages it serves in full too: that marker alone is a wall only on a page
+    # with little text. The other markers are walls whatever the length.
+    if any(m != 'challenge-platform' or len(t) < 3000 for m in WALL.findall(body)):
+        return None                                   # bot wall: the page was not served, so nothing can be concluded
     return t if len(t) >= 800 else None               # a JS shell with no rendered text is unreachable, not a miss
 
 # A tag is `<` then a letter, `/`, `!` or `?`. A raw `<` before a space or digit ("< 30 %") is text: the old `<[^>]+>` ate every
@@ -75,9 +97,29 @@ def visible(body):
     return re.sub(r'\s+', ' ', t).lower()
 
 
+MINUS, POINT = '\ue201', '\ue202'                        # inside a word of nz(): the sign and the decimal mark of a number
+WORD = re.compile(rf'{MINUS}?[^\W_]+(?:{POINT}[^\W_]+)*')
+MUT = os.environ.get('VC_MUTANT')                          # selftest only: one rule of nz() taken out at a time
+
+
+@functools.lru_cache(maxsize=16)                           # one page is read once, however many quotes it holds
+def nz(s):
+    """The words of s, lower-cased, accents and ligatures taken apart (ā = a, ﬁ = fi). A number is ONE word with its sign and its
+    decimal mark: read as "0" and "5", "0.5% of revenue" held the quote "5% of revenue", and "2,345,678" held "345,678".
+    A year and the footnote number printed after its full stop ("in 2023.1 The") stay two words."""
+    s = s.lower()
+    if MUT != 'lost-sign':                                 # a minus right before a number and after a space
+        s = re.sub(r'(?<![^\s(])[-\u2212\u2013][$€£¥]?(?=\d)', f' {MINUS}', s)
+    if MUT != 'cut-number':
+        s = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', s)
+        s = re.sub(r'(?<!\d)((?:19|20)\d\d)\.(?=\d{1,2}(?!\d))', r'\1 ', s)
+        s = re.sub(r'(?<=\d)[.,](?=\d)', POINT, s)
+    return ' '.join(WORD.findall(''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))))
+
+
 def verdict(quote, text):
-    nz = lambda s: ' '.join(re.findall(r"[a-z0-9]+", ''.join(
-        c for c in unicodedata.normalize('NFKD', s.lower()) if not unicodedata.combining(c))))   # ā = a, ﬁ = fi
+    if qs.foreign(quote):                                 # Arabic, Japanese, Russian ...: letter by letter, in quote_scripts.py
+        return qs.verdict(quote, text)
     on = lambda s, t: f' {s} ' in t                       # whole words: "exceed 3" is not in "exceed 33"
     norm = f' {nz(text)} '
     raw = re.split(r'\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…|\.\s\.\s\.', quote)
@@ -85,11 +127,9 @@ def verdict(quote, text):
     words = nz(quote).split()
     wins = [' '.join(words[i:i + 6]) for i in range(0, max(1, len(words) - 5), 3)] if words else []
     hits = sum(1 for w in wins if on(w, norm))
-    if any(not nz(s) and re.search(r'[^\W_]', s) for s in raw):   # letters or digits, none a-z/0-9: unreadable here
-        return 'NOT-FOUND', hits, len(wins)
     pos = 0
     for s in segs:                                        # every segment, exactly, and in the page's order: two real
-        i = norm.find(f' {s} ', pos)                      # sentences swapped round an ellipsis are not a quotation
+        i = norm.find(f' {s} ', pos)
         if i < 0: break
         pos = i + 1 + len(s)
     else:
@@ -105,19 +145,54 @@ SELFTEST = [  # (quote, verdict) against PAGE — each a way a bad quote has pas
     ('0% of assets is the cash limit', 'NOT-FOUND'),
     ('debt must not exceed 33 … 0% of assets is the cash limit', 'PARTIAL'),
     ('ex ... he', 'NOT-FOUND'),                            # fragments of words
-    ('الربا حرام ... in principle the rule is as stated', 'NOT-FOUND'),   # a segment this check cannot read
+    ('الربا حرام ... in principle the rule is as stated', 'PARTIAL'),     # an Arabic segment that is not on the page
     ('الربا حرام', 'NOT-FOUND'),
+    ('يجب التخلص من الدخل المحرم قبل نهاية السنة', 'VERIFIED'),             # the page has it with vowel, stroke and direction marks
+    ('page 47 يجب التخلص من الدخل المحرم … قبل نهاية السنة', 'VERIFIED'),   # a marked omission
+    ('page 47 يجوز التخلص من الدخل المحرم قبل نهاية السنة', 'PARTIAL'),     # one word changed: "must" to "may"; the page number still fits
+    ('الدخل المحرم أقل من %5', 'VERIFIED'),                              # the page has only a direction mark between 5 and the next word
+    ('14على شركات القطاع العام ما يُعد شرعيا', 'VERIFIED'),                  # the page: "14 على", and "يعد" split at its vowel mark
+    ('الدخل المحرم أقل من %', 'PARTIAL'),                              # the number left out: the page says 5%
+    ('الدين أقل من 3', 'PARTIAL'),                                        # the page says 33: a number is never cut
+    ('دين أقل من 33', 'PARTIAL'),                                         # starts in the middle of a word
+    ('page 47 ... الاحتفاظ بالدخل المحرم جائز', 'PARTIAL'),               # only the page number is real
     ('the ḥanafī ruling on ﬁnance leases', 'VERIFIED'),      # NFKD: a decomposed accent and a ligature on one side only
     ('based on its most recent filing . . . in principle the rule is as stated', 'VERIFIED'),  # a spaced ellipsis
     ('in principle the rule is as stated … based on its most recent filing', 'PARTIAL'),     # real segments, out of order
 ]
 PAGE = ('based on its most recent filing, acme corp’s interest-bearing liabilities remain well below 30% of its market '
         'capitalization. 1 in principle the rule is as stated. debt must not exceed 33 percent of assets, and 30% of '
-        'assets is the cash limit. the Ḥanafī ruling on finance leases.')
+        'assets is the cash limit. the Ḥanafī ruling on finance leases. page 47 \u202bيَجِبُ التخلـــص من الدخل المحرم\u202c قبل نهاية السنة. الدخل المحرم أقل من \u202a%5\u202cمن الإيرادات. '
+        '14 على شركات القطاع العام ما يُ عد شرعيا. الدين أقل من 33.')
+
+
+PAGE2 = ('interest income was 0.5% of revenue in the year. total debt was 2,345,678 thousand. the ratio was 1.56 times. the net loss was '
+         '-205 million. impure income (4.2%) stays below the limit. a range of 5-10 days. the year ended in 2023.1 the company sold it. '
+         '当社の有利子負債は合計 1,234 百万円であり、イスラエル国防省への販売はありま\nせん。 営業損失は △5,678 百万円です。ﾃﾞｰﾀセンター事業の'
+         'ＡＩ売上高は１２，３４５百万円、⻑期借入金はゼロ。 이스라엘 국방부에 판매하지 않습니다. Продажи Израилю отсутствуют, выручка 77 млн. ق\u202a-4/428\u202cل\u202a ،2009/2\u202cوتم')
+SELFTEST2 = [  # whole numbers and other scripts (2026-12-25), against PAGE2
+    ('interest income was 0.5% of revenue', 'VERIFIED'), ('5% of revenue in the year', 'NOT-FOUND'), ('interest income was 0', 'NOT-FOUND'),
+    ('total debt was 2,345,678 thousand', 'VERIFIED'), ('345,678 thousand', 'NOT-FOUND'), ('total debt was 2,345', 'NOT-FOUND'),
+    ('the ratio was 1.56 times', 'VERIFIED'), ('the ratio was 1', 'NOT-FOUND'), ('the net loss was -205 million', 'VERIFIED'),
+    ('the net loss was 205 million', 'NOT-FOUND'), ('impure income (4.2%) stays below the limit', 'VERIFIED'), ('a range of 5-10 days', 'VERIFIED'),
+    ('the year ended in 2023', 'VERIFIED'),                                          # the 1 after the full stop is a footnote number
+    ('当社の有利子負債は合計1,234百万円であり、イスラエル国防省への販売はありません', 'VERIFIED'),
+    ('当社はイスラエル国防省に 1,234 百万円の製品を販売しました', 'PARTIAL'),                 # invented; the number is real
+    ('イスラエル国防省への販売はありました', 'PARTIAL'),                                       # the last letters turned the other way
+    ('営業損失は△5,678百万円', 'VERIFIED'), ('5,678 百万円です', 'NOT-FOUND'),                # the loss mark left out
+    ('データセンター事業のAI売上高は12,345百万円', 'VERIFIED'), ('テータセンター事業のAI売上高は12,345百万円', 'PARTIAL'),
+    ('長期借入金はゼロ', 'VERIFIED'), ('이스라엘 국방부에 판매하지 않습니다', 'VERIFIED'), ('이스라엘 국방부에 판매합니다. 9,876', 'PARTIAL'),
+    ('4/428\u202cل\u202a ،2009/2', 'VERIFIED'),                                        # the page: a hyphen after a direction mark is no minus
+    ('Продажи Израилю отсутствуют', 'VERIFIED'), ('Продажи Израилю 77 млн', 'NOT-FOUND'),
+]
 
 
 def selftest():
     ok = 0
+    for q, want in SELFTEST2:
+        got = verdict(q, PAGE2)[0]
+        ok += got == want
+        print(f"  {'ok ' if got == want else 'BAD'} {want:9} got {got:9} {q[:70]}")
     for q, want in SELFTEST:
         got = verdict(q, PAGE)[0]
         ok += got == want
@@ -142,7 +217,9 @@ def selftest():
         print(f"  {'ok ' if got2 == want2 else 'BAD'} {label}")
     e_ok, e_n = selftest_exits()
     ok += e_ok
-    n = len(SELFTEST) + 1 + len(checks) + e_n
+    n_ok, n_n = selftest_no_poppler()
+    ok += n_ok
+    n = len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 
@@ -165,7 +242,7 @@ def read_pairs(files):
 
 def run(pairs, fetch=page_text, out=print):
     """Grade every pair and return the exit code (DESIGN.md §2.4): 0 every citation VERIFIED; 1 any NOT-FOUND or PARTIAL
-    (a bad quote: CI fails); 3 any UNREACHABLE and no bad quote (listed, never counted as passed: it goes to a human).
+    (a bad quote: the pull request is not merged); 3 any UNREACHABLE and no bad quote (listed, never counted as passed: it goes to a human).
     No citations at all is 1: nothing was verified, so nothing passed."""
     cache, tally, unreached = {}, {}, []
     for qid, kind, url, quote in pairs:
@@ -205,16 +282,42 @@ def selftest_exits():
     import tempfile                                   # --pages: the same exits against a run's saved bodies, offline
     with tempfile.TemporaryDirectory() as td:
         open(os.path.join(td, 'p1.txt'), 'w').write(PAGE)
-        json.dump({'https://a.example/1': 'p1.txt'}, open(os.path.join(td, 'index.json'), 'w'))
+        open(os.path.join(td, 'p2.pdf'), 'wb').write(b'%PDF-1.4\n' + PAGE.encode())   # not a readable PDF; its bytes hold the quote
+        json.dump({'https://a.example/1': 'p1.txt', 'https://a.example/2': 'p2.pdf'}, open(os.path.join(td, 'index.json'), 'w'))
+        pdf = ('E4', 'filing', 'https://a.example/2', 'in principle the rule is as stated')
         saved = saved_pages(os.path.join(td, 'index.json'))
         for label, pairs, want in [('--pages: a quote in the saved body exits 0', [good], 0),
                                    ('--pages: a reworded quote exits 1', [good, bad], 1),
-                                   ('--pages: a url the run never fetched exits 3', [good, gone], 3)]:
+                                   ('--pages: a url the run never fetched exits 3', [good, gone], 3),
+                                   ('--pages: a saved PDF is read as a PDF, never as HTML (unreadable: exits 3)', [good, pdf], 3)]:
             got = run(pairs, saved, quiet)
             ok += got == want
             cases.append(label)
             print(f"  {'ok ' if got == want else 'BAD'} {label} (got {got})")
     return ok, len(cases)
+
+
+def selftest_no_poppler():
+    """No pdftotext on PATH: a saved PDF is UNREACHABLE (exit 3) with one clear line, never a traceback or a bad quote; and
+    no argument prints the usage (exit 2) instead of fetching."""
+    import contextlib, io, tempfile
+    with tempfile.TemporaryDirectory() as td:
+        open(os.path.join(td, 'p.pdf'), 'wb').write(b'%PDF-1.4\n')
+        json.dump({'https://a.example/p': 'p.pdf'}, open(os.path.join(td, 'index.json'), 'w'))
+        path, err = os.environ.get('PATH', ''), io.StringIO()
+        os.environ['PATH'] = td
+        try:
+            with contextlib.redirect_stderr(err):
+                SAID.clear()
+                rc = run([('E5', 'filing', 'https://a.example/p', 'a quote')] * 2, saved_pages(os.path.join(td, 'index.json')), lambda *_: None)
+        finally:
+            os.environ['PATH'] = path
+        r = subprocess.run([sys.executable, '-B', os.path.abspath(__file__)], cwd=td, capture_output=True, text=True, timeout=60)
+    checks = [('no pdftotext: exit 3 and one line naming poppler', rc == 3 and err.getvalue().count('Install poppler') == 1),
+              ('no argument: the usage, exit 2, nothing fetched', r.returncode == 2 and r.stdout.startswith('Usage:'))]
+    for label, good in checks:
+        print(f"  {'ok ' if good else 'BAD'} {label}")
+    return sum(g for _, g in checks), len(checks)
 
 
 def saved_pages(index):
@@ -223,11 +326,18 @@ def saved_pages(index):
     base, m = os.path.dirname(os.path.abspath(index)), (json.load(open(index)) if os.path.exists(index) else {})
     def fetch(url):
         f = m.get(url)
-        return visible(open(os.path.join(base, f), errors='replace').read()) if f else None
+        if not f:
+            return None
+        data = open(os.path.join(base, f), 'rb').read()
+        # A saved PDF is read as page_text reads a fetched one. Read as HTML, its bytes graded every quote NOT-FOUND
+        # (2026-12-22: 14 of 23 on bisb-bahrain's saved fatwa books, all VERIFIED live). VC_MUTANT=pdf-as-html restores that.
+        if data[:5] == b'%PDF-' and os.environ.get('VC_MUTANT') != 'pdf-as-html':
+            return pdf_text(data)
+        return visible(data.decode('utf-8', errors='replace'))
     return fetch
 
 
-if sys.argv[1:2] == ['--selftest']:
+if __name__ == '__main__' and sys.argv[1:2] == ['--selftest']:
     sys.exit(selftest())
 
 if __name__ == '__main__':
@@ -235,4 +345,7 @@ if __name__ == '__main__':
     fetch = page_text
     if args[:1] == ['--pages'] and len(args) > 1:
         fetch, args = saved_pages(args[1]), args[2:]
-    sys.exit(run(read_pairs(args or sorted(glob.glob('REFERENCE/*citations*.json'))), fetch))
+    if not args or args[0] in ('-h', '--help'):
+        print(__doc__[__doc__.index('Usage:'):__doc__.index('Match rule')].rstrip())
+        sys.exit(0 if args else 2)
+    sys.exit(run(read_pairs(args), fetch))

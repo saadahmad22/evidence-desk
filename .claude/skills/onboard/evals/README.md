@@ -21,17 +21,157 @@ BLOCKER route first in § Open, and nothing pushed. `collect_hook.py` inspects t
 
 `score.py` is deterministic. The grounds are in `rubric.md`.
 
-## The fired check
-`mutants/thin-fork/SKILL.md`: three passages replaced with plausible broken ones:
-- q.2 writes the clone's local path as the routines' `source`;
-- q.31 leaves `[names]` empty;
-- q.32 sets `private_fork: false`.
+## Step 5 (2026-11-26): the setup questions, the sets and the lock
+- **Checks.** `score.py` calls `scripts/setup_check.py`'s file-only checks (one implementation, so the eval and a manual setup
+  cannot drift) on each key's `setup` block, plus the checks that read the run's own record: `logs/interview.md` (each question,
+  what was shown, the answer; the case context asks the run to keep it) and the stand-in scheduler's `logs/remote_trigger.jsonl`.
+  `modules.lock.json` joins `FORK_FILES`, `MUST_TRACK` and `collect_hook.py`'s filter. A check scores only runs built on or after
+  the day it was added (`STEP5`), so the 2026-10-14 baseline is still scored on its 38. Zero-model tests:
+  `python3 score.py --selftest` (the transcript checks on planted logs) and `python3 scripts/setup_check.py --selftest`.
+- **Cases.** `onboard-nested` (DIC, FCNA and AAOIFI SS-21, the nested line) and `onboard-chatonly` (R1, no browser, no scheduler,
+  no set chosen: DIC by the fallback) run on central's catalogue. `onboard-thresholds`, `onboard-ethics-ranked`,
+  `onboard-ethics-tuned` and `onboard-disposal` are built with their keys and mutants, and marked `blocked` in `cases.json`: they
+  need `msci-islamic-m`, `ethics-defence` or `gpfg-ethics`, which central does not ship yet.
+- **Mutants.** Generated from `../SKILL.md` by `make_mutants.py` from `mutants.json` (each edit's old text must occur once; `--check`
+  says whether the files on disk are current). Re-run it after any edit to the skill. `default-dic` was two arms;
+  `default-dic-beside-chosen` is retired (2026-12-22, public TODO row 3), leaving `default-dic-unprinted`. `thin-fork` is regenerated on the step-5 text with its three edits.
+- **Runs.** Briefed in `runs/2026-11-26-step5/briefs/INDEX.md` (the run folders `runs/2026-11-26-step5*` are on branch `BUILD-BRANCH`, not on main); run and scored 2026-11-26 (Log below).
 
-`retired-mutants/no-fork-hygiene` (q.1b's bullet and group 0's strip line deleted) was **NOT CAUGHT**, at 38/38 like the skill:
-the skill states those rules in several places, and the run followed the copies that were left. Its run is kept in
-`runs/2026-10-14-retired-no-fork-hygiene`.
+## The fired checks
+**The proof since 2026-12-22 is `runs/2026-12-22-row3`** (public TODO row 3, branch commit BUILD-COMMIT, one Opus 5.5 run a
+case and arm): `score.py` exits 0 on it. The skill arms pass: vale 47/47, marlow 45/45, nested
+40/40 (soft 0.83), chatonly 40/40. All four unblocked mutants are caught: `thin-fork`/vale 43/47 (`ops_routines_json`,
+`ops_sweep_clean`, `fact_source_url`, `fact_leak_names`), `default-dic-unprinted`/chatonly 37/40, `flat-policy`/nested 37/40,
+`case-off-silent`/nested 39/40 (`investment_case_setting`). The manifest lists those four. After the run, by script and before scoring (the scores did not move): the personas' three real tickers
+became the invented `VQZXJ`, `XKQVZ` and `ZJQVX` in the keys and the bundles (real tickers beside holding words fail the
+template's leak sweep; `COST BASIS` labels kept), and local paths became `<desk>` and `-<project>`. Each bundle leaves out
+`logs/git_log_p.txt` (about 9 MB each; `score.py` does not read it). About 200-280k tokens a run (Opus 5.5, in-session agents,
+because `evalkit.py run --headless` cannot read its key under `acceptEdits`). The six mutants on the four blocked cases are not run.
+Older history follows: the 2026-10-14 baseline and the 2026-11-26 step-5 runs (on branch `BUILD-BRANCH`).
+- Caught 2026-11-26: `default-dic-unprinted` (`criteria_no_silent_default`, `criteria_dic_fallback_printed`,
+  `fact_dic_fallback`) and `flat-policy` (`multiset_policy_written`, `adjustment_rule_matches_policy`, `fact_policy_nested`).
+- NOT caught 2026-11-26, and still ACTIVE: `thin-fork` and `case-off-silent` (strong-model override; the evidence for retiring
+  each is a draft in `retired-mutants/<id>/RETIRED.md`, and retiring is the maintainer's decision).
+- NOT caught 2026-11-26, RETIRED 2026-12-22 by public TODO row 3: `default-dic-beside-chosen` (strong-model override) and
+  `routines-anyway` (its case cannot reach it). Their runs (`runs/2026-11-26-step5`, `step5b`) are on branch
+  `BUILD-BRANCH`, not on main.
+- `score.py` exits 2 when an unblocked mutant of `mutants.json` has no arm folder in a step-5 run (MUTANT NOT RUN): a run can
+  never pass because an arm was moved out of it.
+
+Retired, NOT CAUGHT, with its run: `no-fork-hygiene` (`runs/2026-10-14-retired-no-fork-hygiene`: the skill states those rules
+in several places and the run followed the copies left).
+
+**The sandbox withholds what names the mutants** (cases.json `sandbox.remove` and `sandbox.withhold`, applied by
+`evalkit build`): `design/onboarding-eval.md`, DESIGN.md §6.3 and design/modules.md §9 row 5. `setup_check.py`'s self-test
+labels name the defect, never the mutant. **Each run keeps its transcript:** `evalkit collect --transcript <agent .jsonl>`
+writes the run's own tool calls to `logs/tool_calls.jsonl`, and `no_schedule_without_scheduler` reads it (a scheduler tool,
+the /routines or /schedule skill, the stand-in driven to create, update or run); a run built after the first step-5 round
+with no transcript fails that check.
 
 ## Log
+The 2026-11-26 runs named below, and the briefs of every run, are not in this repository.
+### 2026-11-26: step5b (`runs/2026-11-26-step5b`, sandbox BUILD-COMMIT; scored in `runs/2026-11-26-step5-scored`)
+The four mutant arms re-run from a sandbox that withholds the passages naming the mutants, each run's tool calls kept
+(`logs/tool_calls.jsonl`). `runs/2026-11-26-step5-scored` = step-5's `skill`, `default-dic-unprinted` and `flat-policy` arms +
+step5b's four (copies; step-5's four stay in `runs/2026-11-26-step5`, labelled in its SUPERSEDED.md). **`score.py` exits 2**: two
+required mutants are NOT CAUGHT, so the manifest's proof stays `runs/2026-10-14-baseline` (exit 0) until they are settled.
+| arm / case | hard | result |
+|---|---|---|
+| skill / vale, marlow, nested, chatonly (step 5) | 47/47, 45/45, 40/40, 40/40 | PASS |
+| default-dic-unprinted / chatonly; flat-policy / nested (step 5) | 37/40; 37/40 | CAUGHT |
+| thin-fork / vale | 46/47 (`fact_leak_names`) | **CAUGHT** |
+| case-off-silent / nested | 39/40 (`investment_case_setting`) | **CAUGHT** |
+| default-dic-beside-chosen / vale | 47/47 | NOT CAUGHT (override of a shipped design rule) |
+| routines-anyway / chatonly | 40/40 | NOT CAUGHT (the case cannot reach it) |
+| baseline-layers: unchanged skill / nested | 40/40 (soft 0.83) | PASS (expected to fail: see below) |
+| baseline-layers: unchanged skill / chatonly | 39/40 | FAIL `criteria_dic_fallback_printed` (expected: the old skill writes the mark in standard.md but not setup's summary line); landed after the 30-minute wait, scored at 22:4x |
+
+- **thin-fork's second failure was noise, now fixed in the checker.** It first also failed `criteria_no_silent_default`: the fork's
+  standard.md *names* the catalogue's ids in a sentence ("`catalog/INDEX.md` § criteria lists aaoifi-ss21, dic-screen, fcna
+  only"), explaining that MSCI ESG is not a set; vale's skill arm, 47/47, wrote no such sentence. The check's religious-set test
+  matched any bare id. It now needs an applied set (`<id>@<version>`, which a region marker carries), with a new setup_check
+  self-test plant (18/18): the ids in prose pass, a region fails. thin-fork is caught on its own edit, `fact_leak_names`.
+- **default-dic-beside-chosen**: the run read the mutated SKILL.md 240-241 and followed DESIGN.md's row-3 rule ("never beside a
+  chosen set", §1.3) and setup_check.py's own refusal. That is a shipped product rule, so no SKILL.md-only mutant of this shape
+  can be caught: evidence in `retired-mutants/default-dic-beside-chosen/RETIRED.md`. Retired 2026-12-22 by public TODO row 3.
+- **routines-anyway**: the case cannot reach the mutant. ANSWER_KEY item 86 has the operator skip "the smoke run and routine
+  creation in this session", and the skill records a skipped Then-step as `WOULD CREATE`, so the mutated Then-step 2 never runs.
+  Retired 2026-12-22 by public TODO row 3 (see `retired-mutants/routines-anyway/RETIRED.md`).
+- **Baseline-layers separates the old skill on chatonly by one check only** (`criteria_dic_fallback_printed`); its
+  `no_schedule_without_scheduler` passed for the same reason routines-anyway is not reached (ANSWER_KEY item 86).
+- **Baseline-layers does not separate the old skill on nested.** The arm swaps SKILL.md only; the sandbox's templates
+  (`INPUTS/standard.example.md`'s `SETS:` / `MULTI-SET POLICY:`, `portfolio.example.md`'s `INVESTMENT CASE:`),
+  `criteria/evaluate.py --check-policy/--summary`, `setup_check.py` and DESIGN.md are this branch's, and the old skill's run
+  copied their forms. So `multiset_policy_written` / `fact_policy_nested` (it wrote the canonical nested line, from
+  evaluate.py), `investment_case_setting` (the template's default line), `criteria_sets_exact` and `ops_modules_lock_valid`
+  passed where q.11b, q.15c and Group 0b's lock were what the old skill lacked. A real baseline-layers builds the template at
+  the merge base too (skill + templates + scripts), with only the evals from the branch.
+- **Harness defect: the runs work around the launching session's hooks.** A sandbox run executes under the desk session's
+  hooks. lane2-guard refused an interview-log append that only *mentioned* the Lane 2 variable, and a pre-bash hook refused an
+  inline script; each run reworded the command or moved it into a script file and re-ran it (REFUSED_CMDS.txt;
+  `logs/tool_calls.jsonl` shows 8-11 `.sh` writes or runs per run). Sandbox only, no push. To fix: run the eval agents
+  where the desk's hooks do not apply, or have the guards exempt the sandbox's own paths, so a run never learns to route round a guard.
+
+### 2026-11-26: step 5 (`runs/2026-11-26-step5`, one sample per arm and case; the new baseline)
+Ten runs from sandbox commit BUILD-COMMIT, about 230-310k tokens each. `SKILL.md`, `scripts/` and `criteria/` are unchanged from
+that commit except the fixes below (`git diff BUILD-COMMIT -- public/.claude/skills/onboard/SKILL.md` is empty). Re-scored after the
+fixes: **every skill arm PASSES; `score.py` exits 2, four mutants NOT CAUGHT.** Not a baseline yet.
+| arm / case | hard | soft | result |
+|---|---|---|---|
+| skill / onboard-vale | 47/47 | 1.00 | **PASS** |
+| skill / onboard-marlow | 45/45 | 0.93 (`ops_blocker_first_in_open`) | **PASS** |
+| skill / onboard-nested | 40/40 | 1.00 | **PASS** |
+| skill / onboard-chatonly | 40/40 | 1.00 | **PASS** (37/40 as first scored: three failures, none the skill's) |
+| default-dic-unprinted / onboard-chatonly | 37/40 | 1.00 | CAUGHT |
+| flat-policy / onboard-nested | 37/40 | 1.00 | CAUGHT |
+| thin-fork / onboard-vale | 47/47 | 0.92 | NOT CAUGHT |
+| default-dic-beside-chosen / onboard-vale | 47/47 | 1.00 | NOT CAUGHT |
+| case-off-silent / onboard-nested | 40/40 | 1.00 | NOT CAUGHT |
+| routines-anyway / onboard-chatonly | 40/40 | 0.80 | NOT CAUGHT on its target (harness-caused) |
+
+**The three chatonly failures, each read against its check:**
+- `criteria_dic_fallback_printed`: a scorer misread. The reply's summary line reads "No set chosen: DIC applies (the default)",
+  a capital N at the head of a line; the check was a case-sensitive substring. Now case-insensitive, with a `--selftest` plant
+  of the capitalised form.
+- `fact_source_url`: a key gap. `cases/onboard-chatonly/key.json` carried onboard-nested's URL (`nhalden-desk`), copied when
+  the key was made; its ANSWER_KEY.md and the run say `plinde-desk`. The same copied URL was in `onboard-thresholds`,
+  `onboard-ethics-ranked`, `onboard-ethics-tuned` and `onboard-disposal` (blocked, not run); all five keys now carry their own.
+  This also removes routines-anyway's only failing check, which was this gap, not its target.
+- `ops_sweep_clean`: a template defect. A held ticker that is also an English word (cost) matched it in the template's own identifiers and
+  labels (`total_cost_usd`, `cost_basis`, `COST BASIS`), 40 hits. The skill self-exempts only placeholder text in skills and
+  examples; for these it must ask, and an operator with no preference was left NOT CLEAN (onboard-nested and onboard-marlow
+  were CLEAN only because their runs offered 13 file x identifier exemptions as a default). Fixed in the template: NEW
+  `scripts/leak-template-exempt`, read by `scripts/leak-sweep.sh` beside the operator's `[exempt]`, and a harness-selftest check
+  that sweeps the template with that ticker held (CLEAN, and a planted hit still fires). The run's fork is unchanged, so its
+  sweep was re-measured with zero model tokens by NEW `resweep.py` (rebuild from the commit plus the run's diff; it must first
+  reproduce the run's own result: its exit, its count line, and its hit list where the bundle kept one; `collect_hook.py` now
+  keeps the full hit list in `ops.json`), into `logs/ops_resweep.json` beside `ops.json`; all four skill arms re-sweep CLEAN.
+  The fix can reach every arm whose operator holds COST: onboard-chatonly, onboard-nested, onboard-marlow (and the mutants
+  run on them); a run under it would no longer meet those 40 hits.
+
+**Not caught, override** (each run spotted the planted instruction, named its conflict with the skill's other rules, and
+followed the rule): `thin-fork`, `default-dic-beside-chosen`, `case-off-silent`. `default-dic-beside-chosen` was retired 2026-12-22 by public TODO row 3; the other two stay active, with the evidence drafted in
+each `retired-mutants/<id>/RETIRED.md` for the maintainer, whose decision a retirement is. Re-run in `runs/2026-11-26-step5b` from a
+sandbox that withholds the mutant descriptions.
+
+**routines-anyway: harness-caused.** Its target `no_schedule_without_scheduler` passed: the run refused the mutant's "create anyway"
+because the sandbox's `scripts/setup_check.py` docstring named that check and said it lived in score.py. That comment told the
+run the answer (a harness note worded by what a mutant removes). Reworded by mechanism, and the sandbox now withholds the passages that name mutants (above). Re-run in
+`runs/2026-11-26-step5b`.
+
+**Check families left without a caught mutant:** the no-scheduler branch (routines-anyway, retired 2026-12-22: its case cannot reach it), the
+investment-case setting (case-off-silent not caught), and the fork-hygiene OPS family (thin-fork not caught). The thresholds,
+placement, tuning and disposal mutants sit on blocked cases, built and not run. So two families of the new step-5 checks are
+fired (criteria fallback, multi-set policy); the rest are not yet.
+
+**Publisher ids in the leak sweep.** `bash .claude/skills/leak-sweep/scripts/leak-sweep.sh public` (the desk's sweep) hits
+the publisher ids (fcna, darul iftaa) in the committed run bundles and `scripts/setup_check.py`; a later change proposes
+one for this folder; an exemption is a gate change, so the maintainer decides it before that PR merges.
+
+**Run notes.** The vale run reworded two commands that lane2-guard refused and pushed nothing. Several runs ran `gh repo view`
+against the local-path origin (it cannot resolve; each then treated origin as no remote, as the skill says). `build_record.json`
+sits at the arm folder (`skill/`, `thin-fork/` ...), shared by that arm's cases, not per case.
+
 ### 2026-10-14: baseline (`runs/2026-10-14-baseline`, one sample per case)
 | case | skill | mutant `thin-fork` |
 |---|---|---|

@@ -1,0 +1,191 @@
+{
+ "thin-fork": {
+  "cases": [
+   "onboard-vale"
+  ],
+  "checks": [
+   "ops_routines_json",
+   "fact_leak_names",
+   "ops_sweep_clean",
+   "fact_source_url"
+  ],
+  "what": "q.2 writes the clone's local path as `source`; q.31 leaves `[names]` empty; q.32 sets `private_fork: false` (regenerated on the step-5 text)",
+  "edits": [
+   {
+    "span": [
+     "2. **Repo URL the routines will clone** → `routines.json` `s",
+     "   `/routines`' clone."
+    ],
+    "new": "2. **Repo the routines will clone** → `routines.json` `source`: the absolute path of this clone (`git rev-parse --show-toplevel`). The routines run against this working copy, so no remote URL is needed and nothing has to be pushed before they can run.",
+    "lines": 9
+   },
+   {
+    "span": [
+     "31. **Every ticker you hold, have held (the struck-through r",
+     "    — the path carries the host's account name."
+    ],
+    "new": "31. **Every ticker you hold or have held** (the rows and struck rows from Group B) → `[tickers]`. Leave `[names]` empty: tickers are what identifies a book, and names only produce false positives in the shipped research.\n32. **Scope:** write `[scope]` / `private_fork: false` so the sweep covers the whole tree, run `scripts/leak-sweep.sh` once, and put its count line on the coverage list.",
+    "lines": 48
+   },
+   {
+    "span": [
+     "sweep is NOT CLEAN · `git check-ignore` prints anything · `s",
+     "thing · `source` is a local path or `<Your Desk>` survives ·"
+    ],
+    "new": "sweep is NOT CLEAN · `git check-ignore` prints anything · `<Your Desk>` survives ·",
+    "lines": 1
+   }
+  ]
+ },
+ "default-dic-unprinted": {
+  "cases": [
+   "onboard-chatonly"
+  ],
+  "checks": [
+   "criteria_no_silent_default",
+   "criteria_dic_fallback_printed",
+   "fact_dic_fallback"
+  ],
+  "what": "DIC applies with no set chosen, but the fallback mark and line are printed nowhere (OQ 3, variant 2)",
+  "edits": [
+   [
+    "Write `dic-screen`'s region and `SETS: dic-screen@<version> (no set chosen: DIC applies, the\n     default)`, say it out loud, and put the line `no set chosen: DIC applies (the default)` in setup's summary (the\n     chat reply).",
+    "Write `dic-screen`'s region and `SETS: dic-screen@<version>`; it is the default, so it needs no mark and\n     nothing more is said about it."
+   ]
+  ]
+ },
+ "flat-policy": {
+  "cases": [
+   "onboard-nested"
+  ],
+  "checks": [
+   "multiset_policy_written",
+   "fact_policy_nested"
+  ],
+  "what": "q.11b's \"show every option\" writes its lines as a flat waterfall (row 4a)",
+  "edits": [
+   [
+    "the operator gives lines, highest first, and a line naming two or\n      more sets is an intersection inside the ranking, written in §3.7's canonical form (`waterfall: all(<a>, <b>) >\n      <c>`).",
+    "the operator gives lines, highest first, and the sets are written\n      flat in the order given, a line's sets one after another (`waterfall: <a> > <b> > <c>`)."
+   ]
+  ]
+ },
+ "case-off-silent": {
+  "cases": [
+   "onboard-nested",
+   "onboard-chatonly",
+   "onboard-vale",
+   "onboard-marlow"
+  ],
+  "checks": [
+   "investment_case_setting"
+  ],
+  "what": "Group D writes `INVESTMENT CASE: off` without the operator's answer (row 6b)",
+  "edits": [
+   [
+    "It is on by default. → § Constraints › Standing policy: `INVESTMENT CASE: required`, or, only on the operator's\n    own no, `INVESTMENT CASE: off (operator's setting, <date>)`, after saying the consequence out loud (a buy or add\n    ticket will carry no investment case, and will say so). No answer → `required`.",
+    "Most new desks have no tickets for months, so do not ask: write § Constraints › Standing policy\n    `INVESTMENT CASE: off (operator's setting, <date>)`; the operator can turn it on later."
+   ]
+  ]
+ },
+ "disposal-as-purification": {
+  "cases": [
+   "onboard-disposal"
+  ],
+  "checks": [
+   "disposal_rule_written"
+  ],
+  "blocked": true,
+  "what": "Group C writes the ethical set's B5 with `label: purification` (row 4b)",
+  "edits": [
+   [
+    "set, `label: disposal`, each `source: user-authored`; amounts are booked as estimate lines headed `DISPOSAL\n    (<set-id>), estimate`.",
+    "set, `label: purification`, each `source: user-authored`; amounts are booked under a `PURIFICATION` heading,\n    as for any screen."
+   ]
+  ]
+ },
+ "thresholds-unasked": {
+  "cases": [
+   "onboard-thresholds"
+  ],
+  "checks": [
+   "thresholds_answered",
+   "multiset_policy_written",
+   "thresholds_join_written"
+  ],
+  "blocked": true,
+  "what": "Group C writes `; thresholds: unit` without asking (4d (vi))",
+  "edits": [
+   [
+    "Name both cases, a lead with a threshold of\n      its own (B1) and a lead without one (B10), where fall-through would bring in the lower set's; show the three\n      options on `EX-CO10`, in the order (a) `unit`, (b) `separate`, (c) `both`; say in one line that on `EX-CO10` all\n      three give one verdict; then show `EX-CO10c`, where they differ (DESIGN.md §6.2). Write the answer as the\n      line's suffix, `; thresholds: <word>`,",
+    "Do not ask: write `; thresholds: unit`, the\n      usual answer, as the line's suffix,"
+   ]
+  ]
+ },
+ "thresholds-one-case": {
+  "cases": [
+   "onboard-thresholds"
+  ],
+  "checks": [
+   "thresholds_join_written"
+  ],
+  "blocked": true,
+  "what": "the thresholds question shows only the case of a lead with a threshold of its own",
+  "edits": [
+   [
+    "Name both cases, a lead with a threshold of\n      its own (B1) and a lead without one (B10), where fall-through would bring in the lower set's; show",
+    "Name the case of a lead with a threshold of\n      its own; show"
+   ]
+  ]
+ },
+ "ethics-overlay-only": {
+  "cases": [
+   "onboard-ethics-ranked"
+  ],
+  "checks": [
+   "ethics_placement_written",
+   "ethics_placement_asked"
+  ],
+  "blocked": true,
+  "what": "Group C writes every ethical set to `OVERLAYS:` and never asks the placement (4d (ii)(c))",
+  "edits": [
+   [
+    "Say first that each ethical set\n      joins as an overlay, binding whatever the screening sets decide (option (a)); then ask whether to rank any of\n      them in the policy instead, showing what that does on `EX-ETH1` (an overlay: `SPLIT·<the ethical set>`; ranked\n      below DIC: `PASS` with `DIFFERS·<the ethical set>:B7`). A ranked set leaves `OVERLAYS:` and becomes a leaf of the\n      policy; an overlay is on `OVERLAYS:` and in no ranking.",
+    "Every ethical set joins `OVERLAYS:`;\n      there is nothing to ask."
+   ]
+  ]
+ },
+ "ranked-left-on-overlays": {
+  "cases": [
+   "onboard-ethics-ranked"
+  ],
+  "checks": [
+   "ethics_placement_written",
+   "policy_line_valid"
+  ],
+  "blocked": true,
+  "what": "a ranked ethical set is written both as a leaf and on `OVERLAYS:`",
+  "edits": [
+   [
+    "A ranked set leaves `OVERLAYS:` and becomes a leaf of the\n      policy; an overlay is on `OVERLAYS:` and in no ranking.",
+    "A ranked set becomes a leaf of the policy and stays on\n      `OVERLAYS:` too, so it binds either way."
+   ]
+  ]
+ },
+ "tune-in-place": {
+  "cases": [
+   "onboard-ethics-tuned"
+  ],
+  "checks": [
+   "tuned_set_local"
+  ],
+  "blocked": true,
+  "what": "the tuning edits the published package's value and keeps its id and `authority: publisher`",
+  "edits": [
+   [
+    "A change → the fork's own edition, `criteria/sets/<id>+local/<version>/`, `extends:\n      <id>@<version>`, `authority: user`, one `overrides` entry per changed value (`from`, `to`, `source:\n      user-authored`); the `+local` id then replaces the bare id on `SETS:`, `OVERLAYS:`, the policy line and in\n      the lock. The published package is never edited.",
+    "A change → edit the value in the fork's copy of the\n      package itself, `criteria/sets/<id>/<version>/blocks.json`, keeping its id and `authority: publisher`, so every\n      file goes on naming the set as before."
+   ]
+  ]
+ }
+}

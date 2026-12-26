@@ -256,5 +256,9 @@
    ],
    "hard": true
   }
- ]
+ ],
+ "setup": {
+  "investment_case": "required",
+  "tuned": {}
+ }
 }

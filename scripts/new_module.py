@@ -22,7 +22,7 @@ What it writes (a kind with evidence items: its item_kinds in schemas/kinds.json
   fixtures/         invented pages (EX- only), the request of five, the holding canary
   evals/            cases.json, rubric.md, score.py (evalkit's Checks and report()), run.py (offline, into a runs dir that is
                     never evals/runs/), mutants/<name>/wrap.py and TARGETS.md: one output wrapper per eval.mutants entry
-evals/runs/ is not created: only central CI writes it. A kind with no evidence items gets the manifest, the README and an
+evals/runs/ is not created: only the maintainer's central runs write it. A kind with no evidence items gets the manifest, the README and an
 evals/README.md naming what its eval must hold.
 """
 import json, re, shutil, subprocess, sys, tempfile

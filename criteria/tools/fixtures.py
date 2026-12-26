@@ -33,6 +33,8 @@ if __name__ == '__main__':
         old = json.load(open(f)); cos, cases = build(sid, load(f))
         ok = cases == old['cases']
         print('fixtures selftest:', 'PASS (recomputing aaoifi-ss21 reproduces its committed cases)' if ok else 'FAIL'); sys.exit(0 if ok else 1)
+    if len(sys.argv) != 3 or sys.argv[1].startswith('-'):
+        print(__doc__); sys.exit(0 if sys.argv[1:] in (['-h'], ['--help']) else 2)
     sid, specf = sys.argv[1], sys.argv[2]
     pkg = ROOT / f'criteria/sets/{sid}/0.1.0'
     cos, cases = build(sid, load(specf))

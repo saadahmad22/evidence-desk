@@ -407,6 +407,8 @@ def selftest():
 
 
 def main(argv):
+    if argv[:1] in (['-h'], ['--help']):
+        print(__doc__); return 0
     if argv[:1] == ['--selftest']:
         return selftest()
     through = None

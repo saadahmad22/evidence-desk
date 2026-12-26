@@ -64,5 +64,9 @@ sets `LEDGER/allocation_rules.md`. Leave a line as `<not set>` rather than delet
 
 - Max single effective position (after look-through): `<not set>`
 - Max sector or factor share: `<not set>`
+- INVESTMENT CASE: required
 - Placement rules (which instruments belong in which account): `<not set>`
 - Decided in advance for a large drawdown: `<not set>`
+
+`INVESTMENT CASE` says whether every buy or add ticket carries a full written case: `required`, or `off (operator's setting, <date>)`
+(`/onboard` q.15c).

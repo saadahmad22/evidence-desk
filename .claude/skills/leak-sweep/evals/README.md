@@ -39,7 +39,7 @@ rerun this eval.
 
 ### 2026-10-14: rerun after a private-side script fix (`runs/2026-10-14-script-after-fix-1`)
 Unchanged: **17 of 18**, mutant caught on 12, no regression. That fix changed only the private script, so
-`public/scripts/leak-sweep.sh` still misses `entry_zsuk`. The fix has to be ported (via `/sync-public`), and then this eval
+`public/scripts/leak-sweep.sh` still misses `entry_zsuk`. The fix has to be ported, and then this eval
 rerun; `leak-lowercase-field` should flip.
 
 ### 2026-10-14: rerun after the identifier-segment fix was ported (`runs/2026-10-14-script-after-fix-2`)

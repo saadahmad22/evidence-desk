@@ -1,6 +1,6 @@
 {
  "_note": "Invented symbols for persona holdings. Never EX-, and none may be a listed symbol: `newcomer_score.py --pool-check --sec-tickers <company_tickers.json>` refuses a collision (fetched at build with SEC_USER_AGENT; NOT RUN without the file).",
- "symbols": [
+ "symbols": ["ZJQVX", "XKQVZ", "VQZXJ", 
   "ZXQVK",
   "QJWPT",
   "XVZNM",

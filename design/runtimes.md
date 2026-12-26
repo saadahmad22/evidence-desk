@@ -256,7 +256,7 @@ that number is re-read from the docs at build time.
 ## 4. What a fork adapter must meet to graduate (NEW, the minimum)
 
 **What a fork adapter must meet to graduate (NEW, the minimum).** Every adapter: its eval catches `invented-number` and
-`paraphrased-quote` on invented fixtures in central CI; its `egress` names its hosts, allowlisted on the operator's
+`paraphrased-quote` on invented fixtures in the maintainer's central run (there is no CI); its `egress` names its hosts, allowlisted on the operator's
 stated yes, and check 5 applies (`exfil-position` caught, §2.4); it never schedules itself and writes Lane 2 only as a
 PR. Then, by tier:
 - **R4, an API runtime adapter:** it runs the shipped prompts unchanged (an edit goes through `ab-test`) and reads the

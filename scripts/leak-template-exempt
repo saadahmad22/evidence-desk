@@ -1,0 +1,32 @@
+# leak-template-exempt -- verified false positives in the TEMPLATE's own shipped files, read by leak-sweep.sh beside the
+# operator's .leak-patterns [exempt] (same format: file-regex::pattern-regex, same refusals: no empty-matching part, no
+# whole-file exemption). Ship-owned: edit it here, in the template, never in a fork.
+# Why (onboard eval 2026-11-26-step5, case onboard-chatonly): a held ticker that is also an English word matched that word in
+# the template's own code identifiers and placeholder labels 40 times (the lines below). None is operator data, and nothing
+# but adjudicating 13 file x identifier pairs by hand made the sweep CLEAN; an operator with no preference was left NOT
+# OPERATIONAL, every push blocked. harness-selftest.sh sweeps the template with that ticker held and fails on any hit, so a new
+# identifier added to a shipped file lands here or fails the build.
+# Placeholder labels
+scripts/leak-template-exempt::COST BASIS|total_cost_usd|cost_stated_first|rev_lending_high_cost|cost_basis|cost_usd|cost_of|stage_cost|cost_unlabelled|r1_cost|x5_costdec|z6_errcost|total_cost_u|EVIL_COST|cost_label
+\.claude/skills/onboard/SKILL\.md::COST BASIS
+INPUTS/portfolio\.example\.md::COST BASIS
+scripts/run_mutants\.py::COST BASIS
+scripts/skill-evals/operators/::COST BASIS
+# Code identifiers and design text
+DESIGN\.md::total_cost_usd
+design/(onboarding-eval|runtimes)\.md::total_cost_usd|cost_stated_first
+criteria/blocks\.json::rev_lending_high_cost
+design/ethics-sets\.md::rev_lending_high_cost
+modules/input/coverage-map/src/(map_validate|selftest)\.py::cost_basis
+scripts/export_schema\.py::cost_basis
+modules/reasoning/claude-code/src/(headless_check|run_headless)\.py::total_cost_usd
+modules/reasoning/messages-api/(conformance/kit|src/runner)\.py::total_cost_usd|cost_usd|cost_of
+# Added 2026-12-22 (a later change, cloud run on BUILD-COMMIT): identifiers in files main gained after (run-control tools, two criteria sets)
+LESSONS\.md::stage_cost
+TODO\.md::stage_cost
+criteria/sets/(bbi-sase|ftse-idealratings)/::rev_lending_high_cost
+scripts/harness-selftest\.sh::stage_cost|cost_unlabelled|r1_cost|x5_costdec|z6_errcost
+scripts/skill-evals/(evalkit|tests/fake_claude|tools/newcomer)\.py::total_cost_usd
+scripts/stage_cost\.py::stage_cost|total_cost_usd|total_cost_u|r1_cost
+scripts/stream_census\.py::stage_cost|total_cost_usd|EVIL_COST
+scripts/tokens\.py::total_cost_usd|cost_label|cost_unlabelled

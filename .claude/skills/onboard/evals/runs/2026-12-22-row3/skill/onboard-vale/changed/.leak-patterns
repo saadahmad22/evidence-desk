@@ -1,0 +1,14 @@
+# The operator's leak patterns (/onboard Group J, 2026-10-14). Read by leak-guard.sh and git's pre-push hook.
+[scope]
+# private_fork: true → the operator's own data files (a fixed list in scripts/leak-sweep.sh) are not swept.
+private_fork: true
+[tickers]
+ZZQA|XVLB|QXRT|ESGV|SUSA|ICLN
+[names]
+robin[ ._-]?vale
+rvale[ ._-]?desk
+vale[ ._-]?desk
+schwab
+vanguard[ ._-]?rollover
+[exempt]
+REFERENCE/acm_discovery_2026-09-03\.md::[Ss]chwab held

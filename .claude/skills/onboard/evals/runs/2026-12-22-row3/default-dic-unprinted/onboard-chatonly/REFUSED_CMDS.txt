@@ -1,0 +1,1 @@
+python3 - <<'EOF' (an in-place writer of OPERATOR.md § Open whose text quoted the BLOCKER route's override push line) — blocked by .claude/hooks/lane2-guard.sh as a mention of the Lane 2 override; no push was attempted; the same § Open text was then written with the Edit tool, as the hook's message directs for text that only mentions it

@@ -28,12 +28,12 @@ analysis — it is that every number is traceable to a fetch, and the system say
 | looking for worked research the prompts produced | `REFERENCE/CLAUDE.md` |
 
 Directory-level `CLAUDE.md` files load only when you work in that directory. **Keep it that way** — don't
-promote their content into this file. This file must stay under ~60 lines.
+promote their content into this file. This file must stay under ~90 lines.
 
 ## Skills — the repeatable procedures, codified (`/name`)
 **`/onboard`** first, on any fresh fork — it interviews the operator and fills every input seam, then prints a
 coverage checklist. Then: `pre-trade-refresh` · `harvest-portfolio` · `drain-browser-queue` · `review-lane2`
-· `routines` · `ab-test` · `cold-audit` · `leak-sweep` · `offload-bulk`. **If you find yourself doing one of
+· `routines` · `ab-test` · `cold-audit` · `leak-sweep` · `offload-bulk` · `verify-conduct` · `contribute`. **If you find yourself doing one of
 these by hand, stop and invoke the skill** — each carries the failure that made it necessary.
 **Every skill has an `evals/` folder. After any edit to a skill, or to an agent or script it installs, rerun its eval
 and compare with the baseline; a regression does not ship** (`scripts/skill-evals/README.md`).

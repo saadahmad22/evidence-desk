@@ -47,6 +47,10 @@ MUTANTS = {
         ("        if COMMON_TAG.search(tag or ''):\n            return ('other', None)\n", ""),
     'finance leases tagged only in XBRL are not added (one 10-Q read $9,185M as 0)':
         ("    return [{'side': 'liability', 'caption': f'Finance lease liabilities (", "    return [] and [{'side': 'liability', 'caption': f'Finance lease liabilities ("),
+    'an XBRL lease loses the record that carries it (the E-line would have nothing to quote)':
+        ("'via': 'xbrl_fact', 'source': (sources or {}).get(t)}", "'via': 'xbrl_fact', 'source': None}"),
+    'any failed lease lookup reads as "the filer has none" (a timeout turns debt into zero)':
+        ("            if e.code != 404:\n                raise\n", "            pass\n"),
     'a row that names a lease does not stop the XBRL add (double count)':
         ("            any(l['class'] in ('debt', 'lease', 'review') and re.search(r'lease',", "            any(False and re.search(r'lease',"),
     "a capitalization sheet's equity total does not close the equity block (WTRG, YORW and two other utilities: debt $0)":

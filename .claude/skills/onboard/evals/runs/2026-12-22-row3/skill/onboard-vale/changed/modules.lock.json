@@ -1,0 +1,91 @@
+{
+ "lock": "modules.lock/1",
+ "profile": null,
+ "modules": [
+  {
+   "id": "reasoning.routine-w",
+   "version": "0.1.0",
+   "digest": "f8d5e24fdda19407376c6bd2955407a72c943ade6318f8740f2b90c5cc1ce739",
+   "granted": {
+    "chat": "stated:run",
+    "http_fetch": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  },
+  {
+   "id": "reasoning.routine-x",
+   "version": "0.1.0",
+   "digest": "4216a43debb12e647204c01dd145d0e5e584138d3d5084b2e5e82cc2dcb424e9",
+   "granted": {
+    "chat": "stated:run",
+    "http_fetch": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  },
+  {
+   "id": "reasoning.routine-d",
+   "version": "0.1.0",
+   "digest": "53bc7540a602c82df9884f79f8a1c5808413a5ef2d399931ba6005f2b93d46ef",
+   "granted": {
+    "chat": "stated:run",
+    "http_fetch": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  },
+  {
+   "id": "reasoning.routine-m",
+   "version": "0.1.0",
+   "digest": "d4359b075d39ba18ea5f2a563ccc243e7972ac210afc7ccbeeb5b532b2e4adca",
+   "granted": {
+    "chat": "stated:run",
+    "http_fetch": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  },
+  {
+   "id": "reasoning.routine-q",
+   "version": "0.1.0",
+   "digest": "8c9957bc0f647e5e8e3182117d2699194517d045f58a70aeabc4fca25cd20ec5",
+   "granted": {
+    "chat": "stated:run",
+    "http_fetch": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  },
+  {
+   "id": "output.digest-weekly",
+   "version": "0.1.0",
+   "digest": "8db116f4e71dfbc2c3754218fcae2e71a787f0fba6246d32bb32005d49259191",
+   "granted": {
+    "chat": "stated:run",
+    "http_fetch": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  },
+  {
+   "id": "output.ledger-patch",
+   "version": "0.2.0",
+   "digest": "0191f972b611e0f5daf347e7833420db7798e6d69073d6218331c5a1dcff28bd",
+   "granted": {}
+  },
+  {
+   "id": "output.run-report",
+   "version": "0.2.0",
+   "digest": "e87ab0d79941ca8a5a76a744bc0df9ac3f62d8d297ef3780e8f7bff53bdfcf77",
+   "granted": {}
+  },
+  {
+   "id": "output.ticket",
+   "version": "0.2.0",
+   "digest": "79631d68c3295727073e024ae865833c007d6e51e244aa685350993c4612d6da",
+   "granted": {}
+  }
+ ],
+ "overrides": []
+}

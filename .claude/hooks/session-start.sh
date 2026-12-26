@@ -39,7 +39,7 @@ echo "── evidence-desk: what needs a human ──"
 p="$(grep -m1 -E '^pending_prs:' LEDGER/last_run.md 2>/dev/null)"; echo "pending_prs → ${p:-'(no last_run yet)'}"
 n=$(grep -cE '\| *QUEUED *\|' LEDGER/x_queue.md 2>/dev/null); echo "x_queue     → ${n:-0} QUEUED"
 n=$(grep -cE '\| *QUEUED *\|' LEDGER/browser_queue.md 2>/dev/null); echo "browser_q   → ${n:-0} QUEUED  (drain: /drain-browser-queue)"
-as="$(grep -m1 -E '^AS_OF:' INPUTS/portfolio.md 2>/dev/null | awk '{print $2}')"
+as="$(grep -m1 -E '^AS_OF:' INPUTS/portfolio.md 2>/dev/null | sed -E -e 's/^AS_OF: *<([^>]*)>.*/\1/' -e t -e 's/^AS_OF: *//' -e 's/ .*//')"
 [ -n "$as" ] && echo "portfolio   → AS_OF $as  (refresh: /harvest-portfolio)"
 [ -f .leak-patterns ] || echo "⚠ .leak-patterns missing — the push guard cannot protect you. Run /onboard Group J."
 # The local mail channel (email-connector, modules/output/notify-email-connector): what is waiting to be mailed, only when

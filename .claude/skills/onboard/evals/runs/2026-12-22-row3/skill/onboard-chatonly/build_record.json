@@ -1,0 +1,10 @@
+{
+ "skill": "onboard",
+ "case": "onboard-chatonly",
+ "arm": "skill",
+ "base": "6f0f286f0c49f77901693924c965ed9758c13618",
+ "source_commit": "BUILD-COMMIT",
+ "built": "2026-12-22T14:58:52",
+ "skill_from": "/private/tmp/onb-row3-run04/skill/onboard",
+ "skill_rev": "sha256:c5163512fed0"
+}

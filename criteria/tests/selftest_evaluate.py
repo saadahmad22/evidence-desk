@@ -77,7 +77,7 @@ MUTANTS = {
     # fix round 2: an open term beside a stated value is never hidden (§C5)
     'open-beside-stated-ignored': ['open:psx-b3-gharar', 'open:ftse-b10-cash'],
     'b7-open-sector-ignored': ['open:ftse-b7-sectors'],
-    # fix round 1 (PR 1237): three fail-open classes
+    # fix round 1: three fail-open classes
     'b4-basis-leaks': ['gap:b4-basis-no-leak'],
     'tangible-missing-zero': ['gap:tangible-needs-intangibles'],
     'b7-no-entries-passes': ['gap:b7-no-entries-tkbb-shares', 'gap:b7-no-entries-dic-screen'],
@@ -427,7 +427,7 @@ def open_beside_checks(ev):
 
 
 def engine_gap_checks(ev):
-    """Three fail-open classes (PR 1237, round 1): a waterfall's fill leaking B4's basis, an unread `intangibles` read as 0,
+    """Three fail-open classes (review round 1): a waterfall's fill leaking B4's basis, an unread `intangibles` read as 0,
     and a defined B7 with no engine entries reading a bare PASS."""
     out = {}
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """scripts/setup_check.py: every file-only hard check of the onboarding eval, run on a fork's files (DESIGN.md §6.3;
-design/onboarding-eval.md §2). Zero model tokens. `/onboard`'s Finish runs it, `SETUP.md` § Manual setup ends with it, and
+design/onboarding-eval.md §2). Zero model tokens. `/onboard`'s Finish runs it, `SETUP.md` §1 runs it, and
 the eval's score.py calls the same functions, so the two cannot drift apart.
 
 usage: setup_check.py <fork-dir> [--key key.json] [--catalogue DIR]    exit 0 all pass, 1 a check failed
@@ -21,6 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.dont_write_bytecode = True     # a .pyc in the tree makes leak-sweep.sh exit 5
 sys.path.insert(0, str(ROOT / 'criteria'))
 import evaluate  # noqa: E402
 

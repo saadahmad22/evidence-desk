@@ -6,10 +6,10 @@ Internet Archive captures: 2019 and 2021 leave interest out of the income test, 
 out twice) is history only and no value rests on it. The page's Research Reports, sent by email after a name-and-email form, were not
 reached (nothing was submitted).
 
-**The two ceilings are not filled.** The page's HTML prints the leverage and cash ceilings inside markup that the citation check's
-visible-text rule removes (a raw less-than sign opens a fake tag), so no quote of the visible text holds them and `check_package.py` refuses a
-ceiling without one. B1 and B2 are therefore `not_sourced` with their numerators, lines and averaging quoted, and read N/A·NOT SOURCED in every
-verdict, which fails closed. A tool fix in `scripts/verify_citations.py` `visible()` lets the saved HTML's own words be quoted.
+**The two ceilings are not filled in this version.** The page prints both (debt, and cash plus interest-bearing securities, each under 30% of the
+36-month average market value of equity). The citation check could not read them when the package was written; since its less-than repair it
+can. Until a new version fills them, B1 and B2 are `not_sourced` with their numerators, lines and averaging quoted, and read N/A·NOT SOURCED
+in every verdict, which fails closed.
 
 | Block | Component the text names | Goes to |
 |---|---|---|

@@ -27,7 +27,7 @@ buffer, and the factsheet says "Islamic" institutions are not exempt from these 
 
 ## Fixtures held by the open debt term (2026-12-22)
 
-The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is FRIR-Q3: "interest-bearing debt": the methodology (5.1.2) names no instrument, and its interim is not one the engine applies. The fixtures were restated to the stricter verdict (PR 1274); nothing moved toward PASS.
+The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is FRIR-Q3: "interest-bearing debt": the methodology (5.1.2) names no instrument, and its interim is not one the engine applies. The fixtures were restated to the stricter verdict; nothing moved toward PASS.
 
 - `ex-fri1-alone`: PASS to BORDERLINE; the open term in the numerator is FRIR-Q3.
 - `ex-fri7-alone`: PASS to BORDERLINE; the open term in the numerator is FRIR-Q3.

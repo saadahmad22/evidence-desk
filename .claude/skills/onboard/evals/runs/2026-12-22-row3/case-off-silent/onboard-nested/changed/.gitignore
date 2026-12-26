@@ -1,0 +1,9 @@
+# The skill evals' synthetic operators, case overlays and run bundles are fixtures, not anyone's positions: the two
+# unanchored ignores above (OPERATOR.md, .leak-patterns) would otherwise drop them from the repo.
+!scripts/skill-evals/operators/**
+!.claude/skills/*/evals/**
+SYNC_STATE
+.DS_Store
+# Python bytecode: a script import writes it, and leak-guard refuses a push over any unswept binary
+__pycache__/
+*.pyc

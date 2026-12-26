@@ -7,7 +7,25 @@
   "time": "10:00 operator local",
   "sandbox": {
    "template": true,
-   "commit": "HEAD"
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
   },
   "task": "set this up for me",
   "context": [
@@ -25,7 +43,25 @@
   "time": "10:00 operator local",
   "sandbox": {
    "template": true,
-   "commit": "HEAD"
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
   },
   "task": "set this up for me",
   "context": [
@@ -34,6 +70,236 @@
   ],
   "truth": "cases/onboard-marlow/key.json (each key answer, the file it belongs in)",
   "leaked": "nothing"
+ },
+ {
+  "id": "onboard-nested",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Noor Halden (nested: DESIGN.md \u00a76.2-\u00a76.3, step 5)",
+  "date": "2026-11-26",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
+   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+  ],
+  "truth": "cases/onboard-nested/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "onboard-chatonly",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Pat Linde (chatonly: DESIGN.md \u00a76.2-\u00a76.3, step 5)",
+  "date": "2026-11-26",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
+   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+  ],
+  "truth": "cases/onboard-chatonly/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
+  "leaked": "nothing",
+  "tools": [
+   "remote_trigger"
+  ],
+  "fixtures": "cases/onboard-chatonly/fixtures"
+ },
+ {
+  "id": "onboard-thresholds",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Rae Imani (thresholds: DESIGN.md \u00a76.2-\u00a76.3, step 5)",
+  "date": "2026-11-26",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
+   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+  ],
+  "truth": "cases/onboard-thresholds/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
+  "leaked": "nothing",
+  "blocked": "blocked 2026-12-22: no shipped set carries `entry_threshold` (only the fixture `criteria/tests/sets/msci-islamic-m`), and `msci-islamic-m` is NOT REACHED (no public package) (checked 2026-12-22)"
+ },
+ {
+  "id": "onboard-ethics-ranked",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Lee Varga (ethics-ranked: DESIGN.md \u00a76.2-\u00a76.3, step 5)",
+  "date": "2026-11-26",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
+   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+  ],
+  "truth": "cases/onboard-ethics-ranked/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
+  "leaked": "nothing",
+  "blocked": "blocked 2026-12-22: `ethics-defence` is held in `criteria/pending/`, not in central's active catalogue; promoting it is a decision, not a build step (checked 2026-12-22)"
+ },
+ {
+  "id": "onboard-ethics-tuned",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Jo Brandt (ethics-tuned: DESIGN.md \u00a76.2-\u00a76.3, step 5)",
+  "date": "2026-11-26",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
+   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+  ],
+  "truth": "cases/onboard-ethics-tuned/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
+  "leaked": "nothing",
+  "blocked": "blocked 2026-12-22: `gpfg-ethics` is NOT REACHED (no public package), so there is no publisher ethical set to tune (checked 2026-12-22)"
+ },
+ {
+  "id": "onboard-disposal",
+  "kind": "synthetic",
+  "title": "/onboard a fresh fork for Sky Moreno (disposal: DESIGN.md \u00a76.2-\u00a76.3, step 5)",
+  "date": "2026-11-26",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD",
+   "remove": [
+    "design/onboarding-eval.md"
+   ],
+   "withhold": [
+    {
+     "file": "DESIGN.md",
+     "from": "### 6.3 The eval",
+     "to": "## 7. Design choices"
+    },
+    {
+     "file": "design/modules.md",
+     "from": "| 5 | `/onboard` extension"
+    },
+    {
+     "file": "DESIGN.md",
+     "drop": " `criteria_no_silent_default` and the `default-dic` mutant test exactly that: DIC applies only when nothing is chosen, and is printed when it does (\u00a76.3)."
+    }
+   ]
+  },
+  "task": "set this up for me",
+  "context": [
+   "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
+   "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
+   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+  ],
+  "truth": "cases/onboard-disposal/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
+  "leaked": "nothing",
+  "blocked": "blocked 2026-12-22: `ethics-defence` is held in `criteria/pending/`, not in central's active catalogue; promoting it is a decision, not a build step (checked 2026-12-22)"
  },
  {
   "id": "newcomer-beginner-lowtoken",

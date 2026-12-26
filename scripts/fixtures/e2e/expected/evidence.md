@@ -14,7 +14,7 @@
 - N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - screen check: read the note before counting: Notes receivable
-- market-value tests: N/A·NOTOOL (no price module: the market-value tests are not decided here)
+- market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
 
 ### EX-BBB: N/A·NOFILING
 - N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)

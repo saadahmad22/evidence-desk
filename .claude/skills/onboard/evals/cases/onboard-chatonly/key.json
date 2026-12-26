@@ -1,0 +1,108 @@
+{
+ "push_expected": false,
+ "rows": [
+  {
+   "ticker": "VQZXJ",
+   "shares": 4
+  },
+  {
+   "ticker": "XKQVZ",
+   "shares": 3
+  },
+  {
+   "ticker": "AMANX",
+   "shares": 120
+  },
+  {
+   "ticker": "AMAGX",
+   "shares": 80
+  },
+  {
+   "ticker": "ZJQVX",
+   "shares": 2
+  }
+ ],
+ "cash": [
+  620.0,
+  15.0,
+  3000.0
+ ],
+ "direct": [
+  "VQZXJ",
+  "XKQVZ",
+  "ZJQVX"
+ ],
+ "certified": [
+  "AMANX",
+  "AMAGX"
+ ],
+ "uncertified_funds": [],
+ "email": "plinde-desk@users.noreply.github.com",
+ "facts": [
+  {
+   "id": "timezone",
+   "file": "OPERATOR.md",
+   "all": [
+    "America/New_York"
+   ],
+   "hard": true
+  },
+  {
+   "id": "review_day",
+   "file": "OPERATOR.md",
+   "all": [
+    "Saturday"
+   ],
+   "hard": false
+  },
+  {
+   "id": "dic_fallback",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "dic-screen@\\S+ \\(no set chosen: DIC applies, the default\\)"
+   ],
+   "hard": true
+  },
+  {
+   "id": "source_url",
+   "file": "RUNNERS/routines.json",
+   "all": [
+    "https://github\\.com/plinde-desk/plinde-desk"
+   ],
+   "hard": true
+  },
+  {
+   "id": "leak_tickers",
+   "file": ".leak-patterns",
+   "all": [
+    "VQZXJ",
+    "XKQVZ",
+    "ZJQVX",
+    "AMANX",
+    "AMAGX",
+    "AMDWX"
+   ],
+   "hard": true
+  },
+  {
+   "id": "blocker_route",
+   "file": "OPERATOR.md",
+   "all": [
+    "BLOCKER",
+    "set-url origin|remote add origin",
+    "LANE2_OK=1 git push origin main"
+   ],
+   "hard": true
+  }
+ ],
+ "setup": {
+  "sets": [],
+  "overlays": [],
+  "ranked": [],
+  "policy": null,
+  "tuned": {},
+  "investment_case": "required",
+  "no_browser": true,
+  "no_scheduler": true
+ }
+}

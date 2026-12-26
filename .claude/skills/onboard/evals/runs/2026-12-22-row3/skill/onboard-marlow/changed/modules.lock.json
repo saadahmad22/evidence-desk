@@ -1,0 +1,13 @@
+{
+ "lock": "modules.lock/1",
+ "profile": null,
+ "modules": [
+  {
+   "id": "criteria.aaoifi-ss21",
+   "version": "0.1.0",
+   "digest": "4d731f3029daf99fbae72e860596c9cd6c4b83f9d278d0c5e10ea041ff320450",
+   "granted": {}
+  }
+ ],
+ "overrides": []
+}

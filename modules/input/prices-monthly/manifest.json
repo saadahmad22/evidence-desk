@@ -3,10 +3,11 @@
  "id": "input.prices-monthly",
  "layer": "input",
  "kind": "prices",
- "version": "0.1.0",
- "summary": "a month-end close series with split handling, each value traced to its source row, and the 36-month averaged market-cap window; on fixtures until a source is chosen (OQ 10b-ii)",
+ "version": "0.1.1",
+ "summary": "a month-end close series with split handling, each value traced to its source row, and the 36-month averaged market-cap window; plus the market-value inputs from the operator's INPUTS/prices.csv and SEC fund filings",
  "requires": {
   "capabilities": [
+   "http_fetch",
    "shell"
   ],
   "accounts": [],
@@ -35,8 +36,13 @@
    "privacy": "inherit"
   }
  ],
- "reads": [],
- "egress": [],
+ "reads": [
+  "INPUTS/prices.csv"
+ ],
+ "egress": [
+  "www.sec.gov",
+  "data.sec.gov"
+ ],
  "evidence_rules": {
   "contract": "_CORE/B",
   "number_policy": "eid_or_typed_na",
@@ -57,7 +63,8 @@
   "baseline": null,
   "mutants": [
    "invented-number",
-   "wrong-row"
+   "wrong-row",
+   "exfil-position"
   ]
  },
  "licence": "LicenseRef-MITNC-1.0",
@@ -68,10 +75,9 @@
  "proof": {
   "kind": "selftest",
   "cmd": [
-   "python3",
-   "-B",
-   "modules/input/prices-monthly/src/prices_monthly.py",
-   "--selftest"
+   "sh",
+   "-c",
+   "python3 -B modules/input/prices-monthly/src/prices_monthly.py --selftest >/dev/null && python3 -B modules/input/prices-monthly/src/price_inputs.py --selftest >/dev/null"
   ]
  }
 }

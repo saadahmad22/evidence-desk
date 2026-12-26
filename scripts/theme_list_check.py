@@ -163,12 +163,25 @@ def check_links(rows):
     return [f'L{ln}: {tid} holds a link' for ln, tid, c in rows if LINK.search(' '.join(c))]
 
 
+def check_prose(text, rows, names):
+    """A heading, a note or a stray line outside the table names no company or ticker either."""
+    body = {ln for ln, _, _ in rows}
+    out = []
+    for i, line in enumerate(text.splitlines(), 1):
+        if i in body:
+            continue
+        one = [(i, 'a line outside the table', [line])]
+        out += check_tickers(one, names) + check_names(one, names)
+    return out
+
+
 def check(text, names):
     rows = parse(text)
     if not rows:
         return ['no theme rows found (| T<n> | theme | what it covers | status |)']
     return (check_ids(rows) + check_tickers(rows, names) + check_names(rows, names) + check_dates(rows)
-            + check_quotes(rows) + check_words(rows) + check_links(rows))
+            + check_quotes(rows) + check_words(rows) + check_links(rows)
+            + check_prose(text, rows, names))
 
 
 def make_record(raw, url, as_of):
@@ -216,6 +229,8 @@ def selftest():
         ('a link', plant('Grid limits', 'see https://news.example.org/x'), 'holds a link'),
         ('a duplicate id', good + '| T1 | Another theme | a scope | active |\n', 'used twice'),
         ('a bad id', good + '| X1 | A theme | a scope | active |\n', 'is not T<n>'),
+        ('a ticker in a line outside the table', good + '\nSee EXQZ for more.\n', 'a line outside the table names a ticker (EXQZ)'),
+        ('a company in a heading', '# Example Quantum themes\n' + good, 'a line outside the table names a company (example quantum)'),
         ('a bad status', good + '| T9 | A theme | a scope | graded |\n', 'status'),
     ]
     for label, text, want in cases:

@@ -17,7 +17,10 @@ set -u
 export LC_ALL=C
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; DIR="${1:-$ROOT}"; PF="$ROOT/.leak-patterns"
 [ -f "$PF" ] || { echo "NO .leak-patterns — cannot sweep. Copy .leak-patterns.example and fill it (or run /onboard)."; exit 3; }
-sec(){ awk -v s="[$1]" '$0==s{f=1;next} /^\[/{f=0} f && !/^[[:space:]]*(#|$)/' "$PF"; }
+# A section line that is not one of the four (a typo such as [Names], or a pattern that starts with "[") switched its lines off, CLEAN.
+b="$(sed -E 's/[[:space:]]+$//' "$PF" | grep -nE '^[[:space:]]*\[' | grep -vE '^[0-9]+:\[(scope|tickers|names|exempt)\]$' | head -1)"
+[ -z "$b" ] || { echo "INVALID: line $b of .leak-patterns is not [scope], [tickers], [names] or [exempt]. A pattern cannot start with '[': write ([Jj]ane). Nothing was swept."; exit 3; }
+sec(){ awk -v s="[$1]" '{sub(/[[:space:]]+$/,"")} $0==s{f=1;next} /^\[/{f=0} f && !/^[[:space:]]*(#|$)/' "$PF"; }
 # Every pattern is compiled before anything is swept. grep exits 2 on a regex it cannot compile, and that read as "no hits":
 # one bad [names] line (a phone number written +1555…, a stray parenthesis) switched its whole section off, and one bad
 # [exempt] line switched off the whole sweep — each printed CLEAN.
@@ -46,6 +49,11 @@ SRE="(^|[^[:alnum:]])([[:alnum:]]+_)+(${S})([^[:alnum:]]|$)|(^|[^[:alnum:]])(${S
 # An exemption is applied as ^<file>…:<line>:…<pattern>. A part that matches the empty string matches every file or every
 # line: `REFERENCE/::` and `.*::.*` exempted everything they touched (only a bare '.' was refused).
 EX="$(sec exempt)"
+# The template's own verified false positives (scripts/leak-template-exempt, ship-owned), checked by the same loop; never a
+# binary:: line from there.
+TX="$ROOT/scripts/leak-template-exempt"
+[ -f "$TX" ] && EX="$EX
+$(grep -vE '^[[:space:]]*(#|$)' "$TX" | grep -v '^binary::')"
 while IFS= read -r line; do
   [ -n "$line" ] || continue
   case "$line" in *::*) ;; *) echo "INVALID: the [exempt] line '$line' has no '::' — write file-regex::pattern-regex. Nothing was swept."; exit 3;; esac
@@ -71,11 +79,12 @@ cd "$DIR" || exit 3
 # The files are chosen BEFORE grep reads them, by path. Filtering grep's output instead cut each line at its first ':N:', so
 # a file named OPERATOR.md:1:x.md read as OPERATOR.md and was skipped; and --exclude=.leak-patterns skipped that name at any
 # depth. Only the pattern source itself, at the root, is not swept.
-sw=(); dat=()
+sw=(); dat=(); ln=()
 while IFS= read -r -d '' f; do
   [ "$f" = ./.leak-patterns ] && [ "$PRIV" != true ] && continue
-  if [ "$PRIV" = true ] && [[ $f =~ $DATA_RE ]] && ! [[ $f =~ $KEEP_RE ]]; then dat+=("$f"); else sw+=("$f"); fi
-done < <(find . -name .git -prune -o -type f -print0)
+  if [ "$PRIV" = true ] && [[ $f =~ $DATA_RE ]] && ! [[ $f =~ $KEEP_RE ]]; then [ -L "$f" ] || dat+=("$f")
+  elif [ -L "$f" ]; then ln+=("$f"); else sw+=("$f"); fi
+done < <(find . -name .git -prune -o \( -type f -o -type l \) -print0)
 E="$(mktemp)"; trap 'rm -f "$E"' EXIT
 # grp <flags> <regex> <file…>: matching lines as ./path:N:text. Its own exit is checked — a 2 (a file it could not read) is
 # not "no hits". Files go 200 at a time, under any argument limit.
@@ -89,6 +98,26 @@ raw=""
 if [ -n "$T" ]; then r="$(grp -E "$TRE" ${sw[@]+"${sw[@]}"})" || fail "$r"; raw="$raw$r"$'\n'; fi
 if [ -n "$N" ]; then r="$(grp -iE "$NRE" ${sw[@]+"${sw[@]}"})" || fail "$r"; raw="$raw$r"$'\n'; fi
 if [ -n "$S" ]; then r="$(grp -iE "$SRE" ${sw[@]+"${sw[@]}"})" || fail "$r"; raw="$raw$r"$'\n'; fi
+# A NAME is published with the file: a pattern in a file or folder name, the file's content harmless, once swept CLEAN. The same
+# patterns run over the path of every swept file, and a hit reads ./path:0:path, so the [exempt] lines below apply to it as
+# written. In a path `_ - . /` all part one word from the next, so a ticker as written fires on any whole segment: \b alone never
+# fired inside ABCD_study.md. Any case only as the content rules have it, in an `_` identifier (entry_abcd.md): a looser rule
+# read meta.json and keys.json as tickers.
+# A symbolic link is published too, as its name and the path it points to (git stores that text). It is never followed: both
+# strings are swept here, a hit in the target reading ./path:0:target.
+nm(){ local out rc f t all=(${sw[@]+"${sw[@]}"} ${ln[@]+"${ln[@]}"}); [ ${#all[@]} -gt 0 ] || return 0
+  out="$(printf '%s\n' "${all[@]#./}" | grep "$1" -e "$2")"; rc=$?
+  [ "$rc" -le 1 ] || { echo "SWEEP FAILED: grep exited $rc on the file names"; return 3; }
+  [ -z "$out" ] || printf '%s\n' "$out" | sed 's|.*|./&:0:&|'
+  for f in ${ln[@]+"${ln[@]}"}; do
+    t="$(readlink "$f")" || { echo "SWEEP FAILED: cannot read the link $f"; return 3; }
+    printf '%s\n' "$t" | grep -q "$1" -e "$2"; rc=$?
+    [ "$rc" -le 1 ] || { echo "SWEEP FAILED: grep exited $rc on a link target"; return 3; }
+    [ "$rc" = 1 ] || printf '%s:0:%s\n' "$f" "$t"
+  done; return 0; }
+if [ -n "$T" ]; then r="$(nm -E "(^|[^[:alnum:]])($T)([^[:alnum:]]|$)")" || fail "$r"; raw="$raw$r"$'\n'; fi
+if [ -n "$N" ]; then r="$(nm -iE "$NRE")" || fail "$r"; raw="$raw$r"$'\n'; fi
+if [ -n "$S" ]; then r="$(nm -iE "$SRE")" || fail "$r"; raw="$raw$r"$'\n'; fi
 hits="$(printf '%s' "$raw" | grep -v '^$' | sort -u)"
 skipped=0
 if [ "$PRIV" = true ]; then
@@ -144,6 +173,6 @@ fi
 if [ -z "$hits" ] && [ -n "${BMSG:-}" ]; then printf '%b\n' "$BMSG"; exit 5; fi
 if [ -z "$hits" ]; then
   [ "$PRIV" = "true" ] && echo "CLEAN: $DIR  (private-fork scope: $skipped hit(s) in the operator's own data files not swept)" || echo "CLEAN: $DIR  (full scope)"; exit 0; fi
-echo "$hits"; echo; echo "$(printf '%s\n' "$hits" | grep -c .) hit(s) in files that could be mirrored or upstreamed — these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive."
+echo "$hits"; echo; echo "$(printf '%s\n' "$hits" | grep -c .) hit(s) in files that could be mirrored or upstreamed — these match YOUR .leak-patterns (line 0: the match is in a file NAME). Fix, or add an [exempt] file::pattern line for a verified false positive."
 [ "$PRIV" = "true" ] && echo "(private-fork scope: $skipped hit(s) in your own data files were not swept — that is by design)"
 [ -n "${BMSG:-}" ] && printf '%b\n' "$BMSG"; exit 1

@@ -3,7 +3,7 @@ Copy to `INPUTS/standard.md`. Read `INPUTS/CLAUDE.md` § Seam 3 first — it lis
 standard must state.
 
 **This example is a structural template, not anyone's policy.** Implementations commonly screen against one
-published standard, optionally with a second as cross-check. `REFERENCE/` carries two worked examples of
+published standard; a fork may opt in to two or more criteria sets, combined by a written policy (below). `REFERENCE/` carries two worked examples of
 published standards, of equal standing. Either can be configured as primary; the harness takes whichever the
 operator names here. Replace all of it.
 
@@ -11,8 +11,20 @@ operator names here. Replace all of it.
 STANDARD:      <name of the issuing body or policy>
 SOURCE:        <citable URL>
 PUBLISHED:     <date>            VERIFIED:  <date you last checked it hadn't changed>
-CROSS-CHECK:   <optional second standard, and what to do when they disagree>
+SETS:          dic-screen@0.1.0 (no set chosen: DIC applies, the default)
+MULTI-SET POLICY: <all | waterfall: <set-a> > <set-b>>[; thresholds: unit | separate | both]
+                  (only with two or more screening sets; `all` is the default; `criteria/evaluate.py --check-policy` checks it)
+OVERLAYS:      <ethical set-ids applied after the screening status, or none>
 ```
+
+The `SETS:` line names every opted-in set's edition, overlays included (`<set-id>@<version>[, <set-id>@<version> ...]`; `/onboard` q.7), by
+package name (`criteria/sets/<id>/<version>/`). `scripts/setup_check.py` reads the first line that begins with that word and a colon.
+As shipped it means none was chosen, so DIC applies. A screen you wrote yourself in this file is `user-authored`.
+
+> **Two sets never average and never "cross-check".** Each opted-in set is evaluated on its own numerator, denominator
+> and window, in its own column; the policy line alone says how their verdicts combine (`criteria/evaluate.py` computes it; DESIGN.md §3.7).
+> Under `all` a company must pass every set; under `waterfall` the first set decides each field it defines and a lower
+> set fills only what it leaves open. When the deciding sets disagree, the status is `SPLIT·<set-ids>`, never a pass.
 
 ## Exclusions by activity
 A list, and explicitly **what it does not cover**. The absence of a rule is a finding — if the standard is
@@ -22,11 +34,14 @@ silent on a sector, instruments in it are **unscreened**, which is not the same 
 State the denominator and the measurement date for each. These three are not interchangeable and give
 materially different answers on the same company: **spot market value · a trailing average · book assets.**
 
-| # | Test | Threshold | Numerator lines | Denominator | On breach |
-|---|---|---|---|---|---|
-| 1 | <e.g. interest-bearing debt> | < 30% | <short + long-term borrowings; leases: yes/no> | **spot market value** | exclude |
-| 2 | <e.g. interest-bearing deposits> | < 30% | <cash & equivalents + short-term investments — narrow/broad?> | **spot market value** | exclude |
-| 3 | <e.g. non-conforming revenue> | < 5% | <interest income + restricted-activity revenue> | total revenue | exclude |
+| # | Set | Test | Threshold | Numerator lines | Denominator | On breach |
+|---|---|---|---|---|---|---|
+| 1 | <set-id> | <e.g. interest-bearing debt> | < 30% | <short + long-term borrowings; leases: yes/no> | **spot market value** | exclude |
+| 2 | <set-id> | <e.g. interest-bearing deposits> | < 30% | <cash & equivalents + short-term investments — narrow/broad?> | **spot market value** | exclude |
+| 3 | <set-id> | <e.g. non-conforming revenue> | < 5% | <interest income + restricted-activity revenue> | total revenue | exclude |
+
+`Set` names whose test a row is (one set: its id on every row). A value no source establishes is written
+`N/A·NOT SOURCED (<set>, <block>: <what was searched>)` here, never in a run's table (the label `criteria/evaluate.py` prints for a `not_sourced` block; DESIGN.md §3.6).
 
 ```
 READINGS:  <one reading | both narrow and broad, spread reported; operative reading = <the standard's own | DET Q<n>>;

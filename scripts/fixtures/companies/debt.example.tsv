@@ -1,0 +1,27 @@
+case	debt_combined	debt_noncurrent	debt_current_portion	long_term_debt	debt_current	short_term_borrowings	other	want
+combined tag	120							120@combined
+noncurrent and current		100			20			120@noncurrent+current
+long-term debt and short-term borrowings				100		15		115@long_term_incl_current+short_term_borrowings
+three parts		100	10			5		115@noncurrent+current_portion+short_term_borrowings
+a side missing		100						N/A·NOTFOUND
+long-term and current debt overlap: never added				100	20			N/A·NOTFOUND
+long-term debt above the parts		100		500	20			N/A·NOT_COVERED
+borrowings above the current debt		100			20	50		N/A·NOT_COVERED
+noncurrent above the long-term total		500		100		15		N/A·NOT_COVERED
+part above the combined tag	120	500						N/A·NOT_COVERED
+other kind within the combined tag	120						SecuredDebt=100	120@combined
+other kind above the combined tag	120						SecuredDebt=900	N/A·NOT_COVERED
+a zero is no borrowing		100			20		ConvertibleDebt=0	120@noncurrent+current
+ConvertibleNotesPayable beside two parts		100			20		ConvertibleNotesPayable=50	N/A·NOT_COVERED
+SecuredDebt beside two parts		100			20		SecuredDebt=50	N/A·NOT_COVERED
+SeniorNotes beside two parts		100			20		SeniorNotes=50	N/A·NOT_COVERED
+LineOfCredit beside two parts		100			20		LineOfCredit=50	N/A·NOT_COVERED
+SubordinatedDebt beside two parts		100			20		SubordinatedDebt=50	N/A·NOT_COVERED
+CommercialPaper beside two parts		100			20		CommercialPaper=50	N/A·NOT_COVERED
+OtherBorrowings beside two parts		100			20		OtherBorrowings=50	N/A·NOT_COVERED
+FinanceLeaseLiability beside two parts		100			20		FinanceLeaseLiability=50	N/A·NOT_COVERED
+a finance lease beside the combined tag, not shown inside it	120						FinanceLeaseLiability=10	N/A·NOT_COVERED
+a finance lease beside the combined tag and parts that leave it out	120	100			20		FinanceLeaseLiability=10	N/A·NOT_COVERED
+the parts and the finance lease add up to the combined tag	130	100			20		FinanceLeaseLiability=10	130@combined
+the two halves of a finance lease, shown inside	130	100			20		FinanceLeaseLiabilityCurrent=4;FinanceLeaseLiabilityNoncurrent=6	130@combined
+a capital lease beside the combined tag, not shown inside it	120						CapitalLeaseObligations=10	N/A·NOT_COVERED

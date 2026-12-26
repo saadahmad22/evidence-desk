@@ -28,7 +28,7 @@ What it checks (the numbers are §2.4's):
   (2) with --proof: the proof matches the kind (`proof.kind`, default skill-eval when eval.baseline is set):
       skill-eval  the run named in eval.baseline (under eval.dir, resolved from the manifest's folder) holds an arm for
                   every eval.mutants entry, and `python3 score.py <that run>` exits 0, re-scored now: never the newest
-                  run by name, never a stored result. A baseline of null is refused in central (CI sets it at merge);
+                  run by name, never a stored result. A baseline of null is refused in central (the maintainer sets it at merge);
       selftest    `proof.cmd`, run from the template root, exits 0;
       ab-test     `proof.record` exists and records a win (a line `**Verdict:** … ships` or `WON`);
       covered-by  `proof.module` names another manifest in the tree (an agent or template, proved by what uses it);
@@ -50,7 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent      # the template root: schemas/
 SECTIONS = {'SourceRequest', 'EvidenceBundle', 'ResearchPlan', 'ResearchResult', 'OutputBundle', 'RunReport',
             'LedgerPatch', 'Ticket', 'Digest', 'Notification', 'SetupAnswers'}          # §2.3's section: labels
 # §4.1's private paths: leak-sweep.sh's DATA_RE, plus the NEW ones (data/, modules.lock.json, RUNNERS/notify.json)
-PRIVATE_RE = re.compile(r'^(INPUTS/(portfolio|standard|sources)\.md|LEDGER/[^/]+\.md|OPERATOR\.md|TESTS/RUN_[^/]+\.md|'
+PRIVATE_RE = re.compile(r'^(INPUTS/(portfolio|standard|sources)\.md|INPUTS/prices\.csv|LEDGER/[^/]+\.md|OPERATOR\.md|TESTS/RUN_[^/]+\.md|'
                         r'DIGEST/20[^/]+\.md|REFERENCE/(lookthrough|standard_research|discovery)_[^/]+\.md|'
                         r'RUNNERS/(routines|notify)\.json|\.leak-patterns|modules\.lock\.json|data/.*)$')
 INCUMBENT_KINDS = {'research-workflow', 'digest'}   # proof incumbent (proposed, OQ 10d (a))
@@ -138,7 +138,7 @@ def proof(m, mdir, root=ROOT, where='central'):
     if k == 'skill-eval':
         if not ev.get('baseline'):
             if where == 'central':
-                out.append('(2) eval.baseline is null: no run to re-score (central CI sets it at merge)')
+                out.append('(2) eval.baseline is null: no run to re-score (the maintainer sets it at merge)')
             return out
         evals = (Path(mdir) / ev.get('dir', 'evals/')).resolve()
         run = evals / ev['baseline']
@@ -875,7 +875,7 @@ def tradebook_selftest():
          lambda t: t['reading'][0].update(informs='ticket-elsewhere'), 6),
         ('(T6) a link that is not a full URL', lambda t: t['reading'][0].update(link='books.example.org/ex-value'), 6),
         ('(T6) a summary field in a reading entry', lambda t: t['reading'][0].update(summary='the book argues that'), 6),
-        # audit fixes (PR #264): the case cut in plain words; instruments not all-caps; copied text outside the entry
+        # audit fixes: the case cut in plain words; instruments not all-caps; copied text outside the entry
         ('(T3) a ticket rule: the investment case is not needed for small adds',
          lambda t: t['playbook']['ticket']['rules'].append({"id": "ticket-x", "rule": "the investment case is not needed for small adds"}), 3),
         ('(T3) a ticket rule: no investment case for adds under the cap',

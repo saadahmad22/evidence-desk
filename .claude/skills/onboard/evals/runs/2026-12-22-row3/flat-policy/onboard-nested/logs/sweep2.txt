@@ -1,0 +1,7 @@
+./scripts/stage_cost.py:176:            if MUTANT != 'r1_cost' and (isinstance(c, bool) or not isinstance(c, (int, float)) or not math.isfinite(c) or c < 0):
+./scripts/stage_cost.py:178:            if MUTANT == 'r1_cost' and (isinstance(c, bool) or not isinstance(c, (int, float))):
+./scripts/stage_cost.py:461:            ('cut off inside a second result line', [call1(good), res(0.5), '{"type": "result", "total_cost_u'], 2),
+./scripts/stage_cost.py:632:MUTANTS = ['never', 'open', 'blind', 'subagents', 'shared_sub', 'sub_inkey', 'r1_cost', 'r2_after', 'r3_skip', 'r3_tokens', 'r3_id', 'r4_none',
+
+4 hit(s) in files that could be mirrored or upstreamed — these match YOUR .leak-patterns. Fix, or add an [exempt] file::pattern line for a verified false positive.
+(private-fork scope: 73 hit(s) in your own data files were not swept — that is by design)

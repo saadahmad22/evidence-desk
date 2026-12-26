@@ -2,7 +2,7 @@
 
 > Project words such as fork, routine, sleeve or screen are each explained in one plain sentence in [`GLOSSARY.md`](GLOSSARY.md).
 
-> **Draft for legal review.** A lawyer reads this wording before it ships (DESIGN.md §5, row 2a). Nothing here is legal advice.
+> No lawyer has reviewed this wording. Nothing here is legal advice.
 
 ## The condition of use
 
@@ -32,8 +32,8 @@ exported file, and the pull request's title and body, with your own `.leak-patte
 |---|---|---|
 | Shared research (topic rulings, reference work, a domain-level map) | pull request, world-only | every number with an evidence id and a verbatim quote; a `citations.json` on which `scripts/verify_citations.py` exits 0; a maintainer re-derives one claim before merge. A domain-level map comes only through the export schema; a per-company record never leaves a fork |
 | A new block, a new set, or a new edition of a set | pull request; a new edition is a `new-info` pull request | every value sourced by URL, `N/A·NOT SOURCED`, or `open` with an interim; the publisher's own text read for the edition; an eval whose mutant is caught. Central holds a set at two editions at most: a third takes the oldest out |
-| A set-scoped finding | a `new-info` pull request, made with `/contribute --finding` | one company central's maps hold, one set `<set-id>@<version>`, each of that set's tests with its sourced value, the verdict, and short sourced reasoning with the case for and against; `scripts/finding_check.py` passes it at export and again in CI, recomputing its verdict with `criteria/evaluate.py`. Nothing about a holding, a size, your other criteria, another set, a run or your fork |
-| A correction or a new source (`new-info`) | pull request | each replaced fact with its URL, verbatim quote and `as_of`; every citation is re-fetched in CI; the fact it replaces is kept, dated, and marked superseded; it never adds a company to a map |
+| A set-scoped finding | a `new-info` pull request, made with `/contribute --finding` | one company central's maps hold, one set `<set-id>@<version>`, each of that set's tests with its sourced value, the verdict, and short sourced reasoning with the case for and against; `scripts/finding_check.py` passes it at export and the maintainer runs it again before merging, recomputing its verdict with `criteria/evaluate.py`. This repository ships no company map yet, so the first finding on a domain needs that domain's map merged first. Nothing about a holding, a size, your other criteria, another set, a run or your fork |
+| A correction or a new source (`new-info`) | pull request | each replaced fact with its URL, verbatim quote and `as_of`; the maintainer re-fetches every citation before merging; the fact it replaces is kept, dated, and marked superseded; it never adds a company to a map |
 | A new evaluation type | pull request | the house eval layout: fixed cases, rubric, deterministic scorer, baseline and a caught mutant |
 | A prompt change (`PROMPTS/`, `RUNNERS/`, `_CORE.md`, `_SHARED.md`) | pull request | the `ab-test` skill: blind cold judges, a planted canary, honesty first |
 | A module of a kind central does not register, or a new module of a `fork_first` kind | starts in your fork | graduation (DESIGN.md §5) |
@@ -43,6 +43,11 @@ exported file, and the pull request's title and body, with your own `.leak-patte
 finding that means your handle beside that company and that set, and `/contribute` says so and asks for a yes before it
 exports one. A finding on a company your own leak patterns name (one you hold or watch) is stopped by your own sweep,
 with no exemption.
+
+**There is no CI.** This project pays for none and ships no workflow that runs a gate on a pull request: nothing is checked
+automatically when you open one. The maintainer runs the gates by hand on each pull request before merging (DESIGN.md §4.3,
+gate 7). (`.github/workflows/routine-scope-guard.yml` does run after a push to `main`; it checks what routine commits wrote,
+not your contribution.) Run `bash scripts/harness-selftest.sh` yourself first.
 
 ## Licensing of contributions
 

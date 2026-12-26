@@ -8,7 +8,7 @@
 # its own. Never a stored result from an earlier run.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
-want="${1:-}"; [ -n "$want" ] || { echo "usage: harness_case.sh <label> | --all"; exit 2; }
+want="${1:-}"; case "$want" in --all) ;; ''|-*) echo "usage: harness_case.sh <label> | --all   (outside a harness run it starts the whole self-test)"; exit 2;; esac
 if [ -n "${HARNESS_LOG:-}" ] && [ -f "$HARNESS_LOG" ]; then log="$HARNESS_LOG"; own=""
 else log="$(mktemp)"; own=1; HARNESS_LOG="$log" bash scripts/harness-selftest.sh >/dev/null 2>&1; fi
 if [ "$want" = --all ]; then ok=$(grep -c '^  ✓ ' "$log"); bad=$(grep -c '^  ✗ ' "$log")

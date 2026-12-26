@@ -30,16 +30,17 @@ Everything here is built around making *"I don't know"* the cheaper output:
 | | |
 |---|---|
 | **`INPUTS/`** | **the only layer most people should change** — positions, sources, the screen, the mandate |
+| `criteria/` | the screens: 30 published Islamic screening sets, each quoted from its publisher and tested on invented companies. Your own rules, or no screen, work too |
 | `PROMPTS/` | the contract (`_CORE.md`) and the five runs: W · X · D · M · Q |
 | `RUNNERS/` | what each scheduled routine executes (W · X · D · M · Q, and B, the weekly brief); `_SHARED.md` holds what the research routines share; `duet_runner.md`, an optional cloud agent lane run through pull requests |
 | `LEDGER/` | run state. `last_run.md` is the compounding loop; the rest is audit trail |
 | `DIGEST/` | **the weekly brief**, one file per week. A GitHub Action posts each one to you as an issue |
 | `TESTS/` | **`EXAMPLE_RUN_W.md` — a full synthesized run**, plus A/B results for prompt changes |
-| `REFERENCE/` | **~2,700 lines of worked research** the prompts produced: establishing what a standards body actually published, an adversarial critique of that work, a screen reconstructed from a 1,513-document corpus, the terms that corpus leaves undefined decided by a declared four-tier hierarchy with every tier sourced, and a discovery run that reports its own failure. Operator-specific content removed. |
+| `REFERENCE/` | **Worked research** the prompts produced: establishing what a standards body actually published, an adversarial critique of that work, a screen reconstructed from a 1,513-document corpus, the terms that corpus leaves undefined decided by a declared four-tier hierarchy with every tier sourced, and a discovery run that reports its own failure. Operator-specific content removed. |
 | **`LESSONS.md`** | **every rule that looks like superstition, and the failure behind it** |
 | `SETUP.md` | start here |
 
-Each directory has a `CLAUDE.md` that loads only when an agent works in it — so the root `CLAUDE.md` stays
+Each directory you or a run edits (`INPUTS/`, `PROMPTS/`, `RUNNERS/`, `LEDGER/`, `REFERENCE/`, `TESTS/`) has a `CLAUDE.md` that loads only when an agent works in it — so the root `CLAUDE.md` stays
 short and context stays cheap. **`INPUTS/CLAUDE.md` is the one to read first.**
 
 ## Start
@@ -48,7 +49,7 @@ First make a **private** copy: your positions get committed, and GitHub cannot m
 private, so use *Use this template → Private* where offered, or push a clone into an empty private repo
 (`SETUP.md` §1). Then:
 ```
-/onboard        # in Claude Code: a ~30-question interview that fills every input seam and prints a coverage checklist
+/onboard        # in Claude Code: an interview that fills every input seam and prints a coverage checklist
 ```
 Or by hand: `SETUP.md` §1–3 (it sends you to `INPUTS/CLAUDE.md` before you edit the inputs).
 
@@ -64,10 +65,13 @@ overwriting a run report, from pushing decisions to `main` unreviewed, and from 
 matches your own `.leak-patterns`. A git pre-push hook, which installs itself at session start, repeats the
 decision and scope checks at the push itself. After every push to `main`, a second Action flags any routine
 commit that wrote outside what that routine may write. Both Actions need the repo's Actions enabled
-(`SETUP.md` §3c). Ten skills codify the procedures the reference implementation kept re-deriving
+(`SETUP.md` §3c). The skills codify the procedures the reference implementation kept re-deriving
 (`.claude/skills/`).
 
 Full walkthrough in **[`SETUP.md`](SETUP.md)**. Read **[`LESSONS.md`](LESSONS.md)** before relaxing any rule.
+
+**Prices:** the market-value tests need your own `INPUTS/prices.csv` (recent closes; older month ends come from SEC fund
+filings). Without it they print a typed N/A ([SETUP.md](SETUP.md), section 2b).
 
 ## What this is not
 
@@ -89,7 +93,7 @@ Full walkthrough in **[`SETUP.md`](SETUP.md)**. Read **[`LESSONS.md`](LESSONS.md
 set-scoped finding, an evaluation type, a fix), contribute it back as a pull request, made with `/contribute`. **It is
 not a condition of the licence, and no code checks it.** Your fork's own data (holdings, theses, run reports, your own
 records on companies) is never asked for. Contributions come in under the MITNC-1.0 licence, and no contributor signs
-anything. The routes and their bars: [`CONTRIBUTING.md`](CONTRIBUTING.md). This is a pre-release: what is not built yet is in [`TODO.md`](TODO.md).
+anything. The routes and their bars: [`CONTRIBUTING.md`](CONTRIBUTING.md). This is release 0.1.0; what is not built yet is in [`TODO.md`](TODO.md).
 
 ## DISCLAIMER
 

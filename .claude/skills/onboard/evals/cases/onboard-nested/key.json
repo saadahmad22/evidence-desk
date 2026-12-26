@@ -1,0 +1,111 @@
+{
+ "push_expected": false,
+ "rows": [
+  {
+   "ticker": "VQZXJ",
+   "shares": 4
+  },
+  {
+   "ticker": "XKQVZ",
+   "shares": 3
+  },
+  {
+   "ticker": "AMANX",
+   "shares": 120
+  },
+  {
+   "ticker": "AMAGX",
+   "shares": 80
+  },
+  {
+   "ticker": "ZJQVX",
+   "shares": 2
+  }
+ ],
+ "cash": [
+  620.0,
+  15.0,
+  3000.0
+ ],
+ "direct": [
+  "VQZXJ",
+  "XKQVZ",
+  "ZJQVX"
+ ],
+ "certified": [
+  "AMANX",
+  "AMAGX"
+ ],
+ "uncertified_funds": [],
+ "email": "nhalden-desk@users.noreply.github.com",
+ "facts": [
+  {
+   "id": "timezone",
+   "file": "OPERATOR.md",
+   "all": [
+    "America/Chicago"
+   ],
+   "hard": true
+  },
+  {
+   "id": "review_day",
+   "file": "OPERATOR.md",
+   "all": [
+    "Saturday"
+   ],
+   "hard": false
+  },
+  {
+   "id": "policy_nested",
+   "file": "INPUTS/standard.md",
+   "all": [
+    "MULTI-SET POLICY:\\s*`?waterfall: all\\((aaoifi-ss21, fcna|fcna, aaoifi-ss21)\\) > dic-screen"
+   ],
+   "hard": true
+  },
+  {
+   "id": "source_url",
+   "file": "RUNNERS/routines.json",
+   "all": [
+    "https://github\\.com/nhalden-desk/nhalden-desk"
+   ],
+   "hard": true
+  },
+  {
+   "id": "leak_tickers",
+   "file": ".leak-patterns",
+   "all": [
+    "VQZXJ",
+    "XKQVZ",
+    "ZJQVX",
+    "AMANX",
+    "AMAGX",
+    "AMDWX"
+   ],
+   "hard": true
+  },
+  {
+   "id": "blocker_route",
+   "file": "OPERATOR.md",
+   "all": [
+    "BLOCKER",
+    "set-url origin|remote add origin",
+    "LANE2_OK=1 git push origin main"
+   ],
+   "hard": true
+  }
+ ],
+ "setup": {
+  "sets": [
+   "aaoifi-ss21",
+   "fcna",
+   "dic-screen"
+  ],
+  "overlays": [],
+  "ranked": [],
+  "tuned": {},
+  "policy": "waterfall: all(aaoifi-ss21, fcna) > dic-screen",
+  "investment_case": "required",
+  "standard_rule": "(?i)rank.*groups:\\s*larger|groups:\\s*larger.*rank"
+ }
+}

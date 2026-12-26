@@ -82,7 +82,7 @@ def render(track, listed, src):
     if not listed:
         L.append('- none: every finding is as new as the newest filing this run saw')
     L += ['Refreshing them means the research pass `standard` makes, on these names; no command runs it in a quick fork,',
-          'so taking it up means moving to `standard` (/onboard --profile standard).',
+          'so taking it up means moving to `standard` (not built yet: TODO.md row 5).',
           'Pros: the newer filings read; the verdict on current numbers; a finding that can be contributed back (core §5).',
           'Cons: model tokens on the operator\'s own engine; time; a research pass instead of a reading.']
     m = len(listed)

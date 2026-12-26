@@ -109,7 +109,7 @@
    "id": "RI-C9",
    "tier": "publisher",
    "url": "https://www.ratingsintelligence.com/shariah-screening.html",
-   "quote": "the average market capitalization of x over n months is calculated by multiplying the moving average daily closing price of x over n months (must be adjusted for corporate actions) (pavg) with the total number of shares outstanding for x. for stocks that have multiple share classes, this is estimated as pavg/plast * m, where m is the current market capitalization and plast is the last closing price of x (for pavg and plast, the figures for the main share class are used). for companies that do not have a sufficiently long price history (e.g., recent ipos), the figure pavg is calculated as the moving average daily closing price of x over n days where n is the number of days x has been trading or the number of days that a daily closing price for x has been available",
+   "quote": "the average market capitalization of x over n months is calculated by multiplying the moving average daily closing price of x over n months (must be adjusted for corporate actions) (pavg) with the total number of shares outstanding for x.",
    "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
    "fetched": {
     "on": "2026-12-21",
@@ -187,7 +187,7 @@
    "id": "RI-C15",
    "tier": "publisher",
    "url": "https://www.ratingsintelligence.com/shariah-screening.html",
-   "quote": "these companies can be tricky. what one needs to ascertain is the amount of area being utilized for alcohol sales and not the proportionate revenue share from alcohol sales. example: a real estate company owning a mall has leased space to a supermarket. this supermarket also sells alcohol. let’s say the real estate company derives rental income of $100 from the supermarket. based on markets, if we know/assume that about 10% revenue of the supermarket is from alcohol sales we may proportionate that 10% of the rental income of the real estate owner is from a non-permissible source i.e. alcohol sales. the non-permissible revenue of the real estate owner, in this case, will be $100 x 10% = $10. but the shariah committee says non-permissible revenue for the real estate owner should be as per the area used for non-permissible activities by its tenant and not the financial value of the same",
+   "quote": "these companies can be tricky. what one needs to ascertain is the amount of area being utilized for alcohol sales and not the proportionate revenue share from alcohol sales. … the shariah committee says non-permissible revenue for the real estate owner should be as per the area used for non-permissible activities by its tenant and not the financial value of the same",
    "reference": "https://www.ratingsintelligence.com/shariah-screening.html",
    "fetched": {
     "on": "2026-12-21",

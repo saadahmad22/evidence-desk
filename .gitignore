@@ -13,11 +13,15 @@ DIGEST/20*.md
 .leak-patterns
 OPERATOR.md
 # --- end ---
+# your own closes: they name what you hold, and no routine needs them, so they stay ignored in your copy too
+INPUTS/prices.csv
 # The skill evals' synthetic operators, case overlays and run bundles are fixtures, not anyone's positions: the two
 # unanchored ignores above (OPERATOR.md, .leak-patterns) would otherwise drop them from the repo.
 !scripts/skill-evals/operators/**
 !.claude/skills/*/evals/**
 SYNC_STATE
+# fetched filings, a cache (input.prices-monthly names what a person holds by which filings it read)
+data/input.prices-monthly/
 .DS_Store
 # Python bytecode: a script import writes it, and leak-guard refuses a push over any unswept binary
 __pycache__/

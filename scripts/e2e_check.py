@@ -11,6 +11,7 @@ Layers, in order (each later step that adds a layer's module extends this list):
   criteria   criteria/evaluate.py's verdict on each company record is the expected one
   output     scripts/run_s.py writes the expected TESTS/RUN_S-<date>.md and the expected LEDGER/run_log.md row, and the report's
              AUDIT line rederives (scripts/audit_count.py)
+  prices     a fork with an INPUTS/prices.csv, on invented fund filings and share counts: the S report computes B1 and B2
   zero_model the S path calls no model (`s_zero_model_calls`): none of its scripts names a model client or the `claude` command,
              and a stub `claude` on PATH is never run while the S job runs
 
@@ -30,6 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.dont_write_bytecode = True     # a .pyc in the tree makes leak-sweep.sh exit 5
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'criteria'))
 FX = HERE / 'fixtures'
@@ -37,8 +39,8 @@ EXP = FX / 'e2e' / 'expected'
 FINDINGS = FX / 'e2e' / 'findings'
 DATE = '2026-12-01'
 MUTANT = None
-LAYERS = ['profile', 'setup', 'input', 'criteria', 'output', 'none_chosen', 'read', 'refresh', 'zero_model']
-S_PATH = ['run_s.py', 'run_quick_read.py', 'refresh_suggestion.py', 'setup_check.py', 'screen_to_evidence.py', 'sec_balance_sheet_screen.py', 'verify_citations.py', 'evidence_to_citations.py',
+LAYERS = ['profile', 'setup', 'input', 'criteria', 'output', 'none_chosen', 'prices', 'read', 'refresh', 'zero_model']
+S_PATH = ['run_s.py', '../modules/input/prices-monthly/src/price_inputs.py', 'run_quick_read.py', 'refresh_suggestion.py', 'setup_check.py', 'screen_to_evidence.py', 'sec_balance_sheet_screen.py', 'verify_citations.py', 'evidence_to_citations.py',
           'audit_count.py', 'tokens.py', 'profile_check.py', '../criteria/evaluate.py']
 MODEL_RX = re.compile(r'(?m)^\s*(?:import|from)\s+(?:anthropic|openai|claude_agent_sdk|google\.generativeai)\b'
                       r'|api\.anthropic\.com|api\.openai\.com|/v1/messages\b|\[\s*[\'"]claude[\'"]|\bclaude\s+-p\b|ANTHROPIC_API_KEY')
@@ -178,6 +180,27 @@ def run_layers(perturb=None, regen=False):
                         ('the report prints "no set chosen"' if said else 'the report does not say no set was chosen')))
         except Exception as e:  # noqa: BLE001
             out.append(('none_chosen', False, f'the none-chosen fork failed: {type(e).__name__}: {e}'))
+        # prices: the same screens with a price file, so the market-value tests compute (invented pages, no network)
+        try:
+            import datetime as dt
+            import price_inputs
+            tmp3 = Path(tmp) / 'third'
+            (tmp3 / 'screens').mkdir(parents=True)
+            for f in (FX / 'run_s/screens').glob('*.json'):
+                d = json.loads(f.read_text())
+                if d['ticker'] == 'EX-AAA':
+                    d.update(company='Ex Example Co.', cik=1)
+                (tmp3 / 'screens' / f.name).write_text(json.dumps(d))
+            fork_p, _ = build_fork(tmp3, name='fork-priced')
+            get, csv_text = price_inputs.fake_world(dt.date.fromisoformat(DATE), shares=((2023, 6, 30, 8_000_000),))
+            (fork_p / 'INPUTS/prices.csv').write_text(csv_text)
+            tp = run_s.run(fork_p, DATE, screen_dir=tmp3 / 'screens', verify=False, findings=FINDINGS, price_get=get)[0].read_text()
+            if regen:
+                (EXP / f'RUN_S-priced-{DATE}.md').write_text(tp)
+            ok1, d1 = same('prices', f'RUN_S-priced-{DATE}.md', tp, perturb)
+            out.append(('prices', ok1, d1))
+        except Exception as e:  # noqa: BLE001
+            out.append(('prices', False, f'the priced run failed: {type(e).__name__}: {e}'))
         # read: the reading pass's plan on the invented findings, code only (no model is called)
         try:
             import run_quick_read

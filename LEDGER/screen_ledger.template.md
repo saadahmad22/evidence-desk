@@ -1,7 +1,7 @@
 # === SCREEN LEDGER === one verdict per instrument
 **Lane 2 — changes here go through a pull request.** A verdict decides whether the operator may hold a thing.
 
-Standard: `INPUTS/standard.md` <version date>. Cross-check: <if any>.
+Standard: `INPUTS/standard.md` <version date>. Sets: <SETS: line>. Policy: <MULTI-SET POLICY: line, or `single`>.
 
 | Ticker | Wt % | Status | Test 1 | Test 2 | Test 3 | Basis | Screened | Standard |
 |---|---|---|---|---|---|---|---|---|

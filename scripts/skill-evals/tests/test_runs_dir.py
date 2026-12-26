@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """evalkit's --runs-dir (DESIGN.md §2.1): with it, `plan` sends every job's bundle there and nothing lands under the
-eval's own evals/runs/, which only central CI writes. `build` is stubbed (a sandbox is not what is under test), so this
+eval's own evals/runs/, which only the maintainer's central runs write. `build` is stubbed (a sandbox is not what is under test), so this
 runs in a second with no network.  Usage: python3 scripts/skill-evals/tests/test_runs_dir.py [--mutant]
 --mutant drops the flag's effect (dest back under evals/runs) and must make the test fail."""
 import json, sys, tempfile

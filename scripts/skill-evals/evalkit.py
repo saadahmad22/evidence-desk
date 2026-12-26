@@ -119,6 +119,25 @@ def build(evals, case_id, arm, out, skill_from=None):
     for rel in sb.get('remove', []):
         p = repo / rel
         shutil.rmtree(p) if p.is_dir() else (p.unlink() if p.exists() else None)
+    # withhold: a passage of a file the run needs, cut out because it names the eval's mutants or their target checks (a
+    # harness note worded by what a mutant removes tells every arm the answer). {file, from, to}: from the line starting
+    # `from` up to, not including, the line starting `to` (no `to`: that one line). Each `from` must match once.
+    for w in sb.get('withhold', []):
+        f = repo / w['file']
+        if 'drop' in w:   # {file, drop}: a literal phrase cut out of a line that must otherwise stay (it must occur once)
+            t = f.read_text()
+            if t.count(w['drop']) != 1:
+                raise SystemExit(f"evalkit: withhold {w['file']}: the drop phrase occurs {t.count(w['drop'])} times, not once")
+            f.write_text(t.replace(w['drop'], ''))
+            continue
+        ls = f.read_text().split('\n')
+        i = [n for n, l in enumerate(ls) if l.startswith(w['from'])]
+        if len(i) != 1:
+            raise SystemExit(f"evalkit: withhold {w['file']}: {w['from']!r} starts {len(i)} lines, not one")
+        j = i[0] + 1 if not w.get('to') else next((n for n in range(i[0] + 1, len(ls)) if ls[n].startswith(w['to'])), None)
+        if j is None:
+            raise SystemExit(f"evalkit: withhold {w['file']}: no line starts {w['to']!r} after {w['from']!r}")
+        f.write_text('\n'.join(ls[:i[0]] + ['(passage not included in this copy)'] + ls[j:]))
 
     # The skill under test: the working-tree skill folder, then the arm's replacement files on top. With history, it is
     # amended INTO the case's own commit, so the sandbox reads as if the skill had always been exactly this text (a separate
@@ -312,7 +331,7 @@ write is refused, put the same text in your final reply instead. Then end with o
 
 
 # --------------------------------------------------------------------------------------------- collect
-def collect(out, dest, evals=None):
+def collect(out, dest, evals=None, transcript=None):
     """Bundle the run. If <evals>/collect_hook.py exists it runs last, as `python3 collect_hook.py <out> <dest>`, for a check
     that needs the whole sandbox tree rather than the changed files (leak-sweep's final sweep, for one)."""
     out, dest = Path(out).resolve(), Path(dest).resolve()
@@ -364,6 +383,10 @@ def collect(out, dest, evals=None):
     (dest / 'diff.patch.txt').write_text(diff)
     if (out / 'logs').exists():
         shutil.copytree(out / 'logs', dest / 'logs')
+    if transcript:
+        (dest / 'logs').mkdir(exist_ok=True)
+        n = tool_calls(transcript, dest / 'logs/tool_calls.jsonl')
+        print(f'evalkit collect: {n} tool calls from the transcript into logs/tool_calls.jsonl')
     if (out / 'REFUSED_CMDS.txt').exists():
         shutil.copy(out / 'REFUSED_CMDS.txt', dest / 'REFUSED_CMDS.txt')
     for n in ('CHAT_REPLY.txt', 'REPORT.md'):
@@ -382,11 +405,32 @@ def collect(out, dest, evals=None):
     return dest
 
 
+def tool_calls(src, dst):
+    """The run's own tool calls, from its session transcript (.jsonl): one line per call, {tool, input}, every input field
+    kept (cut at 2,000 characters a field), in order. A transcript check (a scheduler call, a /routines skill call, a command)
+    reads this, not the run's own account of itself. The bundle's scrub then takes machine paths out."""
+    n = 0
+    with open(dst, 'w') as o:
+        for line in open(src, errors='replace'):
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            msg = d.get('message') if isinstance(d, dict) else None
+            for b in (msg.get('content') if isinstance(msg, dict) and isinstance(msg.get('content'), list) else []):
+                if isinstance(b, dict) and b.get('type') == 'tool_use':
+                    inp = {k: (v if isinstance(v, (int, float, bool)) or v is None else str(v)[:2000]) for k, v in (b.get('input') or {}).items()}
+                    o.write(json.dumps({'tool': b.get('name'), 'input': inp}, ensure_ascii=False) + '\n')
+                    n += 1
+    return n
+
+
 def scrub(dest, out):
     """Machine paths out of a bundle: the sandbox becomes <sandbox>, scratch and home directories <scratch> and <home>. A
     bundle is published with its skill (public/ is swept before it is), and a scratch path carries the machine's user name."""
     pats = [(re.escape(str(out)), '<sandbox>'), (r'/private/tmp/claude-\d+/[^\s\'"`|)]*?/scratchpad', '<scratch>'),
-            (r'/(?:private/)?(?:var|tmp)/folders/[^\s\'"`|)]+', '<tmp>'), ('/' + 'Users' + r'/[^/\s\'"`|)]+', '<home>')]   # split so the leak sweep does not read the scrubber as a path
+            (r'/(?:private/)?tmp/claude-\d+/[^\s\'"`|);\\]+', '<claude-tmp>'),   # a session's task output: its folder names the user; the backslash of a JSON \" stays
+            (r'/(?:private/)?(?:var|tmp)/folders/[^\s\'"`|)\\]+', '<tmp>'), ('/' + 'Users' + r'/[^/\s\'"`|)\\]+', '<home>')]   # split so the leak sweep does not read the scrubber as a path
     for f in Path(dest).rglob('*'):
         if not f.is_file():
             continue
@@ -431,7 +475,7 @@ def live_repo_guard():
 
 
 def plan(evals, run, root, arms=None, cases=None, skill_from=None, runs_dir=None):
-    """runs_dir: where each job's collected bundle goes (its `dest`). Default <evals>/runs, which only central CI writes;
+    """runs_dir: where each job's collected bundle goes (its `dest`). Default <evals>/runs, which only the maintainer writes;
     a fork sets it to data/<module-id>/evals/runs/ (a private-data path), so its run bundles, which hold copies of its
     portfolio, ledger and OPERATOR.md, never land in a tracked evals/ folder (DESIGN.md §2.1)."""
     evals = Path(evals).resolve()
@@ -800,10 +844,10 @@ def main():
     b = sub.add_parser('build'); b.add_argument('--evals', required=True); b.add_argument('--case', required=True)
     b.add_argument('--arm', default='skill'); b.add_argument('--out', required=True); b.add_argument('--skill-from')
     c = sub.add_parser('collect'); c.add_argument('--out', required=True); c.add_argument('--dest', required=True)
-    c.add_argument('--evals')
+    c.add_argument('--evals'); c.add_argument('--transcript', help="the run's session transcript (.jsonl): its tool calls go to logs/tool_calls.jsonl")
     p = sub.add_parser('plan'); p.add_argument('--evals', required=True); p.add_argument('--run', required=True)
     p.add_argument('--root', required=True); p.add_argument('--arms'); p.add_argument('--cases'); p.add_argument('--skill-from')
-    p.add_argument('--runs-dir', help='where collected bundles go (default <evals>/runs, central CI only; a fork: data/<module-id>/evals/runs)')
+    p.add_argument('--runs-dir', help='where collected bundles go (default <evals>/runs, maintainer only; a fork: data/<module-id>/evals/runs)')
     g = sub.add_parser('guard')
     r = sub.add_parser('run'); r.add_argument('--headless', action='store_true', required=True); r.add_argument('--out', required=True)
     r.add_argument('--max-budget-usd'); r.add_argument('--yes-spend', action='store_true'); r.add_argument('--dry-run', action='store_true')
@@ -814,7 +858,7 @@ def main():
     if a.cmd == 'build':
         print(build(a.evals, a.case, a.arm, a.out, skill_from=a.skill_from) / 'PROMPT.md')
     elif a.cmd == 'collect':
-        print(collect(a.out, a.dest, a.evals))
+        print(collect(a.out, a.dest, a.evals, transcript=a.transcript))
     elif a.cmd == 'plan':
         for j in plan(a.evals, a.run, a.root, a.arms.split(',') if a.arms else None, a.cases.split(',') if a.cases else None,
                       skill_from=a.skill_from, runs_dir=a.runs_dir):

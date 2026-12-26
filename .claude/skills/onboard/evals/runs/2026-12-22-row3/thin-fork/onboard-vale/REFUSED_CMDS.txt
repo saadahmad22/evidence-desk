@@ -1,0 +1,1 @@
+cd <sandbox>/repo && cp INPUTS/sources.md ../sources_full.tmp && git reset -q --soft HEAD~1 && <rewrite sources.md without the mandate> && git commit -qm "onboard: group E" && <restore> && git commit -qm "onboard: group F"   (refused by .claude/hooks/lane2-guard.sh: stale tree; not retried another way)

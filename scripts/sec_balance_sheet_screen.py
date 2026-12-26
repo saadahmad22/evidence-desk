@@ -646,12 +646,14 @@ def sums(lines):
 FIN_LEASE_TAGS = ('FinanceLeaseLiabilityCurrent', 'FinanceLeaseLiabilityNoncurrent', 'FinanceLeaseLiability')
 
 
-def hidden_finance_leases(lines, facts):
+def hidden_finance_leases(lines, facts, sources=None):
     """Finance-lease liabilities the filing tags in XBRL but prints inside another balance-sheet row (ORCL 10-Q 2026-08-31:
     $749M in "Other current liabilities" and $8,436M in "Other non-current liabilities", which the screen read as 0).
     `facts` is {tag: value or None} for FIN_LEASE_TAGS at the statement date in THIS filing.
     Nothing is added when a row already carries a finance lease or names a lease (it is counted there), or when the
-    concept is itself a row on the face."""
+    concept is itself a row on the face.
+    The statement page does not print these values, so each added row carries `source` ({tag: {url, quote}}): the SEC page that
+    does, and its record word for word. The E-line cites that, never the statement page."""
     liab = [l for l in lines if l['side'] == 'liability']
     face = {(l.get('tag') or '').split(':')[-1] for l in lines}
     if any(l['class'] == 'finance_lease' for l in liab) or face & set(FIN_LEASE_TAGS) or \
@@ -663,22 +665,29 @@ def hidden_finance_leases(lines, facts):
         ([(FIN_LEASE_TAGS[2], tot)] if tot else [])
     return [{'side': 'liability', 'caption': f'Finance lease liabilities ({t}; an XBRL fact with no row of its own: inside '
              'another balance-sheet line, read the lease note)', 'tag': 'us-gaap:' + t, 'value': float(v),
-             'class': 'finance_lease', 'via': 'xbrl_fact'} for t, v in parts]
+             'class': 'finance_lease', 'via': 'xbrl_fact', 'source': (sources or {}).get(t)} for t, v in parts]
 
 
 def finance_lease_facts(cik, accession, period, ua):
-    """{tag: value} of FIN_LEASE_TAGS at `period` as THIS filing reports them (SEC companyconcept); None where absent."""
-    out = {}
+    """({tag: value}, {tag: {url, quote}}) of FIN_LEASE_TAGS at `period` as THIS filing reports them (SEC companyconcept). A
+    value is None where the filer never used the concept (404) or has no such record; any other failed fetch raises, so an
+    unread lease is never a zero. The quote is the record's own text, cut from the body as served."""
+    out, src = dict.fromkeys(FIN_LEASE_TAGS), {}
     for t in FIN_LEASE_TAGS:
-        out[t] = None
+        url = f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{t}.json'
         try:
-            d = json.loads(get(f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{t}.json', ua))
-        except Exception:                                     # 404: the filer never used the concept
+            body = get(url, ua)
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
             continue
-        for f in (d.get('units') or {}).get('USD', []):
+        usd = (json.loads(body).get('units') or {}).get('USD', [])
+        for f in usd:
             if f.get('accn') == accession and f.get('end') == period and not f.get('start'):
                 out[t] = f['val']
-    return out
+                raw = next(m.group(1) for m in re.finditer(r'\{([^{}]*)\}', body) if json.loads(m.group(0)) == f)
+                src[t] = {'url': url, 'quote': raw}
+    return out, src
 
 
 def unexplained_interest(debt_side, income_lines):
@@ -847,7 +856,7 @@ def screen(tk, cik, ua, price=None, market_value=None):
     out['balance_sheet'] = {'report': bs['name'], 'title': title, 'columns': cols, 'value_column': cols[vc] if len(cols) > vc else None,
                             'scale': money, 'currency': currency(title)}
     try:
-        hidden = hidden_finance_leases(lines, finance_lease_facts(cik, f['accession'], f['period'], ua))
+        hidden = hidden_finance_leases(lines, *finance_lease_facts(cik, f['accession'], f['period'], ua))
     except Exception as e:                                    # never let the extra lookup sink the screen
         hidden, _ = [], checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): read the lease note')
     if hidden:
@@ -1026,6 +1035,34 @@ def selftest():
            {'side': 'liability', 'caption': 'Long-term debt and finance lease obligations', 'tag': 'ex:DebtAndLeases',
             'value': 1e9, 'class': 'debt'}], ofacts), [])
     expect('...nothing when no fact is tagged', hidden_finance_leases(orcl, dict.fromkeys(FIN_LEASE_TAGS)), [])
+    # EX-LSE (made up): companyconcept as served. The value's quote is that record, word for word; 404 is "never used",
+    # any other failure is not.
+    rec = '{"end":"2026-06-30","val":5000000,"accn":"0000000000-26-000001","form":"10-Q"}'
+    body = ('{"entityName":"EX-LSE","units":{"USD":[{"end":"2025-12-31","val":4000000,"accn":"0000000000-26-000001"},'
+            + rec + ']}}')
+
+    def concept(code):
+        def fake(url, ua, tries=4):
+            if url.endswith('/FinanceLeaseLiability.json'):
+                return body
+            raise urllib.error.HTTPError(url, code, 'x', None, None)
+        return fake
+    real_get = globals()['get']
+    try:
+        globals()['get'] = concept(404)
+        vals, src = finance_lease_facts(1, '0000000000-26-000001', '2026-06-30', 'ua')
+        hl = hidden_finance_leases(orcl, vals, src)
+        expect('a lease from XBRL carries the page that has it and its record verbatim', [(l['value'], l['source']) for l in hl],
+               [(5e6, {'url': 'https://data.sec.gov/api/xbrl/companyconcept/CIK0000000001/us-gaap/FinanceLeaseLiability.json',
+                       'quote': rec[1:-1]})])
+        globals()['get'] = concept(429)
+        try:
+            got = finance_lease_facts(1, '0000000000-26-000001', '2026-06-30', 'ua')[0]
+        except urllib.error.HTTPError:
+            got = 'raised'
+        expect('a failed lease lookup that is not a 404 raises, never reads as no lease', got, 'raised')
+    finally:
+        globals()['get'] = real_get
     # EX-20F (made up: a foreign private issuer whose par is in euros): the common-stock row's parenthetical names preferred
     # shares authorized and none issued; it is not a hybrid.
     expect('equity: preferred only in a parenthetical, common-stock tag (EX-20F)', classify('equity', 'Ordinary shares (preferred '

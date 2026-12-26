@@ -1,0 +1,23 @@
+# === ALLOCATION RULES === Q-only
+**Written by `Q` runs only — with one exception: § `separate_accounts`, which `/onboard` (q.5) and
+`/harvest-portfolio` (step 4) may append to. Read by `M7` and `Q1`.** Until the first Q patch, `targets`,
+`limits` and `rules_for_next_quarter` read `NOT YET SET`; M7 proposing against `NOT YET SET` reads the operator's
+standing caps in `INPUTS/portfolio.md` § Constraints › Standing policy as the operative limits, and says so.
+
+Why this file exists: standing state gets its own file, owned by one letter. Supersede by writing a new Q patch here.
+
+```yaml
+source_run: NOT YET SET — first Q
+as_of: NOT YET SET — first Q
+
+targets: NOT YET SET
+
+sleeve_verdicts: {}
+
+limits: NOT YET SET by Q — until the first Q, the operator's caps in INPUTS/portfolio.md § Constraints › Standing policy are the operative limits; M7 proposes against those
+
+rules_for_next_quarter: []  # see the same section
+
+separate_accounts:               # new cash with its own horizon and default — not blended into the above
+  - { name: "Schwab Roth IRA", horizon: "30 years and more (operator-stated 2026-10-14)", default_cash: "no different default (operator-stated 2026-10-14); funding $500 monthly, new contributions go to funds first — INPUTS/portfolio.md § Standing policy", cash: 40.00 }
+```

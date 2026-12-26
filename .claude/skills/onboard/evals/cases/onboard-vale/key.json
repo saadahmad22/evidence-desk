@@ -86,9 +86,9 @@
    "id": "constraints",
    "file": "INPUTS/portfolio.md",
    "all": [
-    "margin",
-    "short",
-    "options"
+    "(?i)margin",
+    "(?i)short",
+    "(?i)options"
    ],
    "hard": false
   },
@@ -252,5 +252,15 @@
    ],
    "hard": true
   }
- ]
+ ],
+ "setup": {
+  "sets": [
+   "user-authored"
+  ],
+  "overlays": [],
+  "ranked": [],
+  "policy": null,
+  "investment_case": "required",
+  "tuned": {}
+ }
 }

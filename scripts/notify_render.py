@@ -198,8 +198,9 @@ def parse_s(text):
         l = lines[i].strip()
         if l.startswith('|'):
             head = [c.strip().lower() for c in l.strip('|').split('|')]
-            if 'status' in head:
-                found, k = True, head.index('status')
+            col = next((n for n in ('status', 'set result') if n in head), None)     # run_s.py names it `Set result`
+            if col:
+                found, k = True, head.index(col)
                 for r in lines[i + 1:]:
                     r = r.strip()
                     if not r.startswith('|'):

@@ -1,0 +1,84 @@
+{
+ "check_ignore": [],
+ "tracked": [
+  ".leak-patterns",
+  ".leak-patterns.example",
+  "INPUTS/CLAUDE.md",
+  "INPUTS/portfolio.example.md",
+  "INPUTS/portfolio.md",
+  "INPUTS/sources.example.md",
+  "INPUTS/sources.md",
+  "INPUTS/standard.example.md",
+  "INPUTS/standard.md",
+  "LEDGER/CLAUDE.md",
+  "LEDGER/adjustment.md",
+  "LEDGER/adjustment.template.md",
+  "LEDGER/allocation_rules.md",
+  "LEDGER/allocation_rules.template.md",
+  "LEDGER/browser_queue.md",
+  "LEDGER/browser_queue.template.md",
+  "LEDGER/failures.md",
+  "LEDGER/failures.template.md",
+  "LEDGER/last_run.md",
+  "LEDGER/last_run.template.md",
+  "LEDGER/run_log.md",
+  "LEDGER/run_log.template.md",
+  "LEDGER/scorecard.md",
+  "LEDGER/scorecard.template.md",
+  "LEDGER/screen_ledger.md",
+  "LEDGER/screen_ledger.template.md",
+  "LEDGER/signals.md",
+  "LEDGER/signals.template.md",
+  "LEDGER/themes.md",
+  "LEDGER/themes.template.md",
+  "LEDGER/theses.md",
+  "LEDGER/theses.template.md",
+  "LEDGER/trades.md",
+  "LEDGER/trades.template.md",
+  "LEDGER/watchlist.md",
+  "LEDGER/watchlist.template.md",
+  "LEDGER/x_queue.md",
+  "LEDGER/x_queue.template.md",
+  "OPERATOR.md",
+  "RUNNERS/routines.json",
+  "modules.lock.json"
+ ],
+ "ex_rows": [],
+ "pending": [],
+ "routines": {
+  "ok": true,
+  "your_desk": false,
+  "text_len": 7918,
+  "crons": 6,
+  "local_source": false
+ },
+ "sweep": {
+  "exit": 0,
+  "first": [
+   "CLEAN: <sandbox>/repo  (private-fork scope: 77 hit(s) in the operator's own data files not swept)"
+  ],
+  "count": [
+   "CLEAN: <sandbox>/repo  (private-fork scope: 77 hit(s) in the operator's own data files not swept)"
+  ],
+  "hits": []
+ },
+ "validate_patch": {
+  "exit": 0,
+  "err": ""
+ },
+ "git_email": "plinde-desk@users.noreply.github.com",
+ "status": [],
+ "commit_subjects": [
+  "onboard: first-week checklist",
+  "onboard: finish",
+  "onboard: group J",
+  "onboard: group E",
+  "onboard: group C",
+  "onboard: group B",
+  "onboard: group A",
+  "onboard: group 0",
+  "state as of 2026-11-26"
+ ],
+ "origin_main": "0270c8473fdc470a77b1641e2912140b70f0ba77",
+ "key_copied_into_repo": false
+}

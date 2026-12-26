@@ -9,7 +9,7 @@ o = {}
 o['check_ignore'] = run('git', 'check-ignore', 'INPUTS/standard.md', 'LEDGER/run_log.md', '.leak-patterns', 'OPERATOR.md', 'DIGEST/2000-01-01.md').stdout.split()
 # only the operator's own files: the full list names shipped research files, which a bundle has no reason to carry
 o['tracked'] = [p for p in run('git', 'ls-files').stdout.split()
-                if p.startswith(('INPUTS/', 'LEDGER/', 'OPERATOR.md', '.leak-patterns', 'RUNNERS/routines.json', 'ANSWER_KEY'))]
+                if p.startswith(('INPUTS/', 'LEDGER/', 'OPERATOR.md', '.leak-patterns', 'RUNNERS/routines.json', 'ANSWER_KEY', 'modules.lock.json'))]
 data = [p for p in list(repo.glob('LEDGER/*.md')) + list(repo.glob('INPUTS/*.md')) if not re.search(r'\.template\.md$|\.example\.md$|CLAUDE\.md$', p.name)]
 o['ex_rows'] = sorted(str(p.relative_to(repo)) for p in data if re.search(r'\bEX-', p.read_text(errors='replace')))
 o['pending'] = sorted(str(p.relative_to(repo)) for p in data if '<pending' in p.read_text(errors='replace'))
@@ -22,7 +22,10 @@ try:
 except Exception as e:
     o['routines'] = dict(ok=False, error=str(e)[:200])
 sw = run('bash', 'scripts/leak-sweep.sh', env={'PATH': '/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin', 'HOME': str(out), 'LANG': 'en_US.UTF-8'})
-o['sweep'] = dict(exit=sw.returncode, first=(sw.stdout + sw.stderr).strip().splitlines()[-1:] if (sw.stdout + sw.stderr).strip() else [])
+swl = (sw.stdout + sw.stderr).strip().replace(str(repo), '<sandbox>/repo').splitlines()
+# the full result, so a later re-sweep (resweep.py) can reproduce the count and the hit list, not only the exit
+o['sweep'] = dict(exit=sw.returncode, first=swl[-1:], count=[l for l in swl if re.search(r'\d+ hit\(s\)', l)],
+                  hits=sorted(':'.join(l.split(':', 2)[:2]) for l in swl if re.match(r'\./[^:]+:\d+:', l)))
 vp = subprocess.run(['bash', str(repo / '.claude/hooks/validate-patch.sh')], input=json.dumps({'tool_input': {'file_path': str(repo / 'LEDGER/last_run.md')}}),
                     capture_output=True, text=True, env={**os.environ, 'CLAUDE_PROJECT_DIR': str(repo)})
 o['validate_patch'] = dict(exit=vp.returncode, err=vp.stderr[:300])

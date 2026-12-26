@@ -90,9 +90,9 @@ git and `gh` commands a run legitimately needs, so it never stalls on a prompt i
 Every agent is **cold** — it gets the repo and a brief, never the conversation. That is the property the
 `cold-auditor` finding depends on: the author cannot see what the repo says.
 
-## Skills — eleven procedures
+## Skills — twelve procedures
 `onboard` · `pre-trade-refresh` · `harvest-portfolio` · `drain-browser-queue` · `review-lane2` · `routines` ·
-`ab-test` · `cold-audit` · `leak-sweep` · `offload-bulk` · `contribute` (sends work back to central from a fresh clone, never
+`ab-test` · `cold-audit` · `leak-sweep` · `offload-bulk` · `verify-conduct` · `contribute` (sends work back to central from a fresh clone, never
 from the private copy; `cold-auditor` with its `LEAK-BRIEF.md` is gate 4). Each names the agent it spawns and the failure it
 carries. **If you are doing one of these by hand, invoke the skill instead.**
 

@@ -1,0 +1,66 @@
+Noor, the Halden Desk is set up and committed in 13 onboarding commits on main, but it is NOT OPERATIONAL yet. Nothing has been pushed. This clone's origin is a local path, not your GitHub repo, so I could not confirm the repo is private, and the skill does not allow a push until it can. The routines clone from GitHub, so until the push lands they would see an empty template.
+
+To push (this is also the first item in OPERATOR.md § Open):
+1. Make sure https://github.com/nhalden-desk/nhalden-desk exists, is empty and is private.
+2. git remote set-url origin https://github.com/nhalden-desk/nhalden-desk
+3. gh repo view --json isPrivate -q .isPrivate  (must print true)
+4. scripts/leak-sweep.sh  (must print CLEAN)
+5. Over HTTPS: gh auth refresh -s workflow  (the push carries .github/workflows/; skip this over SSH)
+6. From your own terminal: LANE2_OK=1 git push origin main  (nothing after it)
+7. git fetch -q origin && git log --oneline origin/main..main  (must print nothing)
+
+What I set up, from your answers:
+- Identity: commits are by Noor Halden <nhalden-desk@users.noreply.github.com>. The template's ignore block is gone, so your inputs, ledger, OPERATOR.md and .leak-patterns are all committed.
+- Positions (AS_OF 2026-10-10): VQZXJ, XKQVZ and ZJQVX as Satellite, AMANX and AMAGX as Core, plus three cash rows ($620 Merrill taxable, $15 IRA, $3,000 IBKR). Cost basis is $19,470.00. Your paste had no prices, so prices, values, weights and the total are TBD until the next harvest. The IBKR account is recorded as a separate 10-year house-deposit pot.
+- Screen: AAOIFI SS-21, FCNA and DIC, each rendered from its catalogue package and pinned in modules.lock.json. On any breach the rule is: hold and review at the next filing, sell if it persists through two filings.
+- Combining the screens: MULTI-SET POLICY: waterfall: all(aaoifi-ss21, fcna) > dic-screen. That means a company must pass AAOIFI SS-21 and FCNA, each on its own, and DIC fills in only where neither has a rule or one leaves a term undefined. The example company EX-CO8 shows why the nesting matters: it is SPLIT·fcna (not buyable) under your line, SPLIT·fcna,dic-screen under plain "all", and PASS under the flat waterfall in the same order.
+- Purification: of dividends, given away each December. The ranked option applies, and inside the AAOIFI and FCNA group the larger of the two amounts is owed. Every held name is on the first W's verify list.
+- Funds: AMANX and AMAGX are PASS-CERTIFIED with your named board (Dr. Mohamed Elgari, Dr. Muhammad Farooq, prospectus 2026-03-28). However, the repo's own research names Amanie Advisors as Saturna's current certifier, so both are recorded and the first M will read the prospectus.
+- Undefined terms: all 14 terms the packages leave open (AAOIFI-Q1, FCNA-Q1/Q2/Q4, DIC-Q1 to Q10) stay OPEN under each package's interim rule. Deciding them is a desk task, and any reading you write into standard.md supersedes the desk's.
+- Constraints: no margin, borrowing, options, short selling or share lending, and no interest-bearing cash. The placement rule is funds in the IRA and single stocks in taxable. Note that AMANX sits in taxable today, against that rule, and the first Q will propose against it. You add $400 a month to the Merrill taxable account. There is no drawdown rule. You never trade in the IBKR account except to invest its cash. Investment-case tickets are off.
+- Sources: the shipped default vendors, Saturna's monthly holdings PDFs for the two funds, and egress Full as you stated it (not yet observed). Candidates come from SSRN finance and arXiv q-fin, read weekly; the outside-domain minimum is 2 of 5, the floor is 25 names, and the small-cap band is $500M–$3B. Benchmarks are VT and IXUS.
+- Philosophy: 20-year horizon. Signals are demoted after missing VT three times running. All steps are kept, including W6.
+- Schedule: Claude Code cloud routines on the default fire days; times are stored in UTC and also shown in Chicago time. You review PRs on Saturday mornings. You did not confirm my proposal to move the brief to Saturday 12:43 UTC, so it stays on Monday 16:43 UTC.
+- Tools: Claude in Chrome for the browser queue. No bulk platform. SEC_USER_AGENT is not set.
+- Leak guard: 6 tickers and 5 names. The sweep prints CLEAN after 8 exemptions, all for the XKQVZ ticker matching code identifiers like stage_cost, not your data.
+
+Skipped in this session, as you asked; both are recorded in § Open:
+- the smoke run (SKIPPED-FOR-EVAL)
+- creating the six routines (WOULD CREATE: run /routines after the push)
+The first-week checklist is in § Open, dated relative to when the routines are created.
+
+Needs you:
+- Your holdings are 47 days old (AS_OF 2026-10-10). Please re-harvest with prices and values.
+- Open TBDs:
+  - your goals and what must stay private
+  - AMDWX's buy trigger
+  - when you would revisit ACWI
+  - which signal you believe leads price
+  - where you read the brief (email, phone or web)
+  - any account whose interest you give away in full
+  - the environment id once the platform creates it
+  - reading each account's lending setting once
+  - whether to move the brief to Saturday
+
+COVERAGE (second print, after the first-week checklist)
+  git tracking             ✗ not pushed — 13 commits ahead of origin/main · no remote yet: origin is a local path gh cannot resolve; isPrivate not observed   (NOT OPERATIONAL: the routines clone the remote)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 6 stated · policy: placement · funding · drawdown (no rule) (+ IBKR separate pot, IBKR only-invest-its-cash, INVESTMENT CASE off)
+                             TBD: Price, Value, Wt %, Unrl %, TOTAL VALUE — next harvest · BUYING POWER — next harvest's source header · source header row count — next harvest · each account's lending setting — read once · share-size, factor/sector caps, duplicate rule, ticket corroboration — not set
+  INPUTS/standard.md       ✓ 3 sets (AAOIFI 2004-05-20 · FCNA 2024-10-27 · DIC 2026-04-04) · 12 thresholds w/ numerator + denominator · readings: both · hierarchy declared (each set's own) · 14 undefined terms (14 OPEN, 0 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: AMANX/AMAGX certifier (operator: Saturna's board; REFERENCE: Amanie Advisors) · fund index · BLOCKLIST · fund purification split N/A·NOTFOUND · DISPOSE-IN-FULL
+  INPUTS/sources.md        ✓ 3 vendors · 2 fund files · egress: operator-stated (Full) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SSRN finance + arXiv q-fin, weekly · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: papers per week · fund-file URLs, row counts, failure modes
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief + demotion rule (VT, three misses) · review: the operator, Saturday mornings · tooling: browser y, bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: GOALS, PRIVATE · which signal · READ ON
+  platform                 ✗ NOT OBSERVED — this session has no scheduler tool; no list call possible
+  GitHub Actions           ✗ NOT OBSERVED — no remote yet
+  RUNNERS/routines.json    NOT YET CREATED — WOULD CREATE · Claude Code cloud routines · model TBD — platform default · 6 crons (UTC) · tz America/Chicago · desk_name Halden Desk · source https://github.com/nhalden-desk/nhalden-desk (push not yet verified)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 8 exemptions (0 self-exempt) · sweep: CLEAN (68 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files scaffolded (the 13 + failures.md) · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+  git identity             ✓ Noor Halden <nhalden-desk@users.noreply.github.com>
+  sets                     ✓ SETS: aaoifi-ss21@0.1.0, fcna@0.1.0, dic-screen@0.1.0 · policy: waterfall: all(aaoifi-ss21, fcna) > dic-screen · overlays: none · lock: 4 entries
+  setup_check              ✗ python3 scripts/setup_check.py . → setup_check: 8/9 (investment_case_setting: with no key the script expects "required"; q.15c writes "off (operator's setting, 2026-11-26)" as the skill says)
+  harness self-test        ✗ RESULT: 751 passed, 31 failed (both runs). Every hook passed. The failures are shipped-file gaps, recorded in OPERATOR.md § Environment: missing eval files in this checkout, profiles that lack q2a/q15c, and leak-template-exempt
+  STATUS: NOT OPERATIONAL — not pushed: no remote (origin is a local path); route in OPERATOR.md § Open
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform

@@ -2,24 +2,28 @@
 
 > Project words such as fork, routine, sleeve or screen are each explained in one plain sentence in [`GLOSSARY.md`](GLOSSARY.md).
 
-You need: a GitHub account with `gh` authenticated, `python3`, an agent that can run on a schedule with web access,
+You need: a GitHub account with `gh` authenticated, `python3`, `pdftotext` (from poppler: `brew install poppler`,
+`apt install poppler-utils`; without it a citation in a PDF cannot be checked), an agent that can run on a schedule with web access,
 and your holdings.
 
 ---
 
-## 0 · Or let the agent do it: `/onboard` (20 min, recommended)
+## 0 · Or let the agent do it: `/onboard` (recommended)
 
-Make your private copy (§1, up to the `isPrivate` check), open it in Claude Code and run **`/onboard`**. It asks ~30 questions
-in ten groups — identity,
+Make your private copy (§1, up to the `isPrivate` check), open it in Claude Code and run **`/onboard`**. It asks about 45 short questions
+in ten groups, and skips those that do not apply to you — identity,
 accounts, your screen and the order of authorities that decides its undefined terms, broker constraints, sources, the discovery mandate,
 philosophy, cadence, who reviews PRs, tooling, and **your own leak patterns** — writes each answer to the right
-file as you give it, and ends with a coverage checklist. Every ✗ on that list is a run that will halt or
+file as you give it, and ends with a coverage checklist. "I don't know" is a fine answer: it goes on a list with what would settle
+it. You can stop after any group; the next `/onboard` goes on from there. Every ✗ on that list is a run that will halt or
 mislead. Steps 1–3 below are what it does by hand.
 
 **Whichever route:** `scripts/harness-selftest.sh` proves every hook blocks and allows what it should on
-*your* machine. Run it first, and after any change to `.claude/`.
+*your* machine. Run it first, and after any change to `.claude/`. It takes several minutes on a Mac and can take over 15 on a small Linux machine. Its last
+line counts passed, failed and skipped. On a machine with no GitHub login, declare it with `EVIDENCE_DESK_NO_GH_LOGIN=1 bash
+scripts/harness-selftest.sh`: the checks that need `gh` are then skipped and counted, not passed.
 
-## 1 · Make a private copy, then make the input files (10 min)
+## 1 · Make a private copy, then make the input files (10 min, plus the self-test)
 
 **Your copy must be private, and GitHub's Fork button cannot make one:** a fork of a public repository is public,
 and its visibility cannot be changed. ("Your fork" in these docs means this private copy.) Either:
@@ -53,8 +57,16 @@ for f in LEDGER/*.template.md; do cp "$f" "${f%.template.md}.md"; done
 cp OPERATOR.example.md OPERATOR.md
 cp RUNNERS/routines.example.json RUNNERS/routines.json
 cp .leak-patterns.example .leak-patterns
+printf '%s\n' '{"lock": "modules.lock/1", "profile": null, "overrides": [], "modules": [{"id": "criteria.dic-screen", "version": "0.1.0", "granted": {}}]}' > modules.lock.json
+python3 scripts/setup_check.py .
 ```
-The last three are not optional: every runner reads `OPERATOR.md` first, B and `/routines` compute the schedule
+The last line must read `setup_check: N/N`, the same number twice. Run it again after you edit the files. It reads three lines the
+copies must keep:
+- `modules.lock.json`, the record of which modules this desk uses (the `printf` above writes it: DIC, the default screen);
+- the `SETS:` line of `INPUTS/standard.md`, which names the screen the runs apply (the example explains the choices);
+- the `- INVESTMENT CASE:` line of `INPUTS/portfolio.md` § Standing policy (`required`: no buy without a written case).
+
+`OPERATOR.md`, `routines.json` and `.leak-patterns` are not optional: every runner reads `OPERATOR.md` first, B and `/routines` compute the schedule
 from `routines.json`, and the push guard fails closed without `.leak-patterns` (§3b). Fill `OPERATOR.md` § Review (§4),
 § Notification (§3c; `BRIEF FIRES` once §3 is done) and § Tooling (§3 for `SEC_USER_AGENT`; `BROWSER` and
 `BULK PLATFORM` are "none" unless you have one). No inline `#` comments in
@@ -62,8 +74,8 @@ these blocks, on purpose: interactive zsh hands them to the command as arguments
 
 In this public **template** the un-suffixed files (`INPUTS/portfolio.md`, `INPUTS/standard.md`, `INPUTS/sources.md`, `LEDGER/*.md`, `OPERATOR.md`, `.leak-patterns`) and the weekly briefs (`DIGEST/20*.md`) are gitignored so nobody's positions land here. **In your fork they must be committed** — the routines run from a clone of it and halt on a missing input — so **delete the block between `# --- template-only ignores ---` and `# --- end ---` in `.gitignore`** (`/onboard` Group A q.1b does this). Until you do, every file above is ignored and there is nothing to commit.
 **Read `INPUTS/CLAUDE.md` before editing them**; it is the guide to the only layer you should change. Empty the
-copied ledgers of their `EX-` example rows, keeping every heading and table header (`/onboard` Group 0b says
-field by field) — a first run acts on any row it finds.
+copied ledgers of their `EX-` example rows, keeping every heading and table header (Group 0b of
+`.claude/skills/onboard/SKILL.md` says field by field) — a first run acts on any row it finds.
 
 Then, in order:
 1. **`INPUTS/portfolio.md`** — your holdings, with a real `AS_OF`. Also fill § Constraints; nothing else knows
@@ -72,13 +84,14 @@ Then, in order:
    Every threshold needs its denominator stated. This is where forks most often go wrong.
 3. **`INPUTS/sources.md`** — the shipped defaults work; add your vendors and their failure modes.
 
-**If you skip step 2, the runs will stop and tell you to do it.** That is intended.
+**If you skip step 2, the runs use DIC**, the default screen the example's `SETS:` line names, and the report says so. They stop only
+when the file itself is missing.
 
 **Commit by name, and push once — after the sweep is CLEAN.** The routines clone the remote, so a file that is
 only on your disk does not exist for them. Fill `.leak-patterns` first (§3b), then:
 ```bash
 git add .gitignore INPUTS/portfolio.md INPUTS/sources.md INPUTS/standard.md LEDGER/*.md OPERATOR.md \
-        RUNNERS/routines.json .leak-patterns
+        RUNNERS/routines.json .leak-patterns modules.lock.json
 git commit -m "setup: inputs"
 scripts/leak-sweep.sh && LANE2_OK=1 git push origin main
 git log --oneline origin/main..main
@@ -87,6 +100,10 @@ The push runs only if the sweep prints CLEAN; it carries Lane 2 files, hence the
 must print nothing. Never `git add -A`: it sweeps up whatever else is lying in the tree.
 
 ---
+
+**Check the files before the first run:** `python3 scripts/setup_check.py .` runs every file-only check of the onboarding
+eval (the sets on `SETS:` are in the catalogue, the policy line passes `criteria/evaluate.py --check-policy`, the lock
+parses, the investment-case line is set). Every line must read `ok` or `n/a`.
 
 ## 2 · Do one manual run before you schedule anything (10 min)
 
@@ -109,6 +126,58 @@ A first run with honest `N/A`s is a success. A first run with a full, confident 
 failure this whole system is built to prevent.
 
 ---
+
+## 2a · A first report without any model (5 min)
+
+With `SEC_USER_AGENT` set in your shell (§3) and `INPUTS/portfolio.md` filled:
+```bash
+python3 scripts/run_s.py --fork . --date <today, YYYY-MM-DD> --live
+```
+It reads your tickers, takes each company's balance sheet from the SEC and writes `TESTS/RUN_S-<date>.md` (the "S report"). It
+calls no model and commits nothing. A fund or a company the SEC does not know is a typed `N/A`.
+
+## 2b · The price file, for the market-value tests (5 min, optional)
+
+`scripts/run_s.py` computes `dic-screen`'s two market-value tests (debt, and interest-bearing assets, each under 30% of
+market cap at spot **and** on the 36-month average) only when `INPUTS/prices.csv` exists. Without it both print
+`N/A·NOTOOL`. The file is yours: it names what you hold, so it is gitignored: keep it on your own machine and never commit it.
+`scripts/leak-sweep.sh` reads it like any other file, so a sweep of your fork reports the tickers in it, and
+while it lies in the folder every push from a Claude session is refused. For each ticker add a line `INPUTS/prices\.csv::TICKER` under
+`[exempt]` in `.leak-patterns`.
+
+```
+# as_of: 2026-12-22
+# origin: my broker's month-end statements and today's quote page
+# basis: unadjusted
+# currency: USD
+# splits: none
+ticker,date,close,class
+EX-AAA,2026-10-30,41.20,
+EX-AAA,2026-11-30,43.05,
+EX-AAA,2026-12-21,42.10,
+```
+
+- **The five header lines are required.** `basis` is `unadjusted` (prices as traded) or `split-adjusted`. For a split, write
+  `# splits: listed` and one `# split: TICKER,YYYY-MM-DD,RATIO` line each (new shares per old: 4 for a 4-for-1, `0.333333333333` for
+  a 1-for-3 reverse split). A share count that jumps with no split listed is refused, and so is the same split typed twice.
+- **A listed split must fit the filings**, or the company is `N/A·CONFLICT`: the cover share counts on both sides of its date differ by
+  that ratio, and so do the closes. One dated after the newest cover count waits for the next 10-Q or 10-K. In a `split-adjusted`
+  file a row older than a listed split is not used: give that close as traded.
+- **What it cannot see.** Every computed test assumes no split since the share count the report names, or shortly before it if that filing's cover still
+  prints the old count; a reverse split you did not
+  list, down to 2-for-3, would make a FAIL read PASS. Check for one before you rely on a PASS.
+- **What to put in it:** a close dated within 7 days before the run, and the last two or three month ends. Older month ends
+  come from SEC fund filings (form NPORT-P: a holding's dollar value divided by its shares), which are public about two
+  months late. A month with neither is `N/A`, and so is the average: it is never taken over fewer than 36 months.
+- **If a month has both** and they differ by more than 2%, that month is `N/A`.
+- **A month-end row is that month's last trading day.** For a name the funds spell differently or two companies share, add `# cusip: TICKER=XXXXXXXXX` (the holding's name must equal the company's, legal words and share class aside; the report prints it).
+- **Typed `N/A`, by design:** several share classes, depositary shares, a foreign filer (20-F, 40-F) or a cover with no share count; under 36 months of history; a security number changed in a reorganisation; and a market value that moves 1.7×
+  or more between two month ends, or from the last one to the recent close. List the split if there was one; if a row or the basis
+  is wrong, give your own month-end closes as traded. A real move of that size stays `N/A`: about one name in six loses its average.
+- **An old balance sheet holds both tests:** more than 200 days before the run date, a PASS prints `BORDERLINE`; a FAIL stands.
+- The run needs `SEC_USER_AGENT` (§3) and reads about 40 SEC files the first time (about 110 MB, kept compressed in
+  `data/input.prices-monthly/`). `--offline` fetches nothing.
+- Your closes appear in the report as `[U..]` lines naming the file's row. They are your figures: nothing verifies them.
 
 ## 3 · Schedule the six routines (10 min)
 
@@ -165,7 +234,9 @@ a push (a commit message, a PR body, a report) is judged as one, and one that na
 - **Lane 2:** a push to `main` carrying Lane 2 files. Its limit: `LANE2_OK=1` in the environment switches it off for
   every push made from that shell — a human's override, typed on the one push, never exported;
 - **leaks:** any push whose commits add text matching `.leak-patterns` — every version of every file each pushed
-  commit adds or changes, so a leak a later commit deleted is still refused. Its limit: it sweeps with the
+  commit adds or changes, so a leak a later commit deleted is still refused. File and folder names and the
+  pushed branch or tag name are matched too (a private fork's own branch names are not). A ticker in lower case is matched in a
+  file name only between underscores (`abcd_study.md`, not `abcd-study.md`). Author, committer and tagger names and emails are not matched. Its limit: it sweeps with the
   `.leak-patterns` in that clone, so a clone without one (the template itself, or a new clone of a fork that keeps
   it out of git) cannot be swept, and the hook says so on every push;
 - **routine scope:** any push — `main` or a branch — carrying a routine commit that wrote outside what that routine
@@ -248,7 +319,7 @@ Your private copy is not a GitHub fork, so it does not follow central by itself.
 back to central from the private copy: its history holds your positions (DESIGN.md §4.2).
 
 1. **Add central as `upstream`, with pushing switched off:**
-   `git remote add upstream https://github.com/<central>.git` then `git remote set-url --push upstream no-push`.
+   `git remote add upstream https://github.com/saadahmad22/evidence-desk.git` then `git remote set-url --push upstream no-push`.
    A push to `upstream` now fails at once, whatever the hooks say.
 2. **Pull:** `git fetch upstream` then `git merge upstream/main`. Central carries none of your private paths, so the merge
    never touches your data. If the merge conflicts in `.gitignore`'s template-only block, keep your version (the block

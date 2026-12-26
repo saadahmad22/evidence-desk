@@ -119,10 +119,12 @@ def shape(path):
 
 
 def census(paths):
-    files = []
+    files, missing = [], 0
     for p in paths:
-        files += [f for f in glob.glob(os.path.expanduser(p), recursive=True) if os.path.isfile(f)]
-    shapes, tcount, other, unread = collections.Counter(), collections.Counter(), 0, 0
+        got = [f for f in glob.glob(os.path.expanduser(p), recursive=True) if os.path.isfile(f)]
+        files += got
+        missing += not got and not glob.has_magic(p)        # a named log that is not there is unreadable, never silent
+    shapes, tcount, other, unread = collections.Counter(), collections.Counter(), 0, missing
     for f in sorted(set(files)):
         if MUTANT == 'dbgpath':
             print('reading', f, file=sys.stderr)

@@ -296,7 +296,8 @@ def c_prompts():
     read_back = tool_text(r, 'toolu_ex_01')
     on_disk = (TEMPLATE / 'RUNNERS/routine_W.md').read_text()
     same_tree = all((r['root'] / d / f.relative_to(TEMPLATE / d)).read_bytes() == f.read_bytes()
-                    for d in ('PROMPTS', 'RUNNERS') for f in (TEMPLATE / d).rglob('*') if f.is_file() and '__pycache__' not in f.parts)
+                    for d in ('PROMPTS', 'RUNNERS') for f in (TEMPLATE / d).rglob('*') if f.is_file() and '__pycache__' not in f.parts
+                    and f != TEMPLATE / 'RUNNERS/routines.json')       # a set-up desk has its own; the kit wrote one from the example
     ok = bool(reqs) and first.startswith(want) and read_back == on_disk and same_tree
     return ok, f'prefix={first.startswith(want)} read={read_back == on_disk} tree={same_tree}'
 

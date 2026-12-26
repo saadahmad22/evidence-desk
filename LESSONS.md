@@ -865,7 +865,7 @@ fail them.
 
 ## 61 · A notifier that needs a paid service fails silently
 **What happened.** In the reference system every alert ran in GitHub Actions: the weekly brief's issue, the mid-week
-trade-ticket comment, the scope guard. When the account's Actions stopped running (a billing block), every workflow run failed, so no alert of any kind
+trade-ticket comment, the scope guard. When the account's Actions stopped running, every workflow run failed, so no alert of any kind
 could be posted. A buy or a sell recommended in those weeks would have reached the operator only by looking.
 
 **The fix.** A second path that needs nothing the first one needs: the local mail channel, `email-connector`

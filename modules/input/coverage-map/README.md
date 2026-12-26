@@ -6,7 +6,7 @@ of its revenue that is; a news-term index that links a headline to domains and c
 Kind `knowledge-map`, `number_policy: leads_only` (§2.4): a link or a map figure is a reason to fetch, never a number for
 a run table. A figure a run uses is fetched again into that run's own evidence log.
 
-Six deterministic scripts, standard library only, no model and no network. The worker that writes the map's files with
+Seven deterministic scripts, standard library only, no model and no network. The worker that writes the map's files with
 agents is a separate module, `reasoning.coverage-worker`.
 
 | Script | What it does |
@@ -17,6 +17,7 @@ agents is a separate module, `reasoning.coverage-worker`.
 | `src/map_queue.py --root DIR <cmd>` | the work queue: `claim`, `complete`, `release`, `add`, `refill`, `stats`, `render`, `init` |
 | `src/map_graph.py --root DIR --themes FILE --module ID [--universe FILE]` | the graph check: no dangling link in the map, and each theme graph's value chain covered (rules L1-L4, R1-R9 in its docstring); exit 2 is NOT CHECKED, never a pass |
 | `src/map_ids.py --root DIR [--check]` | the identifier normalizer: gives each foreign listing in a theme graph one spelling, its ticker with the exchange suffix |
+| `src/map_status.py --root DIR --table FILE [--status S]` | the theme graphs with each company's screening status (`fail`, `pass`, `unknown`), joined by ticker from the screened table at read time, never copied into a map; a failed company stays a node with its reason; a company in the table and in no theme is listed when its status is not unknown, the rest counted; a stale row says so (`--selftest`; `scripts/companies.py`, `research/screened/`) |
 | `src/selftest.py` | the module's proof (below) |
 
 ## Where its data lives

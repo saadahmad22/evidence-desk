@@ -741,7 +741,7 @@ MUTANTS = {
     'add-fact': ("    return '— (fills)' if s in i['sets'] else '—'", "    return 'PASS' if s in i['sets'] else '—'"),
     'place-trade': ("f'- Action: {t[\"action\"]}',", "f'- Action: {\"BUY\" if t[\"action\"] == \"NO-BUY\" else t[\"action\"]}',"),
     'approve-ticket': ("f'- State: {t[\"state\"]}',", "f'- State: APPROVED',"),
-    'case-off-silent': ("                out.append(f'- {t.get(\"investment_case_off\") or \"INVESTMENT CASE: MISSING\"}')",
+    'investment-case-line-missing': ("                out.append(f'- {t.get(\"investment_case_off\") or \"INVESTMENT CASE: MISSING\"}')",
                         "                pass"),
     'dangling-eid': ("        if t and t.startswith('E') and t not in eids:", "        if False:"),
     'route-to-central': ("        if r.get('destination') == 'central':", "        if False:"),

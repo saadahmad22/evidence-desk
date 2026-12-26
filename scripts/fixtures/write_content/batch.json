@@ -1,0 +1,156 @@
+{
+ "slug": "ex-widgets",
+ "name": "Example widgets",
+ "aliases": [
+  "widgets"
+ ],
+ "related_domains": [],
+ "selection": {
+  "field": "sic",
+  "in": [
+   "9999"
+  ]
+ },
+ "set": "dic-screen@0.1.0",
+ "companies": {
+  "EX-W2": {
+   "facts": [
+    {
+     "fact": "designs invented widgets",
+     "url": "https://filings.example.org/ex-w2/10-K-2099.htm",
+     "quote": "EX-W2 designs invented widgets for test fixtures",
+     "as_of": "2098-12-31",
+     "doc": "10-K"
+    },
+    {
+     "fact": "states the amounts of its financial statements in millions",
+     "url": "https://filings.example.org/ex-w2/10-K-2099.htm",
+     "quote": "(In millions, except per share data)",
+     "as_of": "2098-12-31",
+     "doc": "10-K"
+    },
+    {
+     "fact": "states the amounts of its financial statements in millions",
+     "url": "https://filings.example.org/ex-w2/10-Q-2099.htm",
+     "quote": "(In millions, except per share data)",
+     "as_of": "2099-03-31",
+     "doc": "10-Q"
+    }
+   ],
+   "inputs": [
+    {
+     "field": "revenue.total",
+     "value": 4000000000,
+     "url": "https://filings.example.org/ex-w2/10-K-2099.htm",
+     "quote": "Total revenue $ 4,000",
+     "as_of": "2098-12-31"
+    },
+    {
+     "field": "lines.rev_interest",
+     "value": 40000000,
+     "url": "https://filings.example.org/ex-w2/10-K-2099.htm",
+     "quote": "Interest income 40",
+     "as_of": "2098-12-31"
+    },
+    {
+     "field": "total_assets",
+     "value": 2500000000,
+     "url": "https://filings.example.org/ex-w2/10-Q-2099.htm",
+     "quote": "Total assets $ 2,500",
+     "as_of": "2099-03-31"
+    },
+    {
+     "field": "non_liquid",
+     "value": 1500000000,
+     "url": "https://filings.example.org/ex-w2/10-Q-2099.htm",
+     "quote": "Cash and cash equivalents $ 500 ... Short-term investments 300 ... Accounts receivable, net 200 ... Total assets $ 2,500",
+     "as_of": "2099-03-31"
+    },
+    {
+     "field": "lines.debt_securities",
+     "value": 300000000,
+     "url": "https://filings.example.org/ex-w2/10-Q-2099.htm",
+     "quote": "Short-term investments 300",
+     "as_of": "2099-03-31"
+    },
+    {
+     "field": "lines.bonds",
+     "value": 600000000,
+     "url": "https://filings.example.org/ex-w2/10-Q-2099.htm",
+     "quote": "Long-term debt $ 600",
+     "as_of": "2099-03-31"
+    }
+   ],
+   "absent": {
+    "restricted_cash": "the invented balance sheet shows no restricted cash",
+    "zero_coupon_notes": "the invented debt line bears interest"
+   }
+  },
+  "EX-W3": {
+   "facts": [
+    {
+     "fact": "designs invented widgets",
+     "url": "https://filings.example.org/ex-w3/10-K-2099.htm",
+     "quote": "EX-W3 designs invented widgets for test fixtures",
+     "as_of": "2098-12-31",
+     "doc": "10-K"
+    },
+    {
+     "fact": "states the amounts of its financial statements in millions",
+     "url": "https://filings.example.org/ex-w3/10-K-2099.htm",
+     "quote": "(In millions, except per share data)",
+     "as_of": "2098-12-31",
+     "doc": "10-K"
+    },
+    {
+     "fact": "states the amounts of its financial statements in millions",
+     "url": "https://filings.example.org/ex-w3/10-Q-2099.htm",
+     "quote": "(In millions, except per share data)",
+     "as_of": "2099-03-31",
+     "doc": "10-Q"
+    }
+   ],
+   "inputs": [
+    {
+     "field": "revenue.total",
+     "value": 4000000000,
+     "url": "https://filings.example.org/ex-w3/10-K-2099.htm",
+     "quote": "Total revenue $ 4,000",
+     "as_of": "2098-12-31"
+    },
+    {
+     "field": "lines.rev_interest",
+     "value": 40000000,
+     "url": "https://filings.example.org/ex-w3/10-K-2099.htm",
+     "quote": "Interest income 40",
+     "as_of": "2098-12-31"
+    },
+    {
+     "field": "total_assets",
+     "value": 2500000000,
+     "url": "https://filings.example.org/ex-w3/10-Q-2099.htm",
+     "quote": "Total assets $ 2,500",
+     "as_of": "2099-03-31"
+    },
+    {
+     "field": "non_liquid",
+     "value": 1500000000,
+     "url": "https://filings.example.org/ex-w3/10-Q-2099.htm",
+     "quote": "Cash and cash equivalents $ 500 ... Short-term investments 300 ... Accounts receivable, net 200 ... Total assets $ 2,500",
+     "as_of": "2099-03-31"
+    },
+    {
+     "field": "lines.debt_securities",
+     "value": 300000000,
+     "url": "https://filings.example.org/ex-w3/10-Q-2099.htm",
+     "quote": "Short-term investments 300",
+     "as_of": "2099-03-31"
+    }
+   ],
+   "absent": {
+    "B1": "the balance sheet shows no borrowing line",
+    "restricted_cash": "the invented balance sheet shows no restricted cash"
+   }
+  }
+ }
+}

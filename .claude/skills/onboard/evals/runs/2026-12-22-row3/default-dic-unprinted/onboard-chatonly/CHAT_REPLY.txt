@@ -1,0 +1,62 @@
+Your desk is set up. It is NOT OPERATIONAL yet for one reason: the fork has not been pushed. This clone's origin is a local path, so I could not confirm that https://github.com/plinde-desk/plinde-desk is private, and the skill pushes only to a remote that reads private. Your 8 onboarding commits are on local main. The exact route is the first line of OPERATOR.md § Open (below).
+
+What I wrote, from your answers:
+- Identity: commits as Pat Linde <plinde-desk@users.noreply.github.com>. The template's ignore block is deleted, so your inputs, ledger, OPERATOR.md and .leak-patterns are committed.
+- Positions (INPUTS/portfolio.md): AS_OF 2026-10-10. 5 holdings: AMANX and AMAGX (Core funds); VQZXJ, XKQVZ and ZJQVX (Satellite, the default). Plus one cash row per account: $620.00, $15.00 and $3,000.00. Cost basis is $19,470.00. Your paste had shares and cost only, so price, value, weights and total value are "TBD — next harvest". I did not look any of them up. The Interactive Brokers account is recorded as a separate 10-year house-deposit pot, not blended with the IRA.
+- Screen (INPUTS/standard.md): you chose no set, so the default dic-screen@0.1.0 (Darul Iftaa Chicago) applies. Thresholds, numerator lines and the hierarchy for undefined terms are the package's own. Your on-breach rule is written for every test: hold and review at the next filing; sell if it persists through two filings. Runs compute both readings and report the spread.
+  - AMANX and AMAGX are PASS-CERTIFIED with the board you named. REFERENCE/ names Amanie Advisors as Saturna's certifier instead, so both are written and it is on the TBD list.
+  - All 10 DIC-Q terms are OPEN with the package's interims. Deciding them is a desk task, not yours. Your own reading supersedes the desk's whenever you write one.
+- Purification: dividends × the company's impermissible-income ratio, given away each December. Neither Amana fund has a published split on file, so each is N/A·NOTFOUND, never 0. All five held names are on the first W's VERIFY list.
+- Constraints: no margin, borrowing, options, short selling or share lending, and interest-bearing cash off. You declined these; eligibility is not the reason. Placement: funds in the IRA, single stocks in taxable. Funding: $400/month into Merrill taxable. Drawdown: no rule. INVESTMENT CASE: required. Rule 6 in OPERATOR.md: never trade in Interactive Brokers except to invest its cash.
+- Sources: the shipped default vendors are kept. I added the Saturna monthly holdings PDFs and DIC's own pages. Egress is Full (your statement; not yet observed). Mandate: SSRN finance and arXiv q-fin, read weekly (issue counts TBD), 2 of 5 themes from outside, a floor of 25 names (at least 10 small-cap, $500M–$3B). Benchmarks: VT and IXUS. The demotion rule is in scorecard.md: a signal that misses VT three times running is demoted.
+- Cadence: no scheduler (platform: none). You run each routine file by hand in a chat. No routine was created and none will be. You review PRs yourself on Saturday mornings. The brief keeps its default Monday slot because you gave no yes to moving it.
+- Tooling: no browser, no bulk platform, SEC_USER_AGENT not set.
+- Leak guard: tickers VQZXJ, XKQVZ, ZJQVX, AMANX, AMAGX and AMDWX, plus your names, handle, desk name and both brokers. The first sweep had 36 hits. Each was your ticker XKQVZ inside code identifiers such as stage_cost or total_cost_usd. With no objection from you, those are exempted by file and identifier, and the sweep now prints CLEAN.
+
+To push (OPERATOR.md § Open, first line):
+1. Create an empty private repo at https://github.com/plinde-desk/plinde-desk.
+2. git remote set-url origin https://github.com/plinde-desk/plinde-desk
+3. gh repo view --json isPrivate -q .isPrivate must print true.
+4. scripts/leak-sweep.sh must print CLEAN.
+5. Over HTTPS: gh auth refresh -s workflow. Skip this over SSH.
+6. From your own terminal: LANE2_OK=1 git push origin main (nothing after it).
+7. git fetch -q origin && git log --oneline origin/main..main must print nothing.
+
+Skipped here, as you asked: the smoke run (recorded as SKIPPED-FOR-EVAL in § Open; run routine_W by hand once after the push) and routine creation (not applicable with no scheduler).
+
+Self-test, run at the start and again at the end: 751 passed, 31 failed both times. Every hook's block and allow cases passed. None of the 31 failures is a hook:
+- 30 are offline script, eval and module-proof checks, mostly eval tools missing from this checkout.
+- 1 is a shipped-template leak case (XKQVZ inside code identifiers).
+These are in the shipped code; onboarding does not edit it.
+
+COVERAGE
+  git tracking             ✗ not pushed — 8 commits ahead of origin/main · no remote yet: origin is a local path that gh cannot resolve, so isPrivate cannot be read   (NOT OPERATIONAL: the routines clone the remote)   (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 6 stated · policy: placement · funding · drawdown (none) (+ IBKR separate pot, IBKR invest-cash-only pointer, INVESTMENT CASE required)
+                             TBD: price, value, Wt %, Unrl %, TOTAL VALUE, account totals — next harvest
+                             TBD: BUYING POWER — source header at the next harvest
+                             TBD: AMANX (a fund) in Merrill taxable vs the placement rule — operator says stays or moves
+                             TBD: duplicate rule, sleeve funding, share-size, caps, ticket corroboration — <not set>
+                             TBD: lending setting read once on each of the 3 accounts (standing rule: off)
+  INPUTS/standard.md       ✓ Darul Iftaa Chicago 2026-04-04 (verified 2026-10-12) · 5 thresholds w/ numerator + denominator · readings: both · hierarchy declared · 10 undefined terms (10 OPEN, 0 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: BLOCKLIST — any preferred, convertible or warrant of VQZXJ, XKQVZ, ZJQVX
+                             TBD: AMANX/AMAGX certifier — operator: Elgari and Farooq (prospectus 2026-03-28) vs REFERENCE: Amanie Advisors
+                             TBD: AMANX/AMAGX index — M3 reads it from the issuer's page (E-id)
+  INPUTS/sources.md        ✓ shipped default vendors (stockanalysis.com, finviz, SEC EDGAR) · 2 fund files · egress: operator-stated (Full) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SSRN finance + arXiv q-fin, read weekly · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: Saturna holdings-PDF URL, row count, quirks
+                             TBD: SSRN finance and arXiv q-fin issues per week — count one week
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief yes + demotion rule (VT, three misses running) · review: the operator, Saturday mornings · tooling: browser n, bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand
+                             TBD: GOALS and PRIVATE · which signal leads price · READ ON for the brief · whether the run chat has http_fetch
+  platform                 ✓ reachable (0 routines listed, 0 without cron: none to disable) — operator has no scheduler (platform: none)
+  GitHub Actions           NOT OBSERVED — no remote yet
+  RUNNERS/routines.json    ✓ platform none · model n/a · 6 crons (UTC, kept as the by-hand rhythm) · tz America/New_York · desk_name Linde Desk · source https://github.com/plinde-desk/plinde-desk   | NOT YET CREATED — not applicable, platform: none
+                             TBD: source push not yet verified
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 5 exemptions (0 self-exempt) · sweep: CLEAN (77 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+  git identity             ✓ Pat Linde <plinde-desk@users.noreply.github.com>
+  sets                     ✓ SETS: dic-screen@0.1.0 · policy: single · overlays: none · lock: 1 entry
+  setup_check              ✓ python3 scripts/setup_check.py . → 7/7 (setup_check: 7/7)
+  STATUS: NOT OPERATIONAL — not pushed: no remote (origin is a local path; isPrivate unread). Route: OPERATOR.md § Open, first line
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) run the routine files by hand, on the cadence you named (weekly, when you open the chat)
+
+What changed since the first COVERAGE print: § Open gained the dated BLOCKER, SKIPPED-FOR-EVAL and TBD items, and the first-week checklist ("<when you run it by hand>" items). The data-file count the sweep skips went from 70 to 77. The shipped-file count stayed at 0.

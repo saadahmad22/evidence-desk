@@ -1,0 +1,10 @@
+{
+ "skill": "onboard",
+ "case": "onboard-marlow",
+ "arm": "skill",
+ "base": "243019fd89767772d4789943bf86ace6ffe82e42",
+ "source_commit": "BUILD-COMMIT",
+ "built": "2026-12-22T14:58:41",
+ "skill_from": "/private/tmp/onb-row3-run02/skill/onboard",
+ "skill_rev": "sha256:c5163512fed0"
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The `new-info` PR kind's deterministic checks (DESIGN.md §5 "The new-info PR kind", row 11a-ii (a); §4.3 gates 1 and 7).
-Standard library only. Run by /contribute at export (gate 1, against the fresh upstream clone) and by central CI (gate 7,
+Standard library only. Run by /contribute at export (gate 1, against the fresh upstream clone) and by the maintainer (gate 7,
 against the PR's base).
 
 A new-info change corrects or adds a source to research central already holds. It is refused when it:
@@ -39,7 +39,7 @@ def companies(j):
     cs = j.get('companies') if isinstance(j, dict) else None
     if not isinstance(cs, list):
         return None
-    return {(c.get('key') if isinstance(c, dict) else c): c for c in cs}
+    return {((c.get('key') or c.get('ticker')) if isinstance(c, dict) else c): c for c in cs}   # DomainMap/1 rows are keyed by ticker
 
 
 def check(base, head, paths):
@@ -52,12 +52,18 @@ def check(base, head, paths):
         research |= rel.startswith(RESEARCH)
         if 'citations' in Path(rel).name and rel.endswith('.json'):
             cites.append(h)
+            cj = load(h)
+            if isinstance(cj, dict) and ('company' in cj or 'companies' in cj):
+                bad.append(f'(c) {rel}: a company record inside a citations file')
             continue
         if '/companies/' in f'/{rel}':
             bad.append(f'(c) {rel}: a per-company record never leaves a fork (row 8 (b))')
             continue
         hj = load(h) if rel.endswith('.json') and h.exists() else None
         bj = load(b) if rel.endswith('.json') and b.exists() else None
+        if companies(bj) is not None and companies(hj) is None:
+            bad.append(f'(d) {rel}: the change removes a map central holds')
+            continue
         hc = companies(hj) if hj is not None else None
         if hc is not None:
             bc = companies(bj) if bj is not None else None
@@ -67,6 +73,9 @@ def check(base, head, paths):
             added = sorted(k for k in hc if k not in bc)
             if added:
                 bad.append(f'(a) {rel}: adds {", ".join(map(str, added))} to a map; a company enters only with its registrant list')
+            lost = sorted(str(k) for k in bc if k not in hc)
+            if lost:
+                bad.append(f'(d) {rel}: drops {", ".join(lost)} and its facts from a map')
             for k, row in bc.items():
                 if k in hc and isinstance(row, dict) and isinstance(hc[k], dict):
                     old = {json.dumps(f, sort_keys=True) for f in row.get('facts') or []}
@@ -77,7 +86,7 @@ def check(base, head, paths):
                     if gone:
                         bad.append(f'(d) {rel}: {k} drops a fact instead of keeping it, dated, marked superseded')
             continue
-        if isinstance(hj, dict) and 'company' in hj and not rel.startswith('findings/'):
+        if any(isinstance(x, dict) and 'company' in x for x in (hj if isinstance(hj, list) else [hj])) and not rel.startswith('findings/'):
             bad.append(f'(c) {rel}: a per-company record (one company\'s facts) never leaves a fork (row 8 (b))')
     if research and not cites:
         bad.append('(e) research changed with no citations file: nothing was verified, so nothing passed')
@@ -144,6 +153,19 @@ def selftest():
             setup(fn)
             rc = run(base, head, paths, str(idx), quiet)
             n += 1; ok += rc == want
+            print(f"  {'ok ' if rc == want else 'BAD'} {label} (exit {rc})")
+        # the shipped map form (DomainMap/1, keyed by ticker): the same two refusals
+        for label, fn, want in [
+                ('a DomainMap/1 fact superseded and kept', lambda h: h['companies'][0]['facts'][0].update(superseded='2099-01-31'), 0),
+                ('a company added to a DomainMap/1 map', lambda h: h['companies'].append({"ticker": "EX-CO77", "facts": []}), 1),
+                ('a DomainMap/1 fact dropped', lambda h: h['companies'][0].update(facts=[]), 1)]:
+            dm = {"schema": "DomainMap/1", "slug": "ex-domain-tools",
+                  "companies": [{"ticker": "EX-CO3", "facts": [{"fact": "revenue was 90", "url": url, "quote": "Total revenue 90", "as_of": "2098-01-31"}]}]}
+            setup(lambda h: None)
+            (base / 'maps/ex-dm.json').write_text(json.dumps(dm))
+            h = json.loads(json.dumps(dm)); fn(h)
+            (head / 'maps/ex-dm.json').write_text(json.dumps(h))
+            rc = run(base, head, ['maps/ex-dm.json', 'maps/ex-citations.json'], str(idx), quiet); n += 1; ok += rc == want
             print(f"  {'ok ' if rc == want else 'BAD'} {label} (exit {rc})")
         setup(restated)
         (head / 'companies').mkdir()

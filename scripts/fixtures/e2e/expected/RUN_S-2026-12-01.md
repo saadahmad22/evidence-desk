@@ -18,7 +18,7 @@ RUN INPUT: screens recorded
 - EX-AAA: N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - EX-AAA: not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - EX-AAA: screen check: read the note before counting: Notes receivable
-- EX-AAA: market-value tests: N/A·NOTOOL (no price module: the market-value tests are not decided here)
+- EX-AAA: market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
 - EX-BBB: N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
 - EX-FND: N/A·NOFILING: no screen file for this ticker
 
@@ -38,7 +38,7 @@ RUN INPUT: screens recorded
 - N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - screen check: read the note before counting: Notes receivable
-- market-value tests: N/A·NOTOOL (no price module: the market-value tests are not decided here)
+- market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
 
 **EX-BBB: N/A·NOFILING**
 - N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
@@ -52,7 +52,7 @@ These names' findings are older than the newest filing this run saw, or there is
 - EX-BBB: no finding under dic-screen@0.1.0 (N/A·NOFINDING)
 - EX-FND: no finding under dic-screen@0.1.0 (N/A·NOFINDING)
 Refreshing them means the research pass `standard` makes, on these names; no command runs it in a quick fork,
-so taking it up means moving to `standard` (/onboard --profile standard).
+so taking it up means moving to `standard` (not built yet: TODO.md row 5).
 Pros: the newer filings read; the verdict on current numbers; a finding that can be contributed back (core §5).
 Cons: model tokens on the operator's own engine; time; a research pass instead of a reading.
 Approximate tokens: N/A·NOT MEASURED (no measured run in this fork, and no published baseline)

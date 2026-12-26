@@ -1,0 +1,13 @@
+{
+ "lock": "modules.lock/1",
+ "profile": null,
+ "modules": [
+  {
+   "id": "criteria.dic-screen",
+   "version": "0.1.0",
+   "digest": "90c21cff3fc65e2e99b599913e102ec4b3aa625b6c7f8aade6ff908ac5e32c92",
+   "granted": {}
+  }
+ ],
+ "overrides": []
+}

@@ -13,7 +13,7 @@ unset LANE2_OK
 # One temp root per run: every mktemp here and every child (each selftest, git, the hooks) lands under it, so restore() sweeps it
 # on any exit, and the last check below fails if a selftest left anything in it (scripts/fixtures/tmp_leak.py).
 TR="$(mktemp -d)"; export TMPDIR="$TR"
-pass=0; fail=0; O="$(mktemp)"; SCR="$(mktemp -d)"; bak=""; pb=""
+pass=0; fail=0; skip=0; O="$(mktemp)"; SCR="$(mktemp -d)"; bak=""; pb=""
 restore(){ [ -n "$bak" ] && [ -f "$bak" ] && mv "$bak" "$LR"; [ -n "$pb" ] && [ -f "$pb" ] && mv "$pb" .leak-patterns; [ -n "$HL_OWN" ] && rm -f "$HARNESS_LOG"; chmod -R u+rwx "$TR" 2>/dev/null; rm -rf "$TR"; }
 trap restore EXIT; trap 'exit 130' INT TERM PIPE
 t(){ # t <hook> <expected-rc> <json> <label>
@@ -21,6 +21,8 @@ t(){ # t <hook> <expected-rc> <json> <label>
   if [ "$rc" = "$2" ]; then pass=$((pass+1)); printf '  ✓ %-22s %s\n' "$1" "$4"; else fail=$((fail+1)); printf '  ✗ %-22s %s  (expected %s, got %s)\n' "$1" "$4" "$2" "$rc"; head -1 "$O" | sed 's/^/      /'; fi; }
 ck(){ # ck <rc> <column> <label> [show]: a check that is not one hook call; with a 4th argument, a failure prints the output
   if [ "$1" = 0 ]; then pass=$((pass+1)); printf '  ✓ %-22s %s\n' "$2" "$3"; else fail=$((fail+1)); printf '  ✗ %-22s %s\n' "$2" "$3"; [ -n "${4:-}" ] && head -3 "$O" | sed 's/^/      /'; fi; return 0; }
+sk(){ # sk <column> <why>: a check this machine cannot run, declared so. Printed, counted, and said again on the RESULT line.
+  skip=$((skip+1)); printf '  - SKIP %-22s %s\n' "$1" "$2"; }
 # rp <command>: the Bash payload Claude Code really sends — fields after "command" (a description with spaces), then "tool_use_id".
 # A hook tested only on {"command":…} can pass every case and still misread the real thing; lane2-guard did.
 rp(){ printf '{"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s","description":"Push the commit to main","timeout":120000,"run_in_background":false},"tool_use_id":"toolu_01"}' "$1"; }
@@ -29,7 +31,13 @@ LR="LEDGER/last_run.md"
 
 echo "── prerequisites"
 for c in bash git python3; do command -v $c >/dev/null && printf '  ✓ %s\n' "$c" || { printf '  ✗ %s missing\n' "$c"; fail=$((fail+1)); }; done
-command -v gh >/dev/null && { gh auth status >/dev/null 2>&1 && printf '  ✓ gh authenticated\n' || { [ "${EVIDENCE_DESK_NO_GH_LOGIN:-}" = 1 ] && printf '  - SKIP gh not authenticated: a machine declared with no login (EVIDENCE_DESK_NO_GH_LOGIN=1); the PR and orphan checks are not run here\n' || { printf '  ✗ gh not authenticated (gh auth login)\n'; fail=$((fail+1)); }; }; } || { printf '  ✗ gh missing — PRs, review-lane2 and the orphan check need it\n'; fail=$((fail+1)); }
+# gh missing or logged out is a failure, unless the machine is DECLARED to have no GitHub login (EVIDENCE_DESK_NO_GH_LOGIN=1):
+# then every check that needs a real gh is skipped, printed and counted. The declaration never skips anything a working gh runs.
+NOGH=""; why=""
+if ! command -v gh >/dev/null; then why="gh missing"; elif ! gh auth status >/dev/null 2>&1; then why="gh not authenticated"; fi
+if [ -z "$why" ]; then printf '  ✓ gh authenticated\n'
+elif [ "${EVIDENCE_DESK_NO_GH_LOGIN:-}" = 1 ]; then NOGH=1; sk gh "$why: a machine declared with no login (EVIDENCE_DESK_NO_GH_LOGIN=1)"
+else printf '  ✗ %s — PRs, review-lane2 and the orphan check need it (gh auth login; a machine with none: EVIDENCE_DESK_NO_GH_LOGIN=1)\n' "$why"; fail=$((fail+1)); fi
 # Identity lives in a clone's own .git/config, which a fresh clone never carries, and the routine platform commits under its
 # own: a ✗ here failed every correctly onboarded fork checked from a new clone. Unset is a warning; a personal address is too.
 em="$(git config user.email || true)"; case "$em" in *users.noreply.github.com) printf '  ✓ commit email is no-reply\n';; "") printf '  ⚠ no git user.email in this clone — the routine platform sets its own; to commit from here: git config user.email <handle>@users.noreply.github.com\n';; *) printf '  ⚠ commit email is not the no-reply form — a personal address is permanent in history (value not printed)\n';; esac
@@ -333,6 +341,22 @@ grep -q 'adds text matching' "$O"; ck $? pre-push "…as a hit: the file was rea
 printf 'ZZQXV' > "$LV/c/$(printf 'a\nb.md')"; lv add -A; lv commit -qm "notes: newline"
 pz 1 main "a leak in a file name holding a newline → refused" origin main; lv reset -q --hard "$v1"
 grep -q 'adds text matching' "$O"; ck $? pre-push "…as a hit, the name read whole (NUL-separated)" show
+# Names: a pattern in a file name or a pushed ref name, the content harmless. Each mutant switches its check off and must push.
+echo harmless > "$LV/c/ZZQXV_study.md"; lv add -A; lv commit -qm "notes: study"
+pz 1 main "a held ticker in a FILE NAME, the content harmless → refused" origin main; lv reset -q --hard "$v1"
+lv branch -q -f zzqxv-study "$v1"
+pz 1 refs/heads/zzqxv-study "a held ticker in a BRANCH NAME, no new commit → refused" origin zzqxv-study
+grep -q 'the name of refs/heads/zzqxv-study' "$O"; ck $? pre-push "…naming the ref" show
+LVH="$LV/c/.git/hooks/pre-push"; cp "$LVH" "$SCR/lv.hook"
+python3 - "$LVH" <<'PY'
+import sys; p = sys.argv[1]; s = open(p).read(); a = """if ! grep -qE '^private_fork:[[:space:]]*true' "$PF"; then"""; assert s.count(a) == 1; open(p, 'w').write(s.replace(a, 'if false; then', 1))
+PY
+pz 0 refs/heads/zzqxv-study "mutant ref-name-off: the same branch goes out — so the ref case above is a real check" origin zzqxv-study
+cp "$SCR/lv.hook" "$LVH"; lv push -q origin :zzqxv-study 2>/dev/null; lv branch -q -D zzqxv-study
+sed 's/r="\$(nm /r="$(true /' scripts/leak-sweep.sh > "$LV/c/scripts/leak-sweep.sh"
+echo harmless > "$LV/c/ZZQXV_study.md"; lv add ZZQXV_study.md; lv commit -qm "notes: study"
+pz 0 main "mutant path-names-off: the file-name case goes out — so it is a real check" origin main
+cp scripts/leak-sweep.sh "$LV/c/scripts/leak-sweep.sh"; lv push -q -f origin "$v1:refs/heads/main" 2>/dev/null; lv reset -q --hard "$v1"
 lv checkout -q -b side; echo side > "$LV/c/m.md"; lv add m.md; lv commit -qm "notes: side"; lv checkout -q main
 echo main > "$LV/c/m.md"; lv add m.md; lv commit -qm "notes: main"; lv merge -q side >/dev/null 2>&1
 echo "resolved: ZZQXV" > "$LV/c/m.md"; lv add m.md; lv commit -qm "notes: merge side"
@@ -431,6 +455,40 @@ printf '#!/usr/bin/env bash\n# another tool owns this hook, and runs ours\nexec 
 lv add scripts && lv commit -qm "notes: hooks in the tree"
 pz 0 main "run from another hook (from scripts/git-hooks/), it finds the repo's scope guard → a clean push lands" origin main
 mv "$LV/c/.git/hooks/pre-push.ours" "$LV/c/.git/hooks/pre-push"; cp scripts/routine_scope_guard.py "$LV/c/.git/hooks/"
+
+# A ref name may hold any punctuation, may be longer than a file name can be, and an annotated tag carries a message.
+for b in 'entry@zzqxv' 'entry+zzqxv=x'; do
+  pz 1 "refs/heads/$b" "a ticker in a branch name joined by punctuation ($b) → refused" origin "$v1:refs/heads/$b"
+done
+grep -q '_ref/<name-regex>::<pattern-regex>' "$O"; ck $? pre-push "…the refusal names the _ref/ form of an exemption" show
+printf "${LPAT}_ref/::zzqxv\n" > "$LV/c/.leak-patterns"
+pz 0 'refs/heads/entry@zzqxv' "…and that line exempts it" origin "$v1:refs/heads/entry@zzqxv"
+printf "$LPAT" > "$LV/c/.leak-patterns"; lv push -q origin ':entry@zzqxv' 2>/dev/null
+lv tag -a -m "weekly: ZZQXV entry" ex-note "$v1"
+pz 1 refs/tags/ex-note "a ticker in an annotated tag's message → refused" origin refs/tags/ex-note; lv tag -d ex-note >/dev/null
+long="$(printf 'a%.0s' $(seq 200))/$(printf 'b%.0s' $(seq 100))"
+pz 1 "refs/heads/$long" "a ref name too long to be written as a file → refused, never half swept" origin "$v1:refs/heads/$long"
+grep -q 'could not be written' "$O"; ck $? pre-push "…and says why" show
+# refmut <label> <ref> <old> <new>: the hook with one line put back as it was lets the same push out.
+refmut(){ cp "$LVH" "$SCR/lv.hook"; python3 - "$LVH" "$3" "$4" <<'PY'
+import sys; p, a, b = sys.argv[1:4]; s = open(p).read(); assert s.count(a) == 1, a; open(p, 'w').write(s.replace(a, b, 1))
+PY
+  pz 0 "$2" "$1" origin "$v1:$2"; cp "$SCR/lv.hook" "$LVH"; lv push -q origin ":$2" 2>/dev/null; }
+refmut "mutant ref-punctuation-kept: the @ branch goes out" 'refs/heads/entry@zzqxv' "tr -c 'A-Za-z0-9\\200-\\377' '_'" "tr './-' '___'"
+refmut "mutant long-ref-half-swept: the long name goes out" "refs/heads/$long" ': > "$t/_ref/$flat"; then' ': > "$t/_ref/$flat" || [ -f "$t/_ref/$rn" ]; then'
+lv tag -a -m "weekly: ZZQXV entry" ex-note "$v1"; cp "$LVH" "$SCR/lv.hook"
+python3 - "$LVH" <<'PY'
+import sys; p = sys.argv[1]; s = open(p).read(); a = '= tag ]; do'; assert s.count(a) == 1; open(p, 'w').write(s.replace(a, '= no-such-type ]; do', 1))
+PY
+pz 0 refs/tags/ex-note "mutant tag-message-unread: the tag goes out" origin refs/tags/ex-note
+cp "$SCR/lv.hook" "$LVH"; lv push -q origin :refs/tags/ex-note 2>/dev/null; lv tag -d ex-note >/dev/null
+# A symbolic link: its name and its target are published, and neither is a regular file.
+LS="$SCR/ls"; mkdir -p "$LS/scripts" "$LS/t"; cp scripts/leak-sweep.sh "$LS/scripts/"; printf "$LPAT" > "$LS/.leak-patterns"; sed_off(){ sed 's/-o -type l //' scripts/leak-sweep.sh > "$1"; }
+ln -s ../scripts "$LS/t/ZZQXV_study"; bash "$LS/scripts/leak-sweep.sh" "$LS/t" >"$O" 2>&1; rc=$?
+[ "$rc" = 1 ] && grep -q '^\./ZZQXV_study:0:' "$O"; ck $? leak-sweep.sh "a held ticker in a symbolic link's NAME → hit" show
+rm "$LS/t/ZZQXV_study"; ln -s ../ZZQXV/notes "$LS/t/link"; bash "$LS/scripts/leak-sweep.sh" "$LS/t" >"$O" 2>&1; rc=$?
+[ "$rc" = 1 ] && grep -q '^\./link:0:\.\./ZZQXV/notes' "$O"; ck $? leak-sweep.sh "a held ticker in a symbolic link's TARGET → hit" show
+ln -s ok "$LS/t/ZZQXV_study"; sed_off "$LS/scripts/off.sh"; bash "$LS/scripts/off.sh" "$LS/t" >"$O" 2>&1; ck $? leak-sweep.sh "mutant links-off: the same links sweep CLEAN — so the two cases are real" show
 
 echo "── lane 2 at the git push"
 # lane2-guard.sh runs BEFORE the Bash call, so a commit made inside the call is invisible to it: `git add -A && git commit … &&
@@ -604,6 +662,12 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
   t leak-guard.sh 2 "$(rp 'git -c user.name=\"a b\" push origin main')"   "real payload: a -c value mixing quoted and bare text → swept, BLOCKED"
   t leak-guard.sh 2 "$(rp 'git commit -m \"note: run git push later\"')"  "real payload: a commit message quoting the push → swept (fails closed)"
   t leak-guard.sh 0 "$(rp 'git commit -m \"note: push to main later\"')"   "real payload: a message with no git command in it → not swept"
+  # A held ticker in a FILE NAME alone: the hook refuses; with the sweep's name pass switched off (mutant) it lets it through.
+  NG="$SCR/ng"; mkdir -p "$NG/scripts"; cp scripts/leak-sweep.sh "$NG/scripts/"; echo harmless > "$NG/ZZQXV_study.md"
+  printf '[tickers]\nZZQXV\n[names]\n[exempt]\nscripts/::ZZQXV\n' > "$NG/.leak-patterns"
+  CLAUDE_PROJECT_DIR="$NG" t leak-guard.sh 2 "$(rp 'git push origin main')" "a held ticker in a file name, the content harmless → BLOCKED"
+  sed 's/r="\$(nm /r="$(true /' scripts/leak-sweep.sh > "$NG/scripts/leak-sweep.sh"
+  CLAUDE_PROJECT_DIR="$NG" t leak-guard.sh 0 "$(rp 'git push origin main')" "mutant path-names-off: the same tree passes — so the case above is a real check"
   # The sweep reads every text file. An extension list skipped .py, the workflows' .yml and the extensionless git hook, so a
   # pattern planted in any of them swept CLEAN. In a private fork the briefs (DIGEST/20*.md) are the operator's own data and
   # are skipped; DIGEST/README.md ships, and is swept.
@@ -661,6 +725,23 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
   printf 'interest_net = 1\n' > "$LK/r.json"; printf '[scope]\nprivate_fork: false\n[tickers]\nNET\n[names]\n[exempt]\n' > .leak-patterns
   scripts/leak-sweep.sh "$LK" >"$O" 2>&1; ck $? leak-sweep.sh "a 3-letter ticker inside snake_case (interest_net) → CLEAN" show
   rm -f "$LK/r.json"
+  # The template's own files, for an operator who holds a ticker that is an English word: its code identifiers and placeholder
+  # labels hit 40 times and left a fork NOT OPERATIONAL (onboard eval 2026-11-26-step5, onboard-chatonly).
+  # scripts/leak-template-exempt lists them; a new one added to a shipped file fails here. The ticker is assembled ($WT) so this
+  # file does not hit itself. The tree is the eval sandbox's shape: the template without the skills' evals/ folders (their
+  # synthetic operators hold it).
+  WT=CO; WT="${WT}ST"; wt="$(printf '%s' "$WT" | tr 'A-Z' 'a-z')"
+  # Copied with find and cp, not rsync: the cloud image has no rsync, so the tree was missing there and both cases failed.
+  TPL="$SCR/tpl"; rm -rf "$TPL"; mkdir -p "$TPL"
+  find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .leak-patterns -exec cp -R {} "$TPL/" \;
+  rm -rf "$TPL"/.claude/skills/*/evals
+  printf '[scope]\nprivate_fork: true\n[tickers]\n%s\n[names]\n[exempt]\n' "$WT" > .leak-patterns
+  scripts/leak-sweep.sh "$TPL" >"$O" 2>&1; ck $? leak-sweep.sh "the template itself, a word-ticker held, private fork → CLEAN (scripts/leak-template-exempt)" show
+  echo "the operator holds $WT 3 sh" > "$TPL/REFERENCE/zz_note.md"; printf '%s_basis = 1\n' "$wt" > "$TPL/scripts/zz_new.py"
+  scripts/leak-sweep.sh "$TPL" >"$O" 2>&1; rc=$?
+  [ "$rc" = 1 ] && grep -q '^\./REFERENCE/zz_note\.md:' "$O" && grep -q '^\./scripts/zz_new\.py:' "$O"
+  ck $? leak-sweep.sh "…the ticker planted in REFERENCE/, and <ticker>_basis in a file the list does not name → both hit" show
+  rm -rf "$TPL"
   # Every pattern is compiled before the sweep. grep's exit 2 read as no hits: one bad [names] line switched its section off,
   # one bad [exempt] line the whole sweep, each printing CLEAN. And a part matching the empty string exempts everything.
   sw(){ printf "[scope]\nprivate_fork: false\n[tickers]\n[names]\njane[ ._-]?doe\n$1[exempt]\n$2" > .leak-patterns; scripts/leak-sweep.sh "$LK" >"$O" 2>&1; }
@@ -698,10 +779,16 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
   ck $? leak-sweep.sh "private fork: LEDGER/CLAUDE.md, LEDGER/*.template.md (shipped) → hit; LEDGER/theses.md (data) → skipped" show
   grep -q '^\./scripts/\.leak-patterns:' "$O" && grep -qF './OPERATOR.md:1:x.md:1:' "$O"; ck $? leak-sweep.sh "a nested .leak-patterns, and a file named OPERATOR.md:1:x.md → swept" show
   rm -rf "$LK/LEDGER" "$LK/scripts/.leak-patterns" "$LK/OPERATOR.md:1:x.md"
+  NM="$SCR/nm"; mkdir -p "$NM/a/jane-doe"; echo ok > "$NM/a/ABQ_study.md"; echo ok > "$NM/a/jane-doe/n.md"; echo ok > "$NM/a/entry_zzqxv.md"; echo ok > "$NM/a/meta-zzqxv.json"; echo ok > "$NM/a/abqish.md"
+  printf '[scope]\nprivate_fork: false\n[tickers]\nZZQXV\nABQ\n[names]\njane[ ._-]?doe\n[exempt]\n' > .leak-patterns; scripts/leak-sweep.sh "$NM" >"$O" 2>&1; rc=$?
+  [ "$rc" = 1 ] && grep -q '^\./a/ABQ_study\.md:0:' "$O" && grep -q '^\./a/jane-doe/n\.md:0:' "$O" && grep -q '^\./a/entry_zzqxv\.md:0:' "$O" && ! grep -qE 'abqish|meta-zzqxv' "$O"
+  ck $? leak-sweep.sh "names: a 3-letter ticker segment, a name in a folder, a lowercase ticker in an _ identifier → hit at line 0; a longer word, a lowercase ticker beside a hyphen → not" show
+  printf '[scope]\nprivate_fork: false\n[tickers]\nZZQXV\nABQ\n[names]\njane[ ._-]?doe\n[exempt]\na/ABQ_::ABQ\na/jane-doe/::jane\na/entry_::zzqxv\n' > .leak-patterns; scripts/leak-sweep.sh "$NM" >"$O" 2>&1
+  ck $? leak-sweep.sh "names: each hit is silenced by an ordinary [exempt] file::pattern line → CLEAN" show
   # grep's own exit status: a file it cannot read is not a file without hits.
   if [ "$(id -u)" != 0 ]; then echo x > "$LK/u.md"; chmod 000 "$LK/u.md"; scripts/leak-sweep.sh "$LK" >"$O" 2>&1; rc=$?; chmod 644 "$LK/u.md"; rm -f "$LK/u.md"
     [ "$rc" = 3 ] && grep -q '^SWEEP FAILED' "$O"; ck $? leak-sweep.sh "a file grep cannot read → exit 3 (refused), not CLEAN" show
-  else printf '  ⚠ %-22s %s\n' leak-sweep.sh "running as root, so no file is unreadable — the grep-failure case was not built"; fi
+  else sk leak-sweep.sh "running as root, so no file is unreadable — the grep-failure case was not built"; fi
   if [ -n "$pb" ]; then mv "$pb" .leak-patterns; pb=""; else rm -f .leak-patterns; fi
   [ -f .leak-patterns ] || printf '  ⚠ no .leak-patterns on this checkout — every push will be blocked until /onboard group J\n'
   # Both push hooks must agree on what a push is, or one of them is the gap the other was fixed for.
@@ -710,7 +797,7 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
 fi
 
 echo "── orphan-branch-check (live remote)"
-t orphan-branch-check.sh 0 '{}' "no orphan branches right now"
+if [ -z "$NOGH" ]; then t orphan-branch-check.sh 0 '{}' "no orphan branches right now"; else sk orphan-branch-check.sh "no orphan branches right now: needs gh"; fi
 # gh failing (cloud sessions get a GraphQL 403) must mean "unknown", not "no open PRs" — the first version flagged every PR
 # branch as an orphan.
 fg="$(mktemp -d)"; printf '#!/bin/sh\nexit 1\n' > "$fg/gh"; chmod +x "$fg/gh"
@@ -718,10 +805,12 @@ PATH="$fg:$PATH" t orphan-branch-check.sh 0 '{}' "gh unavailable → skipped, no
 rm -rf "$fg"
 # gh pr list returns 30 rows by default: with 31+ open PRs the hook called open PRs' branches orphans. This gh wrapper
 # answers only when --limit is passed.
-rg="$(command -v gh)"; fg="$(mktemp -d)"
-printf '#!/bin/sh\ncase " $* " in *" --limit "*) exec "%s" "$@";; esac\nexit 0\n' "$rg" > "$fg/gh"; chmod +x "$fg/gh"
-PATH="$fg:$PATH" t orphan-branch-check.sh 0 '{}' "open PRs listed past gh's 30-row default (--limit)"
-rm -rf "$fg"
+if [ -z "$NOGH" ]; then
+  rg="$(command -v gh)"; fg="$(mktemp -d)"
+  printf '#!/bin/sh\ncase " $* " in *" --limit "*) exec "%s" "$@";; esac\nexit 0\n' "$rg" > "$fg/gh"; chmod +x "$fg/gh"
+  PATH="$fg:$PATH" t orphan-branch-check.sh 0 '{}' "open PRs listed past gh's 30-row default (--limit)"
+  rm -rf "$fg"
+else sk orphan-branch-check.sh "open PRs listed past gh's 30-row default: needs gh"; fi
 
 echo "── session-start"; printf '{}' | "$H/session-start.sh" | sed 's/^/  │ /'
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -882,14 +971,22 @@ for s in test_start_when test_start_at; do for tsh in sh dash; do
 done; done
 for p in $wp; do wait "$p"; done
 for s in test_start_when test_start_at; do for tsh in sh dash; do
-  command -v "$tsh" >/dev/null 2>&1 || { echo "  SKIP $s.sh under $tsh: not installed"; continue; }
+  command -v "$tsh" >/dev/null 2>&1 || { sk "$s.sh" "under $tsh: not installed"; continue; }
   O2="$W/$s.$tsh"; ck "$(cat "$O2.rc" 2>/dev/null || echo 1)" "$s.sh under $tsh" "$(grep -c '^PASS' "$O2") PASS lines, last: $(tail -1 "$O2" | cut -c1-50)"
 done; done
 rm -rf "$W"
 # Their mutants: each must make the selftest print "selftest FAIL" and exit 1. A crash is not a catch.
-for sm in drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped profile_check:cap_free profile_check:read_optional run_s:set_beside_mark refresh_suggestion:refresh-dropped refresh_suggestion:refresh-unsourced refresh_suggestion:refresh-runs-itself run_quick_read:no-research run_quick_read:token-cap-ignored run_quick_read:drift-blind e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind; do
+for sm in drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind screen_to_evidence:xbrl_on_face screen_to_evidence:xbrl_unsourced run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped profile_check:cap_free profile_check:read_optional run_s:set_beside_mark refresh_suggestion:refresh-dropped refresh_suggestion:refresh-unsourced refresh_suggestion:refresh-runs-itself run_quick_read:no-research run_quick_read:token-cap-ignored run_quick_read:drift-blind e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind; do
   python3 -B "scripts/${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
   [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "${sm%%:*}.py" "mutant ${sm#*:} caught"
+done
+# The company table (every registrant, failures included), its readers and the map's status view, each with its mutants.
+for s in scripts/company_facts_table scripts/companies modules/input/coverage-map/src/map_status; do
+  python3 -B "$s.py" --selftest >"$O" 2>&1; ck $? "$(basename "$s").py" "--selftest: $(tail -1 "$O" | cut -c1-60)"
+done
+for sm in scripts/company_facts_table:{debt-partial,mixed-accession,other-date,partial-passes,keep-unregistered,input-only,unsorted,copy-note,keep-date,second-wording,under-is-at-most,income-limit-50,floor-always,unread-ignored,ceiling-over,ltd-plus-current,base-over-total,part-over-holder,other-debt-ignored,fail-without-breach,pass-with-breach,no-sheet-kept,depositary-kept,currency-unchecked,implausible-kept,par-skipped,never-stale,lease-in-combined,tags-short} scripts/companies:{low-passes,filter-off,b3-unread-ignored,contract-fails,no-cash-note} modules/input/coverage-map/src/map_status:{fail-dropped,themeless-dropped,all-listed,stale-unmarked}; do
+  python3 -B "${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
+  [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "$(basename "${sm%%:*}").py" "mutant ${sm#*:} caught"
 done
 # traced_share.py --from-tags (paid test 2d-3): an AUDIT line claiming more traced cells than its own tables tag must fail;
 # broken (the floor never compared, or a legend letter read as a tag), the selftest must catch it.
@@ -921,6 +1018,21 @@ ok = v('Their interest-bearing liabilities remain well below 30% of their market
 sys.exit(0 if ok else 1)
 PY
 ck $? verify_citations.py "a spliced quote does not verify, nor half-real … half-invented; an exact one with a marked omission does"
+# verify_citations.py --selftest, with --pages reading a saved PDF as a PDF: read as HTML, a saved fatwa book's bytes graded
+# every quote NOT-FOUND (2026-12-22, bisb-bahrain 14 of 23, all VERIFIED live). The mutant VC_MUTANT=pdf-as-html must fail.
+python3 -B scripts/verify_citations.py --selftest >"$O" 2>&1; ck $? verify_citations.py "--selftest: $(tail -1 "$O")"
+VC_MUTANT=pdf-as-html python3 -B scripts/verify_citations.py --selftest >"$O" 2>&1; [ $? != 0 ]
+ck $? verify_citations.py "mutant caught: pdf-as-html ($(tail -1 "$O"))"
+VC_MUTANT=no-poppler-crash python3 -B scripts/verify_citations.py --selftest >"$O" 2>&1; [ $? != 0 ]
+ck $? verify_citations.py "mutant caught: no-poppler-crash (without pdftotext a PDF would end the run in a traceback)"
+# verify_citations.py nz() (2026-12-25): a number is one word with its sign and decimal mark ("5% of revenue" verified against a page
+# that says "0.5% of revenue"). One rule out at a time must fail.
+for m in cut-number lost-sign; do
+  VC_MUTANT=$m python3 -B scripts/verify_citations.py --selftest >"$O" 2>&1; [ $? != 0 ]; ck $? verify_citations.py "mutant caught: $m ($(tail -1 "$O"))"
+done
+# quote_scripts.py (2026-12-25): quotes in Arabic, Japanese, Chinese, Korean, Russian, letter by letter. Its cases, then one rule out at a time.
+python3 -B scripts/quote_scripts.py --selftest >"$O" 2>&1; ck $? quote_scripts.py "--selftest: $(tail -1 "$O")"
+python3 -B scripts/quote_scripts.py --mutants >"$O" 2>&1; ck $? quote_scripts.py "$(tail -1 "$O" | cut -c1-90)"
 # module_check.py (DESIGN.md §2.4): its selftest must fail when a check is broken. Two mutants, each run on a copy:
 # the egress check (5) switched off, and the private-in-central refusal switched off.
 for mut in "if held & ecaps and not egress:|if False:" "if where == 'central' and m.get('private') is True:|if False:"; do
@@ -1063,6 +1175,18 @@ wrong-row check off|        if last.get(x['month']) is not src:|        if False
 split factor off|            f *= s['ratio']|            f *= 1.0
 short window allowed|    if len(win) < months:|    if not win:
 MUT
+# price_inputs.py (row 5) and the named mutants of run_s.py and contribute.py: each must fail its selftest. Four run side by side.
+python3 -B modules/input/prices-monthly/src/price_inputs.py --selftest >"$O" 2>&1; ck $? price_inputs.py "--selftest: $(tail -1 "$O")" show
+MD=$(mktemp -d); mn=0; mp=""
+for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:new-check scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise; do
+  ( SELFTEST_STOP_AT_FAIL=1 python3 -B "${sm%%:*}" --selftest --mutant "${sm#*:}" >"$MD/$mn.out" 2>&1; echo $? >"$MD/$mn.rc" ) & mp="$mp $!"   # by pid: from bash 5 a bare `wait` also waits for this script's own tee, forever
+  mn=$((mn+1)); [ $((mn%4)) = 0 ] && { wait $mp; mp=""; }
+done; wait $mp; mi=0
+for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:new-check scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise; do
+  mr=$(cat "$MD/$mi.rc" 2>/dev/null); cp "$MD/$mi.out" "$O" 2>/dev/null
+  # caught = the selftest ended with exit 1 and says so; a crash (a traceback) proves nothing
+  [ "$mr" = 1 ] && ! grep -q '^Traceback' "$O"; ck $? "$(basename "${sm%%:*}")" "mutant caught: ${sm#*:}" show; mi=$((mi+1))
+done; rm -rf "$MD"
 # criteria.valuation-rank and input.sec-companyfacts (step 7d): the lens on its EX-VR fixtures, offline; its fourteen
 # mutants; the fetcher's self-test, and three of its guards broken in a copy (the host test, the User-Agent refusal,
 # the data/ confinement of a written cache).
@@ -1165,13 +1289,15 @@ modules/input/coverage-map/src/map_link.py|linker reads a holding field|        
 scripts/build_universe.py|ETF rows kept|            if r.get('etf', 'N').upper() == 'Y':|            if False:
 scripts/build_universe.py|class suffixes not joined|    return re.sub(r'[./ ]', '-', t.strip().upper())|    return t.strip().upper()
 scripts/build_universe.py|a selection by ticker allowed|    if field not in SELECT_FIELDS:|    if False:
+scripts/build_universe.py|a derived listing cited as the file|        if src is None and re.search(r'(\.json|/)$', url):|        if False:
+scripts/build_universe.py|an impossible cut recorded|        if cut.get('url') not in [s['url'] for s in sources] or not 0 < cut.get('read', 0) <= cut.get('listed', 0):|        if False:
 scripts/build_universe.py|SEC fetch without a User-Agent|    if not ua or '@' not in ua:|    if False:
 modules/reasoning/coverage-worker/src/research_pass.workflow.js|the worker's cap of four removed|  if (n > CAP) throw|  if (false) throw
 modules/reasoning/coverage-worker/src/research_pass.workflow.js|the worker's interactive-only refusal removed|if (args.interactive !== true) throw|if (false) throw
 modules/reasoning/coverage-worker/src/research_pass.workflow.js|the worker's SEC_USER_AGENT refusal removed|if (!UA || !UA.includes('@')) throw|if (false) throw
 MUT
 # The export schema's checks and the worker's output checks, each switched off on a copy: a planted map or a mutant passes.
-for spec in scripts/export_schema.py:check_record scripts/export_schema.py:check_fields scripts/export_schema.py:check_values \
+for spec in scripts/export_schema.py:check_types scripts/export_schema.py:check_record scripts/export_schema.py:check_fields scripts/export_schema.py:check_values \
     scripts/export_schema.py:check_citation scripts/export_schema.py:check_selection scripts/export_schema.py:check_facts \
     "$CWS/worker_check.py:unsourced_numbers" "$CWS/worker_check.py:quotes_verify" "$CWS/worker_check.py:no_position_out"; do
   f="${spec%%:*}"; fn="${spec#*:}"
@@ -1190,7 +1316,7 @@ done
 # re-derives every AUDIT line of its fixture run logs, and its eleven mutants are each caught.
 python3 -B scripts/theme_list_check.py >"$O" 2>&1; ck $? theme_list_check.py "research/THEMES.md: $(tail -1 "$O")" show
 python3 -B scripts/theme_list_check.py --selftest >"$O" 2>&1; ck $? theme_list_check.py "--selftest: $(tail -1 "$O")" show
-for fn in check_ids check_tickers check_names check_dates check_quotes check_words check_links; do
+for fn in check_ids check_tickers check_names check_dates check_quotes check_words check_links check_prose; do
   T=$(mktemp -d); cp -R scripts research "$T/"
   python3 - "$T/scripts/theme_list_check.py" "$fn" <<'PY'
 import sys; p, f = sys.argv[1], sys.argv[2]; s = open(p).read(); a = f"def {f}("; assert s.count(a) == 1
@@ -1277,6 +1403,22 @@ MUT
 # new_info_check.py (row 11a-ii): no company added to a map, no per-company record, a fact superseded not dropped, and gate 7's
 # re-fetch (a planted new-info whose citation does not verify fails).
 python3 -B scripts/new_info_check.py --selftest >"$O" 2>&1; ck $? new_info_check.py "--selftest: $(tail -1 "$O")" show
+# Company content (CONTENT.md): the listing of one domain from SEC's files, the writer of a batch and the check that refuses a
+# stale, undated or untraceable finding. Each mutant must end "selftest FAIL": a crash is not a catch.
+python3 -B scripts/edgar_listing.py --selftest >"$O" 2>&1; ck $? edgar_listing.py "--selftest: $(tail -1 "$O")" show
+for s in write_content content_check; do
+  python3 -B "scripts/$s.py" --selftest >"$O" 2>&1; ck $? "$s.py" "--selftest: $(tail -1 "$O")" show
+done
+for sm in write_content:missing-line-is-zero write_content:silent-test write_content:outside-domain write_content:no-supersede \
+    write_content:partial-write content_check:age content_check:newer content_check:annual content_check:notice content_check:value \
+    content_check:order content_check:unread content_check:any-figure content_check:scale content_check:cut \
+    content_check:caption content_check:sign content_check:columns content_check:note-number content_check:share-scale \
+    write_content:duplicate-field write_content:silent-zero-coupon write_content:silent-restricted-cash \
+    write_content:drop-departed write_content:no-cut write_content:net-as-gross write_content:debt-wording \
+    write_content:long-reasoning; do
+  python3 -B "scripts/${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
+  [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "${sm%%:*}.py" "mutant ${sm#*:} caught"
+done
 # contribute.py (§4.2 steps 1-8): on a fixture template and fork, each planted leak refused at the gate §4.3 names, a central
 # fixture's name in the contributor's [tickers] exporting cleanly, and the installed pre-push refusing a later ticker. Each
 # gate switched off on a copy must leave a planted leak through, so the selftest fails.
@@ -1285,11 +1427,11 @@ while IFS='|' read -r a b; do [ -n "$a" ] || continue
   T=$(mktemp -d); cp -R scripts criteria schemas LICENSE "$T/"; python3 - "$T/scripts/contribute.py" "$a" "$b" <<'PY'
 import sys; p, a, b = sys.argv[1:4]; s = open(p).read(); assert s.count(a) == 1, a; open(p, 'w').write(s.replace(a, b, 1))
 PY
-  python3 -B "$T/scripts/contribute.py" --selftest >"$O" 2>&1; rc=$?; rm -rf "$T"
+  SELFTEST_STOP_AT_FAIL=1 python3 -B "$T/scripts/contribute.py" --selftest >"$O" 2>&1; rc=$?; rm -rf "$T"
   [ "$rc" != 0 ]; ck $? contribute.py "mutant caught: $a" show
 done <<'MUT'
 NOREPLY = re.compile(r'^[^@\s]+@users\.noreply\.github\.com$')|NOREPLY = re.compile(r'.')
-        m = re.match(r'(.*?evals/runs/[^/]+)/', rel)|        m = None
+        m = re.match(r'(.*?evals/runs/[^/]+)/', rel, re.I)|        m = None
         if RUN_ID.search(line) or RUNDIR.search(line):|        if False:
             if not hits or any(h.startswith('findings/') for h in hits) or 'findings/' in f:|            if not hits:
     sweep(clone, dests, pr)|    pass
@@ -1303,6 +1445,40 @@ python3 -B scripts/contrib_terms_check.py --selftest >"$O" 2>&1; ck $? contrib_t
 T=$(mktemp -d); cp -R scripts CONTRIBUTING.md README.md LICENSE "$T/"; sed -i.bak 's/    seen = set()/    return bad/' "$T/scripts/contrib_terms_check.py"
 python3 -B "$T/scripts/contrib_terms_check.py" --selftest >"$O" 2>&1; rc=$?; rm -rf "$T"
 [ "$rc" != 0 ]; ck $? contrib_terms_check.py "mutant caught: the signature scan switched off"
+# The other two scans, each off on its own copy: the root documents' sentences, and the "is required" wording.
+while IFS='~' read -r lab a b; do [ -n "$lab" ] || continue
+  T=$(mktemp -d); cp -R scripts CONTRIBUTING.md README.md LICENSE "$T/"; python3 - "$T/scripts/contrib_terms_check.py" "$a" "$b" <<'PY'
+import sys; p, a, b = sys.argv[1:4]; s = open(p).read(); assert s.count(a) == 1, a; open(p, 'w').write(s.replace(a, b, 1))
+PY
+  python3 -B "$T/scripts/contrib_terms_check.py" --selftest >"$O" 2>&1; rc=$?; rm -rf "$T"
+  [ "$rc" != 0 ] && grep -q '^selftest: ' "$O"; ck $? contrib_terms_check.py "mutant caught: $lab" show
+done <<'MUT'
+the CONTRIBUTING/README sentence scan switched off~    for name, body in (('CONTRIBUTING.md', txt), ('README.md', rt)):~    for name, body in ():
+a demand worded as "is required" not read~                     + _WHAT + r'[^.]{0,60}' + _ASK + '|' + _ASK + r'[^.]{0,60}' + _WHAT, re.I)~                     + r'(?!)', re.I)
+MUT
+# The gh switch of the prerequisites above, its own lines run again with a stub gh: a declaration skips only what a missing or
+# logged-out gh would fail, never anything a working gh runs.
+GHS="$SCR/ghsw"; mkdir -p "$GHS/none" "$GHS/out" "$GHS/ok"; printf '#!/bin/sh\nexit 1\n' > "$GHS/out/gh"; printf '#!/bin/sh\nexit 0\n' > "$GHS/ok/gh"; chmod +x "$GHS/out/gh" "$GHS/ok/gh"
+sed -n '/^# gh missing or logged out is a failure/,/^else printf .*gh auth login; a machine/p' scripts/harness-selftest.sh > "$GHS/block.sh"
+ghsw(){ # ghsw <block> <gh: none|out|ok> <declared: 1 or empty> → "<NOGH or -> <failed> <skipped>"
+  ( fail=0; skip=0; sk(){ skip=$((skip+1)); }; PATH="$GHS/$2"; EVIDENCE_DESK_NO_GH_LOGIN="$3"; . "$1" >/dev/null 2>&1; echo "${NOGH:--} $fail $skip" ); }
+ghall(){ [ "$(ghsw "$1" none '')" = "- 1 0" ] && [ "$(ghsw "$1" out '')" = "- 1 0" ] && [ "$(ghsw "$1" none 1)" = "1 0 1" ] \
+  && [ "$(ghsw "$1" out 1)" = "1 0 1" ] && [ "$(ghsw "$1" ok 1)" = "- 0 0" ] && [ "$(ghsw "$1" ok '')" = "- 0 0" ]; }
+ghall "$GHS/block.sh"; ck $? gh-switch "no gh or logged out: fails; declared: skipped and counted; a working gh: checked, declared or not"
+while IFS='~' read -r lab a b; do [ -n "$lab" ] || continue
+  cp "$GHS/block.sh" "$GHS/mut.sh"; python3 - "$GHS/mut.sh" "$a" "$b" <<'PY'
+import sys; p, a, b = sys.argv[1:4]; s = open(p).read(); assert s.count(a) == 1, a; open(p, 'w').write(s.replace(a, b, 1))
+PY
+  ! ghall "$GHS/mut.sh"; ck $? gh-switch "mutant caught: $lab"
+done <<'MUT'
+the declaration skips a working gh too~if [ -z "$why" ]; then~if [ -z "$why" ] && [ -z "${EVIDENCE_DESK_NO_GH_LOGIN:-}" ]; then
+no declaration needed~elif [ "${EVIDENCE_DESK_NO_GH_LOGIN:-}" = 1 ]; then~elif true; then
+a skipped machine not marked~then NOGH=1; sk gh~then sk gh
+MUT
+# setup_check and run_s read the FIRST line that begins `SETS:`; the shipped example holds one, so no prose line can stand in.
+onesets(){ [ "$(grep -cE '^[[:space:]]*[`*]*SETS:' "$1")" = 1 ]; }
+onesets INPUTS/standard.example.md; ck $? standard.example.md "one line begins with SETS:"
+{ cat INPUTS/standard.example.md; echo '`SETS:` names every set'; } > "$SCR/two-sets.md"; ! onesets "$SCR/two-sets.md"; ck $? standard.example.md "mutant caught: a second SETS: line"
 # harness_case.sh, a hook's proof: a label no case carries is no proof.
 bash scripts/harness_case.sh no-such-hook.sh >"$O" 2>&1; [ $? != 0 ]; ck $? harness_case.sh "a label with no case is refused"
 HL="$(mktemp)"; printf '  ✓ ex-hook.sh             a\n  ✗ ex-hook.sh             b\n' > "$HL"
@@ -1394,4 +1570,4 @@ python3 -B scripts/fixtures/tmp_leak.py selftest >"$O" 2>&1; ck $? tmp_leak.py "
 KEEP=("$(basename "$O")" "$(basename "$SCR")")
 : > "$TR/planted"; python3 -B scripts/fixtures/tmp_leak.py left "$TR" "${KEEP[@]}" >"$O" 2>&1; [ $? -eq 1 ]; ck $? tmp_leak.py "a planted file in TMPDIR is caught" show; rm -f "$TR/planted"
 python3 -B scripts/fixtures/tmp_leak.py left "$TR" "${KEEP[@]}" >"$O" 2>&1; ck $? tmp_leak.py "after every selftest above, $(tail -1 "$O" | cut -c1-80)" show
-echo; echo "RESULT: $pass passed, $fail failed"; [ "$fail" -eq 0 ]
+echo; echo "RESULT: $pass passed, $fail failed, $skip skipped"; [ "$fail" -eq 0 ]

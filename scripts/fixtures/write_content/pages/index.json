@@ -1,0 +1,6 @@
+{
+ "https://filings.example.org/ex-w2/10-K-2099.htm": "ex-w2-10k.html",
+ "https://filings.example.org/ex-w2/10-Q-2099.htm": "ex-w2-10q.html",
+ "https://filings.example.org/ex-w3/10-K-2099.htm": "ex-w3-10k.html",
+ "https://filings.example.org/ex-w3/10-Q-2099.htm": "ex-w3-10q.html"
+}

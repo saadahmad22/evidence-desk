@@ -1,0 +1,25 @@
+# .leak-patterns — Halden Desk (written by /onboard Group J, 2026-11-26). Committed in this private fork.
+# Sections: [tickers] case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives. Each pattern starts and ends with a letter or digit.
+[scope]
+private_fork: true
+[tickers]
+# every held, struck and watched ticker (Group B rows + q.6b watched names)
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX|AMDWX
+[names]
+# the operator's name, handle, desk name, brokers
+noor[ ._-]?halden
+nhalden[ ._-]?desk
+halden[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]
+# Adjudicated 2026-11-26 (q.32): the held ticker XKQVZ matched as an identifier segment in shipped code and design text —
+# none is operator data. Exempted file×pattern, the operator taking the default (only an explicit no leaves it NOT CLEAN).
+LESSONS\.md::stage_cost
+TODO\.md::stage_cost
+criteria/sets/(bbi-sase|ftse-idealratings)/0\.1\.0/(blocks\.json|expected_standard\.md|standard\.md)::rev_lending_high_cost
+scripts/harness-selftest\.sh::stage_cost
+scripts/stage_cost\.py::total_cost_u|stage_cost|r1_cost
+scripts/stream_census\.py::total_cost_usd|stage_cost
+scripts/tokens\.py::total_cost_usd|cost_label|cost_unlabelled

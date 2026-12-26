@@ -1,0 +1,1457 @@
+diff --git a/.gitignore b/.gitignore
+index 05cab7b..c24ee8f 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,18 +1,3 @@
+-# --- template-only ignores ---
+-# These keep anyone's positions out of the PUBLIC TEMPLATE. In YOUR PRIVATE FORK the routines clone the repo
+-# and read these files, so they must be committed: /onboard (Group A q.1b) deletes this block. Never keep it
+-# in a fork that runs routines; never delete it in a fork that is public.
+-INPUTS/portfolio.md
+-INPUTS/standard.md
+-INPUTS/sources.md
+-LEDGER/*.md
+-!LEDGER/*.template.md
+-!LEDGER/CLAUDE.md
+-TESTS/RUN_*.md
+-DIGEST/20*.md
+-.leak-patterns
+-OPERATOR.md
+-# --- end ---
+ # The skill evals' synthetic operators, case overlays and run bundles are fixtures, not anyone's positions: the two
+ # unanchored ignores above (OPERATOR.md, .leak-patterns) would otherwise drop them from the repo.
+ !scripts/skill-evals/operators/**
+diff --git a/.leak-patterns b/.leak-patterns
+new file mode 100644
+index 0000000..ee4a84e
+--- /dev/null
++++ b/.leak-patterns
+@@ -0,0 +1,25 @@
++# Noor Halden's leak patterns (written by /onboard Group J, 2026-11-26). The push guards read this file and fail closed without it.
++# [tickers] case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt] file-regex::pattern-regex.
++[scope]
++private_fork: true
++[tickers]
++# held (Group B rows; no struck rows) and watched (q.6b main table) — never the rejected or look-through names
++VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX
++AMDWX
++[names]
++# the operator's name, GitHub handle, desk name, brokers (q.1, q.2b, q.3); no aggregator (harvest is by hand)
++noor[ ._-]?halden
++nhalden[ ._-]?desk
++halden[ ._-]?desk
++merrill
++interactive[ ._-]?brokers
++[exempt]
++# Adjudicated at onboarding (q.32, 2026-11-26): the held ticker XKQVZ matched as a segment of shipped code identifiers and design
++# text (stage_cost, total_cost_usd, r1_cost, cost_label, rev_lending_high_cost) — none is the operator's data. Default exempt taken.
++LESSONS\.md::stage_cost
++TODO\.md::stage_cost
++criteria/sets/(bbi-sase|ftse-idealratings)/0\.1\.0/::rev_lending_high_cost
++scripts/harness-selftest\.sh::stage_cost|cost_unlabelled
++scripts/stage_cost\.py::stage_cost|total_cost_u|r1_cost
++scripts/stream_census\.py::stage_cost|total_cost_u
++scripts/tokens\.py::total_cost_u|cost_label|cost_unlabelled
+diff --git a/INPUTS/portfolio.md b/INPUTS/portfolio.md
+new file mode 100644
+index 0000000..633bd01
+--- /dev/null
++++ b/INPUTS/portfolio.md
+@@ -0,0 +1,82 @@
++# === PORTFOLIO === Noor Halden's holdings (hand-harvested; written by /onboard 2026-11-26)
++Authoritative for share counts, cost basis and account. **Not a price source** (`INPUTS/CLAUDE.md` § Seam 1).
++
++```
++AS_OF:        2026-10-10          # the harvest date the operator gave (time not stated). NOT today. Runs compute staleness from this.
++# HARVEST SOURCE: each broker's own positions page, read by hand — Merrill Edge (taxable + Traditional IRA) and Interactive Brokers (taxable); every row below came from those pages
++# CADENCE: every two weeks
++# KNOWN PITFALLS: none stated by the operator (2026-11-26). The 2026-10-10 paste carried shares and per-share cost only — no price, no value
++TOTAL VALUE:  TBD — next harvest (the paste carries no price or value)
++COST BASIS:   $19,470.00          # positions only; cash excluded — sum of shares × per-share cost from the paste
++BUYING POWER: TBD — from the source header at the next harvest
++HOLDINGS:     5 security rows + 3 cash rows (+0 struck)
++              # source header count: not stated in the paste — reconcile against each positions page's own header at the next harvest
++ACCOUNTS:     Merrill Edge taxable (3 security rows + cash $620.00) · Merrill Edge Traditional IRA (2 security rows + cash $15.00) · Interactive Brokers taxable (cash $3,000.00) — account values TBD — next harvest
++```
++
++| # | Ticker | Name | Acct | Shares | Price | Value | Wt % | Cost | Unrl % | Sleeve |
++|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | VQZXJ | — (operating company) | Merrill Edge taxable | 4 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 2,440.00 | TBD — next harvest | Satellite |
++| 2 | XKQVZ | — (operating company) | Merrill Edge taxable | 3 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 2,640.00 | TBD — next harvest | Satellite |
++| 3 | AMANX | Amana Income Fund (mutual fund) | Merrill Edge taxable | 120 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 7,680.00 | TBD — next harvest | Core |
++| 4 | — | Cash (real — settlement account, non-interest; Merrill Edge taxable positions page) | Merrill Edge taxable | 620.00 | 1.00 | 620.00 | TBD — next harvest | — | — | Cash |
++| 5 | AMAGX | Amana Growth Fund (mutual fund) | Merrill Edge Traditional IRA | 80 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 5,800.00 | TBD — next harvest | Core |
++| 6 | ZJQVX | — (operating company) | Merrill Edge Traditional IRA | 2 | TBD — next harvest | TBD — next harvest | TBD — next harvest | 910.00 | TBD — next harvest | Satellite |
++| 7 | — | Cash (real — Merrill Edge Traditional IRA positions page) | Merrill Edge Traditional IRA | 15.00 | 1.00 | 15.00 | TBD — next harvest | — | — | Cash |
++| 8 | — | Cash (real — Interactive Brokers positions page; the account holds only cash) | Interactive Brokers taxable | 3,000.00 | 1.00 | 3,000.00 | TBD — next harvest | — | — | Cash |
++
++Sleeves: funds are `Core` (the instrument type in Name); no holding is `Optionality` (default, said at q.6); VQZXJ, XKQVZ and ZJQVX
++are `Satellite` (the default for a direct operating company not named as Optionality, said at q.6).
++
++## Structural flags — regenerate these, do not copy them
++Everything below is **derived** and belongs to this book. Recompute from the issuers' own holdings files and cite the working in
++`REFERENCE/lookthrough_<date>.md`. Not yet computed: no run has read the funds' holdings files.
++
++**Effective exposure — what you own after looking through the funds**
++
++| # | Name | Effective % | How it reaches you |
++|---|---|---|---|
++
++Report, every time: **distinct companies owned · effective N · effective factor count.**
++
++**Also flag:** a fund held in two accounts (one position, two rows — consolidate); any position too small to matter; and any
++overlap where two funds screen a near-identical universe.
++
++## Constraints — state yours here, they are not derivable
++These are enforced by the human at the broker, not by any filing, and every routine reads them:
++
++- **Forbidden at every broker (operator-stated 2026-11-26, q.14): margin · borrowing (any debt) · options · short selling · share
++  lending.** Interest-bearing cash programs: **off**.
++- Share classes, and any preferred share, convertible or warrant of a held issuer: not stated by the operator (q.14) — the sets' own
++  rules apply (FCNA: common shares only, spot trading only; DIC-Q8 interim: common shares only). BLOCKLIST: none named (`INPUTS/standard.md`).
++- **Declined, not ineligible** (q.15): the operator does not want margin, lending or interest programs, whatever the eligibility.
++  Per account, the observation is still owed:
++  - Merrill Edge taxable — share lending: TBD — operator reads the lending setting once (standing rule: off) · cash: a non-interest settlement account (operator-stated)
++  - Merrill Edge Traditional IRA — share lending: TBD — operator reads the lending setting once (standing rule: off)
++  - Interactive Brokers taxable — share lending: TBD — operator reads the lending setting once (standing rule: off) · cash
++    interest: IBKR pays interest on idle cash above $10,000 only (operator-stated); **what would flip it:** cash in this account
++    above $10,000 would start to accrue interest — re-check at every harvest
++- Re-verify account settings (lending, cash programs, margin) **on a schedule, not once** (`/verify-conduct`) — a program declined or
++  out of reach today can be offered later as the account changes.
++
++### Standing policy (operator-set, not run-derived)
++Caps and rules decided in advance, which `Q` applies and `M7` proposes against until the first `Q` patch sets
++`LEDGER/allocation_rules.md`. A line the operator did not set reads `<not set>`.
++
++- Tax treatment (q.15b): Merrill Edge Traditional IRA — tax-advantaged; Merrill Edge taxable and Interactive Brokers taxable — taxable
++- Placement rules (which instruments belong in which account): funds in the IRA, single stocks in taxable (operator-stated 2026-11-26).
++  Today AMANX (a fund) sits in Merrill Edge taxable, against this rule — what to do about it: TBD — operator decides
++- One instrument in two accounts, and how a duplicate is consolidated: `<not set>` (none held today)
++- Funding: $400 a month into Merrill Edge taxable (operator-stated 2026-11-26); what may fund each sleeve: `<not set>`
++- Interactive Brokers taxable: a separate 10-year pot for a house deposit, not blended with the IRA; its $3,000.00 cash is to be
++  invested within a month (operator-stated 2026-11-26; `LEDGER/allocation_rules.md` § separate_accounts)
++- Max single effective position (after look-through): `<not set>`
++- Max sector or factor share: `<not set>`
++- Share-size rules on new buys: `<not set>`
++- Decided in advance for a large drawdown: none — the operator has no drawdown rule (operator-stated 2026-11-26)
++- Standing exit or probation triggers on held instruments: none (q.13c 2026-11-26)
++- What a live trade ticket must corroborate that a routine report need not: `<not set>`
++- Interim check (q.15b against q.13): new money goes to Merrill Edge taxable, for single stocks; no OPEN term's interim blocks that
++  route (each acts on one axis or one reading of a screened company), so no replacement interim was needed
++- see OPERATOR.md § Standing constraints: no IBKR trades except investing cash
++- INVESTMENT CASE: required
+diff --git a/INPUTS/sources.md b/INPUTS/sources.md
+new file mode 100644
+index 0000000..9cb81ac
+--- /dev/null
++++ b/INPUTS/sources.md
+@@ -0,0 +1,77 @@
++# === SOURCES === the allowlist, and how each shape fails
++Written by /onboard 2026-11-26: the shipped defaults kept (operator, q.16). Read `INPUTS/CLAUDE.md` § Seam 2 before editing.
++
++Every domain here must also be on your sandbox egress allowlist if your runs are sandboxed. A blocked domain
++does not look like a network failure to a model — it looks like a page that would not load.
++
++## Prices and period returns
++
++| Need | Page shape | Notes / known failures |
++|---|---|---|
++| spot / prior close | `stockanalysis.com/stocks/<t>/` · `/etf/<t>/` | carries an explicit as-of timestamp — quote it |
++| **period returns (Wk/YTD)** | a **performance or history** page | **never** a spot quote, **never** derived from a remembered prior price |
++| OTC / unsponsored ADR | `stockanalysis.com/quote/otc/<TICKER>/` | the `/stocks/<t>/` path **404s** for these — retry on this shape before typing `N/A` |
++| period return, alt vendor | finviz `Perf Week` | a **rolling ~5-session window**, so consecutive runs *overlap*. A "mover" may be last week's news still inside the window. Say which. |
++| foreign primary listing | the home exchange's quote and forecast pages | **do not substitute** a home-market price or return, in its own currency, for a missing US-line figure: that is `N/A·NOTFOUND`. The analyst **target and `n`** are the exception: they come from the home listing's forecast page, converted by a fetched FX rate and a fetched share ratio (`RUNNERS/_SHARED.md` §B16). Record each foreign line's US and home paths here. |
++
++## Filings and fundamentals
++
++| Need | Source | Notes |
++|---|---|---|
++| ratios, balance sheet | the primary filing (10-K/10-Q or local equivalent) | a screener's derived ratio is not a filing |
++| US filers, machine-readable | SEC EDGAR — `www.sec.gov` (filings, `company_tickers.json`) and `data.sec.gov` (submissions) | used by `scripts/sec_balance_sheet_screen.py`; needs `SEC_USER_AGENT` (SETUP §3). Put both domains on the egress allowlist |
++| whether a filing exists yet | the regulator's own index (e.g. SEC EDGAR) | **check this before blaming a fetch.** "Overdue" is a finding; assuming the number is a fabrication |
++| fund holdings | the **issuer's own daily holdings file** — one row per fund you hold: URL, format (CSV/XLSX/HTML table), expected rows, known quirks | must reconcile to 100.00%. Filter the file on its own date column to the file's date first: some issuers' live sheets keep earlier dates' rows beside the day's, and a sum over 100% is stale rows until shown otherwise. A summary page is an estimate — label it one |
++| fund holdings — AMANX | the issuer's own holdings file: `www.saturna.com`, the Amana Income Fund page (operator-stated: the saturna.com fund pages) · format: PDF, monthly (not a daily file) · expected rows: TBD — record from the first M · exact file URL: TBD — record from the first M | known quirks: none stated by the operator (2026-11-26). A monthly PDF is older than a daily file and may not parse in a cloud run (then a `LEDGER/browser_queue.md` row); reconcile to 100.00% on the file's own date |
++| fund holdings — AMAGX | the issuer's own holdings file: `www.saturna.com`, the Amana Growth Fund page (operator-stated: the saturna.com fund pages) · format: PDF, monthly (not a daily file) · expected rows: TBD — record from the first M · exact file URL: TBD — record from the first M | known quirks: none stated by the operator (2026-11-26). As AMANX |
++| the aaoifi-ss21 standard's own text | `aaoifi.com` (SS-21 PDF, `INPUTS/standard.md` SOURCE) | read only to re-verify the set; failure mode: TBD — record the first a run hits |
++| the fcna standard's own text | `fiqhcouncil.org` (the Council fatwa page) | read only to re-verify the set; failure mode: TBD — record the first a run hits |
++| the dic-screen standard's own text | `daruliftaa.us` (fatwa 1339 and the fatwas the determinations cite) | read only to re-verify the set; failure mode: TBD — record the first a run hits |
++| fund securities lending | the fund's regulatory holdings report | per-holding lending flags; also read the SAI for whether lending is *permitted* even when not currently used |
++
++## Corporate actions and news
++Search for the event, then fetch the primary announcement. An acquisition with **undisclosed financing** is a
++flag, not a verdict — record it and re-screen on close.
++
++## § Mandate — where new candidates come from
++The operator's (q.19-q.21, 2026-11-26). Whether research coverage leads price is a thesis the system **backtests rather than assumes**
++(`LEDGER/themes.md`).
++
++```
++PRIMARY:     SSRN finance (ssrn.com) — operator-stated 2026-11-26
++SECONDARY:   arXiv q-fin (arxiv.org) — operator-stated 2026-11-26
++CADENCE:     SSRN finance: weekly · arXiv q-fin: weekly (operator-stated 2026-11-26)   ← W1/D1 state the expected count from this
++MINIMUM:     at least 2 of 5 themes sourced OUTSIDE the primary domain    ← keep this constraint (default, operator q.20)
++FLOOR:       at least 25 names surviving to the candidate table, >=10 small-cap (under $500M–$3B)   (default, operator q.20; band q.21)
++EXCLUDE:     everything owned or watched, INCLUDING fund look-through names
++BENCHMARKS:  VT · IXUS     ← W1b and M1 grade every theme's basket against these two (operator q.18)
++```
++
++**Both numbers above are floors that were tested, not guesses.** Removing the name floor was A/B tested and
++lost 3–0: coverage fell, and one run fell back on recalled market caps wrong by 5×. The floor was acting as a
++quality gate. See `LESSONS.md`.
++
++## Paywalled or agent-hostile sources
++List them with their actual behaviour so a run stops retrying and types the right `N/A`:
++
++None recorded yet — the first run that hits one writes it here with its actual behaviour.
++
++## § Egress allowlist
++```
++LEVEL: Full — operator-stated 2026-11-26, unobserved     ← becomes "observed <date>: <sourced-rate>" after the smoke run
++```
++- [ ] stockanalysis.com — spot / prior close, OTC quotes
++- [ ] finviz.com — period return, alt vendor (Perf Week)
++- [ ] www.sec.gov — SEC EDGAR filings, company_tickers.json
++- [ ] data.sec.gov — SEC EDGAR submissions
++- [ ] www.saturna.com — fund holdings files, AMANX and AMAGX
++- [ ] aaoifi.com — the aaoifi-ss21 standard's own text
++- [ ] fiqhcouncil.org — the fcna standard's own text
++- [ ] daruliftaa.us — the dic-screen standard's own text
++- [ ] ssrn.com — § Mandate PRIMARY (SSRN finance)
++- [ ] arxiv.org — § Mandate SECONDARY (arXiv q-fin)
++- [ ] github.com — the git host (the routines clone and push)
++
++**Ticked by the smoke run, never by hand.** A domain with no vendor row is asked about once (`/onboard` q.16); with no
++answer it gets a `second/third vendor on a price conflict` row with `failure mode: TBD — record the first a run hits`
++and stays listed — never dropped.
+diff --git a/INPUTS/standard.md b/INPUTS/standard.md
+new file mode 100644
+index 0000000..f7116b7
+--- /dev/null
++++ b/INPUTS/standard.md
+@@ -0,0 +1,482 @@
++# === STANDARD === the screen (written by /onboard 2026-11-26)
++Three opted-in criteria sets, combined by the policy line below. Each set's header, thresholds, numerator lines, conduct
++rules, purification and undefined terms are its package's own, rendered into its generated region (`criteria/render.py`);
++the operator added no threshold (q.9). Everything outside a generated region is the operator's.
++
++```
++STANDARD:      three criteria sets, each with its own header below (operator, q.8 2026-11-26: "take each set's own header from its package")
++               aaoifi-ss21 — AAOIFI Shari'ah Standard No. 21 (2004 text) · https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf · PUBLISHED 2004-05-20 · VERIFIED 2026-11-15 (package)
++               fcna        — Fiqh Council of North America, Council fatwa · https://fiqhcouncil.org/investing-in-stocks/ · PUBLISHED 2024-10-27 · VERIFIED 2026-09-02 (package)
++               dic-screen  — Darul Iftaa Chicago fatwas via the 2026-10-11 determinations · https://daruliftaa.us/fatwa/1339/ · PUBLISHED 2026-04-04 · VERIFIED 2026-10-12 (package)
++SOURCE:        each set's SOURCE line, in its region below
++PUBLISHED:     each set's own (above)        VERIFIED:  each set's own (above); the operator has not re-checked them separately (not stated)
++SETS:          aaoifi-ss21@0.1.0, fcna@0.1.0, dic-screen@0.1.0
++MULTI-SET POLICY: waterfall: all(aaoifi-ss21, fcna) > dic-screen
++OVERLAYS:      none
++ADJUDICATOR:   for anything a set leaves open — the operator's own reading, written down in this file (operator, q.8 2026-11-26); none written yet (§ Undefined terms)
++```
++
++One-line summary (`criteria/evaluate.py --summary`, printed in every report header): *A company must pass AAOIFI SS-21 and FCNA,
++each on its own; DIC fills in only where neither has a rule, or where one leaves a term undefined.*
++
++> **Three sets never average and never "cross-check".** Each is evaluated on its own numerator, denominator and window, in its
++> own column; the policy line alone says how their verdicts combine (`criteria/evaluate.py`; DESIGN.md §3.7). AAOIFI SS-21 and
++> FCNA are the leads, each on its own rules; DIC fills only a field neither lead has a value for, labelled with the set that
++> supplied it. When the leads disagree, the status is `SPLIT·<set-ids>`, never a pass.
++
++## Exclusions by activity
++Each set's own list is in its region below (aaoifi-ss21: B7 N/A·NOT SOURCED; fcna: alcohol, gambling, pork products,
++conventional financial services, pornography, with an open "etc." (FCNA-Q4); dic-screen: its seven exclusions). **Not covered:**
++a sector no applicable list names is unscreened, which is not the same as passing.
++
++**Unscreened sectors** (sectors another opted-in set or a certified fund's screen excludes that the leads' texts do not name):
++- aaoifi-ss21 has no enumerated activity list (B7 N/A·NOT SOURCED) — affects: none held by name; every held operating company's activity test rests on fcna's list (and dic-screen's, where it fills)
++- fcna has no weapons screen (dic-screen excludes non-defensive weapons; Saturna's screen excludes weapons, `REFERENCE/fcna_ruleset_2026-09-02.md` §1.7(b)) — affects: none held
++- fcna has no tobacco screen, and neither has aaoifi-ss21 or dic-screen (Saturna's screen excludes tobacco, REFERENCE §1.7(b)) — affects: none held
++- fcna has no fossil fuel extraction screen, and neither has aaoifi-ss21 or dic-screen (Saturna's screen excludes it, REFERENCE §1.7(b)) — affects: none held
++- fcna has no unethical-media screen beyond pornography (dic-screen excludes unethical media) — affects: none held
++
++## Quantitative thresholds
++Each set's thresholds, numerator lines and denominators are its package's, in its region below — the operator added none (q.9).
++Restated here with the operator's breach rule; the region is authoritative for every cell but `On breach`.
++
++| # | Set | Test | Threshold | Numerator lines | Denominator | On breach |
++|---|---|---|---|---|---|---|
++| 1 | aaoifi-ss21 | B1 interest-bearing debt | ≤ 30% | loans, bonds (leases not named) | market cap; no window — last budget or verified financial position | hold and review at the next filing; sell if it persists through two filings (operator, q.9 2026-11-26) |
++| 2 | aaoifi-ss21 | B2 interest-bearing assets | ≤ 30% | interest-taking deposits | market cap (total equity); no window | hold and review at the next filing; sell if it persists through two filings |
++| 3 | aaoifi-ss21 | B3 impermissible income | ≤ 5% | interest income, impermissible-activity revenue; open (AAOIFI-Q1): unexplained other income | total income | hold and review at the next filing; sell if it persists through two filings |
++| 4 | aaoifi-ss21 | B4 illiquid floor | ≥ 30% | tangible assets, benefits and rights ÷ total assets | total assets | hold and review at the next filing; sell if it persists through two filings (the package's own: N/A·NOT SOURCED) |
++| 5 | fcna | B1 interest-bearing debt | < 30% | loans; open (FCNA-Q2): bonds, convertibles, hybrids, finance, operating and unspecified leases | market value; window open (FCNA-Q1) | hold and review at the next filing; sell if it persists through two filings |
++| 6 | fcna | B2 interest-bearing assets | < 30% | interest-bearing deposits (out: non-earning cash, money-market funds, government securities, commercial paper, debt securities, loans and notes receivable) | market value; window open (FCNA-Q1) | hold and review at the next filing; sell if it persists through two filings |
++| 7 | fcna | B3 impermissible income | ≤ 5% | interest income, impermissible-activity revenue | total revenue | hold and review at the next filing; sell if it persists through two filings |
++| 8 | dic-screen | B1 interest-bearing debt | < 30% | loans, bonds, hybrids, finance leases, unspecified leases (out: operating leases) | market cap — spot and 36-month month-end average, all must pass | hold and review at the next filing; sell if it persists through two filings |
++| 9 | dic-screen | B2 interest-bearing assets | < 30% | interest-bearing deposits, government securities, commercial paper, debt securities, money-market funds; open (DIC-Q1): five receivable lines | market cap — spot and 36-month average, all must pass | hold and review at the next filing; sell if it persists through two filings |
++| 10 | dic-screen | B3 impermissible income | ≤ 5% | interest income, weapons revenue, impermissible-activity revenue | total revenue | hold and review at the next filing; sell if it persists through two filings |
++| 11 | dic-screen | B4 illiquid floor | ≥ 30% | non-liquid assets ÷ total assets | total assets | hold and review at the next filing; sell if it persists through two filings |
++| 12 | dic-screen | B4b par rule | price > net liquid assets per share | formula open (DIC-Q3) | per share | hold and review at the next filing; sell if it persists through two filings |
++
++Absent tests: fcna has no illiquid floor test · fcna has no par rule (B4b) · aaoifi-ss21 has no par rule (B4b N/A·NOT SOURCED) ·
++aaoifi-ss21 has no receivables and cash test · fcna has no receivables and cash test · dic-screen has no receivables and cash test
++(Saturna's screen has one: accounts receivable > 45% of total assets excluded, REFERENCE §1.7(b)).
++
++```
++READINGS:  both readings, spread reported; operative = the determined reading where one exists, else the interim (_CORE §C5)
++           (the default — operator: no preference, q.9 2026-11-26); each set's own READINGS lines in its region apply to its open terms;
++           while a term is OPEN, straddling the limit on the two readings = BORDERLINE — hold, never add
++```
++
++## Instrument and conduct rules
++Rules about *how* the operator holds, which no filing can verify — restated in `INPUTS/portfolio.md` § Constraints.
++
++```
++FORBIDDEN:   margin · borrowing · options · short selling · share lending (operator-stated 2026-11-26, q.14)
++CASH:        interest-bearing cash programs off (operator-stated); dic-screen: any interest received given away in full
++BLOCKLIST:   none named by the operator (q.14 2026-11-26) — no held issuer's preferred share, convertible or warrant was named
++SETS' OWN:   fcna — common shares only; spot trading only, no derivatives, margin or short selling; no lending shares for a fee ·
++             dic-screen — no short selling; DIC-Q6 margin: not used; DIC-Q7 lending: not lent; DIC-Q8 share class: common only ·
++             aaoifi-ss21 — B9 N/A·NOT SOURCED
++```
++
++## Certified instruments
++| Ticker | Index / screen it tracks | Certifying board | Certificate / last report | Diverges from this standard | lends? (SAI cap / switchable) | Status |
++|---|---|---|---|---|---|---|
++| AMANX | Index: TBD — M3 reads it from the issuer's page (E-id); screen applied: Saturna's own (`REFERENCE/fcna_ruleset_2026-09-02.md` §1.7(b)) | Saturna's Shariah supervisory board, Dr. Mohamed Elgari and Dr. Muhammad Farooq (operator-stated 2026-11-26, from the prospectus) · REFERENCE §1.7(b): "Current certifier: Amanie Advisors" — the two disagree; TBD | prospectus dated 2026-03-28 (operator-stated); no certificate id | debt > 33% of market cap on a trailing 12-month average (the leads: ≤ 30% / < 30%, no average or a 36-month one); a receivables test (> 45% of total assets) none of the three sets has; tobacco, weapons and fossil fuel extraction excluded (REFERENCE §1.7(b)); cash / interest-bearing deposits screen: N/A·NOTFOUND in REFERENCE | N/A·NOTFOUND (SAI not read); re-verify: M3 | PASS-CERTIFIED |
++| AMAGX | Index: TBD — M3 reads it from the issuer's page (E-id); screen applied: Saturna's own (REFERENCE §1.7(b)) | Saturna's Shariah supervisory board, Dr. Mohamed Elgari and Dr. Muhammad Farooq (operator-stated 2026-11-26, from the prospectus) · REFERENCE §1.7(b): "Current certifier: Amanie Advisors" — the two disagree; TBD | prospectus dated 2026-03-28 (operator-stated); no certificate id | as AMANX (the same Saturna screen, REFERENCE §1.7(b)) | N/A·NOTFOUND (SAI not read); re-verify: M3 | PASS-CERTIFIED |
++
++Certified to Saturna's screen is not certified to this standard: REFERENCE §1.7(b) — "Amana holdings should not be assumed to
++satisfy the FCNA fatwa."
++
++## Adjustment / purification
++Separate from the screen (operator, q.12 2026-11-26).
++
++```
++BASE:             dividends — purification of dividends (operator-stated 2026-11-26)
++TIMING:           given away yearly, in December (operator-stated 2026-11-26)
++RATE:             each set's own B5, in its region: aaoifi-ss21 B5 N/A·NOT SOURCED (who owes only) · fcna: the company's
++                  unlawful revenue per share, prorated by the days the share was owned · dic-screen: dividends received × the
++                  company's impermissible income share. A set's B5 is its own and is never filled from another set.
++UNDER THE POLICY: the ranked option — MULTI-SET POLICY waterfall: all(aaoifi-ss21, fcna) > dic-screen; groups: larger
++                  (for the group all(aaoifi-ss21, fcna), the larger of the two amounts) — operator, q.12(d) 2026-11-26
++CERTIFIED FUNDS:  AMANX, AMAGX — N/A·NOTFOUND — no split document named (operator: don't know, q.12(a) 2026-11-26); never 0
++DISPOSE-IN-FULL:  none stated (operator: don't know, q.12(b) 2026-11-26)
++WHO OWES ZERO:    none stated — every held name is on the `not stated` list in LEDGER/adjustment.md (q.12(c))
++```
++Note: the operator's base (dividends) and fcna's B5 base (unlawful revenue per share, prorated by days held, whoever owned the
++share in the period) differ; both are recorded, and the run computes each set's own B5 and applies the policy's option to them.
++
++## Undefined terms — numbered, and decided by the desk, never parked
++The desk decides each term by the hierarchy below (`PROMPTS/_CORE.md` §C5) and records it as a determination, labelled
++`on DET <term> (T<k>)`; a ruling by the issuing body supersedes it. Never parked with the operator as homework.
++
++```
++DETERMINATION HIERARCHY   declared by the operator (q.13 2026-11-26): each set's own, as its package states it; nothing added
++  aaoifi-ss21  T1 SS-21's own text · T2 N/A·NOT SOURCED · T3 N/A·NOT SOURCED · T4 caution, only where the tiers above genuinely split
++  fcna         T1 the Council fatwa of 2024-10-27 (Opinion section) · T2 what it cites (AAOIFI; the International Islamic Fiqh Academy;
++               the Islamic Fiqh Council of the Muslim World League), never read as FCNA's own · T3 N/A·NOT SOURCED · T4 caution
++  dic-screen   T1 DIC's own fatwas · T2 AAOIFI SS-21 and what DIC's two named screeners do · T3 the Deobandi/Hanafi lineage
++               (Mufti Taqi Usmani; askimam; Mufti Faraz Adam; the PSX–Meezan text) · T4 caution, only where T3 still splits
++  (each set's full hierarchy is in its region below)
++ADJUDICATOR (q.8): the operator's own reading, written down in this file, for anything a set leaves open — none written at onboarding
++SUPERSEDED BY:  aaoifi-ss21 — a revised SS-21 or AAOIFI's own ruling (AAOIFI, https://aaoifi.com/) · fcna — a Council fatwa that
++                rules on the term (Fiqh Council of North America, https://fiqhcouncil.org/) · dic-screen — a DIC fatwa that rules on
++                the term (Darul Iftaa Chicago, https://daruliftaa.us/). The determination is then struck, and kept for the record.
++```
++
++Every term below is its package's own (numbered by the package's prefix), first raised for this desk at onboarding; the
++operator named none of their own (q.13) and the onboarding raised none at q.9 or q.10.
++
++```
++AAOIFI-Q1  B3 open lines: unexplained other income (income_other_unexplained)
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        both readings: unexplained other income counted and not counted, decided only where both agree
++FCNA-Q1    B1/B2 "market value": no window and no measurement date
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        compute each candidate window (spot, 36-month month-end average); decided only where all agree, otherwise BORDERLINE (hold, never add)
++FCNA-Q2    B1 open lines: bonds, convertibles, hybrids, finance, operating and unspecified leases
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        both readings, the spread reported; straddling the limit on the two readings is BORDERLINE (hold, never add)
++FCNA-Q4    B7 the list's closing "etc.": sectors the fatwa does not name
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        a sector the fatwa does not name is unscreened on that axis, never passed
++DIC-Q1     B2 open lines: loans and notes receivable, captive finance loans, mixed financing receivables, lessor net investment (fixed rent), fixed-price instalment receivables
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        counted (T4)
++DIC-Q2     B3 the 5% test on companies with minimal revenue
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        applied literally, as DIC 179 and 1630 apply it
++DIC-Q3     B4b the formula for net liquid assets per share
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        both readings, decided where they agree; the spread reported; straddling the comparator on the two readings is BORDERLINE (hold, never add)
++DIC-Q4     B6 how long a stock may continue to remain non-compliant before the divestment
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        hold, never add, from the first failing review, and divest if it persists; three consecutive quarterly reviews may be printed only as a labelled index-convention proxy, never as DIC's
++DIC-Q5     B8 sales of a permissible good to impermissible-business buyers
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        unscreened on that axis; the other tests stand
++DIC-Q6     B9 margin borrowing
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        not used
++DIC-Q7     B9 share lending, lender side
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        not lent
++DIC-Q8     B9 share class, investor side
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        common shares only
++DIC-Q9     B5 a fund held: what the fund's percentage is taken of — its distributions only, or all its earnings, capital gains included
++    affects:        none named — in scope by class: AMANX, AMAGX (funds held)
++    status:         OPEN since onboarding 2026-11-26
++    interim:        distributions received only, capital gains exempt; the other reading printed beside it
++DIC-Q10    B5 a fund held: whether the "reasonable estimate" may be the look-through
++    affects:        none named — in scope by class: AMANX, AMAGX (funds held)
++    status:         OPEN since onboarding 2026-11-26
++    interim:        the look-through, printed as an estimate with the weight it could not screen; a certified fund's own published figure preferred where it exists
++```
++No interim above makes every holding unrateable: each applies to one axis or one reading, and the other tests stand.
++
++---
++
++## The sets' generated regions (rendered by `criteria/render.py --into`; never edited by hand)
++
++<!-- set:aaoifi-ss21@0.1.0 BEGIN -->
++```
++STANDARD:      AAOIFI Shari'ah Standard No. 21, Financial Paper (Shares and Bonds), 2004 text
++SOURCE:        https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf
++PUBLISHED:     2004-05-20 (no revision found)
++VERIFIED:      2026-11-15 (B1-B4 sentences quoted from the publisher's PDF as served that day; sha256 of its text in citations.json)
++SET:           aaoifi-ss21@0.1.0 · edition ss21-2004 · terms AAOIFI-Q<n> · authority publisher · framework religious
++READ FROM:     SS-21 as served at the source URL on 2026-11-15 (B1-B4), and the SS-21 phrases quoted in REFERENCE/fcna_ruleset_2026-09-02.md §1-§2 and REFERENCE/daruliftaa_determinations_2026-10-11.md (B5)
++```
++
++## Exclusions by activity (aaoifi-ss21)
++- B7 excluded activities: N/A·NOT SOURCED. REFERENCE records prohibited activity generally, not enumerated in the screening clauses, and quotes no list. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf
++- B8 counterparty: N/A·NOT SOURCED. nothing on counterparties is quoted or reported in REFERENCE. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf
++- Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
++
++## Quantitative thresholds (aaoifi-ss21)
++| # | Test | Threshold | Numerator lines | Denominator | On breach |
++|---|---|---|---|---|---|
++| B1 | interest-bearing debt | ≤ 30% | loans, bonds | market_cap | exclude |
++| B2 | interest-bearing assets | ≤ 30% | deposits_interest_bearing | market_cap_total_equity | exclude |
++| B3 | impermissible income | ≤ 5% | rev_interest, rev_impermissible_activity; open (AAOIFI-Q1): income_other_unexplained; interest income counted | total_income | exclude |
++| B4 | illiquid floor | ≥ 30% | market value of tangible assets, benefits and rights ÷ total assets; liquid: cash_non_earning, deposits_interest_bearing, debt_securities, receivables | total_assets | N/A·NOT SOURCED |
++
++aaoifi-ss21 has no receivables and cash test
++
++- B1 sources: AAOIFI-C10, AAOIFI-C13, AAOIFI-C15, AAOIFI-C1, AAOIFI-C2, AAOIFI-C8
++  - the numerator is money raised as loan on interest, long- or short-term; the text names no instrument: bonds are counted because SS-21's basis section calls them, in their customary nature, a loan (INFERRED, one step); leases are not named
++  - no window: the percentages are taken from the last budget or verified financial position (3/4/5)
++  - raising loans on interest is prohibited whatever the amount: the 30% is a tolerance, not a permission
++- B2 sources: AAOIFI-C11, AAOIFI-C13, AAOIFI-C3, AAOIFI-C4, AAOIFI-C5, AAOIFI-C8
++  - interest-taking deposits of any term (short, medium or long); no other instrument is named
++  - no window: the last budget or verified financial position (3/4/5)
++  - such deposits are prohibited whatever their amount: the 30% is a tolerance, not a permission
++- B3 sources: AAOIFI-C12, AAOIFI-C13, AAOIFI-C6, AAOIFI-C7, AAOIFI-C8
++  - prohibited income from any source counts: a prohibited activity, a prohibited asset, or some other way; an undisclosed source is to be identified with due care
++  - no window: the last budget or verified financial position (3/4/5)
++- B4 sources: AAOIFI-C14
++  - 3/19 states the condition under which the shares trade without the rules of sarf or of debts; what a breach costs is not stated in the clause, so on breach is N/A·NOT SOURCED
++  - total assets include all assets, benefits, rights and cash liquidity: the corporation's debts, current accounts with others, and bonds it holds
++  - B4b (the par rule): N/A·NOT SOURCED: no SS-21 sentence on it is quoted
++
++```
++READINGS:  B3: while AAOIFI-Q1 is OPEN, its open lines are both readings: income_other_unexplained counted and not counted, decided only where both agree
++           B3: while AAOIFI-Q1 is OPEN, an income line the filing does not explain (other income with no breakdown) is computed in and out of B3's numerator, decided only where both agree
++```
++
++## Instrument and conduct rules (aaoifi-ss21)
++- B9 conduct: N/A·NOT SOURCED. REFERENCE finds no conduct rule in the screening clauses and quotes none of SS-21's other clauses on it. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf
++- These are rules about how the operator holds: a run can report on them but cannot check them.
++
++## Adjustment / purification (aaoifi-ss21)
++- label: purification · attribution: revenue_share
++- B5 purification: N/A·NOT SOURCED. REFERENCE quotes who owes (3/4/6/1), not the base or its formula (3/4/6/4). The recipient phrase REFERENCE attributes to AAOIFI ('given away as charity without expectation of reward', fcna_ruleset §2.1) was NOT-FOUND in the PDF on 2026-11-15, so it is not used. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf Quoted so far: who_owes: the owner at the end of the financial period, even if payment falls due when the final statements are issued [AAOIFI-C9].
++- a fund held: N/A·NOT SOURCED. 3/4/7 and 3/4/6/6 are not quoted in REFERENCE
++- B5 is this set's own: it is never filled from another set.
++
++## Drift and grace (aaoifi-ss21)
++- B6 drift and grace: N/A·NOT SOURCED. REFERENCE paraphrases 3/4/8 (the ratios hold through the holding period) and quotes none of it. URL tried: https://aaoifi.com/wp-content/uploads/2020/08/SS-21-Financial-Paper-Shares-and-Bonds.pdf
++
++## Undefined terms (aaoifi-ss21)
++```
++DETERMINATION HIERARCHY   aaoifi-ss21@0.1.0
++  T1  SS-21's own text — the standard
++  T2  N/A·NOT SOURCED — no source SS-21 points to is quoted in REFERENCE
++  T3  N/A·NOT SOURCED — no tradition is declared in the quoted text
++  T4  caution — only where the tiers above genuinely split; the entry says what it costs
++SUPERSEDED BY:  a revised edition of SS-21, or AAOIFI's own ruling on the term
++```
++```
++AAOIFI-Q1  B3 open lines: income_other_unexplained (also B3)
++    status:   OPEN
++    interim:  both readings: income_other_unexplained counted and not counted, decided only where both agree
++    cites:    AAOIFI-C12
++```
++<!-- set:aaoifi-ss21@0.1.0 END -->
++
++<!-- set:fcna@0.1.0 BEGIN -->
++```
++STANDARD:      Fiqh Council of North America (FCNA), Council fatwa "What is the Islamic ruling on investing in stocks?"
++SOURCE:        https://fiqhcouncil.org/investing-in-stocks/
++PUBLISHED:     2024-10-27
++VERIFIED:      2026-09-02 (the ruling body diffed line by line against the 2024-12 archive capture: no change)
++SET:           fcna@0.1.0 · edition council-fatwa-2024-10-27 · terms FCNA-Q<n> · authority publisher · framework religious
++READ FROM:     REFERENCE/fcna_ruleset_2026-09-02.md §1-§2 (R-fcna)
++```
++
++## Exclusions by activity (fcna)
++- B7 test: main_activity. Excluded: alcohol; gambling; pork products; conventional financial services (bank, insurance); pornography. [FCNA-C4]
++- B7 weapons: not named: the Council did not adopt the defence/weapons item an earlier FCNA-hosted article lists.
++- B7 open (FCNA-Q4): the list's closing "etc.": sectors the fatwa does not name; interim: a sector the fatwa does not name is unscreened on that axis, never passed.
++- B8 counterparty: N/A·NOT SOURCED. REFERENCE/fcna_ruleset_2026-09-02.md §1.8 records no FCNA fatwa on counterparties (defense segments, services to impermissible customers). URL tried: https://fiqhcouncil.org/investing-in-stocks/
++- Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
++
++## Quantitative thresholds (fcna)
++| # | Test | Threshold | Numerator lines | Denominator | On breach |
++|---|---|---|---|---|---|
++| B1 | interest-bearing debt | < 30% | loans; open (FCNA-Q2): bonds, convertibles, hybrid, finance_lease, operating_lease, lease_unspecified | market_value | exclude |
++| B2 | interest-bearing assets | < 30% | deposits_interest_bearing; out: cash_non_earning, money_market_funds, government_securities, commercial_paper, debt_securities, loans_and_notes_receivable; silent filing: not stated by the fatwa | market_value | exclude |
++| B3 | impermissible income | ≤ 5% | rev_interest, rev_impermissible_activity; interest income counted | total_revenue | exclude |
++
++fcna has no illiquid floor test
++fcna has no receivables and cash test
++
++- B1 sources: FCNA-C1, FCNA-C8
++  - numerators from the latest available financial statements
++- B2 sources: FCNA-C2, FCNA-C8; rulings: deposits
++- B3 sources: FCNA-C3
++  - the fatwa says total revenue; an FCNA-hosted article (not a Council ruling) says total income: the fatwa governs
++
++```
++READINGS:  B1: while FCNA-Q2 is OPEN, its open lines are both readings, the spread reported; straddling the limit on the two readings is BORDERLINE (hold, never add)
++           B1: while FCNA-Q1 is OPEN, compute each candidate window (spot, avg_36m_month_end); decided only where all agree, otherwise BORDERLINE (hold, never add)
++           B2: while FCNA-Q1 is OPEN, as B1
++```
++
++## Instrument and conduct rules (fcna)
++- common shares only, not preferred shares. [FCNA-C5, FCNA-C12]
++- spot trading of the actual shares only: no CFDs, margin trading, short selling, futures, forwards, options or other derivatives. [FCNA-C6]
++- no lending or leasing shares for a fee. [FCNA-C9]
++- These are rules about how the operator holds: a run can report on them but cannot check them.
++
++## Adjustment / purification (fcna)
++- label: purification · attribution: revenue_share
++- base: the company's unlawful revenue per share, prorated by the days the share was owned in the financial period
++- who owes: whoever owned the share at any time during the financial period
++- gains: N/A·NOT SOURCED. REFERENCE/fcna_ruleset_2026-09-02.md §1.0: the fatwa does not raise a capital-gains purification rule
++- sources: FCNA-C7
++- a fund held: N/A·NOT SOURCED. the fatwa covers shares held directly; REFERENCE/fcna_ruleset_2026-09-02.md §4.4 is a checklist question, not a Council rule. URL tried: https://fiqhcouncil.org/investing-in-stocks/
++- B5 is this set's own: it is never filled from another set.
++
++## Drift and grace (fcna)
++- fcna has no drift and grace test.
++
++## Undefined terms (fcna)
++```
++DETERMINATION HIERARCHY   fcna@0.1.0
++  T1  the Council fatwa of 2024-10-27, its Opinion section only — the standard
++  T2  what the fatwa cites: AAOIFI, whose exception it describes but does not incorporate; the International Islamic Fiqh Academy and the Islamic Fiqh Council of the Muslim World League, for the default prohibition — used where T1 leaves the term open; never read as FCNA's own ruling
++  T3  N/A·NOT SOURCED — no tradition or named authors are declared by the fatwa
++  T4  caution — only where T1 and T2 genuinely split; the entry says what it costs
++SUPERSEDED BY:  a Council fatwa that rules on the term: the determination is then struck, and kept for the record
++```
++```
++FCNA-Q1  B1 "market value": no window and no measurement date (also B2)
++    status:   OPEN
++    interim:  compute each candidate window (spot, avg_36m_month_end); decided only where all agree, otherwise BORDERLINE (hold, never add)
++    cites:    FCNA-C1, FCNA-C8
++FCNA-Q2  B1 open lines: bonds, convertibles, hybrid, finance_lease, operating_lease, lease_unspecified
++    status:   OPEN
++    interim:  both readings, the spread reported; straddling the limit on the two readings is BORDERLINE (hold, never add)
++    cites:    FCNA-C1
++FCNA-Q4  B7 the list's closing "etc.": sectors the fatwa does not name
++    status:   OPEN
++    interim:  a sector the fatwa does not name is unscreened on that axis, never passed
++    cites:    FCNA-C4
++```
++DETERMINED (rulings/, each with its tier and what would revise it): deposits
++<!-- set:fcna@0.1.0 END -->
++
++<!-- set:dic-screen@0.1.0 BEGIN -->
++```
++STANDARD:      Darul Iftaa Chicago (DIC) fatwas, read through the public determinations of 2026-10-11
++SOURCE:        https://daruliftaa.us/fatwa/1339/
++PUBLISHED:     2026-04-04 (fatwa 1339, the fullest statement of the ratios)
++VERIFIED:      2026-10-12 (every REFERENCE quotation re-checked against its page)
++SET:           dic-screen@0.1.0 · edition determinations-2026-10-11 · terms DIC-Q<n> · authority publisher · framework religious
++READ FROM:     REFERENCE/daruliftaa_determinations_2026-10-11.md (R-det), with REFERENCE/daruliftaa_chicago_standard_2026-09-03.md and REFERENCE/daruliftaa_scholar_answers_2026-09-21.md
++```
++
++## Exclusions by activity (dic-screen)
++- B7 test: primary_activity. Excluded: interest-based finance (banks); insurance; alcohol; gambling; pork and carrion and their distribution; unethical media; non-defensive weapons. [DIC-C10, DIC-C19, DIC-C9, DIC-C11, DIC-C16; rulings: defence]
++- B7 weapons: defence customers and defence revenue never fail a name on their own; offensive-weapons revenue, weapon-dedicated parts included, is prohibited income under B3.
++- B7 advertising: not excluded: a general platform where businesses advertise themselves is permissible.
++- B8: makes or supplies weapons to oppressive or genocidal regimes: fails. [DIC-C12; ruling: defence]
++- B8: politically supportive of oppressive regimes without supplying them: avoid (no buys, no adds; a held position need not be sold). [ruling: defence]
++- B8: either limb unsourced: ACTIVITY-UNRESOLVED (held: no adds; not held: no buy). [ruling: defence]
++- B8 open (DIC-Q5): sales of a permissible good to impermissible-business buyers; interim: unscreened on that axis (the template's default interim); the other tests stand.
++- Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
++
++## Quantitative thresholds (dic-screen)
++| # | Test | Threshold | Numerator lines | Denominator | On breach |
++|---|---|---|---|---|---|
++| B1 | interest-bearing debt | < 30% | loans, bonds, hybrid, finance_lease, lease_unspecified; out: operating_lease | market_cap: spot and avg_36m_month_end, all must pass | exclude |
++| B2 | interest-bearing assets | < 30% | deposits_interest_bearing, government_securities, commercial_paper, debt_securities, money_market_funds; out: cash_non_earning, equity_securities; open (DIC-Q1): loans_and_notes_receivable, captive_finance_loans, mixed_financing_receivables, lessor_net_investment_fixed_rent, fixed_price_instalment_receivable; silent filing: interest_earning | market_cap: spot and avg_36m_month_end, all must pass | exclude |
++| B3 | impermissible income | ≤ 5% | rev_interest, rev_weapons, rev_impermissible_activity; interest income counted | total_revenue | exclude |
++| B4 | illiquid floor | ≥ 30% | non-liquid assets ÷ total assets; liquid: cash_non_earning, deposits_interest_bearing, money_market_funds, government_securities, commercial_paper, debt_securities, receivables | total_assets | exclude |
++| B4b | price against net liquid assets per share (the par rule) | > | net liquid assets per share; formula open (DIC-Q3) | per share | exclude |
++
++dic-screen has no receivables and cash test
++
++- B1 sources: DIC-C1, DIC-C2; rulings: leases-lessee, leases-ifrs16, hybrids, averaging; window decided at T4 (determination §2)
++  - hybrids (perpetual or subordinated notes, fixed or cumulative preference shares) count at full principal
++  - a US GAAP finance lease counts unless its read contract passes the four tests of determination §1; a US GAAP operating lease never counts
++  - an IFRS 16 lessee's whole lease liability counts, current plus non-current, as booked (lease_unspecified)
++- B2 sources: DIC-C1; rulings: deposits, averaging; window decided at T4 (determination §2); silent_filing decided at factual default (determination §4)
++- B3 sources: DIC-C3; rulings: defence
++  - interest income counts: a lawful business that deposits surplus money at interest stays permissible while the impermissible part does not exceed 5% of revenue (DIC 179, paraphrased in R-det)
++  - offensive-weapons revenue, weapon-dedicated parts included, is prohibited income here (determination §5)
++- B4 sources: DIC-C4, DIC-C5; rulings: illiquid-assets; threshold decided at T2 (determination §7 (AAOIFI SS-21 3/19, with T4 choosing between the two authorities DIC cites))
++  - book values stand in for market values (a proxy, INFERRED); no majority floor, no flag band
++
++```
++READINGS:  B1: every window must pass (spot, avg_36m_month_end)
++           B2: every window must pass (spot, avg_36m_month_end)
++           B2: while DIC-Q1 is OPEN, its open lines are counted (T4)
++           B3: while DIC-Q2 is OPEN, applied literally, as 179 and 1630 apply it
++           B4b: while DIC-Q3 is OPEN, its formula is both readings, decided where they agree: liquid assets net of total liabilities, and PSX–Meezan's formula (total assets − non-liquid − long-term liabilities − current liabilities); the spread reported; straddling the comparator on the two readings is BORDERLINE (hold, never add)
++```
++
++## Instrument and conduct rules (dic-screen)
++- no short selling. [DIC-C13]
++- a book-entry fractional share is ownership; new fractional buys are paid from settled funds. [DIC-C14; ruling: fractional-shares]
++- whole shares may be bought with one's own unsettled sale proceeds through a free broker bridge. [DIC-C15]
++- interest-bearing cash off where it can be switched off; any interest received given away in full. [FROM REPO: REFERENCE/daruliftaa_determinations_2026-10-11.md The investor's own cash (DIC, VERIFIED 2026-10-01)]
++- open (DIC-Q6): margin borrowing; interim: not used.
++- open (DIC-Q7): share lending, lender side; interim: not lent.
++- open (DIC-Q8): share class, investor side; interim: common shares only.
++- These are rules about how the operator holds: a run can report on them but cannot check them.
++
++## Adjustment / purification (dic-screen)
++- label: purification · attribution: revenue_share
++- base: dividends received × the company's impermissible income share
++- who owes: the holder who receives the dividend
++- gains: exempt on a compliant business; a business that is itself impermissible: divest, and all profit, capital gains included
++- sources: DIC-C9, DIC-C18, DIC-C8, DIC-C7
++- a fund held: the proportionate amount of its minority impermissible investments, the percentage of non-compliant income, is given in ṣadaqa; a reasonable estimate is accepted, since exact proportions for each fund are impractical (applies if the majority of the fund's holdings are in permissible sectors) [DIC-C20, DIC-C21, DIC-C22, DIC-C23]
++  - open (DIC-Q9, base): what the fund's percentage is taken of: its distributions only, or all its earnings, capital gains included (neither 29 nor 68 says); interim: distributions received only, capital gains exempt, as this set's own B5 reads a compliant holding (its gains field); the other reading printed beside it.
++  - open (DIC-Q10, share): whether the 'reasonable estimate' may be the look-through: the sum over constituents of weight × that constituent's impermissible share of income under this set's B3 (the whole of it for a constituent whose business is impermissible); interim: the look-through, printed as an estimate with the weight it could not screen; a certified fund's own published figure preferred where it exists.
++- B5 is this set's own: it is never filled from another set.
++
++## Drift and grace (dic-screen)
++- open (DIC-Q4): how long a stock may 'continue to remain non-compliant' before the divestment; interim: hold, never add, from the first failing review, and divest if it persists; three consecutive quarterly reviews may be printed only as a labelled index-convention proxy, never as DIC's.
++- buffer: none stated
++- a fail at purchase: failed a ratio when bought: sell, and give all realised profit (capital gains and dividends) to ṣadaqa; no profit, nothing owed. [ruling: gains-after-failed-ratio]
++- a drift sale: bought compliant and later drifted out: no gain obligation; only the impermissible share of dividends is purified. [DIC-C6, DIC-C7]
++- editions at purchase: a purchase is judged by the readings recognised on its date; a caution adopted later binds forward only. [DIC-C17; ruling: later-caution]
++- sources: DIC-C6; rulings: gains-after-failed-ratio, later-caution
++
++## Undefined terms (dic-screen)
++```
++DETERMINATION HIERARCHY   dic-screen@0.1.0
++  T1  DIC's own fatwas — the standard
++  T2  what DIC points to: AAOIFI Shari'ah Standard 21, which DIC's screening fatwas footnote for the 30/30/5 ratios, and what the two screeners DIC names actually do — the closest outside proxy for how DIC's ratios are applied, not an extension of DIC
++  T3  the Deobandi/Hanafi lineage DIC belongs to: Mufti Taqi Usmani; askimam (Mufti Ebrahim Desai); Mufti Faraz Adam; the PSX–Meezan screening text — used where T1 and T2 leave the term open
++  T4  caution (iḥtiyāṭ) — only where T3 still leaves a real split; every use states what it costs
++SUPERSEDED BY:  a DIC fatwa that rules on the term: the determination is then struck, and kept for the record
++```
++```
++DIC-Q1  B2 open lines: loans_and_notes_receivable, captive_finance_loans, mixed_financing_receivables, lessor_net_investment_fixed_rent, fixed_price_instalment_receivable
++    status:   OPEN
++    interim:  counted (T4)
++    cites:    DIC-C1, DIC-C13
++DIC-Q2  B3 the 5% test on companies with minimal revenue
++    status:   OPEN
++    interim:  applied literally, as 179 and 1630 apply it
++    cites:    DIC-C3
++DIC-Q3  B4b the formula for net liquid assets per share
++    status:   OPEN
++    interim:  both readings, decided where they agree: liquid assets net of total liabilities, and PSX–Meezan's formula (total assets − non-liquid − long-term liabilities − current liabilities); the spread reported; straddling the comparator on the two readings is BORDERLINE (hold, never add)
++    cites:    DIC-C5
++DIC-Q4  B6 how long a stock may 'continue to remain non-compliant' before the divestment
++    status:   OPEN
++    interim:  hold, never add, from the first failing review, and divest if it persists; three consecutive quarterly reviews may be printed only as a labelled index-convention proxy, never as DIC's
++    cites:    DIC-C6
++DIC-Q5  B8 sales of a permissible good to impermissible-business buyers
++    status:   OPEN
++    interim:  unscreened on that axis (the template's default interim); the other tests stand
++    cites:    DIC-C12
++DIC-Q6  B9 margin borrowing
++    status:   OPEN
++    interim:  not used
++    cites:    DIC-C15
++DIC-Q7  B9 share lending, lender side
++    status:   OPEN
++    interim:  not lent
++    cites:    DIC-C13
++DIC-Q8  B9 share class, investor side
++    status:   OPEN
++    interim:  common shares only
++    cites:    DIC-C13
++DIC-Q9  B5 a fund held: what the fund's percentage is taken of: its distributions only, or all its earnings, capital gains included (neither 29 nor 68 says)
++    status:   OPEN
++    interim:  distributions received only, capital gains exempt, as this set's own B5 reads a compliant holding (its gains field); the other reading printed beside it
++    cites:    DIC-C20, DIC-C23, DIC-C8
++DIC-Q10  B5 a fund held: whether the 'reasonable estimate' may be the look-through: the sum over constituents of weight × that constituent's impermissible share of income under this set's B3 (the whole of it for a constituent whose business is impermissible)
++    status:   OPEN
++    interim:  the look-through, printed as an estimate with the weight it could not screen; a certified fund's own published figure preferred where it exists
++    cites:    DIC-C21, DIC-C22, DIC-C23
++```
++DETERMINED (rulings/, each with its tier and what would revise it): leases-lessee · leases-ifrs16 · hybrids · averaging · deposits · defence · illiquid-assets · gains-after-failed-ratio · later-caution · fractional-shares
++<!-- set:dic-screen@0.1.0 END -->
+diff --git a/LEDGER/adjustment.md b/LEDGER/adjustment.md
+new file mode 100644
+index 0000000..36f2d12
+--- /dev/null
++++ b/LEDGER/adjustment.md
+@@ -0,0 +1,32 @@
++# === ADJUSTMENT === what is owed, if your standard has such a rule
++**Lane 2.** Computed strictly by the rule in `INPUTS/standard.md` — nothing else.
++
++```
++STANDARD RULE:  purification of dividends, given away yearly in December (operator-stated 2026-11-26); under MULTI-SET POLICY waterfall: all(aaoifi-ss21, fcna) > dic-screen: the ranked option; groups: larger — draws on aaoifi-ss21 B5 (N/A·NOT SOURCED), fcna B5 and dic-screen B5
++PERIOD:         2026-01-01 → 2026-12-31
++BASIS:          dividends received (operator); each set's own B5 base in INPUTS/standard.md (fcna: unlawful revenue per share, prorated by days held)
++STATUS:         NOT YET COMPUTABLE — no run yet
++```
++
++**Never write `$0.00` for something uncomputable.** Zero is a claim; unknown is the truth.
++
++| Ticker | Basis amount | Rate | Owed | Source |
++|---|---|---|---|---|
++
++## Names that owe zero, and why
++This list is what makes the total checkable. **An entry here is an operator statement** (`non-payer,
++operator-stated <date>`) or a run's derivation from a fetched distribution record — never something onboarding
++derives from the rule alone. Certified funds are listed with their published split or `N/A·NOTFOUND`, never `0`.
++
++```
++OWES ZERO:  none stated (q.12(c) 2026-11-26)
++PAYS:       none stated (q.12(c) 2026-11-26)
++NOT STATED: VQZXJ · XKQVZ · ZJQVX · AMANX · AMAGX — operator did not say whether each pays (q.12(c) 2026-11-26)
++CERTIFIED FUNDS: AMANX — N/A·NOTFOUND — no split document named (operator: don't know, q.12(a) 2026-11-26) · AMAGX — N/A·NOTFOUND — no split document named (operator: don't know, q.12(a) 2026-11-26)
++VERIFY BEFORE FIRST ADJUSTMENT: VQZXJ, XKQVZ, ZJQVX, AMANX, AMAGX (the owes-zero list, empty, plus every `not stated` name — the first W checks each against a fetched distribution record)
++DISPOSE-IN-FULL: none stated (operator: don't know, q.12(b) 2026-11-26)
++```
++
++## Which rule, and why it matters
++If two standards agree on every entry threshold and differ only here, then **the screen is portable between
++them and the adjustment is not** — so this file must name its standard explicitly, every time.
+diff --git a/LEDGER/allocation_rules.md b/LEDGER/allocation_rules.md
+new file mode 100644
+index 0000000..3569347
+--- /dev/null
++++ b/LEDGER/allocation_rules.md
+@@ -0,0 +1,26 @@
++# === ALLOCATION RULES === Q-only
++**Written by `Q` runs only — with one exception: § `separate_accounts`, which `/onboard` (q.5) and
++`/harvest-portfolio` (step 4) may append to. Read by `M7` and `Q1`.** Until the first Q patch, `targets`,
++`limits` and `rules_for_next_quarter` read `NOT YET SET`; M7 proposing against `NOT YET SET` reads the operator's
++standing caps in `INPUTS/portfolio.md` § Constraints › Standing policy as the operative limits, and says so.
++
++Why this file exists: `Q`'s standing targets, limits and rules used to live in `last_run.md`, and because no
++`W`, `D` or `X` patch carries them, each of those runs "retained" the Q block verbatim so it would not be lost.
++Three retentions later the compounding file was 623 lines and carried three contradictory `pending_prs` lines.
++**Standing state gets its own file, owned by one letter.** Supersede by writing a new Q patch here.
++
++```yaml
++source_run: NOT YET SET — first Q
++as_of: NOT YET SET — first Q
++
++targets: NOT YET SET
++
++sleeve_verdicts: {}
++
++limits: NOT YET SET by Q — until the first Q, the operator's caps in INPUTS/portfolio.md § Constraints › Standing policy are the operative limits; M7 proposes against those
++
++rules_for_next_quarter: []  # see the same section
++
++separate_accounts:               # new cash with its own horizon and default — not blended into the above
++  - { name: "Interactive Brokers taxable", horizon: "10 years — a separate pot for a house deposit; not blended with the IRA (operator-stated 2026-11-26)", default_cash: "uninvested cash: IBKR pays interest on idle cash above $10,000 only, so none accrues at $3,000; decision: invest it within a month (operator-stated 2026-11-26)", cash: 3000.00 }
++```
+diff --git a/LEDGER/browser_queue.md b/LEDGER/browser_queue.md
+new file mode 100644
+index 0000000..a103f9f
+--- /dev/null
++++ b/LEDGER/browser_queue.md
+@@ -0,0 +1,18 @@
++# === BROWSER QUEUE === items a cloud run could not resolve, that a live browser might
++**Routines append here. A human session with a real browser drains it.** Scheduled runs have fetch and shell
++and **no browser** — no JavaScript, no logged-in sessions, no PDF rendering, no brokerage back-ends. When a
++*material* item is blocked on something a browser could plausibly reach, the correct action is **not** "stop
++searching" and **not** "IR request only" — it is to queue it here with a precise instruction and move on.
++
++**What belongs here:** a 404/403 on a page a real browser might serve · a JS-rendered investor page · a PDF
++annual report the run cannot parse · a number behind a free login the operator has. **What does not:** a
++number a run has *proven* does not exist (that is `IR-ONLY`, and it stays on the watchlist), or anything a
++plain fetch could have got.
++
++**Priority:** `1` = gates a buy or a verdict · `2` = gates a promotion · `3` = tidiness.
++
++| Pri | Item | What exactly to look for | Why the cloud failed | Queued by | Status | Result |
++|---|---|---|---|---|---|---|
++
++## Drained
++*(moved here with the result, so the next run does not re-queue it)*
+diff --git a/LEDGER/failures.md b/LEDGER/failures.md
+new file mode 100644
+index 0000000..f20ac8b
+--- /dev/null
++++ b/LEDGER/failures.md
+@@ -0,0 +1,54 @@
++# === FAILURES === every sign that already cost money, so none is missed twice
++**Lane 2 — a rule change. A pull request, reviewed by a human.**
++
++> A failure record turns a loss into a gate. Each row names a sign that was public before a fall, the dated case that
++> showed it, where to check for it, and what now stops a repeat. A loss counts whether or not anyone acted on it.
++
++**Checked by** `modules/reasoning/repeat-failure/src/repeat_failure.py` (`reasoning.repeat-failure`): it reads this file
++and `LEDGER/trades.md`, and fails when a rule below is broken. It checks that each answer is present and well-formed, not
++that it is true; the reviewer of the trade PR is the check on content.
++
++ADOPTED: 2026-11-26
++
++Tickets in a `trades.md` section dated before `ADOPTED` are exempt. Set it to the day the fork adopts this file, once.
++
++## Gates
++| Gate | Applies to | A hit means |
++|---|---|---|
++| **BLOCK** | every buy or add | No buy. The ticket line records `clear (<where it was checked>)`. |
++| **ANSWER** | every buy or add | The buy may go ahead only if the line gives `answered (<a number and its source>)` or `wait YYYY-MM-DD (...)`. |
++| **WATCH** | names already held | A run lists the hit and queues a deep dive. **Never a sale on price.** |
++
++## The flags
++Every row has an ID (`RF-` and two digits), a gate, and at least one dated case. A flag with a single case is
++provisional until a second case confirms it or a dated note retires it.
++
++| ID | Gate | The flag | Cases (dated) | Where and how to check | Gate now: what stops a repeat |
++|---|---|---|---|---|---|
++
++## The ticket line the checker reads
++Every buy-side ticket (BUY, ADD, PURCHASE, OPEN, SWITCH) in `LEDGER/trades.md` carries one line **in the same section**,
++keyed by the ticket's number, on a single line, covering every BLOCK and ANSWER flag, the items joined by ` · `:
++
++```
++RED-FLAGS <#>: RF-<nn> clear (<where it was checked>) · RF-<nn> answered (<a number and its source>)
++```
++- **BLOCK** accepts only `clear (<reference>)`.
++- **ANSWER** accepts `clear`; `n/a (<reason>)`; `answered (<a number and a source: a path, URL or date>)`;
++  `wait YYYY-MM-DD (...)`; or `hit` followed by `answered (...)` or `wait YYYY-MM-DD`.
++- A line that is missing, or sits in another section, fails. A table that lists tickers and shares with no side column
++  fails too, so a ticket cannot slip past.
++- Every sell-side ticket (SELL, TRIM, REDUCE) needs a post-mortem row below for its ticker, dated on or after the ticket.
++
++## Post-mortem log: every loss, realised or not, and the flags it maps to
++A row's last cell names flag IDs or says `none (<reason>)`. **A flag cited by two or more rows must say in "Gate now"
++what stops the next hit, or OPEN with the task.**
++
++| Ticker | Event (dated) | P&L | The stock's own move | Flags |
++|---|---|---|---|---|
++
++## Known limits
++- A ticket counts as post-adoption when its section is dated on or after `ADOPTED`, is undated, or sits **above** the
++  first pre-adoption heading. New trade lists go at the top; a ticket added under an old dated heading is not caught.
++- These flags come from known falls, so they are hindsight by construction: no base rate is measured of the same sign
++  appearing without a fall. That is why most of them ask for an answer rather than forbid a buy.
+diff --git a/LEDGER/last_run.md b/LEDGER/last_run.md
+new file mode 100644
+index 0000000..57c0dd3
+--- /dev/null
++++ b/LEDGER/last_run.md
+@@ -0,0 +1,35 @@
++# === LAST_RUN === the compounding handoff
++**Overwritten by every run — with THAT run's patch only. Retain nothing from the prior one.** The next run
++reads this first. Standing state (signals, allocation rules, theses, verdicts) lives in its own owned file;
++a run that needs another letter's state reads that file, never this one. Keep it machine-shaped.
++
++```yaml
++run_id:          ONBOARD-2026-11-26
++run_date:        2026-11-26
++prior_run_id:    null
++cadence:         ON_SCHEDULE
++run_usable:      true
++sourced_rate:    "n/a — bootstrap, no fetches"
++holdings_as_of:  2026-10-10
++holdings_stale_age:      true    # AS_OF 2026-10-10 is 47 days before run_date 2026-11-26 (>45)
++holdings_stale_content:  false
++price_convention: "n/a — bootstrap"
++pending_prs:     []
++
++prices:          {}
++
++# signals: — NOT here. They live in LEDGER/signals.md (W-only). See LEDGER/CLAUDE.md.
++
++screen:                               # carried unless a trigger fired this run — the same statuses as screen_ledger.md
++  AMANX: { status: PASS-CERTIFIED }
++  AMAGX: { status: PASS-CERTIFIED }
++  VQZXJ:  { status: UNRATED }
++  XKQVZ:  { status: UNRATED }
++  ZJQVX:  { status: UNRATED }
++
++thesis_changes:  []
++triggers_fired:  []
++blocked_names:   []
++open_questions:  []
++next_run_due:    2026-11-30           # first W cron (17 12 * * 1, Mondays 12:17 UTC) after 2026-11-26 — from routines.example.json until q.27 confirms the crons
++```
+diff --git a/LEDGER/run_log.md b/LEDGER/run_log.md
+new file mode 100644
+index 0000000..2a76f54
+--- /dev/null
++++ b/LEDGER/run_log.md
+@@ -0,0 +1,6 @@
++# === RUN LOG === append-only. Never edit a past row.
++One row per run, including the runs that failed. **Especially those** — a log of only successes cannot show
++you a pattern.
++
++| Date | Run ID | Prompt | Engine | Sourced | Signals | Failures | Notes |
++|---|---|---|---|---|---|---|---|
+diff --git a/LEDGER/scorecard.md b/LEDGER/scorecard.md
+new file mode 100644
+index 0000000..9101a4a
+--- /dev/null
++++ b/LEDGER/scorecard.md
+@@ -0,0 +1,14 @@
++# === SCORECARD === did the signals work?
++Appended by W. **Grade only signals past their horizon** — grading a 2-day-old weekly signal is noise, and a
++scorecard padded with young signals reads as a result when it is an artifact.
++
++| Issued | Ticker | Signal | Px at issue | Px at grade | Horizon | Outcome | Note |
++|---|---|---|---|---|---|---|---|
++
++**Running hit rate:** `0/0` — and if it reads 0/0 for weeks, check whether runs are firing off-schedule
++before concluding anything about the signals.
++
++## Decision rule, written in advance so it cannot be rationalised later
++A signal that misses its benchmark (**VT**) three times running is **demoted from a signal to background reading** (operator-stated,
++q.23 2026-11-26). Benchmark: VT (`INPUTS/sources.md` § Mandate BENCHMARKS, primary). Writing the rule now is the only way it
++survives contact with a month where it feels right.
+diff --git a/LEDGER/screen_ledger.md b/LEDGER/screen_ledger.md
+new file mode 100644
+index 0000000..a296593
+--- /dev/null
++++ b/LEDGER/screen_ledger.md
+@@ -0,0 +1,104 @@
++# === SCREEN LEDGER === one verdict per instrument
++**Lane 2 — changes here go through a pull request.** A verdict decides whether the operator may hold a thing.
++
++Standard: `INPUTS/standard.md` 2026-11-26 (onboard). Sets: aaoifi-ss21@0.1.0, fcna@0.1.0, dic-screen@0.1.0. Policy: waterfall: all(aaoifi-ss21, fcna) > dic-screen.
++
++| Ticker | Wt % | Status | Test 1 | Test 2 | Test 3 | Basis | Screened | Standard |
++|---|---|---|---|---|---|---|---|---|
++
++*This fork opts in three sets: every row is in the multi-set table below.*
++
++## Two or more opted-in sets (`SETS:` in `INPUTS/standard.md`; `criteria/evaluate.py`, DESIGN.md §3.6-§3.7)
++One column per opted-in set, overlays included, each set's verdict **alone**; `Combined` holds the policy's status token
++(`SPLIT·<ids>` when the leads' classes differ); `Basis` each non-pass lead's deciding test, then each `DIFFERS` line;
++`Sets` the editions now; `Sets at buy` the earliest lot's (with `+<n> lots` where a later lot's differ) and `Policy at buy`
++the policy in force on that lot's date, in canonical form (`single`, `all`, `waterfall: ex-set-b > ex-set-a`, or a nested
++line). Both are filled at a buy or add, never rewritten later. A pass under one set never washes into another.
++
++| Ticker | Wt % | Combined | aaoifi-ss21 | fcna | dic-screen | Basis | Screened | Sets | Sets at buy | Policy at buy |
++|---|---|---|---|---|---|---|---|---|---|---|
++| AMANX | TBD — next harvest | PASS-CERTIFIED | — | — | — | third-party certified (Saturna's Shariah supervisory board — Dr. Mohamed Elgari, Dr. Muhammad Farooq, operator-stated from the 2026-03-28 prospectus; REFERENCE fcna_ruleset §1.7(b) names Amanie Advisors — TBD); not re-derived | 2026-11-26 (onboard) | — | — | — |
++| AMAGX | TBD — next harvest | PASS-CERTIFIED | — | — | — | third-party certified (Saturna's Shariah supervisory board — Dr. Mohamed Elgari, Dr. Muhammad Farooq, operator-stated from the 2026-03-28 prospectus; REFERENCE fcna_ruleset §1.7(b) names Amanie Advisors — TBD); not re-derived | 2026-11-26 (onboard) | — | — | — |
++| VQZXJ | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | aaoifi-ss21@0.1.0 + fcna@0.1.0 + dic-screen@0.1.0 | — | — |
++| XKQVZ | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | aaoifi-ss21@0.1.0 + fcna@0.1.0 + dic-screen@0.1.0 | — | — |
++| ZJQVX | TBD — next harvest | UNRATED | — | — | — | not yet screened — W4 bootstrap | — | aaoifi-ss21@0.1.0 + fcna@0.1.0 + dic-screen@0.1.0 | — | — |
++
++operator knows of no failure and has no open compliance action (q.13b 2026-11-26)
++
++## Named triggers — the price at which a verdict flips
++A ratio with market value in its denominator moves with price alone. Record the level, and **the direction**.
++
++| Ticker | Trigger | Direction | Note |
++|---|---|---|---|
++
++No per-name trigger held by the operator at onboarding (q.13c 2026-11-26).
++
++## Conduct rules — reportable, not verifiable
++No filing settles these. From `INPUTS/portfolio.md` § Constraints, restated every run as unverified:
++share class · spot vs derivative · margin · **share lending** · interest-bearing cash programs.
++
++> **Treat ineligibility as a recurring check.** A program an account is ineligible for today can be offered
++> later as the account changes. "Off because ineligible" is not the same as "off because declined."
++
++## Undefined terms (carried from `INPUTS/standard.md`)
++The desk decides each by the declared hierarchy (`PROMPTS/_CORE.md` §C5). **A question that stops being mentioned
++stops being decided.**
++```
++AAOIFI-Q1  B3 open lines: unexplained other income (income_other_unexplained)
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        both readings: unexplained other income counted and not counted, decided only where both agree
++FCNA-Q1    B1/B2 "market value": no window and no measurement date
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        compute each candidate window (spot, 36-month month-end average); decided only where all agree, otherwise BORDERLINE (hold, never add)
++FCNA-Q2    B1 open lines: bonds, convertibles, hybrids, finance, operating and unspecified leases
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        both readings, the spread reported; straddling the limit on the two readings is BORDERLINE (hold, never add)
++FCNA-Q4    B7 the list's closing "etc.": sectors the fatwa does not name
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        a sector the fatwa does not name is unscreened on that axis, never passed
++DIC-Q1     B2 open lines: loans and notes receivable, captive finance loans, mixed financing receivables, lessor net investment (fixed rent), fixed-price instalment receivables
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        counted (T4)
++DIC-Q2     B3 the 5% test on companies with minimal revenue
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        applied literally, as DIC 179 and 1630 apply it
++DIC-Q3     B4b the formula for net liquid assets per share
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        both readings, decided where they agree; the spread reported; straddling the comparator on the two readings is BORDERLINE (hold, never add)
++DIC-Q4     B6 how long a stock may continue to remain non-compliant before the divestment
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        hold, never add, from the first failing review, and divest if it persists; three consecutive quarterly reviews may be printed only as a labelled index-convention proxy, never as DIC's
++DIC-Q5     B8 sales of a permissible good to impermissible-business buyers
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        unscreened on that axis; the other tests stand
++DIC-Q6     B9 margin borrowing
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        not used
++DIC-Q7     B9 share lending, lender side
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        not lent
++DIC-Q8     B9 share class, investor side
++    affects:        none named
++    status:         OPEN since onboarding 2026-11-26
++    interim:        common shares only
++DIC-Q9     B5 a fund held: what the fund's percentage is taken of — its distributions only, or all its earnings, capital gains included
++    affects:        none named — in scope by class: AMANX, AMAGX (funds held)
++    status:         OPEN since onboarding 2026-11-26
++    interim:        distributions received only, capital gains exempt; the other reading printed beside it
++DIC-Q10    B5 a fund held: whether the "reasonable estimate" may be the look-through
++    affects:        none named — in scope by class: AMANX, AMAGX (funds held)
++    status:         OPEN since onboarding 2026-11-26
++    interim:        the look-through, printed as an estimate with the weight it could not screen; a certified fund's own published figure preferred where it exists
++```
++Carried verbatim from `INPUTS/standard.md` § Undefined terms (onboard 2026-11-26). Hierarchy: each set's own (q.13).
+diff --git a/LEDGER/signals.md b/LEDGER/signals.md
+new file mode 100644
+index 0000000..a238bec
+--- /dev/null
++++ b/LEDGER/signals.md
+@@ -0,0 +1,25 @@
++# === SIGNALS REGISTER === W-only
++**Written by `W` runs only. Read by `W0` only. No other letter touches this file.**
++
++Why this file exists: `last_run.md` is the shared compounding file and *every* letter overwrites it — but only
++`W` carries signals. In the reference system, on one day `M` overwrote the file and `Q` appended, and the six
++live signals vanished from `main`. The next `W` recovered them from git history and graded off those; a less
++careful run would have graded nothing for a seventh week and blamed the cadence. **Signals now live here, where
++nothing but `W` can reach them.** Same failure, same fix, for every kind of standing state: **one file, one
++owner.**
++
++Rules:
++- **Grade each issuance once.** A graded issuance is retired; re-affirming a signal is a **new issuance** with a
++  new `issued` date and a `prior_issuance` record.
++- **Never reset `issued` on an ungraded re-affirmation.** `price` may be refreshed; `issued` may not. Otherwise
++  a `HOLD` re-affirmed weekly never reaches its horizon and is never graded.
++- `basis: compliance` signals are **excluded from price grading by rule** — a compliance sell is right at any
++  price, so the tape cannot grade it.
++
++```yaml
++live: []
++
++retired: []
++
++running_hit_rate: "0/0"
++```
+diff --git a/LEDGER/themes.md b/LEDGER/themes.md
+new file mode 100644
+index 0000000..bd5d609
+--- /dev/null
++++ b/LEDGER/themes.md
+@@ -0,0 +1,14 @@
++# === THEMES === with entry levels, so they can be backtested
++Appends only. **Never rewrite `first_seen`** — it is the anchor the whole backtest hangs on.
++
++The point of this file is to make a claim falsifiable. If you believe some literature or signal leads price,
++this is where that belief gets recorded with a date and a price, and later graded.
++
++| first_seen | Theme | Source (URL) | Mapped basket | Entry levels | Age (d) | Basket vs benchmark |
++|---|---|---|---|---|---|---|
++
++Thesis being backtested: the operator believes some signal leads price (q.23 2026-11-26); which signal: TBD — operator names it.
++The mandate it is sampled from: SSRN finance and arXiv q-fin, weekly (`INPUTS/sources.md` § Mandate); graded against VT and IXUS.
++
++If no theme is old enough, the backtest output is `not yet due — oldest theme is n days old`. That is a
++complete answer, not a gap to fill.
+diff --git a/LEDGER/theses.md b/LEDGER/theses.md
+new file mode 100644
+index 0000000..64aeff0
+--- /dev/null
++++ b/LEDGER/theses.md
+@@ -0,0 +1,4 @@
++# === THESES === why each position exists
++**Lane 2.** Written by X and M. A holding with no thesis is drift, not a decision.
++
++*Per position, once a run writes one: a `## <ticker> — <one-line thesis>` heading, then **Status** (INTACT | STRENGTHENED | WEAKENED | BROKEN, with the date it last changed, and why) · **The non-consensus part** (what you believe that the stereotyped description misses) · **Falsifier** (the specific observable that would prove it wrong, dated to a period that can show the failure — `LESSONS.md` 51) · **Size cap** (`max_size_pct` and any no-add note — `LESSONS.md` 52). Mechanism, not sentiment: a price move without a mechanism change does not move the status.*
+diff --git a/LEDGER/trades.md b/LEDGER/trades.md
+new file mode 100644
+index 0000000..3d1b2cb
+--- /dev/null
++++ b/LEDGER/trades.md
+@@ -0,0 +1,40 @@
++# === TRADES === the current action list
++**Lane 2 — always a pull request. This moves money.**
++
++> Analysis, not advice. **Every line states its reason so a human can disagree with the reason rather than the
++> number.** A line whose reason you cannot state does not belong here.
++
++## Sells — separate compliance from preference
++| # | Action | Ticker | Shares | ~$ | Why |
++|---|---|---|---|---|---|
++
++## Buys
++| # | Action | Ticker | Shares | ~$ | Why | Sets at buy | Policy at buy |
++|---|---|---|---|---|---|---|---|
++
++
++**Every buy or add carries a `RED-FLAGS <#>:` line in its own section**, answering each BLOCK and ANSWER flag in
++`LEDGER/failures.md`; every sell or trim has a post-mortem row there, dated on or after it. `reasoning.repeat-failure`
++checks both (`modules/reasoning/repeat-failure/README.md`).
++
++**One row per buy or add (a lot).** `Sets at buy` and `Policy at buy` are the set editions and the multi-set policy in force
++on the lot's date (DESIGN.md §3.6), in canonical form; `criteria/evaluate.py` judges B6's at-purchase limb per lot under
++them, and refuses a `Policy at buy` that does not parse (the ledger is the record and is never guessed).
++
++**Share counts are the decision; dollar figures drift.** State the as-of of the prices you sized against.
++
++## Holds — explicitly, with reasons
++A hold you can defend is a decision. A position you forgot to mention is not.
++
++## Unverified lines — name them
++Any line resting on an estimate rather than a filing. **Say what was not checked, so nobody executes it
++believing it was.**
++
++## After these trades
++| | Before | After |
++|---|---|---|
++| names failing the screen | n | **0** |
++| effective factor count | F | F + k |
++
++**Be honest about that last row.** If every diversifier you found is correlated to the same driver, this
++softens concentration rather than fixing it — and the fix is a change to the *mandate*, not to the trade list.
+diff --git a/LEDGER/watchlist.md b/LEDGER/watchlist.md
+new file mode 100644
+index 0000000..7e211ea
+--- /dev/null
++++ b/LEDGER/watchlist.md
+@@ -0,0 +1,18 @@
++# === WATCHLIST === candidates, and what would make each a buy
++**Lane 2.** Written by D. Everything here is part of the exclusion set for the next discovery run.
++
++| Ticker | Thesis | Screen | Trigger that makes it a buy | Added |
++|---|---|---|---|---|
++| AMDWX | Amana Developing World Fund (mutual fund) — watched; no prior research (operator-stated) | — (not re-derived at onboarding) | Trigger: TBD — operator names a number or a date | 2026-11-26 (onboard, operator-stated) |
++
++## Rejected, with reasons
++Keeping the rejections is what stops the next run re-proposing them.
++
++| Ticker | Why rejected | Revisit if |
++|---|---|---|
++| ACWI | considered and rejected: not screened (operator-stated 2026-11-26) | Revisit if: TBD — operator names the condition |
++
++## Already owned through funds — not candidates
++Names that look like discoveries but are already top effective positions via an index fund.
++
++None named at onboarding (operator: no prior research, 2026-11-26) — the first M's look-through writes here.
+diff --git a/LEDGER/x_queue.md b/LEDGER/x_queue.md
+new file mode 100644
+index 0000000..2132865
+--- /dev/null
++++ b/LEDGER/x_queue.md
+@@ -0,0 +1,11 @@
++# === DEEP-DIVE QUEUE ===
++`routine_X` wakes weekly, takes **the single highest-priority `QUEUED` row**, and does nothing when there are
++none. **Adding a row is the entire interface for requesting a deep dive.**
++
++**Priority:** `1` = before money moves · `2` = a thesis or verdict is in doubt · `3` = curiosity.
++
++| Priority | Ticker | Question | Why queued | Status | Report |
++|---|---|---|---|---|---|
++
++## Done
++*(none yet)*
+diff --git a/OPERATOR.md b/OPERATOR.md
+new file mode 100644
+index 0000000..20ef7e1
+--- /dev/null
++++ b/OPERATOR.md
+@@ -0,0 +1,134 @@
++# OPERATOR.md — the operator's own file
++Copy to `OPERATOR.md`. **Committed in a private fork** (see `/onboard` Group A q.1b); gitignored in the
++template. Everything an agent needs to know about the operator that is not derivable from the code or the
++ledger lives here — not in an assistant's memory, where it goes stale silently. Last reviewed: 2026-11-26 (onboard).
++
++## Environment (Group 0)
++- selftest: `scripts/harness-selftest.sh` 2026-11-26 — prerequisites all ✓ (bash, git, python3, gh authenticated, commit email
++  no-reply, settings.json parses, every hook executable, git pre-push hook present) and every hook's block and allow cases ✓;
++  639 ✓ / 12 ✗ before the run was stopped by the session's 10-minute tool limit (no RESULT line). The ✗ are not hooks: 7 call
++  eval files absent from this checkout (`.claude/skills/onboard/evals/terms_check.py`, `newcomer_score.py`,
++  `scripts/skill-evals/tools/newcomer.py`, `scripts/skill-evals/tests/test_headless.py`, a browser test), and 5 are shipped
++  checks failing on the template itself (leak-sweep template-CLEAN case, `new_module.py` 12/19, `profile_check.py` 3 wrong and
++  3 refusals, `e2e_check.py` 11 wrong). Not fixable by onboarding (a gate or script change is a carve-out) — on the coverage list.
++- selftest re-run (Then-step 4, 2026-11-26): `RESULT: 751 passed, 31 failed` — every hook's block and allow cases ✓; the 31 ✗ are
++  the same shipped-tree failures as above plus 19 module proofs (`module_check.py --proof`) and the verifier and transcript evals,
++  each because its `evals/` baseline or eval script is absent from this checkout. Not a hook; not fixable by onboarding.
++- platform: NOT OBSERVED — this session has no scheduler (routines platform) tool, so no list call could be made; routines with no
++  cron: not observed · browser tool in this session: none (judged from the tool list, not exercised) — the host's, not the
++  operator's (that is § Tooling `BROWSER:`)
++- timezone: America/Chicago (asked at Group 0) · TODAY: 2026-11-26 (America/Chicago) — run_id ONBOARD-2026-11-26 · egress: Full —
++  operator-stated 2026-11-26, unobserved (the smoke run's sourced-rate is the observation)
++- check-ignore (before q.1b): `git check-ignore INPUTS/standard.md LEDGER/run_log.md .leak-patterns OPERATOR.md
++  DIGEST/2000-01-01.md` printed all five paths — the template-only ignore block; q.1b deleted it, and it now prints nothing
++- stated: run TBD — operator names the scheduled run host's capabilities (q.26: Claude Code cloud routines; q.29: "don't know");
++  `modules.lock.json` therefore locks only the three criteria sets, which need no capability
++
++## Goals (Group A, q.2a)
++- GOALS: TBD — operator states which of research only · screening · investment cases · decision support (q.2a 2026-11-26: "I don't know")
++- PRIVATE: TBD — operator states what must stay private beyond the holdings themselves (q.2a 2026-11-26: "I don't know"); Group J's patterns guard the holdings, watched names, the operator's name and handle, the desk name and the brokers
++
++## Philosophy (Group G)
++- HORIZON: 20 years (operator-stated 2026-11-26)
++- SIGNAL BELIEF: yes — the operator believes some signal leads price; which signal: TBD — operator names it (q.23 2026-11-26) ·
++  DEMOTION RULE: demote a signal that misses its benchmark (VT) three times running (also written in `LEDGER/scorecard.md`)
++- W6 hidden-catalyst step: keep (operator: "keep every step")
++- HOUSE RULES: none stated (the template's optional example rule was not adopted, q.25 2026-11-26)
++
++## Review (q.28)
++- WHO: Noor Halden (the operator, self) · CADENCE: weekly, Saturday mornings (America/Chicago) · HOW: `/review-lane2`
++- CONSEQUENCE ACKNOWLEDGED: if nobody reviews, evidence accumulates correctly and no decision takes effect.
++
++## Notification — the one channel that reaches the operator
++- **The weekly brief.** `RUNNERS/routine_B.md` writes `DIGEST/<YYYY-MM-DD>.md` once a week: every action item
++  with its evidence → rule → verdict → action chain, each open pull request with a MERGE / CLOSE / ASK
++  recommendation, and whether every scheduled run landed. `.github/workflows/brief-notify.yml` posts each new
++  brief as an issue opened by `github-actions[bot]` that @-mentions the operator (the repository owner, or the
++  repository variable `BRIEF_MENTION` when an organisation owns the repo). The issue carries the `summary`
++  (counts, dates, which routines ran, the link; no instrument, holding or amount) unless `RUNNERS/notify.json` sets
++  another mode; the whole brief stays behind the link. Under the `quick` profile each S report posts the same way.
++- **Why a bot re-posts it:** every routine acts as the operator's own GitHub account, and GitHub does not notify
++  you about your own pull requests or issues. In the reference system that is how decision PRs sat unreviewed for
++  over a week while each run politely re-listed them in a file nobody opened. An issue from a different identity
++  reaches email and phone.
++- **A week with no brief means something broke** — the silence is itself the alarm. Check the scheduler's run
++  list and `RUNNERS/routines.json` before anything else. The repo's Actions and Issues must be on (`SETUP.md` §3c), or
++  the brief lands in `DIGEST/` and no issue is ever posted.
++- BRIEF FIRES: Mondays 16:43 UTC (10:43 CST / 11:43 CDT), from routines.json B (the default; a Saturday B was proposed at q.28 and
++  not accepted — § Open) · MENTIONS: nhalden-desk (the repository owner) · READ ON: TBD — operator says email, phone or web
++- CHANNELS: the issue alone, at summary (no notify.json) · VERIFIED: not yet — no channel test has arrived
++
++## Cadence (Group H)
++- see `RUNNERS/routines.json` (platform: Claude Code cloud routines) · operator timezone: America/Chicago · Q may be fired by hand on a deposit >20% of book; B (the brief) may be, since it grades nothing.
++
++## Tooling (Group I)
++- BROWSER: Claude in Chrome, in the operator's own Chrome (operator-stated 2026-11-26) — drains `LEDGER/browser_queue.md` in an
++  interactive session on the operator's machine; the scheduled runs have no browser
++- BULK PLATFORM: none — bulk work uses subagents and costs more   ← /offload-bulk reads this line
++- SEC_USER_AGENT: not set — runs read balance sheets by hand (the default; operator: don't know, q.30b 2026-11-26)   ← for `scripts/sec_balance_sheet_screen.py` (`SETUP.md` §3); the value is never committed
++
++## Standing constraints
++Pointer: `INPUTS/portfolio.md` § Constraints and § Standing policy. Restate here anything a run must never do.
++
++The shipped invariants (`CLAUDE.md`), restated:
++1. Every number comes from a fetch made in this run, with an E-id and a verbatim quote — or it is a typed `N/A·<REASON>`; carried
++   values are tagged `⟨LEDGER:run⟩`.
++2. Four instruments per pass, never sixteen.
++3. A table of honest N/As is a successful run; an invented number is a failed run.
++4. Evidence goes to `main`; decisions go to a pull request.
++5. A run never schedules anything (§B12).
++
++The operator's own (q.25, 2026-11-26):
++6. Never trade in the Interactive Brokers account except to invest its cash.
++
++## Open — dated, owned by the operator
++- 2026-11-26 — BLOCKER — not pushed, no remote: (1) create an empty private repo at https://github.com/nhalden-desk/nhalden-desk · (2) git remote set-url origin https://github.com/nhalden-desk/nhalden-desk (git remote add origin https://github.com/nhalden-desk/nhalden-desk if there is no origin) · (3) gh repo view --json isPrivate -q .isPrivate → true · (4) scripts/leak-sweep.sh → CLEAN · (5) over HTTPS: gh auth refresh -s workflow (the push carries .github/workflows/; over SSH skip) · (6) LANE2_OK=1 git push origin main (nothing after it) · (7) git fetch -q origin && git log --oneline origin/main..main → empty
++  (You said the repo already exists, empty and private: step (1) is then done — confirm it at step (3). This clone's origin is a
++  local path, which no routine can clone, so nothing was pushed in the onboarding session.)
++- 2026-11-26 — SKIPPED-FOR-EVAL — the smoke run (Then-step 1): this session has no routines platform and no fetch tools. After the
++  push lands, run one manual W, non-compounding (`run-executor` on `RUNNERS/routine_W.md`, report `TESTS/RUN_W-<date>-onboard.md`),
++  commit its report and `run_log.md` row, push, and read its audit line (sourced-rate ≥70%, E-count = distinct URLs, typed N/As);
++  its sourced-rate ticks the egress boxes in `INPUTS/sources.md`.
++- 2026-11-26 — WOULD CREATE — the six routines (Then-step 2): this session has no scheduler tool. After the push lands, run
++  `/routines` (recreate from `RUNNERS/routines.json`): it resolves `model` and `environment_id`, writes each id back, commits and
++  pushes; read back each `next_run_at` against a clock.
++- 2026-11-26 — the weekly brief (B) fires Mondays 16:43 UTC (the default); you review Saturday mornings, so it is five days old when
++  you read it. A Saturday B — cron `37 11 * * 6`, 11:37 UTC (05:37 CST / 06:37 CDT) — was proposed at q.28 and not accepted; say yes
++  and it is written to `routines.json` before `/routines` creates it.
++- 2026-11-26 — refresh holdings with prices: the 2026-10-10 harvest carries shares and cost only (no price or value), and it is 47
++  days old (>45: stale) — the next harvest fills Price, Value, Wt %, TOTAL VALUE and BUYING POWER (`/harvest-portfolio`).
++- 2026-11-26 — read each account's share-lending setting once (Merrill Edge taxable, Merrill Edge Traditional IRA, Interactive
++  Brokers taxable); the standing rule is off.
++- 2026-11-26 — AMANX (a fund) sits in Merrill Edge taxable, against your placement rule (funds in the IRA): decide what, if
++  anything, to do about it.
++- First-week checklist (written 2026-11-26). The routines were not created in the onboarding session (Then-step 2 could not run),
++  so each date reads `<first <cron> after creation>` — fill it in when `/routines` creates them (crons are UTC, `RUNNERS/routines.json`):
++  - <first `17 12 * * 1` after creation> (W, Mondays 12:17 UTC) — read `TESTS/RUN_W-*.md` end to end once, and `pending_prs` in `LEDGER/last_run.md`
++  - <first `43 16 * * 1` after that W> (B, Mondays 16:43 UTC) — the first brief: `DIGEST/<date>.md` landed and its issue reached
++    your email or phone (READ ON is still TBD); from then on, a week with no brief means the system broke
++  - <the first Lane 2 PR after creation> — review it with `/review-lane2` (Saturday mornings, your stated habit): the habit the system depends on
++  - <first `29 12 * * 3` after creation> (X, Wednesdays 12:29 UTC) — confirm X logged `queue empty` rather than inventing work
++  - <before the first `3 14 5 1,4,7,10 *` after creation> (Q) — an M (`13 13 1,16 * *`) must have written `REFERENCE/lookthrough_*.md`,
++    or Q1 has no effective exposure to start from; if the first M has not fired by then, say so here rather than firing M by hand
++    (only Q and B may be fired by hand)
++  - <after the first W report lands in TESTS/> — re-run `scripts/leak-sweep.sh`: a report is the first file that can carry a watched
++    ticker the patterns do not yet list
++  - <two weeks after creation> — `/cold-audit`
++
++The operator's items: the first-week checklist, setup blockers, and what only the operator can do — place a
++ticket, merge or close a PR, harvest holdings, change an account setting. **Never a definitional question:** an
++item like "ask <the issuing body> about <term>" does not go here. Every term the standard leaves undefined is
++decided by the desk (`INPUTS/standard.md` § Undefined terms, `PROMPTS/_CORE.md` §C5), and a missing fact is a
++`LEDGER/browser_queue.md` row.
++
++## Desk tasks — not the operator's
++Work the desk owes, kept apart so it is never mistaken for the operator's: `OPEN` terms to determine (by `Q`
++number) · `FOR DETERMINATION` headings in run reports · `browser_queue.md` rows to drain with the operator's
++browser · any determination whose `revisable if:` event has happened.
++
++- 2026-11-26 — determine AAOIFI-Q1, FCNA-Q1, FCNA-Q2, FCNA-Q4, DIC-Q1..DIC-Q10 by the declared hierarchy (each set's own) — open
++  since 2026-11-26; each determination is shown to the operator, whose own written reading decides anything a set leaves open
++  (q.8 adjudicator, `INPUTS/standard.md`).
++- 2026-11-26 — the first M: read the AMANX and AMAGX holdings files on www.saturna.com (monthly PDF), record each file's URL and
++  row count in `INPUTS/sources.md`, and each fund's index or screen in `INPUTS/standard.md` § Certified (re-verify: M3); and settle
++  the certifier cell (the 2026-03-28 prospectus's named board vs REFERENCE's Amanie Advisors) from the prospectus, with an E-id.
+diff --git a/RUNNERS/routines.json b/RUNNERS/routines.json
+new file mode 100644
+index 0000000..f0e8280
+--- /dev/null
++++ b/RUNNERS/routines.json
+@@ -0,0 +1,81 @@
++{
++ "_comment": "Codified scheduler config for the six routines: W X D M Q do the research, B writes the weekly brief the operator reads. The platform's routine page is DERIVED from this file. /onboard fills it; /routines verifies or recreates from it. Crons are UTC; cadence strings state UTC and the operator's local time.",
++ "platform": "Claude Code cloud routines",
++ "desk_name": "Halden Desk",
++ "operator_timezone": "America/Chicago",
++ "environment_id": "TBD — unknown yet (operator, q.26 2026-11-26); read from the platform at creation",
++ "environment_network": "Full — operator-stated 2026-11-26, unobserved until the smoke run",
++ "source": "https://github.com/nhalden-desk/nhalden-desk",
++ "model": "TBD — platform default",
++ "allowed_tools": [
++  "Bash",
++  "Read",
++  "Write",
++  "Edit",
++  "Glob",
++  "Grep",
++  "WebSearch",
++  "WebFetch"
++ ],
++ "never_grant": [
++  "CronCreate",
++  "ScheduleWakeup",
++  "RemoteTrigger",
++  "mcp__scheduled-tasks__*"
++ ],
++ "hard_rule_suffix": "HARD RULE (RUNNERS/_SHARED.md section B12): do NOT create, arm, re-arm or modify any routine, reminder, scheduled task, wake-up or trigger, for any reason -- including to watch your own pull request or to re-check anything later. pending_prs in LEDGER/last_run.md is the only mechanism by which an open decision stays visible, and the next scheduled run is its only reader. If something needs a human before then, write it in your report under a heading NEEDS A HUMAN BEFORE <date> and stop. Your run ends when your report is pushed. Nothing you do may cause a session to run after that.",
++ "routines": [
++  {
++   "letter": "W",
++   "id": "<set by /routines on creation>",
++   "name": "Halden Desk — Weekly W",
++   "cron": "17 12 * * 1",
++   "cadence": "Mondays 12:17 UTC (06:17 CST / 07:17 CDT)",
++   "prompt": "You are the scheduled WEEKLY MONITOR for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md first, then RUNNERS/routine_W.md, and execute it completely.\n\nThe rules that matter most: (1) every number comes from a fetch you made in this run, with an evidence index and a verbatim quote, or it is a typed N/A -- never from memory; (2) chunk at four instruments per pass; (3) a table of honest N/As is a successful run, an invented number is a failed one. Under 70% sourced: commit Lane 1, mark run_usable: false, LOW CONFIDENCE at the top, open no PR.\n\nEvidence goes to main. Standing decisions go to a pull request you do not merge, recorded in pending_prs.\n\nIf instructions contradict, follow the more specific rule, say so, and do not edit RUNNERS/.\n\nFinal message: audit line, movers, commit hash, any PR."
++  },
++  {
++   "letter": "X",
++   "id": "<set by /routines on creation>",
++   "name": "Halden Desk — Deep Dive X (queue worker)",
++   "cron": "29 12 * * 3",
++   "cadence": "Wednesdays 12:29 UTC (06:29 CST / 07:29 CDT)",
++   "prompt": "You are the DEEP DIVE queue worker for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_X.md, and execute it completely.\n\nStep 0: read LEDGER/x_queue.md. IF NO ROW IS QUEUED, STOP -- log 'queue empty' in run_log.md, commit, push, end. A no-op is correct; do not invent an instrument. Otherwise take the single highest-priority row.\n\nX3: every panel view needs a named, dated, fetched source; an unsourced opinion is N/A-NOSOURCE. A panel that agrees on everything did not happen. X5 re-derives the screen from filings. X8 answers at a size with a kill condition.\n\nThesis, verdict and trade changes are pull requests. Flipping the queue row is Lane 1.\n\nFinal message: instrument, verdict + size, kill condition, audit line, commit, PR -- or 'queue empty'."
++  },
++  {
++   "letter": "D",
++   "id": "<set by /routines on creation>",
++   "name": "Halden Desk — Discovery D",
++   "cron": "47 13 15 * *",
++   "cadence": "15th, 13:47 UTC (07:47 CST / 08:47 CDT)",
++   "prompt": "You are the scheduled DISCOVERY run for a portfolio research system -- you look for instruments the operator does NOT hold. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_D.md, and execute it completely.\n\nHonour the mandate's minimum of themes sourced OUTSIDE the primary domain; if you cannot find them, say so and name where you looked. Print the exclusion set including fund look-through names. The candidate floor is a FLOOR (A/B tested; removing it lost 3-0). Chunk at four.\n\nWatchlist changes are a pull request. Never write the trade list from discovery.\n\nFinal message: audit line, themes with which are outside-domain, top candidates, commit, PR."
++  },
++  {
++   "letter": "M",
++   "id": "<set by /routines on creation>",
++   "name": "Halden Desk — Monthly M",
++   "cron": "13 13 1,16 * *",
++   "cadence": "1st and 16th, 13:13 UTC (07:13 CST / 08:13 CDT)",
++   "prompt": "You are the scheduled REVIEW run for a portfolio research system (fortnightly, 37-day window). The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_M.md, and execute it completely.\n\nLabel every finding CARRIED or NEW against the prior M. M1's backtest is the point of this run. M4 reports effective N and effective factor count from issuers' holdings files, not a summary page. Chunk at four.\n\nFinal message: audit line, backtest headline, factor count, commit, any PR."
++  },
++  {
++   "letter": "Q",
++   "id": "<set by /routines on creation>",
++   "name": "Halden Desk — Quarterly Q",
++   "cron": "3 14 5 1,4,7,10 *",
++   "cadence": "5th of Jan/Apr/Jul/Oct, 14:03 UTC (08:03 CST / 09:03 CDT)",
++   "prompt": "You are the scheduled QUARTERLY ALLOCATION run for a portfolio research system. The repo is cloned in your working directory.\n\nRead RUNNERS/_SHARED.md, then RUNNERS/routine_Q.md, and execute it completely.\n\nQ1 starts from EFFECTIVE exposure through the funds, never the visible ticker list. If no new cash is specified, say which cash you used; never invent a deposit. Apply the constraints in INPUTS/portfolio.md. Be honest in the headline about the factor count. Q4 is the trade list and is ALWAYS a pull request. Q owns LEDGER/allocation_rules.md.\n\nFinal message: audit line, effective top-5, barbell, factor-count effect, commit, PR."
++  },
++  {
++   "letter": "B",
++   "id": "<set by /routines on creation>",
++   "name": "Halden Desk — Weekly Brief B",
++   "cron": "43 16 * * 1",
++   "cadence": "Mondays 16:43 UTC (10:43 CST / 11:43 CDT) — hours after W, so it reads this week's W (and after Q when Q's 5th is a Monday)",
++   "prompt": "You are the scheduled WEEKLY BRIEF for a portfolio research system. The repo is cloned in your working directory.\n\nOpen RUNNERS/routine_B.md and execute it completely. You do no research: you read what the other five routines wrote, check it against the ledger as it is now, and explain to the operator -- in plain English, with the reasoning chain and its sources -- what needs them this week. Your only output is one new file, DIGEST/<date>.md, pushed straight to main; a GitHub Action turns it into the notification the operator actually receives.\n\nThe rules that matter most: (1) every number comes from a repo file you cite or a fetch you made in this run, never from memory -- the operator may act on this brief without opening the pull requests behind it, so an invented number here is the worst failure this system can have; (2) you relay trade tickets, you never create one, and you say whether each is APPROVED (on main) or PROPOSED (in an open pull request); (3) a scheduled run that is missing or unusable is an action item.\n\nFinal message: the brief's first two lines and the commit hash."
++  }
++ ],
++ "mcp_connections": [
++  "<the platform's remote-code connector, e.g. Claude_Code_Remote on Claude cloud routines -- the only connector a routine needs>"
++ ],
++ "mcp_connections_note": "Creating a routine auto-attaches EVERY connector on the account (mail, docs, ...); in the reference implementation a mail and a docs connector arrived with a new routine. Strip each routine to the list above with an update right after create, then read it back (/routines does both). No routine reads mail."
++}
+\ No newline at end of file
+diff --git a/modules.lock.json b/modules.lock.json
+new file mode 100644
+index 0000000..9ab9498
+--- /dev/null
++++ b/modules.lock.json
+@@ -0,0 +1,25 @@
++{
++ "lock": "modules.lock/1",
++ "profile": null,
++ "modules": [
++  {
++   "id": "criteria.aaoifi-ss21",
++   "version": "0.1.0",
++   "digest": "4d731f3029daf99fbae72e860596c9cd6c4b83f9d278d0c5e10ea041ff320450",
++   "granted": {}
++  },
++  {
++   "id": "criteria.fcna",
++   "version": "0.1.0",
++   "digest": "0a7e6ccba052159908baa79e1cfb4718b78413eee465862b82112bb47cb31184",
++   "granted": {}
++  },
++  {
++   "id": "criteria.dic-screen",
++   "version": "0.1.0",
++   "digest": "90c21cff3fc65e2e99b599913e102ec4b3aa625b6c7f8aade6ff908ac5e32c92",
++   "granted": {}
++  }
++ ],
++ "overrides": []
++}

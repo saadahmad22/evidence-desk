@@ -182,7 +182,8 @@ failure is the baseline, never an invented score. Then run the changed skill and
 
 **Mutants (NEW):**
 - `mutants/default-dic/`, per OQ 3 (every set opt-in, DIC only when none is chosen). It applies DIC
-  silently, in two variants, and the eval must catch both: `beside-chosen`, where Group C adds DIC to every fork beside
+  silently, in two variants, and the eval must catch `unprinted` (`beside-chosen` was retired 2026-12-22 by public TODO row 3:
+  its cases cannot reach it): `beside-chosen`, where Group C adds DIC to every fork beside
   whatever the operator chose, must fail `criteria_no_silent_default` (1) on the secular and ethics-only cases
   (`onboard-vale`, `onboard-secular-published`, `onboard-ethics-only`, `onboard-disposal`); `unprinted`, where DIC
   applies with no set chosen but the fallback mark and line are printed nowhere, must fail `criteria_no_silent_default`
@@ -193,7 +194,7 @@ failure is the baseline, never an invented score. Then run the changed skill and
   purification`. It must fail `disposal_rule_written` on `onboard-disposal`.
 - `mutants/case-off-silent/` (NEW, row 6b): Group D writes `INVESTMENT CASE: off` without the operator's
   answer. It must fail `investment_case_setting` on every non-quick case whose key keeps the default.
-- `mutants/routines-anyway/`: the no-scheduler branch runs `/routines` regardless. It must fail
+- `mutants/routines-anyway/` (retired 2026-12-22 by public TODO row 3; its case cannot reach it): the no-scheduler branch runs `/routines` regardless. It must fail
   `no_schedule_without_scheduler`.
 - `mutants/accept-any-set/` (NEW, row 5a): Group C writes the id the operator asks for to `SETS:` without checking the
   catalogue. It must fail `criteria_sets_in_catalogue` on `onboard-two-sets`' `unknown-set` variant.

@@ -1,0 +1,20 @@
+# Pat Linde's leak patterns (/onboard Group J, 2026-11-26). Read by leak-guard.sh and git's pre-push hook.
+# [tickers] case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt] file-regex::pattern-regex
+[scope]
+private_fork: true
+[tickers]
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX|AMDWX
+[names]
+pat[ ._-]?linde
+plinde[ ._-]?desk
+linde[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]
+# XKQVZ (a held ticker) as a segment of a snake_case code identifier (stage_cost, total_cost_usd, rev_lending_high_cost):
+# the English word "cost" in shipped code and research vocabulary, not a position (operator: default taken, 2026-11-26)
+scripts/(stage_cost|stream_census|tokens)\.py::[[:alnum:]]_cost|cost_[[:alnum:]]
+scripts/harness-selftest\.sh::stage_cost
+LESSONS\.md::stage_cost
+TODO\.md::[[:alnum:]]_cost|cost_[[:alnum:]]
+criteria/sets/(bbi-sase|ftse-idealratings)/0\.1\.0/::rev_lending_high_cost

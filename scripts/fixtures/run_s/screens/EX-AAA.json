@@ -64,5 +64,6 @@
    "class": "other",
    "via": null
   }
- ]
+ ],
+ "shares_outstanding": {"values": [{"shares": 8000000}], "total": 8000000}
 }

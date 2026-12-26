@@ -1,0 +1,28 @@
+# The operator's leak patterns (written by /onboard Group J, 2026-11-26). Read by leak-guard.sh in a session and by git's
+# pre-push hook at every push. Sections: [tickers] case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by
+# non-alphanumerics · [exempt] <file-regex>::<pattern-regex> for verified false positives. Whole-file exemptions are refused.
+[scope]
+# private_fork: true → the operator's own data files (the fixed list in scripts/leak-sweep.sh) are not swept; everything that
+# could be mirrored or upstreamed is. The guards also refuse a push when this says true but the remote reads public.
+private_fork: true
+[tickers]
+# held (Group B), and the watched name (q.6b); no struck rows
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX|AMDWX
+[names]
+# the operator's name and handle, the desk name, the brokers (q.1, q.2b, q.3); no aggregator
+pat[ ._-]?linde
+plinde[ ._-]?desk
+linde[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]
+# self-exempt (2026-11-26, /onboard q.32): code identifiers and design text in shipped template files that hold the word-ticker
+# XKQVZ as an identifier segment — not operator data. The same class scripts/leak-template-exempt already lists for other files
+# (harness-selftest flags these as missing from it); kept here, file x pattern, until the template carries them.
+LESSONS\.md::stage_cost
+TODO\.md::stage_cost
+criteria/sets/(bbi-sase|ftse-idealratings)/0\.1\.0/(blocks\.json|expected_standard\.md|standard\.md)::rev_lending_high_cost
+scripts/harness-selftest\.sh::stage_cost
+scripts/stage_cost\.py::stage_cost|total_cost_u|r1_cost
+scripts/stream_census\.py::stage_cost|total_cost_usd
+scripts/tokens\.py::total_cost_usd|cost_label|cost_unlabelled

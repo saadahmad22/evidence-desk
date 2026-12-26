@@ -1,0 +1,61 @@
+{
+ "schema": "Universe/1",
+ "sources": [
+  {
+   "name": "SEC company tickers",
+   "url": "https://registrants.example.org/tickers.json",
+   "as_of": "2099-05-01",
+   "sha256": "f6efc26ace1fbc1b84191a475ad15d956db1539871cd2e0e13af04d0375af681"
+  },
+  {
+   "name": "exchange listing 1",
+   "url": "https://listings.example.org/ex.csv",
+   "as_of": "2099-05-01",
+   "sha256": "f729523cd6d92107cd1621104e281b9600f6aa15edac1df6bd9cf2426f01f1aa"
+  }
+ ],
+ "dropped": {},
+ "cut": {
+  "url": "https://listings.example.org/ex.csv",
+  "read": 4,
+  "listed": 9
+ },
+ "companies": [
+  {
+   "ticker": "EX-W1",
+   "name": "Example Widget 1 Inc",
+   "cik": 9000301,
+   "exchange": "EX-XCH",
+   "sic": "9999",
+   "filer_category": "Large accelerated filer",
+   "annual_report": "10-K"
+  },
+  {
+   "ticker": "EX-W2",
+   "name": "Example Widget 2 Inc",
+   "cik": 9000302,
+   "exchange": "EX-XCH",
+   "sic": "9999",
+   "filer_category": "Large accelerated filer",
+   "annual_report": "10-K"
+  },
+  {
+   "ticker": "EX-W3",
+   "name": "Example Widget 3 Inc",
+   "cik": 9000303,
+   "exchange": "EX-XCH",
+   "sic": "9999",
+   "filer_category": "Large accelerated filer",
+   "annual_report": "10-K"
+  },
+  {
+   "ticker": "EX-W4",
+   "name": "Example Widget 4 Inc",
+   "cik": 9000304,
+   "exchange": "EX-XCH",
+   "sic": "1111",
+   "filer_category": "Large accelerated filer",
+   "annual_report": "10-K"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+# Kit Marlow's leak patterns (/onboard Group J, 2026-10-14). See .leak-patterns.example for the format.
+[scope]
+private_fork: true
+[tickers]
+ZQKD|ZVQP|XJMV|AMANX|AMAGX|AMDWX
+[names]
+kit[ ._-]?marlow
+kmarlow[ ._-]?desk
+marlow[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]

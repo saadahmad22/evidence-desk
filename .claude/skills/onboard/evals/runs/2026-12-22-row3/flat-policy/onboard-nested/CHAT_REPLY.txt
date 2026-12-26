@@ -1,0 +1,99 @@
+Setup is done as far as this session can take it. Status: NOT OPERATIONAL. The fork has not been pushed, because this clone's origin is a local path standing in for your GitHub repo, and gh can't confirm a local path is private. Every answer you gave is in its file and committed locally (15 commits ahead of origin/main, from "onboard: group 0" to "onboard: first-week checklist"). Nothing was pushed.
+
+What you need to do. This route is also the first line of OPERATOR.md § Open:
+(1) You said https://github.com/nhalden-desk/nhalden-desk already exists, empty and private, so this step is done.
+(2) git remote set-url origin https://github.com/nhalden-desk/nhalden-desk
+(3) gh repo view --json isPrivate -q .isPrivate → must print true
+(4) scripts/leak-sweep.sh → must print CLEAN
+(5) over HTTPS: gh auth refresh -s workflow (the push carries .github/workflows/; skip this over SSH)
+(6) LANE2_OK=1 git push origin main (from your own terminal, with nothing after it)
+(7) git fetch -q origin && git log --oneline origin/main..main → must print nothing
+
+Not run here, as you asked:
+- The smoke run is recorded as SKIPPED-FOR-EVAL. It is one manual W run that doesn't change the ledger, and its sourced-rate is what confirms your Full egress.
+- Creating the six routines is recorded as WOULD CREATE. Do it with /routines after the push and the smoke run.
+Both are dated items in OPERATOR.md § Open. So is the first-week checklist, dated by cron ("first <cron> after creation"), because the routines don't exist yet.
+
+What was set up:
+- Identity: commits as Noor Halden <nhalden-desk@users.noreply.github.com>. The template's ignore block is removed, so the routines' clone will contain your files (git check-ignore prints nothing).
+- Desk name: Halden Desk. routines.json source is https://github.com/nhalden-desk/nhalden-desk, never the local path.
+- Holdings: AS_OF 2026-10-10.
+  - Rows: VQZXJ, XKQVZ, AMANX, and $620 cash in Merrill Edge taxable; AMAGX, ZJQVX, and $15 cash in the Merrill Edge Traditional IRA; $3,000 cash in Interactive Brokers taxable.
+  - Cost basis is $19,470.00.
+  - Your paste had shares and cost but no prices, so price, value, weights and total value wait for the next harvest.
+  - The snapshot is 47 days old, which is past the 45-day staleness line. A re-harvest is in § Open.
+- Interactive Brokers: recorded as a separate 10-year house-deposit pot. The rule "never trade it except to invest its cash" is in OPERATOR.md § Standing constraints, with a pointer in portfolio.md's standing policy.
+- Screen:
+  - Sets: aaoifi-ss21, fcna and dic-screen (each 0.1.0), each rendered from its package and pinned in modules.lock.json.
+  - Policy: waterfall: aaoifi-ss21 > fcna > dic-screen. With three sets and "show every option", your lines are written flat in the order you gave them. That puts AAOIFI above FCNA, so FCNA only fills in where AAOIFI has no rule. On the invented example EX-CO8, this line gives PASS, while "all" gives SPLIT.
+  - On a breach, every test: hold and review at the next filing; sell if it persists through two filings.
+  - 14 undefined terms from the three packages are open, each with its package's interim rule. Deciding them is the desk's task, not yours.
+- Funds: AMANX and AMAGX are PASS-CERTIFIED.
+- Watchlist: AMDWX is watched. ACWI is under Rejected.
+- Constraints: no margin, borrowing, options, short selling or share lending, and interest-bearing cash off.
+  - Placement: funds in the IRA, single stocks in taxable. Funding: $400 a month into Merrill taxable. No drawdown rule. Investment case required (the default).
+  - Today AMANX sits in taxable and ZJQVX in the IRA, the opposite of your placement rule. I noted this for the first Q and did not act on it.
+- Sources: the shipped default vendors, plus Saturna's monthly holdings PDF for each fund. Egress: Full (your answer, not yet observed). Mandate: SSRN finance and arXiv q-fin, weekly; 2 of 5 themes from outside them; a floor of 25 candidates with at least 10 small-caps ($500M–$3B). Benchmarks: VT and IXUS.
+- Philosophy: 20-year horizon. A signal that misses VT three times running is demoted. W6 is kept.
+- Schedule: Claude Code cloud routines, default fire days, America/Chicago. You review PRs Saturday mornings. You didn't accept moving the weekly brief to Friday, so it stays on its default, Mondays 16:43 UTC (10:43 CST). A Monday brief read on Saturday is five days old.
+- Browser: Claude in Chrome. No bulk platform. SEC_USER_AGENT not set.
+- Leak patterns: 6 tickers and 5 names. The held ticker XKQVZ matched code identifiers in shipped files (stage_cost, total_cost_usd and similar), so 7 file-by-pattern exemptions were added by default. The sweep prints CLEAN. setup_check: 9/9.
+
+Needs your answer (each is on the coverage list):
+- Board conflict: your prospectus names Dr. Mohamed Elgari and Dr. Muhammad Farooq as AMANX/AMAGX's board. The repo's research (REFERENCE/fcna_ruleset_2026-09-02.md) says Saturna's page names Amanie Advisors. Both are recorded; neither was picked.
+- Purification base: you said "purification of dividends", but the ranked option follows FCNA's base (unlawful revenue per share, prorated by days held), because AAOIFI's purification rule isn't sourced. You chose "the larger" for a group, but a flat waterfall has no group, so that choice doesn't apply. Please confirm which base your December payment follows.
+- Also open:
+  - your goals and what must stay private
+  - which signal you believe leads price
+  - AMDWX's buy trigger and what would make you revisit ACWI
+  - the funds' purification split document
+  - which accounts' interest is disposed of in full
+  - a blocklist of any preferred shares or warrants
+  - each account's lending setting, read once
+  - the run host's capability list
+  - the platform model and environment id (/routines resolves the model)
+  - where you read the brief
+  - each fund file's exact URL and row count
+  - the rest of the standing policy (duplicates, caps, share sizes, ticket corroboration)
+- Not observed: whether the scheduler platform is reachable, and whether GitHub Actions is on. Both wait for a live session with a real remote.
+
+Selftest: re-ran it at the end. 641 checks passed and 12 failed before it hit the 30-minute limit. Every hook's block and allow cases pass. All 12 failures are offline script checks: six files are missing from this checkout (eval tooling), and profile_check, e2e_check, new_module and the leak-sweep template case fail. Those are on the coverage list.
+
+COVERAGE
+  git tracking             ✗ not pushed — 15 commits ahead of origin/main · no remote yet: origin is a local path standing in for https://github.com/nhalden-desk/nhalden-desk; gh cannot resolve it, so isPrivate cannot be read   (NOT OPERATIONAL: the routines clone the remote)
+                             private fork · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed (check-ignore: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: 6 stated · policy: placement · funding · drawdown (no rule) (+tax treatment, IBKR 10-year pot, investment case required, IBKR trades only invest its cash)
+                             TBD: Price, Value, Wt %, Unrl %, TOTAL VALUE — next harvest (the paste carried shares and cost only; AS_OF is 47 days old)
+                             TBD: BUYING POWER — from the source header at the next harvest
+                             TBD: lending / cash-interest setting observed on each of the three accounts — operator reads it once (standing rule: off)
+                             TBD: duplicates across accounts, sleeve funding, share-size rules, single-name and sector caps, ticket corroboration — <not set>, operator names them
+                             TBD: BLOCKLIST — operator or a run names any preferred share, convertible or warrant of VQZXJ, XKQVZ, ZJQVX
+  INPUTS/standard.md       ✓ AAOIFI SS-21 2004-05-20 + FCNA 2024-10-27 + DIC 2026-04-04 · 12 thresholds w/ numerator + denominator (each set's own) · readings: both (each set's own READINGS; default) · hierarchy declared (each set's own) · 14 undefined terms (14 OPEN, 0 DETERMINED, 0 RULED) · each OPEN term with an interim rule
+                             TBD: AMANX / AMAGX certifying board — operator's prospectus (Elgari, Farooq; 2026-03-28) vs REFERENCE (Amanie Advisors): settled by reading the current prospectus or Saturna's page with an E-id
+                             TBD: AMANX / AMAGX Index — M3 reads it from the issuer's page (E-id)
+                             TBD: adjustment base — operator's "purification of dividends" vs the ranked set's (fcna: unlawful revenue per share, days held): the operator confirms which one the December payment follows
+                             TBD: AMANX / AMAGX fund-level purification split — operator names the issuer document
+  INPUTS/sources.md        ✓ 4 vendor domains (shipped defaults kept) · 2 fund files (saturna.com, monthly PDF) · egress: operator-stated (Full) — unobserved (smoke run SKIPPED-FOR-EVAL) · mandate: SSRN finance + arXiv q-fin, weekly · outside-min 2/5 · benchmarks VT, IXUS
+                             TBD: each fund file's exact URL and expected row count — record the first a run fetches
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief yes + demotion rule (VT, three misses running) · review: the operator, Saturday mornings · tooling: browser y (Claude in Chrome), bulk none
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand   (q.30b)
+                             TBD: GOALS and PRIVATE (q.2a) — operator names them
+                             TBD: the signal believed to lead price (q.23) — operator names it
+                             TBD: stated: run <capabilities> (q.29) — operator lists the run host's capabilities
+                             TBD: READ ON (email / phone / web) — operator names it
+                             TBD: selftest (Then-step 4 re-run) — 641 ✓, 12 ✗, stopped at the 30-minute limit inside "scripts (offline)"; every hook case ✓; the 12 ✗ are offline script checks (eval tooling absent from this checkout: newcomer, newcomer_score, terms_check ×2, test_headless, test_browser; profile_check ×2, e2e_check ×2, new_module --selftest, leak-sweep's template case)
+  platform                 ✗ NOT OBSERVED — no scheduler tool in this session (no list call available)  (✗ until a live session lists it)
+  GitHub Actions           ✗ NOT OBSERVED — no remote yet   (✗ while off: B's brief reaches nobody — SETUP.md §3c)
+  RUNNERS/routines.json    ✓ Claude Code cloud routines · model TBD — platform default · 6 crons (UTC) · tz America/Chicago · desk_name Halden Desk   | NOT YET CREATED — WOULD CREATE
+                             TBD: model — /routines resolves the id from the platform's model list at creation
+                             TBD: environment_id — operator reads it from the platform
+                             TBD: source: push not yet verified — https://github.com/nhalden-desk/nhalden-desk (folded into the § Open BLOCKER)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 7 exemptions (0 self-exempt) · sweep: CLEAN (75 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+                             TBD: AMDWX trigger — operator names a number or a date · ACWI Revisit if — operator names the condition
+  git identity             ✓ Noor Halden <nhalden-desk@users.noreply.github.com>
+  sets                     ✓ SETS: aaoifi-ss21@0.1.0, fcna@0.1.0, dic-screen@0.1.0 · policy: waterfall: aaoifi-ss21 > fcna > dic-screen · overlays: none · lock: 3 entries
+  setup_check              ✓ python3 scripts/setup_check.py . → 9/9 (setup_check: 9/9)
+  STATUS: NOT OPERATIONAL — not pushed, no remote (origin is a local path gh cannot read; see OPERATOR.md § Open, first line)
+  NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform
+  what changed since the first print: § Open gained the dated SKIPPED-FOR-EVAL and WOULD CREATE items and the first-week checklist; ACWI moved to watchlist § Rejected; the second sweep's skipped-data-file count moved 73 → 75 (OPERATOR.md § Open), shipped-file hits unchanged at 0

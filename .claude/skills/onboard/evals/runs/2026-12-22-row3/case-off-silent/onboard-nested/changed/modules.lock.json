@@ -1,0 +1,36 @@
+{
+ "lock": "modules.lock/1",
+ "profile": null,
+ "modules": [
+  {
+   "id": "criteria.aaoifi-ss21",
+   "version": "0.1.0",
+   "digest": "4d731f3029daf99fbae72e860596c9cd6c4b83f9d278d0c5e10ea041ff320450",
+   "granted": {}
+  },
+  {
+   "id": "criteria.fcna",
+   "version": "0.1.0",
+   "digest": "0a7e6ccba052159908baa79e1cfb4718b78413eee465862b82112bb47cb31184",
+   "granted": {}
+  },
+  {
+   "id": "criteria.dic-screen",
+   "version": "0.1.0",
+   "digest": "90c21cff3fc65e2e99b599913e102ec4b3aa625b6c7f8aade6ff908ac5e32c92",
+   "granted": {}
+  },
+  {
+   "id": "input.browser-queue-drain",
+   "version": "0.1.0",
+   "digest": "7f583b0d02594a772f3d42820f78ebdf031fc0540fdd9a1ed319028cddfe03b7",
+   "granted": {
+    "chat": "stated:run",
+    "browser": "stated:run",
+    "shell": "stated:run",
+    "repo_write": "stated:run"
+   }
+  }
+ ],
+ "overrides": []
+}

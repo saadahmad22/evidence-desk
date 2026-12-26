@@ -125,7 +125,7 @@ Islamic accounts and financing, SCMY-Q6 the SAC's own determinations).
 
 ## Fixtures held by the open debt term (2026-12-22)
 
-The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is SCMY-Q5: the page names no debt instrument and SCMY-Q5 keeps the Islamic-financing and Islamic-account split open; its interims are not ones the engine applies. The fixtures were restated to the stricter verdict (PR 1274); nothing moved toward PASS.
+The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is SCMY-Q5: the page names no debt instrument and SCMY-Q5 keeps the Islamic-financing and Islamic-account split open; its interims are not ones the engine applies. The fixtures were restated to the stricter verdict; nothing moved toward PASS.
 
 - `ex-scm1-alone`: PASS to BORDERLINE; the open term in the numerator is SCMY-Q5.
 - `ex-scm7-alone`: PASS to BORDERLINE; the open term in the numerator is SCMY-Q5.

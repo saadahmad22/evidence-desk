@@ -4,7 +4,7 @@
  "layer": "criteria",
  "kind": "set",
  "version": "0.1.0",
- "summary": "Ratings Intelligence's market-wide house screen, set by its own Shariah supervisory board, from its Shariah Screening Criteria For Equities page: non-permissible income other than interest income < 5% of revenue, nine named business sectors, a closed sum of cash and interest-bearing securities and a debt measure each over the 36-month average market value of equity (the page's ceilings sit in markup the citation check cannot read, so they are not filled), purification on a ratio that counts interest; the vendor's own text, not the S&P methodology",
+ "summary": "Ratings Intelligence's market-wide house screen, set by its own Shariah supervisory board, from its Shariah Screening Criteria For Equities page: non-permissible income other than interest income < 5% of revenue, nine named business sectors, a closed sum of cash and interest-bearing securities and a debt measure each over the 36-month average market value of equity (the page's two 30% ceilings are not filled in this version, so those two tests stay undecided), purification on a ratio that counts interest; the vendor's own text, not the S&P methodology",
  "requires": {
   "capabilities": [],
   "accounts": [],

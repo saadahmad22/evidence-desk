@@ -5,8 +5,8 @@
       holds the inbound sentence (contributions come in under MITNC-1.0) and the no-signature sentence;
   (2) README.md states the same condition and that it is not a licence condition, and links CONTRIBUTING.md;
   (3) LICENSE is the MITNC-1.0 licence (its SPDX line is present) and carries no contribute-back duty;
-  (4) nothing in the template asks for a signature: no PR template line, CI step or workflow requiring `Signed-off-by`,
-      a DCO check or a CLA (the mutant `signoff-required`, planted in a PR template and in a CI step, is caught).
+  (4) nothing in the template asks for a signature: no sentence of CONTRIBUTING.md or README.md, no PR template line, CI
+      step or workflow requiring `Signed-off-by`, a DCO check or a CLA (the mutant `signoff-required`, planted in a PR template and in a CI step, is caught).
 
 Usage:  python3 scripts/contrib_terms_check.py [ROOT]      exit 0 clean, 1 any refusal (each printed)
         python3 scripts/contrib_terms_check.py --selftest
@@ -29,10 +29,28 @@ NEED_README = [('the condition of use', r'condition of use'),
                ('not a condition of the licence', r'not a condition of the licen[cs]e'),
                ('a link to CONTRIBUTING.md', r'\(CONTRIBUTING\.md\)')]
 # a requirement for a signature: a sign-off trailer asked for, a DCO or CLA bot or action, a "must sign" line
+# a signature stated as a demand: "A CLA is required", "A signature is required", "we require a sign-off"
+_WHAT = r'\b(CLAs?|DCOs?|signatures?|sign[- ]?offs?|contributor agreements?|copyright assignments?)\b'
+_ASK = r'\b(require[sd]?|requiring|need(s|ed)?|mandatory|necessary)\b'
 SIGN_RE = re.compile(r'signed-off-by|\bDCO\b|\bdco[-_]|cla[-_ ]?(assistant|bot|check)|contributor licen[cs]e agreement|'
-                     r'git commit (-s|--signoff)\b|--signoff|must sign', re.I)
+                     r'git commit (-s|--signoff)\b|--signoff|must sign|'
+                     + _WHAT + r'[^.]{0,60}' + _ASK + '|' + _ASK + r'[^.]{0,60}' + _WHAT, re.I)
 # where a requirement would live: PR templates, workflows, CI config, the hooks a contributor's push runs
 SIGN_PLACES = ('.github/**/*', 'scripts/git-hooks/*', '.claude/hooks/*', 'PULL_REQUEST_TEMPLATE*', 'docs/pull_request_template*')
+# CONTRIBUTING.md and README.md say what is NOT asked for, in these words; every other sentence in them is read for a demand.
+PROSE_RE = re.compile(SIGN_RE.pattern + r'|\bsign(s|ed|ing)?\b[^.]{0,80}\b(agreement|CLA|DCO|assignment|waiver)\b'
+                      r'|\b(agreement|CLA|DCO|assignment|waiver)\b[^.]{0,80}\bsign(s|ed|ing|ature)?\b|\bsigned?[- ]off\b', re.I)
+NOT_ASKED = (r'no contributor signs anything',
+             r'there is no contributor licen[cs]e agreement, no copyright assignment and no DCO sign-off',
+             r'pull requests are not checked for a `signed-off-by` line, and none is asked for')
+
+
+def demands(text):
+    """The sentences of a root document that ask for a signature, the stated denials taken out first."""
+    t = ' '.join(text.replace('*', '').split())
+    for p in NOT_ASKED:
+        t = re.sub(p, ' ', t, flags=re.I)
+    return [x.strip() for x in re.split(r'(?<=[.!?])\s+', t) if PROSE_RE.search(x)]
 
 
 def check(root):
@@ -59,6 +77,8 @@ def check(root):
         bad.append('(3) LICENSE lacks the MIT permission grant line')
     if re.search(r'contribut\w* back|condition of use|must contribute', lic, re.I):
         bad.append('(3) LICENSE carries a contribute-back duty: the condition lives in README.md and CONTRIBUTING.md only')
+    for name, body in (('CONTRIBUTING.md', txt), ('README.md', rt)):
+        bad += [f'(4) {name} asks for a signature: {x[:80]}' for x in demands(body)]
     seen = set()
     for g in SIGN_PLACES:
         for f in root.glob(g):
@@ -107,6 +127,22 @@ def selftest():
         (fx / 'CONTRIBUTING.md').write_text((ROOT / 'CONTRIBUTING.md').read_text().replace('no code checks it', 'CI checks it'))
         t('CONTRIBUTING.md losing "no code checks it"', fx, False, '(1)')
         shutil.copy(ROOT / 'CONTRIBUTING.md', fx / 'CONTRIBUTING.md')
+        for f, line in (('CONTRIBUTING.md', 'Every contributor signs our contributor agreement before the first pull request.'),
+                        ('README.md', 'Please sign the CLA first.'),
+                        ('CONTRIBUTING.md', 'Each commit needs a signed-off trailer.')):
+            (fx / f).write_text((ROOT / f).read_text() + f'\n{line}\n')
+            t(f'mutant signoff-required: {f} demanding a signature', fx, False, '(4)')
+            shutil.copy(ROOT / f, fx / f)
+        for f, line in (('CONTRIBUTING.md', 'A CLA is required.'), ('README.md', 'A signature is required.'),
+                        ('CONTRIBUTING.md', 'We require a sign-off on each commit.'),
+                        ('.github/PULL_REQUEST_TEMPLATE.md', '- [ ] a CLA is needed')):
+            old = (fx / f).read_text() if (fx / f).exists() else None
+            (fx / f).write_text((old or '') + f'\n{line}\n')
+            t(f'mutant signoff-required: {f} saying "{line}"', fx, False, '(4)')
+            if old is None:
+                (fx / f).unlink()
+            else:
+                (fx / f).write_text(old)
         (fx / 'README.md').write_text('# x\n')
         t('README.md without the condition', fx, False, '(2)')
     print(f'selftest: {ok}/{n}')

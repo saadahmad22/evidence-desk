@@ -1,0 +1,25 @@
+# Noor Halden's leak patterns (written by /onboard Group J, 2026-11-26). The push guards read this file and fail closed without it.
+# [tickers] case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt] file-regex::pattern-regex.
+[scope]
+private_fork: true
+[tickers]
+# held (Group B rows; no struck rows) and watched (q.6b main table) — never the rejected or look-through names
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX
+AMDWX
+[names]
+# the operator's name, GitHub handle, desk name, brokers (q.1, q.2b, q.3); no aggregator (harvest is by hand)
+noor[ ._-]?halden
+nhalden[ ._-]?desk
+halden[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]
+# Adjudicated at onboarding (q.32, 2026-11-26): the held ticker XKQVZ matched as a segment of shipped code identifiers and design
+# text (stage_cost, total_cost_usd, r1_cost, cost_label, rev_lending_high_cost) — none is the operator's data. Default exempt taken.
+LESSONS\.md::stage_cost
+TODO\.md::stage_cost
+criteria/sets/(bbi-sase|ftse-idealratings)/0\.1\.0/::rev_lending_high_cost
+scripts/harness-selftest\.sh::stage_cost|cost_unlabelled
+scripts/stage_cost\.py::stage_cost|total_cost_u|r1_cost
+scripts/stream_census\.py::stage_cost|total_cost_u
+scripts/tokens\.py::total_cost_u|cost_label|cost_unlabelled

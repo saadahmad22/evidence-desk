@@ -54,8 +54,8 @@ step 3 after the fix.
 ## 5. Push and open the PR, on the operator's yes
 `contribute.py` printed steps 9 and 10. Show them, and run them only when the operator says to:
 `git -C <clone> push -u <their public fork of central> <branch>`. The installed pre-push hook sweeps again here
-(gate 6). Then `gh pr create --body-file <clone>.pr/PR_BODY.md`. Central's CI then re-runs `module_check.py`, `finding_check.py`
-or `new_info_check.py`, and `verify_citations.py` (gate 7). The maintainer re-derives one claim before merge (gate 8).
+(gate 6). Then `gh pr create --body-file <clone>.pr/PR_BODY.md`. There is no CI: the maintainer then runs `module_check.py`, `finding_check.py`
+or `new_info_check.py`, and `verify_citations.py` by hand (gate 7). The maintainer re-derives one claim before merge (gate 8).
 
 ## Evals
 `evals/`: `python3 score.py --label <date>` runs the export's fixed cases on a fixture template and fork (each planted

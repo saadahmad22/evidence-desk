@@ -395,7 +395,7 @@ These names' findings are older than the newest filing this run saw, or there is
 - EX-CO3: finding dic-screen@0.1.0 of <finding as_of>; newest filing seen <filing date>
 - EX-CO12: no finding under dic-screen@0.1.0 (N/A·NOFINDING)
 Refreshing them means the research pass `standard` makes, on these names; no command runs it in a quick fork,
-so taking it up means moving to `standard` (/onboard --profile standard).
+so taking it up means moving to `standard` (not built yet: TODO.md row 5).
 Pros: the newer filings read; the verdict on current numbers; a finding that can be contributed back (core §5).
 Cons: model tokens on the operator's own engine; time; a research pass instead of a reading.
 Approximate tokens: about <n> per company, about <n × m> in total for the m names listed (this fork's tokens.json,

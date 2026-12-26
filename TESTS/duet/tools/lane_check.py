@@ -549,7 +549,7 @@ CASES = [
     ('READY batch odd chars', _qa('(batch 03b)', '(batch 0-3.z_Q)'), [], 1, 'batch 0-3.z_Q is not named', None),
     ('READY batch empty', _qa('(batch 03b)', '(batch )'), [], 1, 'is not read whole', None),
     ('READY batch no id', _qa('(batch 03b)', '(batch , x)'), [], 1, 'is not read whole', None),
-    # PR 840 advisory (B, 12-12): a batch note is read wherever it sits in the note, in any case, lists included
+    # a review advisory: a batch note is read wherever it sits in the note, in any case, lists included
     ('READY Batch capital', _qa('(batch 03b)', '(Batch 03z)'), [], 1, 'batch 03z is not named', None),
     ('READY batches list', _qa('(batch 03b)', '(batches 03b, 03z)'), [], 1, 'batch 03z is not named', None),
     ('READY batches and', _qa('(batch 03b)', '(batches 03b and 03z)'), [], 1, 'batch 03z is not named', None),

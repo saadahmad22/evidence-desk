@@ -145,7 +145,7 @@ None found: v1.7 (July 2026) and guide v1.4 (March 2026) read as the design's ta
 
 ## Fixtures held by the open debt term (2026-12-22)
 
-The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is FTSEIR-Q4: "total conventional debt": the texts name no instrument, and its interim is not one the engine applies. The fixtures were restated to the stricter verdict (PR 1274); nothing moved toward PASS.
+The engine reads a ratio as BORDERLINE, never PASS, when its numerator holds an open term the engine does not apply (evaluate.py, `numerator_held`). Here that term is FTSEIR-Q4: "total conventional debt": the texts name no instrument, and its interim is not one the engine applies. The fixtures were restated to the stricter verdict; nothing moved toward PASS.
 
 - `ex-fir1-alone`: PASS to BORDERLINE; the open term in the numerator is FTSEIR-Q4.
 - `ex-fir3-alone`: PASS to BORDERLINE; the open term in the numerator is FTSEIR-Q4.
