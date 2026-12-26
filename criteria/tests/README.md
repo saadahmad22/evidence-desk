@@ -97,3 +97,9 @@ moves. A numerator open term whose interim is `unapplied` beside stated lines ho
 verify): the engine cannot tell a term that restates the stated lines from one that adds lines, so it fails closed. Selftest
 `gap:numerator-unapplied-tkbb-shares`, mutant `numerator-unapplied-passes`. Selftest `gap:numerator-unscreened-*`, mutant
 `numerator-open-passes` (the old drop).
+
+## Two parts in one test (`jo-iftaa-ase`)
+`joint:*` checks on an invented set: B1 and B2 summed over book equity (`joint_with`), B3's revenue lines beside its
+`expense_lines`, each read as the sum and as each part (`joint_reading: sum_or_each`, decided only where both agree), a book
+equity at or below zero, and an unread line, which is never a zero. Mutants: `parts-ignored`, `joint-second-part-dropped`,
+`joint-sum-only`, `book-equity-sign-ignored`, `unread-part-passes`, `null-line-is-zero`.

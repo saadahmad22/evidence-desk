@@ -1,0 +1,223 @@
+{
+ "_note": "Every quote behind jo-iftaa-ase@0.1.0's values, fetched 2026-12-26. `fetched.sha256` is of the text scripts/verify_citations.py page_text returned; both of the department's pages carry a sidebar that changes, so --online can report a changed page while the quotes still stand. For the Arabic resolution `fetched.body_sha256` is the hash of the resolution's body alone: the text of the paragraphs from its heading through its last signatory, entities decoded, runs of white space made one space, empty paragraphs dropped, each ending in a newline.",
+ "citations": [
+  {
+   "id": "JOIF-C1",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "قرار رقم: (271) (2 / 2019) حكم المساهمة في الشركات المختلطة",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "the resolution, its number and subject"
+  },
+  {
+   "id": "JOIF-C2",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "أولاً: لا حرج في معاملات أسهم الشركات النقية، وهي التي تخلو استثماراتها ونشاطاتها المعلنة وقوائمها المالية من التعاملات المتفق على حرمتها.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "First: what is read: investments, declared activities, financial statements"
+  },
+  {
+   "id": "JOIF-C3",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "لا يجوز التعامل بأسهم الشركات المحرمة التي تدخل المحرمات القطعية في صلب نشاطها التجاري.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "B7: Second"
+  },
+  {
+   "id": "JOIF-C4",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "يحرم على الشركات وإداراتها التعامل بالربا وسائر المحرمات مهما كانت نسبة المحرم في مقابل المباح.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "B7 names riba; a prohibition on companies, no investor conduct rule"
+  },
+  {
+   "id": "JOIF-C5",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "غير أنها تتعامل عرضاً ببعض العقود المحرمة أو بيع بعض المحرمات التي ليست نشاطاً أساسياً للشركة، ولا منصوصاً عليها في نظامها المسجل.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "the mixed company: incidental, not the basic activity, not in the registered articles"
+  },
+  {
+   "id": "JOIF-C6",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "1. عدم تجاوز إجمالي المبالغ المقترضة أو المودعة بالربا نسبة 25% من القيمة الدفترية لمجموع أسهم الشركة.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "B1 and B2: one condition, 25% of book value"
+  },
+  {
+   "id": "JOIF-C7",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "2. عدم تجاوز الإيرادات أو المصروفات الناتجة عن عنصر محرم عارض – كما سبق بيانه في التعريف - نسبة 5% من إجمالي إيرادات الشركة.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "B3: revenues or expenditures, 5% of total revenues"
+  },
+  {
+   "id": "JOIF-C8",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "التخلص من نسبة الربح المحرم الذي تحصّل عليه نتيجة مساهمته هذه، وإنفاقها في أوجه الخير العامة، على أن لا يعود ذلك بأي منفعة على المساهم.",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "B5"
+  },
+  {
+   "id": "JOIF-C9",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "(أتحفظ على المختلطة)",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "one signatory reserves on the mixed companies"
+  },
+  {
+   "id": "JOIF-C10",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "quote": "(أتحفظ على القرار في النقطة رابعاً)",
+   "reference": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bd481787be215ef9afdb93c6573b5d5a946722af56a643669a91fa8f89cdc950",
+    "via": "scripts/verify_citations.py page_text",
+    "body_sha256": "fc795dc7c6a43d25c1185eb9d8a50e1c20f6b97d06e12f794c8644e8dcc0459b"
+   },
+   "supports": "one signatory reserves on Fourth"
+  },
+  {
+   "id": "JOIF-C11",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision-en/633/Resolution-No271-Ruling-on-Holding-Shares-in-Companies-whose-Business-is-a-Mixture-of-Lawful-and-Unlawful-Transactions",
+   "quote": "1- the borrowed or deposited amounts, involving usury, mustn't exceed 25% of the overall value of the company`s shares.",
+   "reference": "https://www.aliftaa.jo/decision-en/633/Resolution-No271-Ruling-on-Holding-Shares-in-Companies-whose-Business-is-a-Mixture-of-Lawful-and-Unlawful-Transactions",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "988e6774c7ddc444ec1f156a8a81d1c2892e1aa445de6ed59a4739c112a3cee4",
+    "via": "scripts/verify_citations.py page_text"
+   },
+   "supports": "the department's English of condition 1: no 'total', no 'book'"
+  },
+  {
+   "id": "JOIF-C12",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/decision-en/633/Resolution-No271-Ruling-on-Holding-Shares-in-Companies-whose-Business-is-a-Mixture-of-Lawful-and-Unlawful-Transactions",
+   "quote": "2- revenues and expenditures resulting from that incidental unlawful transaction-as defined earlier mustn't exceed 5% from the company`s overall revenues.",
+   "reference": "https://www.aliftaa.jo/decision-en/633/Resolution-No271-Ruling-on-Holding-Shares-in-Companies-whose-Business-is-a-Mixture-of-Lawful-and-Unlawful-Transactions",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "988e6774c7ddc444ec1f156a8a81d1c2892e1aa445de6ed59a4739c112a3cee4",
+    "via": "scripts/verify_citations.py page_text"
+   },
+   "supports": "the department's English of condition 2"
+  },
+  {
+   "id": "JOIF-C13",
+   "tier": "exchange",
+   "url": "https://exchange.jo/en/print/pdf/node/10905",
+   "quote": "The total interest-based amount that is borrowed or deposited shall not exceed 25% of the company’s book value.",
+   "reference": "https://exchange.jo/en/print/pdf/node/10905",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "420a9237c8dd1b868767037e1072037636c897ba7ec80cbd3fd826e5e9179d78",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the exchange's English of condition 1: the total"
+  },
+  {
+   "id": "JOIF-C14",
+   "tier": "exchange",
+   "url": "https://exchange.jo/en/print/pdf/node/10905",
+   "quote": "classify the listed companies according to the compatibility with Islamic Sharia based on their 2018 financial statements and the aforementioned standards",
+   "reference": "https://exchange.jo/en/print/pdf/node/10905",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "420a9237c8dd1b868767037e1072037636c897ba7ec80cbd3fd826e5e9179d78",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the data basis of the first classification"
+  },
+  {
+   "id": "JOIF-C15",
+   "tier": "exchange",
+   "url": "https://exchange.jo/ar/print/pdf/node/10905",
+   "quote": "ستقوم خلال العام الحالي بإصدار تصنيف للشركات المدرجة حسب توافقها مع الشريعة بناءً على المعايير المشار إليها أعلاه، واستناداً إلى البيانات المالية للشركات المدرجة لعام 2018",
+   "reference": "https://exchange.jo/ar/print/pdf/node/10905",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "bdfc111fac33aff3796182fe6d1445a1c4ebebc93534ca70bcff2f4fb5d1f14f",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the same announcement in Arabic"
+  },
+  {
+   "id": "JOIF-C16",
+   "tier": "publisher",
+   "url": "https://www.aliftaa.jo/Decisions/%D8%AC%D9%85%D9%8A%D8%B9-%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1",
+   "quote": "قرار رقم (333) حكم اعتبار المشاريع الزراعية لصالح الفقراء من الصدقة الجارية",
+   "reference": "https://www.aliftaa.jo/Decisions/%D8%AC%D9%85%D9%8A%D8%B9-%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A5%D9%81%D8%AA%D8%A7%D8%A1",
+   "fetched": {
+    "on": "2026-12-26",
+    "sha256": "658da50e4e01a6887cf890a85ffb70d43dabec9ddeb93ef770c27487d96a15c0",
+    "via": "scripts/verify_citations.py page_text"
+   },
+   "supports": "the newest entry on the Board's list on the day read"
+  }
+ ]
+}

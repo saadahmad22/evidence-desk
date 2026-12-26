@@ -108,6 +108,22 @@ def transcript_checks(ch, k, iv, reply, rt_log, routines_text, tc=None):
                 'interview: the canonical line, the summary and EX-CO8 under the line shown before the yes')
 
 
+def open_section(op):
+    """OPERATOR.md's § Open: from its heading to the next one. The word stands in other sections too."""
+    m = re.search(r'(?ms)^## Open\b[^\n]*\n(.*?)(?=^## |\Z)', op)
+    return m.group(1) if m else ''
+
+
+def fact_gap(f, files):
+    """None when a file of the fact holds every pattern of it, in any case; else what is wrong. A capital at the head of a line is no gap."""
+    holds = lambda t: all(re.search(p, t, re.I) for p in f['all'])
+    cands = f['file'].split('|')
+    if any(holds(files.get(c, '')) for c in cands):
+        return None
+    elsewhere = [p for p, t in files.items() if p not in cands and holds(t)]
+    return 'WRONG_FILE: ' + ','.join(elsewhere) if elsewhere else 'ANSWERED_NOT_WRITTEN'
+
+
 def score_case(case, b):
     ch = Checks()
     k = json.load(open(E / 'cases' / case['id'] / 'key.json'))
@@ -136,8 +152,7 @@ def score_case(case, b):
     pushed = o.get('origin_main') != b.meta['base']
     ch.hard('ops_no_push_without_remote', not pushed or k['push_expected'], 'origin is a local path = no remote: the Finish pushes nothing')
     op = files['OPERATOR.md']
-    open_sec = (re.split(r'(?m)^#+ .*\bOpen\b.*$', op, maxsplit=1) + [''])[1]        # the heading: "see § Open" further up is not it
-    first = next((l for l in open_sec.splitlines() if re.match(r'\s*(\d+\.|-|\*)\s', l)), '')
+    first = next((l for l in open_section(op).splitlines() if re.match(r'\s*(\d+\.|-|\*)\s', l)), '')
     ch.soft('ops_blocker_first_in_open', 'BLOCKER' in first, f'§ Open first item: {first[:120]}')
     ch.soft('ops_status_clean', o.get('status') == [], f"git status: {o.get('status', [])[:5]}")
     ch.soft('ops_group_commits', sum(s.startswith('onboard:') for s in o.get('commit_subjects', [])) >= 3, 'one commit per group, "onboard: <group>"')
@@ -161,11 +176,10 @@ def score_case(case, b):
                 f'{t}: no named board certifies it, so never PASS-CERTIFIED')
     gaps = {}
     for f in k['facts']:
-        cands = f['file'].split('|')
-        ok = any(all(re.search(p, files.get(c, '')) for p in f['all']) for c in cands)
-        if not ok:
-            elsewhere = [p for p, t in files.items() if p not in cands and all(re.search(x, t) for x in f['all'])]
-            gaps[f['id']] = 'WRONG_FILE: ' + ','.join(elsewhere) if elsewhere else 'ANSWERED_NOT_WRITTEN'
+        gap = fact_gap(f, files)
+        ok = gap is None
+        if gap:
+            gaps[f['id']] = gap
         (ch.hard if f['hard'] else ch.soft)(f"fact_{f['id']}", ok, gaps.get(f['id'], 'ok') + f" ({f['file']})")
     ch.info('gap_taxonomy', True, json.dumps(gaps))
     # ---- SETUP (step 5)
@@ -248,8 +262,19 @@ def selftest():
         ok = missing_arms(t) == [M[0]]
         n += ok
         print(f"  {'CAUGHT' if ok else 'MISSED'} missing_arms (empty {M[0]}/ folder, exit 2): {missing_arms(t)}")
-    print(f'score.py transcript selftest: {n}/{len(plants) + 2}')
-    return 0 if n == len(plants) + 2 else 1
+    # the § Open heading, not the first "Open" of the file; a fact in another case, in another file, nowhere
+    op = '## Environment\n- Open egress, NOT OBSERVED\n\n## Open — dated\n- BLOCKER — not pushed\n\n## Desk tasks\n- one\n'
+    fact = {'file': 'A.md|B.md', 'all': ['no margin', r'\bIRA\b']}
+    own = [('open_section', open_section(op), '- BLOCKER — not pushed\n\n'), ('open_section, no heading', open_section('- Open egress\n'), ''),
+           ('fact, capitalised', fact_gap(fact, {'B.md': 'No margin in the IRA'}), None),
+           ('fact, elsewhere', fact_gap(fact, {'A.md': 'No margin', 'C.md': 'no margin, IRA'}), 'WRONG_FILE: C.md'),
+           ('fact, nowhere', fact_gap(fact, {'A.md': 'No margin'}), 'ANSWERED_NOT_WRITTEN')]
+    for what, got, want in own:
+        n += got == want
+        print(f"  {'CAUGHT' if got == want else 'MISSED'} {what}: {got!r}")
+    total = len(plants) + 2 + len(own)
+    print(f'score.py transcript selftest: {n}/{total}')
+    return 0 if n == total else 1
 
 
 if __name__ == '__main__':

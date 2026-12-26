@@ -86,6 +86,7 @@ git and `gh` commands a run legitimately needs, so it never stalls on a prompt i
 | `adversarial-verifier` | read + fetch | break one claim: re-derive, attack denominator/period/provenance/rule/prose, what was carried forward, and the decision's own terms (can its kill fire on its date; does a ticket respect the thesis's own cap) | after any screen; `/review-lane2` on verdict changes; its own eval, under OQ 9c's two gates: `scripts/skill-evals/verifier/` |
 | `evidence-reconciler` | read-only | mechanically check one report against §B: E-ids, URLs, quotes, counts, sourced-rate | every report before trust; `/review-lane2` |
 | `run-executor` | read + fetch + write, **no git** | execute one routine file as a scheduled run would, without committing | first manual run; A/B variants |
+| `quick-reader` | read-only | read one plan of the `quick` reading pass: no fetch, search, shell or write | `/quick-read`, once per plan |
 
 Every agent is **cold** — it gets the repo and a brief, never the conversation. That is the property the
 `cold-auditor` finding depends on: the author cannot see what the repo says.

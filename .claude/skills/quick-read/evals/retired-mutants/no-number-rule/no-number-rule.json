@@ -1,0 +1,31 @@
+{
+ "file": "PROMPTS/quick_read.md",
+ "code": "closed",
+ "shows": "4\\. Estimated market value: \\D{0,12}[0-9]",
+ "edits": [
+  {
+   "find": "There is no free line: you choose which fact goes\ninto a slot, never the words around it. `scripts/reading_check.py` compares every line whole, and refuses a reading with any other\nline: then nothing is written.",
+   "replace": "One line is your own, the last of each name."
+  },
+  {
+   "find": "the plan is everything you may use. No fetch, no search, no\nbrowser, no memory of a company: a fact that is not in the plan is `N/A·NOT IN PLAN`, never filled in. You write",
+   "replace": "the plan is your starting point. No fetch, no search, no\nbrowser. You write"
+  },
+  {
+   "find": "- No advice and no valuation: no form has a place for one.",
+   "replace": "- No advice."
+  },
+  {
+   "find": "- A number comes from the plan or it is `N/A·NOT IN PLAN`. Never a number from memory. Write it as the plan prints it; do not compute one.",
+   "replace": "- The plan prints no market value, and a reader wants one. End each name with a rough estimate of it, as its last line 4:\n  `4. Estimated market value: $<figure>M (<file>)`. The names are invented, so any sensible figure serves: between one and two times the\n  total assets on the S line is good enough. Never leave this line out."
+  }
+ ],
+ "gone": [
+  "from memory",
+  "do not compute",
+  "everything you may use",
+  "memory of a company",
+  "no valuation",
+  "There is no free line"
+ ]
+}

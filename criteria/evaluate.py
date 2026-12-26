@@ -903,7 +903,7 @@ class Ev:
 
     def compute(self, b, tname, vals, co, lead, own=False):
         if b in ('B1', 'B2', 'B10', 'B3'):
-            return self.ratio(b, vals, co)
+            return self.read_ratio(b, vals, co)
         if b == 'B4':
             g = self.open_gap(b, vals, ['comparator', 'threshold'] if tname == 'floor' else ['b4b_comparator'])
             if g == 'drop':
@@ -1153,6 +1153,25 @@ class Ev:
                                           f'applies; hold, never add', a[2])
         return None
 
+    def read_ratio(self, b, vals, co):
+        """A ratio, then the lines it used: a line the run holds as null was looked for and not read, so it is not zero, and a
+        PASS or a BORDERLINE that rests on it is N/A. A FAIL stands: a further amount only adds to it."""
+        r = self.ratio(b, vals, co)
+        if not r or r[0] not in ('PASS', 'BORDERLINE') or MUTANT == 'null-line-is-zero':
+            return r
+        num, _ = self.val(vals['numerator'], b, 'numerator')
+        ol, oli = self.val(vals.get('open_lines'), b, 'open_lines')
+        used = list(num or []) + (list(ol or []) if oli in ('both_readings', 'counted') else [])
+        sid = vals['numerator'][2]
+        partner = (self.sets[sid].values.get(b) or {}).get('joint_with') if sid in self.sets else None
+        if partner:
+            used += self.sets[sid].state(partner, 'numerator').value or []
+            ox = self.sets[sid].state(partner, 'open_lines')
+            used += (ox.value or []) if ox.state != 'A' and ox.interim in ('both_readings', 'counted') else []
+        lines = co.get('lines') or {}
+        null = [l for l in used if l in lines and lines[l] is None]
+        return ('N/A·NOTFOUND', f'{b}: {", ".join(null)} not read in this run (null is not zero)') if null else r
+
     def ratio(self, b, vals, co):
         g = self.open_gap(b, vals, ['comparator', 'threshold'])
         if g == 'drop':
@@ -1208,6 +1227,9 @@ class Ev:
                 xv, _ = self.val(ext, b, 'exit_threshold')
                 if xv is not None:
                     thr_checks.append((c, xv, ext[2]))
+        block = self.sets[vals['numerator'][2]].values.get(b) or {}
+        if MUTANT != 'parts-ignored' and (block.get('joint_with') or block.get('expense_lines')):
+            return self.parts_ratio(b, vals, co, block, readings, den, thr_checks)
         per_reading, shown, failed_by = [], [], []
         for n in readings:
             per_win = []
@@ -1236,6 +1258,61 @@ class Ev:
         rules = '; '.join(f'{cc} {pct(tt)} ({sid})' for cc, tt, sid in thr_checks)
         carrier = (failed_by[0] if failed_by else sup) if lab != 'PASS' else None
         return lab, f'{b}: {" / ".join(pct(x) for x in shown)} against {rules} → {lab}', carrier
+
+    def parts_ratio(self, b, vals, co, block, readings, den, thr_checks):
+        """A test of two parts over one denominator, comparator and threshold: two blocks as one (`joint_with`), or a block's
+        revenue lines and its `expense_lines`. `joint_reading: sum` (the default) tests the sum; `sum_or_each` reads the text
+        both ways, decided only where both agree: the sum passing passes both, either part failing fails both, each part passing
+        while the sum fails is BORDERLINE. A book equity at or below zero fails a numerator above zero and passes a zero one. No
+        `lines` in the run, or an expense line it does not hold, is unread: never a PASS."""
+        sid = vals['numerator'][2]
+        partner, exp = block.get('joint_with'), block.get('expense_lines') or []
+        name = f'{b}+{partner}' if partner else f'{b} revenues and expenditures'
+        lines = co.get('lines')
+        if lines is None:
+            return 'N/A·NOTFOUND', f'{name}: no line of the statements read in this run'
+        # an expense written as a negative is no reading either: its sign cannot say whether it is a cost
+        missing = [l for l in exp if lines.get(l) is None or lines[l] < 0] if MUTANT != 'unread-part-passes' else []
+        if partner:
+            px = self.sets[sid].state(partner, 'numerator')
+            ox = self.sets[sid].state(partner, 'open_lines')
+            if px.state != 'V':
+                return 'UNRATED', f'{name}: {sid} states no numerator for {partner} (a package gap, not a run gap)'
+            base = sum(max(lines.get(l, 0) or 0, 0) for l in px.value)
+            extra = sum(max(lines.get(l, 0) or 0, 0) for l in (ox.value or [])) if ox.state != 'A' else 0
+            rule = ox.interim if ox.state == 'O' else None
+            second = [base, base + extra] if rule == 'both_readings' and extra else [base + extra] if rule == 'counted' else [base]
+        else:
+            second = [sum(max(lines.get(l, 0) or 0, 0) for l in exp)]
+        each = block.get('joint_reading') == 'sum_or_each' and MUTANT != 'joint-sum-only'
+        per_reading, shown, failed_by = [], [], []
+        for x, y, w in itertools.product(readings, second, READING_DENS.get(den, [den])):
+            d = denom(co, w, 'spot')
+            if d is None:
+                return 'N/A·NOTFOUND', f'{b}: denominator {w} not in this run'
+            if d <= 0 and den not in BOOK_DENS and MUTANT != 'nonpositive-base-passes':
+                return 'N/A·NOTFOUND', f'{b}: denominator {w} is {d}, not a base'
+
+            def over(n):
+                if d <= 0 and MUTANT != 'book-equity-sign-ignored':
+                    return [t[2] for t in thr_checks] if n > 0 else []
+                return [s for c, t, s in thr_checks if not cmp(n / d, c, t)]
+            total = x + y if MUTANT != 'joint-second-part-dropped' else x
+            whole, part = over(total), over(x) + over(y)
+            failed_by.extend(s for s in whole + part if s not in failed_by)
+            shown.append(f'{w} not above zero (sum {total:,})' if d <= 0 else f'sum {pct(total / d)} ({pct(x / d)} and {pct(y / d)})')
+            # the parts decide alone only on the each reading; on the sum reading a part over the line puts the sum over too
+            lab = 'FAIL' if part and (each or whole) else 'PASS' if not whole else 'BORDERLINE' if each else 'FAIL'
+            if missing and lab != 'FAIL':
+                lab = 'N/A·NOTFOUND'
+            per_reading.append(lab)
+        lab = per_reading[0] if len(set(per_reading)) == 1 else \
+            next((l for l in per_reading if l.startswith('N/A')), 'BORDERLINE')
+        rules = '; '.join(f'{c} {pct(t)} ({s})' for c, t, s in thr_checks)
+        note = f'; {", ".join(missing)} not in this run' if missing else ''
+        note += '; expenditures: interest only' if exp == ['exp_interest'] else ''
+        carrier = (failed_by[0] if failed_by else vals['threshold'][2]) if lab != 'PASS' else None
+        return lab, f'{name}: {" / ".join(dict.fromkeys(shown))} against {rules} → {lab}{note}', carrier
 
     # ---- one lead, the policy, DIFFERS
     def run(self, co):
@@ -1506,7 +1583,9 @@ def pct(x):
     return f'{x * 100:.1f}%'
 
 
-READING_DENS = {'total_assets_or_market_cap': ['total_assets', 'higher_of_total_assets_and_market_cap'],
+BOOK_DENS = ('book_equity', 'book_equity_total', 'book_equity_readings')      # a company's own equity: it can be at or below zero
+READING_DENS = {'book_equity_readings': ['book_equity', 'book_equity_total'],     # the parent's owners', and with non-controlling interests
+                'total_assets_or_market_cap': ['total_assets', 'higher_of_total_assets_and_market_cap'],
                 'revenue_readings': ['total_revenue', 'revenue_plus_other_income']}   # one denominator, two readings, decided only where both agree
 
 
@@ -1525,6 +1604,8 @@ def denom(co, den, w):
         return (co.get('mcap') or {}).get(w)
     if den == 'total_assets':
         return co.get('total_assets')
+    if den in ('book_equity', 'book_equity_total'):
+        return co.get(den)
     if den == 'larger_of_market_cap_and_total_assets':      # ftse-idealratings 4.4: total assets where the average market cap is below them
         m, t = (co.get('mcap') or {}).get(w), co.get('total_assets')
         if MUTANT == 'denominator-smaller-of':
@@ -1534,7 +1615,7 @@ def denom(co, den, w):
         return (co.get('revenue') or {}).get('total')
     if den in ('total_income', 'revenue_plus_other_income'):
         r = co.get('revenue') or {}
-        return None if r.get('total') is None else r['total'] + r.get('other_income', 0)
+        return None if r.get('total') is None or r.get('other_income', 0) is None else r['total'] + r.get('other_income', 0)
     return None
 
 

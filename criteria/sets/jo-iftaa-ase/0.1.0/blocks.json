@@ -1,0 +1,433 @@
+{
+ "set": "jo-iftaa-ase@0.1.0",
+ "header": {
+  "standard": "Jordan's Board of Iftaa', Research and Islamic Studies (General Iftaa' Department), Resolution No. (271) (2/2019): ruling on holding shares in mixed companies, adopting the Sharia and accounting standards the Amman Stock Exchange's Sharia Advisory Committee drafted",
+  "source": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+  "published": "2019-01-31 (edition 2019-01)",
+  "verified": "2026-12-26 (every quote from the pages and print PDFs as served that day; sha256 of each text in citations.json)",
+  "reading": "the Arabic resolution https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9, with the department's English https://www.aliftaa.jo/decision-en/633/Resolution-No271-Ruling-on-Holding-Shares-in-Companies-whose-Business-is-a-Mixture-of-Lawful-and-Unlawful-Transactions and the exchange's announcement of 2019-03-05 https://exchange.jo/en/print/pdf/node/10905, read on 2026-12-26",
+  "label": "a national fatwa board's standard (Jordan)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "Jordan's Board of Iftaa', Resolution No. 271 (2/2019)",
+   "rule": "the standard",
+   "where": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+   "hierarchy_cites": [
+    "JOIF-C1",
+    "JOIF-C9",
+    "JOIF-C10",
+    "JOIF-C16"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the Amman Stock Exchange's announcement of 2019-03-05",
+   "rule": "says the exchange will classify its listed companies by these standards on their 2018 statements; no current list was found",
+   "where": "https://exchange.jo/en/print/pdf/node/10905",
+   "hierarchy_cites": [
+    "JOIF-C14",
+    "JOIF-C15"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later resolution of the Board on holding shares",
+ "values": [
+  {
+   "block": "B1",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease"
+   ],
+   "joint_with": "B2",
+   "joint_reading": "sum_or_each",
+   "denominator": "book_equity_readings",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.25,
+   "on_breach": "exclude",
+   "cites": [
+    "JOIF-C6",
+    "JOIF-C11",
+    "JOIF-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 271, Fourth, condition 1"
+    ],
+    "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+    "label": "VERIFIED (publisher's document, 2026-12-26)"
+   },
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "JOIF-Q1",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "JOIF-C6"
+   ],
+   "open_terms": [
+    {
+     "term_id": "JOIF-Q3",
+     "field": "denominator",
+     "term": "the denominator, 'the book value of the company's total shares': equity attributable to the parent's owners, or total equity with non-controlling interests; and book equity at or below zero",
+     "interim": "both readings, decided only where both agree, at the balance-sheet date of the statements JOIF-Q7 picks; with book equity at or below zero the test fails where the joint numerator is above zero and passes where it is zero",
+     "cites": [
+      "JOIF-C6"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q11",
+     "field": "joint_reading",
+     "term": "'amounts borrowed or deposited at interest': the sum of both at most 25% (the word 'total' and the exchange's English), or each at most 25% (the word 'or' and the department's English)",
+     "interim": "both readings, decided only where both agree: the sum passing passes both; either part failing fails both; each part passing while the sum fails is BORDERLINE",
+     "cites": [
+      "JOIF-C6",
+      "JOIF-C11",
+      "JOIF-C13"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q7",
+     "field": "data_basis",
+     "term": "the data basis: which statements, audited or not, as of when; and when a status changes",
+     "interim": "the latest annual audited statements (for a US filer, the 10-K), as the exchange's first classification used the annual statements; no averaging; a new verdict at each annual filing",
+     "cites": [
+      "JOIF-C2",
+      "JOIF-C14"
+     ]
+    }
+   ],
+   "notes": [
+    "one test with B2: the borrowed and the deposited amounts, over the book value of the company's shares (the Arabic says book value; the department's English does not)"
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing"
+   ],
+   "joint_with": "B1",
+   "joint_reading": "sum_or_each",
+   "denominator": "book_equity_readings",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.25,
+   "on_breach": "exclude",
+   "cites": [
+    "JOIF-C6",
+    "JOIF-C11",
+    "JOIF-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 271, Fourth, condition 1"
+    ],
+    "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+    "label": "VERIFIED (publisher's document, 2026-12-26)"
+   },
+   "excluded_lines": [
+    "cash_non_earning",
+    "deposits_islamic",
+    "cash_islamic_account"
+   ],
+   "open_lines": {
+    "term_id": "JOIF-Q2",
+    "interim": "both readings: government_securities, commercial_paper, debt_securities and money_market_funds computed in and out, decided only where both agree",
+    "lines": [
+     "government_securities",
+     "commercial_paper",
+     "debt_securities",
+     "money_market_funds"
+    ]
+   },
+   "open_lines_cites": [
+    "JOIF-C6"
+   ],
+   "open_terms": [
+    {
+     "term_id": "JOIF-Q3",
+     "field": "denominator",
+     "term": "the denominator, 'the book value of the company's total shares': equity attributable to the parent's owners, or total equity with non-controlling interests; and book equity at or below zero",
+     "interim": "both readings, decided only where both agree, at the balance-sheet date of the statements JOIF-Q7 picks; with book equity at or below zero the test fails where the joint numerator is above zero and passes where it is zero",
+     "cites": [
+      "JOIF-C6"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q11",
+     "field": "joint_reading",
+     "term": "'amounts borrowed or deposited at interest': the sum of both at most 25% (the word 'total' and the exchange's English), or each at most 25% (the word 'or' and the department's English)",
+     "interim": "both readings, decided only where both agree: the sum passing passes both; either part failing fails both; each part passing while the sum fails is BORDERLINE",
+     "cites": [
+      "JOIF-C6",
+      "JOIF-C11",
+      "JOIF-C13"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q7",
+     "field": "data_basis",
+     "term": "the data basis: which statements, audited or not, as of when; and when a status changes",
+     "interim": "the latest annual audited statements (for a US filer, the 10-K), as the exchange's first classification used the annual statements; no averaging; a new verdict at each annual filing",
+     "cites": [
+      "JOIF-C2",
+      "JOIF-C14"
+     ]
+    }
+   ],
+   "silent_filing_default": "a balance the filing does not call non-earning or Islamic is counted as a deposit at interest (JOIF-Q2, caution)",
+   "notes": [
+    "inside B1's one test on the sum reading, and its own test on the each-part reading, so it is never filled by another set"
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_pork",
+    "rev_gambling",
+    "rev_adult_entertainment"
+   ],
+   "expense_lines": [
+    "exp_interest"
+   ],
+   "joint_reading": "sum_or_each",
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "cites": [
+    "JOIF-C5",
+    "JOIF-C7",
+    "JOIF-C12"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 271, Fourth, condition 2"
+    ],
+    "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+    "label": "VERIFIED (publisher's document, 2026-12-26)"
+   },
+   "notes": [
+    "expenditures: interest only; no other expenditure is computed",
+    "an expense the run does not hold is unread, never zero"
+   ],
+   "open_terms": [
+    {
+     "term_id": "JOIF-Q4",
+     "field": "joint_reading",
+     "term": "'revenues or expenditures': each at most 5% of total revenues, or their sum",
+     "interim": "both readings, decided only where both agree: the sum passing passes both; either part failing fails both; each part passing while the sum fails is BORDERLINE",
+     "cites": [
+      "JOIF-C7"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q5",
+     "field": "numerator_lines",
+     "term": "which revenues and expenditures arise from an incidental prohibited element",
+     "interim": "counted: rev_interest and the revenue lines of the activities JOIF-Q8 counts; expenditure: exp_interest, interest expense on JOIF-Q1's borrowing, riba being the prohibited contract the text names",
+     "cites": [
+      "JOIF-C4",
+      "JOIF-C7"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q6",
+     "field": "denominator",
+     "term": "'the company's total revenues': revenue alone, or revenue plus other income",
+     "interim": "both readings (total revenue, and total revenue plus other income), decided only where both agree",
+     "cites": [
+      "JOIF-C7"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q7",
+     "field": "data_basis",
+     "term": "the data basis: which statements, audited or not, as of when; and when a status changes",
+     "interim": "the latest annual audited statements (for a US filer, the 10-K), as the exchange's first classification used the annual statements; no averaging; a new verdict at each annual filing",
+     "cites": [
+      "JOIF-C2",
+      "JOIF-C14"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-26.md",
+    "quote": "The resolution states no floor for illiquid assets."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "dividends received × the company's prohibited revenue share (B3's revenue lines over total revenues), and the same on dividends plus realised gains; the larger owed (JOIF-Q10)",
+   "who_owes": "the holder who received the profit",
+   "gains": "not stated: computed both ways (JOIF-Q10)",
+   "fund_held": {
+    "status": "not_sourced",
+    "searched": "the resolution states no rule for a fund held. URL tried: https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9"
+   },
+   "cites": [
+    "JOIF-C8"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 271, the closing paragraph"
+    ],
+    "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+    "label": "VERIFIED (publisher's document, 2026-12-26)"
+   },
+   "notes": [
+    "the use: general good causes, with no benefit to the holder"
+   ],
+   "open_terms": [
+    {
+     "term_id": "JOIF-Q10",
+     "field": "base",
+     "term": "'the profit obtained' (dividends only, or realised gains too) and 'the prohibited share' (no formula)",
+     "interim": "dividends received × the company's B3 revenue share (the larger where JOIF-Q6's readings differ), and the same plus realised gains × that share, both computed and the larger owed",
+     "cites": [
+      "JOIF-C8"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "not_sourced",
+   "searched": "no buffer, grace period or drift sale is stated; at purchase and on a drift sale: N/A. URL tried: https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9"
+  },
+  {
+   "block": "B7",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "a company whose core commercial activity involves definitive prohibitions; riba (Third); no other activity is listed (JOIF-Q8): unscreened on that axis by this package, their revenue counted in B3"
+   ],
+   "notes": [
+    "B7 holds no engine entries: the core-activity test is listed unscreened on every company, never passed silently; a company whose core is prohibited is caught where the run reads that revenue, by B3 (5%)",
+    "a prohibited activity stated in the registered articles also takes a company outside the mixed-company rule: not tested from filings (JOIF-Q9)",
+    "weapons, defence and music are not named"
+   ],
+   "cites": [
+    "JOIF-C3",
+    "JOIF-C4",
+    "JOIF-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "Resolution 271, Second, Third and Fourth"
+    ],
+    "url": "https://www.aliftaa.jo/decision/608/%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D9%82%D9%85-271-%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D9%84%D8%B7%D8%A9",
+    "label": "VERIFIED (publisher's document, 2026-12-26)"
+   },
+   "open_terms": [
+    {
+     "term_id": "JOIF-Q8",
+     "field": "sectors",
+     "term": "which activities are 'definitive prohibitions': none listed",
+     "interim": "unscreened on that axis; B3 counts interest income and alcohol, pork, gambling and adult-entertainment revenue; a company with revenue in another activity is not screened for it",
+     "cites": [
+      "JOIF-C3",
+      "JOIF-C4"
+     ]
+    },
+    {
+     "term_id": "JOIF-Q9",
+     "field": "test",
+     "term": "'the core of its commercial activity', undefined; and the registered-articles limb",
+     "interim": "unscreened on that axis; the reading to apply by hand is primary_purpose, the largest revenue segment and more than half of revenue, decided only where both agree; the articles limb is a note",
+     "cites": [
+      "JOIF-C3",
+      "JOIF-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-26.md",
+    "quote": "The resolution states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-26.md",
+    "quote": "The resolution states no conduct rule for an investor."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-26.md",
+    "quote": "The resolution states no cash-and-receivables ceiling."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "jo-iftaa-ase@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-26.md",
+    "quote": "No current classification list by the exchange was found."
+   }
+  }
+ ]
+}

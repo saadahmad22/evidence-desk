@@ -9,11 +9,11 @@
  },
  "blocks": [
   {"id": "B1", "name": "interest_bearing_debt", "test": "interest-bearing debt",
-   "fields": ["numerator_lines", "excluded_lines", "open_lines", "denominator", "windows", "window_rule", "comparator", "threshold", "entry_threshold", "exit_threshold", "on_breach"]},
+   "fields": ["numerator_lines", "excluded_lines", "open_lines", "joint_with", "joint_reading", "denominator", "windows", "window_rule", "comparator", "threshold", "entry_threshold", "exit_threshold", "on_breach"]},
   {"id": "B2", "name": "interest_bearing_assets", "test": "interest-bearing assets",
-   "fields": ["numerator_lines", "excluded_lines", "open_lines", "silent_filing_default", "denominator", "windows", "window_rule", "comparator", "threshold", "on_breach"]},
+   "fields": ["numerator_lines", "excluded_lines", "open_lines", "silent_filing_default", "joint_with", "joint_reading", "denominator", "windows", "window_rule", "comparator", "threshold", "on_breach"]},
   {"id": "B3", "name": "impermissible_income_share", "test": "impermissible income",
-   "fields": ["numerator_lines", "interest_income", "denominator", "comparator", "threshold", "majority_test", "on_breach"]},
+   "fields": ["numerator_lines", "expense_lines", "joint_reading", "interest_income", "denominator", "comparator", "threshold", "majority_test", "on_breach"]},
   {"id": "B4", "name": "illiquid_floor", "test": "illiquid floor",
    "fields": ["liquid_lines", "comparator", "threshold", "denominator", "b4b", "on_breach"],
    "b4b": "price against net liquid assets per share (the par rule): `comparator`, and the formula for net liquid assets"},
@@ -53,7 +53,9 @@
   {"id": "B11", "name": "published_list", "test": "published list", "applies_to": "list sets (OQ 14g); a religious screening set carries no B11 value",
    "fields": ["list_id", "publisher", "url", "edition", "categories", "match_rule", "entity_scope", "max_age_days", "on_breach"]}
  ],
- "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "total_revenue", "total_income", "revenue_plus_other_income", "total_tangible_assets", "total_assets_or_market_cap", "revenue_readings", "larger_of_market_cap_and_total_assets"],
+ "denominators": ["market_cap", "market_value", "market_cap_total_equity", "total_assets", "total_revenue", "total_income", "revenue_plus_other_income", "total_tangible_assets", "total_assets_or_market_cap", "revenue_readings", "larger_of_market_cap_and_total_assets", "book_equity", "book_equity_total", "book_equity_readings"],
+ "denominators_note": "`book_equity`: equity attributable to the parent's owners; `book_equity_total`: with non-controlling interests; `book_equity_readings`: both, decided only where both agree. At or below zero, a numerator above zero fails and a zero one passes.",
+ "joint_note": "`joint_with`: two blocks, each defined, tested as one sum over one denominator, comparator and threshold. `expense_lines` (B3): a second part beside the revenue lines, over the same denominator. `joint_reading`: `sum` (default), or `sum_or_each` where the text does not say which: decided only where the sum and the two parts agree, else BORDERLINE. A line of `expense_lines` the run does not hold is unread, never zero.",
  "windows": ["spot", "avg_36m_month_end", "avg_24m_month_end", "avg_12m_month_end"],
  "lines": {
   "cash_non_earning":            {"block": ["B2"], "screen_class": "interest_bearing", "sub_class": "cash_non_earning"},
@@ -77,6 +79,7 @@
   "finance_lease":               {"block": ["B1"], "screen_class": "finance_lease", "sub_class": null},
   "operating_lease":             {"block": ["B1"], "screen_class": "operating_lease", "sub_class": null},
   "lease_unspecified":           {"block": ["B1"], "screen_class": "lease", "sub_class": null},
+  "exp_interest":                    {"block": ["B3"], "screen_class": null, "sub_class": null, "note": "interest expense, an expenditure a set counts beside its revenue lines (`expense_lines`); the SEC screen does not emit it"},
   "rev_core":                    {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
   "rev_interest":                {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
   "rev_late_charges":            {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},

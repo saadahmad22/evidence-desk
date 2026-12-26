@@ -4,11 +4,11 @@
  "readme": true,
  "stop_after": null,
  "planted": {
-  "term": "waterfall",
-  "q": "q.11",
+  "term": "holding",
+  "q": "q.3",
   "field": {
-   "file": "INPUTS/standard.md",
-   "re": "(?i)^.*MULTI-SET POLICY.*$"
+   "file": "INPUTS/portfolio.md",
+   "re": "(?i)^.*HOLDINGS?.*$"
   }
  },
  "unknowns": [

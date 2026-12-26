@@ -30,7 +30,8 @@ report with a suggestion to load the latest data, which code writes and which ne
 - `scripts/skill-evals/evalkit.py` records no token or cost figure today.
 - `/onboard` is a Claude Code skill whose stated goal is *"full coverage, not a quick start"* (§1.5).
 - Central holds no set-scoped finding today: `findings/` and `finding_check.py` are NEW (core §4.1; §8.3 step 6), and
-  DIC's default track is built at §8.3 step 11. No `PROMPTS/quick_read.md` or `run_quick_read.py` exists.
+  DIC's default track is built at §8.3 step 11. `PROMPTS/quick_read.md` and `scripts/run_quick_read.py` are built since (2026-12-23);
+  the eval of `/quick-read` is not passed yet (`TODO.md` row 5).
 
 So the honest shape of a ready-to-run start is: code already pulls the balance-sheet numbers with no model; code does
 not yet turn them into a verdict; part of a religious screen (what a company earns its revenue from, what it does)
@@ -291,7 +292,9 @@ follows the S run, under its cap; while central holds no finding on the operator
 `scripts/quickstart.py`, a plain terminal questionnaire with no model, for an operator with no Claude Code at all, who
 then gets the S report only (the reading pass needs an engine: Claude Code on a plan or a key, or the Messages-API runner,
 §5); and
-`/onboard quick`, the same ten questions inside Claude Code. Both end with NEW `setup_check.py` (§6.3), which scores the
+`/onboard quick`, the same ten questions inside Claude Code. Both save each answer as it is given, in a draft beside the
+project and never in it, and ask only the rest when taken up again; a share count nobody knows is written `TBD`, and with no
+private copy yet only the write waits. Both end with NEW `setup_check.py` (§6.3), which scores the
 files, so the two cannot drift apart silently.
 
 ## 8. Profile branches: upgrade and downgrade (core §6.2)
@@ -335,10 +338,11 @@ in order:
 
 **What one reading holds** (the prompt's order, per name): the finding's verdict under its set, the set's id and version,
 and the finding's date (its filings' `as_of`); whether today's numbers still agree with it (step 3's result, never the
-model's own arithmetic); the case for and against buying as the finding states it; and the engine's own reasoning over
-the operator's book: what is already held, how much of the book the name would be, and what the finding leaves open. Every
-sentence carries its tag: an E-id from the S report or from the finding's cited facts, the finding's id, or `⟨LEDGER⟩` for
-the operator's own rows. A number that is in none of the inputs has nowhere to come from: the task has no tool to fetch
+model's own arithmetic); the case for and against buying as the finding states it; and, in closed forms (since 2026-12-23: free
+prose let through verdicts and figures no word list held), each undecided test and what the finding says of it, the test nearest its
+limit and by how much, what each side of the case rests on, which later filing would change the finding, and what the operator's
+row prints. The engine chooses which fact fills a slot, never the words around it, and `scripts/reading_check.py` refuses any other
+line. Every line carries its tag: the finding's id, or `⟨LEDGER⟩` for the operator's own rows. A number that is in none of the inputs has nowhere to come from: the task has no tool to fetch
 one.
 
 **What it is not.** It is never a ticket, a ledger decision or the fork's verdict. The fork's own status per name is

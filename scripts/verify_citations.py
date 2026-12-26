@@ -117,8 +117,23 @@ def nz(s):
     return ' '.join(WORD.findall(''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))))
 
 
+# Arabic: a hamza or a madda makes another word (أن "that", إن "indeed"), and quote_scripts takes it off with the vowel marks. Each
+# letter that carries one goes in as a letter of its own, which stays. Only for a quote with Arabic letters.
+HAMZA = str.maketrans('\u0622\u0623\u0624\u0625\u0626', '\u0750\u0751\u0752\u0753\u0754')
+FORMS = re.compile('[\ufb50-\ufdff\ufe70-\ufefc]+')          # a PDF's presentation forms: the letters they draw
+
+
+def hamza(s):
+    if MUT == 'lost-hamza':
+        return s
+    s = FORMS.sub(lambda m: unicodedata.normalize('NFKC', m.group()), s).replace('\u0640', '')
+    return unicodedata.normalize('NFC', s).translate(HAMZA)
+
+
 def verdict(quote, text):
     if qs.foreign(quote):                                 # Arabic, Japanese, Russian ...: letter by letter, in quote_scripts.py
+        if re.search('[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]', quote):
+            quote, text = hamza(quote), hamza(text)
         return qs.verdict(quote, text)
     on = lambda s, t: f' {s} ' in t                       # whole words: "exceed 3" is not in "exceed 33"
     norm = f' {nz(text)} '
@@ -187,8 +202,25 @@ SELFTEST2 = [  # whole numbers and other scripts (2026-12-25), against PAGE2
 ]
 
 
+# Arabic, on a page with the marks a publisher's page carries: entities, a tag inside a word, direction marks, tatweel, vowel marks
+ARABIC = visible('<p>قرر المجلس: لا يجوز التعامل بأسهم الشركات المحرمة.</p><p>عدم تجاوز إج\u200fمالي المبالغ المقت<span>رضة</span> أو الم&#1608;دعة '
+                 'بالربا نسبة\u202b 25%\u202c من القيمة الدفتـــرية لمجموع أسهم الشَّركة.</p><p>يجب إن أمكن.</p>')
+SELFTEST3 = [
+    ('عدم تجاوز إجمالي المبالغ المقترضة أو المودعة بالربا نسبة 25%', 'VERIFIED'), ('القيمة الدفترية لمجموع أسهم الشركة', 'VERIFIED'),
+    ('بالربا نسبة ٢٥%', 'VERIFIED'), ('بالربا نسبة 52%', 'PARTIAL'), ('بالربا نسبة ٥٢%', 'PARTIAL'),           # a changed number
+    ('المبالغ المقترضه أو المودعة', 'PARTIAL'), ('المبالغ المقترضة أو المدعة', 'PARTIAL'),                      # a changed letter
+    ('يجب أن أمكن', 'PARTIAL'), ('يجب ان أمكن', 'PARTIAL'),                                             # a changed or lost hamza
+    ('يجوز التعامل بأسهم الشركات المحرمة', 'PARTIAL'), ('تجاوز إجمالي المبالغ المقترضة', 'PARTIAL'),            # a dropped negation
+    ('لا يجوز التعامل بأسهم الشركات المحرمة', 'VERIFIED'),
+]
+
+
 def selftest():
     ok = 0
+    for q, want in SELFTEST3:
+        got = verdict(q, ARABIC)[0]
+        ok += got == want or (want == 'PARTIAL' and got == 'NOT-FOUND')
+        print(f"  {'ok ' if got == want or (want == 'PARTIAL' and got == 'NOT-FOUND') else 'BAD'} {want:9} got {got:9} {q[:70]}")
     for q, want in SELFTEST2:
         got = verdict(q, PAGE2)[0]
         ok += got == want
@@ -219,7 +251,7 @@ def selftest():
     ok += e_ok
     n_ok, n_n = selftest_no_poppler()
     ok += n_ok
-    n = len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n
+    n = len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 

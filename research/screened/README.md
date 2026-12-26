@@ -41,6 +41,7 @@ invented companies. Every ticker of SEC's registrant list gets a row, in the inp
 - **Reading** (`status`, `kind`, `reason`, `read_on`, `reading_sheet_date`, `reading_doc_type`, `reading_filed`, six
   percentages): ratios against market value, as percentages only. No price is published. `<=x` is a ceiling: the ratio is
   at most x; a ceiling equal to an "under" limit does not prove the ratio under it.
+  `>=x` is a floor: the ratio is at least x. It proves enough assets not liquid, or a ratio over its limit, and nothing else.
 - **A reading is shown only when** it names its sheet date, form and filing date; the form is not 20-F or 6-K (a depositary
   ratio is not in the row); the filer's balance sheet at that date is tagged in US dollars and in no other currency; no
   market-value percentage is over 1,000 (above that, a unit, currency or share-count fault is likelier than the figure);

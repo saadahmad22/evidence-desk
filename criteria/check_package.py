@@ -138,6 +138,34 @@ def walk(x, path=''):
             yield from walk(v, f'{path}[{i}]')
 
 
+JOINT_SAME = ('denominator', 'comparator', 'threshold', 'entry_threshold', 'exit_threshold', 'windows', 'window_rule', 'joint_reading')
+
+
+def joint_blocks_one_verdict(vals):
+    """`joint_with` names one test held by two blocks: B1 and B2, each defined, naming each other, with one denominator,
+    comparator, threshold and reading, so the two can never give two verdicts. `expense_lines` is B3's second part, expense
+    lines only; `joint_reading` stands only beside one of the two."""
+    out = []
+    for blk, v in vals.items():
+        p, exp = v.get('joint_with'), v.get('expense_lines')
+        if v.get('joint_reading') and not (p or exp):
+            out.append(f'{blk}: joint_reading with neither joint_with nor expense_lines')
+        if exp is not None and (blk != 'B3' or not exp or any(not x.startswith('exp_') for x in exp) or v.get('status') != 'defined'):
+            out.append(f'{blk}: expense_lines is a defined B3\'s list of exp_ lines')
+        if any(x.startswith('exp_') for x in v.get('numerator_lines') or []):
+            out.append(f'{blk}: an expense line in numerator_lines (it goes in B3\'s expense_lines)')
+        if p is None:
+            continue
+        o = vals.get(p) or {}
+        if {blk, p} != {'B1', 'B2'} or o.get('joint_with') != blk:
+            out.append(f'{blk}: joint_with {p}: B1 and B2 name each other')
+        elif v.get('status') != 'defined' or o.get('status') != 'defined':
+            out.append(f'{blk}: joint_with {p}: both blocks are defined')
+        else:
+            out += [f'{blk}: joint_with {p}: {k} differs ({v.get(k)!r}, {o.get(k)!r})' for k in JOINT_SAME if v.get(k) != o.get(k)]
+    return out
+
+
 def check(pkg):
     pkg = Path(pkg)
     out = []
@@ -288,7 +316,7 @@ def check(pkg):
                         r('lines', f'B7 {act}: revenue class {ln!r} is not in criteria/blocks.json')
         # lines, denominators, windows
         lines = list(v.get('numerator_lines') or []) + list(v.get('excluded_lines') or []) + list(v.get('liquid_lines') or [])
-        lines += (ol or {}).get('lines', [])
+        lines += (ol or {}).get('lines', []) + list(v.get('expense_lines') or [])
         for x in (v.get('partial') or {}).values():
             lines += x.get('lines') or []
         for ln in lines:
@@ -301,6 +329,8 @@ def check(pkg):
         for w in v.get('windows') or []:
             if w not in REG['windows']:
                 r('lines', f'{blk}: window {w!r} is not in criteria/blocks.json')
+    for msg in joint_blocks_one_verdict(vals):
+        r('joint', msg)
     # every cite id, ruling and from_repo anywhere in blocks.json
     for path, k, x in walk(b):
         if k in ('cites', 'open_lines_cites', 'hierarchy_cites'):
@@ -543,6 +573,15 @@ def selftest():
         ('a B7 entry on an activity outside the vocabulary', lambda b, c: b7(b).update(entries={'act_weapons_spacebased': {'test': 'any_tie'}}), 'lines'),
         ('a B7 entry whose entity_scope is outside the vocabulary', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'any_tie', 'entity_scope': 'look_through > 3%'}}), 'lines'),
         ('a B7 entry whose test is not in the closed list', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'mostly'}}), 'lines'),
+    ]
+    two = lambda b, **kw: [b['values'][i].update(joint_with=p, **kw) for i, p in ((0, 'B2'), (1, 'B1'))]
+    b3 = lambda b: next(v for v in b['values'] if v['block'] == 'B3')
+    cases += [
+        ('one block joint with another that does not name it', lambda b, c: b['values'][0].update(joint_with='B2'), 'joint'),
+        ('two joint blocks with two thresholds', lambda b, c: (two(b), b['values'][0].update(threshold=0.3), b['values'][1].update(threshold=0.25)), 'joint'),
+        ('a joint reading with nothing joined', lambda b, c: b['values'][0].update(joint_reading='sum'), 'joint'),
+        ('an expense line among the revenue lines', lambda b, c: b3(b)['numerator_lines'].append('exp_interest'), 'joint'),
+        ('a revenue line as an expense line', lambda b, c: b3(b).update(expense_lines=['rev_interest']), 'joint'),
     ]
     aao = HERE / 'sets/aaoifi-ss21/0.1.0'
     pub = lambda c: next(x for x in c['citations'] if x['reference'] == x['url'])

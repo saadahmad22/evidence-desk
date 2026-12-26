@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: Set up a fresh fork of evidence-desk end to end — verify the environment and self-test every hook, un-ignore the operator's files in a private fork, scaffold a neutralised ledger, then interview the operator (identity, accounts, the screen with its numerator lines and interim rules, constraints and placement policy, data sources and fund files, the discovery mandate with cadence and benchmarks, philosophy, cadence, review habit, tooling, leak patterns adjudicated to CLEAN), writing each answer to its file as given; then the operator's first push once the sweep is CLEAN, a non-compounding smoke run, create the routines, write the first-week checklist, and print a coverage checklist proving every seam is filled. Use on first setup, when the session-start hook says NOT SET UP, when a run halts on a missing INPUTS file, or whenever the operator says "set this up for me".
+description: Set up a fresh fork of evidence-desk end to end — verify the environment and self-test every hook, un-ignore the operator's files in a private fork, scaffold a neutralised ledger, then interview the operator (identity, accounts, the screen with its numerator lines and interim rules, constraints and placement policy, data sources and fund files, the discovery mandate with cadence and benchmarks, philosophy, cadence, review habit, tooling, leak patterns adjudicated to CLEAN), writing each answer to its file as given; then the operator's first push once the sweep is CLEAN, a non-compounding smoke run, create the routines, write the first-week checklist, and print a coverage checklist proving every seam is filled. `/onboard quick` asks ten questions and sets up the screen-only desk; `/onboard --profile standard` upgrades one, keeping every answer. Use on first setup, when the session-start hook says NOT SET UP, when a run halts on a missing INPUTS file, or whenever the operator says "set this up for me".
 ---
 
 # Onboard — make this repo the operator's
@@ -22,9 +22,7 @@ date is not a trade date. **A figure the operator states is written exactly once
 This eval'd as fact-reproducible and *not* operationally reproducible on its first run: every answer landed,
 and no routine could run. The fixes are Groups 0, 0b, A q.1b, J q.32 and the Finish's push. Do not skip them.
 
-**The operator does not understand a question.** Explain it once in plain words: the term's sentence in `GLOSSARY.md`, or
-an everyday example. Then ask again. Still unclear → write `TBD — <the question, in plain words>` and put it on the
-coverage list. Never take a default the operator did not hear and accept.
+**The operator does not understand a question.** Move on to the next question and write the default.
 
 **The numbered questions are notes to you, not words to read out.** Ask in everyday words, one thing at a time, and leave out every part
 that cannot apply to this operator (one account, no fund, no rulebook). The *Ask it as* lines are ready to read out.
@@ -43,6 +41,20 @@ operator in three lines and in plain words what is done, what is next, and that 
 nowhere else. A self-test still running or with a ✗ is one more line: *"The project's own test is still running"* or *"<n> of its own
 checks failed; your answers are saved all the same."* A re-run of `/onboard` reads § Open first and starts at the first unanswered group; an answer already in a
 file is shown back and kept, never asked again.
+
+---
+
+## Modes
+**`/onboard quick`** (the operator asks for the quick setup, or a few holdings checked and nothing more) → follow
+[`QUICK.md`](QUICK.md) and none of the groups below. **`/onboard --profile standard`** on a desk whose `modules.lock.json`
+profile is `quick@…` → `QUICK.md` § Upgrade. Otherwise this file, from Group 0.
+
+**They did not say which** ("set this up for me") → first run `python3 scripts/quickstart.py --fork . --keep`: it lists kept answers → a short setup was
+begun and stopped; say so and go on in `QUICK.md`, asking nothing here. `nothing yet` → ask it before everything else, and before any file is written or any command of Group 0 is run,
+since the short setup does not start on a desk the full one has begun: *"Do you only want to check whether a few companies you own pass a screen,
+each time you start it yourself? Then the short setup will do: about ten questions. Or do you want more, such as written reasons before you buy, or
+runs that start by themselves? That is the full setup, about 45 questions. You can move from short to full later and lose no answer."* Short →
+`QUICK.md`. Full, no preference, or they do not know → this file, from Group 0.
 
 ---
 

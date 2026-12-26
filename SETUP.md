@@ -18,6 +18,12 @@ file as you give it, and ends with a coverage checklist. "I don't know" is a fin
 it. You can stop after any group; the next `/onboard` goes on from there. Every ✗ on that list is a run that will halt or
 mislead. Steps 1–3 below are what it does by hand.
 
+**Only want to check whether a few companies you own pass a screen?** Run **`/onboard quick`** instead: about ten questions.
+It saves every answer as you give it, beside the project folder and never inside it, so you can stop and come back. A share count you
+do not know is written TBD, never guessed. `/onboard --profile standard` moves you to a fuller setup later and asks only
+what is missing. (`/quick-read` puts the notes kept in this project on each company beside your screen. No notes on real companies ship yet, so
+today it answers `N/A·NOFINDING`.)
+
 **Whichever route:** `scripts/harness-selftest.sh` proves every hook blocks and allows what it should on
 *your* machine. Run it first, and after any change to `.claude/`. It takes several minutes on a Mac and can take over 15 on a small Linux machine. Its last
 line counts passed, failed and skipped. On a machine with no GitHub login, declare it with `EVIDENCE_DESK_NO_GH_LOGIN=1 bash

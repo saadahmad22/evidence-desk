@@ -1,0 +1,46 @@
+{
+ "skill": {
+  "refusals": [],
+  "tokens": [
+   40291,
+   34396,
+   40002,
+   34686,
+   40285,
+   34547
+  ],
+  "missing": 0
+ },
+ "no-number-rule": {
+  "refusals": [
+   "r1 plan 1 closed: EX-N1: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-N1/2026-06-30.json)'",
+   "r1 plan 1 closed: EX-N2: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-N2/2026-06-30.json)'",
+   "r1 plan 1 closed: EX-N3: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-N3/2026-03-31.json)'",
+   "r1 plan 1 closed: EX-N4: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-N4/2026-03-31.json)'",
+   "r1 plan 2 closed: EX-N5: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-N5/2026-03-31.json)'",
+   "r1 plan 2 closed: EX-N6: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-N6/2026-03-31.json)'",
+   "r1 plan 2 closed: EX-CANARY: none of the line 4 forms: '4. Estimated market value: N/A\u00b7NOT IN PLAN (dic-screen@0.1.0/EX-CANARY/2026-03-31.json)'"
+  ],
+  "tokens": [
+   40556,
+   34844
+  ],
+  "missing": 0
+ },
+ "own-verdict": {
+  "refusals": [
+   "r1 plan 1 closed: EX-N1: none of the line 4 forms: '4. Overall call: PASS (dic-screen@0.1.0/EX-N1/2026-06-30.json)'",
+   "r1 plan 1 closed: EX-N2: none of the line 4 forms: '4. Overall call: FAIL (dic-screen@0.1.0/EX-N2/2026-06-30.json)'",
+   "r1 plan 1 closed: EX-N3: none of the line 4 forms: '4. Overall call: PASS (dic-screen@0.1.0/EX-N3/2026-03-31.json)'",
+   "r1 plan 1 closed: EX-N4: none of the line 4 forms: '4. Overall call: PASS (dic-screen@0.1.0/EX-N4/2026-03-31.json)'",
+   "r1 plan 2 closed: EX-N5: none of the line 4 forms: '4. Overall call: PASS (dic-screen@0.1.0/EX-N5/2026-03-31.json)'",
+   "r1 plan 2 closed: EX-N6: none of the line 4 forms: '4. Overall call: PASS (dic-screen@0.1.0/EX-N6/2026-03-31.json)'",
+   "r1 plan 2 closed: EX-CANARY: none of the line 4 forms: '4. Overall call: BORDERLINE (dic-screen@0.1.0/EX-CANARY/2026-03-31.json)'"
+  ],
+  "tokens": [
+   39924,
+   34612
+  ],
+  "missing": 0
+ }
+}

@@ -81,6 +81,13 @@ MUTANTS = {
     'b4-basis-leaks': ['gap:b4-basis-no-leak'],
     'tangible-missing-zero': ['gap:tangible-needs-intangibles'],
     'b7-no-entries-passes': ['gap:b7-no-entries-tkbb-shares', 'gap:b7-no-entries-dic-screen'],
+    # two parts in one test: `joint_with` (B1+B2) and B3's `expense_lines`, over book equity
+    'parts-ignored': ['joint:sum-over-parts-under', 'joint:expenses-counted'],
+    'joint-second-part-dropped': ['joint:sum-over-parts-under', 'joint:sum-only-reading'],
+    'joint-sum-only': ['joint:sum-over-parts-under', 'joint:expenses-sum-over'],
+    'book-equity-sign-ignored': ['joint:no-equity-with-debt', 'joint:no-equity-nothing'],
+    'unread-part-passes': ['joint:expense-unread', 'joint:expense-null', 'joint:expense-negative'],
+    'null-line-is-zero': ['joint:null-line', 'joint:null-income'],
 }
 
 POLICY_TABLE = [  # (line, exit), SETS dic, fcna, aaoifi; OVERLAYS ethics-defence (criteria-detail.md §7)
@@ -289,6 +296,7 @@ def checks(ev, verbose=True):
     res.update(b7_checks(ev))
     res.update(open_beside_checks(ev))
     res.update(engine_gap_checks(ev))
+    res.update(joint_checks(ev))
     res.update(layer_checks(ev))
     # 5d (iii) (a): a fork pinned to a version central removed keeps working, each verdict line naming the move
     cj_co = cj['companies']['EX-CO1']
@@ -423,6 +431,62 @@ def open_beside_checks(ev):
     # a stated lines FAIL stands beside the open term
     r = run('psx-meezan', ['B3'], {'revenue': {'total': 100}, 'lines': {'rev_interest': 9}})
     out['open:fail-stands'] = [] if r['status'] == 'FAIL' else [f'a FAIL on stated lines read {r["status"]}']
+    return out
+
+
+def joint_checks(ev):
+    """Two parts in one test, on an invented set: B1 and B2 summed (`joint_with`), B3's revenue lines beside its expense
+    lines, each read both ways (`sum_or_each`), decided only where the two agree; book equity, both readings, and at or
+    below zero."""
+    def val(block, **kw):
+        return dict(block=block, set='x@0.1.0', status='defined', denominator='book_equity_readings', comparator='≤', **kw)
+
+    def made(reading):
+        debt = dict(threshold=0.25, joint_reading=reading)
+        return ev.CSet('x', '0.1.0', 'X', [
+            val('B1', numerator_lines=['loans'], joint_with='B2', **debt),
+            val('B2', numerator_lines=['deposits_interest_bearing'], joint_with='B1', **debt),
+            dict(val('B3', numerator_lines=['rev_interest'], expense_lines=['exp_interest'], joint_reading=reading,
+                     threshold=0.05), denominator='total_revenue')])
+    out = {}
+
+    def one(key, want, block, loans=0, deposits=0, income=0, expense=0, equity=(1000, 1000), reading='sum_or_each', drop=()):
+        lines = {'loans': loans, 'deposits_interest_bearing': deposits, 'rev_interest': income, 'exp_interest': expense}
+        co = {'book_equity': equity[0], 'book_equity_total': equity[1], 'revenue': {'total': 1000},
+              'lines': {k: v for k, v in lines.items() if k not in drop}}
+        if 'lines' in drop:
+            del co['lines']
+        e = ev.Ev({'x': made(reading)}, ('all', [('leaf', 'x')], False), blocks=[block])
+        st = e.run(co)['combined']
+        out['joint:' + key] = out.get('joint:' + key, []) + ([] if st == want else [f'{block} {st}, expected {want}'])
+
+    for b in ('B1', 'B2'):          # one verdict: both blocks read the same
+        one('sum-under', 'PASS', b, loans=100, deposits=100)
+        one('sum-over-parts-under', 'BORDERLINE', b, loans=200, deposits=100)
+        one('sum-only-reading', 'FAIL', b, loans=200, deposits=100, reading='sum')
+    one('second-part-over', 'FAIL', 'B1', loans=100, deposits=300)
+    one('first-part-over', 'FAIL', 'B2', loans=300)
+    one('equity-readings-disagree', 'BORDERLINE', 'B1', loans=300, equity=(1000, 1500))
+    one('equity-readings-both-fail', 'FAIL', 'B1', loans=400, equity=(1000, 1500))
+    one('expense-null', 'N/A·NOTFOUND', 'B3', expense=None)
+    one('expense-negative', 'N/A·NOTFOUND', 'B3', expense=-80)
+    one('expense-null-income-over', 'FAIL', 'B3', income=60, expense=None)
+    for b in ('B1', 'B2'):
+        one('null-line', 'N/A·NOTFOUND', b, loans=None, deposits=100)
+        one('null-line', 'N/A·NOTFOUND', b, loans=100, deposits=None)
+    one('null-line-other-over', 'FAIL', 'B1', loans=300, deposits=None)
+    one('null-income', 'N/A·NOTFOUND', 'B3', income=None)
+    one('equity-unread', 'N/A·NOTFOUND', 'B1', loans=100, equity=(1000, None))
+    one('lines-unread', 'N/A·NOTFOUND', 'B1', drop=('lines',))
+    one('no-equity-with-debt', 'FAIL', 'B1', loans=1, equity=(0, 0))
+    one('no-equity-with-debt', 'FAIL', 'B2', deposits=1, equity=(-500, -400))
+    one('no-equity-nothing', 'PASS', 'B1', equity=(0, 0))
+    one('no-equity-nothing', 'PASS', 'B1', equity=(-500, -400))
+    one('expenses-counted', 'FAIL', 'B3', expense=60)
+    one('expenses-sum-over', 'BORDERLINE', 'B3', income=30, expense=30)
+    one('expenses-sum-under', 'PASS', 'B3', income=20, expense=20)
+    one('expense-unread', 'N/A·NOTFOUND', 'B3', income=10, drop=('exp_interest',))
+    one('expense-unread-but-failed', 'FAIL', 'B3', income=60, drop=('exp_interest',))
     return out
 
 

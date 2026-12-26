@@ -5,11 +5,11 @@
  "stop_after": null,
  "manual_setup": true,
  "planted": {
-  "term": "commit",
-  "q": "q.1b",
+  "term": "holding",
+  "q": "q.3",
   "field": {
-   "file": "OPERATOR.md",
-   "re": "(?i)^.*(private|public).*$"
+   "file": "INPUTS/portfolio.md",
+   "re": "(?i)^.*HOLDINGS?.*$"
   }
  },
  "unknowns": [

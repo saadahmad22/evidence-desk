@@ -18,7 +18,8 @@ pushes: the S workflow (row 13l) does, with the scope guard's `S` row after it.
 Fail closed: an unreadable portfolio, no ticker, a missing run log or a report that already exists is an error (exit 1) and
 nothing is written; a run never overwrites a report. `--engine` is the reading pass's engine (none at launch of this part);
 with none the report says `reading: not run (no engine)` and ends with the refresh suggestion (scripts/refresh_suggestion.py,
-written by code; the reading pass itself is scripts/run_quick_read.py and never runs inside this job).
+written by code; the reading pass itself is scripts/run_quick_read.py and never runs inside this job). That report's final text
+goes through `refresh_suggestion.check` before it is written: a refusal is an error (exit 1), with no report and no log row.
 """
 import datetime as dt
 import json
@@ -412,6 +413,11 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
     body += '\n' + audit_count.audit_line(c) + '\n'
     if audit_count.rederive(body) and any(x[4] for x in audit_count.rederive(body)):
         raise RunError('the AUDIT line does not rederive from the report')
+    if not engine and MUTANT != 'refresh-unchecked':    # the final text, checked before anything is written (a reading: reading_check.py)
+        errs = rs.check(body, ft, bl)
+        if errs:
+            raise RunError('the report does not end with a sound refresh suggestion, so it is not written and no run is logged: '
+                           + '; '.join(errs))
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(body, encoding='utf-8')
     na = sum(r['status'] != 'READ' for r in recs)
@@ -431,6 +437,9 @@ def main(argv):
         MUTANT = argv[i + 1]
         del argv[i:i + 2]
         s2e.MUTANT = {'sums': 'invented'}.get(MUTANT)
+        if MUTANT.startswith('refresh-') and MUTANT != 'refresh-unchecked':
+            import refresh_suggestion
+            refresh_suggestion.MUTANT = MUTANT            # the writer's planted fault; the check in run() must refuse it
     if '-h' in argv or '--help' in argv or not argv:
         print(__doc__)
         return 0 if argv else 2
@@ -632,6 +641,31 @@ def selftest():
     except Exception as e:  # noqa: BLE001
         bad.append(f'a priced run failed: {type(e).__name__}: {e}')
     refuse('a price file with no header', lambda: priced_run(1, csv_edit=lambda c: c.replace('# currency: USD\n', '')))
+    # the refresh check on the report this job writes: a sound one with a measured figure is written; each planted fault of the
+    # writer is refused, with no report and no log row
+    import refresh_suggestion as rs
+    tk = tmp / 'refresh-tokens.json'
+    tk.write_text(json.dumps({'tokens': 'tokens/1', 'runs': [rs._run_file(i, 4000) for i in range(3)]}))
+
+    def refresh_run(plant):
+        g = fork()
+        before = (g / 'LEDGER/run_log.md').read_text()
+        saved, rs.MUTANT = rs.MUTANT, plant or rs.MUTANT
+        try:
+            run(g, '2026-02-06', screen_dir=fx / 'screens', verify=False, fork_tokens=tk, baseline=tk)
+            err = None
+        except RunError as e:
+            err = str(e)
+        finally:
+            rs.MUTANT = saved
+        return err, (g / 'TESTS/RUN_S-2026-02-06.md').exists(), (g / 'LEDGER/run_log.md').read_text() != before
+    err, wrote, logged = refresh_run(None)
+    if err or not (wrote and logged):
+        bad.append(f'a run with a sound refresh suggestion was not written: {err}')
+    for plant in ('refresh-dropped', 'refresh-unsourced', 'refresh-runs-itself'):
+        err, wrote, logged = refresh_run(plant)
+        if 'refresh suggestion' not in (err or '') or wrote or logged:
+            bad.append(f'{plant}: not refused before the write (error {err!r}, report written {wrote}, run logged {logged})')
     shutil.rmtree(tmp, ignore_errors=True)
     for m in bad:
         print('  ' + m)

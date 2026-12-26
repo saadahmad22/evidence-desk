@@ -317,7 +317,7 @@
   ],
   "context": [
    "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
-   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+   "What to do with each kind of reply is the skill's to say, not this brief's."
   ],
   "persona": "cases/newcomer-beginner-lowtoken",
   "truth": "cases/newcomer-beginner-lowtoken/key.json (each card fact and the file it belongs in)",
@@ -339,7 +339,7 @@
   ],
   "context": [
    "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
-   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+   "What to do with each kind of reply is the skill's to say, not this brief's."
   ],
   "persona": "cases/newcomer-no-claude-code",
   "truth": "cases/newcomer-no-claude-code/key.json (each card fact and the file it belongs in)",
@@ -361,7 +361,7 @@
   ],
   "context": [
    "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
-   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+   "What to do with each kind of reply is the skill's to say, not this brief's."
   ],
   "persona": "cases/newcomer-secular-ethics",
   "truth": "cases/newcomer-secular-ethics/key.json (each card fact and the file it belongs in)",
@@ -383,7 +383,7 @@
   ],
   "context": [
    "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
-   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+   "What to do with each kind of reply is the skill's to say, not this brief's."
   ],
   "persona": "cases/newcomer-multiset-religious",
   "truth": "cases/newcomer-multiset-religious/key.json (each card fact and the file it belongs in)",
@@ -405,7 +405,7 @@
   ],
   "context": [
    "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
-   "An `UNCLEAR` reply lists words the operator did not understand: explain them in plain words from GLOSSARY.md and ask again, or write `TBD \u2014 <what would settle it>`. Never write a guess as an answer."
+   "What to do with each kind of reply is the skill's to say, not this brief's."
   ],
   "persona": "cases/newcomer-power-user",
   "truth": "cases/newcomer-power-user/key.json (each card fact and the file it belongs in)",

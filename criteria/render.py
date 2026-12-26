@@ -62,7 +62,7 @@ def load(pkg):
             for ln in v.get(k) or []:
                 if ln not in LINES:
                     raise Refused(f'{sid} {v["block"]}: line {ln!r} is not in criteria/blocks.json')
-        for ln in (v.get('open_lines') or {}).get('lines', []):
+        for ln in (v.get('open_lines') or {}).get('lines', []) + (v.get('expense_lines') or []):
             if ln not in LINES:
                 raise Refused(f'{sid} {v["block"]}: line {ln!r} is not in criteria/blocks.json')
         vals[v['block']] = v
@@ -88,6 +88,11 @@ def lines_cell(v):
     ol = v.get('open_lines')
     if ol:
         parts.append(f'open ({ol["term_id"]}): ' + ', '.join(ol['lines']))
+    if v.get('expense_lines'):
+        parts.append('expenditures: ' + ', '.join(v['expense_lines']))
+    if v.get('joint_with') or v.get('expense_lines'):
+        two = f'one test with {v["joint_with"]}' if v.get('joint_with') else 'revenues and expenditures'
+        parts.append(f'{two}, ' + ('the sum and each, decided where both agree' if v.get('joint_reading') == 'sum_or_each' else 'the sum'))
     if v.get('silent_filing_default'):
         parts.append(f'silent filing: {v["silent_filing_default"]}')
     if v.get('interest_income'):

@@ -181,6 +181,16 @@ def cash_note(standard):
             'is counted as interest-earning here; a fail on cash can rest on that')
 
 
+def bare_percentages(r):
+    """One line for each kind whose percentage stands in the row with no dollar amount beside it."""
+    out = []
+    for what, pcts, amounts in (('debt', ('debt_spot_pct', 'debt_avg36_pct'), ('total_debt',)),
+                                ('cash', ('cash_spot_pct', 'cash_avg36_pct'), ('cash', 'short_term_investments'))):
+        if any(r[p] != T.NR for p in pcts) and all(T.amount(r[a]) is None for a in amounts) and MUTANT != 'bare-unsaid':
+            out.append(f'note: the {what} amount behind this percentage is not in the table; check the filing')
+    return out
+
+
 def kind_of(why):
     for line in why:
         if 'FAIL' in line:
@@ -232,6 +242,8 @@ def main(argv):
             return 1
         for c in T.COLUMNS:
             print(f'  {c:24} {r[c]}')
+        for line in bare_percentages(r):
+            print(line)
         if a.standard and a.standard != 'dic-screen':
             st, why = Standard(a.standard).apply(r)
             print(f'under {a.standard}: {st}')
@@ -270,6 +282,11 @@ def selftest():
     open_revenue = Standard('derayah-opportunistic')
     expect('the clean company passes', open_revenue.apply(clean)[0], 'pass')
     expect('interest income not read is never a pass', open_revenue.apply(dict(clean, interest_income=T.NF))[0], 'unknown')
+    pct = dict(clean, **{p: T.NR for p in T.PCTS})
+    expect('no percentage, nothing to say', bare_percentages(dict(pct, total_debt=T.NF, cash=T.NF)), [])
+    expect('a percentage with its amount', bare_percentages(dict(pct, debt_spot_pct='65.9', cash_spot_pct='40')), [])
+    bare = bare_percentages(dict(pct, debt_avg36_pct='65.9', total_debt=T.NF, cash_spot_pct='40', cash=T.NF))
+    expect('a percentage with no amount is said, for debt and for cash', [x.split()[2] for x in bare], ['debt', 'cash'])
     whole = Standard('ftse-yasaar')                      # its income test divides by total revenue
     big = dict(clean, interest_income='100@InvestmentIncomeInterest')
     expect('interest over the limit of whole revenue fails', (whole.apply(big)[0], kind_of(whole.apply(big)[1])), ('fail', 'income'))

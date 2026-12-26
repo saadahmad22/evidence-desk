@@ -334,7 +334,7 @@ def open_pass(pkg, blocks, design, voc, lines):
     holders = []
     for b, v in ratio.items():
         ol = v.get('open_lines') if isinstance(v.get('open_lines'), dict) else {}
-        held[b] = set(v.get('numerator_lines') or []) | set(ol.get('lines') or [])
+        held[b] = set(v.get('numerator_lines') or []) | set(ol.get('lines') or []) | set(v.get('expense_lines') or [])
         if ol:
             holders.append(ol.get('term_id', '') + ' ' + (ol.get('interim') or ''))
     holder_blob = ' '.join(holders)
@@ -529,7 +529,7 @@ def lint(pkg, design=None, strict=False):
         own = dict(v)
         terms = own.pop('open_terms', None) or []
         own_blob = json.dumps(own, ensure_ascii=False)
-        nlines = set(v.get('numerator_lines') or [])
+        nlines = set(v.get('numerator_lines') or []) | set(v.get('expense_lines') or [])      # a B3's second part is held too
         ol = v.get('open_lines')
         olines = set(ol.get('lines', [])) if isinstance(ol, dict) else set()
         for t in terms:

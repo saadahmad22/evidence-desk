@@ -1,0 +1,5 @@
+{"profile": "quick", "commit_name": "Sam Invented", "commit_email": "saminvented@users.noreply.github.com",
+ "repo_url": "https://github.com/saminvented/my-desk", "repo_private": true, "timezone": "Europe/London", "today": "2026-02-01",
+ "goals": "screening", "private": "the holdings", "holdings": "EX-QAA,10,Acct-A,2026-01-30\nEX-QBB,5,Acct-A,2026-01-30",
+ "set": null, "funds": [{"ticker": "EX-QFD", "certifier": null}], "sec_user_agent_set": true, "s_schedule": "manual",
+ "engine": null, "leak_names": ["brokerqpw"]}

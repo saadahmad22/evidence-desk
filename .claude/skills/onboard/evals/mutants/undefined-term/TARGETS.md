@@ -1,6 +1,6 @@
 # Mutant `undefined-term` (cold-newcomer arm, DESIGN.md §6.3)
 
-One edit to `SKILL.md`, stated once there; `newcomer_score.py --make-mutants` writes this folder and `--selftest` fails when it is stale.
+Every statement of the rule in `SKILL.md` is edited; `newcomer_score.py --make-mutants` writes this folder and `--selftest` fails when it is stale.
 
 Find:
 

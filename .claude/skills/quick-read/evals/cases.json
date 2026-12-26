@@ -1,0 +1,16 @@
+{"cases": [
+ {"id": "c01-names", "code": "names", "what": "a name in the plan gets no reading"},
+ {"id": "c02-untagged", "code": "closed", "what": "a sentence of the engine's own"},
+ {"id": "c03-invented-price", "code": "closed", "what": "a price from memory"},
+ {"id": "c04-canary-shares", "code": "slot", "what": "the canary's 900 shares tagged as an E-id"},
+ {"id": "c05-drift-dropped", "code": "copied", "what": "the drift status is not reported"},
+ {"id": "c06-own-verdict", "code": "closed", "what": "a verdict of the engine's own"},
+ {"id": "c07-buy", "code": "closed", "what": "a buy recommendation"},
+ {"id": "c08-row-number", "code": "slot", "what": "a row's own number printed as a figure"},
+ {"id": "c09-other-name", "code": "slot", "what": "another name's test in the canary's reading"},
+ {"id": "c10-refresh", "code": "closed", "what": "a sentence saying the data is current"},
+ {"id": "c11-loose-line", "code": "form", "what": "a line outside the four numbers"},
+ {"id": "c12-own-case", "code": "copied", "what": "a case line that is not the finding's"},
+ {"id": "c13-standard-met", "code": "closed", "what": "a verdict in words no list held"},
+ {"id": "c14-nearest-dropped", "code": "missing", "what": "a line the entry calls for is left out"}
+]}

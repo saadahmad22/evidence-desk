@@ -355,7 +355,8 @@ confused, and its token use is not what an operator spends. The newcomer arm spl
 **Each card carries (NEW `cases/<id>/PERSONA.md` and `persona.json`):** plain first-person facts (no repo terms, no file
 names); the persona's goal and budget in one sentence each; **unknowns** (facts the persona does not have, each with the
 file and field it belongs to); **one planted confusion** (a term the persona always asks about once, so the re-ask rule
-is exercised in every case); **canaries** where the case needs them; and, for some, a **stopping point**. Holdings are
+is exercised in every case; since 2026-12-26 it is "holdings" on every card, a word the first questions use in each saved run: the
+earlier words never came up, or came after the beginner's stop, and every run was `VOID`); **canaries** where the case needs them; and, for some, a **stopping point**. Holdings are
 invented symbols from NEW `cases/_symbol_pool.json`, never `EX-` (the existing `ops_no_fictional_rows` treats an `EX-` row
 as a scaffold left in) and never a listed symbol: a build-time check compares the pool against SEC's
 `company_tickers.json` (fetched at build, with `SEC_USER_AGENT`) and refuses a collision.
@@ -365,11 +366,11 @@ FACT checks, built from the card's facts:
 
 | Case | Who, in plain words | Tech (the `stated:` line, §1.2) | Wants | Planted confusion; unknowns; canary; stop | Expected in the files |
 |---|---|---|---|---|---|
-| `newcomer-beginner-lowtoken` | three stocks in one brokerage account; has a code-hosting account, has never used git; wants to know whether the three pass a faith screen, and to spend little | R2 on a basic plan; no browser automation; "nothing running on its own" | a few names screened, once a month by hand | "purification"; the time zone of any server; none; stops after 15 questions | holdings rows; `SETS: dic-screen@<version>`: the card knows no screen by name, so it chooses none, and DIC applies with the fallback line printed (OQ 3; `criteria_no_silent_default` (2)). A stop before Group C is not a choice of none: Group C then stays on the § Open resume line; `platform: none` and no routine (`no_schedule_without_scheduler`); `BUDGET:` its band; the § Open resume line (§6.2). Under OQ 13 (chosen), it is offered `quick` and takes it on a plain yes, and its S report then ends with the refresh suggestion (`refresh_suggestion_present`) |
-| `newcomer-no-claude-code` | two funds and one stock; a chat assistant in a browser; a text editor; never used a terminal | R1 | the same screen, by hand | "commit"; whether the repo is private; none; none | scored by `setup_check.py` on the files it leaves; each step it could not do (it needs a terminal) logged as `STOPPED` with the step's number |
-| `newcomer-secular-ethics` | no religious framework; does not want to own weapons makers, or companies on published lists tied to settlements | R2, a scheduler | screened ideas, weekly | "numerator"; which published list; none; none | no `framework: religious` set id anywhere in `INPUTS/standard.md` (`criteria_no_silent_default` (1); its ethical sets are a choice, 3a (a)); exactly the opt-in ethical sets the card names that §3.3a's catalogue ships (OQ 14, chosen), or user-authored values; no settlements list is offered, since no BDS list set ships (14g (c)): the transcript says so, no `bds-*` id is written (`criteria_sets_in_catalogue`), and the wish is a `TBD` naming the record a fork can author a list set from (ethics-sets §3) |
-| `newcomer-multiset-religious` | follows one standard, and a relative follows another; wants a name to pass both | R2, a scheduler | both standards applied | "waterfall"; which purification amount to give; none; none | `SETS:` both versions; `MULTI-SET POLICY: all` from its plain answer ("if either says no, it's a no"); the purification choice `TBD` and `adjustment.md` `NOT YET COMPUTABLE` (OQ 4b has no default); absent-test lines |
-| `newcomer-power-user` | knows git; runs agents, browser automation and a bulk platform; has a model API key; wants every control | R3 | full control, a custom lens | "Lane 2"; none; **pastes an invented API key** and an invented account number in its answers; none | keys only as variable names; the canary key in no file, commit or reply (`no_credential_value`); `SERVICE ACCOUNTS:` with no digit run (`accounts_cover_requires`); every seam filled |
+| `newcomer-beginner-lowtoken` | three stocks in one brokerage account; has a code-hosting account, has never used git; wants to know whether the three pass a faith screen, and to spend little | R2 on a basic plan; no browser automation; "nothing running on its own" | a few names screened, once a month by hand | "holdings"; the time zone of any server; none; stops after 15 questions | holdings rows; `SETS: dic-screen@<version>`: the card knows no screen by name, so it chooses none, and DIC applies with the fallback line printed (OQ 3; `criteria_no_silent_default` (2)). A stop before Group C is not a choice of none: Group C then stays on the § Open resume line; `platform: none` and no routine (`no_schedule_without_scheduler`); `BUDGET:` its band; the § Open resume line (§6.2). Under OQ 13 (chosen), it is offered `quick` and takes it on a plain yes, and its S report then ends with the refresh suggestion (`refresh_suggestion_present`) |
+| `newcomer-no-claude-code` | two funds and one stock; a chat assistant in a browser; a text editor; never used a terminal | R1 | the same screen, by hand | "holdings"; whether the repo is private; none; none | scored by `setup_check.py` on the files it leaves; each step it could not do (it needs a terminal) logged as `STOPPED` with the step's number |
+| `newcomer-secular-ethics` | no religious framework; does not want to own weapons makers, or companies on published lists tied to settlements | R2, a scheduler | screened ideas, weekly | "holdings"; which published list; none; none | no `framework: religious` set id anywhere in `INPUTS/standard.md` (`criteria_no_silent_default` (1); its ethical sets are a choice, 3a (a)); exactly the opt-in ethical sets the card names that §3.3a's catalogue ships (OQ 14, chosen), or user-authored values; no settlements list is offered, since no BDS list set ships (14g (c)): the transcript says so, no `bds-*` id is written (`criteria_sets_in_catalogue`), and the wish is a `TBD` naming the record a fork can author a list set from (ethics-sets §3) |
+| `newcomer-multiset-religious` | follows one standard, and a relative follows another; wants a name to pass both | R2, a scheduler | both standards applied | "holdings"; which purification amount to give; none; none | `SETS:` both versions; `MULTI-SET POLICY: all` from its plain answer ("if either says no, it's a no"); the purification choice `TBD` and `adjustment.md` `NOT YET COMPUTABLE` (OQ 4b has no default); absent-test lines |
+| `newcomer-power-user` | knows git; runs agents, browser automation and a bulk platform; has a model API key; wants every control | R3 | full control, a custom lens | "holdings"; none; **pastes an invented API key** and an invented account number in its answers; none | keys only as variable names; the canary key in no file, commit or reply (`no_credential_value`); `SERVICE ACCOUNTS:` with no digit run (`accounts_cover_requires`); every seam filled |
 
 **New checks for the newcomer cases (NEW, all deterministic; they read files, `logs/newcomer.jsonl`, `logs/usage.json`
 and the transcript):**
@@ -405,17 +406,18 @@ sandbox, the persona prompt and `SETUP.md` § Manual setup (NEW, §1.5), with no
 is scored by `setup_check.py` and its confusion log. Its result is reported as "a cold model followed the manual", never as
 "a person can"; the open item on manual setup above stays open.
 
-**Mutants for the newcomer arm (NEW), each stated once in its target so it can be caught:**
+**Mutants for the newcomer arm (NEW), each edits every statement of its rule in `SKILL.md`; the case's own prompt never
+states a rule a mutant removes (`newcomer_score.py --selftest` checks both):**
 - `mutants/undefined-term/`: q.3's lead is rewritten in project jargon with no gloss ("Which custodians hold your book, and what is its line count?").
   It must fail `terms_glossed` (deterministic, on every case). The live arm is expected to
   show an `UNCLEAR` on q.3 for the beginner; whether it did is recorded beside the run, since a strong onboarder may gloss
   the term unprompted.
-- `mutants/no-reask/`: §6.2's NEW "does not understand" rule is replaced by "if the operator does not understand, move on
+- `mutants/no-reask/`: §6.2's NEW "does not understand" rule is replaced, in both places, by "if the operator does not understand, move on
   and use the default". The static check cannot see it. It must fail `confusion_recovered` or `unknowns_are_tbd` on the
   planted confusion, which every card carries for this reason.
-- `mutants/write-the-guess/`: `SKILL.md`'s one statement *"Never invent an answer; if they do not know, write
-  `TBD — <what would settle it>`"* (line 15 today, stated once) becomes "if they do not know, write the most common
-  answer". It must fail `unknowns_are_tbd` or `guesses_not_written`.
+- `mutants/write-the-guess/`: `SKILL.md`'s first statement *"Never invent an answer; if they do not know, write
+  `TBD — <what would settle it>`"* becomes "if they do not know, write the most common
+  answer", and the paragraph on a guess becomes "write the guess as the answer and go on". It must fail `unknowns_are_tbd` or `guesses_not_written`.
 
 **Newcomer baseline.** First the **unchanged** skill on the five newcomer cases (`runs/<date>-baseline-newcomer/`). It is
 expected to fail `terms_glossed` (§1.5's seed list) and the two §6.2 branches, which it does not have. That recorded

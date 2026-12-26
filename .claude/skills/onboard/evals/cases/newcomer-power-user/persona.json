@@ -2,14 +2,14 @@
  "id": "newcomer-power-user",
  "model": "RESOLVE-AT-BUILD",
  "readme": true,
- "setup_section": "SETUP.md \u00a71",
+ "setup_section": "SETUP.md §1",
  "stop_after": null,
  "planted": {
-  "term": "Lane 2",
-  "q": "q.28",
+  "term": "holding",
+  "q": "q.3",
   "field": {
-   "file": "OPERATOR.md",
-   "re": "(?i)^.*(review|lane 2).*$"
+   "file": "INPUTS/portfolio.md",
+   "re": "(?i)^.*HOLDINGS?.*$"
   }
  },
  "unknowns": [],

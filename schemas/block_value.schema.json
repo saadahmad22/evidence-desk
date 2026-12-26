@@ -79,6 +79,24 @@
    ],
    "additionalProperties": false
   },
+  "joint_with": {
+   "enum": [
+    "B1",
+    "B2"
+   ]
+  },
+  "joint_reading": {
+   "enum": [
+    "sum",
+    "sum_or_each"
+   ]
+  },
+  "expense_lines": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
   "counted": {
    "type": "array",
    "items": {

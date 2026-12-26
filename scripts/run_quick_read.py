@@ -8,7 +8,7 @@ model: it writes a plan file and stops. Standard library only.
         finding under the chosen track; the name with none reads N/A·NOFINDING and costs no model tokens. Writes the plan file
         (default TESTS/RUN_S-<date>-read.plan.json) for the engine; exit 1 on any refusal, nothing written.
   run_quick_read.py --usage FILE --profile FILE      FILE = {"plan_tokens": [n, ...]}: COMPLETE, or INCOMPLETE and why (exit 1)
-  run_quick_read.py --selftest [--mutant no-research|token-cap-ignored|drift-blind]
+  run_quick_read.py --selftest [--mutant NAME]       with no --mutant, each of SLOT_MUTANTS is run too and must be caught
 
 The checks, each with a mutant the selftest must catch:
   tool list     every plan's task lists only the profile's read.tools (`read`): a fetch, search or browser tool is refused
@@ -17,12 +17,15 @@ The checks, each with a mutant the selftest must catch:
                 too (N/A·NOT MEASURED: no number ships before §6.3's measurement) (mutant `token-cap-ignored`: reported complete)
   finding drift today's S numbers against the finding's own values, printed in the plan before the model runs (mutant
                 `drift-blind`: the comparison always reports agreement)
+  slots         what the model copies into its closed lines and would otherwise work out: each input's value as shown, the test nearest its
+                limit with its gap, each operator cell under its column's name (mutants SLOT_MUTANTS)
 """
 import json
 import re
 import shutil
 import sys
 import tempfile
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -30,6 +33,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 
 MUTANT = None
+SLOT_MUTANTS = ('nearest-is-first', 'loosest-window', 'gap-unsided', 'cells-unlabelled', 'shares-as-money')
 PER_PLAN = 4                                   # four instruments per pass (§1.2's limit)
 PROMPT = 'PROMPTS/quick_read.md'
 NOFINDING = 'N/A·NOFINDING'
@@ -97,17 +101,65 @@ def names_info(rows, findings, track):
     return [{'ticker': t, 'finding_as_of': finding_as_of(findings, track, t), 'filing_as_of': r['as_of']} for t, r in rows.items()]
 
 
+def cells(ln):
+    return [x.strip() for x in ln.strip().strip('|').split('|')]
+
+
 def operator_rows(fork, ticker):
-    """The operator's own lines for a ticker (portfolio, watchlist). They never leave the fork: the plan file stays in it."""
+    """The operator's own lines for a ticker (portfolio, watchlist), each cell that says something under its column's name. They never
+    leave the fork: the plan file stays in it."""
     out = []
     for rel in ('INPUTS/portfolio.md', 'LEDGER/watchlist.md'):
         try:
-            for ln in (Path(fork) / rel).read_text(encoding='utf-8').splitlines():
-                if re.search(rf'(?<![A-Z0-9.-]){re.escape(ticker)}(?![A-Z0-9.-])', ln) and ln.lstrip().startswith('|'):
-                    out.append({'file': rel, 'row': ln.strip()})
+            lines = (Path(fork) / rel).read_text(encoding='utf-8').splitlines()
         except OSError:
-            pass
+            continue
+        head = []
+        for k, ln in enumerate(lines):
+            if ln.lstrip().startswith('|') and k + 1 < len(lines) and re.match(r'^\s*\|\s*:?-{3}', lines[k + 1]):
+                head = cells(ln)
+            if re.search(rf'(?<![A-Z0-9.-]){re.escape(ticker)}(?![A-Z0-9.-])', ln) and ln.lstrip().startswith('|'):
+                c = cells(ln)
+                named = zip(head, c) if len(head) == len(c) and MUTANT != 'cells-unlabelled' else []
+                out.append({'file': rel, 'row': ln.strip(), 'cells': [{'label': h, 'value': v} for h, v in named
+                                                                     if h not in ('', '#', 'Ticker') and v not in ('', '—', '-') and not v.startswith('TBD')]})
     return out
+
+
+# ------------------------------------------------------------------ what the model copies, and never works out
+def shown(field, v):
+    """One input's value as the S report prints one: money in dollars, a share count as a plain count."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return str(v)
+    if 'share' in str(field).lower() and MUTANT != 'shares-as-money':
+        return f'{v:,.0f}'
+    return f'${v / 1e6:,.1f}M' if abs(v) >= 1e6 else f'${v:,.2f}' if v % 1 else f'${v:,.0f}'
+
+
+def test_id(t):
+    return f'{t.get("block")} {t.get("test")}'
+
+
+def nearest(tests):
+    """The decided test nearest its limit, for its size, and by how much; None when no test prints a percentage against a numeric limit. A test
+    read over two windows is as near as its nearer one."""
+    best = None
+    for t in tests or []:
+        lim, vals = t.get('threshold'), re.fullmatch(r'-?[\d,.]+%(?: / -?[\d,.]+%)*', str(t.get('value')))
+        if t.get('status') not in ('PASS', 'FAIL') or isinstance(lim, bool) or not isinstance(lim, (int, float)) or not lim or not vals:
+            continue
+        lim = (Decimal(str(lim)) * 100).normalize()
+        got = [Decimal(x.rstrip('%').replace(',', '')) for x in vals.group(0).split(' / ')]
+        v = (max if ('<' in str(t.get('comparator')) or '≤' in str(t.get('comparator'))) != (MUTANT == 'loosest-window') else min)(got)
+        far = abs(v - lim) / lim
+        if best is None or (far < best[0] and MUTANT != 'nearest-is-first'):
+            side = 'inside' if t['status'] == 'PASS' or MUTANT == 'gap-unsided' else 'past'
+            best = far, {'test': test_id(t), 'value': f'{v}%', 'limit': f'{t["comparator"]} {lim:f}%', 'gap': f'{abs(v - lim)} points {side}'}
+    return best and best[1]
+
+
+def with_shown(tests):
+    return [{**t, 'inputs': [{**i, 'shown': shown(i.get('field'), i.get('value'))} for i in t.get('inputs') or []]} for t in tests or []]
 
 
 # ------------------------------------------------------------------ finding drift
@@ -182,7 +234,7 @@ def build_plans(fork, date, findings, profile_path):
                        'finding': {'file': str(p.relative_to(findings)), 'set': d['set'], 'as_of': d.get('as_of'),
                                    'verdict': d.get('verdict'), 'reasoning': d.get('reasoning'),
                                    'case_for': d.get('case_for'), 'case_against': d.get('case_against'),
-                                   'tests': d.get('tests')},
+                                   'tests': with_shown(d.get('tests')), 'nearest': nearest(d.get('tests'))},
                        'finding_drift': finding_drift(r, d),
                        'operator_rows': operator_rows(fork, t)} for t, r, p, d in grp]})
     errs = [x for p in plans for x in check_tools(p, ALLOWED_TOOLS)]
@@ -214,6 +266,28 @@ def judge_usage(plan_tokens, cap):
 
 
 # ------------------------------------------------------------------ self-test
+def _finding(i, name, ta, as_of):
+    """One invented finding in finding_check.py's shape: N1, N2 and N3 leave the debt test open, N2 fails the income test, N4's tests cite no
+    input, N5 and N6 leave nothing open."""
+    def inp(e, field, value):
+        return {'e_id': e, 'field': field, 'value': value, 'url': 'https://filings.example.org/x', 'quote': 'x', 'as_of': as_of}
+    income = {0: (16000000, '4.0%', 'PASS'), 1: (22400000, '5.6%', 'FAIL')}.get(i, (4000000, '1.0%', 'PASS'))
+    b3 = {'block': 'B3', 'test': 'ratio', 'status': income[2], 'value': income[1], 'comparator': '≤', 'threshold': 0.05,
+          'inputs': [inp('E1', 'revenue.total', 400000000), inp('E2', 'lines.rev_interest', income[0])]}
+    b4 = {'block': 'B4', 'test': 'floor', 'status': 'PASS', 'value': '40.0%', 'comparator': '≥', 'threshold': 0.3,
+          'inputs': [inp('E3', 'total_assets', ta), inp('E4', 'non_liquid', ta * 2 // 5)] if ta else []}
+    b1 = {'block': 'B1', 'test': 'ratio', 'status': 'N/A·NOT SOURCED', 'value': 'debt of $200 million', 'comparator': '<', 'threshold': 0.3,
+          'inputs': [inp('E5', 'lines.loans', 200000000)], 'term': 'no market value was read for this finding, so this test stays undecided'}
+    tests = [{**b3, 'inputs': []}, {**b4, 'inputs': []}] if i == 3 else [b3, b4] if i > 3 else [b1, b3, b4]
+    said = 'x (E1)' if i == 3 else f'Interest income is {income[1]} of revenue (E1, E2)'
+    held = 'Assets other than cash and receivables are 40.0% of total assets (E3, E4)'
+    owed = 'Loans of $200 million are not yet measured against market value (E5)'
+    return {'company': name, 'set': 'dic-screen@0.1.0', 'tests': tests, 'verdict': income[2], 'reasoning': 'B3 is read on revenue (E1).',
+            'case_for': [held] if i == 1 else [said, held] if i == 0 else [said],
+            'case_against': [said, owed] if i == 1 else [owed] if i < 3 else ['y (E9)'],
+            'as_of': as_of}
+
+
 def _fixture(tmp):
     """An invented fork and findings dir: six EX- names with a finding, two without, one name whose finding is under another set."""
     fork, find = Path(tmp) / 'fork', Path(tmp) / 'findings'
@@ -225,23 +299,53 @@ def _fixture(tmp):
     for i, n in enumerate(names):
         rows.append(f'| {n} | 2026-06-30 | $1,000.0M ⟨E{i + 1}⟩ | $200.0M ⟨CALC⟩ | 20.0% ⟨CALC⟩ | 10.0% ⟨CALC⟩ | N/A·NOTOOL | N/A·NOTFOUND |')
     (fork / 'TESTS/RUN_S-2026-02-01.md').write_text('# RUN S: 2026-02-01\n\nSETS: dic-screen@0.1.0\n\n' + '\n'.join(rows) + '\n')
-    (fork / 'INPUTS/portfolio.md').write_text('| # | Ticker | Name |\n|---|---|---|\n| 1 | EX-N1 | Invented A |\n')
+    (fork / 'INPUTS/portfolio.md').write_text('| # | Ticker | Name | Shares | Wt % |\n|---|---|---|---|---|\n| 1 | EX-N1 | Invented A | 120 | TBD |\n')
     for i, n in enumerate(names[:6]):
         d = find / 'dic-screen@0.1.0' / n
         d.mkdir(parents=True)
         # N1: same period same value; N2: same period, different value; N3: older finding; the rest carry no total_assets input
-        ta = {0: (1e9, '2026-06-30'), 1: (9e8, '2026-06-30'), 2: (8e8, '2026-03-31')}.get(i)
-        tests = [{'block': 'B1', 'test': 'ratio', 'status': 'PASS', 'inputs': ([{'e_id': 'E1', 'field': 'total_assets', 'value': ta[0], 'as_of': ta[1]}] if ta else [])}]
-        (d / f'{ta[1] if ta else "2026-03-31"}.json').write_text(json.dumps(
-            {'company': n, 'set': 'dic-screen@0.1.0', 'tests': tests, 'verdict': 'PASS', 'reasoning': 'B1 passes (E1).',
-             'case_for': ['x (E1)'], 'case_against': ['y (E1)'], 'as_of': ta[1] if ta else '2026-03-31'}))
+        ta = {0: (1000000000, '2026-06-30'), 1: (900000000, '2026-06-30'), 2: (800000000, '2026-03-31')}.get(i)
+        doc = _finding(i, n, *(ta or (None, '2026-03-31')))
+        (d / f'{doc["as_of"]}.json').write_text(json.dumps(doc))
     return fork, find, names
+
+
+def slot_cases():
+    """[wrong]: the slots code hands the model, on invented tests, an invented book and invented values."""
+    bad = []
+
+    def want(what, got, ref):
+        if got != ref:
+            bad.append(f'{what}: {got!r}, wanted {ref!r}')
+
+    def t(block, status, value, cmp_, lim):
+        return {'block': block, 'test': 'ratio', 'status': status, 'value': value, 'comparator': cmp_, 'threshold': lim}
+    far, near, over = t('B4', 'PASS', '60.0%', '≥', 0.3), t('B1', 'PASS', '20.0% / 27.0%', '<', 0.3), t('B3', 'FAIL', '5.1%', '<=', 0.05)
+    want('the nearest of two', nearest([far, near]), {'test': 'B1 ratio', 'value': '27.0%', 'limit': '< 30%', 'gap': '3.0 points inside'})
+    want('a failed test', nearest([far, near, over]), {'test': 'B3 ratio', 'value': '5.1%', 'limit': '<= 5%', 'gap': '0.1 points past'})
+    want('no decided percentage', nearest([t('B1', 'N/A·NOT SOURCED', '20.0%', '<', 0.3), t('B4', 'PASS', 'price 10.00 > 3.00', '>', 'net liquid assets'),
+                                           t('B2', 'PASS', None, '<', 0.3), t('B2', 'PASS', '1.0%', '<', None)]), None)
+    for f, v, ref in (('total_assets', 1000000000, '$1,000.0M'), ('lines.loans', 0, '$0'), ('price', 10.25, '$10.25'), ('shares', 5000000, '5,000,000')):
+        want(f'{f} {v}', shown(f, v), ref)
+    with tempfile.TemporaryDirectory(prefix='quickread-selftest-') as tmp:
+        (Path(tmp) / 'INPUTS').mkdir()
+        (Path(tmp) / 'INPUTS/portfolio.md').write_text('| Rule | Ticker |\n|---|---|\n| none | EX-Z |\n\n| # | Ticker | Acct | Shares | Price | Wt % |\n|---|---|---|---|---|---|\n'
+                                                       '| 1 | EX-A | Acct-A | 900 | TBD | — |\n| 2 | EX-A | Acct-B | 5 |\n')
+        want('an operator row', [r['cells'] for r in operator_rows(tmp, 'EX-A')], [[{'label': 'Acct', 'value': 'Acct-A'}, {'label': 'Shares', 'value': '900'}], []])
+    return bad
 
 
 def selftest():
     global MUTANT
+    slots = slot_cases()
+    if MUTANT is None:
+        for m in SLOT_MUTANTS:
+            MUTANT = m
+            if not slot_cases():
+                slots.append(f'mutant {m}: not caught')
+        MUTANT = None
     tmp = tempfile.mkdtemp(prefix='quickread-selftest-')
-    bad = []
+    bad = slots
     prof = ROOT / 'profiles/quick.json'
     try:
         fork, find, names = _fixture(tmp)
@@ -332,7 +436,7 @@ def selftest():
         shutil.rmtree(tmp, ignore_errors=True)
     for m in bad:
         print('  ' + m)
-    print(('selftest FAIL: ' + str(len(bad)) + ' wrong') if bad else 'selftest ok: run_quick_read')
+    print(('selftest FAIL: ' + str(len(bad)) + ' wrong') if bad else f'selftest ok: run_quick_read ({len(SLOT_MUTANTS)} slot mutants caught)')
     return 1 if bad else 0
 
 

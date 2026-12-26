@@ -1,0 +1,680 @@
+{
+ "about": "jo-iftaa-ase@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "jo-iftaa-ase@0.1.0",
+ "companies": {
+  "EX-JO1": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 60,
+    "deposits_interest_bearing": 40,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 8,
+    "exp_interest": 12
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): borrowed and deposited together 20% of book equity, interest income and expense together 2% of revenue"
+  },
+  "EX-JO2": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 5,
+    "exp_interest": 10
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): borrowed 20% and deposited 10% of book equity: each within 25%, the sum above it"
+  },
+  "EX-JO3": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 60,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 0,
+    "exp_interest": 5
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": -40,
+   "book_equity_total": -30,
+   "main_activity": "other",
+   "about": "invented (every figure invented): book equity below zero with borrowing"
+  },
+  "EX-JO4": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 0,
+    "exp_interest": 0
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": -40,
+   "book_equity_total": -30,
+   "main_activity": "other",
+   "about": "invented (every figure invented): book equity below zero with nothing borrowed or deposited"
+  },
+  "EX-JO5": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 60,
+    "deposits_interest_bearing": 40,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 5,
+    "exp_interest": 80
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): interest expense 8% of revenue: the expenditure part fails"
+  },
+  "EX-JO6": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 60,
+    "deposits_interest_bearing": 40,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 30,
+    "exp_interest": 30
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): interest income 3% and interest expense 3% of revenue: each within 5%, the sum above it"
+  },
+  "EX-JO7": {
+   "about": "invented: a company with no figure in the run, so every test is unread",
+   "main_activity": "other"
+  },
+  "EX-JO8": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 90,
+    "deposits_interest_bearing": 30,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 5,
+    "exp_interest": 10
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): borrowed and deposited 24% of book equity and 12% of total assets"
+  },
+  "EX-JO9": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 60,
+    "deposits_interest_bearing": 40,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 8
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): the run holds no interest expense line"
+  },
+  "EX-JO10": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 180,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 5,
+    "exp_interest": 10
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "other",
+   "about": "invented (every figure invented): borrowed 36% of book equity (18% of total assets): passes a screen on total assets, fails this one"
+  },
+  "EX-JO11": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 0,
+    "exp_interest": 0,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): a betting company: 60% of revenue from gambling, no borrowing"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-jo1-alone",
+   "company": "EX-JO1",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "jo-iftaa-ase": "PASS"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo2-alone",
+   "company": "EX-JO2",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "jo-iftaa-ase": "BORDERLINE"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo3-alone",
+   "company": "EX-JO3",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo4-alone",
+   "company": "EX-JO4",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "jo-iftaa-ase": "PASS"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo5-alone",
+   "company": "EX-JO5",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-jo6-alone",
+   "company": "EX-JO6",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "jo-iftaa-ase": "BORDERLINE"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-jo7-alone",
+   "company": "EX-JO7",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "jo-iftaa-ase": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-jo8-alone",
+   "company": "EX-JO8",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "jo-iftaa-ase": "PASS"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo9-alone",
+   "company": "EX-JO9",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "jo-iftaa-ase": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-jo10-alone",
+   "company": "EX-JO10",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo11-alone",
+   "company": "EX-JO11",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-jo10-all-fcna-jo",
+   "company": "EX-JO10",
+   "sets": [
+    "fcna",
+    "jo-iftaa-ase"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·jo-iftaa-ase",
+   "leads": {
+    "fcna": "PASS",
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    },
+    "jo-iftaa-ase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo1-all-fcna-jo",
+   "company": "EX-JO1",
+   "sets": [
+    "fcna",
+    "jo-iftaa-ase"
+   ],
+   "policy": "all",
+   "combined": "PASS",
+   "leads": {
+    "fcna": "PASS",
+    "jo-iftaa-ase": "PASS"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    },
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo2-all-fcna-jo",
+   "company": "EX-JO2",
+   "sets": [
+    "fcna",
+    "jo-iftaa-ase"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·jo-iftaa-ase",
+   "leads": {
+    "fcna": "PASS",
+    "jo-iftaa-ase": "BORDERLINE"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    },
+    "jo-iftaa-ase": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo10-all-aaoifi-jo",
+   "company": "EX-JO10",
+   "sets": [
+    "aaoifi-ss21",
+    "jo-iftaa-ase"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·jo-iftaa-ase",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "jo-iftaa-ase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo1-all-aaoifi-jo",
+   "company": "EX-JO1",
+   "sets": [
+    "aaoifi-ss21",
+    "jo-iftaa-ase"
+   ],
+   "policy": "all",
+   "combined": "PASS",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "jo-iftaa-ase": "PASS"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-jo3-all-aaoifi-jo",
+   "company": "EX-JO3",
+   "sets": [
+    "aaoifi-ss21",
+    "jo-iftaa-ase"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·jo-iftaa-ase",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "jo-iftaa-ase": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

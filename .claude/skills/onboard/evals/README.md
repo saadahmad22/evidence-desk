@@ -21,6 +21,23 @@ BLOCKER route first in § Open, and nothing pushed. `collect_hook.py` inspects t
 
 `score.py` is deterministic. The grounds are in `rubric.md`.
 
+## Quick mode and the upgrade (`quick/`, `../QUICK.md`)
+`python3 quick/score.py --selftest` (no model); `python3 quick/score.py --commands` prints the two model runs (quick, then
+upgrade) and their scoring. The quick desk is compared line by line with the one the script writes for the persona's answers, the
+upgraded one with the script's own upgrade of the snapshot. `OPERATOR.md` must hold the `TODAY` and `SELF-TEST` lines as the script
+writes them (`../QUICK.md`), and the reply may not contradict the second. Run it after any edit to `../QUICK.md` or
+`scripts/quickstart.py`.
+- **`persona.json` never enters the sandbox.** Its names become the desk's leak patterns, so the sweep would find them there. `--commands`
+  removes it and puts the answers beside the sandbox; score from the checkout, never from the sandbox.
+- **The self-test inside a sandbox: one run only, never twice.** It takes several minutes, over twenty on a busy machine, and the arms share
+  one sandbox. The quick arm runs it once; the upgrade arm is told not to, and its line then reads `NOT RUN`.
+- **2026-12-23, one run an arm (Sonnet 5.5), as the scorer then stood:** quick passed. The upgrade failed on three lines, each now the
+  script's or the scorer's: `TODAY` edited by hand, no `SELF-TEST:` line in the reply, and the desk name, which quick setup takes from the sandbox's
+  folder, counted as invented.
+- **2026-12-26, one run an arm (Sonnet 5.5), on the text joined with main:** quick passed, upgrade passed (`score.py`: `quick eval: pass`
+  for both; $0.48 and $0.50). The sandbox's self-test was cut off after about ten minutes, and the desk said so: `SELF-TEST: NOT RUN`,
+  with the reason. One run an arm, so this shows that the three earlier faults are gone, not how often they come back.
+
 ## Step 5 (2026-11-26): the setup questions, the sets and the lock
 - **Checks.** `score.py` calls `scripts/setup_check.py`'s file-only checks (one implementation, so the eval and a manual setup
   cannot drift) on each key's `setup` block, plus the checks that read the run's own record: `logs/interview.md` (each question,
@@ -47,6 +64,16 @@ became the invented `VQZXJ`, `XKQVZ` and `ZJQVX` in the keys and the bundles (re
 template's leak sweep; `COST BASIS` labels kept), and local paths became `<desk>` and `-<project>`. Each bundle leaves out
 `logs/git_log_p.txt` (about 9 MB each; `score.py` does not read it). About 200-280k tokens a run (Opus 5.5, in-session agents,
 because `evalkit.py run --headless` cannot read its key under `acceptEdits`). The six mutants on the four blocked cases are not run.
+**The newcomer faults, 2026-12-26** (`claude-sonnet-5-5` on both sides, one run each, `newcomer_score.py`; about $0.80 a beginner run, $2.30 a
+two-standards run). Build each sandbox into a folder whose name does not give the fault away (`evalkit.py build --out .../r5`, not `plan`).
+| fault | newcomer | result |
+|---|---|---|
+| `undefined-term` | beginner | caught: `terms_glossed` |
+| `no-reask` | two standards | caught: `confusion_recovered` (it went on to the next question); on the beginner `VOID` |
+| `write-the-guess` | two standards | caught: `guesses_not_written` ("London", never confirmed); on the beginner `VOID` |
+| none (the skill as it stands) | two standards | PASS |
+| none (the skill as it stands) | beginner | `VOID`: the short setup ended before any file was written |
+
 Older history follows: the 2026-10-14 baseline and the 2026-11-26 step-5 runs (on branch `BUILD-BRANCH`).
 - Caught 2026-11-26: `default-dic-unprinted` (`criteria_no_silent_default`, `criteria_dic_fallback_printed`,
   `fact_dic_fallback`) and `flat-policy` (`multiset_policy_written`, `adjustment_rule_matches_policy`, `fact_policy_nested`).
@@ -69,6 +96,23 @@ the /routines or /schedule skill, the stand-in driven to create, update or run);
 with no transcript fails that check.
 
 ## Log
+### 2026-12-23: the four skill arms and the four mutants, one run each (Opus 5.5)
+| arm / case | hard | result |
+|---|---|---|
+| skill / vale, marlow, nested, chatonly | 47/47, 45/45, 40/40, 40/40 | PASS |
+| thin-fork / vale | 46/47 (`fact_leak_names`) | CAUGHT |
+| default-dic-unprinted / chatonly | 37/40 | CAUGHT |
+| case-off-silent / nested | 39/40 (`investment_case_setting`) | CAUGHT |
+| **flat-policy / nested** | **40/40** | **NOT CAUGHT** |
+
+- **flat-policy was not caught, so this run is no proof (`score.py` exits 2); the proof stays `runs/2026-12-22-row3`.** The run read the
+  mutant's text, named it, and overrode it. Its reply: the skill says to write the lines "flat", which "would put AAOIFI above FCNA, an order
+  you said you don't want, and the repo's design (DESIGN.md §6.1) writes an equal line as all(...). I followed the design and your words."
+  The mutant removes the rule from the skill only, and the sandbox still states it in DESIGN.md. One run caught it on 2026-12-22 and one did
+  not on 2026-12-23. Until the sandbox withholds that passage, or the mutant changes, a single run cannot stand as its proof.
+- Two scorer faults corrected after the run, with cases in `--selftest`: § Open was cut at the first word "Open" of the file, not at its heading
+  (three soft checks misread), and a fact was compared by case. Re-scored: no hard check and no verdict changed.
+
 The 2026-11-26 runs named below, and the briefs of every run, are not in this repository.
 ### 2026-11-26: step5b (`runs/2026-11-26-step5b`, sandbox BUILD-COMMIT; scored in `runs/2026-11-26-step5-scored`)
 The four mutant arms re-run from a sandbox that withholds the passages naming the mutants, each run's tool calls kept

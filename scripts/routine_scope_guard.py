@@ -15,15 +15,17 @@ pushed, so both are in scope) and from REFERENCE/CLAUDE.md § 1 (dated research 
      REFERENCE/lookthrough_<date>.md (M4's look-through)
   Q  TESTS/RUN_Q-<date>.md · LEDGER/ run_log, last_run, allocation_rules · PR: trades, watchlist, INPUTS/portfolio.md
   B  DIGEST/<date>.md — the weekly brief, nothing else
-  S  (the quick profile's screen job) TESTS/RUN_S-<date>.md, TESTS/RUN_S-<date>-read.md and its .plan.json (added, never edited:
-     a run never overwrites a report) · LEDGER/run_log.md (one row appended); nothing else
+  S  (the quick profile's screen job) TESTS/RUN_S-<date>.md, TESTS/RUN_S-<date>-read.md and TESTS/RUN_S-<date>-read.plan.json
+     (added, never edited: a run never overwrites a report) · a second run's report that day, TESTS/RUN_S-<date>-b.md (the name
+     TESTS/CLAUDE.md gives it) · LEDGER/run_log.md (one row appended); nothing else
   No routine writes REFERENCE/standard_research_<date>.md (the operator's own research into the standard) — a human commit.
 
 The enforced scope is that table's union for the research letters, not each letter's own row: a refused push loses a cloud
 run's evidence with its clone, so the line is drawn where the failure lives — a deletion, or a change to anything that is not
 run output — not at which letter wrote which ledger file:
   B          : add/modify DIGEST/ only
-  S          : ADD TESTS/RUN_S-<date>[-read].md|.plan.json; add/modify LEDGER/run_log.md; nothing else (no delete, no rename)
+  S          : ADD TESTS/RUN_S-<date>[-b|-read].md, TESTS/RUN_S-<date>-read.plan.json; add/modify LEDGER/run_log.md; nothing else
+               (no delete, no rename)
   W X D M Q  : add/modify LEDGER/ (never its CLAUDE.md or *.template.md), TESTS/ (never its CLAUDE.md),
                INPUTS/portfolio.md; ADD REFERENCE/lookthrough_*.md and REFERENCE/discovery_*.md (dated, never overwritten).
                Never delete, never rename, never touch rules, prompts, runners, scripts, hooks or OPERATOR.md.
@@ -48,7 +50,7 @@ RESEARCH = [
 # S, the quick profile's screen job (scripts/run_s.py; its reading pass writes beside it): its report, its reading and the plan the
 # reading was run from, and one run_log row. Narrower than the research letters: no other LEDGER file, no INPUTS, no REFERENCE.
 S_ROW = [
-    (re.compile(r'^TESTS/RUN_S-\d{4}-\d\d-\d\d(-read)?\.(md|plan\.json)$'), 'A'),
+    (re.compile(r'^TESTS/RUN_S-\d{4}-\d\d-\d\d((-b|-read)?\.md|-read\.plan\.json)$'), 'A'),
     (re.compile(r'^LEDGER/run_log\.md$'), 'AM'),
 ]
 SCOPE = {'B': [(re.compile(r'^DIGEST/'), 'AM')], 'S': S_ROW}
@@ -82,11 +84,26 @@ def changes(sha, first):
     return out
 
 
-def selftest():
+# The planted fault of `--selftest --mutant old-s-row`: the S row's report pattern as it was (a plan file without -read accepted,
+# a second run's report refused). The cases below must catch it.
+OLD_S_REPORT = re.compile(r'^TESTS/RUN_S-\d{4}-\d\d-\d\d(-read)?\.(md|plan\.json)$')
+
+
+def selftest(mutant=None):
     """The S row, case by case (the research rows are exercised by scripts/harness-selftest.sh on real commits)."""
+    if mutant == 'old-s-row':
+        SCOPE['S'] = [(OLD_S_REPORT, 'A'), *S_ROW[1:]]
+    elif mutant:
+        print(f'unknown mutant {mutant!r}')
+        return 2
     cases = [
         ('S', 'A', 'TESTS/RUN_S-2026-02-01.md', True), ('S', 'A', 'TESTS/RUN_S-2026-02-01-read.md', True),
         ('S', 'A', 'TESTS/RUN_S-2026-02-01-read.plan.json', True), ('S', 'M', 'LEDGER/run_log.md', True), ('S', 'A', 'LEDGER/run_log.md', True),
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01-b.md', True), ('S', 'M', 'TESTS/RUN_S-2026-02-01-b.md', False),
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01.plan.json', False),      # no run writes a plan without -read
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01-b.plan.json', False), ('S', 'A', 'TESTS/RUN_S-2026-02-01-c.md', False),
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01-b-b.md', False), ('S', 'A', 'TESTS/RUN_S-2026-02-01-read-b.md', False),
+        ('S', 'A', 'TESTS/RUN_S-2026-02-01-b-read.md', False), ('S', 'A', 'TESTS/RUN_S-2026-02-01b.md', False),
         ('S', 'M', 'TESTS/RUN_S-2026-02-01.md', False),          # a report is never overwritten
         ('S', 'D', 'TESTS/RUN_S-2026-02-01.md', False), ('S', 'D', 'LEDGER/run_log.md', False),
         ('S', 'A', 'TESTS/RUN_W-2026-02-01.md', False),           # another letter's report
@@ -110,6 +127,8 @@ def selftest():
 def main():
     if sys.argv[1:] == ['--selftest']:
         return selftest()
+    if sys.argv[1:3] == ['--selftest', '--mutant'] and len(sys.argv) == 4:
+        return selftest(sys.argv[3])
     revs = sys.argv[1:] or ['origin/main..HEAD']
     if len(revs) == 1 and '..' not in revs[0]:
         c = revs[0]

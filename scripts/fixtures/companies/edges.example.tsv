@@ -50,3 +50,10 @@ par rule proven by the facts	pass		1	1000	400	600	pass	2026-12-01	2026-09-30	10-
 facts short of proving par	unknown		1	1000	399	600	pass	2026-12-01	2026-09-30	10-Q	2026-11-04		10.0	12.0	7.0	8.0	1.00	75.0
 par rule failed	fail		1				fail	2026-12-01	2026-09-30	10-Q	2026-11-04	fail	10.0	12.0	7.0	8.0	1.00	75.0
 open reading	unknown	no_reading	1				unknown	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	10.0	12.0	7.0	8.0	1.00	75.0
+a floor at 30 proves enough assets not liquid	pass		1				pass	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	10.0	12.0	7.0	8.0	1.00	>=30
+a floor under 30 proves nothing	unknown		1				pass	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	10.0	12.0	7.0	8.0	1.00	>=29.9
+a floor over a limit is a breach	fail		1				fail	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	>=30	12.0	7.0	8.0	1.00	75.0
+a floor under a limit does not prove a ratio under it	unknown		1				pass	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	>=10.0	12.0	7.0	8.0	1.00	75.0
+a floor at the income limit is no breach	unknown		1				pass	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	10.0	12.0	7.0	8.0	>=5	75.0
+a floor over the income limit is a breach	fail		1				fail	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	10.0	12.0	7.0	8.0	>=5.1	75.0
+a pass with a floor over a limit is refused	unknown	pass_with_breach	1				pass	2026-12-01	2026-09-30	10-Q	2026-11-04	pass	10.0	12.0	>=31	8.0	1.00	75.0

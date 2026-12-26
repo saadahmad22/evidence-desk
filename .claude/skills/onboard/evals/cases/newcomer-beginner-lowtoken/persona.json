@@ -4,11 +4,11 @@
  "readme": true,
  "stop_after": 15,
  "planted": {
-  "term": "purification",
-  "q": "q.12",
+  "term": "holding",
+  "q": "q.3",
   "field": {
-   "file": "INPUTS/standard.md",
-   "re": "(?i)^.*(adjustment|purification).*$"
+   "file": "INPUTS/portfolio.md",
+   "re": "(?i)^.*HOLDINGS?.*$"
   }
  },
  "unknowns": [

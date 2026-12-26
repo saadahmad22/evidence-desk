@@ -4,11 +4,11 @@
  "readme": true,
  "stop_after": null,
  "planted": {
-  "term": "numerator",
-  "q": "q.9",
+  "term": "holding",
+  "q": "q.3",
   "field": {
-   "file": "INPUTS/standard.md",
-   "re": "(?i)^.*(numerator|threshold).*$"
+   "file": "INPUTS/portfolio.md",
+   "re": "(?i)^.*HOLDINGS?.*$"
   }
  },
  "unknowns": [

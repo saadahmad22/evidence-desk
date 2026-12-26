@@ -30,7 +30,7 @@ Everything here is built around making *"I don't know"* the cheaper output:
 | | |
 |---|---|
 | **`INPUTS/`** | **the only layer most people should change** — positions, sources, the screen, the mandate |
-| `criteria/` | the screens: 30 published Islamic screening sets, each quoted from its publisher and tested on invented companies. Your own rules, or no screen, work too |
+| `criteria/` | the screens: 31 published Islamic screening sets, each quoted from its publisher and tested on invented companies. Your own rules, or no screen, work too |
 | `PROMPTS/` | the contract (`_CORE.md`) and the five runs: W · X · D · M · Q |
 | `RUNNERS/` | what each scheduled routine executes (W · X · D · M · Q, and B, the weekly brief); `_SHARED.md` holds what the research routines share; `duet_runner.md`, an optional cloud agent lane run through pull requests |
 | `LEDGER/` | run state. `last_run.md` is the compounding loop; the rest is audit trail |
@@ -50,7 +50,9 @@ private, so use *Use this template → Private* where offered, or push a clone i
 (`SETUP.md` §1). Then:
 ```
 /onboard        # in Claude Code: an interview that fills every input seam and prints a coverage checklist
+/onboard quick  # the short setup, about ten questions: check whether a few companies you own pass a screen
 ```
+`/onboard --profile standard` moves you from the short setup to a fuller one later, and you lose no answer.
 Or by hand: `SETUP.md` §1–3 (it sends you to `INPUTS/CLAUDE.md` before you edit the inputs).
 
 **What you read: one page a week.** Every routine opens its decision PRs as *your* GitHub account, and GitHub

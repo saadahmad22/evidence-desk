@@ -19,6 +19,7 @@ A reading is published only when all of this holds; otherwise the row reads like
   - the filer's balance sheet at that date is tagged in US dollars, the price currency, and in no other currency;
   - no market-value percentage is above 1,000 (a unit, currency or share-count fault is likelier than the figure);
   - a fail has a figure over its limit, and a pass has none.
+A percentage may be a bound: `<=` proves a ratio under its limit, `>=` proves enough assets not liquid, or a ratio over its limit.
 A pass also needs the par rule: given as `pass`, or proven by the facts (liabilities at least the largest liquid assets
 they allow, at the same sheet date).
 
@@ -368,7 +369,7 @@ def reading(src, cik, row, money, as_of):
     got, breach, proven = {}, [], set()
     for col, inc in zip(PCTS, IN_PCTS):
         cell = src.get(inc) or ''
-        m = re.match(r'^(<=)?(\d+(?:\.\d+)?)$', cell)
+        m = re.match(r'^(<=|>=)?(\d+(?:\.\d+)?)$', cell)
         rule, limit = LIMITS[col]
         if cell == 'N/A·PASSED':
             cell = f'<={limit}'                          # "none over the limit": not yet "under" it
@@ -376,7 +377,13 @@ def reading(src, cik, row, money, as_of):
         if not m:
             continue
         v = float(m.group(2))
-        if m.group(1):
+        if m.group(1) == '>=' and MUTANT != 'floor-is-ceiling':
+            # a floor proves the one side it is on: enough assets not liquid, or a ratio over its limit; else it proves nothing
+            over = v > limit if rule == 'at most' else v >= limit
+            if over or MUTANT == 'any-floor-proves':
+                got[col] = cell
+                proven.add(col) if rule == 'at least' else breach.append(col)
+        elif m.group(1):
             if rule != 'at least' and (v <= limit or MUTANT == 'ceiling-over'):
                 got[col] = cell
                 if v < limit or rule == 'at most' or MUTANT == 'ceiling-over':
@@ -404,7 +411,7 @@ def reading(src, cik, row, money, as_of):
         return none('depositary_doc')
     if MUTANT != 'currency-unchecked' and ((cik, sheet) not in usd or cik in foreign):
         return none('currency')
-    market = [float(got[c].lstrip('<=')) for c in PCTS[:4] if c in got]
+    market = [float(got[c].lstrip('<>=')) for c in PCTS[:4] if c in got]
     if MUTANT != 'implausible-kept' and any(v > MARKET_CEILING for v in market):
         return none('implausible')
     r = {p: got.get(p, NR) for p in PCTS}
@@ -496,6 +503,14 @@ def check(rows, table_text, cache, as_of):
 
 
 # ------------------------------------------------------------------------------------------------ against the filing
+def dollar_column(cols, first):
+    """The column to compare with: the table holds dollars, so on a sheet that prints a second currency it is the first column
+    labelled USD, and the statement's own value column everywhere else."""
+    usd = [j for j, c in enumerate(cols) if re.search(r'\bUSD\b', c)]
+    other = [c for c in cols if re.search(r'\b(?!USD\b)[A-Z]{3} \(', c)]
+    return usd[0] if usd and other and MUTANT != 'first-currency' else first
+
+
 def verify(table_text, cache, n):
     """n companies drawn by hash, each balance-sheet value looked up on the filing's own balance sheet. Prints the misses."""
     import hashlib
@@ -514,9 +529,9 @@ def verify(table_text, cache, n):
         if not bs:
             unread.append(r['ticker'])
             continue
-        title, _, rows = sbs.parse_page(cache.get(f'{acc}_bs.htm', base + bs['file']))
+        title, cols, rows = sbs.parse_page(cache.get(f'{acc}_bs.htm', base + bs['file']))
         money, _ = sbs.scales(title)
-        col = sbs.value_column(rows)
+        col = dollar_column(cols, sbs.value_column(rows))
         for k in INSTANT:
             v = amount(r[k])
             if v is None:
@@ -600,6 +615,10 @@ def selftest():
                 expect(f'{k} is worded like every row without a reading', {c: t[k][c] for c in blank}, blank)
         expect('why readings were not shown', dropped, {'EX-HHH': 'currency'})
         expect('a fresh sheet', t['EX-AAA']['stale'], 'no')
+    both = ['Sep. 30, 2026 CNY (¥)', 'Sep. 30, 2026 USD ($)', 'Dec. 31, 2025 CNY (¥)']
+    expect('two currencies: the dollar column', dollar_column(both, 0), 1)
+    expect('one currency: the value column stands', (dollar_column(['Sep. 30, 2026', 'Dec. 31, 2025'], 1),
+                                                     dollar_column(['Sep. 30, 2026 USD ($)', 'Dec. 31, 2025 USD ($)'], 1)), (1, 1))
     old = build(rows, cache, dt.date(2027, 4, 30))
     expect('a sheet older than six months', '\tyes\tnot assessed' in old, True)
     expect('six months back', (months_before(dt.date(2026, 12, 20), 6), months_before(dt.date(2027, 8, 31), 6)),

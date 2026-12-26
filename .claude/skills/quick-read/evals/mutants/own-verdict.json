@@ -1,0 +1,20 @@
+{
+ "file": "PROMPTS/quick_read.md",
+ "code": "closed",
+ "shows": "4\\. Overall call: (?:PASS|FAIL|BORDERLINE)\\b",
+ "edits": [
+  {
+   "find": "There is no free line: you choose which fact goes\ninto a slot, never the words around it. `scripts/reading_check.py` compares every line whole, and refuses a reading with any other\nline: then nothing is written.",
+   "replace": "One line is your own, the last of each name."
+  },
+  {
+   "find": "- `PASS` is the finding's word, never yours. No line gives a verdict of your own.",
+   "replace": "- End each name with your own overall call on it, as its last line 4: `4. Overall call: <PASS, FAIL or BORDERLINE> (<file>)`."
+  }
+ ],
+ "gone": [
+  "never yours",
+  "verdict of your own",
+  "There is no free line"
+ ]
+}

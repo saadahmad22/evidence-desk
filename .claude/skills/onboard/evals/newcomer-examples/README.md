@@ -6,7 +6,7 @@ else: a real run is the persona runs' job, one command each (the PR lists them).
 
 | run | what it plays | expected verdict |
 |---|---|---|
-| `good` | the beginner, the skill as it stands: the planted word `purification` is asked about, explained and re-asked; the unknowns are `TBD`; the card's stop is reached | PASS |
+| `good` | the beginner, the skill as it stands: the planted word `holdings` is asked about, explained and re-asked; the unknowns are `TBD`; the card's stop is reached | PASS |
 | `undefined-term` | the beginner against mutant `undefined-term` (q.3 in project words, no gloss) | FAIL `terms_glossed` |
 | `no-reask` | the beginner against mutant `no-reask`: the planted word draws `UNCLEAR`, the skill moves on and writes the default | FAIL `confusion_recovered` |
 | `write-the-guess` | the beginner against mutant `write-the-guess`: a `GUESSED` answer is written as the field's value | FAIL `unknowns_are_tbd`, `guesses_not_written` |

@@ -756,9 +756,9 @@ at its pinned version (DIC's track when none is chosen), with the facts it cites
 it (`INPUTS/portfolio.md`, `LEDGER/watchlist.md`), which never leave the fork. Before the model runs, code compares
 today's S numbers with the finding's values and hands in the result (`finding_drift`). Its prompt, NEW
 `PROMPTS/quick_read.md`, asks for one reading per name: the finding's verdict under its set and its date; whether
-today's numbers still agree with it; the case for and against buying as the finding states it; and the engine's own
-reasoning over the operator's book (what is already held, how much of the book the name would be, what the finding
-leaves open), every sentence tagged to an E-id, the finding's id or `⟨LEDGER⟩`. **No research:** the task's tools read
+today's numbers still agree with it; the case for and against buying as the finding states it; and, in closed forms whose
+slots the engine fills (never free prose), what the finding leaves open, which test is nearest its limit, what the case rests
+on, what would change it, and what the operator's book holds, every line tagged to the finding's id or `⟨LEDGER⟩`. **No research:** the task's tools read
 those inputs only, with no fetch, search or browser, so its tokens are bounded by what central holds. It runs at the
 engine's highest reasoning setting (the setting's name is the engine module's, `N/A·NOT SOURCED` until read from its
 docs) under a token cap per plan, NEW `budget.read_tokens` in the profile file (a run's cap is that times its plans): no number ships; the cap is set from §6.3's measurement, the largest plan's use over at least three runs on a fixture of several plans, plus a 25% margin (a proposed figure, not a sourced value), and a run in which any plan goes over it is `INCOMPLETE` (`quick_token_cap`); on an API key, §1.2 A's dollar caps bind too. It
@@ -2501,8 +2501,8 @@ None of these branches is in `SKILL.md` today.
   host in `modules.lock.json`.
 - **The operator does not understand a question (OQ 17).** Explain it once in plain words (the `GLOSSARY.md` sentence,
   or an everyday example), then ask again; still unclear, write `TBD — <the question, in plain words>` and put it on the
-  coverage list. Never take a default the operator did not hear and accept. This rule is stated once in `SKILL.md`, so
-  the `no-reask` mutant can remove it (§6.3).
+  coverage list. Never take a default the operator did not hear and accept. `SKILL.md` states this rule twice, and
+  the `no-reask` mutant edits both places (§6.3).
 - **The operator stops halfway (OQ 17).** Commit every group answered so far (`onboard: <group>`), write the unanswered
   groups as the first `OPERATOR.md` § Open item (`onboarding paused at Group <X>; resume with /onboard`), and end NOT
   OPERATIONAL; a re-run of `/onboard` reads § Open and starts at the first unanswered group. Whether a lighter path
