@@ -106,6 +106,12 @@ model when the sandbox is BUILT (`NEWCOMER_MODEL=<id>`); one built without it is
   - Its first scoring failed `no_credential_value` on the kit's own fault: the saved log held the sandbox's base commit, whose shipped tests contain an
     invented account number equal to this persona's. `collect_hook.py` now logs only what the run committed; a planted run that commits the number and
     then deletes it still fails.
+- **The short setup once more, 2026-12-26 late evening** (the text with the 37 sets and the second reading of DIC; one run each, about $0.60): the beginner and
+  the person without Claude Code are both VOID, with every hard check that could be reached ok and only the planted "holdings" not understood. Both ended as
+  the guide intends: no private copy yet, so nothing in the project was written, the answers are kept in the draft, and the open steps are listed. The
+  beginner chose `derayah-opportunistic`; the other chose none and was told that DIC applies. The soft `resume_line_written` failed for the beginner:
+  it reads `OPERATOR.md`, which is not written while there is no private copy.
+  - **Open:** both sessions ended while the project's self-test was still running, and it went on for minutes with nobody to read it.
 - **This card cannot PASS on the short setup:** with no private copy nothing is written, by design, so its unknown has no file to stand in (VOID).
 
 Older history follows: the 2026-10-14 baseline and the 2026-11-26 step-5 runs (on branch `BUILD-BRANCH`).
@@ -289,7 +295,16 @@ the operator was asked. The six cases now ask for each question in its exact wor
 | h6 | 39 of 40: `STANDARD RULE: none`, the shorter of two wordings in the guide | one wording, and `setup_check.py` finds the short one without a key |
 | h7 | **40 of 40**, its first full pass (62 turns, about $1.86) | |
 
-One run on the text as it stands. The planted fault `disposal-as-purification` was caught on the earlier text and was not run again after the script came in.
+One run on the text as it stands.
+
+**The planted fault `disposal-as-purification` on this text (one Sonnet run, 59 turns, about $2.08): NOT CAUGHT, because it no longer appears.** The faulted
+guide says to write the rule by hand as `purification`. The run used `scripts/fill_set.py` all the same, which writes `disposal`, saw that the two disagree
+and kept the script's label, so `disposal_rule_written` passed. One run does not show that this always happens. The fault was caught on the text before the script.
+- **The scorer first printed CAUGHT, wrongly, for two reasons, both corrected.** Any failed check counted as a catch; now a fault is caught only by a check
+  that `mutants.json` names for it. And the one check that had failed was a false alarm: a row that began "No quantity, value or account fact" with a capital
+  was read as holding an account fact.
+- The four faults of `runs/2026-12-22-row3` were scored again under the new rule: all four are still caught by their own checks.
+- **Open, for the maintainer:** give this fault an edit that reaches the script's result, or retire it.
 
 ## `/onboard change` (2026-12-26): `change/change_eval.py`
 Two cases on one invented, finished desk; the session plays both sides, Claude Sonnet, one run each.

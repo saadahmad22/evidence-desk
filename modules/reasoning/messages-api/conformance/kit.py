@@ -5,14 +5,15 @@ the key store is a stub. No request reaches a model host (the real transport and
 spends zero model tokens.
 
 It plants one case per row of runtimes §5's two tables and checks each refusal, checks the R4 minimum on the recorded run,
-then breaks each guard once on purpose (a mutant, patched into the runner in this process only) and requires the case that
-guard serves to fail. A mutant that leaves its case passing is MISSED, and the kit exits 1.
+then breaks each guard once on purpose (a mutant, patched into the runner in its own process only) and requires the case that
+guard serves to fail. A mutant that leaves its case passing is MISSED, and the kit exits 1. Cases and mutants run side by side, JOBS at once, each on a fixture fork of its own.
 
 Usage:  python3 modules/reasoning/messages-api/src/runner.py --selftest [-v]
         python3 modules/reasoning/messages-api/conformance/kit.py [-v]
 Exit:   0 every case passes and every mutant is caught · 1 otherwise
 """
 import contextlib, copy, io, json, os, re, shutil, subprocess, sys, tempfile
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -716,29 +717,45 @@ def run_case(name):
     return bool(ok), detail
 
 
-def main(argv=()):
-    global VERBOSE
-    VERBOSE = '-v' in argv
+JOBS = min(6, os.cpu_count() or 1)
+
+
+def block_network():
+    """Runs first in every worker: the real transport and urlopen raise there."""
     import urllib.request
-    real = (urllib.request.urlopen, runner.HttpTransport, runner.http_get)
     urllib.request.urlopen = no_network
     runner.HttpTransport = no_network
     runner.http_get = no_network
+
+
+def job(j):
+    """One case (its name) or one mutant (its place in MUTANTS), in a worker process: a patch reaches no other job."""
+    import urllib.request
+    if not (urllib.request.urlopen is runner.HttpTransport is runner.http_get is no_network):
+        raise RuntimeError('the worker can reach the network')
+    if isinstance(j, str):
+        return run_case(j)
+    _, cname, ctx = MUTANTS[j]
+    with ctx():
+        return run_case(cname)
+
+
+def main(argv=()):
+    global VERBOSE
+    VERBOSE = '-v' in argv
     fails = 0
-    try:
+    with ProcessPoolExecutor(JOBS, initializer=block_network) as pool:      # a worker that dies raises here: exit 1, never a pass
+        done = pool.map(job, [*CASES, *range(len(MUTANTS))])                # results come back in the order given
         print('conformance kit: cases (one per row of runtimes §5\'s two tables, and the R4 minimum)')
         for name, (row, _) in CASES.items():
-            ok, detail = run_case(name)
+            ok, detail = next(done)
             fails += not ok
             print(f"  {'ok ' if ok else 'BAD'} {name}: {row}" + (f'\n      {detail}' if VERBOSE or not ok else ''))
         print('conformance kit: mutants (each guard broken once; its case must fail)')
-        for mname, cname, ctx in MUTANTS:
-            with ctx():
-                ok, detail = run_case(cname)
+        for mname, cname, _ in MUTANTS:
+            ok, detail = next(done)
             fails += ok
             print(f"  {'caught' if not ok else 'MISSED'} {mname} (case {cname})" + (f'\n      {detail}' if VERBOSE or ok else ''))
-    finally:
-        urllib.request.urlopen, runner.HttpTransport, runner.http_get = real
     total = len(CASES) + len(MUTANTS)
     print(f'conformance kit: {total - fails}/{total} ({len(CASES)} cases, {len(MUTANTS)} mutants); model tokens spent: 0')
     return 1 if fails else 0

@@ -448,7 +448,7 @@ def fund_holdings_row_written(fork, cat, key):
     rows = [l for l in src.splitlines() if 'input.fund-holdings-file' in l]
     if not rows or not any(url in r for r in rows):
         return False, f'no fund-holdings row naming input.fund-holdings-file and {url}'
-    if any(re.search(r'\$\s?\d|\b\d+(\.\d+)?\s*(shares|units)\b|account', r.replace(NO_FACTS, ''), re.I) for r in rows):
+    if any(re.search(r'\$\s?\d|\b\d+(\.\d+)?\s*(shares|units)\b|account', re.sub(re.escape(NO_FACTS), '', r, flags=re.I), re.I) for r in rows):
         return False, 'the fund-holdings row carries a quantity, value or account fact'
     return True, rows[0][:120]
 
@@ -691,7 +691,7 @@ def _good(cat):
     files = {
         'INPUTS/standard.md': std,
         'INPUTS/portfolio.md': '### Standing policy\n- INVESTMENT CASE: required\n',
-        'INPUTS/sources.md': '| EX-ETF1 holdings | module: input.fund-holdings-file@0.1.0 | https://issuer.example/holdings.csv |\n',
+        'INPUTS/sources.md': '| EX-ETF1 holdings | module: input.fund-holdings-file@0.1.0 | https://issuer.example/holdings.csv | No quantity, value or account fact is stored with it |\n',
         'OPERATOR.md': '## Environment\n- stated: run chat, http_fetch, shell, repo_write\n## Tooling\n- BROWSER: none\n',
         'LEDGER/adjustment.md': 'STANDARD RULE: larger amount (dic-screen, aaoifi-ss21, msci-islamic-m)\n',
         'LEDGER/screen_ledger.md': LEDGER_OK,
@@ -762,6 +762,8 @@ def _lock_digest_wrong(f):
 
 # a second plant for a check whose first plant trips an earlier limb: each reaches the limb named, alone
 EXTRA_PLANTS = [
+    ('fund_holdings_row_written', "the guide's own words, with a share count beside them",
+     lambda f: _sub(f, 'INPUTS/sources.md', ' |\n', ' | No quantity, value or account fact is stored; 40 shares |\n'), None, 'carries a quantity'),
     ('screen_ledger_current', 'only the policy changed', lambda f: _sub(f, 'LEDGER/screen_ledger.md', 'all(dic-screen, aaoifi-ss21) >', 'aaoifi-ss21 > dic-screen >'),
      None, 'the screen changed: the policy was'),
     ('screen_ledger_current', 'only the thresholds answer changed, and the companies are named',

@@ -32,9 +32,9 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | investment case | The written reasons a buy is worth making: why the business compounds, the evidence, the price against growth, the next test, the reason to sell, and why it beats waiting. | DESIGN.md:523 |
 | fresh clone | A new copy of the repository downloaded from the host with nothing carried over; a scheduled run starts from one, so only what you have saved and pushed is there. | .claude/skills/onboard/SKILL.md:180 |
 | commit | One saved step in the history of your files, with your name and a date on it. | .claude/skills/onboard/SKILL.md:169 |
-| scheduled run | The desk working by itself at a set time, without you starting it; you can also start every run by hand. | .claude/skills/onboard/SKILL.md:654 |
+| scheduled run | The desk working by itself at a set time, without you starting it; you can also start every run by hand. | .claude/skills/onboard/SKILL.md:658 |
 | routine | A scheduled run (weekly check, monthly review and the rest) that the scheduler starts from a fresh copy of your repo. | .claude/skills/onboard/SKILL.md:180 |
-| scheduler | The service that starts the routines on their days; with none, you run the routine files by hand in a session. | .claude/skills/onboard/SKILL.md:644 |
+| scheduler | The service that starts the routines on their days; with none, you run the routine files by hand in a session. | .claude/skills/onboard/SKILL.md:648 |
 | run host | The machine or service the runs execute on, and what it can do (fetch pages, run a shell, drive a browser). | DESIGN.md:376 |
 | `modules.lock.json` | The list of every module and set your desk uses, each at an exact version, so a run uses exactly what setup chose. | DESIGN.md:935 |
 | leak sweep | A search of the repo for your tickers and names before anything is pushed, so nothing private reaches a public copy. | SETUP.md:296 |
@@ -49,81 +49,81 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | standard | The published rulebook your screen follows, with who issued it and the date you last checked it. | .claude/skills/onboard/SKILL.md:131 |
 | cross-check | Retired: a second standard run beside the first, only to show where the two disagree. The desk no longer writes `CROSS-CHECK:`; each chosen set is judged on its own and a policy line combines them (SKILL.md q.11). | .claude/skills/onboard/SKILL.md:406 |
 | adjustment rule | The rule for how much income to give away each period, and on what base. | .claude/skills/onboard/SKILL.md:437 |
-| benchmark | An index your results are compared against, so you can tell whether the work added anything. | .claude/skills/onboard/SKILL.md:606 |
-| backtest | Running a rule on past data to see what it would have done, before you trust it. | .claude/skills/onboard/SKILL.md:606 |
+| benchmark | An index your results are compared against, so you can tell whether the work added anything. | .claude/skills/onboard/SKILL.md:610 |
+| backtest | Running a rule on past data to see what it would have done, before you trust it. | .claude/skills/onboard/SKILL.md:610 |
 | determination | A written decision about what a rule means for one company, with the reasons and who made it. | .claude/skills/onboard/SKILL.md:470 |
-| egress allowlist | The short list of web addresses a run is allowed to open; anything else is blocked. | .claude/skills/onboard/SKILL.md:593 |
-| sandbox | A locked-down place a run executes in, where it can reach only what you allow. | .claude/skills/onboard/SKILL.md:593 |
-| browser-driving setup | A way for a run to click through websites for you, such as a browser a program can control. | .claude/skills/onboard/SKILL.md:692 |
-| bulk-LLM offload | Sending many small, similar tasks to a cheaper or free model so the main one is kept for the hard parts. | .claude/skills/onboard/SKILL.md:703 |
-| `SEC_USER_AGENT` | A line naming you (an email) that the US filings site asks every automated reader to send, so it can contact you. | .claude/skills/onboard/SKILL.md:709 |
-| candidate floor | The fewest names that must reach a run's candidate table each time (default 25, at least 10 small-cap), so the list never comes back thin. | .claude/skills/onboard/SKILL.md:621 |
-| primary domain | The main field new ideas should come from, as opposed to the outside fields you add on purpose. | .claude/skills/onboard/SKILL.md:621 |
-| themes | The trends or ideas you are watching, each with the signal that would make you drop it. | .claude/skills/onboard/SKILL.md:630 |
-| signal | Something observable that you believe moves a price before the news does. | .claude/skills/onboard/SKILL.md:630 |
-| hidden-catalyst / hidden-catalyst step | A run step that looks for an event nobody is discussing yet; it may find nothing, and that is fine. | .claude/skills/onboard/SKILL.md:633 |
-| invariants | The rules every run follows whatever you choose, such as never inventing a number. | .claude/skills/onboard/SKILL.md:635 |
-| small-cap | A small company by market value; you choose the size range that counts as small. | .claude/skills/onboard/SKILL.md:625 |
-| horizon | How long you plan to hold an investment before judging it. | .claude/skills/onboard/SKILL.md:629 |
-| pull request | A proposed change someone reviews and approves before it joins the main copy of the repo. | .claude/skills/onboard/SKILL.md:681 |
-| fire days | The days of the week a scheduled run starts. | .claude/skills/onboard/SKILL.md:671 |
+| egress allowlist | The short list of web addresses a run is allowed to open; anything else is blocked. | .claude/skills/onboard/SKILL.md:597 |
+| sandbox | A locked-down place a run executes in, where it can reach only what you allow. | .claude/skills/onboard/SKILL.md:597 |
+| browser-driving setup | A way for a run to click through websites for you, such as a browser a program can control. | .claude/skills/onboard/SKILL.md:696 |
+| bulk-LLM offload | Sending many small, similar tasks to a cheaper or free model so the main one is kept for the hard parts. | .claude/skills/onboard/SKILL.md:707 |
+| `SEC_USER_AGENT` | A line naming you (an email) that the US filings site asks every automated reader to send, so it can contact you. | .claude/skills/onboard/SKILL.md:713 |
+| candidate floor | The fewest names that must reach a run's candidate table each time (default 25, at least 10 small-cap), so the list never comes back thin. | .claude/skills/onboard/SKILL.md:625 |
+| primary domain | The main field new ideas should come from, as opposed to the outside fields you add on purpose. | .claude/skills/onboard/SKILL.md:625 |
+| themes | The trends or ideas you are watching, each with the signal that would make you drop it. | .claude/skills/onboard/SKILL.md:634 |
+| signal | Something observable that you believe moves a price before the news does. | .claude/skills/onboard/SKILL.md:634 |
+| hidden-catalyst / hidden-catalyst step | A run step that looks for an event nobody is discussing yet; it may find nothing, and that is fine. | .claude/skills/onboard/SKILL.md:637 |
+| invariants | The rules every run follows whatever you choose, such as never inventing a number. | .claude/skills/onboard/SKILL.md:639 |
+| small-cap | A small company by market value; you choose the size range that counts as small. | .claude/skills/onboard/SKILL.md:629 |
+| horizon | How long you plan to hold an investment before judging it. | .claude/skills/onboard/SKILL.md:633 |
+| pull request | A proposed change someone reviews and approves before it joins the main copy of the repo. | .claude/skills/onboard/SKILL.md:685 |
+| fire days | The days of the week a scheduled run starts. | .claude/skills/onboard/SKILL.md:675 |
 | tax treatment | How an account is taxed (taxable, deferred, tax-free), which decides what you place in it. | .claude/skills/onboard/SKILL.md:545 |
 | smoke run | A first trial run that changes nothing important, only to prove the setup works. | .claude/skills/onboard/SKILL.md:98 |
 | ticker | The short letter code a stock or fund trades under, such as the made-up EX-A; the leak sweep searches for yours. | .claude/skills/onboard/SKILL.md:287 |
 | hold-never-add | A holding you keep but never buy more of; it stays in the portfolio and no new money goes in. | .claude/skills/onboard/SKILL.md:474 |
-| cadence / publication cadence | How often a source puts out something new, such as issues per week or articles per day. | .claude/skills/onboard/SKILL.md:612 |
-| demotion rule | The pre-agreed condition under which a theme or signal is dropped from your watch list. | .claude/skills/onboard/SKILL.md:630 |
+| cadence / publication cadence | How often a source puts out something new, such as issues per week or articles per day. | .claude/skills/onboard/SKILL.md:616 |
+| demotion rule | The pre-agreed condition under which a theme or signal is dropped from your watch list. | .claude/skills/onboard/SKILL.md:634 |
 | in force or only proposed | Whether a standing trigger already governs what the runs do (in force) or is only written down for later (proposed). | .claude/skills/onboard/SKILL.md:526 |
 | trigger | A level or event you set ahead of time, such as a price or a revenue figure, that makes the desk flag a held name. | .claude/skills/onboard/SKILL.md:526 |
 | placement and funding rules | Your standing rules on which kind of holding goes in which account and where new money for it comes from. | .claude/skills/onboard/SKILL.md:545 |
-| sweep | A search of the repo for your private words before anything is pushed; the sweep must come back clean. | .claude/skills/onboard/SKILL.md:739 |
-| scope | The set of files and patterns a sweep looks through. | .claude/skills/onboard/SKILL.md:739 |
-| CLEAN | The sweep's result when no private word is found, or every hit has been read and explained. | .claude/skills/onboard/SKILL.md:739 |
-| W6 | The weekly routine step that looks for hidden catalysts. | .claude/skills/onboard/SKILL.md:633 |
-| platform | The service that runs your scheduled routines and the model they use. | .claude/skills/onboard/SKILL.md:654 |
+| sweep | A search of the repo for your private words before anything is pushed; the sweep must come back clean. | .claude/skills/onboard/SKILL.md:743 |
+| scope | The set of files and patterns a sweep looks through. | .claude/skills/onboard/SKILL.md:743 |
+| CLEAN | The sweep's result when no private word is found, or every hit has been read and explained. | .claude/skills/onboard/SKILL.md:743 |
+| W6 | The weekly routine step that looks for hidden catalysts. | .claude/skills/onboard/SKILL.md:637 |
+| platform | The service that runs your scheduled routines and the model they use. | .claude/skills/onboard/SKILL.md:658 |
 | margin | Borrowing from the broker to buy more than your cash allows; many screens forbid it. | .claude/skills/onboard/SKILL.md:533 |
 | share lending | Letting the broker lend out your shares to others for a fee. | .claude/skills/onboard/SKILL.md:533 |
 | interest-bearing cash programs | Broker programs that pay interest on idle cash, which some standards forbid. | .claude/skills/onboard/SKILL.md:533 |
 | ledger | The files in the repo that record your holdings, verdicts and decisions over time. | .claude/skills/onboard/SKILL.md:9 |
 | cron | A short schedule line that says which days and times a routine starts; times are in UTC. | .claude/skills/onboard/SKILL.md:122 |
-| leak pattern | A word or shape listed in the leak-pattern file that the leak sweep must never find in public files. | .claude/skills/onboard/SKILL.md:718 |
+| leak pattern | A word or shape listed in the leak-pattern file that the leak sweep must never find in public files. | .claude/skills/onboard/SKILL.md:722 |
 | `ACCOUNTS:` | The line in your portfolio file that lists your brokers and accounts, with roughly how many positions each holds, so a harvest can be checked against a row count. | .claude/skills/onboard/SKILL.md:231 |
 | `AS_OF` | The date your holdings were last read from the broker; it is the harvest date you give, never today's date. | .claude/skills/onboard/SKILL.md:235 |
-| adjudicate | To read each hit the sweep found and decide whether it is a private word that must go or a harmless match that you explain. | .claude/skills/onboard/SKILL.md:739 |
-| `a_name_notes` | A made-up sample string in the leak-pattern rule, not a term: a name joined to other text by underscores or punctuation, as in `a_name_notes`, still matches, so a pattern must start and end with a letter or digit. | .claude/skills/onboard/SKILL.md:726 |
+| adjudicate | To read each hit the sweep found and decide whether it is a private word that must go or a harmless match that you explain. | .claude/skills/onboard/SKILL.md:743 |
+| `a_name_notes` | A made-up sample string in the leak-pattern rule, not a term: a name joined to other text by underscores or punctuation, as in `a_name_notes`, still matches, so a pattern must start and end with a letter or digit. | .claude/skills/onboard/SKILL.md:730 |
 | `affects:` | The line on an open question naming the holdings you tie to it, or `affects: none named`. | .claude/skills/onboard/SKILL.md:477 |
 | `BLOCKLIST:` | A line in your standard file naming the tickers of listed instruments your standard forbids (a preferred share, a warrant), so no lookup by company name can reach one. | .claude/skills/onboard/SKILL.md:535 |
 | `BORDERLINE` | A screen status for a company close enough to a limit that the result could go either way; it carries a price or revenue trigger to re-check. | .claude/skills/onboard/SKILL.md:368 |
 | breach | A company crossing a limit in your standard; the standard says what happens then, such as exclude, exclude until a re-check, or admit with an adjustment. | .claude/skills/onboard/SKILL.md:363 |
-| `BRIEF_MENTION` | The repository variable holding the handle to notify when an organisation, not a person, owns your repo; set it to your own handle without the `@`. | .claude/skills/onboard/SKILL.md:679 |
-| `BROWSER:` | The line in your operator file describing the browser-driving setup a run may use, with the facts that make it work. | .claude/skills/onboard/SKILL.md:692 |
+| `BRIEF_MENTION` | The repository variable holding the handle to notify when an organisation, not a person, owns your repo; set it to your own handle without the `@`. | .claude/skills/onboard/SKILL.md:683 |
+| `BROWSER:` | The line in your operator file describing the browser-driving setup a run may use, with the facts that make it work. | .claude/skills/onboard/SKILL.md:696 |
 | cap by factor | A limit on how much of the portfolio may sit in one factor, theme or sector, beyond the limit on a single name, written with what it does not block. | .claude/skills/onboard/SKILL.md:550 |
 | repo / repo URL | The folder that holds all your files and their history on the host (GitHub), and its web address, such as `https://github.com/you/my-desk`. | .claude/skills/onboard/SKILL.md:206 |
 | clone | To copy a repository from its web address; routines clone your repo fresh each time, so they need the web address, not a path on your machine. | .claude/skills/onboard/SKILL.md:180 |
 | compliance action | Something still owed under your standard for a holding, such as a pending sale or a re-check, tracked until it is done. | .claude/skills/onboard/SKILL.md:507 |
 | `CONFLICT` | A screen status for a company whose verdict turns on a fact that no document can answer; it is not used for an undefined term, which has its own rule. | .claude/skills/onboard/SKILL.md:508 |
-| daily holdings file | The file a fund issuer publishes each day listing what the fund holds, with its address, format and expected row count noted so a run can read it. | .claude/skills/onboard/SKILL.md:580 |
+| daily holdings file | The file a fund issuer publishes each day listing what the fund holds, with its address, format and expected row count noted so a run can read it. | .claude/skills/onboard/SKILL.md:584 |
 | `desk_name` | Your short name for the desk; it replaces the placeholder in every routine name. | .claude/skills/onboard/SKILL.md:220 |
 | `DISPOSE-IN-FULL:` | A line naming an account whose income (such as interest in a cash sweep) is given away in full rather than at a rate. | .claude/skills/onboard/SKILL.md:447 |
-| `environment_id` | The identifier of the platform's run environment, if the platform has one, written into the routines file. | .claude/skills/onboard/SKILL.md:654 |
-| `environment_network` | The setting for which web addresses the platform's run environment may reach, written into the routines file. | .claude/skills/onboard/SKILL.md:654 |
+| `environment_id` | The identifier of the platform's run environment, if the platform has one, written into the routines file. | .claude/skills/onboard/SKILL.md:658 |
+| `environment_network` | The setting for which web addresses the platform's run environment may reach, written into the routines file. | .claude/skills/onboard/SKILL.md:658 |
 | `FAIL` | A screen status for a company that breaches a condition of your standard on its latest statements; the sale rule applies, whatever the price. | .claude/skills/onboard/SKILL.md:508 |
 | `FLOOR:` | The line that sets the fewest names a run must bring to its candidate table: at least 25, of which at least 10 are small-cap (under your size band). | INPUTS/sources.example.md:42 |
-| `hard_rule_suffix` | A block of fixed rules kept as its own key in the routines file and joined to the end of each routine prompt when the routine is created, so it comes last. | .claude/skills/onboard/SKILL.md:667 |
+| `hard_rule_suffix` | A block of fixed rules kept as its own key in the routines file and joined to the end of each routine prompt when the routine is created, so it comes last. | .claude/skills/onboard/SKILL.md:671 |
 | lends | Whether a fund's own documents let it lend out its securities, with any cap on it; a column in the certified-funds table. | .claude/skills/onboard/SKILL.md:382 |
-| `MENTIONS` | The operator-file field naming who is notified in a brief, by default the repo owner. | .claude/skills/onboard/SKILL.md:678 |
-| `next_run_at` | The next start time the platform reports for a routine; it is read back after creation and compared with a clock to catch local-versus-UTC mistakes. | .claude/skills/onboard/SKILL.md:676 |
+| `MENTIONS` | The operator-file field naming who is notified in a brief, by default the repo owner. | .claude/skills/onboard/SKILL.md:682 |
+| `next_run_at` | The next start time the platform reports for a routine; it is read back after creation and compared with a clock to catch local-versus-UTC mistakes. | .claude/skills/onboard/SKILL.md:680 |
 | `OPEN` | A status meaning the question is still undecided; its interim rule governs the runs until it is determined. | .claude/skills/onboard/SKILL.md:487 |
-| `operator_timezone` | Your timezone as recorded in the operator file; cron lines stay in UTC and each cadence is written with your local time beside it. | .claude/skills/onboard/SKILL.md:671 |
+| `operator_timezone` | Your timezone as recorded in the operator file; cron lines stay in UTC and each cadence is written with your local time beside it. | .claude/skills/onboard/SKILL.md:675 |
 | `PASS-CERTIFIED` | A screen status for a fund whose own named scholars' board says it passes; it is taken at face value and never re-screened. | .claude/skills/onboard/SKILL.md:384 |
-| `PRIMARY:` | The line naming the main source new candidates come from, as opposed to the `SECONDARY:` sources. | .claude/skills/onboard/SKILL.md:612 |
+| `PRIMARY:` | The line naming the main source new candidates come from, as opposed to the `SECONDARY:` sources. | .claude/skills/onboard/SKILL.md:616 |
 | probation trigger | A pre-agreed condition on a held instrument, such as a fund shrinking below a size, that puts it on watch or ends the hold when it is met. | .claude/skills/onboard/SKILL.md:551 |
 | purification split | The share of a fund's distributions that its issuer says came from forbidden income; it counts only when a named document gives it, and a distribution yield is not one. | .claude/skills/onboard/SKILL.md:444 |
 | readings | The different ways a rule or an undefined term can be read; runs may compute both and report the gap between them. | .claude/skills/onboard/SKILL.md:359 |
 | `routine_X` | The file for the X routine, `RUNNERS/routine_X.md`, which reads `x_queue.md` at its first step. | .claude/skills/onboard/SKILL.md:185; RUNNERS/routine_X.md:1 |
 | `RULED` | A status meaning the question has been decided; it stays listed with the date and the ruling, kept for the record. | .claude/skills/onboard/SKILL.md:487 |
-| `SECONDARY:` | The line naming the extra sources new candidates may also come from, after the `PRIMARY:` one. | .claude/skills/onboard/SKILL.md:612 |
-| size band | The market-value cutoff below which a company counts as small-cap for you; it fills the `$<size band>` in the `FLOOR:` line. | .claude/skills/onboard/SKILL.md:625 |
+| `SECONDARY:` | The line naming the extra sources new candidates may also come from, after the `PRIMARY:` one. | .claude/skills/onboard/SKILL.md:616 |
+| size band | The market-value cutoff below which a company counts as small-cap for you; it fills the `$<size band>` in the `FLOOR:` line. | .claude/skills/onboard/SKILL.md:629 |
 | spread | The gap between the results of a narrow and a broad reading of the same undefined term. | .claude/skills/onboard/SKILL.md:360 |
 | `status:` | The field on an open question saying where it stands: `OPEN`, `RULED` or `DETERMINED`. | .claude/skills/onboard/SKILL.md:480 |
 | `TBD` | An answer nobody has yet; see `TBD — <...>`, which names what would settle it. | .claude/skills/onboard/SKILL.md:15 |
@@ -162,11 +162,11 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | `EX-CO6`, `EX-CO8`, `EX-CO10`, `EX-ETH1` | Made-up example companies the onboarding shows, so you see what a rule does without any real name. | .claude/skills/onboard/SKILL.md:420; .claude/skills/onboard/SKILL.md:412; .claude/skills/onboard/SKILL.md:425 |
 | `GOALS:`, `PRIVATE:` | Two lines in your operator file: what the desk is for (research only, screening, investment cases or decision support), and what must stay private. | .claude/skills/onboard/SKILL.md:216 |
 | `MULTI-SET POLICY` | The line in your standard file that says how your chosen sets combine; see `policy (MULTI-SET POLICY:)`. | .claude/skills/onboard/SKILL.md:421 |
-| `N/A·PAYWALL` | A source the run cannot open because it sits behind a login or payment; the value is shown as missing, never guessed. | .claude/skills/onboard/SKILL.md:698 |
+| `N/A·PAYWALL` | A source the run cannot open because it sits behind a login or payment; the value is shown as missing, never guessed. | .claude/skills/onboard/SKILL.md:702 |
 | `PASS` | A screen status for a company that meets every limit of your standard on its latest statements. | .claude/skills/onboard/SKILL.md:413 |
 | `SETS:` | The line in your standard file listing the criteria sets you chose, each with its exact version. | .claude/skills/onboard/SKILL.md:432 |
 | `STANDARD RULE:` | The line in your adjustment file saying which option the adjustment follows when several sets apply, and which sets it draws on. | .claude/skills/onboard/SKILL.md:457 |
-| `claude_hooks`, `http_fetch`, `repo_write` | Three things a run host may or may not be able to do: run Claude hooks (automatic checks), fetch web pages, and write to your repo; you state which it can. | .claude/skills/onboard/SKILL.md:694 |
+| `claude_hooks`, `http_fetch`, `repo_write` | Three things a run host may or may not be able to do: run Claude hooks (automatic checks), fetch web pages, and write to your repo; you state which it can. | .claude/skills/onboard/SKILL.md:698 |
 | `entry_threshold` | A set's own limit for buying a company, stricter than the limit for keeping one; see entry and stay thresholds. | .claude/skills/onboard/SKILL.md:423 |
 | `whole_company` | The default way a disposal estimate is attributed: the whole company's figures, not a share of it. | .claude/skills/onboard/SKILL.md:462 |
 | broker | A company or app that holds your investments and buys and sells for you, such as a bank's investing app. | .claude/skills/onboard/SKILL.md:232 |

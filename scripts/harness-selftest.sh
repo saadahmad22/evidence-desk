@@ -19,6 +19,15 @@ trap restore EXIT; trap 'exit 130' INT TERM PIPE
 t(){ # t <hook> <expected-rc> <json> <label>
   printf '%s' "$3" | "$H/$1" >"$O" 2>&1; rc=$?
   if [ "$rc" = "$2" ]; then pass=$((pass+1)); printf '  ✓ %-22s %s\n' "$1" "$4"; else fail=$((fail+1)); printf '  ✗ %-22s %s  (expected %s, got %s)\n' "$1" "$4" "$2" "$rc"; head -1 "$O" | sed 's/^/      /'; fi; }
+# tq <hook> <expected-rc> <json> <label>: as t, but the hook starts now, at most four at a time, and tw prints the lines in the order given.
+# Only for calls that read the same files and write none; whatever they read may change only after tw.
+qn=0; qp=""; qd="$SCR/tq"; mkdir -p "$qd"
+tq(){ printf '%s\n' "$1" "$2" "$4" >"$qd/$qn.what"; ( printf '%s' "$3" | "$H/$1" >"$qd/$qn.out" 2>&1; echo $? >"$qd/$qn.rc" ) & qp="$qp $!"
+  qn=$((qn+1)); [ $((qn%4)) = 0 ] && { wait $qp; qp=""; }; return 0; }
+tw(){ local k=0 h w l; [ -z "$qp" ] || wait $qp; while [ $k -lt $qn ]; do
+    { read -r h; read -r w; IFS= read -r l; } <"$qd/$k.what"; rc=$(cat "$qd/$k.rc" 2>/dev/null || echo none)
+    if [ "$rc" = "$w" ]; then pass=$((pass+1)); printf '  ✓ %-22s %s\n' "$h" "$l"; else fail=$((fail+1)); printf '  ✗ %-22s %s  (expected %s, got %s)\n' "$h" "$l" "$w" "$rc"; head -1 "$qd/$k.out" | sed 's/^/      /'; fi
+    k=$((k+1)); done; rm -f "$qd"/*; qn=0; qp=""; }
 ck(){ # ck <rc> <column> <label> [show]: a check that is not one hook call; with a 4th argument, a failure prints the output
   if [ "$1" = 0 ]; then pass=$((pass+1)); printf '  ✓ %-22s %s\n' "$2" "$3"; else fail=$((fail+1)); printf '  ✗ %-22s %s\n' "$2" "$3"; [ -n "${4:-}" ] && head -3 "$O" | sed 's/^/      /'; fi; return 0; }
 sk(){ # sk <column> <why>: a check this machine cannot run, declared so. Printed, counted, and said again on the RESULT line.
@@ -615,18 +624,25 @@ echo "── notifier (design/notifiers.md §7: the renderer, the issue's body m
 # The §1.4 matrix on the real run: blocks: every sent line in its mode's grammar, no canary, each channel's limit, the
 # unparseable brief link-only everywhere, no notify.json → the issue alone, the S report's template and trigger, the
 # scope-violation body by mode, no notifier aimed at another repository; then each mutant under evals/mutants/ on a copy.
-NM=modules/output/notify-render/evals/notify_matrix.py
-python3 -B "$NM" >"$O" 2>&1; ck $? notify_matrix.py "the §1.4 matrix: $(tail -1 "$O")" show
+NM=modules/output/notify-render/evals/notify_matrix.py; ntfx=scripts/fixtures/notify_local
+# The six runs of this part share nothing (temp folders and stub programs of their own), so they run side by side; nb prints one's result.
+ntfd=$(mktemp -d); np=""
+for nj in "matrix $NM" "matrix-m $NM --mutants" "test_notify_local $ntfx/test_notify_local.py" "test_notify_local-m $ntfx/test_notify_local.py --mutants" "test_notify_events $ntfx/test_notify_events.py" "test_notify_events-m $ntfx/test_notify_events.py --mutants"; do
+  ( python3 -B ${nj#* } >"$ntfd/${nj%% *}" 2>&1 </dev/null; echo $? >"$ntfd/${nj%% *}.rc" ) & np="$np $!"
+done; wait $np
+nb(){ cp "$ntfd/$1" "$O" 2>/dev/null || : >"$O"; return "$(cat "$ntfd/$1.rc" 2>/dev/null || echo 1)"; }   # no exit code left: a failure
+nb matrix; ck $? notify_matrix.py "the §1.4 matrix: $(tail -1 "$O")" show
 grep '^  ✗' "$O" | head -5 | sed 's/^/    /'
-python3 -B "$NM" --mutants >"$O" 2>&1; ck $? notify_matrix.py "the notifier kind's mutants (renderer five, scope-paths, each channel's wrong-host, secret-echo, ceiling-ignored): $(tail -1 "$O")" show
+nb matrix-m; ck $? notify_matrix.py "the notifier kind's mutants (renderer five, scope-paths, each channel's wrong-host, secret-echo, ceiling-ignored): $(tail -1 "$O")" show
 grep '^  ✗' "$O" | head -5 | sed 's/^/    /'
 # The local mail channel (email-connector; modules/output/notify-email-connector): the core, scripts/notify_local.py (the recipient
 # from local config only, mailed once, the lease, no address in the ledger or the plan), then this tool's adapter through the real
 # renderer (routing, modes, canaries); each with its mutants on a copy.
 for t in test_notify_local test_notify_events; do
-  python3 -B scripts/fixtures/notify_local/$t.py >"$O" 2>&1; ck $? notify_local "$t: $(tail -1 "$O")" show
-  python3 -B scripts/fixtures/notify_local/$t.py --mutants >"$O" 2>&1; ck $? notify_local "$t mutants: $(tail -1 "$O")" show
+  nb "$t"; ck $? notify_local "$t: $(tail -1 "$O")" show
+  nb "$t-m"; ck $? notify_local "$t mutants: $(tail -1 "$O")" show
 done
+rm -rf "$ntfd"
 
 echo "── validate-patch ($LR)"
 mkdir -p LEDGER; [ -f "$LR" ] && { bak="$SCR/lr.bak"; cp "$LR" "$bak"; }
@@ -651,17 +667,18 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
   printf '[tickers]\nZZZZQ\n[names]\nnobody-xyz\n[exempt]\n' > .leak-patterns
   t leak-guard.sh 0 "$(rp 'git push origin main')" "clean tree allowed"
   printf '[tickers]\nFND1\n[names]\n[exempt]\n' > .leak-patterns
-  t leak-guard.sh 2 "$(rp 'git push origin main')" "matching pattern blocked"
+  tq leak-guard.sh 2 "$(rp 'git push origin main')" "matching pattern blocked"
   # A grep of the raw payload stopped at the first escaped quote and at a literal \n: the routine's own commit-then-push and a
   # push on a later line went out unswept, and so did every spelling lane2-guard.sh learned (git -C, a subshell).
-  t leak-guard.sh 2 "$(rp 'git commit -m \"x\" && git push origin main')" "real payload: commit -m \"…\" && push → swept, BLOCKED"
-  t leak-guard.sh 2 "$(rp 'git status\ngit push origin main')"          "real payload: the push on a second line → swept, BLOCKED"
-  t leak-guard.sh 2 "$(rp 'git -C . push origin main')"                  "real payload: git -C <dir> push → swept, BLOCKED"
-  t leak-guard.sh 2 "$(rp '(git push origin main)')"                     "real payload: (git push …) in a subshell → swept, BLOCKED"
-  t leak-guard.sh 0 "$(rp 'git status')"                                 "real payload: not a push → not swept"
-  t leak-guard.sh 2 "$(rp 'git -c user.name=\"a b\" push origin main')"   "real payload: a -c value mixing quoted and bare text → swept, BLOCKED"
-  t leak-guard.sh 2 "$(rp 'git commit -m \"note: run git push later\"')"  "real payload: a commit message quoting the push → swept (fails closed)"
-  t leak-guard.sh 0 "$(rp 'git commit -m \"note: push to main later\"')"   "real payload: a message with no git command in it → not swept"
+  tq leak-guard.sh 2 "$(rp 'git commit -m \"x\" && git push origin main')" "real payload: commit -m \"…\" && push → swept, BLOCKED"
+  tq leak-guard.sh 2 "$(rp 'git status\ngit push origin main')"          "real payload: the push on a second line → swept, BLOCKED"
+  tq leak-guard.sh 2 "$(rp 'git -C . push origin main')"                  "real payload: git -C <dir> push → swept, BLOCKED"
+  tq leak-guard.sh 2 "$(rp '(git push origin main)')"                     "real payload: (git push …) in a subshell → swept, BLOCKED"
+  tq leak-guard.sh 0 "$(rp 'git status')"                                 "real payload: not a push → not swept"
+  tq leak-guard.sh 2 "$(rp 'git -c user.name=\"a b\" push origin main')"   "real payload: a -c value mixing quoted and bare text → swept, BLOCKED"
+  tq leak-guard.sh 2 "$(rp 'git commit -m \"note: run git push later\"')"  "real payload: a commit message quoting the push → swept (fails closed)"
+  tq leak-guard.sh 0 "$(rp 'git commit -m \"note: push to main later\"')"   "real payload: a message with no git command in it → not swept"
+  tw
   # A held ticker in a FILE NAME alone: the hook refuses; with the sweep's name pass switched off (mutant) it lets it through.
   NG="$SCR/ng"; mkdir -p "$NG/scripts"; cp scripts/leak-sweep.sh "$NG/scripts/"; echo harmless > "$NG/ZZQXV_study.md"
   printf '[tickers]\nZZQXV\n[names]\n[exempt]\nscripts/::ZZQXV\n' > "$NG/.leak-patterns"
@@ -1013,10 +1030,15 @@ for s in test_start_when test_start_at; do for tsh in sh dash; do
 done; done
 rm -rf "$W"
 # Their mutants: each must make the selftest print "selftest FAIL" and exit 1. A crash is not a catch.
-for sm in fill_set:no-mark fill_set:note-in-text fill_set:purification fill_set:old-digest fill_set:silent-tier fill_set:published-limit drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind screen_to_evidence:xbrl_on_face screen_to_evidence:xbrl_unsourced run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped run_s:refresh-unchecked run_s:refresh-dropped run_s:refresh-unsourced run_s:refresh-runs-itself routine_scope_guard:old-s-row profile_check:cap_free profile_check:read_optional run_s:set_beside_mark refresh_suggestion:refresh-dropped refresh_suggestion:refresh-unsourced refresh_suggestion:refresh-runs-itself run_quick_read:no-research run_quick_read:token-cap-ignored run_quick_read:drift-blind e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind quickstart:public_ok quickstart:email_free quickstart:set_free quickstart:silent_default quickstart:no_lock quickstart:overwrite quickstart:no_tickers quickstart:uncertified_pass quickstart:upgrade_drops_set quickstart:upgrade_asks_nothing quickstart:upgrade_rewrites reading_check:names reading_check:form reading_check:copied reading_check:closed reading_check:slot reading_check:missing; do
-  python3 -B "scripts/${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
-  [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "${sm%%:*}.py" "mutant ${sm#*:} caught"
-done
+# They run four at a time (one after another they took over two minutes); the verdicts are then read in the order of the list, and a run that
+# left no exit code fails.
+SM="fill_set:no-mark fill_set:note-in-text fill_set:purification fill_set:old-digest fill_set:silent-tier fill_set:published-limit drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind screen_to_evidence:xbrl_on_face screen_to_evidence:xbrl_unsourced run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped run_s:refresh-unchecked run_s:refresh-dropped run_s:refresh-unsourced run_s:refresh-runs-itself routine_scope_guard:old-s-row profile_check:cap_free profile_check:read_optional run_s:set_beside_mark refresh_suggestion:refresh-dropped refresh_suggestion:refresh-unsourced refresh_suggestion:refresh-runs-itself run_quick_read:no-research run_quick_read:token-cap-ignored run_quick_read:drift-blind e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind quickstart:public_ok quickstart:email_free quickstart:set_free quickstart:silent_default quickstart:no_lock quickstart:overwrite quickstart:no_tickers quickstart:uncertified_pass quickstart:upgrade_drops_set quickstart:upgrade_asks_nothing quickstart:upgrade_rewrites reading_check:names reading_check:form reading_check:copied reading_check:closed reading_check:slot reading_check:missing"
+MD=$(mktemp -d)
+printf '%s\n' $SM | xargs -n1 -P4 sh -c 'python3 -B "scripts/${2%%:*}.py" --selftest --mutant "${2#*:}" >"$1/$2.out" 2>&1; echo $? >"$1/$2.rc"' sh "$MD"
+for sm in $SM; do
+  cp "$MD/$sm.out" "$O" 2>/dev/null || echo "left no output" >"$O"
+  [ "$(cat "$MD/$sm.rc" 2>/dev/null)" = 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "${sm%%:*}.py" "mutant ${sm#*:} caught"
+done; rm -rf "$MD"
 # The company table (every registrant, failures included), its readers and the map's status view, each with its mutants.
 for s in scripts/company_facts_table scripts/companies modules/input/coverage-map/src/map_status; do
   python3 -B "$s.py" --selftest >"$O" 2>&1; ck $? "$(basename "$s").py" "--selftest: $(tail -1 "$O" | cut -c1-60)"
@@ -1623,9 +1645,14 @@ import sys; p = sys.argv[1]; s = open(p).read(); a = 'if [ ${#all[@]} -gt 0 ]; t
 PY
 secrets_case 0 "[secrets] mutant (the pass switched off) lets the literal key through — so the case above is a real check" "$T2/ls.sh" "printf 'ANTHROPIC_API_KEY=%s\n' '$EXK' > .env.example"; rm -rf "$T2"
 # Every module manifest is admitted with its proof re-run now (check 2), and catalog/INDEX.md is what the manifests give.
-for mf in modules/*/*/manifest.json criteria/sets/*/*/manifest.json; do [ -f "$mf" ] || continue
-  python3 -B scripts/module_check.py --proof "$mf" >"$O" 2>&1; ck $? module_check.py "admitted with proof: ${mf#modules/}" show
-done
+# Four run side by side, the five longest first (the rest fill in beside them); the lines are printed in the manifests' order. A proof that left no exit code is a failure. A proof that is a
+# harness case reads what this run printed before this loop (harness_case.sh), so the order inside the loop does not matter to it.
+prfd=$(mktemp -d); mfs=""; mlong=modules/reasoning/messages-api:modules/setup/contribute:modules/criteria/valuation-rank:modules/criteria/activity-lens:modules/input/filings-events
+for mf in modules/*/*/manifest.json criteria/sets/*/*/manifest.json; do [ -f "$mf" ] && mfs="$mfs $mf"; done
+{ printf '%s\n' $mfs | grep -E "^(${mlong//:/|})/"; printf '%s\n' $mfs | grep -vE "^(${mlong//:/|})/"; } | prfd="$prfd" xargs -P 4 -n 1 sh -c 'k=$(printf %s "$1" | tr / _); python3 -B scripts/module_check.py --proof "$1" >"$prfd/$k.out" 2>&1 </dev/null; echo $? >"$prfd/$k.rc"' _
+for mf in $mfs; do mk=$(printf %s "$mf" | tr / _); cp "$prfd/$mk.out" "$O" 2>/dev/null || : >"$O"
+  mr=$(cat "$prfd/$mk.rc" 2>/dev/null); ck "${mr:-1}" module_check.py "admitted with proof: ${mf#modules/}" show
+done; rm -rf "$prfd"
 python3 -B scripts/build_catalog.py --check >"$O" 2>&1; ck $? build_catalog.py "catalog/INDEX.md is current" show
 # Nothing left in TMPDIR (scripts/fixtures/_tmp.py has the story: a gate selftest once left thousands of git folders there).
 # lint: every test module imports _tmp first. selftest: _tmp.py and this check, each broken on purpose, must be caught. A planted

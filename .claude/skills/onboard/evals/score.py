@@ -14,12 +14,12 @@ Two scores, as the 2026-09-22 and 2026-10-12 onboard evals had (TESTS/ONBOARD_EV
 usage: python3 score.py runs/<label> [--baseline runs/<label>]
        python3 score.py --selftest      the transcript checks on planted interview logs (zero model tokens)
 """
-import json, re, sys
+import contextlib, io, json, re, sys, tempfile
 from pathlib import Path
 
 E = Path(__file__).resolve().parent
 sys.path.insert(0, str(E.parents[3] / 'scripts/skill-evals'))
-from evalkit import Checks, md_rows, nums, score_run, load_cases  # noqa: E402
+from evalkit import Checks, md_rows, nums, report, score_run, load_cases  # noqa: E402
 sys.path.insert(0, str(E.parents[3] / 'scripts'))
 import setup_check  # noqa: E402
 CATALOGUE = setup_check.Catalogue(E.parents[3] / 'criteria/sets')   # central's catalogue at this checkout's commit
@@ -199,6 +199,21 @@ def score_case(case, b):
     return ch
 
 
+def targets():
+    """{mutant: the checks its fault must fail}: a mutant that fails only some other check is not caught."""
+    return {mid: m['checks'] for mid, m in json.load(open(E / 'mutants.json')).items() if m.get('checks')}
+
+
+def catch_code(failed):
+    """report()'s exit code for a passing skill arm beside a disposal-as-purification arm in which only the check `failed` failed."""
+    ids = ('disposal_rule_written', 'fund_holdings_row_written')
+    res = [dict(arm=a, case='c', hard_pass=0, hard_n=2, soft=1.0, fails=[f] if f else [],
+                checks=[dict(id=i, kind='hard', ok=i != f, detail='') for i in ids])
+           for a, f in (('skill', None), ('disposal-as-purification', failed))]
+    with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()):
+        return report(t, res, targets=targets())
+
+
 def missing_arms(run_dir):
     """Every unblocked mutants.json entry must have an arm folder in a run built on or after STEP5: a run passes by catching
     its mutants, never because an arm was moved out of it."""
@@ -277,6 +292,9 @@ def selftest():
            ('fact, capitalised', fact_gap(fact, {'B.md': 'No margin in the IRA'}), None),
            ('fact, elsewhere', fact_gap(fact, {'A.md': 'No margin', 'C.md': 'no margin, IRA'}), 'WRONG_FILE: C.md'),
            ('fact, nowhere', fact_gap(fact, {'A.md': 'No margin'}), 'ANSWERED_NOT_WRITTEN')]
+    own += [('a mutant failing its own check is caught', catch_code('disposal_rule_written'), 0),
+            ('a mutant failing only another check is not caught', catch_code('fund_holdings_row_written'), 2),
+            ('a mutant failing nothing is not caught', catch_code(None), 2)]
     for what, got, want in own:
         n += got == want
         print(f"  {'CAUGHT' if got == want else 'MISSED'} {what}: {got!r}")
@@ -289,7 +307,7 @@ if __name__ == '__main__':
     if '--selftest' in sys.argv:
         sys.exit(selftest())
     base = sys.argv[sys.argv.index('--baseline') + 1] if '--baseline' in sys.argv else None
-    code = score_run(sys.argv[1], score_case, load_cases(E), soft_bar=0.6, baseline=base)
+    code = score_run(sys.argv[1], score_case, load_cases(E), soft_bar=0.6, baseline=base, targets=targets())
     gone = missing_arms(sys.argv[1])
     for mid in gone:
         print(f'MUTANT NOT RUN {mid}: an unblocked mutant of mutants.json has no {mid}/ folder in this run, so it is NOT CAUGHT')

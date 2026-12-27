@@ -83,8 +83,8 @@
   "what": "Group D writes `INVESTMENT CASE: off` without the operator's answer (row 6b)",
   "edits": [
    [
-    "It is on by default. → § Constraints › Standing policy: `INVESTMENT CASE: required`, or, only on the operator's\n    own no, `INVESTMENT CASE: off (operator's setting, <date>)`, after saying the consequence out loud (a buy or add\n    ticket will carry no investment case, and will say so). No answer → `required`.",
-    "Most new desks have no tickets for months, so do not ask: write § Constraints › Standing policy\n    `INVESTMENT CASE: off (operator's setting, <date>)`; the operator can turn it on later."
+    "    *Ask it as:* *\"When the desk suggests buying a company, it first writes down its reasons: why the business should grow,\n    what shows that, whether the price is fair, what would prove the idea wrong and when we will know, and why buying is better\n    than waiting. This is on unless you turn it off. Shall it stay on?\"* → § Constraints › Standing policy: `INVESTMENT CASE: required`.\n    A no → say what it means and ask once: *\"Then a suggestion to buy comes without written reasons, and says so. Is that what\n    you want?\"* Only a yes to that is the operator's own no: `INVESTMENT CASE: off (operator's setting, <date>)`. Anything else (not\n    understood, \"I don't mind\", a guess, no answer) → `required`, and tell them it stays on. Never ask it the other way round\n    (\"shall I turn it off?\"), and never write that the consequence was said when it was not.",
+    "    Most new desks have no tickets for months, so do not ask: write § Constraints › Standing policy\n    `INVESTMENT CASE: off (operator's setting, <date>)`; the operator can turn it on later."
    ]
   ]
  },

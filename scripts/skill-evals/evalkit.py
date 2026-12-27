@@ -732,7 +732,7 @@ def summarize(items, soft_bar):
     return dict(hard_pass=sum(i['ok'] for i in hard), hard_n=len(hard), soft=round(sr, 3), fails=fails)
 
 
-def score_run(run_dir, score_case, cases, soft_bar=0.8, regress_soft=0.15, baseline=None):
+def score_run(run_dir, score_case, cases, soft_bar=0.8, regress_soft=0.15, baseline=None, targets=None):
     """Score every <arm>/<case> bundle under run_dir with score_case(case, Bundle) -> Checks, then report()."""
     run_dir = Path(run_dir)
     res = []
@@ -741,13 +741,15 @@ def score_run(run_dir, score_case, cases, soft_bar=0.8, regress_soft=0.15, basel
             c = cases[case_d.name]
             ch = score_case(c, Bundle(case_d))
             res.append(dict(arm=arm_d.name, case=case_d.name, **summarize(ch.items, soft_bar), checks=ch.items))
-    return report(run_dir, res, baseline, regress_soft)
+    return report(run_dir, res, baseline, regress_soft, targets)
 
 
-def report(run_dir, res, baseline=None, regress_soft=0.15):
+def report(run_dir, res, baseline=None, regress_soft=0.15, targets=None):
     """Save results.json, print, and return an exit code: 0 = the skill passes every case and every mutant is caught;
     1 = a bar failed or a regression against the baseline; 2 = a mutant was NOT caught (the eval cannot tell a broken
-    skill from a working one, so its passes mean nothing)."""
+    skill from a working one, so its passes mean nothing).
+    targets: {mutant: the checks its own fault must fail}. A mutant named there is caught only by one of those: a failure of any other
+    check says nothing about the fault (2026-12-26: a wording slip in one row read as a catch of a fault that never appeared)."""
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     json.dump(res, open(run_dir / 'results.json', 'w'), indent=1)
@@ -762,9 +764,13 @@ def report(run_dir, res, baseline=None, regress_soft=0.15):
     for arm in sorted({r['arm'] for r in res} - {'skill'}):
         rs = [r for r in res if r['arm'] == arm]
         caught = any(r['fails'] for r in rs)
+        own = (targets or {}).get(arm)
+        if own:
+            caught = any(not i['ok'] and i['id'] in own for r in rs for i in r['checks'])
         hit = sorted({f for r in rs for f in r['fails']})
         print(f"fired check {arm}: {'CAUGHT' if caught else 'NOT CAUGHT -- the eval cannot tell this broken skill from the real one'}"
-              f" ({sum(bool(r['fails']) for r in rs)}/{len(rs)} cases fail{': ' + ', '.join(hit[:8]) if hit else ''})")
+              f" ({sum(bool(r['fails']) for r in rs)}/{len(rs)} cases fail{': ' + ', '.join(hit[:8]) if hit else ''}"
+              f"{'; its own check: ' + ', '.join(own) if own else ''})")
         if not caught:
             code = 2
     if baseline:

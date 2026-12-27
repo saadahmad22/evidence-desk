@@ -569,9 +569,13 @@ Delete every fictional row.
    *Plain words:* undefined — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 15c. **Should every buy or add ticket carry a full investment case** (why the business compounds, evidence the edge is
     real, valuation against growth, the next dated test, a kill condition, why it beats the core holding or waiting)?
-    It is on by default. → § Constraints › Standing policy: `INVESTMENT CASE: required`, or, only on the operator's
-    own no, `INVESTMENT CASE: off (operator's setting, <date>)`, after saying the consequence out loud (a buy or add
-    ticket will carry no investment case, and will say so). No answer → `required`.
+    *Ask it as:* *"When the desk suggests buying a company, it first writes down its reasons: why the business should grow,
+    what shows that, whether the price is fair, what would prove the idea wrong and when we will know, and why buying is better
+    than waiting. This is on unless you turn it off. Shall it stay on?"* → § Constraints › Standing policy: `INVESTMENT CASE: required`.
+    A no → say what it means and ask once: *"Then a suggestion to buy comes without written reasons, and says so. Is that what
+    you want?"* Only a yes to that is the operator's own no: `INVESTMENT CASE: off (operator's setting, <date>)`. Anything else (not
+    understood, "I don't mind", a guess, no answer) → `required`, and tell them it stays on. Never ask it the other way round
+    ("shall I turn it off?"), and never write that the consequence was said when it was not.
 
 ## Group E — Sources → `INPUTS/sources.md` (from `sources.example.md`)
 16. **Which price / filings / news vendors do you want used?** Say first: *"This desk is built around US filings: a script reads companies that file with the SEC, the US regulator. Any other company is read by hand from its own reports, which is slower, and the price script covers US stocks only."* A holding listed outside the US (q.6) → name it, and ask where its reports are published. Keep the shipped defaults unless they say
