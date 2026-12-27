@@ -16,7 +16,7 @@ RUN INPUT: screens recorded
 
 ## Illiquid floor (B4): what the company owns that is not cash, debt securities or money owed to it
 
-Rows that do not say what they are count once as liquid and once as non-liquid. A result is given only where both ways agree.
+Rows that do not say what they are count once as liquid and once as non-liquid. A result is given only where both ways agree. "Price above net liquid assets" compares the market value with the liquid assets less all liabilities; where that is below zero, every price is above it, so no market value is needed.
 
 | Ticker | Non-liquid ÷ total assets, lowest | highest | Floor (limit non-liquid ≥ 30%) | Price above net liquid assets |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ Rows that do not say what they are count once as liquid and once as non-liquid. 
 - EX-AAA: not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - EX-AAA: screen check: read the note before counting: Notes receivable
 - EX-AAA: market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
+- EX-AAA: the balance sheet prints no total liabilities, so the price against net liquid assets is not tested: no single row of all equity to take off total assets
 - EX-AAA: asset rows not sorted as liquid or non-liquid: Notes receivable
 - EX-BBB: N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
 - EX-FND: N/A·NOFILING: no screen file for this ticker
@@ -50,6 +51,7 @@ Rows that do not say what they are count once as liquid and once as non-liquid. 
 - not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - screen check: read the note before counting: Notes receivable
 - market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
+- the balance sheet prints no total liabilities, so the price against net liquid assets is not tested: no single row of all equity to take off total assets
 - asset rows not sorted as liquid or non-liquid: Notes receivable
 
 **EX-BBB: N/A·NOFILING**

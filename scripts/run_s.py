@@ -162,7 +162,8 @@ def screen_live(tickers, tmp, annual=False):
                            capture_output=True, text=True)
         # 1 = a ticker errored, recorded in its own file; with a file missing the script itself stopped, and that is no "no filing"
         if r.returncode not in (0, 1) or (MUTANT != 'outage-is-nofiling' and any(not (Path(tmp) / f'{t}.json').is_file() for t in tickers[i:i + 4])):
-            cause = r.stderr.strip()[-300:]
+            said = r.stderr.strip()                             # the screen's own last word, whole; else the end of what it wrote
+            cause = next((x for x in reversed(said.splitlines()) if x.startswith('STOPPED: ') and MUTANT != 'refusal-cut'), said[-300:])
             if r.returncode == 3 and MUTANT != 'refusal-unexplained':       # 3 = the SEC refused or did not answer
                 raise RunError(f'{sec_words(cause)}. No report was written. (What the screen said: {cause})')
             raise RunError(f'the SEC screen failed (exit {r.returncode}), nothing was written, run again later: {cause}')
@@ -580,6 +581,8 @@ def asset_floors(screens, recs, set_id, date):
             b4['low'] = b4['high'] = None
             continue
         r['calcs'] += [{'name': f'non_liquid_{k}_over_total_assets', 'expr': b4[k][1], 'value': b4[k][0]} for k in ('low', 'high')]
+        if (b4['par'] or s2e.floor_rule(set_id)[2]) and r['assets'].get('no_liabilities') and MUTANT != 'no-total-unexplained':
+            r['gaps'].append('the balance sheet prints no total liabilities, so the price against net liquid assets is not tested: ' + r['assets']['no_liabilities'])
         if b4['open']:
             r['gaps'].append('asset rows not sorted as liquid or non-liquid: ' + '; '.join(b4['open']))
     return out
@@ -593,6 +596,8 @@ def floor_lines(floors, set_id):
     par = any(b4['par'] for b4 in floors.values())
     L = ['', '## Illiquid floor (B4): what the company owns that is not cash, debt securities or money owed to it', '',
          'Rows that do not say what they are count once as liquid and once as non-liquid. A result is given only where both ways agree.'
+         + (' "Price above net liquid assets" compares the market value with the liquid assets less all liabilities; where that is below zero, '
+            'every price is above it, so no market value is needed.' if par else '')
          + (' This set divides by market value plus liabilities; the shares shown are of total assets, information only.' if market else ''), '',
          f'| Ticker | Non-liquid ÷ total assets, lowest | highest | Floor (limit {"liquid" if liquid else "non-liquid"} {c} {100 * t:g}%) |'
          + (' Price above net liquid assets |' if par else ''), '|---|---|---|---|' + ('---|' if par else '')]
@@ -781,6 +786,9 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
         decided = {t: {'B3': b3} for t, b3 in income.items()}
         for t, b4 in floors.items() if MUTANT != 'floor-still-open' else []:
             decided[t]['B4'] = s2e.worst(b4)
+            r = next(r for r in recs if r['ticker'] == t)
+            if b4['floor'] == 'PASS' and str(b4['par']).startswith('N/A') and MUTANT != 'price-test-unnamed':      # the floor is printed as PASS: say which half is open
+                r['unread'] = ['B4 (its price test; the illiquid floor passes)' if x.startswith('B4 ') else x for x in r.get('unread') or []]
         open_tests(recs, verdicts, decided)
         average = on_average(screens, recs, priced, set_id, dt.date.fromisoformat(date)) if plain and priced else None
         verified = 'not run (--offline); the E-lines are unverified against the filings'
@@ -1059,6 +1067,12 @@ def selftest():
             said_ = [ln for ln in t.splitlines() if ln.startswith('- EX-AAA: set result')]
             if said_ != end or ('| FAIL |\n' in t) == bool(end):
                 bad.append(f'the illiquid floor with cash {cash_}, goods {goods_}: wanted {end!r}, got {said_!r}')
+        # no total of the liabilities on the page: the price test is open, its reason is said, and the floor beside it is not called open
+        t = priced_run(10_000_000_000, total_liabilities=None, lines=[asset_('Cash and cash equivalents', 200, 'interest_bearing'), asset_('Inventories', 700)] + owes, checks=[])
+        for want in ('- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B4 (its price test; the illiquid floor passes)\n', '- EX-AAA: the balance sheet prints no total liabilities, so the price against net '
+                     'liquid assets is not tested: no single row of all equity', '"Price above net liquid assets" compares the market value with the liquid assets less all liabilities'):
+            if t.count(want) != 1:
+                bad.append(f'no total liabilities on the page: wanted {want!r} once, got {t.split("## Illiquid floor")[-1][:1500]!r}')
         # life insurance no row shows (100 counted): 30 more breaks the limit at 404, not at 5,050; with no amount the PASS is held
         cash = [l for l in s['lines'] if l['class'] != 'review']
         life = cash + [{'side': 'asset', 'caption': 'Cash value of life insurance (CashSurrenderValueOfLifeInsurance at 2025-12-31, from another filing)',
@@ -1327,6 +1341,9 @@ def selftest():
             code, said, wrote, _ = live(rc, err)
             if code != 1 or err not in said or wrote:
                 bad.append(f'{what} must end the run with its cause and no report: exit {code}, written {wrote}, said {said[:120]!r}')
+        long_ = 'STOPPED: SEC refused x (403): ' + 'y' * 400 + '. Not read: EX-AAA.'
+        if f'(What the screen said: {long_})' not in live(3, 'a line before it\n' + long_)[1]:
+            bad.append("the screen's refusal must be told whole, from its first word")
         for cause, want in (('STOPPED: SEC refused x (429): too many requests', "It is the SEC's answer, and nothing is wrong with your setup"),
                             ('STOPPED: SEC refused x (403): y', 'Look at SEC_USER_AGENT first'), ('STOPPED: the SEC did not answer (z)', 'The SEC did not answer')):
             said = live(3, cause)[1]

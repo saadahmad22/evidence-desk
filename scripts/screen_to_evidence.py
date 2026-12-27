@@ -186,6 +186,37 @@ def asset_kind(l):
     return hits[0] if len(hits) == 1 else None
 
 
+WHOLE_EQUITY = 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'
+OWN_EQUITY = {'StockholdersEquity', 'Equity', 'PartnersCapital', 'MembersEquity'}
+MINORITY = re.compile(r'minority ?interest|non-?controlling', re.I)
+BETWEEN = re.compile(r'temporary ?equity|mezzanine|redeemable', re.I)          # printed between the liabilities and the equity, and neither
+EQUITY_PART = re.compile(r'^(CommonStock|PreferredStock|AdditionalPaidIn|RetainedEarnings|AccumulatedOtherComprehensive|AccumulatedDistributions|'
+                         r'TreasuryStock|UnearnedESOP|CommonUnit|LimitedPartners|GeneralPartners)')
+
+
+def liabilities_left(lines, ta, scale):
+    """All liabilities of a balance sheet that prints no total of them: (the rows taken off total assets, amount, None), or (None, None, why).
+    Total assets less all equity (minority interests in it) and less what stands between the two. Given only where the liability rows add up
+    to the same amount: on 104 saved balance sheets that do print a total it gave that total 94 times, none 10 times, and never another."""
+    name = lambda l: str(l.get('tag') or '').split(':')[-1]
+    is_ = lambda rx, l: rx.search(f'{l["caption"]} {name(l)}')
+    body = [l for l in lines if l.get('side') in ('liability', 'equity') and l['value'] and l.get('via') != 'xbrl_fact']
+    equity = [l for l in body if name(l) == WHOLE_EQUITY]
+    if not equity and (MUTANT == 'minority_forgotten' or not any(is_(MINORITY, l) for l in body)):
+        equity = [l for l in body if name(l) in OWN_EQUITY]
+    if len({l['value'] for l in equity}) != 1:
+        return None, None, 'no single row of all equity to take off total assets'
+    between = [l for l in body if is_(BETWEEN, l) and l['class'] != 'subtotal' and l is not equity[0]]
+    off = {id(l) for l in between}
+    owed = sum(l['value'] for l in body if l['side'] == 'liability' and l['class'] != 'subtotal' and id(l) not in off
+               and name(l) not in OWN_EQUITY | {WHOLE_EQUITY} and not is_(MINORITY, l) and not EQUITY_PART.search(name(l)))
+    less = [equity[0]] + (between if MUTANT != 'between_owed' else [])
+    left = ta - sum(l['value'] for l in less)
+    if abs(owed - left) > 2 * scale and MUTANT != 'left_unmatched':
+        return None, None, f'its liability rows add up to {owed:,.0f}, total assets less equity is {left:,.0f}'
+    return less, left, None
+
+
 def floor_rule(set_id):
     """(comparator, threshold, divides by market value) of the set's illiquid floor, or None: the set has none"""
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'criteria'))
@@ -353,11 +384,21 @@ def convert_one(r, n, assets=True):
         for l in lines:
             if l.get('side') != 'asset' or l.get('class') == 'subtotal' or not l['value']:
                 continue
-            kind_ = asset_kind(l) if l.get('via') != 'xbrl_fact' else None
+            if l.get('via') == 'xbrl_fact' and MUTANT != 'fact_is_a_row':         # tagged in the filing, no row of the balance sheet: it may be inside one
+                continue
+            kind_ = asset_kind(l)
             eid = known.get(id(l)) or (add(l['caption'], l['value'], l) if kind_ or l['value'] < 0 else None)
             sorted_rows['rows'].append({'id': eid, 'caption': l['caption'][:70], 'value': l['value'], 'kind': kind_})
         if r.get('total_liabilities'):
             sorted_rows['liabilities'] = {'id': add('Total liabilities', r['total_liabilities'], {'printed': (r.get('totals_printed') or {}).get('total_liabilities')}), 'value': r['total_liabilities']}
+        else:
+            less, left, why = liabilities_left(lines, ta, scale)
+            if less:
+                expr = '-'.join([ta_id] + [known.get(id(l)) or add(l['caption'], l['value'], l) for l in less])
+                calcs.append({'name': 'total_liabilities', 'expr': expr, 'value': left})
+                sorted_rows['liabilities'] = {'id': f'({expr})', 'value': left}
+            else:
+                sorted_rows['no_liabilities'] = why
     for c in r.get('checks') or []:
         gaps.append(f'screen check: {str(c)[:200]}')
         if str(c).startswith('finance-lease XBRL lookup failed'):
@@ -613,6 +654,29 @@ def selftest():
     expect('by market value plus liabilities: 1 - 800/(2700+100) passes, 1 - 800/(900+100) fails, no market value is not decided',
            [got(paid(v), 'dic-screen-plain')[0] for v in (2700e6, 900e6)] + [got(rich, 'dic-screen-plain')[0]], ['PASS', 'FAIL', 'N/A·NOTFOUND'])
     expect('no total of the liabilities: no par rule', got(sheet([CASH, REC, MADE_, GW, MIX], liabilities=None))[1], 'N/A·NOTFOUND')
+    # no "Total liabilities" on the page: total assets less all equity, where the liability rows add up to the same
+    eq_ = lambda cap, v, tag, side='equity', cls='other': {'side': side, 'caption': cap, 'tag': f'us-gaap:{tag}', 'value': v * 1e6, 'class': cls, 'via': None}
+    def owing(*more, owed=600):
+        rec = dict(fixture(), total_liabilities=None, checks=[], lines=[{'side': 'asset', 'caption': c[0], 'tag': 'ex:Tag', 'value': c[1] * 1e6, 'class': (c[2:] or ('other',))[0], 'via': None}
+                   for c in (CASH, REC, MADE_, GW, MIX)] + [eq_('Accounts payable', owed, 'AccountsPayableCurrent', 'liability'), *more])
+        z = convert([rec], assets=True)[0]
+        return next(((c['expr'], c['value'] / 1e6) for c in z['calcs'] if c['name'] == 'total_liabilities'), z['assets'].get('no_liabilities')), got(z)[1], recheck_text(render_evidence([z]))
+    OWN_, NCI_ = eq_("Stockholders' equity attributable to EX-AAA", 390, 'StockholdersEquity', cls='subtotal'), eq_('Non-controlling interests', 10, 'MinorityInterest', 'liability')
+    ALL_ = eq_("Total stockholders' equity", 400, WHOLE_EQUITY, 'liability', 'subtotal')
+    expect('no total printed: total assets 1,000 less all equity 400, and the price test reads it', owing(OWN_, NCI_, ALL_), (('E1-E6', 600.0), 'PASS', []))
+    expect('...one row of equity and no minority interest is all of it', owing(eq_("Total stockholders' equity", 400, 'StockholdersEquity', cls='subtotal')), (('E1-E6', 600.0), 'PASS', []))
+    expect('...equity without the minority interest beside it is not all equity', owing(OWN_, NCI_, owed=610), ('no single row of all equity to take off total assets', 'N/A·NOTFOUND', []))
+    expect('...what stands between the two is not owed', owing(eq_('Redeemable noncontrolling interests', 50, 'RedeemableNoncontrollingInterestEquityCarryingAmount', 'liability'), ALL_, owed=550),
+           (('E1-E6-E7', 550.0), 'PASS', []))
+    expect('...rows that add up to another amount give none, and say so', owing(ALL_, owed=500),
+           ('its liability rows add up to 500,000,000, total assets less equity is 600,000,000', 'N/A·NOTFOUND', []))
+    fact_ = dict(eq_('Cash value of life insurance (tagged at 2025-12-31)', 30, 'CashSurrenderValueOfLifeInsurance', 'asset', 'review'), via='xbrl_fact',
+                 source={'url': 'https://www.sec.gov/x_htm.xml', 'quote': '<us-gaap:CashSurrenderValueOfLifeInsurance contextRef="c-1">30000000</us-gaap:CashSurrenderValueOfLifeInsurance>'})
+    try:
+        named = [x['caption'][:10] for x in convert([dict(fixture(), checks=[], lines=[fact_])], assets=True)[0]['assets']['rows']]
+    except InputError as e:
+        named = str(e)
+    expect('a tagged amount the balance sheet shows no row for is no asset row', named, [])
     expect('an allowance no row claims comes off both ends', got(sheet([('Customers', 400), ('Less: allowance', -100), CASH, ('Goodwill', 500)]))[2:], (0.4, 0.9))
     expect('depreciation of a row that is not sorted: the lowest share is zero, never below', got(sheet([('In service', 900), ('Accumulated depreciation', -100), CASH]))[2:], (0.0, 0.8))
     expect('a row that holds two kinds is not sorted', [asset_kind({'caption': c, 'tag': t, 'class': k}) for c, t, k in (
