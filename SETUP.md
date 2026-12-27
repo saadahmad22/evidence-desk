@@ -341,8 +341,10 @@ back to central from the private copy: its history holds your positions (DESIGN.
 1. **Add central as `upstream`, with pushing switched off:**
    `git remote add upstream https://github.com/saadahmad22/evidence-desk.git` then `git remote set-url --push upstream no-push`.
    A push to `upstream` now fails at once, whatever the hooks say.
-2. **Pull:** `git fetch upstream` then `git merge upstream/main`. Central carries none of your private paths, so the merge
-   never touches your data. If the merge conflicts in `.gitignore`'s template-only block, keep your version (the block
+2. **Pull:** `git fetch upstream`, then `git merge --no-edit upstream/main`, then `python3 scripts/setup_check.py .` and
+   `git push origin main`. Central carries none of your private paths, so the merge never touches your data.
+   **Your copy was made with *Use this template*?** Run `scripts/join_central.sh` once, after the first fetch and before the merge;
+   without it git answers `refusing to merge unrelated histories`. It changes none of your files. If the merge conflicts in `.gitignore`'s template-only block, keep your version (the block
    stays deleted).
 3. **A sync push can be blocked by your own patterns.** Your pre-push hook sweeps every upstream commit your `origin`
    lacks with your own `.leak-patterns`. Central names every company it holds research on, and its fixtures. If your

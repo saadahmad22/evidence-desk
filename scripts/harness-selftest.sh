@@ -754,6 +754,11 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
   rm -rf "$TPL"/.claude/skills/*/evals
   printf '[scope]\nprivate_fork: true\n[tickers]\n%s\n[names]\n[exempt]\n' "$WT" > .leak-patterns
   scripts/leak-sweep.sh "$TPL" >"$O" 2>&1; ck $? leak-sweep.sh "the template itself, a word-ticker held, private fork → CLEAN (scripts/leak-template-exempt)" show
+  WU=OR; WU="${WU}CL"                                     # a filer the screen's own comments name: its holder could not push our update (2026-12-27)
+  printf '[scope]\nprivate_fork: true\n[tickers]\n%s\n[names]\n[exempt]\n' "$WU" > .leak-patterns
+  rm -rf "$SCR/tps"; mkdir -p "$SCR/tps"; cp -R "$TPL/scripts" "$SCR/tps/"      # at its own path: the list names files from the root
+  scripts/leak-sweep.sh "$SCR/tps" >"$O" 2>&1; ck $? leak-sweep.sh "the shipped scripts, a filer they cite held → CLEAN" show
+  printf '[scope]\nprivate_fork: true\n[tickers]\n%s\n[names]\n[exempt]\n' "$WT" > .leak-patterns
   echo "the operator holds $WT 3 sh" > "$TPL/REFERENCE/zz_note.md"; printf '%s_basis = 1\n' "$wt" > "$TPL/scripts/zz_new.py"
   scripts/leak-sweep.sh "$TPL" >"$O" 2>&1; rc=$?
   [ "$rc" = 1 ] && grep -q '^\./REFERENCE/zz_note\.md:' "$O" && grep -q '^\./scripts/zz_new\.py:' "$O"
@@ -1075,6 +1080,22 @@ python3 -B scripts/fixtures/sec_screen/mutants.py >"$O" 2>&1; ck $? sec_balance_
 # URLs. The tool as it was before the fix (a plain navigate landed on the post-click page) must fail the same cases.
 python3 -B scripts/skill-evals/tests/test_browser.py --mutants >"$O" 2>&1
 ck $? test_browser.py "$(tail -1 "$O" | sed 's/^selftest: //' | cut -c1-80)"
+# join_central.sh (2026-12-27): a copy made with "Use this template" shares no history with the published repository, and SETUP's merge refused.
+JC=$(mktemp -d); JS="$PWD/scripts/join_central.sh"; jg() { git -c user.name=t -c user.email=t@example.org -c commit.gpgsign=false "$@"; }
+( set -e; mkdir "$JC/up" "$JC/mine"; cd "$JC/up"; git init -q; git symbolic-ref HEAD refs/heads/main
+  echo one > a; echo keep > b; git add .; jg commit -qm v1; echo two > a; jg commit -qam v2
+  cp a b ../mine; echo three > a; echo new > c; git add .; jg commit -qm v3
+  cd ../mine; git init -q; git symbolic-ref HEAD refs/heads/main; git config user.name t; git config user.email t@example.org; git config commit.gpgsign false
+  git add .; git commit -qm "Initial commit"; echo "my line" >> b; echo holdings > own; git add .; git commit -qm mine; git remote add upstream "$JC/up" ) >"$O" 2>&1
+( cd "$JC/mine"; "$JS"; [ $? = 2 ] ) >"$O" 2>&1; ck $? join_central.sh "upstream not fetched → exit 2, says what to do"
+( cd "$JC/mine"; git fetch -q upstream; ! git merge --no-edit upstream/main ) >"$O" 2>&1 && grep -q 'unrelated histories' "$O"; ck $? join_central.sh "without it the merge refuses (unrelated histories)"
+( cd "$JC/mine"; echo x >> b; "$JS"; r=$?; git checkout -q b; [ $r = 2 ] ) >"$O" 2>&1; ck $? join_central.sh "uncommitted changes → exit 2"
+( cd "$JC/mine"; h=$(git rev-parse 'HEAD^{tree}'); "$JS" && [ "$(git rev-parse 'HEAD^{tree}')" = "$h" ] && git merge --no-edit -q upstream/main \
+  && [ "$(cat a)" = three ] && [ -f c ] && [ "$(cat b)" = "$(printf 'keep\nmy line')" ] && [ "$(cat own)" = holdings ] && "$JS" | grep -q '^ALREADY JOINED' ) >"$O" 2>&1
+ck $? join_central.sh "joined with no file changed; the merge then brings the new version and keeps your own files" show
+( cd "$JC/mine"; git checkout -q --orphan other; echo z > z; git add .; git commit -qm start; h=$(git rev-parse HEAD); "$JS"; [ $? = 1 ] && [ "$(git rev-parse HEAD)" = "$h" ] ) >"$O" 2>&1
+ck $? join_central.sh "a copy that equals no published version → exit 1, nothing changed"
+rm -rf "$JC"
 # verify_citations.py: a splice (one company's sentence, its name swapped for a pronoun) must not verify; an exact
 # quote with a marked omission must; and one real fragment joined by an ellipsis to an invented one must not — under
 # "any segment" instead of "every segment" that splice verified.

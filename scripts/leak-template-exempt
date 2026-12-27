@@ -30,3 +30,6 @@ scripts/skill-evals/(evalkit|tests/fake_claude|tools/newcomer)\.py::total_cost_u
 scripts/stage_cost\.py::stage_cost|total_cost_usd|total_cost_u|r1_cost
 scripts/stream_census\.py::stage_cost|total_cost_usd|EVIL_COST
 scripts/tokens\.py::total_cost_usd|cost_label|cost_unlabelled
+# Added 2026-12-27: the screen's comments and one test name the filing a rule came from; whoever holds that name could not push an update of ours
+scripts/sec_balance_sheet_screen\.py::ORCL
+scripts/leak-template-exempt::ORCL
