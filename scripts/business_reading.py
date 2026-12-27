@@ -3,7 +3,7 @@
 no model and asks no site. Standard library only.
 
   business_reading.py sheet PAGE --url URL --ticker T [--out FILE]
-        PAGE is a saved 10-K. Finds its business section (Item 1) whole and lists every sentence that holds a word of an activity a
+        PAGE is a saved 10-K or 20-F. Finds its business section (Item 1 of a 10-K, Item 4 of a 20-F) whole and lists every sentence that holds a word of an activity a
         screening set can exclude (WORDS). Exit 1 and `N/A·SECTION` when the section is not found whole, or the address holds no accession number: nothing is read from it.
   business_reading.py check PAGE --url URL --ticker T --reading FILE --out-dir OUT
         Builds the sheet again from the page, checks the reading against it and only then writes OUT/<T>.business.json, which
@@ -30,7 +30,8 @@ Refused, each under its code:
   whole    no statement that the whole section was read. The word list finding nothing is never "none": a brewer may write only "brands"
   main     a main activity that no ruling and no `also` names as a line of business
 A sentence ruled "not a line" is kept in the output with its reason, so that whoever reads the report can disagree.
-Not covered: a 20-F or 40-F (its business is in Item 4 or in an annex), and a company whose 10-K takes Item 1 from another document.
+Not covered: a 40-F (its business is in an annex), and a report that takes the section from another document or gives only an index of pages
+(some 20-Fs do): those are `N/A·SECTION`, and so is a page that says it is another form, such as a 10-Q.
 """
 import hashlib
 import html
@@ -38,6 +39,7 @@ import json
 import re
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +48,8 @@ import verify_citations  # noqa: E402  the match rule the run's own check applie
 
 MUTANT = None
 MUTANTS = ('sheet', 'ruling', 'why', 'id', 'quote', 'main', 'quote-anywhere', 'contents-page', 'short-section', 'cut-at-mention', 'also-dropped', 'split-word', 'whole', 'no-accession',
-           'words-uncovered', 'activity-unnamed', 'asked-dropped', 'plain-outside-mark')
+           'words-uncovered', 'activity-unnamed', 'asked-dropped', 'plain-outside-mark',
+           'foreign-mention', 'foreign-cut-early', 'foreign-as-10k', 'foreign-runs-on', 'ligature', 'any-form', 'item-12')
 WHY = {'not_ours': "a customer's, supplier's, competitor's or partner's business, or an end market the company sells ordinary goods into",
        'own_use': "the company's own insurance, loans, bank or benefits",
        'rule_or_risk': 'a law, a licence, a risk or a policy',
@@ -122,6 +125,12 @@ TITLE = r'(?:our|the|descriptionof|narrativedescriptionof)?business'          # 
 START = re.compile(rf'(?:parti)?(?:items?1(and2|2)?(?:{TITLE}.*)?|1{TITLE})$')
 END1 = re.compile(r'(?:partii?)?(?:items?(?:1a(?:riskfactors.*)?|1b(?:unresolved.*)?|1c(?:cyber.*)?)|1ariskfactors|1bunresolvedstaffcomments)$')
 END2 = re.compile(r'(?:partii?)?items?(?:2(?:descriptionof)?(?:our)?propert.*|2$|3legal.*)$')
+# A 20-F: from "Item 4. Information on the Company" to Item 4A or, where the report has none, Item 5. "4.A" is a part of Item 4, so 4A counts only with its title.
+START4 = re.compile(r'(?:parti)?items?4(?:and4a|and5)?information(?:on|about|regarding|concerning)')
+END4A = re.compile(r'(?:parti)?items?4aunresolved(?:staff)?(?:comments?)?(?:none|notapplicable)?$')
+END5 = re.compile(r'(?:parti)?items?5(?:our)?(?:operating(?:and)?(?:financial)?(?:reviews?)?(?:and)?(?:prospects?)?|managementsdiscussion.*)$')
+PAST = re.compile(r'(?:parti)?items?[678](?!\d)')          # a later item: Item 4 ended before it
+LEAST4 = 10000                                            # of 170 found in 178 saved 20-Fs the shortest had 25,869
 LEAST = 4000                                              # characters: shorter is a line of the contents page or a pointer to another document
 
 
@@ -144,15 +153,50 @@ def marked_lines(body):
     return [x for x in t.split('\n') if plain(x)]
 
 
+def headings4(ls):
+    """Each line of a 20-F that opens an item, joined with its title when that stands in the next cell ("Item 4." | "Information on the
+    Company"); '' for any other line. A line with a quotation mark is a mention ("see "Item 5. Operating ...""), never a heading."""
+    h = [re.sub(r'[\W_]+', '', unicodedata.normalize('NFKC', x)).lower() if len(x) < 200 else '' for x in ls] + ['', '']
+    out = []
+    for i, x in enumerate(ls):
+        one, j = h[i], i + 1
+        if not one.startswith(('item', 'partiitem')) or MUTANT != 'foreign-mention' and re.search('["“”]', x):
+            out.append('')
+            continue
+        if one in ('item', 'partiitem'):
+            one, j = one + h[j], j + 1
+        out.append(one + h[j] if re.fullmatch(r'(?:parti)?items?[45]a?', one) else one)
+    return out
+
+
+def section4(marked, ls, heads):
+    """section() for a 20-F. An Item 5 line is the end only where no Item 4A follows before Item 6: a line that only mentions Item 5 can stand
+    before the end, and a contents page without Item 4A must not run on to the Item 4A of the report itself."""
+    best = None
+    for i, h in enumerate(heads):
+        if not START4.match(h):
+            continue
+        past = next((j for j in range(i + 1, len(heads)) if PAST.match(heads[j])), len(heads)) if MUTANT != 'foreign-runs-on' else len(heads)
+        ends = [next((j for j in range(i + 1, past) if rx.match(heads[j])), None) for rx in (END4A, END5)]
+        end = ends[0] or ends[1] if MUTANT != 'foreign-cut-early' else min((j for j in ends if j), default=None)
+        size = sum(len(x) for x in ls[i:end]) if end else 0
+        if size > (best[0] if best else 0):
+            best = (size, marked[i:end], ls[end])
+    return best if best and best[0] >= LEAST4 else None
+
+
 def section(body):
-    """The lines of Item 1, from its heading to the next item's heading. A heading is a line of its own; the contents page has the same
+    """The lines of Item 1 (a 20-F: Item 4), from its heading to the next item's heading. A heading is a line of its own; the contents page has the same
     headings, so the longest stretch is the section. None when no stretch is long enough."""
     marked = marked_lines(body)
     ls = [plain(x) for x in marked]
+    heads = headings4(ls) if MUTANT != 'foreign-as-10k' else []
+    if any(START4.match(x) for x in heads):               # a 20-F: its Item 1 is another subject, so it is never tried
+        return section4(marked, ls, heads)
     heads = [re.sub(r'[\W_]+', '', x).lower() if len(x) < 200 else '' for x in ls]
     best = None
     for i, h in enumerate(heads):
-        m = START.match(h) if h else None
+        m = START.match(h) if h and (not h.endswith('item12') or MUTANT == 'item-12') else None      # "Item 12." alone is the contents page's, not "Items 1, 2"
         if not m:
             continue
         ends = (j for j in range(i + 1, len(heads)) if heads[j] and
@@ -171,6 +215,11 @@ def section(body):
     return best
 
 
+def readable(s):
+    """for the word list only: a filing can print "ﬁlms" with one sign for f and i, or put an unseen sign inside a word"""
+    return s if MUTANT == 'ligature' else re.sub('[\u00ad\u200b-\u200f\u2060\ufeff]', '', unicodedata.normalize('NFKC', s))
+
+
 def sentences(marked):
     """[(the sentence as the quote check reads it, the same with the tags' gaps closed)], each once"""
     out = {}
@@ -180,19 +229,38 @@ def sentences(marked):
     return list(out.items())
 
 
+ANNUAL = re.compile(r'(?:10-?K(?:T|SB|405)?|20-?F)(?:/A)?$')
+DOC_TYPE = re.compile(r'<ix:nonNumeric\b[^>]*\bname="dei:DocumentType"[^>]*>(.*?)</ix:nonNumeric>', re.S | re.I)
+COVER = re.compile(r'\bform\s*[-–]?\s*(10-?\s?k(?:t|sb|405)?|10-?\s?q|20-?\s?f|40-?\s?f|6-?\s?k|8-?\s?k)\b', re.I)
+
+
+def report_kind(body):
+    """The form the page says it is, from its own data tag or its cover, or None. A quarterly report has an "Item 1" too (its statements) and
+    its notes a few lines "Description of Business": read as the business section, those would clear lines they never mention."""
+    m = DOC_TYPE.search(body)
+    if m:
+        return re.sub(r'\s', '', html.unescape(re.sub(r'<[^>]+>', '', m.group(1)))).upper() or None
+    first = (COVER.search(plain(x)) for x in marked_lines(body)[:80])
+    return next((re.sub(r'\s', '', c.group(1)).upper() for c in first if c), None)
+
+
 def build_sheet(body, url, ticker):
+    kind = report_kind(body)
+    if kind and not ANNUAL.match(kind) and MUTANT != 'any-form':
+        raise Refused(f'N/A·SECTION: this page says it is a {kind}, not an annual report (10-K or 20-F); nothing is read from it')
     got = section(body)
     if got is None:
-        raise Refused('N/A·SECTION: the business section (Item 1) was not found whole on this page; nothing is read from it')
+        raise Refused('N/A·SECTION: the business section (Item 1 of a 10-K, Item 4 of a 20-F) was not found whole on this page; nothing is read from it')
     acc = re.search(r'/(\d{10})-?(\d{2})-?(\d{6})(?:/|$)', url)
     if not acc and MUTANT != 'no-accession':
         raise Refused(f'N/A·SECTION: no accession number in the address, so the filing cannot be named: {url}')
     size, marked, after = got
     ls, listed = [plain(x) for x in marked], []
     for s, closed in sentences(marked):
-        ids = [k for k, r in RX.items() if r.search(s) or r.search(closed)]
+        both = [readable(s), readable(closed)]
+        ids = [k for k, r in RX.items() if any(r.search(x) for x in both)]
         if ids:
-            listed.append({'n': len(listed) + 1, 'words': sorted({m.group(0).lower() for k in ids for m in RX[k].finditer(s + ' ' + closed)}), 'asks': ids, 'text': s})
+            listed.append({'n': len(listed) + 1, 'words': sorted({m.group(0).lower() for k in ids for m in RX[k].finditer(' '.join(both))}), 'asks': ids, 'text': s})
     named = {k: v for k, v in PLAIN.items() if not (MUTANT == 'activity-unnamed' and k == 'act_coal_thermal_mining')}
     mark = hashlib.sha256(json.dumps([url, ls, WORDS] + ([] if MUTANT == 'plain-outside-mark' else [named, OTHER]), sort_keys=True).encode()).hexdigest()[:16]
     return {'ticker': ticker, 'url': url, 'sheet': mark, 'section': {'accession': '-'.join(acc.groups()) if acc else None, 'characters': size, 'first': ls[0][:120], 'next_heading': after[:120]},
@@ -318,6 +386,16 @@ def selftest_once():
         fails.append(f'the sheet of a good page: {e}')
     expect('a good reading', codes(), {'main_activity': 'other', 'described_lines': ['act_alcohol', 'act_gambling']})
     expect('no line named, and nobody says the section was read', codes(lambda r: r.pop('read_whole_section')), ['whole'])
+    tagged = '<ix:nonNumeric contextRef="c" name="dei:DocumentType" id="f1">{}</ix:nonNumeric>'
+    for name, line, want in (('a quarterly report, by its tag', tagged.format('<span>10-Q</span>'), ['N/A·SECTION']), ('a quarterly report, by its cover', 'Form 10-Q', ['N/A·SECTION']),
+                             ('a current report', 'Form 6-K', ['N/A·SECTION']), ('an amended annual report', tagged.format('10-K/A'), None), ('an annual report that mentions a 10-Q', 'Form 10-K</p><p>Form 10-Q', None)):
+        got = codes(page=made_page().replace('<body>', f'<body><p>{line}</p>'))
+        expect(name, got if want else isinstance(got, dict), want or True)
+    late = made_page().replace('</table>', '<tr><td><p>Item 12.</p></td><td><p>Security Ownership</p></td></tr></table><p>In this report “wine” means wine made of grapes.</p>', 1)
+    try:
+        expect('the section begins at Item 1, not at "Item 12." of the contents page', [build_sheet(late, url, 'EX-CUP')[0]['section']['first'], codes(page=late) == codes()], ['Item 1. Business', True])
+    except Refused as e:
+        fails.append(f'a contents page that ends at Item 12: {e}')
     expect('an address without an accession number', codes(url='https://www.sec.gov/example.htm'), ['N/A·SECTION'])
     expect('another page', codes(lambda r: r.update(sheet='0' * 16)), ['sheet'])
     expect('another company', codes(lambda r: r.update(ticker='EX-OTH')), ['sheet'])
@@ -339,6 +417,31 @@ def selftest_once():
     expect('the word Item in a cell of its own', codes(page=apart) == codes() or 'refused', True)
     expect('a section of a few lines', codes(page=short), ['N/A·SECTION'])
     expect('no headings', codes(page=made_page(contents=False).replace('Item 1', 'Chapter 1')), ['N/A·SECTION'])
+    # an invented foreign company: a 20-F keeps the business in Item 4, prints a title in the next cell, and mentions Item 5 before the section ends
+    fill = ''.join(f'<p>Mill number {i} makes paper cups for offices abroad and is run by its own team of people.</p>' for i in range(150))
+    abroad = ('<html><body><table><tr><td>Item 4.</td><td>Information on the Company</td></tr><tr><td>Item 4A.</td><td>Unresolved Staff Comments</td></tr></table>'
+              '<p>Item 1. Identity of Directors</p><p>Not applicable.</p><p>Item 4.</p><p>Information on the Company</p><p>Item 4.A. History and Development</p>'
+              '<p>Example Cup Company makes paper cups and sells them to offices across the country.</p><p>Our Hopyard segment makes craft beer and sells it in our own shops.</p>'
+              + fill + '<p>For our results see</p><p>“Item 5. Operating and Financial Review and Prospects”</p><p>Item 5. Operating and Financial Review</p>'
+              '<p>Our customers include banks and hospitals. We also show ﬁlms in our own halls.</p><p>We also own a hall in which visitors play keno for money every weekend.</p>'
+              '<p>Item 4A.</p><p>Unresolved Staff Comments</p><p>None.</p><p>Item 5. Operating and Financial Review and Prospects</p><p>We may sell wine later.</p></body></html>')
+    try:
+        far, _ = build_sheet(abroad, url, 'EX-CUP')
+        expect('a 20-F: Item 4 up to Item 4A, past a mention of Item 5', [x['asks'] for x in far['listed']], [['act_alcohol'], ['act_banking_interest'], ['act_cinema_film']])
+        expect('a 20-F without Item 4A ends at Item 5, not at a mention of it',
+               [x['asks'] for x in build_sheet(abroad.replace('<p>Item 5. Operating and Financial Review</p>', '').replace('<p>Item 4A.</p><p>Unresolved Staff Comments</p><p>None.</p>', ''),
+                                               url, 'EX-CUP')[0]['listed']], [['act_alcohol'], ['act_banking_interest'], ['act_cinema_film']])
+    except Refused as e:
+        fails.append(f'a 20-F: {e}')
+    toc = '<tr><td>Item 4A.</td><td>Unresolved Staff Comments</td></tr>'
+    bare = abroad.replace(toc, '<tr><td>Item 5.</td><td>Operating and Financial Review</td></tr><tr><td>Item 6.</td><td>Directors</td></tr>').replace(
+        '<p>Item 1. Identity', '<p>Item 3. Key Information</p><p>People may drink less wine.</p><p>Item 1. Identity')
+    try:
+        expect('a contents page without Item 4A does not run on into the risk factors', 'less wine' in build_sheet(bare, url, 'EX-CUP')[0]['text'], False)
+    except Refused as e:
+        fails.append(f'a 20-F with a contents page without Item 4A: {e}')
+    expect('a 20-F, read', codes(lambda r: r['rulings'].append({'n': 3, 'line': [], 'why': 'past'}), page=abroad), {'main_activity': 'other', 'described_lines': ['act_alcohol', 'act_gambling']})
+    expect('a 20-F with an index of pages only', codes(page=abroad.replace(fill, '')), ['N/A·SECTION'])
     # an invented coal miner: no word list finds it, so the sheet has to ask, and the checked file has to say what was asked
     dig = 'Example Pit Company burns thermal coal that the company digs in its own mines'
     pit = re.sub(r'<p>(?:Our Hopyard|We also own a hall).*?</p>', '', made_page()).replace('Example Cup Company makes paper cups and sells them to offices across the country', dig)

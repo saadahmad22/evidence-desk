@@ -516,8 +516,9 @@ def b7_of(set_id):
 
 def why_unused(screen, said, set_id, year):
     """None, or why a checked reading says nothing about this run's company: a wrong reading must never clear a test"""
+    import sec_balance_sheet_screen as sbs
     acc = said['section']['accession']
-    if screen.get('form') == '10-K' and screen.get('accession') not in (None, acc) and MUTANT != 'business-other-report':
+    if screen.get('form') in sbs.ANNUAL_FORMS and screen.get('accession') not in (None, acc) and MUTANT != 'business-other-report':
         return f'it is of filing {acc}, and the annual report screened here is {screen["accession"]}'
     if 2000 + int(acc[11:13]) < year - 1 and MUTANT != 'business-old':
         return f'filing {acc} was made in 20{acc[11:13]}: read the newest annual report'
@@ -548,6 +549,9 @@ def add_business(screens, recs, folder, set_id, year):
             raise RunError(f'INPUTS/business/{f.name} is not a file that business_reading.py check wrote ({type(e).__name__}: {e})')
         why = why_unused(s, said, set_id, year)
         if why:
+            found = [k for k in dict.fromkeys([said['company']['main_activity'], *named]) if k != 'other']
+            if found and MUTANT != 'business-unused-silent':           # "not read" must not hide what an older reading saw
+                why += '. It named: ' + '; '.join(br.PLAIN[k] for k in found)
             out[r['ticker']] = {'unused': why}
             r['gaps'].append(f'the reading of its business is not used: {why}')
             continue
@@ -559,7 +563,7 @@ def add_business(screens, recs, folder, set_id, year):
             r['elines'].append(f'[E{n}] tool=reading module={mod} kind=filing access=public url={said["url"]} quote="{q.replace(chr(34), chr(39))}" '
                                f'claim={"+".join(k for k in words if words[k] == q)} subject={r["ticker"]} as_of=20{said["section"]["accession"][11:13]}')
         recs[i] = new
-        out[r['ticker']] = {'main': (said['company']['main_activity'], ids[words['main_activity']]), 'lines': [(k, ids[words[k]]) for k in named],
+        out[r['ticker']] = {'filed': '20' + said['section']['accession'][11:13], 'main': (said['company']['main_activity'], ids[words['main_activity']]), 'lines': [(k, ids[words[k]]) for k in named],
                             'b7': s2e.judge(new, set_id).get('B7') if br.main_business(b7_of(set_id).get('entries')) else None}
     return out
 
@@ -573,12 +577,12 @@ def business_section(recs, business, set_id):
     L = ['', '## What the companies do (B7)', '']
     if len(left) < len(read):
         L += ['Read in the annual report by a person or a model; the quotes were checked by code, the judgement was not.', '',
-              '| Ticker | Main business, as read | Lines of business the reader named | B7 |', '|---|---|---|---|']
+              '| Ticker | Annual report read | Main business, as read | Lines of business the reader named | B7 |', '|---|---|---|---|---|']
         for t in read:
             b = business.get(t, {})
             if 'main' in b:
                 (main, eid), other = b['main'], [x for x in b['lines'] if x[0] != b['main'][0]]
-                L.append(f'| {t} | {br.PLAIN.get(main, "none of the listed activities")} ⟨{eid}⟩ | '
+                L.append(f'| {t} | filed {b["filed"]} | {br.PLAIN.get(main, "none of the listed activities")} ⟨{eid}⟩ | '
                          + ('; '.join(f'{br.PLAIN[k]} ⟨{e}⟩' for k, e in other) or ('no other' if main != 'other' else 'none')) + ' | '
                          + (b['b7'] or 'not tested: decide it yourself') + ' |')
         L.append('')
@@ -1423,7 +1427,7 @@ def selftest():
             if '**Not read: EX-AAA.**' not in t or 'a bank or a brewer can pass them' not in t or biz(t):
                 bad.append(f'{sets.strip()}: a report with no reading of the business does not say that nobody read it')
         t = biz_run(dry, lines=['act_alcohol', 'act_pork'])
-        if not re.fullmatch(r'\| EX-AAA \| none of the listed activities ⟨E(\d+)⟩ \| makes or sells alcoholic drinks ⟨E\d+⟩; raises pigs, or makes or sells pork ⟨E\d+⟩ \| N/A·NOTFOUND \|', biz(t)) \
+        if not re.fullmatch(r'\| EX-AAA \| filed 2026 \| none of the listed activities ⟨E(\d+)⟩ \| makes or sells alcoholic drinks ⟨E\d+⟩; raises pigs, or makes or sells pork ⟨E\d+⟩ \| N/A·NOTFOUND \|', biz(t)) \
                 or 'not read' in t.lower().split('## what the companies do (b7)')[1].split('## gaps')[0] or 'it does not read the business activity' in t:
             bad.append(f'the reading is not printed as read: {biz(t)!r}')
         if '**EX-AAA: the reader named as a line of business what this set excludes** (makes or sells alcoholic drinks; raises pigs' not in t or 'what this set excludes' in biz_run(dry):
@@ -1446,12 +1450,16 @@ def selftest():
                 or len(eids) != len(set(eids)) or f'⟨{next((i for i, ln in ((ln[1:].split("]")[0], ln) for ln in t.splitlines() if "claim=main_activity" in ln)), "")}⟩' not in biz(t):
             bad.append(f'a brewer with little debt under dic-screen: {biz(t)!r}')
         for label, kw, want in (('another annual report', {'acc': '0001000001-26-000009'}, 'the annual report screened here is 0001000001-26-000001'),
+                                ('another annual report than the 20-F screened', {'acc': '0001000001-26-000009', 'form': '20-F'}, 'the annual report screened here is 0001000001-26-000001'),
                                 ('an old reading beside a quarterly screen', {'acc': '0001000001-24-000009', 'form': '10-Q'}, 'read the newest annual report'),
                                 ('not asked about pork', {'asked': [k for k in sorted(br.PLAIN) if k != 'act_pork']}, 'the reader was not asked about act_pork')):
             t = biz_run(dry, **kw)
             if want not in t or biz(t) or 'claim=main_activity' in t or '**Not read: EX-AAA.**' not in t:
                 bad.append(f'a reading that must not be used ({label}): {biz(t)!r}')
-        if not biz(biz_run(dic, acc='0001000001-25-000009', form='10-Q')):
+        old = biz_run(dry, acc='0001000001-24-000009', form='10-Q', main='act_alcohol', lines=['act_alcohol', 'act_pork'])
+        if 'read the newest annual report. It named: makes or sells alcoholic drinks; raises pigs' not in old or 'It named' in biz_run(dry, acc='0001000001-24-000009', form='10-Q'):
+            bad.append('a reading that is not used does not say what it named, or names something where it named nothing')
+        if '| filed 2025 |' not in biz(biz_run(dic, acc='0001000001-25-000009', form='10-Q')):
             bad.append('last year\'s annual report beside a quarterly screen is a reading that counts')
         ok_ = {'ticker': 'EX-AAA', 'url': 'https://filings.example.org/a.htm', 'section': {'accession': '0001000001-26-000001'}, 'asked': []}
         for label, kw in (('another company', {'company': 'EX-BBB'}), ('no JSON', {'raw': '{nope'}), ('a list', {'raw': '[]'}),

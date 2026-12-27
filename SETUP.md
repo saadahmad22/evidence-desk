@@ -240,7 +240,7 @@ named by `environment_id` in `routines.json` — never in a committed file, sinc
 sheet by hand as before. `/onboard` q.30b records which, in `OPERATOR.md` § Tooling — never the value.
 
 **Optional — what the company's business is.** The screen reads statements, not the description of the business, so every test of the
-main business says it was not read. A person or a model has to read it; code checks the reading. Save the company's 10-K page, then:
+main business says it was not read. A person or a model has to read it; code checks the reading. Save its annual report's page (10-K or 20-F), then:
 1. `python3 scripts/business_reading.py sheet PAGE --url <its address on sec.gov> --ticker T --out T.sheet.json` finds the business
    section and lists the sentences to rule on.
 2. You, or a model you give that file to, read the whole section and write the reading. The top of `scripts/business_reading.py` shows
@@ -250,7 +250,7 @@ main business says it was not read. A person or a model has to read it; code che
    there or a sentence not ruled on. With `--out-dir INPUTS/business` the screen job (`scripts/run_s.py`) uses it: the report's part
    "What the companies do" names the main business and the other lines of business, each with its quote, and lists the companies
    nobody has read. A reading of another annual report than the one screened, or of one filed
-   before last year, is not used: read again when a new one is filed.
+   before last year, is not used, and the report says what it named: read again when a new one is filed.
    `python3 scripts/screen_to_evidence.py --judge <set> OUT` uses it too, where `OUT` is the folder that script wrote for the same company.
 
 ---
