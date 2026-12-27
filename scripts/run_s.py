@@ -606,12 +606,17 @@ def add_revenue_rows(rec, b, file, set_id, n):
                     rec['calcs'].append({'name': f'{c}_{end}_over_revenue', 'expr': f'({"+".join(es)})/{ids[0]}', 'value': v / total})
                 ends.append(v / total if v else 0)
             shares.append((c, *ends))
+        together = []                                          # rows of several listed activities and nothing else: how much is which nobody said
+        for g in rows['shared']:
+            es = [e for x, e in zip(held, ids[1:]) if not x['part'] and sorted({c for a in x['holds'] for c in rr.REG[a]['revenue_classes']}) == g['lines']]
+            rec['calcs'].append({'name': '_and_'.join(g['lines']) + '_together_over_revenue', 'expr': f'({"+".join(es)})/{ids[0]}', 'value': g['value'] / total})
+            together.append((g['lines'], g['value'] / total, es))
     except s2e.InputError as e:
         raise RunError(f'INPUTS/business/{e}')
     except (ValueError, KeyError, TypeError, AttributeError) as e:
         raise RunError(f'INPUTS/business/{file.name} is not a file that this version of revenue_reading.py check wrote ({type(e).__name__}: {e})')
     found = s2e.judge(got, set_id)
-    b['rows'] = {'total': (total, ids[0]), 'held': [(dict(x, whole=e in {i for v in by.values() for i in v[0]}), e) for x, e in zip(held, ids[1:])], 'count': len(rows['rows']), 'shares': shares, 'money': rec.get('currency'),
+    b['rows'] = {'total': (total, ids[0]), 'held': [(dict(x, whole=e in {i for v in by.values() for i in v[0]}), e) for x, e in zip(held, ids[1:])], 'count': len(rows['rows']), 'shares': shares, 'together': together, 'money': rec.get('currency'),
                  'B3': found.get('B3'), 'B7': found.get('B7'), 'end': rows['period'][1]}
     b['share_asked'] = str(b['b7']).startswith('N/A')            # the business reading alone left it to a share
     b['by_rows'] = b['b7'] != 'FAIL' and found.get('B7') == 'FAIL'
@@ -647,16 +652,19 @@ def rows_section(recs, business):
         for c, low, high in x['shares']:
             caps = [r['caption'] for r, _ in x['held']]
             name = lambda r: (r['caption'] if r['caption'] and caps.count(r['caption']) == 1 else r['member']).replace('|', '/')      # "Products" of four segments: say which
-            of = '; '.join(f'{name(r)} {money(r["value"], x["money"])} ⟨{e}⟩{"" if r["whole"] else " in part"}'
+            of = '; '.join(f'{name(r)} {money(r["value"], x["money"])} ⟨{e}⟩{"" if r["whole"] else " in part" if r["part"] else " shared"}'
                            for r, e in x['held'] if any(c in rr.REG[a]['revenue_classes'] for a in r['holds']))
             L.append(f'| {t} | {c[4:].replace("_", " ")} | {f"{100 * low:.1f}% ⟨CALC⟩" if low else "0: no row is known to be wholly this"} | {100 * high:.1f}% ⟨CALC⟩ | {of} |')
         if not x['shares']:
             L.append(f'| {t} | none of the listed activities | | | all {x["count"]} rows, revenue {money(x["total"][0], x["money"])} ⟨{x["total"][1]}⟩ |')
     L.append('')
     for t, x in got:
+        for lines, share, es in x['together'] if MUTANT != 'rows-shared-unsaid' else ():
+            L += [f'- {t}: {100 * share:.1f}% ⟨CALC⟩ of revenue ({", ".join(f"⟨{e}⟩" for e in es)}) is in rows that hold only {" and ".join(c[4:].replace("_", " ") for c in lines)}, and how much is '
+                  'which was not said. A test fails on them only where it fails however they are divided.', '']
         for b in ('B3', 'B7'):
             if x[b] in ('FAIL', 'BORDERLINE') and MUTANT != 'rows-result-unsaid':
-                L += [f'- **{t}: {b} is {x[b]} on these rows**' + ('.' if x[b] == 'FAIL' else ': under the limit at least, over it at most. Find out how much of the rows in part it is.'), '']
+                L += [f'- **{t}: {b} is {x[b]} on these rows**' + ('.' if x[b] == 'FAIL' else ': under the limit at least, over it at most. Find out how much of the rows ' + ('in part or shared' if x['together'] else 'in part') + ' it is.'), '']
     return L[:-1]
 
 
@@ -1545,7 +1553,7 @@ def selftest():
             row = lambda n, cap, v, holds, p: {'n': n, 'caption': cap, 'member': cap, 'value': v * m, 'printed': f'{cap} $ {v} 90', 'holds': holds, 'part': p, 'quote': 'x'}
             return {**{'ticker': 'EX-AAA', 'url': 'https://filings.example.org/EX-AAA/annual.htm', 'sheet': 'x', 'accession': acc, 'period': ['2025-01-01', '2025-12-31'], 'total_printed': 'Total revenue $ 1,000 900',
                     'less': [{'caption': 'Eliminations', 'member': 'x', 'value': -less * m, 'printed': f'Eliminations ( {less} )'}] if less else [], 'revenue': {'total': 1000 * m, 'other_income': None},
-                    'at_least': dict(zero, rev_alcohol=max(whole - less, 0) * m), 'at_most': dict(zero, rev_alcohol=(whole + part) * m, rev_interest=None),
+                    'at_least': dict(zero, rev_alcohol=max(whole - less, 0) * m), 'at_most': dict(zero, rev_alcohol=(whole + part) * m, rev_interest=None), 'shared': [],
                     'rows': [r for r in (row(1, 'Beer', whole, ['act_alcohol'], False), row(2, 'Taprooms', part, ['act_alcohol'], True), row(3, 'Cups', 1000 + less - whole - part, [], False)) if r['value']]}, **more}
         biz = lambda text: next((ln for ln in text.split('## What the companies do (B7)')[-1].splitlines() if ln.startswith('| EX-AAA |')), '')
         dic = 'SETS: dic-screen@0.1.0\n'
@@ -1632,6 +1640,15 @@ def selftest():
                 bad.append(f'revenue rows, {label}: {biz(t)!r}, {table(t)!r}, {screen_[-40:]!r}, {left_!r}')
             if s2e.recheck_text(t) or e2c.convert(t, e2c.registry())[1] or 'quote="Total revenue $ 1,000 900" value=1000000000 ' not in t:
                 bad.append(f'revenue rows, {label}: a share or an amount does not follow from its E-lines: {s2e.recheck_text(t)[:2]!r}')
+        for label, other_, b7_ in (('both counted', 'act_tobacco', 'FAIL'), ('one counted', 'act_defence_non_weapon', 'BORDERLINE')):
+            r_ = beer(part=70)
+            line_ = rr.REG[other_]['revenue_classes'][0]
+            r_['rows'][0].update(holds=['act_alcohol', other_], part=False)
+            r_['at_most'][line_], r_['shared'] = 70e6, [{'lines': sorted(['rev_alcohol', line_]), 'value': 70e6}]
+            t = biz_run(dry, lines=['act_alcohol'], rows=r_)
+            if not biz(t).endswith(f'| {b7_} |') or '- EX-AAA: 7.0% ⟨CALC⟩ of revenue (⟨E' not in t or 'in rows that hold only alcohol and ' not in t or 'Taprooms $70.0M ⟨E' not in t or '⟩ shared |' not in table(t)[0] \
+                    or ('rows in part or shared it is' in t) != (b7_ == 'BORDERLINE') or s2e.recheck_text(t):
+                bad.append(f'a revenue row shared by two activities, {label}: {biz(t)!r}, {table(t)!r}, {s2e.recheck_text(t)[:2]!r}')
         t = biz_run(dry, rows=beer())
         if '| EX-AAA | none of the listed activities | | | all 1 rows, revenue $1,000.0M ⟨E' not in t:
             bad.append(f'revenue rows that hold nothing listed: {table(t)!r}')
@@ -1640,7 +1657,7 @@ def selftest():
             t = biz_run(dry, rows=beer(whole=70), **kw)
             if want not in t or table(t):
                 bad.append(f'revenue rows beside {label}: {table(t)!r}')
-        for label, rows_ in (('another report', beer(whole=70, acc='0001000001-26-000009')), ('an older version', {k: v for k, v in beer(whole=70).items() if k != 'less'})):
+        for label, rows_ in (('another report', beer(whole=70, acc='0001000001-26-000009')), *((f'an older version, no {gone}', {k: v for k, v in beer(whole=70).items() if k != gone}) for gone in ('less', 'shared'))):
             refuse(f'revenue rows of {label}', lambda rows_=rows_: biz_run(dry, rows=rows_))
         import run_quick_read as rq_
         g = std_fork(dry)

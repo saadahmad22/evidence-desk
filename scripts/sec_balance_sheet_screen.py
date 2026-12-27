@@ -107,6 +107,7 @@ def user_agent():
                  "SEC EDGAR's fair-access policy requires every automated request to say who is asking and how to reach "
                  "them, and blocks requests that do not. Set it to your own details:\n"
                  f"  export {UA_ENV}='<your name or organisation> <your contact email>'\n"
+                 "Type that line yourself, in the terminal you start your agent from: an agent may be kept from writing your address.\n"
                  "There is deliberately no default: a shipped address would be every fork's, and SEC throttles by it.")
     return ua
 

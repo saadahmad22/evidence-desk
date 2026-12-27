@@ -50,7 +50,7 @@ import run_s  # noqa: E402
 import setup_check  # noqa: E402
 
 MUTANT = None
-OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'handle_word', 'none_for_unasked',
+OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'handle_word', 'name_word', 'none_for_unasked',
                'one_date', 'note_twice', 'profile_unchecked', 'answers_open', 'engine_unsaid', 'part_left', 'questions_first', 'today_kept',
                'selftest_unsaid', 'selftest_claimed', 'selftest_old', 'board_any_text', 'future_holding', 'any_digit', 'any_zone',
                'any_cron', 'upstream_asked', 'ticker_newline', 'control_chars', 'short_pattern', 'type_unchecked', 'header_unchecked',
@@ -342,6 +342,16 @@ def files_with(fork, word):
     return n
 
 
+def common(fork, k, v):
+    """Refuse a commit name or a leak name that the project's own files use as a word: listed, it would block every push; dropped, nobody would know."""
+    for x in (([v] if k == 'commit_name' else v) if fork is not None and MUTANT != 'name_word' else ()):
+        word = re.sub(r'\\(.)', r'\1', ere(x) or '')
+        n = files_with(fork, word) if word else 0
+        if n:
+            raise Refuse(f'{k}: {x!r} is a word that {n} file{"s" if n > 1 else ""} of this project use{"" if n > 1 else "s"}, so guarding it would block every push. Give a longer form '
+                         + ('(first and last name, as in `git config user.name`)' if k == 'commit_name' else 'that only you would write, or leave it out if it does not identify you'))
+
+
 def handle_of(a):
     return a['commit_email'].split('@')[0].split('+')[-1]
 
@@ -536,6 +546,8 @@ def build(fork, a):
     """{rel: text} of every file the quick setup writes. Writes nothing."""
     rows = check_answers(a)
     fork = Path(fork)
+    for k in ('commit_name', 'leak_names'):
+        common(fork, k, a[k])
     if (fork / LOCK).exists() and MUTANT != 'overwrite':
         raise Refuse(SET_UP)
     stated = set(stated_caps(a))
@@ -675,7 +687,7 @@ def save_draft(path, a):
         raise
 
 
-def take(a, k, v):
+def take(a, k, v, fork=None):
     """One answer into `a`, checked beside those already there. `repo_private: false` is an answer: only the write waits for the copy."""
     if k not in FIELDS:
         raise Refuse(f'{k}: no such answer; the fields are {", ".join(FIELDS)}')
@@ -683,6 +695,8 @@ def take(a, k, v):
     if probe['repo_private'] is False and MUTANT != 'private_ends':
         probe['repo_private'] = True
     check_answers(probe)
+    if k in ('commit_name', 'leak_names'):
+        common(fork, k, v)
     a[k] = v
 
 
@@ -715,7 +729,7 @@ def keep(fork, path, pairs):
     a, bad = load_draft(path), []
     for k, text in zip(pairs[::2], pairs[1::2]):
         try:
-            take(a, k, typed(k, text))
+            take(a, k, typed(k, text), fork)
             save_draft(path, a)
         except Refuse as e:
             bad.append(f'not kept, ask again: {e}')
@@ -822,7 +836,7 @@ def set_identity(fork, a):
     return True
 
 
-def interview(ask=input, say=print, a=None, save=lambda a: None):
+def interview(ask=input, say=print, a=None, save=lambda a: None, fork=None):
     """The ten questions, in design/profiles.md §7's order. `a` holds the answers kept from a run that stopped: they are not asked
     again. Each answer is checked and saved before the next question; one that cannot be read is asked again."""
     a = {} if a is None else a
@@ -831,7 +845,7 @@ def interview(ask=input, say=print, a=None, save=lambda a: None):
         """read() asks and returns the answer, until it is one that can be kept."""
         while k not in a:
             try:
-                take(a, k, read())
+                take(a, k, read(), fork)
             except Refuse as e:
                 if MUTANT == {'holdings': 'about_ends', 'repo_private': 'private_ends'}.get(k, ''):
                     raise
@@ -1108,6 +1122,14 @@ def leak_names(tmp, want):
     for h, want_, files_ in (('neutral', '42\\+neutral@users\\.noreply\\.github\\.com', 1), ('neutra', 'neutra', 0)):
         line = build(d, _answers(commit_email=f'42+{h}@users.noreply.github.com'))['.leak-patterns'].split('[names]\n')[1].split('\n')[0].split('|')
         want(want_ in line and files_with(d, h) == files_ and (h in line) == (not files_), f'the handle {h!r} is guarded as {line}')
+    for k, v in (('commit_name', 'Neutral'), ('leak_names', ['brokerone', '(neutral)'])):
+        for what, f in (('the setup', lambda: build(d, _answers(**{k: v}))), ('--keep', lambda: take({}, k, v, d))):
+            try:
+                f()
+                want(False, f'{what}: {k} {v!r}, a word of the project, was taken')
+            except Refuse as e:
+                want('1 file of this project uses' in str(e) and 'longer form' in str(e), f'{what}: {k} {v!r} is refused without the count or what to do: {e}')
+    want('Neutral Person' in build(d, _answers(commit_name='Neutral Person'))['.leak-patterns'], 'a longer form of the name is not taken')
     for bad in ('—', '', ' . ', '🙂'):
         try:
             build(_fork(tmp, f'nl{ord((bad or "x")[0])}'), _answers(leak_names=['brokerone', bad]))
@@ -1592,7 +1614,7 @@ def main(argv):
                 a = load_draft(draft)
                 print(f'Asking only what is missing: {len(a)} answers are kept in {draft}.' if a else
                       f'Each answer is saved in {draft} as you give it: stop when you like, and run the same command again.')
-                a = interview(a=a, save=functools.partial(save_draft, draft))
+                a = interview(a=a, save=functools.partial(save_draft, draft), fork=fork)
             check_answers(a)
             if private_on_host(fork) is False:
                 raise Refuse('gh says this repository is PUBLIC. Nothing is written: ' + NO_COPY)

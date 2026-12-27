@@ -16,7 +16,7 @@ Nothing here decides a verdict and nothing invents a number: a figure with no E-
 labelled so, never DIC's. `recheck` also reads the price lines: `[Un]` is a row of the operator's own file.
 
   screen_to_evidence.py IN_DIR --out-dir OUT [--start N]     writes OUT/evidence.md and OUT/screen.json; exit 0, 1 on any error
-  screen_to_evidence.py --judge SET OUT                     each ticker's tests under one set, from OUT/screen.json (inputs of `--facts`)
+  screen_to_evidence.py --judge SET OUT                     each ticker's tests under one set, with figure, limit and result in words, from OUT/screen.json (inputs of `--facts`)
                                                            and OUT/<TICKER>.business.json (`business_reading.py check`) where there is one,
                                                            and OUT/<TICKER>.revenue.json (`revenue_reading.py check`) beside it
   screen_to_evidence.py --recheck OUT                        recompute every sum and ratio from the E-lines; exit 0 or 1
@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import business_reading  # noqa: E402  which activities a set tests against the main business
+import revenue_reading  # noqa: E402  the ways to divide a revenue row that holds only listed activities
 import verify_citations  # noqa: E402  the match rule the run's own check applies
 
 MUTANT = None
@@ -605,8 +606,35 @@ def worst(b4):
     return next((v for want in ('FAIL', 'BORDERLINE', 'N/A') for v in got if v.startswith(want)), 'PASS')
 
 
-def judge(rec, set_id):
-    """{block: status} of one record under one set. Rows still to read are counted and left out, and a difference is BORDERLINE; while a
+def why(got, seen, set_id):
+    """`--judge` in words: one line per test with the engine's own figure and limit, then the result. Three people who started at README read
+    the bare "B1 BORDERLINE" of debt at 5% as an error, or judged by hand and called it a pass (2026-12-27)."""
+    out, names = [], {'B7': 'what the company does'}
+    for f in (Path(__file__).resolve().parent.parent / 'criteria' / 'sets' / set_id).glob('*/standard.md'):
+        names.update({b: n.strip() for b, n in re.findall(r'^\| (B\d+\w*) \| ([^|]+) \|', f.read_text(encoding='utf-8'), re.M) if b != 'B7'})
+    for b, v in got.items():
+        texts = [t['basis'] for t in seen if t['block'] == b]
+        pct = sorted({m.groups() for x in texts for m in re.finditer(r'(\d+(?:\.\d+)?)% against (\S+ \d+(?:\.\d+)?%)', x)}, key=lambda g: float(g[0]))
+        fig = ' to '.join(dict.fromkeys((pct[0][0] + '%', pct[-1][0] + '%'))) + ', limit ' + pct[0][1] if pct and len({g[1] for g in pct}) == 1 else ''
+        if v.startswith('FAIL') or v == 'PASS':
+            say = v + (': ' + fig if fig else '')
+        else:
+            missing = next((m.group(1) for x in texts for m in [re.search(r'denominator (\w+)[^;]* not in this run', x)] if m), None)
+            say = 'open, not a pass: ' + ('nobody has read yet what the company does, or the reading left it open (business_reading.py)' if v == 'ACTIVITY-UNRESOLVED' else v if v == CLEARED else 'it takes a reading of the business and of its revenue rows (business_reading.py, revenue_reading.py)' if b == 'B7' and not fig else fig + ' on what was read; something the set counts was not read, or has two readings' if fig else
+                                          f'{missing.replace("_", " ")} was not read' if missing else 'not read, or not settled by what was read')
+        out.append(f'  {b} ({names[b]}) {say}' if b in names else f'  {b} {say}')
+    failed, held = [b for b, v in got.items() if v.startswith('FAIL')], [b for b, v in got.items() if not v.startswith('FAIL') and v != 'PASS']
+    if failed and MUTANT != 'result_forgets_fail':
+        out.append(f'  RESULT: not allowed under {set_id}, it fails {", ".join(failed)}')
+    elif held and MUTANT != 'result_forgets_open':
+        out.append(f'  RESULT: not decided under {set_id}. No test fails, and it is no pass while these are open: {", ".join(held)}')
+    else:
+        out.append(f'  RESULT: no test this script judges fails or is open under {set_id}; what the set asks beyond them is in its standard.md')
+    return out
+
+
+def judge(rec, set_id, seen=None):
+    """{block: status} of one record under one set; `seen`, a list, takes each test the engine ran, with its reason. Rows still to read are counted and left out, and a difference is BORDERLINE; while a
     check is open no test reads PASS."""
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'criteria'))
     import evaluate
@@ -617,6 +645,8 @@ def judge(rec, set_id):
     def read(co):
         got = {}                                             # a block with several tests: the one that holds or fails it speaks
         for t in ev.run(co)['leads'][set_id].get('tests', []):
+            if seen is not None:
+                seen.append(t)
             got.setdefault(t['block'], []).append(t['status'])
         if entries and 'B7' not in got and rec.get('business_read'):
             got['B7'] = [CLEARED]                            # the engine lists no line for a test an open term keeps from PASS: say it was read
@@ -634,11 +664,19 @@ def judge(rec, set_id):
 
     def with_rows(co):
         """The findings with what the revenue rows hold: a FAIL only on what they hold at least, no PASS unless what they hold at most
-        passes, BORDERLINE between the two."""
+        passes, BORDERLINE between the two. A row of two listed activities fails a test only when every way to divide it does."""
         if not rows:
             return asked_only(co)
-        put = lambda k: asked_only(dict(co, revenue=rows['revenue'], lines=dict(co['lines'], **rows[k])))
-        got, least = put('at_most'), put('at_least')
+        put = lambda lines: asked_only(dict(co, revenue=rows['revenue'], lines=dict(co['lines'], **lines)))
+        got, least = put(rows['at_most']), put(rows['at_least'])
+        fails = lambda found, b: str(found.get(b)).startswith('FAIL')
+        left = [b for b in ('B3', 'B7') if fails(got, b) and not fails(least, b)] if rows['shared'] and MUTANT != 'shared_unread' else []
+        for lines in revenue_reading.splits(rows) if left else ():
+            found = put(lines)
+            left = [b for b in left if fails(found, b)]
+            if not left or MUTANT == 'one_split_fails':
+                break
+        least = dict(least, **{b: got[b] for b in left})
         for b in ('B3', 'B7'):
             if str(least.get(b)).startswith('FAIL'):
                 got[b] = least[b]
@@ -693,7 +731,7 @@ def with_revenue(rec, folder):
     b = json.loads(f.read_text(encoding='utf-8'))
     beside = Path(folder, f'{rec["ticker"]}.business.json')
     other = json.loads(beside.read_text(encoding='utf-8')) if beside.exists() else {}
-    if b.get('ticker') != rec['ticker'] or not all(isinstance(b.get(k), dict) for k in ('revenue', 'at_least', 'at_most')) or \
+    if b.get('ticker') != rec['ticker'] or not all(isinstance(b.get(k), dict) for k in ('revenue', 'at_least', 'at_most')) or not isinstance(b.get('shared'), list) or \
             (not rec.get('business_read') or not b.get('accession') or (other.get('section') or {}).get('accession') != b['accession']) and MUTANT != 'rows_without_business':
         raise InputError(f'{f.name}: not a checked reading of the revenue rows of {rec["ticker"]} beside the business reading of the same report (revenue_reading.py check)')
     return dict(rec, revenue_rows=b)
@@ -876,6 +914,17 @@ def selftest():
     expect('6% of a year fails DIC; 4% decides nothing; 6% of a quarter is not a year; a set that also divides by other income is not decided',
            [income_test(one(**k), sid) for k, sid in (({}, 'dic-screen'), ({'interest': 40e6}, 'dic-screen'), ({'months': 3}, 'dic-screen'), ({}, 'derayah-opportunistic'))],
            ['FAIL', 'N/A·NOTFOUND', PART_YEAR, 'N/A·NOTFOUND'])
+    seen = []
+    got_ = judge(rich, 'dic-screen', seen)
+    said = why(got_, seen, 'dic-screen')
+    expect('--judge says every test in words, and a failed one speaks in the result', (len(said), said[-1].split(', it')[0], ' B4' in said[-1]), (len(got_) + 1, '  RESULT: not allowed under dic-screen', True))
+    held_ = why({'B1': 'BORDERLINE', 'B2': 'PASS', 'B3': 'N/A·NOTFOUND'}, [
+        {'block': 'B1', 'basis': 'B1: 5.0% against < 33.3% (s) → PASS (held)'}, {'block': 'B1', 'basis': 'B1: 7.2% against < 33.3% (s) → PASS'},
+        {'block': 'B2', 'basis': 'B2: 11.4% against < 33.3% (s) → PASS'}, {'block': 'B3', 'basis': 'B3: denominator total_revenue (-) not in this run'}], 's')
+    expect('an open test gives its range, its limit and that it is no pass', held_[0].split(' on what')[0], '  B1 open, not a pass: 5.0% to 7.2%, limit < 33.3%')
+    expect('a pass gives its figure; a missing figure is named', held_[1:3], ['  B2 PASS: 11.4%, limit < 33.3%', '  B3 open, not a pass: total revenue was not read'])
+    expect('an unread business is said in words', why({'B7': 'ACTIVITY-UNRESOLVED'}, [], 's')[0], '  B7 (what the company does) open, not a pass: nobody has read yet what the company does, or the reading left it open (business_reading.py)')
+    expect('the result with open tests is no pass', held_[3], '  RESULT: not decided under s. No test fails, and it is no pass while these are open: B1, B3')
     expect('--judge prints the failed income test', judge(y, 'dic-screen').get('B3'), 'FAIL')
     expect('--judge prints it too while a row is still to read', judge(dict(y, held_inputs={'low': y['company'], 'high': y['company'], 'open': []}), 'dic-screen').get('B3'), 'FAIL')
     expect('the company file carries neither figure: another test would read the rest as zero', ('revenue' in y['company'], 'rev_interest' in y['company']['lines']), (False, False))
@@ -1075,21 +1124,30 @@ def selftest():
         page = json.loads((read_ / f'{bare["ticker"]}.business.json').read_text(encoding='utf-8'))
         (read_ / f'{bare["ticker"]}.business.json').write_text(json.dumps(dict(page, section={'accession': 'A-1'})), encoding='utf-8')
         zero = {c: 0 for c in evaluate_lines()}
-        def beer_rows(least, most, tk=bare['ticker'], acc='A-1', **more):
-            (read_ / f'{bare["ticker"]}.revenue.json').write_text(json.dumps({'ticker': tk, 'accession': acc, 'revenue': {'total': 100, 'other_income': None},
+        def beer_rows(least, most, tk=bare['ticker'], acc='A-1', shared=(), **more):
+            (read_ / f'{bare["ticker"]}.revenue.json').write_text(json.dumps({'ticker': tk, 'accession': acc, 'shared': [{'lines': list(c), 'value': v} for c, v in shared], 'revenue': {'total': 100, 'other_income': None},
                                                                              'at_least': dict(zero, rev_alcohol=least, **more), 'at_most': dict(zero, rev_alcohol=most, **more)}), encoding='utf-8')
         both = lambda r=bare: with_revenue(with_business(r, read_), read_)
         for label, least, most, want in (('wholly beer, over the limit', 10, 10, 'FAIL'), ('partly beer: under the limit or over it', 0, 10, 'BORDERLINE'), ('over the limit either way', 6, 10, 'FAIL')):
             beer_rows(least, most)
             expect('ftse-yasaar, a row ' + label, judge(both(), 'ftse-yasaar')['B7'], want)
             expect('the same with asset rows still to read', judge(both(dict(bare, held_inputs={'low': bare['company'], 'high': bare['company'], 'open': ['x']})), 'ftse-yasaar')['B7'], want)
+        # a row that holds two listed activities and nothing else: a FAIL only where every way to divide it fails
+        for label, lines, v, want in (('both counted, over the limit', ('rev_alcohol', 'rev_tobacco'), 10, 'FAIL'), ('both counted, under it', ('rev_alcohol', 'rev_tobacco'), 4, 'BORDERLINE'),
+                                      ('one counted, and all of it may be the other', ('rev_defence_non_weapon', 'rev_tobacco'), 10, 'BORDERLINE'),
+                                      ('one counted, the last way over the limit', ('rev_alcohol', 'rev_defence_non_weapon'), 10, 'BORDERLINE')):
+            beer_rows(0, 0, shared=[(lines, v)])
+            page_ = json.loads((read_ / f'{bare["ticker"]}.revenue.json').read_text(encoding='utf-8'))
+            page_['at_most'].update({c: v for c in lines})
+            (read_ / f'{bare["ticker"]}.revenue.json').write_text(json.dumps(page_), encoding='utf-8')
+            expect('derayah-opportunistic, a shared row, ' + label, judge(both(), 'derayah-opportunistic')['B7'], want)
         beer_rows(0, 3, rev_interest=None)
         expect('under the limit, interest never read: held, not passed', judge(both(), 'ftse-yasaar')['B7'], 'ACTIVITY-UNRESOLVED')
         for label, kw in (('another company', {'tk': 'EX-OTH'}), ('another report than the business reading', {'acc': 'A-2'}), ('no report named', {'acc': None})):
             beer_rows(0, 3, **kw)
             try:
                 both()
-                errs.append(f'revenue rows of {label}: accepted')
+                bad.append(f'revenue rows of {label}: accepted')
             except InputError:
                 pass
         (read_ / f'{bare["ticker"]}.revenue.json').unlink()
@@ -1160,10 +1218,13 @@ def main(argv):
         if argv[:1] == ['--judge']:
             for rec in json.loads(Path(argv[2], 'screen.json').read_text(encoding='utf-8'))['tickers']:
                 rec = with_revenue(with_business(rec, argv[2]), argv[2])
-                got = judge(rec, argv[1]) if rec['company'] else {}
+                seen = []
+                got = judge(rec, argv[1], seen) if rec['company'] else {}
                 print(f'{rec["ticker"]} {argv[1]}: ' + (' · '.join(f'{b} {v}' for b, v in got.items()) or rec['status']))
                 for c in (rec.get('held_inputs') or {}).get('open', []):
                     print(f'  open: {c}')
+                if got:
+                    print('\n'.join(why(got, seen, argv[1])))
             return 0
         if len(argv) >= 3 and argv[1] == '--out-dir':
             start = int(argv[argv.index('--start') + 1]) if '--start' in argv else 1

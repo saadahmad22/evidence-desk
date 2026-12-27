@@ -57,6 +57,23 @@ private, so use *Use this template → Private* where offered, or push a clone i
 Or by hand: `SETUP.md` §1–3 (it sends you to `INPUTS/CLAUDE.md` before you edit the inputs).
 Already have a copy? Take the newest version: `SETUP.md` §3d.
 
+**Only one question: is this company allowed under the screen I follow?** No setup is needed. Find your screen's name in
+`criteria/sets/` (its `standard.md` says what each test means). Then, in a terminal:
+```
+export SEC_USER_AGENT="<your name> <your email>"     # the SEC asks every script for a contact
+python3 scripts/sec_balance_sheet_screen.py <TICKER> --facts --out-dir ../one/screen
+python3 scripts/screen_to_evidence.py ../one/screen --out-dir ../one/out      # every figure with its page: ../one/out/evidence.md
+python3 scripts/screen_to_evidence.py --judge <screen> ../one/out             # each test with its figure and limit, then RESULT
+```
+- **Working with an agent? Type the `export` line yourself, then start the agent from that same terminal.** An agent may be kept from
+  writing your address into a command.
+- **RESULT says "not allowed", "not decided" or that no test is open.** "Not decided" is no pass: it names what nobody has read yet, most
+  often what the company does, or a share price. A ratio worked out by hand does not close an open test.
+- **Open because nobody read what the company does (B7)? Read it now, you or your agent, before you answer:** the three steps in
+  [SETUP.md](SETUP.md), "what the company's business is", then the same for its revenue rows, both with `--out-dir ../one/out`. Then run the last line again.
+- `/onboard quick` and the S report run three of the screens (`dic-screen`, `dic-screen-plain`, `derayah-opportunistic`); for any
+  other, use these lines. A test against the company's market value stays open here.
+
 **What you read: one page a week.** Every routine opens its decision PRs as *your* GitHub account, and GitHub
 never notifies you about your own PRs. In the reference implementation, decision PRs sat a week unseen for that
 reason. So routine B reads what the others wrote and writes `DIGEST/<date>.md`, a plain-English brief: what to

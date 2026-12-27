@@ -20,7 +20,9 @@ are in the row, however small, and is [] where there is none: then leave `part` 
 sales of something no `holds` id names, or whether you cannot tell: true. Customers do not decide it: ordinary software sold to a casino is not gambling. One answer for several rows: "n": [2, 3]. A negative row (sales between segments) needs no ruling.
 
 What the amounts mean: a row that is wholly one activity counts in full. A row that is partly one counts as nothing in the LOWER amount and in
-full in the UPPER one. A set's test fails on the lower amount only, passes on the upper one only, and is BORDERLINE between them. An activity
+full in the UPPER one. A set's test fails on the lower amount only, passes on the upper one only, and is BORDERLINE between them. A row that holds nothing but listed
+activities, two or more, is `shared`: how much is which was not said, so each counts as nothing in the lower amount, and a test fails on the row only where
+it fails however the row is divided between them (`splits`). An activity
 that no row holds is zero only because the rows add up to the whole and the business reading names no such line of business.
 An activity `in_no_row` stays unread, not zero: the tests that count it cannot pass.
 Never read here, and never zero: interest income and late charges (a row that has some inside is `part`: true, and nobody says how much), and every revenue line of the engine that no
@@ -37,7 +39,9 @@ Refused, each under its code:
 """
 import hashlib
 import html
+import itertools
 import json
+import math
 import re
 import shutil
 import sys
@@ -52,7 +56,7 @@ import verify_citations  # noqa: E402
 
 MUTANT = None
 MUTANTS = ('any-sum', 'two-currencies', 'row-left-over', 'subtotal-kept', 'last-year', 'country-rows', 'quarter', 'sign-lost', 'scale-lost', 'sheet', 'row', 'id', 'part', 'quote', 'business-missing', 'business-other-report',
-           'business-unheard', 'part-is-whole', 'part-is-nothing', 'two-ids-whole', 'offset-ignored', 'interest-zero', 'no-row-is-zero', 'unasked-zero', 'any-form')
+           'business-unheard', 'part-is-whole', 'part-is-nothing', 'two-ids-whole', 'shared-dropped', 'shared-in-part', 'split-over', 'split-offset', 'split-one-way', 'offset-ignored', 'interest-zero', 'no-row-is-zero', 'unasked-zero', 'any-form')
 Refused = br.Refused
 TOTAL = re.compile(r'(?:us-gaap:(?:Revenues|RevenueFromContractWithCustomer(?:Ex|In)cludingAssessedTax|SalesRevenueNet|RegulatedAndUnregulatedOperatingRevenue)|'
                    r'ifrs-full:Revenue(?:FromContractsWithCustomers)?)$')      # not RevenuesNetOfInterestExpense: a bank's interest cost is taken off it
@@ -198,7 +202,7 @@ def check(sheet, text, reading, business):
         n = r.get('n')
         for k in (n if isinstance(n, list) and n else [n]):
             by.setdefault(k if type(k) is int else str(k), []).append(r)
-    low, high, held, kept = {}, {}, set(), []
+    low, high, held, kept, shared = {}, {}, set(), [], {}
     offset = -sum(x['value'] for x in b['rows'] if x['value'] < 0) if not off('offset-ignored') else 0
     for x in b['rows']:
         rs = by.pop(x['n'], [])
@@ -227,6 +231,8 @@ def check(sheet, text, reading, business):
         for c in classes:                                    # two activities in one row: nobody said how much is which
             low[c] = low.get(c, 0) + (x['value'] if whole else 0)
             high[c] = high.get(c, 0) + (x['value'] if whole or not off('part-is-nothing') else 0)
+        if (part is False or off('shared-in-part')) and len(classes) > 1 and not whole and not off('shared-dropped'):
+            shared[tuple(sorted(classes))] = shared.get(tuple(sorted(classes)), 0) + x['value']
         held |= set(ids)
         kept.append({'n': x['n'], 'caption': x['caption'], 'member': x['member'], 'value': x['value'], 'printed': x['printed'], 'holds': ids, 'part': part if ids else False, 'quote': q})
     if by and not off('row'):
@@ -257,7 +263,35 @@ def check(sheet, text, reading, business):
     lines_low = dict(lines_high, **{c: max(v - offset, 0) for c, v in low.items() if v or c in zero})
     return {'ticker': sheet['ticker'], 'url': sheet['url'], 'sheet': sheet['sheet'], 'accession': sheet['accession'], 'period': sheet['period'],
             'total_printed': sheet['totals_printed'][b['b'] - 1], 'less': [{k: x[k] for k in ('caption', 'member', 'value', 'printed')} for x in b['rows'] if x['value'] < 0],
-            'revenue': {'total': b['total'], 'other_income': None}, 'at_least': lines_low, 'at_most': lines_high, 'rows': kept}
+            'revenue': {'total': b['total'], 'other_income': None}, 'at_least': lines_low, 'at_most': lines_high,
+            'shared': [{'lines': list(c), 'value': v} for c, v in sorted(shared.items())], 'rows': kept}
+
+
+SPLITS = 400                                                 # the engine is asked once for each; about a millisecond
+
+
+def splits(rows):
+    """The `at_least` amounts for every way to divide the shared rows, or [] when there are none. A row of value V over k lines is cut into m equal
+    pieces; whatever the true division is, whole pieces of it number at least m-k+1, so one of the ways listed here is no more than the truth in
+    any line. A test that fails on all of them fails on the truth. Too many ways: fewer pieces, then the smallest rows left out: it fails less, never more."""
+    groups, low = sorted((x for x in rows.get('shared') or [] if x['value'] > 0), key=lambda x: -x['value']), rows['at_least']
+    less = -sum(x['value'] for x in rows.get('less') or [])
+    whole = lambda m, k: m - k + 1 if MUTANT != 'split-over' else m           # how many whole pieces the true division holds at least
+    ways = lambda n, k: [(*p, n - sum(p)) for p in itertools.product(range(n + 1), repeat=k - 1) if sum(p) <= n]
+    m = None
+    while groups and not m:
+        sizes = [len(x['lines']) for x in groups]
+        m = next((m for m in (40, 20, 10, 6, 4, 3, 2) if m >= max(sizes) and math.prod(math.comb(m, k - 1) for k in sizes) <= SPLITS), None)
+        groups = groups if m else groups[:-1]
+    out = []
+    for pick in itertools.product(*(ways(whole(m, len(x['lines'])), len(x['lines'])) for x in groups)) if groups else ():
+        add = {}
+        for x, pieces in zip(groups, pick):
+            for c, n in zip(x['lines'], pieces):
+                add[c] = add.get(c, 0) + x['value'] * n / m
+        # sales between segments are taken off every line in full: nobody said which line they are of. A lower amount above zero has them off already
+        out.append(dict(low, **{c: low[c] + v if low.get(c) else max(v - (less if MUTANT != 'split-offset' else 0), 0) for c, v in add.items() if v}))
+    return out if MUTANT != 'split-one-way' else out[:1]
 
 
 # ------------------------------------------------------------------ selftest: an invented company
@@ -343,6 +377,29 @@ def selftest_once():
         expect('a row wholly beer counts, less what is sold between segments', beer(check(sheet, text, edit(2, part=False), business())), (110e6, 150e6))
         two = check(sheet, text, edit(2, part=False, holds=['act_alcohol', 'act_pork']), business())
         expect('two activities in one row: how much is which was not said', (beer(two), two['at_least']['rev_pork'], two['at_most']['rev_pork']), ((0, 150e6), 0, 150e6))
+        expect('nobody says that the row holds only those two unless `part` is false', two['shared'], [{'lines': ['rev_alcohol', 'rev_pork'], 'value': 150e6}])
+        expect('a row partly two activities is shared by none', check(sheet, text, edit(2, part=True, holds=['act_alcohol', 'act_pork']), business())['shared'], [])
+        expect('a row of one activity is not shared', (ok['shared'], splits(ok)), ([], []))
+        got = splits(two)
+        expect('its ways: each line alone, and between; the sum short by one piece at most and less the 40 between segments, taken off each line',
+               ([f(z['rev_alcohol'] if w == 0 else z['rev_pork'] if w == 1 else z['rev_alcohol'] + z['rev_pork'] for z in got) for w, f in ((0, max), (1, max), (2, min))] if got else 0, len(got)), ([106.25e6, 106.25e6, 66.25e6], 40))
+        made = lambda *groups, low=(), less=0: {'at_least': dict(low), 'less': [{'value': -less}] if less else [], 'shared': [{'lines': list(c), 'value': v} for c, v in groups]}
+        # the truth is never under every way: whatever the division is, one way is no more than it in any line
+        for groups in ([('ab', 100)], [('abc', 100)], [('ab', 100), ('bc', 60)], [('abcd', 100), ('ae', 30), ('be', 20)]):
+            ways_ = splits(made(*groups, low={'a': 5}))
+            if not 0 < len(ways_) <= SPLITS:
+                bad.append(f'{groups}: {len(ways_)} ways')
+            for i in range(60):
+                truth = {'a': 5.0}
+                for j, (c, v) in enumerate(groups):
+                    cut = [((i + 3) * (7 * k + 11 * j + 5)) % 13 ** (1 + i % 2) for k in range(len(c))]
+                    for name, u in zip(c, cut):
+                        truth[name] = truth.get(name, 0) + v * u / (sum(cut) or 1) if sum(cut) else truth.get(name, 0) + v / len(c)
+                if not any(all(truth.get(n, 0) >= v - 1e-9 for n, v in w.items()) for w in ways_):
+                    bad.append(f'{groups}: no way is under the division {truth}')
+                    break
+        many = [('abcdefgh'[k:k + 5], 100 - k) for k in range(4)]
+        expect('too many rows of too many lines: the smallest are left out, not the count', 0 < len(splits(made(*many))) <= SPLITS, True)
         few = check(sheet, text, g, business(asked=['act_alcohol']))
         expect('an activity the business reading was not asked about is not zero', (few['at_most']['rev_gambling'], few['at_most']['rev_alcohol']), (None, 150e6))
         for what, code, r, b in (
