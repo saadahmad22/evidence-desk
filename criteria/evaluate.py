@@ -1077,10 +1077,12 @@ class Ev:
         rev = co.get('revenue') or {}
         if not classes or (any(c not in lines for c in classes) and not rev.get('segments_reconcile')):
             return None
+        if any(c in lines and lines[c] is None for c in classes) and MUTANT != 'share-null-is-zero':
+            return None                                      # looked for and not read: no zero, and no share
         d = denom(co, sh.get('denominator') or 'total_revenue', 'spot')
         if not d:
             return None
-        return sum(lines.get(c, 0) for c in classes) / d
+        return sum(lines.get(c) or 0 for c in classes) / d
 
     def b7_pooled(self, name, e, co, src, sid):
         """The listed activities together, against one limit. The comparator states when the company is excluded.

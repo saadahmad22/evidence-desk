@@ -54,6 +54,7 @@ MUTANTS = {
     'thresholds-ignored': ['case:ex-co10c-separate-buy', 'case:ex-co10c-both-held'],
     'pooled-unread-is-zero': ['b7:pooled-line-unread', 'b7:pooled-nothing-read'],
     'pooled-null-is-zero': ['b7:pooled-null-line'],
+    'share-null-is-zero': ['b7:share-null-line'],
     'pooled-interest-by-segments': ['b7:pooled-interest-unread'],
     'pooled-each-alone': ['b7:pooled-together-over'],
     'pooled-open-dropped': ['b7:pooled-open-line-splits', 'b7:pooled-total-may-overlap'],
@@ -660,6 +661,8 @@ def b7_checks(ev):
         'ACTIVITY-UNRESOLVED', 'share-not-sourced')
     one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': 0.05}},
         {'revenue': {'total': 100, 'segments_reconcile': True}}, 'PASS', 'share-segments-reconcile')
+    one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': 0.05}},
+        {'revenue': {'total': 100, 'segments_reconcile': True}, 'lines': {'rev_gambling': None}}, 'ACTIVITY-UNRESOLVED', 'share-null-line')
     one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': None}}, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 1}},
         'ACTIVITY-UNRESOLVED', 'share-threshold-open')
     one({'test': 'any_tie', 'exceptions': [{'id': 'hunting', 'text': 'hunting only'}]},

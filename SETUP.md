@@ -252,7 +252,7 @@ main business says it was not read. A person or a model has to read it; code che
    "What the companies do" names the main business and the other lines of business, each with its quote, and lists the companies
    nobody has read. A reading of another annual report than the one screened, or of one filed
    before last year, is not used, and the report says what it named: read again when a new one is filed.
-   `python3 scripts/screen_to_evidence.py --judge <set> OUT` uses it too, where `OUT` is the folder that script wrote for the same company.
+   `python3 scripts/screen_to_evidence.py --judge <set> OUT` uses it too, where `OUT` is the folder that script wrote for the same company. For what share of revenue an excluded activity brings, do the same with `scripts/revenue_reading.py`, after the business reading and with the same `OUT`: `sheet` lists the revenue rows by product or segment that add up to the total, you say what each row holds, and `check` writes the file that `--judge` reads. The top of that script shows the form of the reading. With `--out-dir INPUTS/business` for both, the S report uses it too: it prints the share each excluded activity brings, at least and at most, and a set that limits such a share fails on "at least". It never passes a set on these rows alone.
 
 ---
 

@@ -17,7 +17,8 @@ labelled so, never DIC's. `recheck` also reads the price lines: `[Un]` is a row 
 
   screen_to_evidence.py IN_DIR --out-dir OUT [--start N]     writes OUT/evidence.md and OUT/screen.json; exit 0, 1 on any error
   screen_to_evidence.py --judge SET OUT                     each ticker's tests under one set, from OUT/screen.json (inputs of `--facts`)
-                                                           and OUT/<TICKER>.business.json (`business_reading.py check`) where there is one
+                                                           and OUT/<TICKER>.business.json (`business_reading.py check`) where there is one,
+                                                           and OUT/<TICKER>.revenue.json (`revenue_reading.py check`) beside it
   screen_to_evidence.py --recheck OUT                        recompute every sum and ratio from the E-lines; exit 0 or 1
   screen_to_evidence.py --selftest [--mutant NAME]           one planted defect per rule; a mutant must make it print `selftest FAIL`
 An unreadable, empty or malformed input is an error, never an empty report.
@@ -629,6 +630,21 @@ def judge(rec, set_id):
                 and not str(got.get('B7')).startswith('FAIL'):
             got['B7'] = 'ACTIVITY-UNRESOLVED'
         return got
+    rows = rec.get('revenue_rows')
+
+    def with_rows(co):
+        """The findings with what the revenue rows hold: a FAIL only on what they hold at least, no PASS unless what they hold at most
+        passes, BORDERLINE between the two."""
+        if not rows:
+            return asked_only(co)
+        put = lambda k: asked_only(dict(co, revenue=rows['revenue'], lines=dict(co['lines'], **rows[k])))
+        got, least = put('at_most'), put('at_least')
+        for b in ('B3', 'B7'):
+            if str(least.get(b)).startswith('FAIL'):
+                got[b] = least[b]
+            elif str(got.get(b)).startswith('FAIL') and MUTANT != 'at_most_fails':
+                got[b] = 'BORDERLINE'
+        return got
     h = rec.get('held_inputs')
     b3 = income_test(rec, set_id)
     floor = {'B3': b3} if not b3.startswith('N/A') else {}
@@ -636,10 +652,12 @@ def judge(rec, set_id):
     if b4:
         floor['B4'] = worst(b4)
     if not h:
-        return {**asked_only(rec['company']), **floor}
-    low, high = asked_only(h['low']), asked_only(h['high'])
+        got = with_rows(rec['company'])
+        return {**got, **floor, **({'B3': got['B3']} if str(got.get('B3')).startswith('FAIL') else {})}
+    low, high = with_rows(h['low']), with_rows(h['high'])
     out = {b: low[b] if low[b] == high.get(b) else 'BORDERLINE' for b in low}
-    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()} | floor
+    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()} | floor | (
+        {'B3': out['B3']} if str(out.get('B3')).startswith('FAIL') else {})
 
 
 def with_business(rec, folder):
@@ -659,6 +677,26 @@ def with_business(rec, folder):
     if h and MUTANT != 'business_not_in_both':
         h = dict(h, low=dict(h['low'], **said), high=dict(h['high'], **said))
     return dict(rec, business_read=True, business_asked=b['asked'] if isinstance(b.get('asked'), list) else [], company=dict(rec['company'], **said), **({'held_inputs': h} if h else {}))
+
+
+def evaluate_lines():
+    """every revenue line the engine knows"""
+    return [x for x in json.loads((Path(__file__).resolve().parent.parent / 'criteria' / 'blocks.json').read_text(encoding='utf-8'))['lines'] if x.startswith('rev_')]
+
+
+def with_revenue(rec, folder):
+    """The record with what a checked reading of its revenue rows holds (`revenue_reading.py check`). No file: the record as it was. It counts
+    only beside the business reading of the same report, which says what no row holds."""
+    f = Path(folder, f'{rec["ticker"]}.revenue.json')
+    if not rec.get('company') or not f.exists():
+        return rec
+    b = json.loads(f.read_text(encoding='utf-8'))
+    beside = Path(folder, f'{rec["ticker"]}.business.json')
+    other = json.loads(beside.read_text(encoding='utf-8')) if beside.exists() else {}
+    if b.get('ticker') != rec['ticker'] or not all(isinstance(b.get(k), dict) for k in ('revenue', 'at_least', 'at_most')) or \
+            (not rec.get('business_read') or not b.get('accession') or (other.get('section') or {}).get('accession') != b['accession']) and MUTANT != 'rows_without_business':
+        raise InputError(f'{f.name}: not a checked reading of the revenue rows of {rec["ticker"]} beside the business reading of the same report (revenue_reading.py check)')
+    return dict(rec, revenue_rows=b)
 
 
 def run(in_dir, out_dir, start=1):
@@ -1032,6 +1070,29 @@ def selftest():
             expect(f'a reading that was not asked {label}: held, never cleared', b7(bare), 'ACTIVITY-UNRESOLVED')
             expect(f'the same ({label}) with rows still to read', judge(with_business(dict(bare, held_inputs={'low': bare['company'], 'high': bare['company'], 'open': []}), read_), 'alrajhi-capital')['B7'],
                    'ACTIVITY-UNRESOLVED')
+        # the revenue rows beside it: a FAIL on what they hold at least, no PASS on anything else than what they hold at most
+        put({'main_activity': 'other', 'described_lines': ['act_alcohol']})
+        page = json.loads((read_ / f'{bare["ticker"]}.business.json').read_text(encoding='utf-8'))
+        (read_ / f'{bare["ticker"]}.business.json').write_text(json.dumps(dict(page, section={'accession': 'A-1'})), encoding='utf-8')
+        zero = {c: 0 for c in evaluate_lines()}
+        def beer_rows(least, most, tk=bare['ticker'], acc='A-1', **more):
+            (read_ / f'{bare["ticker"]}.revenue.json').write_text(json.dumps({'ticker': tk, 'accession': acc, 'revenue': {'total': 100, 'other_income': None},
+                                                                             'at_least': dict(zero, rev_alcohol=least, **more), 'at_most': dict(zero, rev_alcohol=most, **more)}), encoding='utf-8')
+        both = lambda r=bare: with_revenue(with_business(r, read_), read_)
+        for label, least, most, want in (('wholly beer, over the limit', 10, 10, 'FAIL'), ('partly beer: under the limit or over it', 0, 10, 'BORDERLINE'), ('over the limit either way', 6, 10, 'FAIL')):
+            beer_rows(least, most)
+            expect('ftse-yasaar, a row ' + label, judge(both(), 'ftse-yasaar')['B7'], want)
+            expect('the same with asset rows still to read', judge(both(dict(bare, held_inputs={'low': bare['company'], 'high': bare['company'], 'open': ['x']})), 'ftse-yasaar')['B7'], want)
+        beer_rows(0, 3, rev_interest=None)
+        expect('under the limit, interest never read: held, not passed', judge(both(), 'ftse-yasaar')['B7'], 'ACTIVITY-UNRESOLVED')
+        for label, kw in (('another company', {'tk': 'EX-OTH'}), ('another report than the business reading', {'acc': 'A-2'}), ('no report named', {'acc': None})):
+            beer_rows(0, 3, **kw)
+            try:
+                both()
+                errs.append(f'revenue rows of {label}: accepted')
+            except InputError:
+                pass
+        (read_ / f'{bare["ticker"]}.revenue.json').unlink()
         # a cannabis grower under usccb-sri, every other finding of that set in hand: only the main business is left to say
         import evaluate
         es = evaluate.build(['usccb-sri'], 'all', str(Path(evaluate.__file__).parent / 'sets')).sets['usccb-sri'].values['B7']['entries']
@@ -1098,7 +1159,7 @@ def main(argv):
             return 1 if errs else 0
         if argv[:1] == ['--judge']:
             for rec in json.loads(Path(argv[2], 'screen.json').read_text(encoding='utf-8'))['tickers']:
-                rec = with_business(rec, argv[2])
+                rec = with_revenue(with_business(rec, argv[2]), argv[2])
                 got = judge(rec, argv[1]) if rec['company'] else {}
                 print(f'{rec["ticker"]} {argv[1]}: ' + (' · '.join(f'{b} {v}' for b, v in got.items()) or rec['status']))
                 for c in (rec.get('held_inputs') or {}).get('open', []):

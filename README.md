@@ -83,7 +83,7 @@ reason for each in [`REFERENCE/fixed_numbers.md`](REFERENCE/fixed_numbers.md); m
 
 **What a company does** is not in its statements, so the screen says "not read" until a person or a model has read the business section
 of the annual report. `python3 scripts/business_reading.py sheet` lists what to rule on and `check` tests the reading
-([SETUP.md](SETUP.md), "what the company's business is").
+([SETUP.md](SETUP.md), "what the company's business is"); `scripts/revenue_reading.py` does the same for the rows of its revenue.
 
 **Prices:** the market-value tests need your own `INPUTS/prices.csv` (recent closes; older month ends come from SEC fund
 filings). Without it they print a typed N/A ([SETUP.md](SETUP.md), section 2b).

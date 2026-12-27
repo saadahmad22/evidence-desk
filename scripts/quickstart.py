@@ -50,7 +50,7 @@ import run_s  # noqa: E402
 import setup_check  # noqa: E402
 
 MUTANT = None
-OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'none_for_unasked',
+OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'handle_word', 'none_for_unasked',
                'one_date', 'note_twice', 'profile_unchecked', 'answers_open', 'engine_unsaid', 'part_left', 'questions_first', 'today_kept',
                'selftest_unsaid', 'selftest_claimed', 'selftest_old', 'board_any_text', 'future_holding', 'any_digit', 'any_zone',
                'any_cron', 'upstream_asked', 'ticker_newline', 'control_chars', 'short_pattern', 'type_unchecked', 'header_unchecked',
@@ -329,11 +329,30 @@ def shrunk_short(s):
     return plain != unicodedata.normalize('NFC', s).strip() and sum(c.isalnum() for c in plain) < 3
 
 
-def identifying(a):
+def files_with(fork, word):
+    """How many files of the project hold `word` as a word of its own, any case, in the text or the name: what leak-sweep.sh would stop a push for."""
+    hit, n = re.compile(r'(?<![^\W_])' + re.escape(word) + r'(?![^\W_])', re.I), 0
+    for f in Path(fork).rglob('*'):
+        rel = f.relative_to(fork)
+        if '.git' in rel.parts or rel.parts[0] in ('LEDGER', 'INPUTS', '.leak-patterns', 'OPERATOR.md', LOCK, PART) or rel.as_posix() == 'RUNNERS/routines.json' \
+                or '.quickstart' in rel.name or not f.is_file() or f.is_symlink():      # what this setup writes, half done or whole
+            continue
+        body = f.read_bytes()
+        n += bool(hit.search(rel.as_posix()) or b'\0' not in body[:8192] and hit.search(body.decode('utf-8', 'replace')))
+    return n
+
+
+def handle_of(a):
+    return a['commit_email'].split('@')[0].split('+')[-1]
+
+
+def identifying(a, fork=None):
     """What the operator gave that names them: the commit name, the handle, and the leak names. A handle that is only a number
-    (00112233@users.noreply.github.com) is listed as the whole address: alone it reads as an account number, and setup_check.py refuses that."""
-    handle = a['commit_email'].split('@')[0].split('+')[-1]
-    return [a['commit_name'], a['commit_email'] if setup_check.private_number(handle) else handle, *a['leak_names']]
+    (00112233@users.noreply.github.com) is listed as the whole address: alone it reads as an account number, and setup_check.py refuses that. So is one that is a word the
+    project's own files use ("neutral", "mark"): alone it would block every push."""
+    handle = handle_of(a)
+    whole = setup_check.private_number(handle) or fork is not None and MUTANT != 'handle_word' and files_with(fork, handle)
+    return [a['commit_name'], a['commit_email'] if whole else handle, *a['leak_names']]
 
 
 # question 6, one sentence a set: what is compared with what, and whether a price list is needed
@@ -492,9 +511,9 @@ def routines(a, fork):
     return json.dumps(r, indent=1, ensure_ascii=False) + '\n'
 
 
-def leak_patterns(a, rows):
+def leak_patterns(a, rows, fork=None):
     ticks = list(dict.fromkeys([r[0] for r in rows] + [f['ticker'] for f in a['funds']]))
-    names = [x for x in map(ere, identifying(a)) if x]
+    names = [x for x in map(ere, identifying(a, fork)) if x]
     # a name with an accent is stored in one of two spellings (é, or e and its mark): both are listed
     names = list(dict.fromkeys(y for x in names for y in (x, unicodedata.normalize('NFD', x))))
     body = ['[scope]', 'private_fork: true', '[tickers]']
@@ -525,7 +544,7 @@ def build(fork, a):
     src = (ROOT / 'INPUTS/sources.example.md').read_text(encoding='utf-8')
     files = {'INPUTS/portfolio.md': portfolio_md(a, rows), 'INPUTS/standard.md': standard_md(a),
              'INPUTS/sources.md': src.rstrip('\n') + f'\n\n{dflt("The shipped sources", a["today"])}\n',
-             'OPERATOR.md': operator_md(a), 'RUNNERS/routines.json': routines(a, fork), '.leak-patterns': leak_patterns(a, rows),
+             'OPERATOR.md': operator_md(a), 'RUNNERS/routines.json': routines(a, fork), '.leak-patterns': leak_patterns(a, rows, fork),
              **ledger(a, rows)}
     if MUTANT != 'no_lock':
         files['modules.lock.json'] = json.dumps(lock, indent=1) + '\n'
@@ -1084,6 +1103,11 @@ def leak_names(tmp, want):
     out = subprocess.run(['bash', str(d / 'scripts/leak-sweep.sh'), str(d)], capture_output=True, text=True).stdout
     hit = [i for i in range(len(lines)) if f'n{i}.md:1:' in out]
     want(hit == list(range(len(lines) - 1)), f'the sweep finds the names in lines {hit} of {lines}: {out[:160]!r}')
+    d = _fork(tmp, 'word')                                   # a handle that is an English word, in a project that uses the word
+    (d / 'n.md').write_text('A Neutral wording.\n', encoding='utf-8')
+    for h, want_, files_ in (('neutral', '42\\+neutral@users\\.noreply\\.github\\.com', 1), ('neutra', 'neutra', 0)):
+        line = build(d, _answers(commit_email=f'42+{h}@users.noreply.github.com'))['.leak-patterns'].split('[names]\n')[1].split('\n')[0].split('|')
+        want(want_ in line and files_with(d, h) == files_ and (h in line) == (not files_), f'the handle {h!r} is guarded as {line}')
     for bad in ('—', '', ' . ', '🙂'):
         try:
             build(_fork(tmp, f'nl{ord((bad or "x")[0])}'), _answers(leak_names=['brokerone', bad]))
@@ -1572,12 +1596,15 @@ def main(argv):
             check_answers(a)
             if private_on_host(fork) is False:
                 raise Refuse('gh says this repository is PUBLIC. Nothing is written: ' + NO_COPY)
+            used = 0 if setup_check.private_number(handle_of(a)) else files_with(fork, handle_of(a))
             files, git = setup(fork, a)
             if draft and (not opt('--answers') or Path(opt('--answers')).resolve() == draft) and MUTANT != 'draft_stays':
                 draft.unlink(missing_ok=True)
             if not git:
                 print('not a git checkout: set user.name and user.email yourself')
             print(f'wrote {", ".join(files)}')
+            if used:
+                print(f'The push guard looks for your whole no-reply address, not for the word "{handle_of(a)}" alone: {used} files of this project use that word, and every push would be blocked.')
             print(next_steps(a))
     except KeyboardInterrupt:
         print('interrupted: run the same command again to finish' + kept())

@@ -34,6 +34,8 @@ What a company does is not in its statements. DIR/INPUTS/business/<TICKER>.busin
 report's business section that `business_reading.py check` accepted: the engine gets it, the report prints what it names, and its quotes
 become E-lines, so step 6 looks them up in the filing again. A reading of another annual report than the one screened, one filed before
 last year, and one not asked about an activity the set tests are not used, and the report says so. Without a reading the report says that nobody read the business.
+<TICKER>.revenue.json beside it, where there is one, is a reading of the same report's revenue rows that `revenue_reading.py check` accepted: a set
+that limits a share of revenue fails on what the rows hold at least, and the rows and the shares are printed, each amount an E-line.
 """
 import datetime as dt
 import json
@@ -52,6 +54,7 @@ sys.path.insert(0, str(ROOT / 'criteria'))
 sys.path.insert(0, str(ROOT / 'modules/input/prices-monthly/src'))
 import audit_count  # noqa: E402
 import business_reading as br  # noqa: E402
+import revenue_reading as rr  # noqa: E402
 import price_inputs as pin  # noqa: E402
 import screen_to_evidence as s2e  # noqa: E402
 
@@ -536,6 +539,8 @@ def add_business(screens, recs, folder, set_id, year):
     for i, (s, r) in enumerate(zip(screens, recs)):
         f = Path(folder, f'{r["ticker"]}.business.json')
         if r['status'] != 'READ' or not f.exists():
+            if r['status'] == 'READ' and Path(folder, f'{r["ticker"]}.revenue.json').exists() and MUTANT != 'rows-alone-silent':
+                r['gaps'].append('the reading of its revenue rows is not used: no checked reading of its business stands beside it (business_reading.py check)')
             continue
         try:
             new, said = s2e.with_business(r, folder), json.loads(f.read_text(encoding='utf-8'))
@@ -549,12 +554,13 @@ def add_business(screens, recs, folder, set_id, year):
         except (ValueError, KeyError, TypeError, AttributeError) as e:
             raise RunError(f'INPUTS/business/{f.name} is not a file that business_reading.py check wrote ({type(e).__name__}: {e})')
         why = why_unused(s, said, set_id, year)
+        rows_file = Path(folder, f'{r["ticker"]}.revenue.json')
         if why:
             found = [k for k in dict.fromkeys([said['company']['main_activity'], *named]) if k not in ('other', br.UNCLEAR)]
             if found and MUTANT != 'business-unused-silent':           # "not read" must not hide what an older reading saw
                 why += '. It named: ' + '; '.join(br.PLAIN[k] for k in found)
             out[r['ticker']] = {'unused': why}
-            r['gaps'].append(f'the reading of its business is not used: {why}')
+            r['gaps'].append(f'the reading of its business{" and the one of its revenue rows are" if rows_file.exists() else " is"} not used: {why}')
             continue
         ids = {}
         for q in dict.fromkeys(words.values()):
@@ -566,11 +572,98 @@ def add_business(screens, recs, folder, set_id, year):
         recs[i] = new
         out[r['ticker']] = {'filed': '20' + said['section']['accession'][11:13], 'main': (said['company']['main_activity'], ids[words['main_activity']]), 'lines': [(k, ids[words[k]]) for k in named],
                             'b7': s2e.judge(new, set_id).get('B7') if br.reading_tests(b7_of(set_id).get('entries')) else None}
+        if rows_file.exists() and MUTANT != 'rows-ignored':
+            n = add_revenue_rows(new, out[r['ticker']], rows_file, set_id, n)
     return out
+
+
+def add_revenue_rows(rec, b, file, set_id, n):
+    """The revenue rows of the same report, put beside its business reading: an E-line for the total, for each row that holds a listed activity
+    and for each row between segments, a ⟨CALC⟩ for every share, and what the set makes of them (B7 and B3). -> the last E number used"""
+    try:
+        got = s2e.with_revenue(rec, file.parent)
+        rows, total = got['revenue_rows'], got['revenue_rows']['revenue']['total']
+        held, less = [x for x in rows['rows'] if x['holds']], rows['less']
+        if not total > 0 or not isinstance(rows['total_printed'], str) or not all(isinstance(x['printed'], str) and isinstance(x['value'], (int, float)) for x in [*held, *less]) \
+                or not {a for x in held for a in x['holds']} <= set(br.PLAIN):
+            raise ValueError('a field is empty or unknown')
+        ids = []
+        for x in [{'printed': rows['total_printed'], 'value': total}, *held, *less]:
+            n += 1
+            ids.append(f'E{n}')
+            rec['elines'].append(s2e.eline(ids[-1], rows['url'], re.sub('[\u200b\\s]+', ' ', x['printed']).strip(), x['value'], rec['ticker'], rows['period'][1]))
+        minus, by, shares = ids[1 + len(held):], {}, []
+        for x, e in zip(held, ids[1:]):
+            classes = {c for a in x['holds'] for c in rr.REG[a]['revenue_classes']}
+            for c in classes:
+                by.setdefault(c, ([], []))[1].append(e)
+                if not x['part'] and len(classes) == 1:
+                    by[c][0].append(e)
+        for c, (sure, all_) in by.items():
+            ends = []
+            for end, es, v in (('at_least', sure + (minus if sure else []), rows['at_least'][c]), ('at_most', all_, rows['at_most'][c])):
+                if v:                                          # zero needs no sum: no row is known to be wholly this, or the rows between segments may be all of it
+                    rec['calcs'].append({'name': f'{c}_{end}_over_revenue', 'expr': f'({"+".join(es)})/{ids[0]}', 'value': v / total})
+                ends.append(v / total if v else 0)
+            shares.append((c, *ends))
+    except s2e.InputError as e:
+        raise RunError(f'INPUTS/business/{e}')
+    except (ValueError, KeyError, TypeError, AttributeError) as e:
+        raise RunError(f'INPUTS/business/{file.name} is not a file that this version of revenue_reading.py check wrote ({type(e).__name__}: {e})')
+    found = s2e.judge(got, set_id)
+    b['rows'] = {'total': (total, ids[0]), 'held': [(dict(x, whole=e in {i for v in by.values() for i in v[0]}), e) for x, e in zip(held, ids[1:])], 'count': len(rows['rows']), 'shares': shares, 'money': rec.get('currency'),
+                 'B3': found.get('B3'), 'B7': found.get('B7'), 'end': rows['period'][1]}
+    b['share_asked'] = str(b['b7']).startswith('N/A')            # the business reading alone left it to a share
+    b['by_rows'] = b['b7'] != 'FAIL' and found.get('B7') == 'FAIL'
+    if b['b7'] is not None:
+        b['b7'] = found.get('B7')
+    return n
+
+
+def rows_decide(business, verdicts, decided, recs):
+    """What the revenue rows settle: a FAIL on B3 or B7 fails the set. Between the limits, or a pass, the test stays on the list of what is
+    open, in its own words: the set result was made before the rows were read, and this job never prints a PASS from them."""
+    say = {'BORDERLINE': 'its revenue rows lie on both sides of the limit', 'PASS': 'its revenue rows are under the limit; the set result does not count them'}
+    for r in recs:
+        rows = business.get(r['ticker'], {}).get('rows')
+        for t in ('B3', 'B7') if rows else ():
+            if rows[t] == 'FAIL' and MUTANT != 'rows-fail-dropped':
+                verdicts[r['ticker']] = 'FAIL'
+                decided.setdefault(r['ticker'], {})[t] = 'FAIL'
+            elif rows[t] in say:
+                r['unread'] = [f'{t} ({say[rows[t]]})' if x.startswith(t + ' ') else x for x in r.get('unread') or []]
+
+
+def rows_section(recs, business):
+    """the revenue rows a reader ruled on, and the share each activity brings"""
+    got = [(r['ticker'], business[r['ticker']]['rows']) for r in recs if business.get(r['ticker'], {}).get('rows')]
+    if not got or MUTANT == 'rows-silent':
+        return []
+    L = ['', '## What share of revenue it brings (rows of the annual report)', '',
+         'The rows add up to the total, checked by code; what each one holds was read by a person or a model. A row that holds other sales too counts as nothing in "at least" and whole in '
+         '"at most". The set fails on "at least" alone. Interest income is in none of these shares.', '',
+         '| Ticker | Activity | At least | At most | From these rows |', '|---|---|---|---|---|']
+    for t, x in got:
+        for c, low, high in x['shares']:
+            caps = [r['caption'] for r, _ in x['held']]
+            name = lambda r: (r['caption'] if r['caption'] and caps.count(r['caption']) == 1 else r['member']).replace('|', '/')      # "Products" of four segments: say which
+            of = '; '.join(f'{name(r)} {money(r["value"], x["money"])} ⟨{e}⟩{"" if r["whole"] else " in part"}'
+                           for r, e in x['held'] if any(c in rr.REG[a]['revenue_classes'] for a in r['holds']))
+            L.append(f'| {t} | {c[4:].replace("_", " ")} | {f"{100 * low:.1f}% ⟨CALC⟩" if low else "0: no row is known to be wholly this"} | {100 * high:.1f}% ⟨CALC⟩ | {of} |')
+        if not x['shares']:
+            L.append(f'| {t} | none of the listed activities | | | all {x["count"]} rows, revenue {money(x["total"][0], x["money"])} ⟨{x["total"][1]}⟩ |')
+    L.append('')
+    for t, x in got:
+        for b in ('B3', 'B7'):
+            if x[b] in ('FAIL', 'BORDERLINE') and MUTANT != 'rows-result-unsaid':
+                L += [f'- **{t}: {b} is {x[b]} on these rows**' + ('.' if x[b] == 'FAIL' else ': under the limit at least, over it at most. Find out how much of the rows in part it is.'), '']
+    return L[:-1]
 
 
 def what_is_open(b, b7):
     """after a line of business the set names: what decides it. A set that asks for the main business is not asked for a share."""
+    if b.get('rows') and b['share_asked'] and MUTANT != 'rows-unsaid':
+        return f'What share of its revenue that is stands below: B7 is {b7}' + (', since something this test counts is in no revenue row, such as interest income.' if b7 == 'ACTIVITY-UNRESOLVED' else '.')
     if MUTANT != 'business-share-always':
         if b7 == s2e.CLEARED or b7 == 'PASS':
             return ('This set asks what the main business is, and the reader says it is none of those, so B7 does not fail it. What that line earns belongs in the '
@@ -606,13 +699,16 @@ def business_section(recs, business, set_id):
             L += [f'- **{t}: the reader named {"as its main business" if main else "as a line of business"} what this set excludes or may exclude** ({"; ".join(br.PLAIN[k] for k in hit[t])}). '
                   + what_is_open(business[t], business[t]['b7']), '']
         for t in (t for t in read if business.get(t, {}).get('b7') == 'FAIL' and MUTANT != 'business-hit-unsaid'):
+            if business[t].get('by_rows'):
+                L += [f'- **{t} fails this set on the share of revenue an excluded activity brings** (the table below), whatever the ratios above say.', '']
+                continue
             L += [f'- **{t} fails this set on its main business** ({br.PLAIN[business[t]["main"][0]]}), whatever the ratios above say.', '']
         if not tested:
             L += [f'No code applies this set\'s business test. Its words are in `criteria/sets/{set_id}/{SET_VERSION[set_id]}/standard.md`: hold each line named here against them.', '']
     if left:
         L += [f'- **Not read: {", ".join(left)}.** The tests above look at statements only, so a bank or a brewer can pass them. Read the business '
               'before you rely on any PASS (SETUP.md, "what the company\'s business is").']
-    return L if L[-1] else L[:-1]
+    return (L if L[-1] else L[:-1]) + rows_section(recs, business)
 
 
 def screen_table(recs, verdicts, set_id, blocks, business=()):
@@ -909,6 +1005,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
             r = next(r for r in recs if r['ticker'] == t)
             if b4['floor'] == 'PASS' and str(b4['par']).startswith('N/A') and MUTANT != 'price-test-unnamed':      # the floor is printed as PASS: say which half is open
                 r['unread'] = ['B4 (its price test; the illiquid floor passes)' if x.startswith('B4 ') else x for x in r.get('unread') or []]
+        rows_decide(business, verdicts, decided, recs)
         open_tests(recs, verdicts, decided)
         average = on_average(screens, recs, priced, set_id, dt.date.fromisoformat(date)) if plain and priced else None
         verified = 'not run (--offline); the E-lines are unverified against the filings'
@@ -1417,7 +1514,7 @@ def selftest():
         if got(t)[3] != 'PASS' or 'INPUTS/prices.csv was not read' not in t:
             bad.append('a total-assets set must not read the price file, and must say so')
         # what the company does: a checked reading in INPUTS/business, and what the report says without one
-        def biz_run(sets, company=None, main='other', lines=(), acc='0001000001-26-000001', asked=None, prices=False, raw=None, **screen):
+        def biz_run(sets, company=None, main='other', lines=(), acc='0001000001-26-000001', asked=None, prices=False, raw=None, rows=None, **screen):
             g, sd = std_fork(sets), Path(tempfile.mkdtemp(dir=tmp))
             shutil.copy(fx / 'screens/EX-BBB.json', sd)
             x = s2e.fixture('EX-AAA')
@@ -1437,8 +1534,19 @@ def selftest():
                     'quotes': {'main_activity': 'We make "small" paper cups for coffee shops', **{k: f'We also run a business of {k} in Ohio' for k in lines}}}
             if raw != 'none':
                 (g / 'INPUTS/business/EX-AAA.business.json').write_text(raw or json.dumps(said))
+            if rows is not None:
+                (g / 'INPUTS/business/EX-AAA.revenue.json').write_text(json.dumps(rows))
             rep, _ = run(g, '2026-12-01', screen_dir=sd, verify=False, price_get=get)
             return rep.read_text()
+
+        def beer(whole=0, part=0, less=0, acc='0001000001-26-000001', **more):
+            """a checked reading of revenue 1,000M: `whole` wholly beer, `part` partly, `less` between segments"""
+            zero, m = {c: 0 for c in rr.LINES if c not in rr.NEVER}, 1e6
+            row = lambda n, cap, v, holds, p: {'n': n, 'caption': cap, 'member': cap, 'value': v * m, 'printed': f'{cap} $ {v} 90', 'holds': holds, 'part': p, 'quote': 'x'}
+            return {**{'ticker': 'EX-AAA', 'url': 'https://filings.example.org/EX-AAA/annual.htm', 'sheet': 'x', 'accession': acc, 'period': ['2025-01-01', '2025-12-31'], 'total_printed': 'Total revenue $ 1,000 900',
+                    'less': [{'caption': 'Eliminations', 'member': 'x', 'value': -less * m, 'printed': f'Eliminations ( {less} )'}] if less else [], 'revenue': {'total': 1000 * m, 'other_income': None},
+                    'at_least': dict(zero, rev_alcohol=max(whole - less, 0) * m), 'at_most': dict(zero, rev_alcohol=(whole + part) * m, rev_interest=None),
+                    'rows': [r for r in (row(1, 'Beer', whole, ['act_alcohol'], False), row(2, 'Taprooms', part, ['act_alcohol'], True), row(3, 'Cups', 1000 + less - whole - part, [], False)) if r['value']]}, **more}
         biz = lambda text: next((ln for ln in text.split('## What the companies do (B7)')[-1].splitlines() if ln.startswith('| EX-AAA |')), '')
         dic = 'SETS: dic-screen@0.1.0\n'
         for sets in (dic, dry):
@@ -1510,6 +1618,30 @@ def selftest():
                           ('a line with no quote', {'raw': json.dumps(dict(ok_, company={'main_activity': 'other', 'described_lines': ['act_pork']}, quotes={'main_activity': 'x'}))}),
                           ('an unknown activity', {'raw': json.dumps(dict(ok_, company={'main_activity': 'act_cups', 'described_lines': []}, quotes={'main_activity': 'x'}))})):
             refuse(f'a business file of {label}', lambda kw=kw: biz_run(dry, **kw))
+        # the revenue rows beside the business reading: fail on what they hold at least, open between, never a pass
+        table = lambda text: [ln for ln in text.split('## What share of revenue it brings')[-1].split('\n## ')[0].splitlines() if ln.startswith('| EX-AAA |')] if '## What share' in text else []
+        for label, kw, b7_, cell, fails in (('wholly beer, over the limit', {'whole': 70, 'less': 10}, 'FAIL', '| 6.0% ⟨CALC⟩ | 7.0% ⟨CALC⟩ | Beer $70.0M ⟨E', True),
+                                            ('beer in part, on both sides of the limit', {'part': 70}, 'BORDERLINE', '| 0: no row is known to be wholly this | 7.0% ⟨CALC⟩ | Taprooms $70.0M ⟨E', False),
+                                            ('little beer', {'whole': 10}, 'ACTIVITY-UNRESOLVED', '| 1.0% ⟨CALC⟩ | 1.0% ⟨CALC⟩ | Beer $10.0M ⟨E', False)):
+            t = biz_run(dry, lines=['act_alcohol'], rows=beer(**kw))
+            left_ = [ln for ln in t.splitlines() if ln.startswith('- EX-AAA: set result')]
+            screen_ = next(ln for ln in t.splitlines() if ln.startswith('| EX-AAA |'))
+            if not biz(t).endswith(f'| {b7_} |') or len(table(t)) != 1 or cell not in table(t)[0] or screen_.endswith('| FAIL |') != fails or bool(left_) == fails \
+                    or ('fails this set on the share of revenue' in t) != fails or (f'stands below: B7 is {b7_}' in t) == fails or 'no share of revenue settles' in t or 'read what share of its revenue' in t or ('B7 is BORDERLINE on these rows' in t) != (b7_ == 'BORDERLINE') \
+                    or b7_ == 'BORDERLINE' and 'B7 (its revenue rows lie on both sides of the limit)' not in left_[0] or 'fails this set on its main business' in t:
+                bad.append(f'revenue rows, {label}: {biz(t)!r}, {table(t)!r}, {screen_[-40:]!r}, {left_!r}')
+            if s2e.recheck_text(t) or e2c.convert(t, e2c.registry())[1] or 'quote="Total revenue $ 1,000 900" value=1000000000 ' not in t:
+                bad.append(f'revenue rows, {label}: a share or an amount does not follow from its E-lines: {s2e.recheck_text(t)[:2]!r}')
+        t = biz_run(dry, rows=beer())
+        if '| EX-AAA | none of the listed activities | | | all 1 rows, revenue $1,000.0M ⟨E' not in t:
+            bad.append(f'revenue rows that hold nothing listed: {table(t)!r}')
+        for label, kw, want in (('no business reading', {'raw': 'none'}, 'no checked reading of its business stands beside it'),
+                                ('a business reading that is not used', {'acc': '0001000001-26-000009'}, 'the reading of its business and the one of its revenue rows are not used')):
+            t = biz_run(dry, rows=beer(whole=70), **kw)
+            if want not in t or table(t):
+                bad.append(f'revenue rows beside {label}: {table(t)!r}')
+        for label, rows_ in (('another report', beer(whole=70, acc='0001000001-26-000009')), ('an older version', {k: v for k, v in beer(whole=70).items() if k != 'less'})):
+            refuse(f'revenue rows of {label}', lambda rows_=rows_: biz_run(dry, rows=rows_))
         import run_quick_read as rq_
         g = std_fork(dry)
         rep5, _ = run(g, '2026-12-06', screen_dir=fx / 'screens', verify=False)
