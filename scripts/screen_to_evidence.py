@@ -27,6 +27,7 @@ import re
 import shutil
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,6 +43,7 @@ SHOWN = {('liability', 'operating_lease')}              # printed, never counted
 EVAL_LINES = {'ib': 'deposits_interest_bearing', 'debt': 'loans', 'hybrid': 'hybrid', 'finance_lease': 'finance_lease',
               'lease_unspecified': 'lease_unspecified'}
 FACT_INPUTS = ('book_equity', 'book_equity_total', 'exp_interest')          # sec_balance_sheet_screen.py --facts
+INTEREST_TAGS = ('InvestmentIncomeInterest', 'InterestIncomeOther', 'InterestIncomeOperating')     # sec_balance_sheet_screen.py income_facts
 CLEARED = 'no listed activity found (a term the set leaves open keeps this from PASS)'
 NOTOOL = 'N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)'
 
@@ -107,28 +109,36 @@ def column_period(label):
     return (int(m[1]), f'{m[4]}-{MONTHS.index(m[2]) + 1:02d}-{int(m[3]):02d}') if m and m[2] in MONTHS else (0, None)
 
 
+def is_gross(l):
+    """True when a row's own caption and tag say it is interest income and nothing else"""
+    own = (l['tag'] or '').split(':')[-1] in INTEREST_TAGS and MUTANT != 'tag_name_as_words'      # "InterestIncomeOther" is interest from other assets, not other income
+    return bool(l['class'] == 'interest_income' and re.match(r'(total )?interest (income\b|\(income\))', l['caption'], re.I)
+                and not NOT_GROSS.search(l['caption'] + ('' if own else ' | ' + tag_words(l['tag']))))
+
+
+def fact_months(f):
+    return round((date.fromisoformat(f['end']) - date.fromisoformat(f['start'])).days / 30.4)
+
+
 def income_floor(r):
-    """(interest row, revenue row, '') of the income statement's newest column, or (None, None, why not). Interest income is one part of
-    the income a set counts, so its share of revenue can break a limit and can never keep one. Both rows are taken only when their own
-    caption and tag say what they are: a row that is net, or holds dividends or fees too, is not interest income; revenue is the row that
-    calls itself the total, or the only revenue row there is, and no other revenue row is larger."""
+    """(interest, revenue, '') for the newest period, or (None, None, why not). Interest income is one part of the income a set counts, so
+    its share of revenue can break a limit and can never keep one. On the income statement both rows are taken only when their own caption
+    and tag say what they are: a row that is net, or holds dividends or fees too, is not interest income; revenue is the row that calls
+    itself the total, or the only revenue row there is, and no other revenue row is larger. Where the statement prints no such interest
+    row, the figure the filing tags as interest income (`income_facts`, often in a note) is used, against revenue over the same months.
+    A row has a caption; a tagged fact has a quote and a start."""
     inc = r.get('income_statement') or {}
     if any('IFRS captions' in str(c) for c in r.get('checks') or []):
         return None, None, 'N/A·CONFLICT: a foreign form: read the income statement'
     if not inc.get('scale') or not (r.get('evidence') or {}).get('income_statement'):
         return None, None, 'N/A·NOTFOUND: no income statement was read'
     label = (inc.get('columns') or [''])[0]
-    if column_period(label)[1] != r.get('period') and MUTANT != 'column_unchecked':
+    months, ends = column_period(label)
+    if ends != r.get('period') and MUTANT != 'column_unchecked':
         return None, None, f'N/A·REVIEW: the first column of the income statement ("{label[:60]}") does not end on the balance-sheet date {r.get("period")}'
     now = [dict(l, value=(l.get('values') or [None])[0]) for l in inc.get('lines') or []]
     named = [l for l in now if l['class'] in ('interest_income', 'interest_net', 'investment_income') and l['value']]
-    gross = [l for l in named if l['class'] == 'interest_income' and l['value'] > 0 and re.match(r'(total )?interest income\b', l['caption'], re.I)
-             and not NOT_GROSS.search(l['caption'] + ' | ' + tag_words(l['tag']))]
-    if MUTANT == 'net_as_gross':
-        gross = [l for l in named if l['value'] > 0]
-    if not gross:
-        return None, None, 'N/A·REVIEW: ' + (f'the income statement prints "{named[0]["caption"][:80]}" (tag {(named[0]["tag"] or "none").split(":")[-1][:60]}), which is not interest income alone: read its note'
-                                             if named else 'the income statement prints no interest income row: it may sit inside another row, read the notes')
+    gross = [l for l in named if l['value'] > 0 and (is_gross(l) or MUTANT == 'net_as_gross')]
     rev = [l for l in now if l['class'] == 'revenue' and l['value'] and l['value'] > 0 and
            not re.match(r'sales (and|&) (marketing|promotion|distribution)|sales, (general|marketing)', l['caption'], re.I)]      # an expense
     whole = [l for l in rev if 'Interest Expense' not in tag_words(l['tag']) and
@@ -136,10 +146,32 @@ def income_floor(r):
     top = max(whole, key=lambda l: l['value'], default=None)
     if MUTANT == 'part_as_revenue' and rev:
         top = min(rev, key=lambda l: l['value'], default=None)
-    elif not top or top['value'] < max(l['value'] for l in rev):
-        return None, None, 'N/A·REVIEW: ' + ('no revenue row of the income statement says it is the total: ' + '; '.join(l['caption'][:60] for l in rev[:4])
-                                             if rev else 'the income statement prints no revenue row above zero')
-    return max(gross, key=lambda l: l['value']), top, ''
+    elif top and top['value'] < max(l['value'] for l in rev):
+        top = None
+    facts = r.get('income_facts') or {}
+    totals = {(f['tag'], f['value']) for f in facts.get('revenue') or [] if months == fact_months(f)}
+    if not top and rev:         # "Revenue" printed again under each segment: the largest, where the filing tags that amount for the whole company
+        big = max(rev, key=lambda l: l['value'])
+        if ONLY_REVENUE.fullmatch(big['caption'].strip(' :')) and ((big['tag'], big['value']) in totals or MUTANT == 'segment_as_total'):
+            top = big
+    if gross and top:
+        return max(gross, key=lambda l: l['value']), top, ''
+    # a tag the statement prints under a caption that says more, or less, than interest income is not interest income alone in this filing
+    mixed = {l['tag'] for l in now if not is_gross(l)} if MUTANT != 'mixed_caption_taken' else set()
+    noted = max((f for f in facts.get('interest') or [] if f['tag'] not in mixed), key=lambda f: f['value'], default=None)
+    if noted:
+        total = next((f for f in facts.get('revenue') or [] if f['tag'] == 'us-gaap:Revenues'), None)
+        if top and (months == fact_months(noted) or MUTANT == 'months_unmatched'):
+            return noted, top, ''
+        if total and total['start'] == noted['start'] and total['value'] > 0 and total['value'] >= max((l['value'] for l in rev), default=0):
+            return noted, total, ''
+    if not gross and not noted:
+        return None, None, 'N/A·REVIEW: ' + (f'the income statement prints "{named[0]["caption"][:80]}" (tag {(named[0]["tag"] or "none").split(":")[-1][:60]}), which is not interest income alone: read its note'
+                                             if named else 'the income statement prints no interest income row and the filing tags none: it may sit inside another row, read the notes')
+    if top:
+        return None, None, f'N/A·REVIEW: interest income is tagged for {fact_months(noted)} months, the first column of the income statement covers {months}: read both'
+    return None, None, 'N/A·REVIEW: ' + ('no revenue row of the income statement says it is the total: ' + '; '.join(l['caption'][:60] for l in rev[:4])
+                                         if rev else 'the income statement prints no revenue row above zero')
 
 
 def income_test(rec, set_id):
@@ -365,10 +397,15 @@ def convert_one(r, n, assets=True):
         ids, iscale = [], float(r['income_statement']['scale'])
         for l in (interest, revenue):
             ids.append(f'E{n}')
-            elines.append(eline(f'E{n}', ev['income_statement'], page_quote(l, l['value'], iscale), l['value'], tk, as_of))
+            if 'quote' in l:
+                if not (l.get('url') and _carries(l)):
+                    raise InputError(f'{tk}: {l.get("tag")}: an XBRL fact with no record that carries it; run the screen again')
+                elines.append(eline(f'E{n}', l['url'], l['quote'], l['value'], tk, l['end'], f' tag={l["tag"]} period={l["start"]}..{l["end"]}'))
+            else:
+                elines.append(eline(f'E{n}', ev['income_statement'], page_quote(l, l['value'], iscale), l['value'], tk, as_of))
             n += 1
         income = {'interest': interest['value'], 'revenue': revenue['value'], 'ids': ids,
-                  'months': column_period(r['income_statement']['columns'][0])[0]}
+                  'months': next((fact_months(l) for l in (interest, revenue) if 'quote' in l), column_period(r['income_statement']['columns'][0])[0])}
         fact_calcs.append({'name': 'interest_income_over_revenue', 'expr': f'{ids[0]}/{ids[1]}', 'value': interest['value'] / revenue['value']})
     elif 'income_statement' in r:
         gaps.append(f'{why} [interest income over revenue]')
@@ -758,6 +795,43 @@ def selftest():
             'a column that ends on another day': {'end': 'Jun. 30, 2025'}}.items():
         z = one(**k)
         expect(f'{name}: no share, and the gap says why', ('income' in z, sum('[interest income over revenue]' in g for g in z['gaps'])), (False, 1))
+    # interest income the filing tags and the statement does not print by itself
+    fact = lambda v, tag='InvestmentIncomeInterest', start='2025-07-01': {
+        'tag': f'us-gaap:{tag}', 'value': v, 'start': start, 'end': '2026-06-30', 'url': 'https://filings.example.org/EX-AAA/ex_htm.xml',
+        'quote': f'<us-gaap:{tag} contextRef="c-1" decimals="-3" id="f-1" unitRef="usd">{v:.0f}</us-gaap:{tag}>'}
+    tagged = lambda rows, interest, revenue=None, months=12: convert([dict(with_income(fixture(), months, rows=rows), income_facts={'interest': interest, 'revenue': [revenue] if revenue else []})])[0]
+    share = lambda z: z.get('income') and (z['income']['interest'], z['income']['revenue'], z['income']['months'], income_test(z, 'dic-screen'))
+    w = tagged([REV], [fact(60e6), fact(20e6, 'InterestIncomeOther')])
+    expect('a tagged figure stands in for a row the statement does not print, quoted from the tagged file, the larger of two',
+           (share(w), 'ex_htm.xml' in w['elines'][-2] and ' tag=us-gaap:InvestmentIncomeInterest period=2025-07-01..2026-06-30' in w['elines'][-2],
+            'R4.htm' in w['elines'][-1], recheck_text(render_evidence([w]))), ((60e6, 1000e6, 12, 'FAIL'), True, True, []))
+    NETTED, PARTS = ('Interest expense, net', 'us-gaap:InterestIncomeExpenseNet', 'interest_net', -9e6), ('Sales of products', 'ex:P', 'revenue', 700e6)
+    CONTRACT = 'RevenueFromContractWithCustomerExcludingAssessedTax'
+    AGAIN = lambda v: ('Revenue', f'us-gaap:{CONTRACT}', 'revenue', v)
+    for name, got, want in (
+            ('beside a net row of another tag', tagged([REV, NETTED], [fact(60e6)]), (60e6, 1000e6, 12, 'FAIL')),
+            ('the statement\'s own row goes first', tagged([REV, INT], [fact(90e6)]), (60e6, 1000e6, 12, 'FAIL')),
+            ('under the limit decides nothing', tagged([REV], [fact(40e6)]), (40e6, 1000e6, 12, 'N/A·NOTFOUND')),
+            ('no total row, the tagged revenue of the same dates', tagged([PARTS], [fact(60e6)], fact(1000e6, 'Revenues')), (60e6, 1000e6, 12, 'FAIL')),
+            ('tagged revenue of other dates', tagged([PARTS], [fact(60e6)], fact(1000e6, 'Revenues', '2026-01-01')), None),
+            ('tagged revenue below a printed row', tagged([PARTS], [fact(60e6)], fact(600e6, 'Revenues')), None),
+            ('a year of interest beside a quarter of revenue', tagged([REV], [fact(60e6)], months=3), None),
+            ('the statement prints that tag as "Interest and other income"',
+             tagged([REV, ('Interest and other income', 'us-gaap:InvestmentIncomeInterest', 'interest_income', 60e6)], [fact(60e6)]), None),
+            ('the statement prints that tag as a net row', tagged([REV, ('Interest, net', 'us-gaap:InvestmentIncomeInterest', 'interest_net', 60e6)], [fact(60e6)]), None),
+            ('a printed row with its sign turned round', tagged([REV, ('Interest income', 'us-gaap:InvestmentIncomeInterest', 'interest_income', -60e6)], [fact(60e6)]), (60e6, 1000e6, 12, 'FAIL')),
+            ('"Interest (income)"', tagged([REV, ('Interest (income)', 'us-gaap:InvestmentIncomeInterest', 'interest_income', -60e6)], [fact(60e6)]), (60e6, 1000e6, 12, 'FAIL')),
+            ('"Interest income (expense)" is a net row', tagged([REV, ('Interest income (expense)', 'us-gaap:InterestIncomeOther', 'interest_income', 60e6)], [fact(60e6, 'InterestIncomeOther')]), None),
+            ('the tag for interest from other assets', tagged([REV, ('Interest income', 'us-gaap:InterestIncomeOther', 'interest_income', 60e6)], []), (60e6, 1000e6, 12, 'FAIL')),
+            ('revenue printed again under each segment', tagged([AGAIN(1000e6), AGAIN(700e6), AGAIN(300e6), INT], [], fact(1000e6, CONTRACT)), (60e6, 1000e6, 12, 'FAIL')),
+            ('two segments and no whole', tagged([AGAIN(700e6), AGAIN(300e6), INT], [], fact(1000e6, CONTRACT)), None),
+            ('nothing tagged', tagged([REV], []), None)):
+        expect(f'tagged interest income: {name}', (share(got), sum('[interest income over revenue]' in g for g in got['gaps'])), (want, 0 if want else 1))
+    try:
+        tagged([REV], [dict(fact(60e6), value=50e6)])
+        bad.append('a tagged interest figure whose record does not carry its value was written as evidence')
+    except InputError:
+        pass
     expect('"Sales and marketing" is an expense, not a second revenue row',
            'income' in one(rows=[('Net sales', 'ex:N', 'revenue', 1000e6), ('Sales and marketing', 'us-gaap:SellingAndMarketingExpense', 'revenue', 90e6), INT]), True)
     frn = with_income(fixture())

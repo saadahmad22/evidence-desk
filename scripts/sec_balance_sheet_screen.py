@@ -970,6 +970,25 @@ def fact_inputs(form, inst, period, unit, lines, income=()):
     return out
 
 
+REVENUE_TAGS = ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenueFromContractWithCustomerIncludingAssessedTax')
+INTEREST_TAGS = ('InvestmentIncomeInterest', 'InterestIncomeOther', 'InterestIncomeOperating')      # interest alone, before any expense
+
+
+def income_facts(inst, period, unit):
+    """{'interest': [fact], 'revenue': [fact]}: what the filing itself tags, for the whole company, as interest income (often only in a
+    note) and as revenue. Net figures, and interest tagged together with dividends or other income, are not read. A tag that gives two
+    values is left out."""
+    got = {}
+    for t in INTEREST_TAGS + REVENUE_TAGS:
+        try:
+            f = one_fact(inst, 'us-gaap', t, unit, period, False)
+        except ValueError:
+            continue
+        if f and f['value'] > 0:
+            got[t] = f
+    return {k: [got[t] for t in tags if t in got] for k, tags in (('interest', INTEREST_TAGS), ('revenue', REVENUE_TAGS))}
+
+
 def _sum(parts):
     return {'value': sum(s * f['value'] for s, f in parts), 'parts': parts}
 
@@ -1226,6 +1245,7 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
                                        {t: v for (t, end), v in inst['places'].items() if end == f['period']})
         lines = preferred_at_preference(lines, *sheet_facts(inst, PREFERRED_OWED_TAGS, f['period'], unit), preferred_by_share(inst, f['period']))
         lines = lines + hidden_debt(lines + hidden, *sheet_facts(inst, OTHER_DEBT_TAGS + TOTAL_DEBT_TAGS, f['period'], unit))
+        out['income_facts'] = income_facts(inst, f['period'], unit)
         life, no_amount = life_insurance(cik, lines, inst, f['period'], unit, ua)
         lines = lines + life
         if no_amount:
@@ -2068,6 +2088,21 @@ def selftest():
     expect('--facts: a gross tag the income statement prints as "net" is a row to read',
            [short(inputs({'InterestExpense': [('2026-01-01', END, 7)]}, income=[{'caption': c, 'tag': 'us-gaap:InterestExpense', 'class': k}]))['exp_interest']
             for c, k in (('Interest expense, net', 'interest_net'), ('Interest expense', 'interest_expense'))], ['N/A·REVIEW', 7])
+    def noted(table):
+        global get
+        was, get = get, served(table)
+        try:
+            z = income_facts(instance(1, '0000000000-26-000001', 'ua'), END, 'USD')
+            return [(f['tag'].split(':')[1], f['value'], f['start']) for f in z['interest']], [f['value'] for f in z['revenue']]
+        finally:
+            get = was
+    Y, TWO = '2025-07-01', [('2025-07-01', END, 6), ('2025-07-01', END, 7)]
+    expect('interest income the filing tags: the year, not a quarter, a segment or an older year; revenue beside it',
+           noted({'InvestmentIncomeInterest': [(Y, END, 60), ('2026-04-01', END, 15), (Y, END, 90, 'segment'), ('2024-07-01', '2025-06-30', 80)], 'Revenues': [(Y, END, 1000)]}),
+           ([('InvestmentIncomeInterest', 60, Y)], [1000]))
+    expect('net interest, interest with dividends, a figure below zero, and a tag with two values are not interest income',
+           noted({'InterestIncomeExpenseNet': [(Y, END, 60)], 'InvestmentIncomeInterestAndDividend': [(Y, END, 60)], 'InterestIncomeOther': [(Y, END, -5)],
+                  'InvestmentIncomeInterest': TWO, 'Revenues': TWO}), ([], []))
     # EX-LSE (made up): a lease the filing tags and the statement does not print. Its source is the element, word for word
     real_get = get
     try:

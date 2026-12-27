@@ -654,7 +654,8 @@ def income_lines(recs, income, set_id):
     lim = f'limit {b3.state("B3", "comparator").value} {100 * limit:g}%' if limit is not None else 'no limit in this set'
     L = ['', '## Income test (B3): interest income alone', '',
          'Interest is only one part of the income this test counts. So a share over the limit fails, and a share under it decides nothing: '
-         'read what else the company earns.', '',
+         'read what else the company earns. Where the income statement prints no interest row of its own, the figure is the one the filing '
+         'tags as interest income, often in a note: its E-line names the tag.', '',
          f'| Ticker | Months | Interest income | Revenue | Interest ÷ revenue ({lim}) | B3 |', '|---|---|---|---|---|---|']
     for r in rows:
         x = r['income']

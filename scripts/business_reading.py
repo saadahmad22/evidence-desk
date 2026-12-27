@@ -16,10 +16,12 @@ The reading, one JSON object:
    "rulings": [{"n": 1, "line": [ids] or [], "why": <one of WHY, when `line` is empty>}, ...],
    "also": [{"line": [ids], "quote": "<a line of business the word list did not catch>"}]}
 The sheet's `activities` names every activity in plain words; `other` means none of them. An activity with no word list is found only by
-reading, and goes into `also` with its quote. The checked file keeps the ids as `asked`: `--judge` holds a test on an id that was not asked.
+reading, and goes into `also` with its quote. A line of business that none of the ids names (shoes, stone, advertising) is not written down: with
+such lines alone, `main_activity` is `other` and `also` is empty. The checked file keeps the ids as `asked`: `--judge` holds a test on an id that was not asked.
 Read the whole section, then rule on each listed sentence: does it name one of the company's OWN lines of business, however small?
 In doubt ("meat" that may be pork, a part made for missiles), name the line: a line that is named and is not the main activity can hold a
-company under a set that reads this list, never fail it. A line left out can clear it.
+company under a set that reads this list, never fail it. A line left out can clear it. What a CUSTOMER does is not the company's line (`not_ours`):
+wafers sold to banks, or to an industry that also supplies armies.
 
 Refused, each under its code:
   sheet    the reading was made from another page or another word list
@@ -47,7 +49,7 @@ sys.path.insert(0, str(HERE))
 import verify_citations  # noqa: E402  the match rule the run's own check applies
 
 MUTANT = None
-MUTANTS = ('sheet', 'ruling', 'why', 'id', 'quote', 'main', 'quote-anywhere', 'contents-page', 'short-section', 'cut-at-mention', 'also-dropped', 'split-word', 'whole', 'no-accession',
+MUTANTS = ('no-folder', 'sheet', 'ruling', 'why', 'id', 'quote', 'main', 'quote-anywhere', 'contents-page', 'short-section', 'cut-at-mention', 'also-dropped', 'split-word', 'whole', 'no-accession',
            'words-uncovered', 'activity-unnamed', 'asked-dropped', 'plain-outside-mark',
            'foreign-mention', 'foreign-cut-early', 'foreign-as-10k', 'foreign-runs-on', 'ligature', 'any-form', 'item-12')
 WHY = {'not_ours': "a customer's, supplier's, competitor's or partner's business, or an end market the company sells ordinary goods into",
@@ -337,6 +339,15 @@ def check(sheet, text, reading):
             'quotes': {'main_activity': main['quote'], **lines}, 'ruled_no_line': kept}
 
 
+def save(got, folder):
+    """Write the checked reading into `folder`, which the first reading of a copy finds missing (INPUTS/business)."""
+    if MUTANT != 'no-folder':
+        Path(folder).mkdir(parents=True, exist_ok=True)
+    f = Path(folder, f'{got["ticker"]}.business.json')
+    f.write_text(json.dumps(got, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    return f
+
+
 # ------------------------------------------------------------------ selftest: an invented company
 def made_page(cut='', contents=True):
     toc = '<table><tr><td>Item 1.</td><td>Business</td></tr><tr><td>Item 1A.</td><td>Risk Factors</td></tr></table>' if contents else ''
@@ -385,6 +396,11 @@ def selftest_once():
     except Refused as e:
         fails.append(f'the sheet of a good page: {e}')
     expect('a good reading', codes(), {'main_activity': 'other', 'described_lines': ['act_alcohol', 'act_gambling']})
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            expect('the first reading makes its folder', json.loads(save({'ticker': 'EX-CUP'}, Path(folder, 'INPUTS', 'business')).read_text(encoding='utf-8')), {'ticker': 'EX-CUP'})
+        except OSError as e:
+            fails.append(f'the first reading: {e}')
     expect('no line named, and nobody says the section was read', codes(lambda r: r.pop('read_whole_section')), ['whole'])
     tagged = '<ix:nonNumeric contextRef="c" name="dei:DocumentType" id="f1">{}</ix:nonNumeric>'
     for name, line, want in (('a quarterly report, by its tag', tagged.format('<span>10-Q</span>'), ['N/A·SECTION']), ('a quarterly report, by its cover', 'Form 10-Q', ['N/A·SECTION']),
@@ -525,7 +541,7 @@ def main(argv):
             print(f'{ticker}: {len(sheet["listed"])} sentence(s) to rule on, section of {sheet["section"]["characters"]:,} characters', file=sys.stderr)
             return 0
         got = check(sheet, text, json.loads(Path(opt['--reading']).read_text(encoding='utf-8')))
-        Path(opt['--out-dir'], f'{ticker}.business.json').write_text(json.dumps(got, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        save(got, opt['--out-dir'])
         print(f'{ticker}: main activity {got["company"]["main_activity"]}, lines of business named: {got["company"]["described_lines"] or "none"}, '
               f'{len(got["ruled_no_line"])} sentence(s) ruled no line')
         return 0
