@@ -1014,7 +1014,7 @@ else ck 1 matcher-cases.tsv "missing — the hooks' comments promise it is score
 echo "── scripts (offline)"
 # Each script carries its own fixtures, built from the one mistake it is most likely to make (LESSONS §33, §34).
 # Four at a time, the longest first; the lines are printed in the order of the lists. No exit code left: a failure.
-sfs="traced_share sec_balance_sheet_screen verify_citations module_check evidence_to_citations build_catalog run_mutants new_module drive_breaker stage_cost stream_census setup_check fill_set tune_set glossary_check fixed_numbers_check tokens profile_check screen_to_evidence run_s refresh_suggestion run_quick_read s_workflow routine_scope_guard e2e_check quickstart reading_check"
+sfs="business_reading traced_share sec_balance_sheet_screen verify_citations module_check evidence_to_citations build_catalog run_mutants new_module drive_breaker stage_cost stream_census setup_check fill_set tune_set glossary_check fixed_numbers_check tokens profile_check screen_to_evidence run_s refresh_suggestion run_quick_read s_workflow routine_scope_guard e2e_check quickstart reading_check"
 sfe="quick-read/evals/score onboard/evals/quick/score"
 sfd=$(mktemp -d)
 { printf 'scripts/%s.py\n' quickstart e2e_check glossary_check; printf '.claude/skills/%s.py\n' $sfe; printf '.claude/skills/%s.py+blind\n' $sfe
@@ -1159,11 +1159,11 @@ FD=$(mktemp -d); fp=""
 for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do
   ( SBS_MUTANT=$m python3 -B scripts/sec_balance_sheet_screen.py --selftest >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
 done
-for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks; do
+for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks business_of_another business_not_in_both business_unasked; do
   ( python3 -B scripts/screen_to_evidence.py --selftest --mutant $m >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
 done; wait $fp
 for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? sec_balance_sheet_screen.py "mutant caught: $m" show; done
-for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
+for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks business_of_another business_not_in_both business_unasked; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
 rm -rf "$FD"
 # This script's output runs through a `tee` in the background (its first lines). From bash 5 a `wait` with no process id waits for that
 # `tee` too, which ends only with this script: on Linux the run stopped here for good, on a Mac (bash 3.2) it passed (2026-12-26).

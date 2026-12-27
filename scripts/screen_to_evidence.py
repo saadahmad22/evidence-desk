@@ -17,6 +17,7 @@ labelled so, never DIC's. `recheck` also reads the price lines: `[Un]` is a row 
 
   screen_to_evidence.py IN_DIR --out-dir OUT [--start N]     writes OUT/evidence.md and OUT/screen.json; exit 0, 1 on any error
   screen_to_evidence.py --judge SET OUT                     each ticker's tests under one set, from OUT/screen.json (inputs of `--facts`)
+                                                           and OUT/<TICKER>.business.json (`business_reading.py check`) where there is one
   screen_to_evidence.py --recheck OUT                        recompute every sum and ratio from the E-lines; exit 0 or 1
   screen_to_evidence.py --selftest [--mutant NAME]           one planted defect per rule; a mutant must make it print `selftest FAIL`
 An unreadable, empty or malformed input is an error, never an empty report.
@@ -29,6 +30,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import business_reading  # noqa: E402  which activities a set tests against the main business
 import verify_citations  # noqa: E402  the match rule the run's own check applies
 
 MUTANT = None
@@ -40,6 +42,7 @@ SHOWN = {('liability', 'operating_lease')}              # printed, never counted
 EVAL_LINES = {'ib': 'deposits_interest_bearing', 'debt': 'loans', 'hybrid': 'hybrid', 'finance_lease': 'finance_lease',
               'lease_unspecified': 'lease_unspecified'}
 FACT_INPUTS = ('book_equity', 'book_equity_total', 'exp_interest')          # sec_balance_sheet_screen.py --facts
+CLEARED = 'no listed activity found (a term the set leaves open keeps this from PASS)'
 NOTOOL = 'N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)'
 
 
@@ -534,11 +537,24 @@ def judge(rec, set_id):
     import evaluate
     ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
 
+    entries = (ev.sets[set_id].values.get('B7') or {}).get('entries')
+
     def read(co):
         got = {}                                             # a block with several tests: the one that holds or fails it speaks
         for t in ev.run(co)['leads'][set_id].get('tests', []):
             got.setdefault(t['block'], []).append(t['status'])
+        if entries and 'B7' not in got and rec.get('business_read'):
+            got['B7'] = [CLEARED]                            # the engine lists no line for a test an open term keeps from PASS: say it was read
+            return {b: v[0] if b == 'B7' else evaluate.first_label(v) for b, v in got.items()}
         return {b: v[-1] if MUTANT == 'last_test_speaks' else evaluate.first_label(v) for b, v in got.items()}
+
+    def asked_only(co):
+        """A reading that was never asked about an activity this set tests against the main business can fail the company, never clear it."""
+        got = read(co)
+        if rec.get('business_read') and MUTANT != 'business_unasked' and business_reading.main_business(entries) - set(rec.get('business_asked') or []) \
+                and not str(got.get('B7')).startswith('FAIL'):
+            got['B7'] = 'ACTIVITY-UNRESOLVED'
+        return got
     h = rec.get('held_inputs')
     b3 = income_test(rec, set_id)
     floor = {'B3': b3} if not b3.startswith('N/A') else {}
@@ -546,10 +562,29 @@ def judge(rec, set_id):
     if b4:
         floor['B4'] = worst(b4)
     if not h:
-        return {**read(rec['company']), **floor}
-    low, high = read(h['low']), read(h['high'])
+        return {**asked_only(rec['company']), **floor}
+    low, high = asked_only(h['low']), asked_only(h['high'])
     out = {b: low[b] if low[b] == high.get(b) else 'BORDERLINE' for b in low}
     return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()} | floor
+
+
+def with_business(rec, folder):
+    """The record with what a checked reading says the business is (`business_reading.py check`), in both readings of its open rows. No
+    file: the record as it was, and the tests of the main business hold. A file of another company is an error, never a finding."""
+    f = Path(folder, f'{rec["ticker"]}.business.json')
+    if not rec.get('company') or not f.exists():
+        return rec
+    b = json.loads(f.read_text(encoding='utf-8'))
+    said = b.get('company') if isinstance(b, dict) else None
+    if b.get('ticker') != rec['ticker'] and MUTANT != 'business_of_another' or not isinstance(said, dict) or set(said) != {'main_activity', 'described_lines'}:
+        raise InputError(f'{f.name}: not a checked reading of {rec["ticker"]} (business_reading.py check)')
+    cik = [re.search(r'/edgar/data/0*(\d+)/', str(x)) for x in (b.get('url'), ' '.join(rec['elines']))]
+    if all(cik) and cik[0].group(1) != cik[1].group(1) and MUTANT != 'business_of_another':
+        raise InputError(f'{f.name}: its page is of filer {cik[0].group(1)}, the screen is of {cik[1].group(1)}')
+    h = rec.get('held_inputs')
+    if h and MUTANT != 'business_not_in_both':
+        h = dict(h, low=dict(h['low'], **said), high=dict(h['high'], **said))
+    return dict(rec, business_read=True, business_asked=b['asked'] if isinstance(b.get('asked'), list) else [], company=dict(rec['company'], **said), **({'held_inputs': h} if h else {}))
 
 
 def run(in_dir, out_dir, start=1):
@@ -833,6 +868,49 @@ def selftest():
     beer = dict(bare['company'], activities={'act_alcohol': {'largest_segment': True}}, revenue={'total': 100, 'other_income': 0},
                 lines=dict(bare['company']['lines'], rev_alcohol=60))
     expect('a block with several tests: the failed one speaks, not the last one', judge(dict(bare, company=beer), 'jo-iftaa-ase')['B7'], 'FAIL')
+    read_ = Path(tempfile.mkdtemp())                         # a checked reading of the business section beside the screen's output
+    try:
+        every = sorted(business_reading.PLAIN)
+        put = lambda said, tk=bare['ticker'], url='', asked=every: (read_ / f'{bare["ticker"]}.business.json').write_text(
+            json.dumps({'ticker': tk, 'url': url, 'asked': asked, 'company': said}), encoding='utf-8')
+        b7 = lambda r: judge(with_business(r, read_), 'alrajhi-capital')['B7']
+        expect('no reading of the business: held', b7(bare), 'ACTIVITY-UNRESOLVED')
+        put({'main_activity': 'other', 'described_lines': []})
+        expect('read, and no excluded line of business named: said in words, never PASS', b7(bare), CLEARED)
+        hb = with_business(dict(bare, held_inputs={'low': bare['company'], 'high': bare['company'], 'open': []}), read_)
+        expect('with rows still to read, the reading is in both readings', judge(hb, 'alrajhi-capital')['B7'], CLEARED)
+        expect('a set whose main-business rule the engine does not test says nothing about it', 'B7' in judge(with_business(bare, read_), 'dic-screen'), False)
+        put({'main_activity': 'act_alcohol', 'described_lines': ['act_alcohol']})
+        expect('the main business is an excluded one: the test fails', b7(bare), 'FAIL')
+        put({'main_activity': 'act_alcohol', 'described_lines': ['act_alcohol']}, asked=['act_alcohol'])
+        expect('it fails too where the reading was not asked about another activity', b7(bare), 'FAIL')
+        for label, asked in (('about music', [x for x in every if x != 'act_music']), ('about anything it can name', None)):
+            put({'main_activity': 'other', 'described_lines': []}, asked=asked)
+            expect(f'a reading that was not asked {label}: held, never cleared', b7(bare), 'ACTIVITY-UNRESOLVED')
+            expect(f'the same ({label}) with rows still to read', judge(with_business(dict(bare, held_inputs={'low': bare['company'], 'high': bare['company'], 'open': []}), read_), 'alrajhi-capital')['B7'],
+                   'ACTIVITY-UNRESOLVED')
+        # a cannabis grower under usccb-sri, every other finding of that set in hand: only the main business is left to say
+        import evaluate
+        es = evaluate.build(['usccb-sri'], 'all', str(Path(evaluate.__file__).parent / 'sets')).sets['usccb-sri'].values['B7']['entries']
+        lines = {c for a in es for c in (evaluate.REG_ACTS[a].get('revenue_classes') or [])}
+        clean = dict(bare, company=dict(bare['company'], revenue={'total': 100, 'other_income': 0, 'segments_reconcile': True}, lines=dict(bare['company']['lines'], **{c: 0 for c in lines}),
+                                        activities={a: {'tie': False, 'producer': False} for a in es}))
+        us = lambda grown: judge(with_business(dict(clean, company=dict(clean['company'], lines=dict(clean['company']['lines'], rev_cannabis_recreational=grown))), read_), 'usccb-sri').get('B7')
+        got = []
+        for main_, asked in (('other', every), ('other', [x for x in every if x != 'act_cannabis_recreational']), ('act_cannabis_recreational', every)):
+            put({'main_activity': main_, 'described_lines': [] if main_ == 'other' else [main_]}, asked=asked)
+            got.append(us(0 if main_ == 'other' else 90))
+        expect('usccb-sri: asked and not cannabis, not asked about cannabis, a cannabis grower', got, ['PASS', 'ACTIVITY-UNRESOLVED', 'FAIL'])
+        for label, said, tk, url in (('another company', {'main_activity': 'other', 'described_lines': []}, 'EX-OTH', ''), ('half a reading', {'main_activity': 'other'}, bare['ticker'], ''),
+                                     ("another filer's page", {'main_activity': 'other', 'described_lines': []}, bare['ticker'], 'https://www.sec.gov/Archives/edgar/data/999999999/1/a.htm')):
+            put(said, tk, url)
+            try:
+                got = b7(dict(bare, elines=[bare['elines'][0].replace('https://filings.example.org/', 'https://www.sec.gov/Archives/edgar/data/111/')]))
+            except InputError:
+                got = 'refused'
+            expect(f'a reading of {label} is refused', got, 'refused')
+    finally:
+        shutil.rmtree(read_)
     gap = dict(fx, fact_inputs=dict(fx['fact_inputs'], book_equity_total={'na': 'N/A·REVIEW: a row to read'}))
     z = convert([gap])[0]
     expect('--facts: an input the filing does not give is a typed gap, is not in the file, and the test is not decided',
@@ -877,6 +955,7 @@ def main(argv):
             return 1 if errs else 0
         if argv[:1] == ['--judge']:
             for rec in json.loads(Path(argv[2], 'screen.json').read_text(encoding='utf-8'))['tickers']:
+                rec = with_business(rec, argv[2])
                 got = judge(rec, argv[1]) if rec['company'] else {}
                 print(f'{rec["ticker"]} {argv[1]}: ' + (' · '.join(f'{b} {v}' for b, v in got.items()) or rec['status']))
                 for c in (rec.get('held_inputs') or {}).get('open', []):

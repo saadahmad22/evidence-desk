@@ -239,6 +239,17 @@ named by `environment_id` in `routines.json` — never in a committed file, sinc
 `www.sec.gov` and `data.sec.gov` (they are in `sources.example.md` § Filings). Without it, runs read the balance
 sheet by hand as before. `/onboard` q.30b records which, in `OPERATOR.md` § Tooling — never the value.
 
+**Optional — what the company's business is.** The screen reads statements, not the description of the business, so every test of the
+main business says it was not read. A person or a model has to read it; code checks the reading. Save the company's 10-K page, then:
+1. `python3 scripts/business_reading.py sheet PAGE --url <its address on sec.gov> --ticker T --out T.sheet.json` finds the business
+   section and lists the sentences to rule on.
+2. You, or a model you give that file to, read the whole section and write the reading. The top of `scripts/business_reading.py` shows
+   its form. The sheet names every activity that can be answered: `other` means that the main business is none of them. No word of
+   the list in the section is not an answer: the reader has to say that the whole section was read.
+3. `python3 scripts/business_reading.py check PAGE --url <the same> --ticker T --reading FILE --out-dir OUT` refuses a quote that is not
+   there or a sentence not ruled on. After that `python3 scripts/screen_to_evidence.py --judge <set> OUT` uses the reading, where `OUT`
+   is the folder that script wrote for the same company.
+
 ---
 
 ## 3b · The push guard needs your leak patterns
