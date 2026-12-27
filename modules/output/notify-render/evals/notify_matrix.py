@@ -530,30 +530,38 @@ COPY = ['scripts/notify_render.py', 'scripts/routine_scope_guard.py', '.github',
         'modules/output/notify-push/manifest.json']
 
 
+def one_mutant(root, mf):
+    """one mutant in a copy of its own -> (caught, the line to print, its name)"""
+    m = json.loads(mf.read_text())
+    t = Path(tempfile.mkdtemp(prefix='notify-mutant-'))
+    try:
+        for c in COPY:
+            s, d = root / c, t / c
+            d.parent.mkdir(parents=True, exist_ok=True)
+            (shutil.copytree if s.is_dir() else shutil.copy)(s, d)
+        for p in m['patches']:
+            f = t / p['file']; s = f.read_text()
+            assert s.count(p['old']) == 1, f'{mf.name}: the patch text is not found exactly once in {p["file"]}'
+            f.write_text(s.replace(p['old'], p['new'], 1))
+        p = subprocess.run([sys.executable, '-B', __file__, '--root', str(t)], capture_output=True, text=True,
+                           env=dict(os.environ, NOTIFY_MATRIX_STOP_FIRST='1'))
+        why = next((l.strip() for l in p.stdout.splitlines() if l.startswith('  ✗')), '')
+        caught = p.returncode != 0 and bool(why)           # a crash names no failed case, so it proves nothing
+        return caught, f'  {"✓" if caught else "✗"} mutant {m["name"]} ({m["kind"]}) {"caught: " + why[2:90] if caught else "NOT caught"}', m['name']
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+
 def mutants(root):
+    """Four side by side: each works in its own copy. Printed in the order of the files."""
+    from concurrent.futures import ThreadPoolExecutor
     root = Path(root); left = []
     ms = sorted((HERE / 'mutants').glob('*.json'))
-    for mf in ms:
-        m = json.loads(mf.read_text())
-        t = Path(tempfile.mkdtemp(prefix='notify-mutant-'))
-        try:
-            for c in COPY:
-                s, d = root / c, t / c
-                d.parent.mkdir(parents=True, exist_ok=True)
-                (shutil.copytree if s.is_dir() else shutil.copy)(s, d)
-            for p in m['patches']:
-                f = t / p['file']; s = f.read_text()
-                assert s.count(p['old']) == 1, f'{mf.name}: the patch text is not found exactly once in {p["file"]}'
-                f.write_text(s.replace(p['old'], p['new'], 1))
-            p = subprocess.run([sys.executable, '-B', __file__, '--root', str(t)], capture_output=True, text=True,
-                               env=dict(os.environ, NOTIFY_MATRIX_STOP_FIRST='1'))
-            caught = p.returncode != 0
-            why = next((l.strip() for l in p.stdout.splitlines() if l.startswith('  ✗')), '')
-            print(f'  {"✓" if caught else "✗"} mutant {m["name"]} ({m["kind"]}) {"caught: " + why[2:90] if caught else "NOT caught"}')
+    with ThreadPoolExecutor(4) as ex:
+        for caught, line, name in ex.map(lambda mf: one_mutant(root, mf), ms):
+            print(line)
             if not caught:
-                left.append(m['name'])
-        finally:
-            shutil.rmtree(t, ignore_errors=True)
+                left.append(name)
     print(f'notify mutants: {len(ms) - len(left)} of {len(ms)} caught')
     return 2 if left or not ms else 0
 

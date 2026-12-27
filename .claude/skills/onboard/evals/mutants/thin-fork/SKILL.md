@@ -299,6 +299,8 @@ Delete every fictional row.
    company sells, its borrowing, its interest income) and take a yes or no to "No set chosen" below; or the operator's own values per block (user-authored:
    `SETS: user-authored (<the policy's name>)`, no catalogue id, and q.8-q.9 write its values); or none. *Why:* every
    set is the operator's choice; nothing is enabled for them.
+   - **DIC has two entries.** `dic-screen` is the default. Say of the other: *"`dic-screen-plain` is the template's reading, not DIC's:
+     it compares debt (rent not counted) and interest-earning money with the stock-market value at the last close only, so a jump in the price can hide high debt; the report warns when the 36-month average says otherwise."*
    - **Only a catalogue id is ever written.** A name the catalogue does not hold (a text recorded inside another
      package, a candidate whose text has not been read, any list set: no BDS list set ships) is refused out loud,
      with the reason, and the catalogue is offered again; it is never mapped to the nearest set.

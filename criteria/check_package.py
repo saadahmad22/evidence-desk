@@ -506,6 +506,8 @@ def mutants(pkg, spec):
             v = next(x for x in b['values'] if x['block'] == how['block'])
             if how['do'] == 'drop-cites':                 # the value keeps its number; its citation is removed
                 v['cites'] = []
+            elif how['do'] == 'drop-ruling':             # the ruling that decides an unquoted threshold is removed
+                v.pop('threshold_decided_by', None)
             elif how['do'] == 'drop-citation':            # the citation entry it rests on is removed from citations.json
                 cj['citations'] = [c for c in cj['citations'] if c['id'] != how['id']]
             elif how['do'] == 'set-threshold':           # a layer value that moves a threshold the parent's text states

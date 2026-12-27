@@ -1,0 +1,595 @@
+{
+ "about": "dic-screen-plain@0.1.0's fixture companies (DESIGN.md §8.3 step 11's bar): invented EX- names, every figure invented. Each case runs the set alone and beside dic-screen, so the file shows where the two differ; criteria/fixture_bar.py refuses a stale one.",
+ "package": "dic-screen-plain@0.1.0",
+ "companies": {
+  "EX-PL1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 800
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "loans": 250
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): debt 25% of market cap at the close and 31.3% of the 36-month average: dic-screen fails B1, this set passes it"
+  },
+  "EX-PL2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "loans": 200,
+    "lease_unspecified": 150
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): loans 20% and one IFRS 16 lease figure of 15% the filing does not split: B1 is BORDERLINE"
+  },
+  "EX-PL3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "loans": 200,
+    "finance_lease": 30,
+    "operating_lease": 120
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): the same, split in the filing: finance lease 3% and rent for use 12%: B1 passes"
+  },
+  "EX-PL4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "loans": 200,
+    "finance_lease": 120,
+    "operating_lease": 30
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): the same, split with the finance lease at 12% and rent for use 3%: B1 fails"
+  },
+  "EX-PL5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 160,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): non-liquid assets 20% of book, 46% at market value: dic-screen fails the floor, this set passes it"
+  },
+  "EX-PL6": {
+   "shares": 100,
+   "price": 5.0,
+   "mcap": {
+    "spot": 500,
+    "avg_36m_month_end": 500
+   },
+   "total_assets": 1000,
+   "non_liquid": 400,
+   "lines": {
+    "loans": 20,
+    "cash_non_earning": 300,
+    "receivables": 150,
+    "rev_interest": 2,
+    "deposits_interest_bearing": 20
+   },
+   "liabilities": {
+    "total": 200
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): priced below book: non-liquid 40% of book passes dic-screen, 14% at market value fails here: this set is the stricter one"
+  },
+  "EX-PL7": {
+   "shares": 100,
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "other",
+   "about": "invented (every figure invented): no share price: no price test passes"
+  },
+  "EX-PL8": {
+   "about": "invented (every figure invented): no figure in the run at all: every test is N/A",
+   "main_activity": "other"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-pl1-alone",
+   "company": "EX-PL1",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen-plain": "PASS"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl1-beside-dic",
+   "company": "EX-PL1",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen",
+   "leads": {
+    "dic-screen-plain": "PASS",
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl2-alone",
+   "company": "EX-PL2",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "dic-screen-plain": "BORDERLINE"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl2-beside-dic",
+   "company": "EX-PL2",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen-plain,dic-screen",
+   "leads": {
+    "dic-screen-plain": "BORDERLINE",
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl3-alone",
+   "company": "EX-PL3",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen-plain": "PASS"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl3-beside-dic",
+   "company": "EX-PL3",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen-plain": "PASS",
+    "dic-screen": "PASS"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl4-alone",
+   "company": "EX-PL4",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen-plain": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl4-beside-dic",
+   "company": "EX-PL4",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen-plain": "FAIL",
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "dic-screen": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl5-alone",
+   "company": "EX-PL5",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "dic-screen-plain": "PASS"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl5-beside-dic",
+   "company": "EX-PL5",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen",
+   "leads": {
+    "dic-screen-plain": "PASS",
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl6-alone",
+   "company": "EX-PL6",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen-plain": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl6-beside-dic",
+   "company": "EX-PL6",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·dic-screen-plain",
+   "leads": {
+    "dic-screen-plain": "FAIL",
+    "dic-screen": "PASS"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "FAIL",
+     "B4/b4b": "PASS"
+    },
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-pl7-alone",
+   "company": "EX-PL7",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "dic-screen-plain": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "PASS",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-pl7-beside-dic",
+   "company": "EX-PL7",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "dic-screen-plain": "N/A·NOTFOUND",
+    "dic-screen": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "PASS",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    },
+    "dic-screen": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-pl8-alone",
+   "company": "EX-PL8",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "dic-screen-plain": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-pl8-beside-dic",
+   "company": "EX-PL8",
+   "sets": [
+    "dic-screen-plain",
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "dic-screen-plain": "N/A·NOTFOUND",
+    "dic-screen": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    },
+    "dic-screen": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B4/floor": "N/A·NOTFOUND",
+     "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.dic-screen-plain",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "An option a user may choose, the template's reading and not DIC's: dic-screen with three terms DIC names no value for read less strictly (B1 and B2 on the last close only; IFRS 16 rent for use not debt, an unsplit lease row judged both ways; the illiquid floor at market value); never the default",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "dangling-citation",
+   "floor-with-no-ruling"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "template-readings-0.1.0",
+  "term_prefix": "DIC",
+  "authority": "template",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/dic-screen-plain/0.1.0/evals/eval.py"
+  ]
+ }
+}

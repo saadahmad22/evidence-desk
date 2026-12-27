@@ -57,6 +57,9 @@ MUTANTS = {
     'ranked-left-on-overlays': ['case:ex-eth1-ranked', 'ranked:on-overlays-too'],
     'numerator-unapplied-passes': ['gap:numerator-unapplied-tkbb-shares'],
     'numerator-open-passes': ['gap:numerator-unscreened-nifty-tasis', 'gap:numerator-unscreened-psx-meezan'],
+    'b4-market-read-as-book': ['gap:plain-floor-at-market', 'gap:plain-floor-priced-below'],
+    'b4-liabilities-dropped': ['gap:plain-floor-at-market'],
+    'lease-rows-dropped': ['gap:plain-lease-unsplit'],
     'b11-stale-read': ['case:ex-eth5-stale', 'b11:age-past-limit'],
     'b7-scope-ignored': ['case:ex-eth3-look-through', 'b7:controlled-funds-counted'],
     'b11-near-match-failed': ['case:ex-eth5-near'],
@@ -541,6 +544,21 @@ def engine_gap_checks(ev):
         if got != [want]:
             errs.append(f'tkbb-shares B2 read {got}, want {[want]}')
     out['gap:numerator-unapplied-tkbb-shares'] = errs
+    # 6. dic-screen-plain: B4 at market value (book under 30% passes on a high price, a price far below book fails, no price is
+    # N/A), and an IFRS lease row the filing does not split is judged with and without
+    P = 'dic-screen-plain'
+
+    def one(blk, test, co):
+        r = run([P], ('all', [('leaf', P)], False), [blk], co)
+        return [x['status'] for x in r['leads'][P].get('tests') or [] if x['test'] == test]
+    for key, co, want in (
+            ('floor-at-market', {'total_assets': 1000, 'non_liquid': 200, 'mcap': {'spot': 1000}, 'liabilities': {'total': 300}}, 'PASS'),
+            ('floor-priced-below', {'total_assets': 1000, 'non_liquid': 400, 'mcap': {'spot': 200}, 'liabilities': {'total': 200}}, 'FAIL'),
+            ('floor-no-price', {'total_assets': 1000, 'non_liquid': 400, 'liabilities': {'total': 200}}, 'N/A·NOTFOUND')):
+        got = one('B4', 'floor', dict(co, lines={}))
+        out['gap:plain-' + key] = [] if got == [want] else [f'B4 read {got}, want {[want]}']
+    got = one('B1', 'ratio', {'mcap': {'spot': 1000}, 'lines': {'loans': 200, 'lease_unspecified': 150}})
+    out['gap:plain-lease-unsplit'] = [] if got == ['BORDERLINE'] else [f'B1 read {got}, want BORDERLINE']
     return out
 
 

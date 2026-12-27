@@ -339,6 +339,9 @@ def identifying(a):
 # question 6, one sentence a set: what is compared with what, and whether a price list is needed
 SET_SAID = {'dic-screen': "compares a company's debt and interest-earning money with its stock-market value, so it needs your own "
                           'price list (INPUTS/prices.csv).',
+            'dic-screen-plain': "is the template's reading, not DIC's: it compares the same debt (rent not counted) and interest-earning "
+                                'money with the stock-market value at the last close only. A jump in the price can hide high debt; the report warns of it. '
+                                'It needs your own price list too.',
             'derayah-opportunistic': "is one public Saudi equity fund's screen: it compares a company's debt, every lease included, and its cash "
                                      "and interest-earning money with its total assets from its latest audited annual report, so it needs no price list."}
 
@@ -1434,6 +1437,13 @@ def selftest():
              + ' '.join(x for x in out.splitlines() if x.startswith('FAIL'))[:300])
         rep3, _ = run_s.run(d3, '2026-02-01', screen_dir=ROOT / 'scripts/fixtures/run_s/screens', verify=False)
         want('## Screen: B1 and B2 divide by TOTAL ASSETS' in rep3.read_text(), 'run_s does not run on the derayah-opportunistic desk')
+        d4 = _fork(tmp, 'plain')
+        write(d4, build(d4, _answers(set='dic-screen-plain')))
+        ok, out = check_desk(d4)
+        std4 = (d4 / 'INPUTS/standard.md').read_text()
+        want(ok and 'SETS: dic-screen-plain@0.1.0\n' in std4 and 'set:dic-screen-plain@0.1.0 BEGIN' in std4 and setup_check.FALLBACK not in std4,
+             'the dic-screen-plain desk fails setup_check, or its standard is not composed: '
+             + ' '.join(x for x in out.splitlines() if x.startswith('FAIL'))[:300])
         refused('a bad holdings line', holdings='EX-AAA,ten,Acct-A,2026-01-30')
         refused('an impossible date', today='2026-02-30')
         refused('an unknown field', shoe_size=1)

@@ -462,6 +462,7 @@ class CSet:
             put('comparator')
             put('threshold')
             put('basis')        # `liquid`: the floor is read on the liquid share, 1 - non-liquid ÷ total assets (SECLK-Q1's interim)
+            put('denominator')  # total assets (book), or market_value_plus_liabilities (dic-screen-plain)
             bb = v.get('b4b')
             if isinstance(bb, dict):
                 if bb.get('comparator'):
@@ -918,6 +919,9 @@ class Ev:
             ta, nl = co.get('total_assets'), co.get('non_liquid')
             if ta is None or nl is None:
                 return 'N/A·NOTFOUND', 'B4: non-liquid or total assets not in the filing'
+            # the denominator, like the basis, belongs to the set that supplies the threshold
+            if self.val(vals['threshold'], b, 'denominator')[0] == 'market_value_plus_liabilities' and MUTANT != 'b4-market-read-as-book':
+                return self.floor_at_market(vals, co, c, t)
             r = nl / ta
             kind = 'non-liquid'
             # the basis belongs to the set that supplies the threshold: a floor never reads another set's basis (a waterfall's fill)
@@ -1139,6 +1143,22 @@ class Ev:
                                            f'never failed ({src})'), sid
         return 'PASS', f'B11: not on {ref} (edition {snap.get("edition")}, sha256 {str(snap.get("sha256"))[:12]}…) ({src})'
 
+    def floor_at_market(self, vals, co, c, t):
+        """B4 at market value: 1 - liquid assets ÷ (spot market value + all liabilities), liquid = total - non-liquid assets.
+        A part not read, or one that is no base, is N/A: never the book share in its place. The book share is printed."""
+        ta, nl = co['total_assets'], co['non_liquid']
+        mv = (co.get('mcap') or {}).get('spot')
+        li = (co.get('liabilities') or {}).get('total')
+        if mv is None or li is None:
+            return 'N/A·NOTFOUND', 'B4: market value or total liabilities not in this run'
+        if mv <= 0 or li < 0 or not 0 <= nl <= ta:
+            return 'N/A·NOTFOUND', f'B4: market value {mv}, liabilities {li}, non-liquid {nl} of total assets {ta}: not a base'
+        base = mv if MUTANT == 'b4-liabilities-dropped' else mv + li
+        r = 1 - (ta - nl) / base
+        lab = 'PASS' if cmp(r, c, t) else 'FAIL'
+        return lab, (f'B4: {pct(r)} not liquid at market value {c} {pct(t)} → {lab} ({vals["threshold"][2]}); '
+                     f'on book {pct(nl / ta)}, information only')
+
     def open_gap(self, b, vals, fields):
         """A field met on its own interim that carries no value: unscreened (dropped, listed) or BORDERLINE."""
         for f in fields:
@@ -1191,7 +1211,7 @@ class Ev:
         fl = (lambda v: v) if MUTANT == 'loss-line-offsets' else (lambda v: max(v, 0))      # a loss line never offsets a prohibited one
         base = sum(fl(lines.get(l, 0) or 0) for l in num)
         extra = sum(fl(lines.get(l, 0) or 0) for l in (ol or []))
-        if oli == 'both_readings' and extra:
+        if oli == 'both_readings' and extra and MUTANT != 'lease-rows-dropped':
             readings = [base, base + extra]
         elif oli == 'counted':
             readings = [base + extra]

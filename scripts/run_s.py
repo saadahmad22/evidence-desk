@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/run_s.py: the S job, `quick`'s numbers step (DESIGN.md §1.6, design/profiles.md §3). It calls no model at any step.
 
-  run_s.py --fork DIR --date YYYY-MM-DD [--screen-dir DIR | --live] [--set dic-screen|derayah-opportunistic] [--offline] [--engine ID]
+  run_s.py --fork DIR --date YYYY-MM-DD [--screen-dir DIR | --live] [--set dic-screen|dic-screen-plain|derayah-opportunistic] [--offline] [--engine ID]
              [--price-pages INDEX.json]
              [--findings DIR] [--tokens FILE] [--baseline FILE]
   run_s.py --selftest [--mutant NAME]
@@ -25,6 +25,10 @@ A set whose B1 and B2 divide by TOTAL ASSETS (derayah-opportunistic) needs no sh
 is not read, and the same holds that a priced set gets (`hold`) apply to its B1, B2 and set result. This set reads the latest AUDITED
 report, so --live asks the screen for the annual one; it counts every lease as debt, so B1 is also judged with the rows a lease or
 another debt may sit in (`MAY_HOLD_DEBT`), and a PASS that those rows could turn is BORDERLINE.
+
+A set whose B1 and B2 divide by the market value at the LAST CLOSE ONLY (dic-screen-plain, the template's reading and not DIC's)
+runs step 3 like DIC's. The last close alone decides, and no close is `N/A·NOTFOUND`. The 36-month average and both ratios on it are
+printed as a WARNING line that decides nothing (`on_average`), and the line says when a test would not pass on the average.
 """
 import datetime as dt
 import json
@@ -46,7 +50,7 @@ import price_inputs as pin  # noqa: E402
 import screen_to_evidence as s2e  # noqa: E402
 
 MUTANT = None
-SET_VERSION = {'dic-screen': '0.1.0', 'derayah-opportunistic': '0.1.0'}
+SET_VERSION = {'dic-screen': '0.1.0', 'dic-screen-plain': '0.1.0', 'derayah-opportunistic': '0.1.0'}
 AUDITED = {'derayah-opportunistic'}         # the set's own words: "the latest audited report" (DRYO-C4)
 # a liability row the screen files under `other` whose caption does not say what is inside: an operating lease, a supply-chain
 # finance balance or a related party's loan may be in it, and this set counts all three
@@ -229,6 +233,11 @@ def by_total_assets(set_id):
     return got.pop()
 
 
+def close_only(set_id):
+    """True: B1 and B2 divide by the market value at the last close only, so the 36-month average decides nothing."""
+    return all(v.get('denominator') == 'market_cap' and v.get('windows') == ['spot'] for v in set_values(set_id).values())
+
+
 def undecided(check, total=False):
     hits = [row[-1] if total else row[1] for row in OPEN_CHECKS if re.search(row[0], check)]
     if not hits:
@@ -351,6 +360,64 @@ def judge_priced(screens, recs, priced, verdicts, set_id, date):
         priced[t]['blocks'] = blocks
 
 
+def on_average(screens, recs, priced, set_id, date):
+    """For a set that decides on the last close: B1 and B2 judged once more with the 36-month average in the close's place, under the
+    same holds. It decides nothing: only the WARNING line reads it. -> {ticker: {'blocks': .., 'ratios': {'B1': (low, high), ..}}}"""
+    have = {t for t, p in priced.items() if p['avg'] is not None}
+    shadow = [dict(r, gaps=[], company=dict(r['company'], mcap={'spot': priced[r['ticker']]['avg']})) if r['ticker'] in have else r
+              for r in recs]
+    blocks = hold(screens, shadow, have, {}, set_id, date)
+    vals, out = set_values(set_id), {}
+    for s, r in zip(screens, recs):
+        if r['ticker'] not in have:
+            continue
+        lines, more = r['company']['lines'], dict(r['company']['lines'])
+        for row in s.get('lines') or []:
+            if row.get('class') == 'review' and row.get('side') in REVIEW_AS:
+                k = REVIEW_AS[row['side']]
+                more[k] = (more.get(k) or 0) + row['value']
+        ratios = {}
+        for b in BOTH:
+            opened = vals[b].get('open_lines') or {}
+            sure = vals[b]['numerator_lines'] + (opened.get('lines', []) if str(opened.get('interim', '')).startswith('counted') else [])
+            every = vals[b]['numerator_lines'] + opened.get('lines', [])
+            ratios[b] = tuple(sum(max(src.get(k) or 0, 0) for k in keys) / priced[r['ticker']]['avg']
+                              for src, keys in ((lines, sure), (more, every)))
+        out[r['ticker']] = {'blocks': blocks[r['ticker']], 'ratios': ratios}
+    return out
+
+
+def warning_lines(priced, average, set_id):
+    """the WARNING line of each priced name under a set that decides on the last close: the average and what it would say"""
+    vals = set_values(set_id)
+
+    def pc(b, v):                                         # one decimal, four where the ratio is at the limit's edge
+        return f'{100 * v:.{4 if abs(v - vals[b]["threshold"]) < 0.001 else 1}f}%'
+    out = []
+    for tk, p in priced.items():
+        head = f'- WARNING (decides nothing), {tk}: '
+        if p['avg'] is None:
+            out.append(head + f'the 36-month average market value could not be computed: {p["avg_why"]}. So this report cannot say '
+                       'whether a recent price rise hides debt or cash.')
+            continue
+        a = average[tk]
+        shown = {b: (pc(b, lo) if pc(b, lo) == pc(b, hi) else f'between {pc(b, lo)} and {pc(b, hi)}') for b, (lo, hi) in a['ratios'].items()}
+        said = []
+        for b in BOTH:
+            close, avg = p['blocks'][b], a['blocks'][b]
+            if avg == 'FAIL' and close != 'FAIL':
+                said.append(f'{b} is {close} at the last close and would FAIL on the average.')
+            elif avg == 'BORDERLINE' and close == 'PASS':
+                said.append(f'{b} is PASS at the last close and would be BORDERLINE on the average.')
+        if MUTANT == 'warning-dropped' and said:
+            continue
+        out.append(head + f'the 36-month average market value is {money(p["avg"])} ⟨CALC⟩. On it, B1 debt is {shown["B1"]} ⟨CALC⟩ '
+                   f'and B2 interest-bearing is {shown["B2"]} ⟨CALC⟩ (each must be below {100 * vals["B1"]["threshold"]:.0f}%). '
+                   f'On the average: B1 {a["blocks"]["B1"]}, B2 {a["blocks"]["B2"]}.'
+                   + (' ' + ' '.join(said) if said else ''))
+    return out
+
+
 def on_total_assets(screens, recs):
     """Step 4's record, restated for a set that divides by total assets: no price gap, no DIC wording, and the two ratios the set
     tests, B1 (every debt, hybrid and lease row, operating leases included) and B2 (all cash and interest-bearing rows), each a
@@ -413,7 +480,8 @@ def screen_table(recs, verdicts, set_id, blocks):
 
 
 def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=True, live=False, verify=False, priced=None,
-           blocks=None, unused_prices=False):
+           blocks=None, unused_prices=False, average=None):
+    plain = close_only(set_id)
     ver = SET_VERSION[set_id]
     L = [f'# RUN S: {date}', '',
          f'SETS: {set_id}@{ver}' if chosen else f'SETS: {set_id}@{ver} (no set chosen: DIC applies, the default)',
@@ -428,7 +496,8 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
         L += screen_table(recs, verdicts, set_id, blocks)
         L += ['', 'INPUTS/prices.csv was not read: this set uses no share price.'] if unused_prices else []
     else:
-        L += ['## Screen: sums and ratios are of TOTAL ASSETS, information only; DIC divides by market capitalisation',
+        L += ['## Screen: sums and ratios are of TOTAL ASSETS, information only; '
+              + ('this set divides by the market value at the last close' if plain else 'DIC divides by market capitalisation'),
          '', '| Ticker | As of | Total assets | Debt counted | Debt ÷ total assets | Interest-bearing ÷ total assets | Market-value tests | Set result |',
          '|---|---|---|---|---|---|---|---|']
     for r in recs if blocks is None else []:
@@ -448,17 +517,28 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
             f'{100 * gv(ir):.1f}% ⟨CALC⟩' if ir else 'N/A·NOROWS',
             'N/A·NOTOOL' if priced is None else 'see below', verdicts[r['ticker']]]) + ' |')
     if priced:
-        L += ['', '## Market-value tests: market capitalisation at spot AND the 36-month average; both must pass', '',
-              'A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has no URL and is not verified.', '',
-              '| Ticker | Spot market cap | 36-month average | B1 debt | B2 interest-bearing |', '|---|---|---|---|---|']
-        for tk, p in priced.items():
-            cap = lambda v: f'{money(v)} ⟨CALC⟩' if v is not None else 'N/A·NOTFOUND'
-            L.append(f'| {tk} | {cap(p["spot"])} | {cap(p["avg"])} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |')
+        cap = lambda v: f'{money(v)} ⟨CALC⟩' if v is not None else 'N/A·NOTFOUND'
+        L += ['', ('## Market-value tests: the market capitalisation at the last close decides; the 36-month average is a warning only'
+                   if plain else '## Market-value tests: market capitalisation at spot AND the 36-month average; both must pass'), '',
+              'A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has no URL and is not verified.', '']
+        if plain:
+            L += ["This set is the template's reading of DIC's screen, not DIC's own.", '',
+                  '| Ticker | Last close market cap | B1 debt | B2 interest-bearing |', '|---|---|---|---|']
+            L += [f'| {tk} | {cap(p["spot"])} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |' for tk, p in priced.items()]
+            whys = [f'- {tk}, B1 and B2 at the last close: {p["spot_why"]}' for tk, p in priced.items() if p['spot_why']]
+            L += [''] + whys if whys else []
+            L += [''] + warning_lines(priced, average, set_id)
+        else:
+            L += ['| Ticker | Spot market cap | 36-month average | B1 debt | B2 interest-bearing |', '|---|---|---|---|---|']
+            L += [f'| {tk} | {cap(p["spot"])} | {cap(p["avg"])} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |' for tk, p in priced.items()]
         said = [f'- {tk}, B1 and B2: {pin.assumption(p)}' for tk, p in priced.items()
                 if any(not b.startswith('N/A') for b in p['blocks'].values()) and MUTANT != 'assumption-dropped']
         L += [''] + said if said else []
         named = [f'- {tk}: month ends read from the fund holding {p["holding"]}' for tk, p in priced.items() if p.get('holding')]
         L += [''] + named if named else []
+    elif plain and priced is None:
+        L += ['', '- WARNING (decides nothing): the 36-month average market value was not computed for any name: N/A·NOTOOL (there is no '
+              'INPUTS/prices.csv). B1 and B2 are not decided either.']
     L += ['', '## Gaps (each typed; nothing here is a number)']
     for r in recs:
         for g in r['gaps']:
@@ -503,6 +583,10 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
         total_set = by_total_assets(set_id)
         if total_set:
             on_total_assets(screens, recs)
+        plain = close_only(set_id)
+        for r in recs if plain else []:                  # screen_to_evidence.py words this gap for DIC
+            r['gaps'] = [g.replace('(never in the DIC debt numerator)', '(rent for use, which this set does not count as debt)')
+                         for g in r['gaps']]
         try:
             prices = None if total_set else pin.read_prices(fork / 'INPUTS/prices.csv')
         except pin.PriceFileError as e:
@@ -517,6 +601,10 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                 get = pin.sec_get(os.environ['SEC_USER_AGENT'])
             saved = bool(price_pages or price_get)
             priced = add_prices(prices, screens, recs, dt.date.fromisoformat(date), get, None if saved else fork / 'data/input.prices-monthly')
+            for r in recs if plain else []:          # planted faults only: the average stands in for the close
+                p = priced.get(r['ticker'])
+                if p and p['avg'] is not None and (MUTANT == 'average-decides' or (MUTANT == 'missing-close-passes' and p['spot'] is None)):
+                    r['company']['mcap']['spot'] = p['avg']
         text_ev = s2e.render_evidence(recs)
         errs = s2e.recheck_text(text_ev) if any(r['calcs'] for r in recs) else []
         if errs:
@@ -533,6 +621,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                           dt.date.fromisoformat(date))
         if priced:
             judge_priced(screens, recs, priced, verdicts, set_id, dt.date.fromisoformat(date))
+        average = on_average(screens, recs, priced, set_id, dt.date.fromisoformat(date)) if plain and priced else None
         verified = 'not run (--offline); the E-lines are unverified against the filings'
         if verify:
             cites = Path(tmp) / 'citations.json'
@@ -546,7 +635,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
             verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
                   chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks,
-                  unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists())
+                  unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists(), average=average)
     if not engine:                               # no reading pass ran: the refresh suggestion ends this report (§1.6), written by code
         import refresh_suggestion as rs, run_quick_read as rq
         track = f'{set_id}@{SET_VERSION[set_id]}'
@@ -730,9 +819,11 @@ def selftest():
     s = json.loads((pw / 'screens/EX-AAA.json').read_text())
     s.update(company='Ex Example Co.', cik=1)
 
-    def priced_run(shares, checks=(), csv_edit=None, offline=False, **patch):
+    def priced_run(shares, checks=(), csv_edit=None, offline=False, sets=None, world=None, **patch):
         g = fork()
-        get, csv_text = pin.fake_world(dt.date(2026, 12, 1), shares=((2023, 6, 30, shares),))
+        if sets:
+            (g / 'INPUTS/standard.md').write_text(sets)
+        get, csv_text = pin.fake_world(dt.date(2026, 12, 1), shares=((2023, 6, 30, shares),), **(world or {}))
         (g / 'INPUTS/prices.csv').write_text(csv_edit(csv_text) if csv_edit else csv_text)
         (pw / 'screens/EX-AAA.json').write_text(json.dumps(dict(s, checks=list(s['checks']) + list(checks), **patch)))
         rep, _ = run(g, '2026-12-01', screen_dir=pw / 'screens', verify=False, price_get=None if offline else get)
@@ -785,6 +876,68 @@ def selftest():
             bad.append('the split assumption is printed beside tests that were not computed')
     except Exception as e:  # noqa: BLE001
         bad.append(f'a priced run failed: {type(e).__name__}: {e}')
+    # dic-screen-plain: the last close alone decides; the 36-month average is a warning line. The price rises 25 times over the 36
+    # month ends, in steps too small to be refused as a jump, so a PASS at the close is a FAIL on the average.
+    ends = sorted(pin.month_ends(dt.date(2026, 12, 1)))
+    rising = {'prices': {m: 50.0 / 25 ** ((len(ends) - 1 - i) / (len(ends) - 1)) for i, m in enumerate(ends)}}
+    plain = 'SETS: dic-screen-plain@0.1.0\n'
+
+    def cells(text):                                      # (B1, B2) of the last-close table
+        ln = next((x for x in text.splitlines() if x.startswith('| EX-AAA | $') or x.startswith('| EX-AAA | N/A·NOTFOUND |')), '')
+        return tuple(c.strip() for c in ln.strip('|').split('|')[-2:]) if ln else ()
+
+    def warned(text):
+        return next((x for x in text.splitlines() if x.startswith('- WARNING')), '')
+    try:
+        t = priced_run(20_000_000, sets=plain, world=rising)
+        if cells(t) != ('PASS', 'PASS'):
+            bad.append(f'plain: the last close alone decides, wanted PASS PASS: {cells(t)}')
+        for want in ('B1 is PASS at the last close and would FAIL on the average.', 'B2 is PASS at the last close and would FAIL on the average.',
+                     'the 36-month average market value is $', 'B1 debt is ', '(each must be below 30%)'):
+            if want not in warned(t):
+                bad.append(f'plain: the warning lacks {want!r}: {warned(t)!r}')
+        for want in ("template's reading of DIC's screen, not DIC's own", 'the 36-month average is a warning only'):
+            if want not in t:
+                bad.append(f'plain: the report lacks {want!r}')
+        for no in ('both must pass', 'never in the DIC debt numerator', 'DIC divides by'):
+            if no in t.split('\n## EVIDENCE LOG')[0]:
+                bad.append(f'plain: the report says {no!r}')
+        if '| EX-AAA | $1,010.0M ⟨CALC⟩ |' not in t:
+            bad.append('plain: the table does not print the last close market value')
+        t = priced_run(100_000_000, sets=plain)
+        if cells(t) != ('PASS', 'PASS') or 'would' in warned(t) or 'On the average: B1 PASS, B2 PASS.' not in warned(t):
+            bad.append(f'plain: a name that passes both ways is warned wrongly: {cells(t)} {warned(t)!r}')
+        t = priced_run(20_000_000, sets=plain, world=rising, csv_edit=lambda c: c.replace('EX-AAA,2026-11-30', 'EX-ZZZ,2026-11-30'))
+        if cells(t) != ('N/A·NOTFOUND', 'N/A·NOTFOUND') or 'no close in prices.csv' not in t:
+            bad.append(f'plain: a missing close is a typed N/A, never a PASS: {cells(t)}')
+        if 'B1 is N/A·NOTFOUND at the last close and would FAIL on the average.' not in warned(t):
+            bad.append(f'plain: the warning beside a missing close: {warned(t)!r}')
+        t = priced_run(100_000_000, sets=plain, csv_edit=lambda c: c.replace('EX-AAA,2026-11-30', 'EX-ZZZ,2026-11-30'))
+        if cells(t) != ('N/A·NOTFOUND', 'N/A·NOTFOUND'):
+            bad.append(f'plain: a missing close passed on the average: {cells(t)}')
+        t = priced_run(100_000_000, sets=plain, world={'skip': (ends[5],)})
+        if cells(t) != ('PASS', 'PASS') or 'could not be computed: N/A' not in warned(t) or 'only 35 of 36' not in warned(t):
+            bad.append(f'plain: an average that cannot be computed is said with its reason: {cells(t)} {warned(t)!r}')
+        lease = json.loads((pw / 'screens/EX-AAA.json').read_text())['lines']
+        lease = lambda cls, v, base=lease: base + [{'side': 'liability', 'caption': 'Lease liabilities', 'tag': 'ex:Tag', 'value': v,
+                                                    'class': cls, 'via': None}]
+        for cls, want in (('lease', ('BORDERLINE', 'PASS')), ('operating_lease', ('PASS', 'PASS')), ('finance_lease', ('FAIL', 'PASS'))):
+            t = priced_run(20_000_000, sets=plain, lines=lease(cls, 150_000_000.0))
+            if cells(t) != want:
+                bad.append(f'plain: a {cls} row: wanted {want} got {cells(t)}')
+        t = priced_run(100_000_000, sets=plain, period='2024-12-31')
+        if cells(t) != ('BORDERLINE', 'BORDERLINE'):
+            bad.append(f'plain: an old balance sheet holds the PASS: {cells(t)}')
+        t = priced_run(100_000_000, sets=plain, checks=['interest expense is reported but no debt row was classified'])
+        if cells(t) != ('BORDERLINE', 'PASS'):
+            bad.append(f'plain: an unread debt holds the B1 PASS: {cells(t)}')
+        g = std_fork(plain)
+        rep6, _ = run(g, '2026-12-08', screen_dir=fx / 'screens', verify=False)
+        t = rep6.read_text()
+        if 'was not computed for any name: N/A·NOTOOL' not in warned(t):
+            bad.append(f'plain: with no price file the warning says so: {warned(t)!r}')
+    except Exception as e:  # noqa: BLE001
+        bad.append(f'a plain-set run failed: {type(e).__name__}: {e}')
     refuse('a price file with no header', lambda: priced_run(1, csv_edit=lambda c: c.replace('# currency: USD\n', '')))
     # DIC's own wording, and the total-assets set: no price, the same holds, its own table
     dic_head = '## Screen: sums and ratios are of TOTAL ASSETS, information only; DIC divides by market capitalisation'

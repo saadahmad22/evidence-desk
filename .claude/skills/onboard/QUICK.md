@@ -57,9 +57,11 @@ Then ask, **one question a message** (8 is one, 9 is two), one line of why each;
    never today's date in its place.
 6. **The screen:** "Which screen should check your holdings? Pick one, or none: with none, the DIC screen applies (the
    default)." `dic-screen` compares a company's debt and interest-earning money with its stock-market value, so it needs their
-   own price list (`INPUTS/prices.csv`). `derayah-opportunistic` is one public Saudi equity
+   own price list (`INPUTS/prices.csv`). `dic-screen-plain` is the template's
+   reading, not DIC's: it compares the same debt (rent not counted) and interest-earning money with the stock-market value at the last
+   close only, so a jump in the price can hide high debt (the report warns of it), and it needs that price list too. `derayah-opportunistic` is one public Saudi equity
    fund's screen: it compares a company's debt, every lease included, and its cash and interest-earning money with its total assets
-   from its latest audited annual report, so it needs no price list. The S job runs these two; an operator who wants
+   from its latest audited annual report, so it needs no price list. The S job runs these three; an operator who wants
    another takes SKILL.md. Read the answer back.
 7. **Each fund's certifying board,** pre-read from `REFERENCE/` and confirmed (SKILL.md q.10). No named board → `null`.
 8. **Is `SEC_USER_AGENT` set** where the S job runs? Never write or ask for its value. Ask it as: *"The SEC, the US regulator, wants every script
@@ -83,7 +85,7 @@ again once the two steps are done. Never write a position into a repository that
 
 Fields (text as it is; a list, `true` or `false` as JSON): `profile` ("quick"), `commit_name`, `commit_email`, `repo_url`, `repo_private` (true only after question 3's check),
 `timezone`, `today`, `goals`, `private` (null when it was not raised, "" when it was and the operator passed), `holdings` (the pasted
-lines in one string, shares, account or date `?` when not known), `set` (`"dic-screen"`, `"derayah-opportunistic"` or null), `funds` (`[{"ticker": .., "certifier": .. or null}]`), `sec_user_agent_set`,
+lines in one string, shares, account or date `?` when not known), `set` (`"dic-screen"`, `"dic-screen-plain"`, `"derayah-opportunistic"` or null), `funds` (`[{"ticker": .., "certifier": .. or null}]`), `sec_user_agent_set`,
 `s_schedule`, `engine` (null for none), `leak_names` (a list).
 
 The last line must read `setup_check: N/N`, the same number twice. A `refused:` line wrote nothing: read it to the operator.
