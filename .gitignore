@@ -5,6 +5,7 @@
 INPUTS/portfolio.md
 INPUTS/standard.md
 INPUTS/sources.md
+INPUTS/business/
 LEDGER/*.md
 !LEDGER/*.template.md
 !LEDGER/CLAUDE.md

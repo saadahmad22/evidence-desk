@@ -34,6 +34,10 @@ Rows that do not say what they are count once as liquid and once as non-liquid. 
 |---|---|---|---|---|
 | EX-AAA | 0.0% ⟨CALC⟩ | 90.0% ⟨CALC⟩ | N/A·REVIEW | N/A·NOTFOUND |
 
+## What the companies do (B7)
+
+- **Not read: EX-AAA.** The tests above look at statements only, so a bank or a brewer can pass them. Read the business before you rely on any PASS (SETUP.md, "what the company's business is").
+
 ## Gaps (each typed; nothing here is a number)
 - EX-AAA: N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - EX-AAA: not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)

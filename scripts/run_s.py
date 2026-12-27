@@ -29,6 +29,11 @@ another debt may sit in (`MAY_HOLD_DEBT`), and a PASS that those rows could turn
 A set whose B1 and B2 divide by the market value at the LAST CLOSE ONLY (dic-screen-plain, the template's reading and not DIC's)
 runs step 3 like DIC's. The last close alone decides, and no close is `N/A·NOTFOUND`. The 36-month average and both ratios on it are
 printed as a WARNING line that decides nothing (`on_average`), and the line says when a test would not pass on the average.
+
+What a company does is not in its statements. DIR/INPUTS/business/<TICKER>.business.json, where there is one, is a reading of the annual
+report's business section that `business_reading.py check` accepted: the engine gets it, the report prints what it names, and its quotes
+become E-lines, so step 6 looks them up in the filing again. A reading of another annual report than the one screened, one filed before
+last year, and one not asked about an activity the set tests are not used, and the report says so. Without a reading the report says that nobody read the business.
 """
 import datetime as dt
 import json
@@ -46,6 +51,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'criteria'))
 sys.path.insert(0, str(ROOT / 'modules/input/prices-monthly/src'))
 import audit_count  # noqa: E402
+import business_reading as br  # noqa: E402
 import price_inputs as pin  # noqa: E402
 import screen_to_evidence as s2e  # noqa: E402
 
@@ -503,7 +509,94 @@ def money(v, currency=None):
     return f'{"$" if currency in (None, "USD") else currency + " "}{v / 1e6:,.1f}M'
 
 
-def screen_table(recs, verdicts, set_id, blocks):
+def b7_of(set_id):
+    import evaluate
+    return evaluate.build([set_id], 'all', str(ROOT / 'criteria' / 'sets')).sets[set_id].values.get('B7') or {}
+
+
+def why_unused(screen, said, set_id, year):
+    """None, or why a checked reading says nothing about this run's company: a wrong reading must never clear a test"""
+    acc = said['section']['accession']
+    if screen.get('form') == '10-K' and screen.get('accession') not in (None, acc) and MUTANT != 'business-other-report':
+        return f'it is of filing {acc}, and the annual report screened here is {screen["accession"]}'
+    if 2000 + int(acc[11:13]) < year - 1 and MUTANT != 'business-old':
+        return f'filing {acc} was made in 20{acc[11:13]}: read the newest annual report'
+    missing = br.main_business(b7_of(set_id).get('entries')) - set(said['asked'])
+    if missing and MUTANT != 'business-unasked':
+        return 'the reader was not asked about ' + ', '.join(sorted(missing)) + ': make a new sheet and read again'
+    return None
+
+
+def add_business(screens, recs, folder, set_id, year):
+    """What the checked readings in `folder` say, put into the records of the names they are of -> {ticker: {main, lines, b7} or {unused}}.
+    Runs before the prices, whose E-ids go on from the last line written here."""
+    out, n = {}, sum(len(r['elines']) for r in recs)
+    for i, (s, r) in enumerate(zip(screens, recs)):
+        f = Path(folder, f'{r["ticker"]}.business.json')
+        if r['status'] != 'READ' or not f.exists():
+            continue
+        try:
+            new, said = s2e.with_business(r, folder), json.loads(f.read_text(encoding='utf-8'))
+            named = said['company']['described_lines']
+            words = {k: said['quotes'][k] for k in ['main_activity', *named]}
+            if not re.fullmatch(r'\d{10}-\d{2}-\d{6}', said['section']['accession']) or not isinstance(said['asked'], list) \
+                    or not all(isinstance(q, str) and q.strip() for q in words.values()) or not {said['company']['main_activity'], *named} <= {'other', *br.PLAIN}:
+                raise ValueError('a field is empty or unknown')
+        except s2e.InputError as e:
+            raise RunError(f'INPUTS/business/{e}')
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            raise RunError(f'INPUTS/business/{f.name} is not a file that business_reading.py check wrote ({type(e).__name__}: {e})')
+        why = why_unused(s, said, set_id, year)
+        if why:
+            out[r['ticker']] = {'unused': why}
+            r['gaps'].append(f'the reading of its business is not used: {why}')
+            continue
+        ids = {}
+        for q in dict.fromkeys(words.values()):
+            n += 1
+            ids[q] = f'E{n}'
+            mod = s2e.MODULE if MUTANT != 'business-unverifiable' else 'business_reading.py'
+            r['elines'].append(f'[E{n}] tool=reading module={mod} kind=filing access=public url={said["url"]} quote="{q.replace(chr(34), chr(39))}" '
+                               f'claim={"+".join(k for k in words if words[k] == q)} subject={r["ticker"]} as_of=20{said["section"]["accession"][11:13]}')
+        recs[i] = new
+        out[r['ticker']] = {'main': (said['company']['main_activity'], ids[words['main_activity']]), 'lines': [(k, ids[words[k]]) for k in named],
+                            'b7': s2e.judge(new, set_id).get('B7') if br.main_business(b7_of(set_id).get('entries')) else None}
+    return out
+
+
+def business_section(recs, business, set_id):
+    """what the companies do, as read; and in every report who still has to be read, since no test above looks at it"""
+    read = [r['ticker'] for r in recs if r['status'] == 'READ']
+    left = [t for t in read if 'main' not in business.get(t, {})]
+    if not read or MUTANT == 'business-silent':
+        return []
+    L = ['', '## What the companies do (B7)', '']
+    if len(left) < len(read):
+        L += ['Read in the annual report by a person or a model; the quotes were checked by code, the judgement was not.', '',
+              '| Ticker | Main business, as read | Lines of business the reader named | B7 |', '|---|---|---|---|']
+        for t in read:
+            b = business.get(t, {})
+            if 'main' in b:
+                (main, eid), other = b['main'], [x for x in b['lines'] if x[0] != b['main'][0]]
+                L.append(f'| {t} | {br.PLAIN.get(main, "none of the listed activities")} ⟨{eid}⟩ | '
+                         + ('; '.join(f'{br.PLAIN[k]} ⟨{e}⟩' for k, e in other) or ('no other' if main != 'other' else 'none')) + ' | '
+                         + (b['b7'] or 'not tested: decide it yourself') + ' |')
+        L.append('')
+        tested = br.main_business(b7_of(set_id).get('entries'))
+        hit = {t: list(dict.fromkeys(k for k in [b['main'][0], *(k for k, _ in b['lines'])] if k in tested)) for t, b in business.items() if 'main' in b}
+        for t in (t for t in read if hit.get(t) and business[t]['b7'] != 'FAIL' and MUTANT != 'business-hit-unsaid'):
+            main = business[t]['main'][0] == hit[t][0]
+            L += [f'- **{t}: the reader named {"as its main business" if main else "as a line of business"} what this set excludes** ({"; ".join(br.PLAIN[k] for k in hit[t])}). '
+                  'B7 is open, not passed: read what share of its revenue that is.', '']
+        if not tested:
+            L += [f'No code applies this set\'s business test. Its words are in `criteria/sets/{set_id}/{SET_VERSION[set_id]}/standard.md`: hold each line named here against them.', '']
+    if left:
+        L += [f'- **Not read: {", ".join(left)}.** The tests above look at statements only, so a bank or a brewer can pass them. Read the business '
+              'before you rely on any PASS (SETUP.md, "what the company\'s business is").']
+    return L if L[-1] else L[:-1]
+
+
+def screen_table(recs, verdicts, set_id, blocks, business=()):
     """the table of a total-assets set: each ratio beside its limit (from blocks.json) and its result"""
     vals = set_values(set_id)
     lim = {b: f'{vals[b]["comparator"]} {100 * vals[b]["threshold"]:.3f}%' for b in BOTH}
@@ -530,7 +623,9 @@ def screen_table(recs, verdicts, set_id, blocks):
             pc(c.get('interest_bearing_over_total_assets'), 'B2'), blocks[r['ticker']]['B2'], verdicts[r['ticker']]]) + ' |')
     return L + ['', "B1 counts every lease as debt, operating leases included, and B2 counts all cash: the set's own words are \"total conventional "
                 'debt" and "cash". The accounts are the latest audited annual report.',
-                'The set result is never PASS from this job: of the income test (B3) it reads interest income only, and it does not read the business activity (B7). '
+                'The set result is never PASS from this job: of the income test (B3) it reads interest income only, and '
+                + ('of the business activity (B7) it knows only what a checked reading says, below. ' if any('main' in business[t] for t in business)
+                   else 'it does not read the business activity (B7). ') +
                 'The reading pass is a separate run (/quick-read) over findings held under this set.']
 
 
@@ -608,8 +703,8 @@ def floor_lines(floors, set_id):
 
 
 def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=True, live=False, verify=False, priced=None,
-           blocks=None, unused_prices=False, average=None, income=None, floors=None):
-    plain = close_only(set_id)
+           blocks=None, unused_prices=False, average=None, income=None, floors=None, business=None):
+    plain, business = close_only(set_id), business or {}
     ver = SET_VERSION[set_id]
     L = [f'# RUN S: {date}', '',
          f'SETS: {set_id}@{ver}' if chosen else f'SETS: {set_id}@{ver} (no set chosen: DIC applies, the default)',
@@ -621,7 +716,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
          'reading: not run (no engine)' if not engine else f'reading: engine {engine} named; the reading pass is a separate run',
          f'RUN INPUT: {argv_note}', '']
     if blocks is not None:
-        L += screen_table(recs, verdicts, set_id, blocks)
+        L += screen_table(recs, verdicts, set_id, blocks, business)
         L += ['', 'INPUTS/prices.csv was not read: this set uses no share price.'] if unused_prices else []
     else:
         L += ['## Screen: sums and ratios are of TOTAL ASSETS, information only; '
@@ -630,7 +725,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
          '|---|---|---|---|---|---|---|---|']
     for r in recs if blocks is None else []:
         if r['status'] != 'READ':
-            L.append(f'| {r["ticker"]} |{f" {r['status']} |" * 5} N/A·NOTOOL | {verdicts[r["ticker"]]} |')
+            L.append(f'| {r["ticker"]} |' + f' {r["status"]} |' * 5 + f' N/A·NOTOOL | {verdicts[r["ticker"]]} |')
             continue
         c = {x['name']: x for x in r['calcs']}
         eids = {e.split(']')[0][1:]: e for e in r['elines']}
@@ -686,6 +781,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
               'INPUTS/prices.csv). B1 and B2 are not decided either.']
     L += income_lines(recs, income or {}, set_id)
     L += floor_lines(floors or {}, set_id)
+    L += business_section(recs, business, set_id)
     L += ['', '## Gaps (each typed; nothing here is a number)']
     for r in recs:
         for g in r['gaps']:
@@ -734,6 +830,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
         total_set = by_total_assets(set_id)
         if total_set:
             on_total_assets(screens, recs)
+        business = add_business(screens, recs, fork / 'INPUTS/business', set_id, int(date[:4]))
         for r in recs if not total_set and MUTANT != 'foreign-numbers' else []:      # the table prints no share for a foreign form, so the evidence has none
             if r['status'] == 'READ' and any('IFRS captions' in c for c in r['checks']):
                 r['calcs'] = [c for c in r['calcs'] if not c['name'].endswith('_over_total_assets')]
@@ -811,7 +908,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                 verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
                   chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks, income=income, floors=floors,
-                  unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists(), average=average)
+                  unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists(), average=average, business=business)
     if not engine:                               # no reading pass ran: the refresh suggestion ends this report (§1.6), written by code
         import refresh_suggestion as rs, run_quick_read as rq
         track = f'{set_id}@{SET_VERSION[set_id]}'
@@ -1296,6 +1393,71 @@ def selftest():
         t = ta_run(prices='not a price file')
         if got(t)[3] != 'PASS' or 'INPUTS/prices.csv was not read' not in t:
             bad.append('a total-assets set must not read the price file, and must say so')
+        # what the company does: a checked reading in INPUTS/business, and what the report says without one
+        def biz_run(sets, company=None, main='other', lines=(), acc='0001000001-26-000001', asked=None, prices=False, raw=None, **screen):
+            g, sd = std_fork(sets), Path(tempfile.mkdtemp(dir=tmp))
+            shutil.copy(fx / 'screens/EX-BBB.json', sd)
+            x = s2e.fixture('EX-AAA')
+            x.update(period='2025-12-31', form='10-K', accession='0001000001-26-000001', checks=[], balance_sheet={'scale': 1000.0, 'currency': 'USD'},
+                     lines=[line('asset', 'Cash and cash equivalents', 'interest_bearing', 1e8), line('liability', 'Term loan', 'debt', 1.5e8)])
+            x.update(screen)
+            (sd / 'EX-AAA.json').write_text(json.dumps(x))
+            get = None
+            if prices:
+                x.update(company='Ex Example Co.', cik=1, **{k: s[k] for k in s if k.startswith('shares')})
+                (sd / 'EX-AAA.json').write_text(json.dumps(x))
+                get, rows_ = pin.fake_world(dt.date(2026, 12, 1), shares=((2023, 6, 30, 100_000_000),))
+                (g / 'INPUTS/prices.csv').write_text(rows_)
+            (g / 'INPUTS/business').mkdir()
+            said = {'ticker': company or 'EX-AAA', 'url': 'https://filings.example.org/EX-AAA/annual.htm', 'section': {'accession': acc},
+                    'asked': sorted(br.PLAIN) if asked is None else asked, 'company': {'main_activity': main, 'described_lines': sorted(lines)},
+                    'quotes': {'main_activity': 'We make "small" paper cups for coffee shops', **{k: f'We also run a business of {k} in Ohio' for k in lines}}}
+            if raw != 'none':
+                (g / 'INPUTS/business/EX-AAA.business.json').write_text(raw or json.dumps(said))
+            rep, _ = run(g, '2026-12-01', screen_dir=sd, verify=False, price_get=get)
+            return rep.read_text()
+        biz = lambda text: next((ln for ln in text.split('## What the companies do (B7)')[-1].splitlines() if ln.startswith('| EX-AAA |')), '')
+        dic = 'SETS: dic-screen@0.1.0\n'
+        for sets in (dic, dry):
+            t = biz_run(sets, raw='none')
+            if '**Not read: EX-AAA.**' not in t or 'a bank or a brewer can pass them' not in t or biz(t):
+                bad.append(f'{sets.strip()}: a report with no reading of the business does not say that nobody read it')
+        t = biz_run(dry, lines=['act_alcohol', 'act_pork'])
+        if not re.fullmatch(r'\| EX-AAA \| none of the listed activities ⟨E(\d+)⟩ \| makes or sells alcoholic drinks ⟨E\d+⟩; raises pigs, or makes or sells pork ⟨E\d+⟩ \| N/A·NOTFOUND \|', biz(t)) \
+                or 'not read' in t.lower().split('## what the companies do (b7)')[1].split('## gaps')[0] or 'it does not read the business activity' in t:
+            bad.append(f'the reading is not printed as read: {biz(t)!r}')
+        if '**EX-AAA: the reader named as a line of business what this set excludes** (makes or sells alcoholic drinks; raises pigs' not in t or 'what this set excludes' in biz_run(dry):
+            bad.append('a line of business the set excludes is not said, or is said of a company that has none')
+        if 'quote="We make \'small\' paper cups for coffee shops" claim=main_activity subject=EX-AAA as_of=2026' not in t or 'claim=act_pork' not in t:
+            bad.append('the quotes of the reading are not E-lines, so nothing looks them up again')
+        import evidence_to_citations as e2c
+        cites_, refused_ = e2c.convert(t, e2c.registry())
+        if refused_ or sum(c.get('url', '').endswith('/annual.htm') for c in cites_) != 3:
+            bad.append(f'the quotes of the reading do not become citations, so a run that verifies would be lost: {refused_[:2]}')
+        eids = re.findall(r'(?m)^\[(E\d+)\]', t)
+        if len(eids) != len(set(eids)):
+            bad.append(f'two E-lines share an id: {eids}')
+        t = biz_run(dry, main='act_alcohol', lines=['act_alcohol'])
+        if 'makes or sells alcoholic drinks' not in biz(t) or '| no other |' not in biz(t) or '**EX-AAA: the reader named as its main business what this set excludes**' not in t:
+            bad.append(f'a brewer under derayah-opportunistic: {biz(t)!r}')
+        t = biz_run(dic, main='act_alcohol', lines=['act_alcohol'], prices=True, form='10-Q', period='2026-06-30')
+        eids = re.findall(r'(?m)^\[(E\d+)\]', t)
+        if not biz(t).endswith('| not tested: decide it yourself |') or 'No code applies this set\'s business test' not in t or '| PASS | PASS |\n' not in t \
+                or len(eids) != len(set(eids)) or f'⟨{next((i for i, ln in ((ln[1:].split("]")[0], ln) for ln in t.splitlines() if "claim=main_activity" in ln)), "")}⟩' not in biz(t):
+            bad.append(f'a brewer with little debt under dic-screen: {biz(t)!r}')
+        for label, kw, want in (('another annual report', {'acc': '0001000001-26-000009'}, 'the annual report screened here is 0001000001-26-000001'),
+                                ('an old reading beside a quarterly screen', {'acc': '0001000001-24-000009', 'form': '10-Q'}, 'read the newest annual report'),
+                                ('not asked about pork', {'asked': [k for k in sorted(br.PLAIN) if k != 'act_pork']}, 'the reader was not asked about act_pork')):
+            t = biz_run(dry, **kw)
+            if want not in t or biz(t) or 'claim=main_activity' in t or '**Not read: EX-AAA.**' not in t:
+                bad.append(f'a reading that must not be used ({label}): {biz(t)!r}')
+        if not biz(biz_run(dic, acc='0001000001-25-000009', form='10-Q')):
+            bad.append('last year\'s annual report beside a quarterly screen is a reading that counts')
+        ok_ = {'ticker': 'EX-AAA', 'url': 'https://filings.example.org/a.htm', 'section': {'accession': '0001000001-26-000001'}, 'asked': []}
+        for label, kw in (('another company', {'company': 'EX-BBB'}), ('no JSON', {'raw': '{nope'}), ('a list', {'raw': '[]'}),
+                          ('a line with no quote', {'raw': json.dumps(dict(ok_, company={'main_activity': 'other', 'described_lines': ['act_pork']}, quotes={'main_activity': 'x'}))}),
+                          ('an unknown activity', {'raw': json.dumps(dict(ok_, company={'main_activity': 'act_cups', 'described_lines': []}, quotes={'main_activity': 'x'}))})):
+            refuse(f'a business file of {label}', lambda kw=kw: biz_run(dry, **kw))
         import run_quick_read as rq_
         g = std_fork(dry)
         rep5, _ = run(g, '2026-12-06', screen_dir=fx / 'screens', verify=False)

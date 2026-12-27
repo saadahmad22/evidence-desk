@@ -2,7 +2,7 @@
 
 > Project words such as fork, routine, sleeve or screen are each explained in one plain sentence in [`GLOSSARY.md`](GLOSSARY.md).
 
-You need: a GitHub account with `gh` authenticated, `python3`, `pdftotext` (from poppler: `brew install poppler`,
+You need: a GitHub account with `gh` authenticated, `python3` (3.9 or newer), `pdftotext` (from poppler: `brew install poppler`,
 `apt install poppler-utils`; without it a citation in a PDF cannot be checked), an agent that can run on a schedule with web access,
 and your holdings.
 
@@ -247,8 +247,11 @@ main business says it was not read. A person or a model has to read it; code che
    its form. The sheet names every activity that can be answered: `other` means that the main business is none of them. No word of
    the list in the section is not an answer: the reader has to say that the whole section was read.
 3. `python3 scripts/business_reading.py check PAGE --url <the same> --ticker T --reading FILE --out-dir OUT` refuses a quote that is not
-   there or a sentence not ruled on. After that `python3 scripts/screen_to_evidence.py --judge <set> OUT` uses the reading, where `OUT`
-   is the folder that script wrote for the same company.
+   there or a sentence not ruled on. With `--out-dir INPUTS/business` the screen job (`scripts/run_s.py`) uses it: the report's part
+   "What the companies do" names the main business and the other lines of business, each with its quote, and lists the companies
+   nobody has read. A reading of another annual report than the one screened, or of one filed
+   before last year, is not used: read again when a new one is filed.
+   `python3 scripts/screen_to_evidence.py --judge <set> OUT` uses it too, where `OUT` is the folder that script wrote for the same company.
 
 ---
 

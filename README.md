@@ -81,6 +81,10 @@ file there can be on your desk, and a run then reads its own reports page by pag
 **Numbers you are not asked about:** the runs hold a few fixed limits (45 days, 25%, 70% and others). They are listed with the
 reason for each in [`REFERENCE/fixed_numbers.md`](REFERENCE/fixed_numbers.md); most are the original desk's habit.
 
+**What a company does** is not in its statements, so the screen says "not read" until a person or a model has read the business section
+of the annual report. `python3 scripts/business_reading.py sheet` lists what to rule on and `check` tests the reading
+([SETUP.md](SETUP.md), "what the company's business is").
+
 **Prices:** the market-value tests need your own `INPUTS/prices.csv` (recent closes; older month ends come from SEC fund
 filings). Without it they print a typed N/A ([SETUP.md](SETUP.md), section 2b).
 
