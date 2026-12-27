@@ -362,6 +362,8 @@ back to central from the private copy: its history holds your positions (DESIGN.
    A push to `upstream` now fails at once, whatever the hooks say.
 2. **Pull:** `git fetch upstream`, then `git merge --no-edit upstream/main`, then `python3 scripts/setup_check.py .` and
    `git push origin main`. Central carries none of your private paths, so the merge never touches your data.
+   The rules of your sets also stand as text in `INPUTS/standard.md`, and the merge does not rewrite that. `rules_text_current: FAIL` in
+   the check means a set changed: run the command it prints, read `git diff INPUTS/standard.md`, and commit it.
    **Your copy was made with *Use this template*?** After the first fetch and before the merge, run this once:
    `git show upstream/main:scripts/join_central.sh | bash` (it takes the script from upstream, since an older copy does not have it);
    without it git answers `refusing to merge unrelated histories`. It changes none of your files. If the merge conflicts in `.gitignore`'s template-only block, keep your version (the block

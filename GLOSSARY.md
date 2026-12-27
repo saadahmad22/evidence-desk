@@ -10,15 +10,15 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | screening set | A criteria set that decides whether a company passes on its finances and business (debt, income, activities). | DESIGN.md:23 |
 | ethical set | A criteria set of things you would rather not own whatever the screen says, such as weapons makers; it is checked after the screen. | DESIGN.md:112 |
 | overlay | An ethical set applied on top of the screen: if it fails a company, the company fails, whatever the screen said. | DESIGN.md:24 |
-| ranked set | A set you put in the policy's order, so a higher set decides first and this one only fills in what the higher one leaves open. | DESIGN.md:1801 |
+| ranked set | A set you put in the policy's order, so a higher set decides first and this one only fills in what the higher one leaves open. | DESIGN.md:1803 |
 | policy (`MULTI-SET POLICY:`) | The one line that says how two or more sets combine: every set must pass (`all`), or a ranking (`waterfall`). | DESIGN.md:26; DESIGN.md:516 |
-| `all` | A company must pass every chosen set, each on its own figures; if they disagree the result is `SPLIT`, never a pass. | DESIGN.md:1795 |
-| `waterfall` | The sets in your order of trust: the first decides every test it has, and the next is asked only where the first is silent. | DESIGN.md:1801 |
-| intersection group | Two or more sets on one rank of the ranking: a company must pass all of them before the next rank is asked. | DESIGN.md:1804 |
-| `SPLIT` | The sets you chose give different kinds of answer for this company (some pass, some hold or fail); it is printed with each set's verdict and is never counted as a pass. | DESIGN.md:979 |
-| `DIFFERS` | A lower-ranked set gave a different kind of answer on a block from the lead set; it is printed with its own figures, and the lead's result stands. | DESIGN.md:980 |
+| `all` | A company must pass every chosen set, each on its own figures; if they disagree the result is `SPLIT`, never a pass. | DESIGN.md:1797 |
+| `waterfall` | The sets in your order of trust: the first decides every test it has, and the next is asked only where the first is silent. | DESIGN.md:1803 |
+| intersection group | Two or more sets on one rank of the ranking: a company must pass all of them before the next rank is asked. | DESIGN.md:1806 |
+| `SPLIT` | The sets you chose give different kinds of answer for this company (some pass, some hold or fail); it is printed with each set's verdict and is never counted as a pass. | DESIGN.md:981 |
+| `DIFFERS` | A lower-ranked set gave a different kind of answer on a block from the lead set; it is printed with its own figures, and the lead's result stands. | DESIGN.md:982 |
 | entry and stay thresholds | Two limits on one test: a stricter one to buy a company, and a looser one before you must sell a company you already hold. | DESIGN.md:119 |
-| `thresholds:` (unit, separate, both) | Your answer to how a lower set's entry and stay limits combine with a higher set's own limit; it is printed in every report header. | DESIGN.md:1822 |
+| `thresholds:` (unit, separate, both) | Your answer to how a lower set's entry and stay limits combine with a higher set's own limit; it is printed in every report header. | DESIGN.md:1824 |
 | numerator / denominator | The top and bottom of a ratio: for "debt is under 30% of market value", debt is the numerator and market value the denominator. | .claude/skills/onboard/SKILL.md:359 |
 | undefined term / undefined | A word the rulebook uses without defining, so the desk must record who decides its meaning and what to do until then. | .claude/skills/onboard/SKILL.md:476 |
 | interim rule | What the runs do with an undefined term until it is decided; for example, compute it both ways and report the gap. | .claude/skills/onboard/SKILL.md:494 |
@@ -28,7 +28,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | `UNRATED` | Not screened yet, or a fund with no named certifying board; nothing is assumed, and the first weekly run starts the screen. | .claude/skills/onboard/SKILL.md:389 |
 | `N/A·NOT SOURCED` | No public source states this value, so it is shown as missing, never guessed. | DESIGN.md:261 |
 | `+local` | Your own edited copy of a published ethical set, called `<set-id>+local`; the published set itself is never edited. | DESIGN.md:202 |
-| scaffold | An ethical set that ships with open values you fill in yourself; filling it is not tuning. | DESIGN.md:896 |
+| scaffold | An ethical set that ships with open values you fill in yourself; filling it is not tuning. | DESIGN.md:898 |
 | investment case | The written reasons a buy is worth making: why the business compounds, the evidence, the price against growth, the next test, the reason to sell, and why it beats waiting. | DESIGN.md:523 |
 | fresh clone | A new copy of the repository downloaded from the host with nothing carried over; a scheduled run starts from one, so only what you have saved and pushed is there. | .claude/skills/onboard/SKILL.md:184 |
 | commit | One saved step in the history of your files, with your name and a date on it. | .claude/skills/onboard/SKILL.md:172 |
@@ -36,7 +36,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | routine | A scheduled run (weekly check, monthly review and the rest) that the scheduler starts from a fresh copy of your repo. | .claude/skills/onboard/SKILL.md:184 |
 | scheduler | The service that starts the routines on their days; with none, you run the routine files by hand in a session. | .claude/skills/onboard/SKILL.md:668 |
 | run host | The machine or service the runs execute on, and what it can do (fetch pages, run a shell, drive a browser). | DESIGN.md:376 |
-| `modules.lock.json` | The list of every module and set your desk uses, each at an exact version, so a run uses exactly what setup chose. | DESIGN.md:935 |
+| `modules.lock.json` | The list of every module and set your desk uses, each at an exact version, so a run uses exactly what setup chose. | DESIGN.md:937 |
 | leak sweep | A search of the repo for your tickers and names before anything is pushed, so nothing private reaches a public copy. | SETUP.md:319 |
 | Lane 2 | Changes that decide something (a verdict, a trade) go through a pull request you review; evidence goes straight in. | RUNNERS/_SHARED.md:99 |
 | `TBD — <what would settle it>` | An answer nobody has yet, written with what would settle it, and listed on the coverage checklist. | .claude/skills/onboard/SKILL.md:15 |

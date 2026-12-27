@@ -807,7 +807,7 @@ variants of `EX-CO6` change only what is named; `EX-CO7` is NEW.
 | `waterfall-no-fallthrough` | a `—` field of the top set is not taken from the next set (left undecided, or passed) | `EX-CO6`: B4 must read dic-screen's PASS, with its basis; `EX-CO4` under `waterfall: fcna > dic-screen`: B4 must FAIL |
 | `waterfall-open-term-kept` | an open term of the top set is decided by its own interim although a lower set has a value | `EX-CO6c`, loans 280 (28.0% spot, 31.1% average), under `fcna > dic-screen`: B1 must FAIL (dic-screen's window: both must pass), not `BORDERLINE` (`FCNA-Q1`'s interim: the windows disagree) |
 | `waterfall-not-sourced-kept` | a `N/A·NOT SOURCED` field of the top set is met as its open term, with §C5's default interim | `EX-CO6d`, whose filing shows sales of defensive weapons to a state that a sourced finding names an oppressive regime (invented E-lines), under `fcna > dic-screen`: FCNA's B8 is `N/A·NOT SOURCED`, so dic-screen's decides and B8 must FAIL |
-| `waterfall-block-unit` | a whole block falls through, or is kept, instead of each field | `EX-CO7`, a conventional insurer passing every ratio of both sets, under `dic-screen > fcna`: DIC's B7 names no `act_insurance_conventional` entry, so FCNA's decides and B7 must FAIL; and `EX-CO6`'s B2 must PASS (a whole-block fall-through on FCNA's open window gives dic-screen's FAIL) |
+| `waterfall-block-unit` | a whole block falls through, or is kept, instead of each field | `EX-CO7`, a conventional insurer passing every ratio of both sets, under `dic-screen > fcna`: in the frozen test copy of `dic-screen` (`criteria/tests/sets/`) DIC's B7 names no `act_insurance_conventional` entry, so FCNA's decides and B7 must FAIL (the shipped `dic-screen` has had that entry since 2026-12-27 and fails the insurer itself); and `EX-CO6`'s B2 must PASS (a whole-block fall-through on FCNA's open window gives dic-screen's FAIL) |
 | `differs-on-value` | a `DIFFERS` line is printed for a lower set in the same class | `EX-CO6e`, T-bills and commercial paper 100, not 220 (non-liquid assets 520), under `fcna > dic-screen`: dic-screen's own B2 is 200, 20.0% / 22.2%, PASS, the deciding 10.0% / 11.1% is PASS, so no `DIFFERS` line |
 | `ranking-unchecked` | a ranking that is not exactly the screening sets is accepted | `waterfall: fcna` with `dic-screen` also on `SETS:`; `fcna > fcna`; `fcna > ethics-defence`: each must exit 2 |
 | `overlay-dropped` | an overlay's exclusion is not applied, under a policy or with one set | `EX-CO6b`: the expected combined status is `SPLIT·ethics-defence`, not `PASS`; `EX-ETH1` under `dic-screen` alone: `SPLIT·ethics-defence` |
@@ -1120,8 +1120,8 @@ one lead, `fcna`, with the group below it.
   §3); the earlier sale applies, `dfm-shares`', printed with both readings (core §3.7's drift rule); what a drift sale
   owes comes from `dfm-shares` alone, the only member that states it (no profit, 4.4.1). The mutant `b6-group-lenient`
   takes the later reading, two quarters.
-- **A B6 field with no source.** The `EX-CO7` insurer, bought while it failed FCNA's B7 (which names insurance; DIC's does
-  not), under `waterfall: all(dic-screen, fcna) > aaoifi-ss21`: `fcna` failed at purchase and does not state what that
+- **A B6 field with no source.** The `EX-CO7` insurer, bought while it failed FCNA's B7 (which names insurance; in this
+  example DIC's does not, though the shipped `dic-screen` has since 2026-12-27), under `waterfall: all(dic-screen, fcna) > aaoifi-ss21`: `fcna` failed at purchase and does not state what that
   owes. `dic-screen` states it, but the group-has-spoken clause never applies to a B6 field, so `fcna` resolves it against
   the group's below, `aaoifi-ss21`, which states none (§2: a buffer only). Nothing is owed under that field, printed
   `fcna states no at-purchase rule`, and the lot is sold by rule 1. Under `waterfall: fcna > dic-screen` the same lot owes

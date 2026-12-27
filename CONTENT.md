@@ -29,7 +29,8 @@ they are read in that order. A company is passed over only when its filing canno
    company with no restricted cash, or borrowing with no 0% notes. A quote holds only the figures that make up its value.
    For every filing a value comes from, the company's facts quote that filing's own caption ("(In millions, except per share
    data)"): the check reads every figure, share counts too, at that scale. Of the columns of one row only the first is read,
-   "(100)" is negative and a note number is not a figure.
+   "(100)" is negative and a note number is not a figure. What the company does is a value too: `main_activity` and
+   `described_lines`, with the annual report's own words (the top of `scripts/write_content.py`). Without them the finding is held.
 4. `scripts/write_content.py BATCH.json --universe UNIVERSE.json`
 5. Check, and publish only what passes:
 
@@ -51,5 +52,7 @@ in the map, marked superseded.
 
 - Tests that divide by market value stay undecided: no market value was read for these findings.
 - An interest figure that a filing nets against other items is used as printed, and the finding says it is net.
-- The activity rules are not computed. Interest income is counted in the income test; weapons and other activity revenue is not.
+- What a company does comes from a reader, never from code. Without an answer the business test (B7) holds the company, and the finding
+  says so. With one, the set's rule on the main business is applied to it; who the company sells to (B8) is not computed.
+- Interest income is counted in the income test; weapons and other activity revenue is not.
 - Cash that a filing does not mark as non-interest-bearing is counted as interest-bearing, as the set says.

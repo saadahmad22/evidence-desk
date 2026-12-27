@@ -24,6 +24,7 @@ ROOT = HERE.parent
 sys.dont_write_bytecode = True     # a .pyc in the tree makes leak-sweep.sh exit 5
 sys.path.insert(0, str(ROOT / 'criteria'))
 import evaluate  # noqa: E402
+import render  # noqa: E402
 
 ID = r'[a-z0-9][a-z0-9-]*(?:\+local)?'
 FALLBACK = 'no set chosen: DIC applies, the default'
@@ -404,7 +405,8 @@ def tuned_copy_differs(pk, base):
                 v['sectors'] = [was.get('text') if s == e.get('text') else s for s in v['sectors']]
         e.pop('text', None)
         e.update({'text': was['text']} if 'text' in was else {})
-    return '' if a == b else 'it changes more than the amounts its overrides name'
+    return '' if a == b else ('it changes more than the amounts its overrides name, or the published set changed since: '
+                              'scripts/tune_set.py with the same changes writes it again')
 
 
 def applied(pk, path):
@@ -670,6 +672,39 @@ CHECKS = [ops_modules_lock_valid, cap_no_ungranted, cap_browser_off, criteria_se
           criteria_no_silent_default, multiset_policy_written, policy_line_valid, thresholds_answered,
           ethics_placement_written, tuned_set_local, disposal_rule_written, fund_holdings_row_written,
           investment_case_setting, adjustment_rule_matches_policy, screen_ledger_current, no_private_number]
+
+
+def rules_text_current(folder, cat):
+    """INPUTS/standard.md holds each set's rules as text, written once at setup. An update of the sets does not reach that text, so
+    a copy that pulled one went on reading the old rules, and every check passed (tried 2026-12-27). Each region must be what
+    criteria/render.py prints today from this copy's own package. Command line only, never in CHECKS: a recorded eval run is
+    scored against the sets of its own day."""
+    f = Path(folder) / 'INPUTS/standard.md'
+    regions = [(m.group('sid'), m.group(0)) for m in render.FENCE.finditer(f.read_text(encoding='utf-8'))] if f.is_file() else []
+    if not regions:
+        return None
+    flat = lambda t: [' '.join(ln.split()) for ln in t.splitlines() if ln.strip()]
+    old, seen = [], 0
+    for sv, text in regions:            # each of them: an old text above a current one of the same set is still read
+        sid, ver = sv.split('@')
+        own = Path(folder) / 'criteria/sets' / sid / ver
+        pkg = own if (own / 'blocks.json').is_file() else cat.root / sid / ver
+        if not (pkg / 'manifest.json').is_file():
+            continue                        # no such package: criteria_sets_in_catalogue says so
+        seen += 1
+        try:
+            now = flat(render.render(pkg))
+        except (render.Refused, ValueError, KeyError, OSError) as e:
+            return False, f'{sv}: its rules cannot be printed: {type(e).__name__}: {e}'
+        was = flat(text)
+        if was != now:
+            old.append((sv, len(set(now) - set(was)), len(set(was) - set(now))))
+    if not old:
+        return True, f'{seen} rules text(s) as the sets print them today'
+    cmd = 'python3 criteria/render.py --into INPUTS/standard.md ' + ' '.join(dict.fromkeys(f'criteria/sets/{s.replace("@", "/")}/' for s, _, _ in old))
+    return False, ('the sets changed after this text was written: ' + ', '.join(f'{s} ({n} new lines, {g} gone)' for s, n, g in old) +
+                   f'. Run `{cmd}` and read what changed (`git diff INPUTS/standard.md`). Where a test or a list of businesses changed, '
+                   'each verdict in LEDGER/screen_ledger.md given before is checked again')
 
 
 IGNORE_BLOCK = '# --- template-only ignores ---'
@@ -1003,6 +1038,32 @@ def selftest():
         n_ok += ok_note
         print(f"  {'CAUGHT' if ok_note else 'MISSED'} hidden_note: a filled copy that still ignores its own files is told so; one without "
               f'the block, and the bare template, are not: {notes}')
+        # the rules text: as printed today passes; the set changed since fails and names the command, and that command puts it right; the
+        # fork's own package is read before central's; a file without a region is not judged
+        fr = Path(tmp) / 'rules'
+        for sid in ('aaoifi-ss21', 'dic-screen'):
+            shutil.copytree(cat.root / sid / '0.1.0', fr / 'criteria/sets' / sid / '0.1.0')
+        (fr / 'INPUTS').mkdir()
+        std = fr / 'INPUTS/standard.md'
+        std.write_text('SETS: aaoifi-ss21@0.1.0\n')
+        got = [rules_text_current(fr, cat)]
+        pkgs = [fr / 'criteria/sets' / sid / '0.1.0' for sid in ('aaoifi-ss21', 'dic-screen')]
+        std.write_text(render.recompose(std.read_text(), [render.render(p) for p in pkgs]))
+        got.append(rules_text_current(fr, cat)[0])
+        bj = json.loads((pkgs[1] / 'blocks.json').read_text())
+        bj['values'][0]['threshold'] = 0.29
+        (pkgs[1] / 'blocks.json').write_text(json.dumps(bj))
+        std.write_text(std.read_text() + render.render(pkgs[1]))              # the old text, and a current one below it
+        with contextlib.redirect_stdout(io.StringIO()) as said_:
+            rc_old = main([str(fr), '--catalogue', str(cat.root)])
+        r6 = rules_text_current(fr, cat)
+        cmd = re.search(r'--into (\S+) (\S+)` ', r6[1])
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc_new = render.main(['--into'] + [str(fr / x) for x in cmd.groups()]) if cmd else 9
+        ok6 = (got == [None, True] and not r6[0] and 'dic-screen@0.1.0 (' in r6[1] and 'aaoifi-ss21' not in r6[1] and rc_old == 1 and rc_new == 0
+               and 'FAIL rules_text_current' in said_.getvalue() and rules_text_current(fr, cat)[0])
+        n_ok += ok6
+        print(f"  {'CAUGHT' if ok6 else 'MISSED'} rules_text_current: a set that changed after its text was written -> {r6[1][:150]}")
         missing = [c.__name__ for c in CHECKS if c.__name__ not in PLANTS]
         for name, what, ff, kf, want in [(n, *v) for n, v in PLANTS.items()] + EXTRA_PLANTS:
             r = dict(run(_fork(ff(files) if ff else files), cat, kf(key) if kf else key))[name]
@@ -1038,7 +1099,7 @@ def selftest():
         ok5 = r5 == [True, True, False]
         n_ok += ok5
         print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
-        total = 7 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
+        total = 8 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:
@@ -1054,6 +1115,7 @@ def main(argv):
     key = json.load(open(argv[argv.index('--key') + 1])).get('setup') if '--key' in argv else None
     cat = Catalogue(argv[argv.index('--catalogue') + 1] if '--catalogue' in argv else ROOT / 'criteria/sets')
     res = run(Fork.from_dir(argv[0]), cat, key)
+    res.append(('rules_text_current', rules_text_current(argv[0], cat)))
     n = [r for _, r in res if r is not None]
     for name, r in res:
         print(f"{'n/a ' if r is None else ('ok  ' if r[0] else 'FAIL')} {name}" + (f': {r[1]}' if r else ': no key or not applicable'))

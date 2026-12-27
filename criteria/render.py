@@ -408,7 +408,7 @@ def check(pkg, out=print):
     return 1
 
 
-FENCE = re.compile(r'<!-- set:(?P<sid>[a-z0-9-]+@[0-9.]+) BEGIN -->.*?<!-- set:(?P=sid) END -->\n?', re.S)
+FENCE = re.compile(r'<!-- set:(?P<sid>[a-z0-9-]+(?:\+local)?@[0-9.]+) BEGIN -->.*?<!-- set:(?P=sid) END -->\n?', re.S)
 
 
 def recompose(text, regions):
@@ -478,6 +478,10 @@ def selftest():
         t('recompose: a region the file lacks is appended', out.rstrip().endswith(r2.rstrip()))
         t('recompose: every byte outside the regions is kept', out.startswith(op) and '\ntrailing operator note\n' in out
           and FENCE.sub('', out).replace('\n', '') == (op + '\ntrailing operator note\n').replace('\n', ''))
+        # an operator's own edition is replaced too: its id carries a `+`, and a second --into once left both texts standing
+        own = [r2.replace('set:fcna@', 'set:fcna+local@').replace('SET:           fcna@', 'SET:           fcna+local@').replace('30%', n_) for n_ in ('30%', '25%')]
+        two = recompose(recompose(op, own[:1]), own[1:])
+        t("recompose: an operator's own edition (+local) is replaced, not added again", two.count('BEGIN -->') == 1 and own[1] in two and own[0] != own[1])
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 

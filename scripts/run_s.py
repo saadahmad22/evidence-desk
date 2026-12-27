@@ -347,7 +347,7 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
         res = ev.run(company)
         tests = res['leads'][set_id].get('tests', [])
         got = {t['block']: t['status'] for t in tests if t['block'] in BOTH}
-        unread = list(dict.fromkeys(t['block'] for t in tests if t['status'].startswith('N/A')))
+        unread = list(dict.fromkeys(t['block'] for t in tests if t['status'].startswith(OPEN)))
         return res['combined'], {b: got.get(b, 'N/A·NOTFOUND') for b in BOTH}, unread
     names = {x['id']: x['test'] for x in json.loads((ROOT / 'criteria/blocks.json').read_text(encoding='utf-8'))['blocks']}
     out = {}
@@ -568,6 +568,18 @@ def add_business(screens, recs, folder, set_id, year):
     return out
 
 
+def what_is_open(b, b7):
+    """after a line of business the set names: what decides it. A set that asks for the main business is not asked for a share."""
+    if MUTANT != 'business-share-always':
+        if b7 == s2e.CLEARED or b7 == 'PASS':
+            return ('This set asks what the main business is, and the reader says it is none of those, so B7 does not fail it. What that line earns belongs in the '
+                    'income test (B3): this job counts interest income only, so read that amount.')
+        if b7 == 'ACTIVITY-UNRESOLVED':
+            return ('B7 is held, not passed: ' + ('find out which line is the main business.' if b['main'][0] == br.UNCLEAR else
+                                                  'the set\'s own words leave open whether they name this business, and no share of revenue settles that.'))
+    return 'B7 is open, not passed: read what share of its revenue that is.'
+
+
 def business_section(recs, business, set_id):
     """what the companies do, as read; and in every report who still has to be read, since no test above looks at it"""
     read = [r['ticker'] for r in recs if r['status'] == 'READ']
@@ -591,7 +603,7 @@ def business_section(recs, business, set_id):
         for t in (t for t in read if hit.get(t) and business[t]['b7'] != 'FAIL' and MUTANT != 'business-hit-unsaid'):
             main = business[t]['main'][0] == hit[t][0]
             L += [f'- **{t}: the reader named {"as its main business" if main else "as a line of business"} what this set excludes or may exclude** ({"; ".join(br.PLAIN[k] for k in hit[t])}). '
-                  'B7 is open, not passed: read what share of its revenue that is.', '']
+                  + what_is_open(business[t], business[t]['b7']), '']
         for t in (t for t in read if business.get(t, {}).get('b7') == 'FAIL' and MUTANT != 'business-hit-unsaid'):
             L += [f'- **{t} fails this set on its main business** ({br.PLAIN[business[t]["main"][0]]}), whatever the ratios above say.', '']
         if not tested:
@@ -635,13 +647,16 @@ def screen_table(recs, verdicts, set_id, blocks, business=()):
                 'The reading pass is a separate run (/quick-read) over findings held under this set.']
 
 
+OPEN = ('N/A', 'ACTIVITY-UNRESOLVED')              # a test nothing decided yet, and a business nobody read or that the set leaves open
+
+
 def open_tests(recs, verdicts, decided):
     """A line for each name whose set result is still open: the tests that leave it open. Written last: a test decided after the engine's
     run ({ticker: {block: status}}) is no longer open, and a name that fails on it has its result."""
     for r in recs:
         total, done = str(verdicts.get(r['ticker'])), decided.get(r['ticker'], {})
-        left = [x for x in r.get('unread') or [] if done.get(x.split(' ')[0], 'N/A').startswith('N/A')]
-        if (total.startswith('N/A') or MUTANT == 'open-line-early') and left and MUTANT != 'open-test-unnamed':
+        left = [x for x in r.get('unread') or [] if done.get(x.split(' ')[0], 'N/A').startswith(OPEN)]
+        if (total.startswith(OPEN) or MUTANT == 'open-line-early') and left and MUTANT != 'open-test-unnamed':
             r['gaps'].append(f'set result {total if MUTANT != "open-line-early" else "N/A·NOTFOUND"}: not decided yet: {", ".join(left)}')
 
 
@@ -1156,7 +1171,7 @@ def selftest():
         t = priced_run(8_000_000)
         if '| 49.5% ⟨CALC⟩; 50.0% ⟨CALC⟩ | 24.8% ⟨CALC⟩ (with the rows to read 34.7% ⟨CALC⟩); 25.0% ⟨CALC⟩ (with the rows to read 35.0% ⟨CALC⟩) | FAIL | BORDERLINE |' not in t:
             bad.append(f'the ratios are not beside B1 and B2: {row(t)!r}')
-        want, clean = '- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B4 (illiquid floor)\n', [l for l in s['lines'] if l['class'] != 'review']
+        want, clean = '- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B4 (illiquid floor), B7 (excluded activities)\n', [l for l in s['lines'] if l['class'] != 'review']
         if priced_run(100_000_000, lines=clean, checks=[]).count(want) != 1:
             bad.append('PASS, PASS and an open set result: the report must name the tests that leave it open, once')
         inc = s2e.with_income(dict(s))                         # a year's interest income over the limit: the result is FAIL, and nothing is open
@@ -1166,14 +1181,14 @@ def selftest():
         # the illiquid floor is decided from the same rows: one that passes is not open any more, one that fails leaves nothing open
         asset_ = lambda c, v, k='other': {'side': 'asset', 'caption': c, 'tag': None, 'value': v * 1e6, 'class': k, 'via': None}
         owes = [l for l in clean if l['side'] != 'asset']
-        for cash_, goods_, end in ((200, 700, ['- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income)']), (800, 200, [])):
+        for cash_, goods_, end in ((200, 700, ['- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B7 (excluded activities)']), (800, 200, [])):
             t = priced_run(10_000_000_000, total_liabilities=850e6, lines=[asset_('Cash and cash equivalents', cash_, 'interest_bearing'), asset_('Inventories', goods_)] + owes, checks=[])
             said_ = [ln for ln in t.splitlines() if ln.startswith('- EX-AAA: set result')]
             if said_ != end or ('| FAIL |\n' in t) == bool(end):
                 bad.append(f'the illiquid floor with cash {cash_}, goods {goods_}: wanted {end!r}, got {said_!r}')
         # no total of the liabilities on the page: the price test is open, its reason is said, and the floor beside it is not called open
         t = priced_run(10_000_000_000, total_liabilities=None, lines=[asset_('Cash and cash equivalents', 200, 'interest_bearing'), asset_('Inventories', 700)] + owes, checks=[])
-        for want in ('- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B4 (its price test; the illiquid floor passes)\n', '- EX-AAA: the balance sheet prints no total liabilities, so the price against net '
+        for want in ('- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B4 (its price test; the illiquid floor passes), B7 (excluded activities)\n', '- EX-AAA: the balance sheet prints no total liabilities, so the price against net '
                      'liquid assets is not tested: no single row of all equity', '"Price above net liquid assets" compares the market value with the liquid assets less all liabilities'):
             if t.count(want) != 1:
                 bad.append(f'no total liabilities on the page: wanted {want!r} once, got {t.split("## Illiquid floor")[-1][:1500]!r}')
@@ -1458,6 +1473,18 @@ def selftest():
             if not biz(t).endswith('| ACTIVITY-UNRESOLVED |') or f'**EX-AAA: the reader named {want} what this set excludes or may exclude**' not in t or 'fails this set on its main business' in t \
                     or (main_ == 'unclear') != (br.UNCLEAR_WORDS in biz(t)):
                 bad.append(f'{label}, under dic-screen, is held and said: {biz(t)!r}')
+        # what decides a line of business the set names: the amount only where the set asks for a share, and B7 is on the list of open tests until it is read
+        for label, sets_, kw, want, listed in (
+                ('nobody read it', dic, {'raw': 'none'}, None, True), ('none of the listed activities', dic, {}, None, False),
+                ('a beer line beside another business', dic, {'lines': ['act_alcohol']}, 'so B7 does not fail it', False),
+                ('two lines, main one unclear', dic, {'main': 'unclear', 'lines': ['act_alcohol']}, 'find out which line is the main business', True),
+                ('a maker of weapons', dic, {'main': 'act_weapons_conventional', 'lines': ['act_weapons_conventional']}, 'no share of revenue settles that', True),
+                ('a set that asks for a share', dry, {'lines': ['act_alcohol']}, 'read what share of its revenue that is', True)):
+            t = biz_run(sets_, prices=sets_ == dic, **kw)
+            says = [w for w in ('so B7 does not fail it', 'find out which line is the main business', 'no share of revenue settles that', 'read what share of its revenue that is') if w in t]
+            left_ = [ln for ln in t.splitlines() if ln.startswith('- EX-AAA: set result')]
+            if says != ([want] if want else []) or len(left_) != 1 or ('B7 (excluded activities)' in left_[0]) != listed:
+                bad.append(f'{label}: what is still open: {says!r}, {left_!r}')
         was, globals()['b7_of'] = b7_of, lambda s: {}               # a set whose words have no entries
         try:
             t = biz_run(dic, main='act_alcohol', lines=['act_alcohol'])

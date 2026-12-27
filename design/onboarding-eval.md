@@ -141,6 +141,8 @@ Mutants (NEW), each stated once in its target, so it can be caught:
   `SETS:` and `OVERLAYS:`;
 - `no_private_number` (2026-12-26, no key needed): nothing under `[tickers]` or `[names]` in `.leak-patterns` is shaped like an
   account number or a key, since that file is committed; the finding names the line and never the value;
+- `rules_text_current` (2026-12-27, the command line only, never in a scored run): each set's text in `INPUTS/standard.md` is what
+  `criteria/render.py` prints today. An update of the sets does not rewrite that text, and every other check passed on an old one.
 - `adjustment_rule_matches_policy`: under any policy the `STANDARD RULE` is the key's chosen OQ 4b option and names the
   sets it draws on: every opted-in screening set under the larger-amount and each-owed options; under the ranked option
   (offered only when the policy has a waterfall), at every depth (row 4a), a leaf's own amount, a waterfall's

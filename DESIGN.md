@@ -869,7 +869,9 @@ example manifest and every field's type: [design/modules.md §3](design/modules.
   (`second_model`, `leads_only`) as `research-workflow`, and routine B and `brief-notify.yml` as `digest`. A kind is
   the fork rule's "type" (§5); a tradebook is
   data, not a kind.
-- `version` is semver; a criteria value change is a minor bump, and the eval baseline moves with it.
+- `version` is semver; a criteria value change is a minor bump, and the eval baseline moves with it. Until 1.0 the shipped sets
+  keep `0.1.0` while their values are still being written out (nine gained their business entries on 2026-12-27): a copy learns of
+  it from `setup_check.py`'s `rules_text_current`, which compares the text in its `INPUTS/standard.md` with the sets it holds.
 - `requires.capabilities` enable the module only when every one is on the `probed:` or `stated:` line for the host that
   runs it; `requires.accounts` names classes of account (`{service, scope, required}`), never an account;
   `requires.keys` names environment variables only (NEW: `when?` and `sources?` ⊆ `["env", "keychain"]`, OQ
