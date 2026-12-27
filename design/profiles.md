@@ -50,7 +50,8 @@ profile question, and stored in the profile file's `cannot` field (below), so th
 2. **No reading where central holds none, and no full verdict on an operating company without a finding.** A name with
    no set-scoped finding under the chosen set reads NEW `N/A·NOFINDING` (central holds no finding on this name under this
    set), and `standard` is offered; `quick` never starts a research pass to fill the gap. Every set the design ships has
-   an income test (B3) and an activity test (B7) that need someone to read what the company sells and does. Code cannot:
+   an income test (B3) and an activity test (B7) that need someone to read what the company sells and does. Code cannot
+   (one exception: interest income alone over the limit in a full year fails B3, and under it decides nothing):
    in the S report those blocks are `ACTIVITY-UNRESOLVED` (an existing `_CORE.md` §C1 status), so a name that passes
    every financial ratio still does not read `PASS` (`_CORE.md` §C2.1: *"`PASS` with `N/A` ratios is forbidden"*),
    unless its B3 and B7 values come from a finding under the chosen set and re-verify this run (OQ 13g, chosen (a):

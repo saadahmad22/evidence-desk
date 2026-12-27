@@ -53,6 +53,20 @@ def printed(value, scale):
     return f'{x:,.0f}' if abs(x - round(x)) < 1e-9 else f'{x:,.3f}'.rstrip('0').rstrip('.')
 
 
+def page_quote(row, value, scale, name=None):
+    """What the statement page prints for this row. The row's own printed words where the screen file holds them and their last number is
+    this value (a row blank in this period prints its caption alone); a file from an older version: the caption and the number."""
+    said, name = (row or {}).get('printed') or '', name or row['caption']
+    if said and MUTANT != 'quote_rebuilt':
+        import sec_balance_sheet_screen as sbs
+        last = re.search(r'\(?-?[\d,.]+\)?$', said)
+        if value == 0 and (row or {}).get('value_column_blank'):
+            return said
+        if last and sbs.num(last.group(0)) is not None and abs(abs(sbs.num(last.group(0))) * scale - abs(value)) <= 1e-6 * max(1.0, abs(value)):
+            return said
+    return f'{name} {printed(value, scale)}'
+
+
 def eline(eid, url, quote, value, subject, as_of, more=''):
     q = quote.replace('"', "'")
     shown = f'{value:.6f}'.rstrip('0') if more and value % 1 else f'{value:.0f}'      # an amount per share keeps its cents
@@ -69,6 +83,78 @@ def _carries(x):
         return float(c.group(1)) == x['value'] and (x.get('url') or '').endswith(f'/{x["tag"].split(":")[-1]}.json')
     m = re.fullmatch(r'<(?:[\w.-]+:)?([\w.-]+)\b[^>]*>\s*(-?\d+(?:\.\d+)?)\s*</[^>]+>', x.get('quote') or '')
     return bool(m) and m.group(1) == x['tag'].split(':')[-1] and float(m.group(2)) == x['value']
+
+
+# ------------------------------------------------------------------ interest income as a share of revenue: a floor of the income test (B3)
+COLUMN = re.compile(r'(\d+) Months? Ended (\w{3})\w*\.? (\d{1,2}), (\d{4})')          # a period column as the SEC's page names it
+MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+NOT_GROSS = re.compile(r'\b(net|expenses?|dividends?|other|before|tax(es)?|and|fees?|gains?|loss(es)?)\b', re.I)      # more than interest, or less than all of it
+ONLY_REVENUE = re.compile(r'(total )?(net )?(operating )?(revenues?|sales)(, net| \(net\))?', re.I)
+TOTAL_REVENUE = re.compile(r'total (net )?(operating )?(revenues?|sales)\b', re.I)
+PART_YEAR = 'BORDERLINE (part of a year)'
+
+
+def tag_words(tag):
+    return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', (tag or '').split(':')[-1])
+
+
+def column_period(label):
+    """(months, 'YYYY-MM-DD') of a column label, or (0, None)"""
+    m = COLUMN.match(label or '')
+    return (int(m[1]), f'{m[4]}-{MONTHS.index(m[2]) + 1:02d}-{int(m[3]):02d}') if m and m[2] in MONTHS else (0, None)
+
+
+def income_floor(r):
+    """(interest row, revenue row, '') of the income statement's newest column, or (None, None, why not). Interest income is one part of
+    the income a set counts, so its share of revenue can break a limit and can never keep one. Both rows are taken only when their own
+    caption and tag say what they are: a row that is net, or holds dividends or fees too, is not interest income; revenue is the row that
+    calls itself the total, or the only revenue row there is, and no other revenue row is larger."""
+    inc = r.get('income_statement') or {}
+    if any('IFRS captions' in str(c) for c in r.get('checks') or []):
+        return None, None, 'N/A·CONFLICT: a foreign form: read the income statement'
+    if not inc.get('scale') or not (r.get('evidence') or {}).get('income_statement'):
+        return None, None, 'N/A·NOTFOUND: no income statement was read'
+    label = (inc.get('columns') or [''])[0]
+    if column_period(label)[1] != r.get('period') and MUTANT != 'column_unchecked':
+        return None, None, f'N/A·REVIEW: the first column of the income statement ("{label[:60]}") does not end on the balance-sheet date {r.get("period")}'
+    now = [dict(l, value=(l.get('values') or [None])[0]) for l in inc.get('lines') or []]
+    named = [l for l in now if l['class'] in ('interest_income', 'interest_net', 'investment_income') and l['value']]
+    gross = [l for l in named if l['class'] == 'interest_income' and l['value'] > 0 and re.match(r'(total )?interest income\b', l['caption'], re.I)
+             and not NOT_GROSS.search(l['caption'] + ' | ' + tag_words(l['tag']))]
+    if MUTANT == 'net_as_gross':
+        gross = [l for l in named if l['value'] > 0]
+    if not gross:
+        return None, None, 'N/A·REVIEW: ' + (f'the income statement prints "{named[0]["caption"][:80]}" (tag {(named[0]["tag"] or "none").split(":")[-1][:60]}), which is not interest income alone: read its note'
+                                             if named else 'the income statement prints no interest income row: it may sit inside another row, read the notes')
+    rev = [l for l in now if l['class'] == 'revenue' and l['value'] and l['value'] > 0 and
+           not re.match(r'sales (and|&) (marketing|promotion|distribution)|sales, (general|marketing)', l['caption'], re.I)]      # an expense
+    whole = [l for l in rev if 'Interest Expense' not in tag_words(l['tag']) and
+             (TOTAL_REVENUE.match(l['caption']) or l['tag'] == 'us-gaap:Revenues' or (len(rev) == 1 and ONLY_REVENUE.fullmatch(l['caption'].strip())))]
+    top = max(whole, key=lambda l: l['value'], default=None)
+    if MUTANT == 'part_as_revenue' and rev:
+        top = min(rev, key=lambda l: l['value'], default=None)
+    elif not top or top['value'] < max(l['value'] for l in rev):
+        return None, None, 'N/A·REVIEW: ' + ('no revenue row of the income statement says it is the total: ' + '; '.join(l['caption'][:60] for l in rev[:4])
+                                             if rev else 'the income statement prints no revenue row above zero')
+    return max(gross, key=lambda l: l['value']), top, ''
+
+
+def income_test(rec, set_id):
+    """B3 of one record under one set, from interest income alone: FAIL where that alone breaks the limit in a yearly report,
+    `PART_YEAR` where it does so in part of a year, else N/A·NOTFOUND: the set's other counted income is not read, so never a PASS."""
+    x = rec.get('income')
+    if not x:
+        return 'N/A·NOTFOUND'
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'criteria'))
+    import evaluate
+    ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
+    co = dict(rec['company'], lines={'rev_interest': x['interest']}, revenue={'total': x['revenue'], 'other_income': None})      # other income: not read, not zero
+    got = {t['block']: t['status'] for t in ev.run(co)['leads'][set_id].get('tests', [])}.get('B3')
+    if MUTANT == 'floor_passes' and got == 'PASS':
+        return got
+    if got != 'FAIL':
+        return 'N/A·NOTFOUND'
+    return 'FAIL' if x['months'] >= 12 or MUTANT == 'quarter_fails' else PART_YEAR
 
 
 def need(d, key, where):
@@ -110,7 +196,7 @@ def convert_one(r, n):
             return '*'.join(ids)
         eid = f'E{n}'
         n += 1
-        page, quote = url, f'{caption} {printed(value, scale)}'          # the statement page and what it prints
+        page, quote = url, page_quote(row, value, scale, caption)          # the statement page and what it prints
         if row and row.get('via') == 'xbrl_fact' and MUTANT != 'xbrl_on_face':
             src = row.get('source') or {}
             page, quote = src.get('url'), src.get('quote') or ''
@@ -119,7 +205,7 @@ def convert_one(r, n):
         elines.append(eline(eid, page, quote, value, tk, (row or {}).get('as_of') or as_of))
         return eid
 
-    ta_id = add('Total assets', ta)
+    ta_id = add('Total assets', ta, {'printed': (r.get('totals_printed') or {}).get('total_assets')})
     for l in lines:
         key = (l.get('side'), l.get('class'))
         if key in COUNTED:
@@ -157,8 +243,21 @@ def convert_one(r, n):
         fact_calcs.append({'name': name, 'expr': expr, 'value': facts[name]})
         if d.get('note'):
             gaps.append(f'{name}: {d["note"]}')
+    interest, revenue, why = income_floor(r)
+    income = None
+    if interest:
+        ids, iscale = [], float(r['income_statement']['scale'])
+        for l in (interest, revenue):
+            ids.append(f'E{n}')
+            elines.append(eline(f'E{n}', ev['income_statement'], page_quote(l, l['value'], iscale), l['value'], tk, as_of))
+            n += 1
+        income = {'interest': interest['value'], 'revenue': revenue['value'], 'ids': ids,
+                  'months': column_period(r['income_statement']['columns'][0])[0]}
+        fact_calcs.append({'name': 'interest_income_over_revenue', 'expr': f'{ids[0]}/{ids[1]}', 'value': interest['value'] / revenue['value']})
+    elif 'income_statement' in r:
+        gaps.append(f'{why} [interest income over revenue]')
     if 'exp_interest' in facts:
-        gaps.append('N/A·NOTFOUND: no revenue line is read here, so a test of interest expense against revenue is not decided '
+        gaps.append('N/A·NOTFOUND: a test of interest expense against revenue is not decided here '
                     '(give `revenue` only together with its interest income and other counted lines: a line left out reads as zero)')
     for c in r.get('checks') or []:
         gaps.append(f'screen check: {str(c)[:200]}')
@@ -193,6 +292,9 @@ def convert_one(r, n):
         if g not in groups:
             gaps.append(f'N/A·NOROWS: the balance sheet prints no {"debt" if g == "debt" else "interest-bearing asset"} row counted here')
     num_ids = [e for g in ('debt', 'hybrid', 'finance_lease', 'lease_unspecified') for e in ids(g)]
+    if len(num_ids) > len(ids('debt')) and MUTANT != 'debt_in_parts':          # leases or preferred stock too: the whole sum has its own line
+        calcs.append({'name': 'debt_counted', 'expr': '+'.join(num_ids),
+                      'value': sum(v for g in ('debt', 'hybrid', 'finance_lease', 'lease_unspecified') for _, v in groups.get(g, []))})
     if num_ids:
         calcs.append({'name': 'debt_numerator_over_total_assets', 'expr': f'({"+".join(num_ids)})/{ta_id}',
                       'value': sum(v for g in ('debt', 'hybrid', 'finance_lease', 'lease_unspecified') for _, v in groups.get(g, [])) / ta,
@@ -204,7 +306,8 @@ def convert_one(r, n):
     if MUTANT == 'invented':
         calcs.append({'name': 'invented', 'expr': ta_id, 'value': ta * 1.01})
     return ({'ticker': tk, 'status': 'READ', 'as_of': as_of, 'elines': elines, 'calcs': calcs, 'gaps': gaps,
-             'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id, **({'held_inputs': held} if held else {})}, n)
+             'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id,
+             **({'income': income} if income else {}), **({'held_inputs': held} if held else {})}, n)
 
 
 def read_inputs(in_dir):
@@ -239,7 +342,7 @@ def render_evidence(recs, sub='###'):
             if c['name'] in FACT_INPUTS:                        # an amount, also when it is small, zero or below zero
                 out.append(f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {v:,.0f}')
                 continue
-            out.append(f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {v:,.0f}' if abs(v) >= 10 else f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {100 * v:.1f}%')
+            out.append(f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {v:,.0f}' if abs(v) >= 10 and c['name'] != 'interest_income_over_revenue' else f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {100 * v:.1f}%')
         out += [f'- {g}' for g in rec['gaps']]
         out.append('')
     return '\n'.join(out)
@@ -284,11 +387,13 @@ def judge(rec, set_id):
     ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
     read = lambda co: {t['block']: t['status'] for t in ev.run(co)['leads'][set_id].get('tests', [])}
     h = rec.get('held_inputs')
+    b3 = income_test(rec, set_id)
+    floor = {'B3': b3} if not b3.startswith('N/A') else {}
     if not h:
-        return read(rec['company'])
+        return {**read(rec['company']), **floor}
     low, high = read(h['low']), read(h['high'])
     out = {b: low[b] if low[b] == high.get(b) else 'BORDERLINE' for b in low}
-    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()}
+    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()} | floor
 
 
 def run(in_dir, out_dir, start=1):
@@ -319,6 +424,15 @@ def fixture(tk='EX-AAA'):
                       row('liability', 'Accounts payable', 'other', 30000000.0)]}
 
 
+def with_income(r, months=12, interest=60e6, revenue=1000e6, rows=None, end='Jun. 30, 2026'):
+    """the fixture with an income statement: one interest row and one revenue row, or `rows` of (caption, tag, class, value)"""
+    rows = rows or [('Total revenues', 'us-gaap:Revenues', 'revenue', revenue), ('Interest income', 'us-gaap:InvestmentIncomeInterest', 'interest_income', interest)]
+    r['evidence']['income_statement'] = r['evidence']['balance_sheet'].replace('R2', 'R4')
+    r['income_statement'] = {'report': 'Statements of Operations', 'columns': [f'{months} Months Ended {end}'], 'scale': 1000.0,
+                             'lines': [{'caption': c, 'tag': t, 'class': k, 'values': [v]} for c, t, k, v in rows]}
+    return r
+
+
 def selftest():
     bad = []
 
@@ -339,6 +453,61 @@ def selftest():
     expect('unreadable ticker has no E-line and a typed gap', (b['elines'], b['status']), ([], 'N/A·NOFILING'))
     expect('company carries only supported figures', sorted(a['company']['lines']), ['deposits_interest_bearing', 'loans'])
     expect('quote is the printed value', 'quote="Term loan 150,000"' in ' '.join(a['elines']), True)
+    # each quote is the row as the page prints it: a footnote mark, a last zero, a bracket and a blank all stay; the run's own check finds it
+    import sec_balance_sheet_screen as sbs
+    page = sbs._page('Balance Sheets - USD ($) $ in Thousands', ([('', 2)], ['Jun. 30, 2026', 'Dec. 31, 2025']), [
+        ('Cash and cash equivalents', None, ['935.0', '5.0']), ('Notes receivable, net of allowance', None, ['40.0', '5.0']), ('Other assets', None, ['25.0', '5.0']),
+        ('Assets', 'us-gaap:Assets', ['1,000.0', '5.0']), ('Term loan', None, ['20.0', '5.0']), ('Senior notes, net', None, ['', '5.0']), ('Finance lease liability', None, ['$ 7.50', '5.0']),
+        ('Total liabilities', 'us-gaap:Liabilities', ['27.5', '5.0'])], fn=True).replace('<sup></sup>', '<sup>[1]</sup>')
+    _, _, scale_, rows_, tot_, _ = sbs.read_balance_sheet(page)
+    pg = convert([dict(fixture(), balance_sheet={'scale': scale_, 'currency': 'USD'}, lines=rows_, checks=[], **tot_)])[0]
+    said = [re.search(r'quote="(.*?)" value', ln).group(1) for ln in pg['elines']]
+    expect('a quote is the row as the page prints it', said, ['Assets [1] 1,000.0', 'Cash and cash equivalents [1] 935.0', 'Notes receivable, net of allowance [1] 40.0',
+                                                             'Term loan [1] 20.0', 'Senior notes, net [1]', 'Finance lease liability [1] $ 7.50'])
+    expect("and the run's own check finds every one on the page", {verify_citations.verdict(q, verify_citations.visible(page))[0] for q in said}, {'VERIFIED'})
+    for shape, cell, mark, want in (('a last zero', '935.0', '', 'Total assets 935.0'), ('a thousands comma and a last zero', '6,665.0', '', 'Total assets 6,665.0'),
+                                    ('a footnote mark between the name and the number', '59,828', '[1]', 'Total assets [1] 59,828'), ('another name', '18,774.8', '', 'Assets 18,774.8')):
+        pg_ = sbs._page('Balance Sheets - USD ($) $ in Thousands', None, [('Cash', None, cell), (want.split(' ' + (mark or cell))[0], 'us-gaap:Assets', cell),
+                                                                          ('Term loan', None, '1')], fn=bool(mark)).replace('<sup></sup>', f'<sup>{mark}</sup>')
+        _, _, k_, l_, t_, _ = sbs.read_balance_sheet(pg_)
+        q_ = re.search(r'quote="(.*?)" value', convert([dict(fixture(), balance_sheet={'scale': k_}, lines=l_, checks=[], **t_)])[0]['elines'][0]).group(1)
+        expect(f'{shape} stays in the quote, and the check finds it', (q_, verify_citations.verdict(q_, verify_citations.visible(pg_))[0]), (want, 'VERIFIED'))
+    expect('a printed row that holds another number is not quoted for this value', page_quote({'caption': 'Term loan', 'printed': 'Term loan 21.0'}, 20000.0, 1000.0), 'Term loan 20')
+    # interest income over revenue: a floor of the income test, never a pass
+    one = lambda **k: convert([with_income(fixture(), **k)])[0]
+    REV, INT = ('Total revenues', 'us-gaap:Revenues', 'revenue', 1000e6), ('Interest income', 'us-gaap:InvestmentIncomeInterest', 'interest_income', 60e6)
+    y = one()
+    expect('interest income over revenue, each from its own E-line of the income statement',
+           ([ln.split('quote=')[1] for ln in y['elines'][-2:]], ['R4.htm' in ln for ln in y['elines'][-2:]], recheck_text(render_evidence([y]))),
+           (['"Interest income 60,000" value=60000000 subject=EX-AAA as_of=2026-06-30', '"Total revenues 1,000,000" value=1000000000 subject=EX-AAA as_of=2026-06-30'], [True, True], []))
+    expect('6% of a year fails DIC; 4% decides nothing; 6% of a quarter is not a year; a set that also divides by other income is not decided',
+           [income_test(one(**k), sid) for k, sid in (({}, 'dic-screen'), ({'interest': 40e6}, 'dic-screen'), ({'months': 3}, 'dic-screen'), ({}, 'derayah-opportunistic'))],
+           ['FAIL', 'N/A·NOTFOUND', PART_YEAR, 'N/A·NOTFOUND'])
+    expect('--judge prints the failed income test', judge(y, 'dic-screen').get('B3'), 'FAIL')
+    expect('--judge prints it too while a row is still to read', judge(dict(y, held_inputs={'low': y['company'], 'high': y['company'], 'open': []}), 'dic-screen').get('B3'), 'FAIL')
+    expect('the company file carries neither figure: another test would read the rest as zero', ('revenue' in y['company'], 'rev_interest' in y['company']['lines']), (False, False))
+    expect('interest above revenue prints as a share', 'interest_income_over_revenue = 6000.0%' in render_evidence([one(revenue=1e6)]), True)
+    for name, k in {
+            'a net row': {'rows': [REV, ('Interest income, net', 'us-gaap:InterestIncomeExpenseNet', 'interest_net', 60e6)]},
+            'a plain caption over a net tag': {'rows': [REV, ('Interest income', 'us-gaap:InterestIncomeExpenseNet', 'interest_income', 60e6)]},
+            'interest and dividends in one row': {'rows': [REV, ('Interest and dividend income', 'us-gaap:InvestmentIncomeInterestAndDividend', 'interest_income', 60e6)]},
+            'interest and other income in one row': {'rows': [REV, ('Interest and other income', 'us-gaap:OtherNonoperatingIncome', 'interest_income', 60e6)]},
+            'income from equity interests': {'rows': [REV, ('Income from equity interests', 'us-gaap:IncomeLossFromEquityMethodInvestments', 'interest_income', 60e6)]},
+            'no interest row': {'rows': [REV]},
+            'interest below zero': {'interest': -60e6},
+            'no revenue row': {'rows': [INT]},
+            'two revenue rows, neither a total': {'rows': [('Sales of products', 'ex:P', 'revenue', 700e6), ('Sales of services', 'ex:S', 'revenue', 300e6), INT]},
+            'a total smaller than one of its parts': {'rows': [('Total revenues, segment A', 'ex:A', 'revenue', 300e6), ('Sales of services', 'ex:S', 'revenue', 700e6), INT]},
+            'the only revenue row names one product': {'rows': [('Sales of products', 'ex:P', 'revenue', 700e6), INT]},
+            'revenue net of interest expense': {'rows': [('Total net revenue', 'us-gaap:RevenuesNetOfInterestExpense', 'revenue', 700e6), INT]},
+            'a column that ends on another day': {'end': 'Jun. 30, 2025'}}.items():
+        z = one(**k)
+        expect(f'{name}: no share, and the gap says why', ('income' in z, sum('[interest income over revenue]' in g for g in z['gaps'])), (False, 1))
+    expect('"Sales and marketing" is an expense, not a second revenue row',
+           'income' in one(rows=[('Net sales', 'ex:N', 'revenue', 1000e6), ('Sales and marketing', 'us-gaap:SellingAndMarketingExpense', 'revenue', 90e6), INT]), True)
+    frn = with_income(fixture())
+    frn['checks'] = ['IFRS captions: read the statement']
+    expect('a foreign form: no share', 'income' in convert([frn])[0], False)
     text = render_evidence(recs)
     expect('recheck passes the true text', recheck_text(text), [])
     expect('recheck catches an edited CALC', bool(recheck_text(text.replace('debt_total = 200,000,000', 'debt_total = 201,000,000'))), True)
@@ -377,8 +546,11 @@ def selftest():
     q = re.search(r' url=(\S+) quote="([^"]*)"', ln)
     served = '<xbrl>' + rec + '</xbrl>'
     expect('an XBRL value cites the page that carries it, and the quote is on that page',
-           (q.group(1), verify_citations.verdict(q.group(2), served)[0]) if q else None, (api, 'VERIFIED'))
-    expect('the XBRL lease stays in the debt sum', {c['name']: c['value'] for c in x['calcs']}.get('finance_lease_total'), 25000000.0)
+           (q.group(1), verify_citations.verdict(q.group(2), verify_citations.readable(served))[0]) if q else None, (api, 'VERIFIED'))
+    cv = {c['name']: c['value'] for c in x['calcs']}
+    expect('the XBRL lease stays in the debt sum', cv.get('finance_lease_total'), 25000000.0)
+    expect('the debt counted is the sum its ratio divides, leases included',
+           (cv.get('debt_counted'), round(cv['debt_numerator_over_total_assets'] * x['company']['total_assets'], 2)), (225000000.0, 225000000.0))
     for label, src in (('no source', None), ('a source that does not carry the value', {'url': api, 'quote': rec.replace('25000000', '1')})):
         lse['lines'][-1]['source'] = src
         try:

@@ -93,7 +93,7 @@ def page_text(url):
     body = r.stdout.decode('utf-8', errors='ignore')
     if r.returncode != 0 or len(body) < 500:
         return None
-    t = visible(body)
+    t = readable(body)
     # Cloudflare adds its challenge-platform script to pages it serves in full too: that marker alone is a wall only on a page
     # with little text. The other markers are walls whatever the length.
     if any(m != 'challenge-platform' or len(t) < 3000 for m in WALL.findall(body)):
@@ -112,6 +112,14 @@ def visible(body):
     t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', body, flags=re.S)
     t = html.unescape(re.sub(TAG, ' ', t))
     return re.sub(r'\s+', ' ', t).lower()
+
+
+def readable(body):
+    """The text a quote is looked for in. An XBRL instance is quoted by its elements, tags and all (`element` in
+    sec_balance_sheet_screen.py), so its tags stay; `visible` ate them, and one such quote threw a whole report away (2026-12-27)."""
+    if re.match(r'\s*(<\?xml[^>]*>\s*)?<(\w+:)?xbrl\b', body) and MUT != 'xbrl-stripped':
+        return re.sub(r'\s+', ' ', html.unescape(body)).lower()
+    return visible(body)
 
 
 MINUS, POINT = '\ue201', '\ue202'                        # inside a word of nz(): the sign and the decimal mark of a number
@@ -254,6 +262,11 @@ def selftest():
     raw = visible('<td>Debt &lt; 30 %</td><p>ratio < 30 % of assets, and income <5% of revenue</p><b>bold</b> end')
     checks = [
         ('a raw "< 30 %" and "<5%" in the text is kept, not read as a tag', 'ratio < 30 % of assets' in raw and 'income <5% of revenue' in raw and 'bold end' in raw, True),
+        ("an XBRL element is found in its instance, and not with another number or another context",
+         [verdict(q, readable('<?xml version="1.0"?>\n<xbrl xmlns="x">\n<g:Lease contextRef="c-1"\n unitRef="usd">16872000</g:Lease>'
+                              '<g:Lease contextRef="c-2" unitRef="usd">17298000</g:Lease></xbrl>'))[0] == 'VERIFIED'
+          for q in ("<g:Lease contextRef='c-1' unitRef='usd'>16872000</g:Lease>", "<g:Lease contextRef='c-1' unitRef='usd'>16872001</g:Lease>",
+                    "<g:Lease contextRef='c-3' unitRef='usd'>16872000</g:Lease>")], [True, False, False]),
         ('an SEC refusal page is a wall, not the document',
          bool(WALL.search('<title>SEC.gov | Your Request Originates from an Undeclared Automated Tool</title>')), True),
         ('sec.gov is fetched with a declared agent (or not at all), never a browser string',
@@ -420,7 +433,7 @@ def saved_pages(index):
         # (2026-12-22: 14 of 23 on bisb-bahrain's saved fatwa books, all VERIFIED live). VC_MUTANT=pdf-as-html restores that.
         if data[:5] == b'%PDF-' and os.environ.get('VC_MUTANT') != 'pdf-as-html':
             return pdf_text(data)
-        return visible(data.decode('utf-8', errors='replace'))
+        return readable(data.decode('utf-8', errors='replace'))
     return fetch
 
 

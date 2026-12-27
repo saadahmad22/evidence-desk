@@ -175,7 +175,8 @@ TOTAL_ROW = re.compile(r'\bclass\s*=\s*["\']?r[eo]u\b', re.I)   # SEC's style fo
 
 def parse_page(page):
     """An R page -> (title, column labels, rows). Only the statement's own table: the hidden definition tables after it
-    are not rows. Each row: {caption, tag, cells, total_row}, cells[j] under cols[j]; total_row is SEC's own mark that
+    are not rows. Each row: {caption, tag, cells, lead, total_row}, cells[j] under cols[j]; lead is the caption with its footnote
+    mark, as the page prints it; total_row is SEC's own mark that
     the filing labels the row a total (class "reu"/"rou", ruled above). A page with footnotes has a marker column after
     the caption, under the title's colspan: read as the first period column, it made every row blank."""
     m = re.search(r'<table[^>]*class="report"[^>]*>(.*?)</table>', page, re.S | re.I)
@@ -190,7 +191,7 @@ def parse_page(page):
             off = max(1, head[0][0][1]) if head and head[0] else 1  # caption + footnote-marker columns
             tg = re.search(r"defref_([A-Za-z0-9-]+?)_([A-Za-z0-9]+)'", tds[0])
             rows.append({'caption': text(tds[0]), 'tag': f'{tg.group(1)}:{tg.group(2)}' if tg else None,
-                         'cells': [text(c) for c in tds[off:]], 'total_row': bool(TOTAL_ROW.search(attrs))})
+                         'cells': [text(c) for c in tds[off:]], 'lead': ' '.join(filter(None, map(text, tds[:off]))), 'total_row': bool(TOTAL_ROW.search(attrs))})
     title = head[0][0][0] if head and head[0] else ''
     cols = []
     if head:
@@ -202,6 +203,12 @@ def parse_page(page):
         else:
             cols = [c for c, _ in first]
     return title, cols, rows
+
+
+def as_printed(r, j=0):
+    """a row's own words up to column j ('Total assets [1] 59,828.0'): what a check of the quote finds on the page. A quote put
+    together from the caption and the number drops the footnote mark and the last zero, and is then on no page"""
+    return ' '.join(x for x in [r['lead'], *r['cells'][:j + 1]] if x)
 
 
 SCALE = {'thousands': 1e3, 'millions': 1e6, 'billions': 1e9}
@@ -448,7 +455,7 @@ def read_balance_sheet(page):
                          and not NOT_MONEY.search((r['tag'] or '').split(':')[-1])), default=0)
     side, heading, lines, checks = 'asset', None, [], []
     eq_by_heading = False       # equity entered on a heading (not after "Total liabilities"): its total may close it
-    totals = {'total_assets': None, 'total_liabilities': None}
+    totals = {'total_assets': None, 'total_liabilities': None, 'totals_printed': {}}
     if vc:
         checks.append(f'the first period column ("{cols[0] if cols else "?"}") is nearly blank: the values are read from column '
                       f'{vc + 1} ("{cols[vc] if len(cols) > vc else "?"}") — confirm it is the period end')
@@ -466,6 +473,7 @@ def read_balance_sheet(page):
         tl = (tag or '').split(':')[-1]
         if side != 'after' and is_side_total('assets', cap, tl):
             totals['total_assets'] = v * money if v is not None else None
+            totals['totals_printed']['total_assets'] = as_printed(r, vc)
             side, heading, window, local = 'liability', None, [], []
             continue
         if side != 'after' and (re.match(r'total liabilities\s*(and|&)', cap, re.I) or tl.startswith('LiabilitiesAnd')):
@@ -476,6 +484,7 @@ def read_balance_sheet(page):
             continue
         if side == 'liability' and is_side_total('liabilities', cap, tl):
             totals['total_liabilities'] = v * money if v is not None else None
+            totals['totals_printed']['total_liabilities'] = as_printed(r, vc)
             side, heading, window, local = 'equity', None, [], []
             eq_by_heading = False
             continue
@@ -491,7 +500,7 @@ def read_balance_sheet(page):
             continue
         less = bool(v and v > 0 and re.match(r'less\b', cap, re.I))
         v = -v if less else v                                 # "Less ..." printed positive is still subtracted
-        line = {'side': side, 'caption': cap, 'tag': tag, 'value': (v or 0.0) * money, 'raw': v or 0.0}
+        line = {'side': side, 'caption': cap, 'tag': tag, 'value': (v or 0.0) * money, 'raw': v or 0.0, 'printed': as_printed(r, vc)}
         if less:
             line['less_printed_positive'] = True
         if v is None:                                         # captioned, blank this period: 0, not last period's
@@ -1069,7 +1078,7 @@ def read_income(page):
         elif re.search(r'investment income|dividend income', t, re.I):
             cls = 'investment_income'
         if cls:
-            out.append({'caption': cap, 'tag': r['tag'], 'class': cls,
+            out.append({'caption': cap, 'tag': r['tag'], 'class': cls, 'printed': as_printed(r),
                         'values': [None if num(c) is None else num(c) * money for c in r['cells']]})
     return title, cols, out
 
@@ -1243,9 +1252,10 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
                           'exceed net liquid assets per share')
     inc = pick(reps, INCOME, avoid=r'comprehensive') or pick(reps, INCOME + r'|comprehensive (income|loss)')
     if inc:
-        _, icols, ilines = read_income(get(base + inc['file'], ua))
+        ipage = get(base + inc['file'], ua)
+        ititle, icols, ilines = read_income(ipage)
         out['evidence']['income_statement'] = base + inc['file']
-        out['income_statement'] = {'report': inc['name'], 'columns': icols, 'lines': ilines}
+        out['income_statement'] = {'report': inc['name'], 'columns': icols, 'lines': ilines, 'scale': scales(ititle)[0]}
         if unexplained_interest(out['debt_side'], ilines):
             checks.append('interest expense is reported but no debt row was classified, or the ones that were hold 0 — read the debt note: a loan '
                           'can sit under a caption no filter recognises')
@@ -1669,8 +1679,9 @@ def selftest():
                              ('Long-term debt obligations', 'us-gaap:LongTermDebtNoncurrent', '600'),
                              ('Total liabilities', 'us-gaap:Liabilities', '620')])
     _, _, _, h_lines, h_tot, h_checks = read_balance_sheet(hp)
+    two = lambda t: {k: v for k, v in t.items() if k != 'totals_printed'}
     expect('"Total assets held-for-sale" is a line, not the total; trade receivables are not cash-like whatever the tag',
-           (h_tot, sums(h_lines)['debt_side']['debt'], {l['caption']: l['class'] for l in h_lines}.get('Trade receivables, net'),
+           (two(h_tot), sums(h_lines)['debt_side']['debt'], {l['caption']: l['class'] for l in h_lines}.get('Trade receivables, net'),
             [c for c in h_checks if 'confirm' not in c]),
            ({'total_assets': 658_000.0, 'total_liabilities': 620_000.0}, 608_000.0, 'other', []))
     hp2 = _page(title, None, [('Cash', None, '162'), ('Total assets held-for-sale', None, '38'), ('Total assets', None, '200'),
@@ -1685,7 +1696,7 @@ def selftest():
            ([(l['caption'], l['side']) for l in h3[3]], h3[4]['total_assets']),
            ([('Cash', 'asset'), ('Total assets of the business being sold', 'asset')], 200_000.0))
     expect('...and the same rows with no XBRL tag: the caption alone decides',
-           (h2_tot, sums(h2_lines)['debt_side']['debt']), ({'total_assets': 200_000.0, 'total_liabilities': 612_000.0}, 600_000.0))
+           (two(h2_tot), sums(h2_lines)['debt_side']['debt']), ({'total_assets': 200_000.0, 'total_liabilities': 612_000.0}, 600_000.0))
     xl = _page('Statement of Financial Position - USD ($)', None,
                [('Cash and Cash Equivalent', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '3,600'),
                 ('Short-Term Investments', 'us-gaap:ShortTermInvestments', '45,478'),
@@ -1699,7 +1710,7 @@ def selftest():
                 ('Liabilities and Equity', 'us-gaap:LiabilitiesAndStockholdersEquity', '52,449')])
     _, _, _, x_lines, x_tot, x_checks = read_balance_sheet(xl)
     expect('XBRL standard labels ("Assets", "Liabilities") split the sides; Treasury Stock is equity, not an asset',
-           (x_tot, sums(x_lines)['debt_side']['debt'], sums(x_lines)['asset_side']['excluded'],
+           (two(x_tot), sums(x_lines)['debt_side']['debt'], sums(x_lines)['asset_side']['excluded'],
             [c for c in x_checks if 'confirm' not in c]),
            ({'total_assets': 52_449.0, 'total_liabilities': 1_000.0}, 100.0, 0.0, []))
     # ---- Real filings' rows, figures and SEC row styles as printed.

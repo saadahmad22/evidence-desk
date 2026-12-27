@@ -255,6 +255,22 @@ def close_only(set_id):
     return all(v.get('denominator') == 'market_cap' and v.get('windows') == ['spot'] for v in set_values(set_id).values())
 
 
+def bad_quotes(said, cites):
+    """The quotes the checker did not find, each with its page: no report is written, so the error is the only place that can name them."""
+    lines = [x.split() for x in said.splitlines()]
+    ids = [x[0] for x in lines if len(x) > 2 and x[2] in ('NOT-FOUND', 'PARTIAL')]
+    if not ids or MUTANT == 'bad-quote-unnamed':
+        return ''
+    by = {c.get('id'): c for c in json.loads(Path(cites).read_text(encoding='utf-8'))['citations']}
+    named = [f'"{str(by[i].get("quote"))[:160]}" on {by[i].get("url")}' for i in ids[:5] if i in by]
+    return f'{len(ids)} quote(s) not found on their page: ' + '; '.join(named) + ('; and more' if len(ids) > 5 else '') + '. '
+
+
+def short(caption):
+    """A row's name for a list: a long one ends before its bracket, never in the middle of a date."""
+    return caption if len(caption) <= 70 or MUTANT == 'caption-whole' else caption.split(' (')[0][:70]
+
+
 def undecided(check, total=False):
     hits = [row[-1] if total else row[1] for row in OPEN_CHECKS if re.search(row[0], check)]
     if not hits:
@@ -322,8 +338,11 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
 
     def read(company):
         res = ev.run(company)
-        got = {t['block']: t['status'] for t in res['leads'][set_id].get('tests', []) if t['block'] in BOTH}
-        return res['combined'], {b: got.get(b, 'N/A·NOTFOUND') for b in BOTH}
+        tests = res['leads'][set_id].get('tests', [])
+        got = {t['block']: t['status'] for t in tests if t['block'] in BOTH}
+        unread = list(dict.fromkeys(t['block'] for t in tests if t['status'].startswith('N/A')))
+        return res['combined'], {b: got.get(b, 'N/A·NOTFOUND') for b in BOTH}, unread
+    names = {x['id']: x['test'] for x in json.loads((ROOT / 'criteria/blocks.json').read_text(encoding='utf-8'))['blocks']}
     out = {}
     for s, r in zip(screens, recs):
         if r['ticker'] not in tickers:
@@ -337,8 +356,8 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
                   and row['value'] > 0 and MAY_HOLD_DEBT.search(row.get('caption') or '')] if total_set and MUTANT != 'inside-ignored' else []
         for row in inside:
             lines['operating_lease'] = lines.get('operating_lease', 0) + row['value']
-        low, a = read(r['company'])
-        high, b = read(dict(r['company'], lines=lines))
+        low, a, unread = read(r['company'])
+        high, b, _ = read(dict(r['company'], lines=lines))
         if MUTANT == 'review-ignored' or off:
             high, b = low, a
         merged = {k: a[k] if a[k] == b[k] else 'BORDERLINE' for k in a}
@@ -351,7 +370,7 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
             r['gaps'].append(f'{tests_word} tests held, no PASS: {old}')
         for k in BOTH:
             if a[k] != b[k] and MUTANT != 'reason-dropped':
-                still = [row['caption'][:70] for row in s.get('lines') or [] if row.get('class') == 'review' and row['value']
+                still = [short(row['caption']) for row in s.get('lines') or [] if row.get('class') == 'review' and row['value']
                          and row.get('side') == ('liability' if k == 'B1' else 'asset')]
                 r['gaps'].append(f'{k}: the rows still to read change the result ({a[k]} without them, {b[k]} with them): BORDERLINE'
                                  + (f'. Read: {"; ".join(still)}' if still else ''))
@@ -371,6 +390,7 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
             merged[t] = 'BORDERLINE' if merged[t] == 'PASS' else merged[t]
         if held:
             total = 'BORDERLINE' if total == 'PASS' else total
+        r['unread'] = [f'{k} ({names[k]})' for k in unread]           # said once every test is decided: `open_tests`
         verdicts[r['ticker']] = total
         out[r['ticker']] = merged
     return out
@@ -509,12 +529,45 @@ def screen_table(recs, verdicts, set_id, blocks):
             pc(c.get('interest_bearing_over_total_assets'), 'B2'), blocks[r['ticker']]['B2'], verdicts[r['ticker']]]) + ' |')
     return L + ['', "B1 counts every lease as debt, operating leases included, and B2 counts all cash: the set's own words are \"total conventional "
                 'debt" and "cash". The accounts are the latest audited annual report.',
-                'The set result is never PASS from this job: it does not read the income test (B3) or the business activity (B7). '
+                'The set result is never PASS from this job: of the income test (B3) it reads interest income only, and it does not read the business activity (B7). '
                 'The reading pass is a separate run (/quick-read) over findings held under this set.']
 
 
+def open_tests(recs, verdicts, decided):
+    """A line for each name whose set result is still open: the tests that leave it open. Written last: a test decided after the engine's
+    run ({ticker: {block: status}}) is no longer open, and a name that fails on it has its result."""
+    for r in recs:
+        total, done = str(verdicts.get(r['ticker'])), decided.get(r['ticker'], {})
+        left = [x for x in r.get('unread') or [] if done.get(x.split(' ')[0], 'N/A').startswith('N/A')]
+        if (total.startswith('N/A') or MUTANT == 'open-line-early') and left and MUTANT != 'open-test-unnamed':
+            r['gaps'].append(f'set result {total if MUTANT != "open-line-early" else "N/A·NOTFOUND"}: not decided yet: {", ".join(left)}')
+
+
+def income_lines(recs, income, set_id):
+    """the table of the income test (B3): interest income alone, one part of what the set counts, so FAIL or not decided"""
+    rows = [r for r in recs if r.get('income')]
+    if not rows:
+        return []
+    import evaluate
+    b3 = evaluate.build([set_id], 'all', str(ROOT / 'criteria' / 'sets')).sets[set_id]
+    limit = b3.state('B3', 'threshold').value
+    lim = f'limit {b3.state("B3", "comparator").value} {100 * limit:g}%' if limit is not None else 'no limit in this set'
+    L = ['', '## Income test (B3): interest income alone', '',
+         'Interest is only one part of the income this test counts. So a share over the limit fails, and a share under it decides nothing: '
+         'read what else the company earns.', '',
+         f'| Ticker | Months | Interest income | Revenue | Interest ÷ revenue ({lim}) | B3 |', '|---|---|---|---|---|---|']
+    for r in rows:
+        x = r['income']
+        L.append(f'| {r["ticker"]} | {x["months"]} | {money(x["interest"], r.get("currency"))} ⟨{x["ids"][0]}⟩ | {money(x["revenue"], r.get("currency"))} ⟨{x["ids"][1]}⟩ | '
+                 f'{pc(x["interest"] / x["revenue"], limit or 0)} ⟨CALC⟩ | {income[r["ticker"]]} |')
+    over = [r['ticker'] for r in rows if limit is not None and r['income']['interest'] / r['income']['revenue'] > limit and income[r['ticker']].startswith('N/A')]
+    if over and MUTANT != 'over-unexplained':
+        L += ['', f'- {", ".join(over)}: over the limit against revenue, and not decided: this set also divides by revenue plus other income, which is not read here.']
+    return L
+
+
 def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=True, live=False, verify=False, priced=None,
-           blocks=None, unused_prices=False, average=None):
+           blocks=None, unused_prices=False, average=None, income=None):
     plain = close_only(set_id)
     ver = SET_VERSION[set_id]
     L = [f'# RUN S: {date}', '',
@@ -541,7 +594,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
         c = {x['name']: x for x in r['calcs']}
         eids = {e.split(']')[0][1:]: e for e in r['elines']}
         ta = r['ta_id']
-        debt = c.get('debt_total')
+        debt = c.get('debt_counted') or c.get('debt_total')         # the sum the ratio beside it divides
         dr, ir = c.get('debt_numerator_over_total_assets'), c.get('interest_bearing_over_total_assets')
         foreign = MUTANT != 'foreign-numbers' and any('IFRS captions' in x for x in r['checks'])      # a 20-F or 40-F: its classes are not
         no = 'N/A·CONFLICT (a foreign form: read the statement)' if foreign else 'N/A·NOROWS'          # reliable, so no share is printed
@@ -590,6 +643,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
     elif plain and priced is None:
         L += ['', '- WARNING (decides nothing): the 36-month average market value was not computed for any name: N/A·NOTOOL (there is no '
               'INPUTS/prices.csv). B1 and B2 are not decided either.']
+    L += income_lines(recs, income or {}, set_id)
     L += ['', '## Gaps (each typed; nothing here is a number)']
     for r in recs:
         for g in r['gaps']:
@@ -679,6 +733,11 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                           dt.date.fromisoformat(date))
         if priced:
             judge_priced(screens, recs, priced, verdicts, set_id, dt.date.fromisoformat(date))
+        income = {r['ticker']: s2e.income_test(r, set_id) for r in recs if r['status'] == 'READ'}
+        for t, b3 in income.items():
+            if b3 == 'FAIL' and MUTANT != 'income-fail-dropped':      # a set that fails on one test fails
+                verdicts[t] = 'FAIL'
+        open_tests(recs, verdicts, {t: {'B3': b3} for t, b3 in income.items()})
         average = on_average(screens, recs, priced, set_id, dt.date.fromisoformat(date)) if plain and priced else None
         verified = 'not run (--offline); the E-lines are unverified against the filings'
         if verify and not any(r['elines'] for r in recs) and MUTANT != 'funds-need-quotes':     # funds only: there is no quote to fetch again
@@ -695,11 +754,11 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                 verified = (f'NOT VERIFIED: the SEC refused ({refused.group(1)}) while the quotes were being fetched again; the figures come from '
                             'the first reading only')
             elif r.returncode != 0 and MUTANT != 'bad-quote-kept':
-                raise RunError(f'verify_citations.py exit {r.returncode}: the run is INCOMPLETE, nothing written. {r.stdout[-300:]}')
+                raise RunError(f'verify_citations.py exit {r.returncode}: the run is INCOMPLETE, nothing written. {bad_quotes(r.stdout, cites)}{r.stdout[-300:]}')
             else:
                 verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
-                  chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks,
+                  chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks, income=income,
                   unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists(), average=average)
     if not engine:                               # no reading pass ran: the refresh suggestion ends this report (§1.6), written by code
         import refresh_suggestion as rs, run_quick_read as rq
@@ -941,16 +1000,24 @@ def selftest():
         t = priced_run(8_000_000)
         if '| 49.5% ⟨CALC⟩; 50.0% ⟨CALC⟩ | 24.8% ⟨CALC⟩ (with the rows to read 34.7% ⟨CALC⟩); 25.0% ⟨CALC⟩ (with the rows to read 35.0% ⟨CALC⟩) | FAIL | BORDERLINE |' not in t:
             bad.append(f'the ratios are not beside B1 and B2: {row(t)!r}')
+        want, clean = '- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income), B4 (illiquid floor)\n', [l for l in s['lines'] if l['class'] != 'review']
+        if priced_run(100_000_000, lines=clean, checks=[]).count(want) != 1:
+            bad.append('PASS, PASS and an open set result: the report must name the tests that leave it open, once')
+        inc = s2e.with_income(dict(s))                         # a year's interest income over the limit: the result is FAIL, and nothing is open
+        t = priced_run(100_000_000, lines=clean, checks=[], evidence=inc['evidence'], income_statement=inc['income_statement'])
+        if not re.search(r'\| EX-AAA \| 2026-06-30 .*\| FAIL \|\n', t) or 'set result' in t.split('## Gaps')[1]:
+            bad.append('a set result that fails on income alone must not be called open below')
         # life insurance no row shows (100 counted): 30 more breaks the limit at 404, not at 5,050; with no amount the PASS is held
         cash = [l for l in s['lines'] if l['class'] != 'review']
-        life = cash + [{'side': 'asset', 'caption': 'Cash value of life insurance', 'tag': 'ex:Tag', 'value': 30_000_000.0, 'class': 'review', 'via': None}]
+        life = cash + [{'side': 'asset', 'caption': 'Cash value of life insurance (CashSurrenderValueOfLifeInsurance at 2025-12-31, from another filing)',
+                        'tag': 'ex:Tag', 'value': 30_000_000.0, 'class': 'review', 'via': None}]
         for shares, lines, checks, want in ((8_000_000, life, [], '| FAIL | BORDERLINE |'), (100_000_000, life, [], '| PASS | PASS |'), (8_000_000, cash, [], '| FAIL | PASS |'),
                                             (8_000_000, cash, ['life insurance is tagged in this filing, no row shows it and no amount was found — read'], '| FAIL | BORDERLINE |')):
             t = priced_run(shares, lines=lines, checks=checks)
             if not row(t).endswith(want):
                 bad.append(f'life insurance, {shares} shares, checks {checks}: wanted {want} got {row(t)!r}')
-            if ('B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Cash value of life insurance' in t) != (lines is life and 'BORDER' in want):
-                bad.append('a BORDERLINE from a row to read must name the row')
+            if ('B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Cash value of life insurance\n' in t) != (lines is life and 'BORDER' in want):
+                bad.append('a BORDERLINE from a row to read must name the row, whole or up to its bracket')
             if ('B2 held, no PASS: by the screen check "life insurance is tagged' in t) != bool(checks):
                 bad.append('a BORDERLINE from a screen check must name the check')
         ev = priced_run(100_000_000, checks=['20-F: IFRS captions — the classes are less reliable; read the statement'])
@@ -1048,6 +1115,22 @@ def selftest():
         if want not in dic_report:
             bad.append(f"DIC's report changed: it lacks {want!r}")
     dry = 'SETS: derayah-opportunistic@0.1.0\n'
+    for sets, months, interest, b3 in ((plain, 12, 60e6, 'FAIL'), (plain, 12, 40e6, 'N/A·NOTFOUND'), (plain, 3, 60e6, s2e.PART_YEAR), (dry, 12, 60e6, 'N/A·NOTFOUND')):
+        name = f'income test, {sets.split("@")[0][6:]}, {months} months, {interest:,.0f} of interest'
+        try:
+            g, sd = std_fork(sets), Path(tempfile.mkdtemp(dir=tmp))
+            (sd / 'EX-AAA.json').write_text(json.dumps(s2e.with_income(s2e.fixture('EX-AAA'), months, interest)))
+            shutil.copy(fx / 'screens/EX-BBB.json', sd)
+            t = run(g, '2026-12-01', screen_dir=sd, verify=False)[0].read_text()
+        except Exception as e:  # noqa: BLE001
+            bad.append(f'{name}: {type(e).__name__}: {e}')
+            continue
+        row = next((ln for ln in t.splitlines() if ln.startswith(f'| EX-AAA | {months} |')), '')
+        result = next((ln.split('|')[-2].strip() for ln in t.splitlines() if re.match(r'\| EX-AAA \| \d{4}-', ln)), '')
+        if not row.endswith(f'| {interest / 1e7:.1f}% ⟨CALC⟩ | {b3} |') or (result == 'FAIL') != (b3 == 'FAIL') or 'limit ' not in t:
+            bad.append(f'{name}: wanted {b3}, got {row!r}, set result {result!r}')
+        if ('also divides by' in t) != (sets == dry):
+            bad.append(f'{name}: a share over the limit that decides nothing says why')
     refuse('dic beside a second set', lambda: run(std_fork('SETS: dic-screen@0.1.0, derayah-opportunistic@0.1.0\n'), '2026-12-03',
                                                   screen_dir=fx / 'screens', verify=False))
     line = lambda side, cap, cls, v: {'side': side, 'caption': cap, 'tag': 'ex:Tag', 'value': v, 'class': cls, 'via': None}
@@ -1083,7 +1166,7 @@ def selftest():
         if got(t2)[0] != '25.0% ⟨CALC⟩' or not re.search(r'\(E\d+\+E\d+\*E\d+\+E\d+\)/E1⟩ b1_debt_and_leases', t2):
             bad.append(f'total assets: preferred stock as shares times the amount per share: {got(t2)}')
         for want in ('## Screen: B1 and B2 divide by TOTAL ASSETS', 'no share price is used', '(limit < 30.000%)',
-                     'does not read the income test (B3) or the business activity (B7)', 'latest audited annual report', dry,
+                     'of the income test (B3) it reads interest income only, and it does not read the business activity (B7)', 'latest audited annual report', dry,
                      'b1_debt_and_leases_over_total_assets = 20.0%'):
             if want not in t:
                 bad.append(f'the total-assets report lacks {want!r}')
@@ -1186,7 +1269,9 @@ def selftest():
             def fake(a, **k):
                 v = any(str(x).endswith('verify_citations.py') for x in a)
                 asked_.append(v)
-                return type('R', (), {'returncode': rc if v else 0, 'stdout': out if v else '', 'stderr': ''})()
+                if not v:                                          # the E-lines are really turned into citations: a bad quote is named from them
+                    return real(a, **k)
+                return type('R', (), {'returncode': rc, 'stdout': out, 'stderr': ''})()
             out_ = io.StringIO()
             subprocess.run = fake
             try:
@@ -1204,6 +1289,8 @@ def selftest():
             code, t, said, _ = cited(rc, out)
             if code != 1 or t is not None:
                 bad.append(f'{what} must end the run with no report: exit {code}')
+            if what == 'a bad quote' and '"Total assets' not in cited(1, 'E1 filing NOT-FOUND 0/2 https://x\nEXIT 1: a quote is NOT-FOUND')[2]:
+                bad.append('the error of a bad quote must name the quote: no report is written that could')
         code, t, said, _ = cited(0, 'EXIT 0')
         if code != 0 or 'NOT VERIFIED' in (t or 'NOT VERIFIED') or 'NEEDS A HUMAN' in t:
             bad.append(f'a verified report must not be marked: exit {code}')

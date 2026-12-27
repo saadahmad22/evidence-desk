@@ -145,6 +145,8 @@ calls no model and commits nothing. A fund or a company the SEC does not know is
 - **`SEC_USER_AGENT`** is your name and contact address, which the SEC asks of every script: `export SEC_USER_AGENT="<name> <email>"`.
 - **A second run on the same date is refused**, so that no report is overwritten: move or delete `TESTS/RUN_S-<date>.md` first.
 - **If the SEC does not answer or refuses (403, 429)**, the run says so and writes nothing; try again later. Refused only at the last step, the report is kept and marked `NOT VERIFIED`, with the commands to finish it.
+- **Of the income test it reads interest income only.** Over the limit in a full year, the company fails. Under it, nothing is decided:
+  read what else the company earns. Where the filing gives no plain interest row, the report says so.
 - **It reads the balance sheet's own date.** A loan taken after that date is not seen: read the filings since then before you rely on a PASS.
 
 ## 2b · The price file, for the market-value tests (5 min, optional)
