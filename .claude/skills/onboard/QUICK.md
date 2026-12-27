@@ -46,7 +46,7 @@ Then ask, **one question a message** (8 is one, 9 is two), one line of why each;
 1. **The profile.** Read out `profiles/quick.json`'s summary and every line of its `cannot` list, in its words, which are plain ones, and `measured`
    (`null`: "how much of your plan it uses is not yet measured"). Leave out the word "profile". They want more → stop here and run SKILL.md.
 2. **The name on commits,** and the no-reply email (`<handle>@users.noreply.github.com`).
-3. **The URL of the private copy.** Check `gh repo view --json isPrivate` yourself; anything but `true`, or no copy yet → keep `repo_private`
+3. **The URL of the private copy.** Check `gh repo view "$(git remote get-url origin)" --json isPrivate` yourself; anything but `true`, or no copy yet → keep `repo_private`
    as `false`, read out the two steps the script prints (they make one), **and go on with question 4**. Only the write waits. Ask again
    when the other answers are in.
 4. **The timezone,** and today's date there. Ask *"Which big city do you live in or near?"*, find the IANA name yourself, and read city, timezone

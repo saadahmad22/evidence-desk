@@ -41,7 +41,12 @@ ovr(){ printf '%s\n' "$cmd" | awk 'NF { l = $0 } END { print l }' | grep -qE "(^
 pushes || exit 0
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || exit 0
 if [ -f .leak-patterns ] && grep -qE '^private_fork:[[:space:]]*true' .leak-patterns && command -v gh >/dev/null 2>&1; then
-  vis="$(gh repo view --json isPrivate -q .isPrivate 2>/dev/null || echo unknown)"
+  # gh is asked about each remote the command names, else origin, by address. A bare `gh repo view` answers for `upstream`, the public
+  # repository SETUP.md §3d adds: every push of a private copy was refused, and a public origin beside a private upstream read as private.
+  vis=""; dest=""; for r in $(git remote 2>/dev/null); do
+    printf '%s\n' "$cmdx" | grep -qwF -- "$r" && dest="$dest $(git remote get-url --push --all "$r" 2>/dev/null)"; done
+  for u in ${dest:-$(git remote get-url --push --all origin 2>/dev/null)}; do
+    [ "$(gh repo view "$u" --json isPrivate -q .isPrivate 2>/dev/null)" = "false" ] && vis=false; done
   if [ "$vis" = "false" ]; then
     echo "BLOCKED by .claude/hooks/leak-guard.sh — .leak-patterns says private_fork: true but the remote is PUBLIC. Your data files are in this tree and would be published. Make the repo private (a fork of a public repo cannot be: make a private copy, SETUP.md §1), or set private_fork: false and sweep the full tree first." >&2; exit 2; fi
 fi

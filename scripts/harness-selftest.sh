@@ -694,6 +694,16 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
   CLAUDE_PROJECT_DIR="$NG" t leak-guard.sh 2 "$(rp 'git push origin main')" "a held ticker in a file name, the content harmless → BLOCKED"
   sed 's/r="\$(nm /r="$(true /' scripts/leak-sweep.sh > "$NG/scripts/leak-sweep.sh"
   CLAUDE_PROJECT_DIR="$NG" t leak-guard.sh 0 "$(rp 'git push origin main')" "mutant path-names-off: the same tree passes — so the case above is a real check"
+  # Which repository gh is asked about: a bare `gh repo view` answers for `upstream`, so a private copy that followed SETUP.md §3d
+  # could not push, and a public origin beside a private upstream was let through. The stub answers as gh does, by address when given one.
+  GR="$SCR/gr"; mkdir -p "$GR/scripts" "$SCR/ghtwo"; cp scripts/leak-sweep.sh "$GR/scripts/"; git init -q "$GR"
+  printf '#!/bin/sh\ncase "$3" in --*) u="$(git remote get-url upstream)";; *) u="$3";; esac\ncase "$u" in *open*) echo false;; *) echo true;; esac\n' > "$SCR/ghtwo/gh"; chmod +x "$SCR/ghtwo/gh"
+  printf '[scope]\nprivate_fork: true\n[tickers]\nZZQXV\n[names]\n[exempt]\n' > "$GR/.leak-patterns"
+  git -C "$GR" remote add origin https://github.com/o/closed.git; git -C "$GR" remote add upstream https://github.com/o/open.git
+  CLAUDE_PROJECT_DIR="$GR" PATH="$SCR/ghtwo:$PATH" t leak-guard.sh 0 "$(rp 'git push origin main')" "origin private beside a public upstream → allowed"
+  CLAUDE_PROJECT_DIR="$GR" PATH="$SCR/ghtwo:$PATH" t leak-guard.sh 2 "$(rp 'git push upstream main')" "the public upstream named → BLOCKED"
+  git -C "$GR" remote set-url origin https://github.com/o/open.git; git -C "$GR" remote set-url upstream https://github.com/o/closed.git
+  CLAUDE_PROJECT_DIR="$GR" PATH="$SCR/ghtwo:$PATH" t leak-guard.sh 2 "$(rp 'git push')" "origin public beside a private upstream, no remote named → BLOCKED"
   # The sweep reads every text file. An extension list skipped .py, the workflows' .yml and the extensionless git hook, so a
   # pattern planted in any of them swept CLEAN. In a private fork the briefs (DIGEST/20*.md) are the operator's own data and
   # are skipped; DIGEST/README.md ships, and is swept.

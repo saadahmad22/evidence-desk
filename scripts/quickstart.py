@@ -53,7 +53,7 @@ MUTANT = None
 OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'none_for_unasked',
                'one_date', 'note_twice', 'profile_unchecked', 'answers_open', 'engine_unsaid', 'part_left', 'questions_first', 'today_kept',
                'selftest_unsaid', 'selftest_claimed', 'selftest_old', 'board_any_text', 'future_holding', 'any_digit', 'any_zone',
-               'any_cron', 'ticker_newline', 'control_chars', 'short_pattern', 'type_unchecked', 'header_unchecked',
+               'any_cron', 'upstream_asked', 'ticker_newline', 'control_chars', 'short_pattern', 'type_unchecked', 'header_unchecked',
                'draft_unsaved', 'draft_unread', 'draft_inside', 'draft_stays', 'draft_open', 'draft_today', 'about_ends', 'about_taken', 'date_ends', 'date_hidden', 'account_mark',
                'private_ends', 'private_unsaid')
 LOCK, PART = 'modules.lock.json', '.quickstart.part'
@@ -69,7 +69,7 @@ NEUTRAL = {'profile': 'quick', 'commit_name': 'Neutral Name', 'commit_email': 'n
 NO_COPY = ('there is no private copy yet, and positions never go into a public repo. Two steps make one (SETUP.md §1): '
            '1. create an empty PRIVATE repository on the code host (no README, no licence; a fork of a public repository is public); '
            '2. in this folder, `git remote set-url origin <its URL>`, then `git push -u origin main`. '
-           '`gh repo view --json isPrivate -q .isPrivate` must then print true')
+           '`gh repo view "$(git remote get-url origin)" --json isPrivate -q .isPrivate` must then print true')
 EXACT = r'[0-9]+(\.[0-9]+)?'
 ENGINES = (None, 'claude-code-plan', 'claude-code-key', 'messages-api')
 TICKER = re.compile(r'[A-Z0-9][A-Z0-9.-]*')       # used with fullmatch: `$` would let a last newline through
@@ -783,10 +783,13 @@ def check_desk(fork):
 
 
 def private_on_host(fork):
-    """False only when `gh` says this repository is public; None when it cannot say."""
-    if not shutil.which('gh'):
+    """False only when `gh` says this copy's own repository, `origin`, is public; None when it cannot say. It is asked by address: with a second
+    GitHub remote a bare `gh repo view` answers for `upstream`, the published repository, not for the copy (tried 2026-12-27)."""
+    o = subprocess.run(['git', '-C', str(fork), 'remote', 'get-url', 'origin'], capture_output=True, text=True)
+    if not shutil.which('gh') or o.returncode != 0:
         return None
-    r = subprocess.run(['gh', 'repo', 'view', '--json', 'isPrivate', '-q', '.isPrivate'], cwd=fork, capture_output=True, text=True)
+    which = [] if MUTANT == 'upstream_asked' else [o.stdout.strip()]
+    r = subprocess.run(['gh', 'repo', 'view', *which, '--json', 'isPrivate', '-q', '.isPrivate'], cwd=fork, capture_output=True, text=True)
     return {'true': True, 'false': False}.get(r.stdout.strip()) if r.returncode == 0 else None
 
 
@@ -837,7 +840,7 @@ def interview(ask=input, say=print, a=None, save=lambda a: None):
         url = ask('Q3. URL of your PRIVATE copy (Enter if you have none yet): ').strip()
         if url:
             put('repo_url', iter_first(url, lambda: ask('Q3. URL of your PRIVATE copy: ').strip()))
-        put('repo_private', lambda: bool(url) and yes('    Is it private? Check with `gh repo view --json isPrivate` (yes/no) '))
+        put('repo_private', lambda: bool(url) and yes('    Is it private? Check with `gh repo view <that URL> --json isPrivate` (yes/no) '))
         if a['repo_private'] is False:
             say('    Your answers are kept and the questions go on; only the last step, the write, waits: ' + NO_COPY)
     put('timezone', lambda: ask('Q4. Your timezone (IANA, e.g. Europe/London): ').strip())
@@ -1168,6 +1171,25 @@ def finished(tmp, want):
 def hardened(tmp, want):
     """What an independent check got through: each is refused plainly, with nothing written, or counts for nothing."""
     n = [0]
+
+    # two GitHub remotes: the answer must be the copy's own (`origin`), whatever `upstream` is. The stub answers as gh does.
+    both, stub = Path(tmp) / 'two-remotes', Path(tmp) / 'gh-stub'
+    stub.mkdir()
+    (stub / 'gh').write_text('#!/bin/sh\ncase "$3" in --*) u="$(git remote get-url upstream)";; *) u="$3";; esac\n'
+                             'case "$u" in *open*) echo false;; *) echo true;; esac\n')
+    (stub / 'gh').chmod(0o755)
+    path = os.environ['PATH']
+    try:
+        os.environ['PATH'] = f'{stub}{os.pathsep}{path}'
+        for mine, central, said in (('closed', 'open', True), ('open', 'closed', False)):
+            shutil.rmtree(both, ignore_errors=True)
+            subprocess.run(['git', 'init', '-q', str(both)], check=True)
+            want(private_on_host(both) is None, 'no origin, and yet an answer')
+            for r_, u_ in (('origin', mine), ('upstream', central)):
+                subprocess.run(['git', '-C', str(both), 'remote', 'add', r_, f'https://github.com/o/{u_}.git'], check=True)
+            want(private_on_host(both) is said, f'origin {mine}, upstream {central}: private reads {private_on_host(both)}')
+    finally:
+        os.environ['PATH'] = path
 
     def fresh():
         n[0] += 1

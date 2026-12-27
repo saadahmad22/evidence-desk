@@ -176,7 +176,7 @@ is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
    try to sign in at github.com, or use its *Forgot password?* with each email they use; none gets them in → no account yet. They have an account and do not know the handle → it is the
    last part of their profile page's address, `github.com/<handle>`. An address this copy already carries (`git config user.email`)
    counts only when they say that handle is theirs. Never make up a handle: it may be somebody else's. No name given → propose `desk owner` and take a yes. *Why:* a commit author email is permanent
-   and public the day the repo is. Read whether the fork is private yourself (`gh repo view --json isPrivate`);
+   and public the day the repo is. Read whether the fork is private yourself (`gh repo view "$(git remote get-url origin)" --json isPrivate`);
    ask only when there is no remote. They do not know → write `private: TBD — read isPrivate once the repo exists`
    and treat it as **no remote yet** (q.1b): nothing is pushed until it reads `true`. **An origin `gh` cannot resolve (a local path) counts as no remote:** ask,
    and q.2 writes `source` as the bare URL the operator names (`push not yet verified` goes on the TBD list and
@@ -812,7 +812,7 @@ sub-lines. If a Then-step cannot run in this session, record `SKIPPED-FOR-EVAL �
 (those items, the blocker line below) are committed as `onboard: finish`.
 
 **Push — the operator's, once, and only now.** Only after the first sweep prints CLEAN **and**
-`gh repo view --json isPrivate -q .isPrivate` prints `true`, the operator pushes, present. In this session:
+`gh repo view "$(git remote get-url origin)" --json isPrivate -q .isPrivate` prints `true`, the operator pushes, present. In this session:
 `LANE2_OK=1 git push origin main # lane2-ok`. From their own terminal: `LANE2_OK=1 git push origin main`
 (Group 0b says why the two differ). Then `git fetch -q origin && git log --oneline origin/main..main` must print
 nothing, and no error (no `origin/main` is not pushed) — the `pushed:` field of the git tracking line. Sweep not
@@ -820,7 +820,7 @@ CLEAN, no remote, or a remote that does not read private → no push; say which.
 local-path origin included) → the first § Open line is exactly this route, in this order (q.2's push-not-yet-verified item is folded into it,
 not written separately): `<date> — BLOCKER — not
 pushed, no remote: [(0) no account yet: make one on github.com, set the commit email (q.1), commit each group ·] (1) create an empty private repo at <q.2's URL> · (2) git remote set-url origin <URL> (git
-remote add origin <URL> if there is no origin) · (3) gh repo view --json isPrivate -q .isPrivate → true · (4)
+remote add origin <URL> if there is no origin) · (3) gh repo view "$(git remote get-url origin)" --json isPrivate -q .isPrivate → true · (4)
 scripts/leak-sweep.sh → CLEAN · (5) over HTTPS: gh auth refresh -s workflow (the push carries
 .github/workflows/; over SSH skip) · (6) LANE2_OK=1 git push origin main (nothing after it) · (7) git fetch -q
 origin && git log --oneline origin/main..main → empty`. Without it a no-remote fork was NOT OPERATIONAL by

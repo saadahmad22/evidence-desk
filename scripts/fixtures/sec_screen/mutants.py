@@ -31,8 +31,7 @@ MUTANTS = {
     'a current/non-current/equity total concept is not a mark (its total, off by rounding, is counted as a line)':
         (" or tl in TOTAL_TAGS)", ")"),
     'the style alone declares a total (RVTY: a styled lone property row dropped)':
-        ("        declared = bool(TOTAL_CAPTION.search(cap)) and not disposal\n",
-         "        declared = bool(TOTAL_CAPTION.search(cap) or r.get('total_row')) and not disposal\n"),
+        ("        declared = bool(TOTAL_CAPTION.search(cap) or ", "        declared = bool(TOTAL_CAPTION.search(cap) or r.get('total_row') or "),
     'a "Total" debt row that sums nothing is dropped (the old reading)':
         ("            subtotal = bool(k_found) or line['_kind'] == 'other' or not v\n", "            subtotal = True\n"),
     'side totals read after the last total (DE: a member\'s "Total Assets" taken as the statement\'s)':
@@ -118,18 +117,46 @@ MUTANTS = {
     'a 429 is tried again':
         ("            if e.code in (403, 429):", "            if e.code == 403:"),
     "a capitalization sheet's equity total does not close the equity block (WTRG, YORW and two other utilities: debt $0)":
-        ("            side, window, local, eq_by_heading = 'liability', [len(lines) - 1], [len(lines) - 1], False\n",
+        ("            side, window, local, eq_by_heading = 'liability', before + [len(lines) - 1], [len(lines) - 1], False\n",
          "            pass\n"),
     'a debt concept may sit in equity (YORW\'s LONG-TERM DEBT under a capitalization block with no subtotal)':
         ("        if side == 'equity' and DEBT_CONCEPT.search(tl):\n", "        if False:\n"),
     'the closed equity total is not a part ("Total capitalization" read as off its rows)':
-        ("'liability', [len(lines) - 1], [len(lines) - 1], False", "'liability', [], [], False"),
+        ("'liability', before + [len(lines) - 1], [len(lines) - 1], False", "'liability', [], [], False"),
     'the first period column is always the value column (CCI: a blank "Dec. 31, 2026" column, debt $0)':
         ("    vc = value_column(rows)\n", "    vc = 0\n"),
     'the fullest column always wins (a repaid loan\'s prior-period column read as this period)':
         ("return best if 2 * n.get(0, 0) < n[best] else 0", "return best"),
     'no alarm when debt reads $0 beside a debt-concept row with a value':
         ("    alarm = debt_zero_alarm(lines)\n", "    alarm = None\n"),
+    'indebtedness is passed over in silence':
+        ("|\\bindebtedness\\b|", "|"),
+    'only the dollar sign is known (a first row in euros is read as a heading, in no sum)':
+        ("MONEY_SIGN.sub(r'\\1', re.sub(r'\\[\\d+\\]', '', s or '').strip())", "re.sub(r'\\[\\d+\\]', '', s or '').strip().replace('$', '')"),
+    'a printed amount that is not read as a number is passed over in silence':
+        ("        if v is None and len(r['cells']) > vc and re.search(", "        if False and re.search("),
+    'the fair value of shares is a share count (a warrant liability in no sum)':
+        ("(?<!ValueOf)(?<!AmountOf)Shares(", "Shares("),
+    'total capitalization is a debt line (PSEG: $67,130M for $25,634M)':
+        ("        if CAPITALIZATION.match(cap) or tl == 'CapitalizationLongtermDebtAndEquity':\n", "        if False:\n"),
+    'total capitalization by its concept alone (another tag, the same caption)':
+        ("        if CAPITALIZATION.match(cap) or tl ==", "        if tl =="),
+    'the debt before the equity block is no part of the capitalization':
+        ("'liability', before + [len(lines) - 1]", "'liability', [len(lines) - 1]"),
+    '"Current assets" without "total" is a line beside its parts (ENB)':
+        ("bool(TOTAL_CAPTION.search(cap) or CURRENT_TOTAL.match(cap) and tl in CURRENT_TOTAL_TAGS)", "bool(TOTAL_CAPTION.search(cap))"),
+    'depreciation printed positive is added (a utility)':
+        (" or side == 'asset' and CONTRA_ASSET.match(cap)))", "))"),
+    'rows that complete a subtotal stay out where no total liabilities is printed (CMS)':
+        ("            if cand and any(l['side'] == s and '_short' in l", "            if False and any(l['side'] == s and '_short' in l"),
+    'rows are taken for a subtotal they do not complete':
+        ("abs(l['_short'][0] - sum(c['raw'] for c in cand)) <= unit / 2 for", "True for"),
+    'a completed subtotal stays in doubt':
+        ("                checks.remove(said)\n", "                pass\n"),
+    'rounding excuses any number of units':
+        ("return max(money, min(n / 4 * money, 1e-4 * abs(total)))", "return max(money, n / 4 * money)"),
+    'rounding is one unit whatever the rows (GE: 13 rows, 2 units)':
+        ("return max(money, min(n / 4 * money, 1e-4 * abs(total)))", "return money"),
     'member rows counted without closing the side (the partial set)':
         ("abs(sum(l['raw'] for l in cand) - gap) <= unit + 1e-9", "True"),
     'a cover count printed twice is added twice':
@@ -185,13 +212,13 @@ def main():
         return 1
     caught = 0
     with tempfile.TemporaryDirectory() as d:
-        def one(k):                                           # each in its own folder, four at a time
+        def one(k):                                           # each in its own folder, eight at a time
             a, b = MUTANTS[k]
             p = os.path.join(tempfile.mkdtemp(dir=d), 'sec_balance_sheet_screen.py')
             with open(p, 'w', encoding='utf-8') as fh:
                 fh.write(src.replace(a, b))
             return run(p)
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(8) as pool:
             results = list(pool.map(one, MUTANTS))
         for n, r in zip(MUTANTS, results):
             ok = r.returncode != 0

@@ -45,7 +45,7 @@ and its visibility cannot be changed. ("Your fork" in these docs means this priv
   `gh auth refresh -s workflow`; a fine-grained token needs *Workflows: Read and write* — or GitHub refuses the
   whole push; so does any later push that changes a workflow file. Over SSH nothing is needed.
 
-`gh repo view --json isPrivate -q .isPrivate` must print `true` before any of your data goes in. Set the commit
+`gh repo view "$(git remote get-url origin)" --json isPrivate -q .isPrivate` must print `true` before any of your data goes in. Set the commit
 identity in this clone to the host's no-reply form — a commit author is permanent, and public the day the repo
 is — and run the self-test (it also installs the git pre-push hook):
 ```bash
@@ -359,7 +359,8 @@ back to central from the private copy: its history holds your positions (DESIGN.
 
 1. **Add central as `upstream`, with pushing switched off:**
    `git remote add upstream https://github.com/saadahmad22/evidence-desk.git` then `git remote set-url --push upstream no-push`.
-   A push to `upstream` now fails at once, whatever the hooks say.
+   A push to `upstream` now fails at once, whatever the hooks say. Then `gh repo set-default "$(git remote get-url origin)"`: with two remotes
+   `gh` answers for `upstream`, so without it `gh pr list`, `gh issue create` and the rest act on the published repository, not on yours.
 2. **Pull:** `git fetch upstream`, then `git merge --no-edit upstream/main`, then `python3 scripts/setup_check.py .` and
    `git push origin main`. Central carries none of your private paths, so the merge never touches your data.
    The rules of your sets also stand as text in `INPUTS/standard.md`, and the merge does not rewrite that. `rules_text_current: FAIL` in

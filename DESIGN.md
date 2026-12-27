@@ -680,10 +680,11 @@ operator's own engine (§1.2) over what central already holds. No measured token
 **What is true today** (read, not assumed; [design/profiles.md §1](design/profiles.md#1-what-is-true-today-read-not-assumed)): `scripts/sec_balance_sheet_screen.py` is
 deterministic, classifies the latest balance sheet's rows, computes market-value ratios **only if a price or market value
 is passed in**, never fetches a price, decides nothing, refuses to start without `SEC_USER_AGENT`, and covers SEC
-registrants only; `criteria/evaluate.py` does not exist and needs §3.1's NEW line sub-classes; no public script makes a
-month-end price series or fetches a price; `verify_citations.py` and `traced_share.py` call no model; evalkit records no
-token figure; `/onboard`'s goal is *"full coverage, not a quick start"*. So code pulls the balance-sheet numbers with no
-model, does not yet turn them into a verdict, and cannot read what a company earns from or does at all.
+registrants only; `scripts/run_s.py` turns its rows into each chosen set's tests with `criteria/evaluate.py`, and leaves a test
+open where a row, a price or a reading is missing; `modules/input/prices-monthly` makes the month-end series and its
+`quote_fetch.py` asks a quote service (US stocks, not yet run live); `verify_citations.py` and `traced_share.py` call no model;
+`/onboard`'s goal is *"full coverage, not a quick start"*. So code pulls the balance-sheet numbers and applies the tests with no
+model; what a company does is read by a model from the filing's own sentences and checked by `scripts/business_reading.py`.
 
 **A profile** is a named, versioned preset of which modules are on, which sets are offered, which routines and jobs run,
 the capabilities and tier the run host needs, and which onboarding questions are asked; it is data, not a module, and only

@@ -211,6 +211,7 @@ BOTH = ('B1', 'B2')
 OPEN_CHECKS = (
     (r'^the first period column .* is nearly blank', BOTH),               # the figures may be another period's
     (r'does not equal the rows above it', BOTH),                          # a component may be missing, on either side
+    (r'which was not read as a number', BOTH),                            # a printed amount that is in no sum
     (r'was treated as a subtotal because', BOTH),                         # a row left out of every sum
     (r'is captioned as a total but equals no run', ()),                   # counted: can only add to a sum
     (r'rows above it, but they are not all', ()),                         # counted as a line

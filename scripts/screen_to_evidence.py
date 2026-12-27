@@ -239,8 +239,9 @@ def asset_kind(l):
 
 def adds_up(lines, side, total, scale):
     """the rows of one side, subtotals left out, add up to its printed total: none is missing and none is counted twice"""
+    import sec_balance_sheet_screen as sbs
     rows = [l['value'] for l in lines if l.get('side') == side and l['class'] != 'subtotal' and l['value'] and l.get('via') != 'xbrl_fact']
-    return bool(rows and total) and abs(sum(rows) - total) <= scale
+    return bool(rows and total) and abs(sum(rows) - total) <= sbs.rounding_room(len(rows), total, scale)
 
 
 # a subtotal in doubt: settled for a side whose rows add up to its total
@@ -818,6 +819,8 @@ def selftest():
     expect('...and with a price: a floor taken of market value and liabilities is open too, one taken of total assets is not',
            [priced(500, 'dic-screen-plain'), priced(600, 'dic-screen-plain'), priced(500, 'dic-screen')], ['N/A·REVIEW', 'PASS', 'PASS'])
     expect('...and both where the asset rows do not', owes(600, [CASH, REC, MADE_, GW]), ('N/A·REVIEW', 'N/A·REVIEW'))
+    expect('a side adds up within the rounding of its rows, and no further', [adds_up([{'side': 'asset', 'class': 'other', 'value': v * 1e6} for v in [10000] * 12 + [last]], 'asset', 130169e6, 1e6)
+           for last in (10167, 10165)], [True, False])
     bad_sum = sheet([CASH, REC, MADE_, GW, MIX], checks=['asset rows sum to 900, Total assets is 1,000: a row was missed or double-counted'])
     expect('a sheet that does not add up decides nothing', got(bad_sum)[:2], ('N/A·REVIEW', 'N/A·REVIEW'))
     expect('an old statement: no PASS', got(sheet([CASH, REC, MADE_, GW, MIX], checks=['the latest statement is 300 days old: check EDGAR']))[:2], ('BORDERLINE', 'BORDERLINE'))

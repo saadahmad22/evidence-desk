@@ -22,10 +22,10 @@ report with a suggestion to load the latest data, which code writes and which ne
   a price. It decides nothing. It refuses to start without `SEC_USER_AGENT`. It lists `review` rows and `checks` for a
   reader to answer, and says a bank's or an insurer's output is *"a list of lines to read, not ... a screen"*. It covers
   SEC registrants only (the SEC ticker map; 10-Q, 10-K, 20-F, 40-F).
-- `criteria/evaluate.py` does not exist (§1.3 and §8.3 step 4 propose it), and its input needs §3.1's NEW line
-  sub-classes, which the screen does not emit today.
-- No public script makes a month-end price series (OQ 10b decides a NEW one, §8.3 step 3b), and no public script
-  fetches a price.
+- `scripts/run_s.py` (the S job) turns the screen's rows into the tests of each chosen set with `criteria/evaluate.py`, and
+  leaves a test open where a row, a price or a reading is missing.
+- `modules/input/prices-monthly` makes a month-end price series, and its `quote_fetch.py` asks a quote service (US stocks
+  only; not yet run on the live service).
 - `verify_citations.py` and `traced_share.py` are deterministic; neither calls a model.
 - `scripts/skill-evals/evalkit.py` records no token or cost figure today.
 - `/onboard` is a Claude Code skill whose stated goal is *"full coverage, not a quick start"* (§1.5).
@@ -33,9 +33,9 @@ report with a suggestion to load the latest data, which code writes and which ne
   DIC's default track is built at §8.3 step 11. `PROMPTS/quick_read.md` and `scripts/run_quick_read.py` are built since (2026-12-23);
   the eval of `/quick-read` is not passed yet (`TODO.md` row 5).
 
-So the honest shape of a ready-to-run start is: code already pulls the balance-sheet numbers with no model; code does
-not yet turn them into a verdict; part of a religious screen (what a company earns its revenue from, what it does)
-cannot be read by code at all; and `quick`'s reading pass, which reads only what central holds, has nothing to read until
+So the honest shape of a ready-to-run start is: code pulls the balance-sheet numbers and applies the tests with no model;
+part of a religious screen (what a company earns its revenue from, what it does) cannot be read by code, and is read by a
+model whose sentences `scripts/business_reading.py` checks; and `quick`'s reading pass, which reads only what central holds, has nothing to read until
 central holds a finding on a name, so it says so (`N/A·NOFINDING`, §2). What that gives at launch, and what it costs,
 point by point: the core's §1.6, "What `quick` gives at launch, and what it costs".
 

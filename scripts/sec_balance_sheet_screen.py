@@ -70,6 +70,14 @@ Every rule below exists because a version without it produced a wrong number:
     assets and debt $0 against $18,239M — so a first column with under half the
     money cells of the fullest is skipped, with a check; and whenever debt reads $0 while a row carrying a debt concept
     has a value this period, the ticker is an ERROR (exit 1), never a $0 screen.
+  * only "$" was known as a currency sign, so the first row of a sheet in euros ("€ 562,130") was read as a heading and was in
+    no sum — so the signs SEC prints are read, and a cell with a digit that is still not read as a number raises a check;
+  * "Total Capitalization" after the equity block was a debt line beside the long-term debt inside it (PSEG: $67,130M for
+    $25,634M) — so it is never debt, and it sums the liability rows before the block too;
+  * "Current assets" with no "total" was counted beside its parts (ENB), and depreciation printed positive with no "Less" was
+    added (a utility) — so the first is a total by caption and concept together, the second is subtracted;
+  * rows after the last total that complete a subtotal to the digit are counted where the page prints no "Total liabilities"
+    (CMS's accounts payable), and that subtotal is then no longer in doubt.
 Designed for operating companies. A bank's or insurer's balance sheet needs its notes; treat its output as a list of
 lines to read, not as a screen.
 
@@ -146,9 +154,14 @@ def text(h):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(TAG, ' ', h))).strip()
 
 
+# What SEC prints before the first number of a column: a currency sign ("€ 562,130", "R$ 5", "SFr 12"). Only "$" was known: a first row
+# in another currency was read as a heading and was in no sum and no check (Zegna's intangible assets, 2026-12-27).
+MONEY_SIGN = re.compile(r'^([(-]?)\s*(?:[A-Z]{0,3}[$\u00a2-\u00a5\u20a0-\u20cf\u0e3f]|(?:SFr|CHF|kr|Kr|Rp|RM|Rs|zł|Kč|Ft|S/)\.?(?=\s))\s*')
+
+
 def num(s):
-    """'$ 1,234 [1]' -> 1234.0 · '(56)' -> -56.0 · dates, words, blanks -> None."""
-    s = re.sub(r'\[\d+\]', '', s or '').replace('$', '').replace(',', '').strip()
+    """'$ 1,234 [1]' -> 1234.0 · '€ (56)' -> -56.0 · dates, words, blanks -> None."""
+    s = MONEY_SIGN.sub(r'\1', re.sub(r'\[\d+\]', '', s or '').strip()).replace(',', '').strip()
     neg = s.startswith('(') and s.endswith(')')
     s = s.strip('()').strip()
     if not re.fullmatch(r'-?\d+(?:\.\d+)?', s):
@@ -276,7 +289,7 @@ PARENS = re.compile(r'\([^()]*\)')
 COMMON_TAG = re.compile(r'(^|:)CommonStock')
 DEBT = re.compile(r'\bdebt\b|borrowings?|notes? payable|\bnotes\b|convertible|term loans?|revolv|lines? of credit|'
                   r'credit (facility|facilities|agreement)|\bloans?\b|commercial paper|\bbonds?\b|debentures?|overdrafts?|'
-                  r'financing obligations?', re.I)
+                  r'financing obligations?|\bindebtedness\b|\bmortgages? payables?\b', re.I)      # "Indebtedness, net" was in no sum and no row to read
 NOTDEBT = re.compile(r'interest payable|accrued|deferred (revenue|income|tax)|income tax|accounts payable|debt securities|'
                      r'available[- ]for[- ]sale|held[- ]to[- ]maturity|derivative|contingent consideration|guarantee|'
                      r'asset retirement|unearned', re.I)
@@ -295,7 +308,8 @@ GENERIC = re.compile(r'^(less:?\s*|plus:?\s*)?((the )?(current|non-?current|long
                      r'due after one year)(,?\s*net)?(\s*(of|,)\b.*)?$', re.I)
 EQUITY_HEAD = re.compile(r"(stockholders|shareholders|shareowners|members|partners)['’]?\s*(equity|deficit|capital)|"
                          r"^equity\b|temporary equity|mezzanine", re.I)
-NOT_MONEY = re.compile(r'(PerShare|Shares(Authorized|Issued|Outstanding)?)$')   # tag local names: not money
+# Tag local names that are not money. "...FairValueOfShares" is: a warrant liability under it was in no sum.
+NOT_MONEY = re.compile(r'(PerShare|(?<!ValueOf)(?<!AmountOf)Shares(Authorized|Issued|Outstanding)?)$')
 # A capitalization-first sheet (water utilities) prints the equity block, then
 # long-term debt, then the current liabilities: the block's own total closes it, and what follows is liabilities again.
 EQUITY_TOTAL_TAGS = {'StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest',
@@ -303,6 +317,13 @@ EQUITY_TOTAL_TAGS = {'StockholdersEquity', 'StockholdersEquityIncludingPortionAt
                      'CapitalizationLongtermDebtAndEquity'}
 EQUITY_TOTAL = re.compile(r"^total (common )?(stockholders|shareholders|shareowners|members|partners)['’]?\s*"
                           r"(equity|deficit|capital)\s*$|^total (equity|capitalization)\s*$", re.I)
+# Long-term debt and equity in one sum: never a debt row, whatever it adds up to (PSEG's $41,496M was counted beside its $24,134M of debt).
+CAPITALIZATION = re.compile(r"^total capitalization\s*$", re.I)
+# "Current assets" with no word "total", under the concept of that total (ENB: counted beside its own parts).
+CURRENT_TOTAL = re.compile(r'^current (assets|liabilities)\s*:?\s*$', re.I)
+CURRENT_TOTAL_TAGS = {'AssetsCurrent', 'LiabilitiesCurrent', 'CurrentAssets', 'CurrentLiabilities'}
+# Printed positive and with no "Less" before it (one utility: $27,956M of depreciation was added to the plant).
+CONTRA_ASSET = re.compile(r'^accumulated (depreciation|amortization|depletion)\b', re.I)
 # A debt concept is never equity, wherever the filer prints it.
 DEBT_CONCEPT = re.compile(r'^(LongTermDebt|ShortTermBorrowings|ShorttermBorrowings|LongtermBorrowings|(Non)?[Cc]urrentBorrowings|'
                           r'Borrowings$|LinesOfCredit|LineOfCredit|LongTermLineOfCredit|NotesPayable|LongTermNotesPayable|'
@@ -411,6 +432,12 @@ def head_key(h):
     return re.sub(r'[\s:]+$', '', (h or '').split(' | ')[0].strip().lower())
 
 
+def rounding_room(n, total, money):
+    """How far n rows, each rounded to the page's unit, may miss their printed total: a unit, or a quarter of a unit a row where that is
+    under a ten-thousandth of the total (GE's 13 asset rows miss $130,169M by 2). A larger miss is a row, not rounding."""
+    return max(money, min(n / 4 * money, 1e-4 * abs(total)))
+
+
 def value_column(rows):
     """The index of the period column that carries the statement: the first, unless it is nearly blank (under half the
     money cells of the fullest column), then the fullest. A first column with fewer cells than the prior one is normal
@@ -461,6 +488,7 @@ def read_balance_sheet(page):
     if vc:
         checks.append(f'the first period column ("{cols[0] if cols else "?"}") is nearly blank: the values are read from column '
                       f'{vc + 1} ("{cols[vc] if len(cols) > vc else "?"}") — confirm it is the period end')
+    before = []                 # the liability rows before an equity block: "Total capitalization" after it may hold them
     window, local = [], []      # non-subtotal rows on this side; and only those since the last heading or subtotal
     face_heads = {}             # a heading's caption -> the side it sits on (to place member rows after the last total)
     for r in rows:
@@ -490,17 +518,19 @@ def read_balance_sheet(page):
             side, heading, window, local = 'equity', None, [], []
             eq_by_heading = False
             continue
+        if v is None and len(r['cells']) > vc and re.search(r'\d', re.sub(r'\[\d+\]', '', r['cells'][vc] or '')):
+            checks.append(f'"{cap}" prints "{r["cells"][vc][:40]}", which was not read as a number: it is in no sum; read the page')
         if all(num(c) is None for c in r['cells']):           # a heading row: no number in any column
             heading, local = cap + (' | ' + words(tag) if tag else ''), []
             tname = (tag or '').split(':')[-1]
             if side == 'liability' and not re.match(r'liabilities', cap, re.I) and (
                     EQUITY_HEAD.search(cap) or tname in EQUITY_TAGS):
-                side, window = 'equity', []
+                side, before, window = 'equity', window, []
                 eq_by_heading = True
             if side != 'after':
                 face_heads.setdefault(head_key(cap), side)
             continue
-        less = bool(v and v > 0 and re.match(r'less\b', cap, re.I))
+        less = bool(v and v > 0 and (re.match(r'less\b', cap, re.I) or side == 'asset' and CONTRA_ASSET.match(cap)))
         v = -v if less else v                                 # "Less ..." printed positive is still subtracted
         line = {'side': side, 'caption': cap, 'tag': tag, 'value': (v or 0.0) * money, 'raw': v or 0.0, 'printed': as_printed(r, vc)}
         if less:
@@ -512,7 +542,7 @@ def read_balance_sheet(page):
         # marks, not proof: RVTY's "Property, plant and equipment, net" and TECH's "Other assets" carry the style with
         # nothing above them that adds up to it.
         disposal = DISPOSAL.search(cap + ' ' + words(tag))
-        declared = bool(TOTAL_CAPTION.search(cap)) and not disposal
+        declared = bool(TOTAL_CAPTION.search(cap) or CURRENT_TOTAL.match(cap) and tl in CURRENT_TOTAL_TAGS) and not disposal
         marked = not declared and not disposal and bool(r.get('total_row') or tl in TOTAL_TAGS)
         if side == 'after':
             line['class'], line['via'] = 'other', 'after the last total'
@@ -524,6 +554,8 @@ def read_balance_sheet(page):
             line['debt_concept_off_equity'] = True
         rside = line['side']
         cls, via = classify(rside, cap, tag, heading)
+        if CAPITALIZATION.match(cap) or tl == 'CapitalizationLongtermDebtAndEquity':
+            cls, via = 'other', None
         line['_kind'] = kind(rside, cls, cap, tag)
         # Which rows above it a row adds up from. A declared or marked total: any run of rows above it on its side (an
         # inner subtotal is skipped), or failing that the rows since the last heading or subtotal, to the rounding of
@@ -555,6 +587,7 @@ def read_balance_sheet(page):
             line['class'] = 'subtotal'
             line['via'] = ('caption' if declared else 'total style' if r.get('total_row') else
                            'total concept' if marked else 'arithmetic')
+            short = (v or 0.0) - sum(lines[j]['raw'] for j in local)
             # A subtotal opens the next run of parts: "Total property, gross", then "Less accumulated depreciation", then
             # "Property, net" — the net row equals the two, and read as a line it counted the property twice.
             local = [len(lines)] if v else []
@@ -562,6 +595,7 @@ def read_balance_sheet(page):
                 line['sums_rows_above'] = k_found
             elif rside != 'equity' and v:
                 checks.append(f'"{cap}" does not equal the rows above it — a component may be missing; read the page')
+                line['_short'] = (short, checks[-1])
             if not declared and not marked and rside != 'equity':
                 checks.append(f'"{cap}" was treated as a subtotal because it equals the {k_found} rows above it — confirm')
         else:
@@ -586,7 +620,8 @@ def read_balance_sheet(page):
             # The equity block's total closes it. On a capitalization sheet the long-term debt and the current
             # liabilities follow: read as equity, WTRG's $8.5B of debt was $0. The total stays a part, so
             # "Total capitalization" (equity + long-term debt) adds up from the rows above it.
-            side, window, local, eq_by_heading = 'liability', [len(lines) - 1], [len(lines) - 1], False
+            side, window, local, eq_by_heading = 'liability', before + [len(lines) - 1], [len(lines) - 1], False
+            before = []
     # Rows reported only by a member (related party / non-related party, by instrument) are printed after the last
     # total, and the face carries no undimensioned row for them: EX-MBR's long-term debt, PRM's mandatorily redeemable preferred.
     # Such rows — concept not on the face, under a heading the face uses (or, with none, words that place them) — are
@@ -602,25 +637,35 @@ def read_balance_sheet(page):
         if liability_class(l['caption']) or liability_class(words(l['tag'])):
             return 'liability'
         return 'asset' if asset_class(l['caption']) or asset_class(words(l['tag'])) else None
+
+    def take(cand, s, why):
+        for l in cand:
+            h = l['_after']['heading']
+            l['side'] = s
+            l['class'], l['via'] = classify(s, l['caption'], l['tag'], h)
+            l['after_last_total'] = True
+            if h:
+                l['heading'] = h.split(' | ')[0]
+            if s == 'asset' and l['class'] == 'interest_bearing' and re.search(r'restricted', l['caption'] + words(l['tag']), re.I):
+                l['restricted'] = True
+        checks.append(f'{len(cand)} row(s) printed after the last total, their concept nowhere on the face, are counted '
+                      f'on the {s} side because together they close {why}: '
+                      + '; '.join(f'{l["caption"]} ({l["class"]})' for l in cand[:6]) + ' — confirm on the page')
+        # a subtotal that was short by these very rows is no longer in doubt: the missing component is found
+        for l in lines:
+            gap, said = l.get('_short') or (0, None)
+            if said in checks and l['side'] == s and abs(gap - sum(c['raw'] for c in cand)) <= unit / 2:
+                checks.remove(said)
     for s, key in (('asset', 'total_assets'), ('liability', 'total_liabilities')):
-        if totals[key] is None:
-            continue
-        gap = totals[key] / money - sum(l['raw'] for l in lines if l['side'] == s and l['class'] != 'subtotal')
         cand = [l for l in lines if l['side'] == 'after' and l['raw'] and not l['_after']['marked']
                 and l['tag'] not in face_tags and after_side(l) == s]
+        if totals[key] is None:                               # no such total on the page: a subtotal these rows complete to the digit
+            if cand and any(l['side'] == s and '_short' in l and abs(l['_short'][0] - sum(c['raw'] for c in cand)) <= unit / 2 for l in lines):
+                take(cand, s, 'the gap of a subtotal')
+            continue
+        gap = totals[key] / money - sum(l['raw'] for l in lines if l['side'] == s and l['class'] != 'subtotal')
         if cand and abs(gap) >= unit and abs(sum(l['raw'] for l in cand) - gap) <= unit + 1e-9:
-            for l in cand:
-                h = l['_after']['heading']
-                l['side'] = s
-                l['class'], l['via'] = classify(s, l['caption'], l['tag'], h)
-                l['after_last_total'] = True
-                if h:
-                    l['heading'] = h.split(' | ')[0]
-                if s == 'asset' and l['class'] == 'interest_bearing' and re.search(r'restricted', l['caption'] + words(l['tag']), re.I):
-                    l['restricted'] = True
-            checks.append(f'{len(cand)} row(s) printed after the last total, their concept nowhere on the face, are counted '
-                          f'on the {s} side because together they close its reconciliation: '
-                          + '; '.join(f'{l["caption"]} ({l["class"]})' for l in cand[:6]) + ' — confirm on the page')
+            take(cand, s, 'its reconciliation')
     after = [l['caption'] for l in lines if l['side'] == 'after' and l['raw']]
     if after:
         checks.append(f'{len(after)} row(s) printed after the statement\'s last total (a member breakdown, on no side): '
@@ -628,8 +673,9 @@ def read_balance_sheet(page):
     if totals['total_assets'] is None:
         checks.append('no "Total assets" row: the sides could not be split — read the page')
     else:
-        s = sum(l['raw'] for l in lines if l['side'] == 'asset' and l['class'] != 'subtotal') * money
-        if abs(s - totals['total_assets']) > money:
+        own = [l['raw'] for l in lines if l['side'] == 'asset' and l['class'] != 'subtotal']
+        s = sum(own) * money
+        if abs(s - totals['total_assets']) > rounding_room(sum(map(bool, own)), totals['total_assets'], money):
             checks.append(f'asset rows sum to {s:,.0f}, Total assets is {totals["total_assets"]:,.0f}: a row was missed or '
                           'double-counted — read the page before using any sum')
     tl = totals['total_liabilities']
@@ -640,11 +686,11 @@ def read_balance_sheet(page):
             checks.append(f'debt, lease and hybrid rows sum to {dl:,.0f}, more than Total liabilities {tl:,.0f}: a row was '
                           'read from the wrong column or misclassed — read the page before using the debt side')
         s = sum(l['raw'] for l in liab) * money
-        if abs(s - tl) > money:
+        if abs(s - tl) > rounding_room(sum(bool(l['raw']) for l in liab), tl, money):
             checks.append(f'liability rows sum to {s:,.0f}, Total liabilities is {tl:,.0f}: a row was missed or '
                           'double-counted — read the page before using any sum')
     for l in lines:
-        for k in ('raw', '_kind', '_after'):
+        for k in ('raw', '_kind', '_after', '_short'):
             l.pop(k, None)
     alarm = debt_zero_alarm(lines)
     if alarm:
@@ -1458,6 +1504,9 @@ def selftest():
     expect('...its tag names debt: counted; an accrued cost or a trade payable: neither', [classify('liability', c, t, None)[0] for c, t in (
            ('Floor plan payable', 'us-gaap:ShortTermBorrowings'), ('Accrued financing costs', 'ex:Row'), ('Accounts payable, related parties', 'us-gaap:AccountsPayableRelatedPartiesCurrent'),
            ('Other current liabilities', 'us-gaap:OtherLiabilitiesCurrent'))], ['debt', 'other', 'other', 'other'])
+    expect('indebtedness and a mortgage payable are debt; interest owed on them is not, and a servicing liability is a row to read',
+           [liability_class(x) for x in ('Indebtedness, net', 'Long-term indebtedness', 'Mortgages payable, net', 'Accrued interest on mortgage indebtedness')]
+           + [classify('liability', 'Mortgage servicing liability', None, None)[0]], ['debt', 'debt', 'debt', None, 'review'])
     expect('software made for sale is no security', classify('asset', 'Marketable software, net', 'us-gaap:CapitalizedComputerSoftwareNet', None)[0], 'other')
     expect('assets held in trust are a row to read', classify('asset', 'Assets held in trust', 'ex:Row', None)[0], 'review')
     hd = lambda rows, **f: [(l['value'], l['class']) for l in hidden_debt(rows, f)]
@@ -1823,6 +1872,10 @@ def selftest():
            debt_of([('Bank borrowings', 'ex:BankBorrowings', '100'), ('Trade payables', 'us-gaap:AccountsPayableCurrent', '200'),
                     ('Current liabilities', 'us-gaap:LiabilitiesCurrent', '301')], '300'),
            (['debt', 'other', 'subtotal'], 100_000.0, []))
+    expect('...and the same for a non-current one, whose caption does not count as a declaration',
+           debt_of([('Bank borrowings', 'ex:BankBorrowings', '100'), ('Pension liability', 'ex:Pension', '200'),
+                    ('Non-current liabilities', 'us-gaap:LiabilitiesNoncurrent', '301')], '300'),
+           (['debt', 'other', 'subtotal'], 100_000.0, []))
     expect('ALV: a "Total" row off its parts by rounding sums them, and raises nothing',
            debt_of([('Long-term debt', 'us-gaap:LongTermDebtNoncurrent', '1,688'),
                     ('Pension liability', 'us-gaap:DefinedBenefitPensionPlanLiabilitiesNoncurrent', '180'),
@@ -1961,6 +2014,46 @@ def selftest():
             [(l['side'], l['class']) for l in de_ln if l['caption'] == 'Financing receivables - net'],
             [l['side'] for l in de_ln if l['caption'] == 'Other assets'], [c[:24] for c in de_ch if 'sum to' in c]),
            (107_607_000_000.0, 63_836_000_000.0, [('asset', 'review')] * 2, ['asset', 'after'], []))
+    # a number in another currency; and one the reader does not know is said, never passed over
+    expect('currency signs', [num(x) for x in ('€ 562,130', '€ (56)', '(€ 56)', 'R$ 5', '₫ 7', 'SFr 12', 'kr 1,234.5', '$ 1 [2]', 'Dec. 31, 2026', 'May 31', 'Rs', '12 months')],
+           [562130.0, -56.0, -56.0, 5.0, 7.0, 12.0, 1234.5, 1.0, None, None, None, None])
+    def owing(rows, tl='600', first='1,000', ta='1,000', assets=()):
+        _, _, _, ln, tot_, ch = read_balance_sheet(_page(title, None, [('Cash', 'us-gaap:Cash', first), *assets, ('Total assets', 'us-gaap:Assets', ta)] + rows
+                                                   + ([('Total liabilities', 'us-gaap:Liabilities', tl)] if tl else [])))
+        return ln, ch
+    ln, ch = owing([('Bank borrowings', 'ex:BankBorrowings', '€ 600')], first='€ 1,000')
+    expect('a first row in euros is a row, on both sides', ([l['value'] for l in ln], ch), ([1e6, 6e5], []))
+    ln, ch = owing([('Bank borrowings', 'ex:BankBorrowings', 'QQ 600')])
+    expect('a number the reader does not know raises a check', [c for c in ch if 'not read as a number' in c],
+           ['"Bank borrowings" prints "QQ 600", which was not read as a number: it is in no sum; read the page'])
+    ln, ch = owing([('Warrant liabilities', 'us-gaap:SettlementTermsFairValueOfShares', '600')])
+    expect('the fair value of shares is money', (len(ln), ch), (2, []))
+    # "Total Capitalization" after a liabilities-first sheet (PSEG 10-Q 2026-09-30): debt 500 is in it, and is counted once
+    block = [('Accounts payable', 'us-gaap:AccountsPayableCurrent', '100'), ('Total Long-Term Debt', 'us-gaap:LongTermDebtNoncurrent', '500'),
+             ("Stockholders' equity:", 'us-gaap:StockholdersEquityAbstract', None), ('Common stock', 'us-gaap:CommonStockValue', '400'),
+             ("Total Stockholders' Equity", 'us-gaap:StockholdersEquity', '400')]
+    for tag_ in ('us-gaap:CapitalizationLongtermDebtAndEquity', 'ex:LongTermDebtAndCommonEquity'):
+        for v_, said in (('900', 0), ('950', 1)):
+            ln, ch = owing(block + [('Total Capitalization', tag_, v_)], tl=None)
+            expect(f'total capitalization is never debt ({tag_}, {v_})', (sums(ln)['debt_side']['debt'], sum('"Total Capitalization" does not equal' in c for c in ch)), (5e5, said))
+    ln, ch = owing([('Total liabilities', 'us-gaap:Liabilities', '600')], tl=None, first='600', ta='1,000', assets=[
+        ('Inventories', 'us-gaap:InventoryNet', '100'), ('Current assets', 'us-gaap:AssetsCurrent', '720'), ('Plant', 'us-gaap:PropertyPlantAndEquipmentGross', '500'),
+        ('Accumulated depreciation and amortization', 'us-gaap:AccumulatedDepreciation', '200')])
+    expect('"Current assets" short of a row is no line, and says so; depreciation printed positive is subtracted',
+           ([(l['class'], l['value']) for l in ln if l['side'] == 'asset'][2:], [c[:40] for c in ch if 'Current assets' in c or 'asset rows' in c]),
+           ([('subtotal', 720e3), ('other', 5e5), ('other', -2e5)], ['"Current assets" does not equal the rows']))
+    # rows after the last total that complete a subtotal, on a page with no "Total liabilities"
+    def later(v_):
+        _, _, _, ln, _, ch = read_balance_sheet(_page(title, None, [('Cash', 'us-gaap:Cash', '1,000'), ('Total assets', 'us-gaap:Assets', '1,000'),
+            ('Current liabilities:', 'us-gaap:LiabilitiesCurrentAbstract', None), ('Accrued taxes', 'us-gaap:TaxesPayableCurrent', '100'),
+            ('Total current liabilities', 'us-gaap:LiabilitiesCurrent', '400'), ("Stockholders' equity:", 'us-gaap:StockholdersEquityAbstract', None),
+            ("Total stockholders' equity", 'us-gaap:StockholdersEquity', '600'), ("Total liabilities and stockholders' equity", 'us-gaap:LiabilitiesAndStockholdersEquity', '1,000'),
+            ('Current liabilities:', 'us-gaap:LiabilitiesCurrentAbstract', None), ('Accounts payable', 'us-gaap:AccountsPayableCurrent', v_)]))
+        return [l['side'] for l in ln if l['caption'] == 'Accounts payable'], sum('Total current liabilities" does not equal' in c for c in ch)
+    expect('rows after the last total complete a subtotal to the digit, and end its doubt; a row that does not stays out', (later('300'), later('290')),
+           ((['liability'], 0), (['after'], 1)))
+    # rounding: a few units over many rows of a large total, and no more
+    expect('rounding room', [rounding_room(*x) for x in ((13, 130169e6, 1e6), (13, 9000.0, 1.0), (3, 1e9, 1e3), (40, 2e4 * 1e3, 1e3))], [3.25e6, 1.0, 1e3, 2e3])
     # Capitalization-first sheets (water utilities). The equity block
     # comes first on the liabilities side; long-term debt and the current liabilities follow its total. Read as equity,
     # WTRG, YORW and two other utilities all printed debt $0 -- a false PASS on any such filer.

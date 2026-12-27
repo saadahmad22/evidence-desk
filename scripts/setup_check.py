@@ -17,6 +17,7 @@ import re
 import sys
 import tempfile
 import shutil
+import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -707,6 +708,22 @@ def rules_text_current(folder, cat):
                    'each verdict in LEDGER/screen_ledger.md given before is checked again')
 
 
+def gh_asks_this_copy(folder):
+    """With `upstream` beside `origin` (SETUP.md §3d), `gh` takes `upstream` for this repository until it is told otherwise: `gh pr list` showed the
+    published one's, and the leak guard read a private copy as public (tried 2026-12-27). Command line only: it reads git's own settings."""
+    r = subprocess.run(['git', '-C', str(folder), 'config', '--local', '--get-regexp', r'^remote\..*\.(url|gh-resolved)$'], capture_output=True, text=True)
+    conf = dict(ln.split(' ', 1) for ln in r.stdout.splitlines() if ' ' in ln)
+    name = lambda k: conf.get(f'remote.{k}.gh-resolved')
+    hosted = [k.split('.')[1] for k, u in conf.items() if k.endswith('.url') and re.search(r'(^|[/@.])github\.', u)]
+    if 'origin' not in hosted or len(hosted) < 2:
+        return None
+    slug = re.sub(r'^.*[/:]([^/:]+/[^/:]+?)(\.git)?/?$', r'\1', conf['remote.origin.url'])
+    if name('origin') in ('base', slug):
+        return True, 'gh acts on origin'
+    return False, ('gh acts on another remote than origin, so `gh pr list` or `gh issue create` would go to the published repository. '
+                   'Run `gh repo set-default "$(git remote get-url origin)"`')
+
+
 IGNORE_BLOCK = '# --- template-only ignores ---'
 
 
@@ -1064,6 +1081,21 @@ def selftest():
                and 'FAIL rules_text_current' in said_.getvalue() and rules_text_current(fr, cat)[0])
         n_ok += ok6
         print(f"  {'CAUGHT' if ok6 else 'MISSED'} rules_text_current: a set that changed after its text was written -> {r6[1][:150]}")
+        # one remote: not judged; two, and gh not told: fails; told: passes; an origin that is no GitHub address: not judged
+        gr, g = Path(tmp) / 'remotes', lambda *a_: subprocess.run(['git', '-C', str(Path(tmp) / 'remotes'), *a_], check=True, capture_output=True)
+        subprocess.run(['git', 'init', '-q', str(gr)], check=True)
+        g('remote', 'add', 'origin', 'git@github.com:o/mine.git')
+        said = [gh_asks_this_copy(gr)]
+        g('remote', 'add', 'upstream', 'https://github.com/o/central.git')
+        said.append(gh_asks_this_copy(gr))
+        for remote, value in (('upstream', 'base'), ('origin', 'o/mine')):
+            g('config', f'remote.{remote}.gh-resolved', value)
+            said.append(gh_asks_this_copy(gr))
+        g('remote', 'set-url', 'origin', '/srv/mine.git')
+        said.append(gh_asks_this_copy(gr))
+        ok7 = [x and x[0] for x in said] == [None, False, False, True, None] and 'set-default' in said[1][1]
+        n_ok += ok7
+        print(f"  {'CAUGHT' if ok7 else 'MISSED'} gh_asks_this_copy: a second GitHub remote, and gh not told which is this copy's: {[x and x[0] for x in said]}")
         missing = [c.__name__ for c in CHECKS if c.__name__ not in PLANTS]
         for name, what, ff, kf, want in [(n, *v) for n, v in PLANTS.items()] + EXTRA_PLANTS:
             r = dict(run(_fork(ff(files) if ff else files), cat, kf(key) if kf else key))[name]
@@ -1099,7 +1131,7 @@ def selftest():
         ok5 = r5 == [True, True, False]
         n_ok += ok5
         print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
-        total = 8 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
+        total = 9 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:
@@ -1116,6 +1148,7 @@ def main(argv):
     cat = Catalogue(argv[argv.index('--catalogue') + 1] if '--catalogue' in argv else ROOT / 'criteria/sets')
     res = run(Fork.from_dir(argv[0]), cat, key)
     res.append(('rules_text_current', rules_text_current(argv[0], cat)))
+    res.append(('gh_asks_this_copy', gh_asks_this_copy(argv[0])))
     n = [r for _, r in res if r is not None]
     for name, r in res:
         print(f"{'n/a ' if r is None else ('ok  ' if r[0] else 'FAIL')} {name}" + (f': {r[1]}' if r else ': no key or not applicable'))
