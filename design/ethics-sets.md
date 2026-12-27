@@ -166,6 +166,14 @@ it in the policy at setup (4d (ii)(c), §6): a ranked ethical set is a leaf like
 `OVERLAYS:`. An overlay adds no purification amount; it may add a disposal amount, printed as its own line. So is
 `usccb-sri`: `framework: religious`, but it too only excludes, and its text states no B5.
 
+**Built, 2026-12-27: `usccb-sri@0.1.0` on the edition of November 2026.** The bishops approved a new text on 2026-11-18, so the USCCB
+column below, read from the 2021 edition, is history where they differ; the package is the record. New in 2026: AI (Policy II.12, with five
+named areas) and private prisons (III.7), and more kinds of assisted reproduction (I.3). Also in the package and missing below: embryo
+research, cloning. Two choices differ from the table: weapons are `producer`, since the text says "any revenue from the production of"
+and a tie alone is wider than that; and contraceptives are two activities, `act_contraceptives` (made) and `act_contraceptives_sale`
+(above 10% of revenue), since an entry holds one test. The vocabulary gains those and `act_assisted_reproduction`, `act_human_cloning`,
+`act_gender_transition` and `act_ai_excluded_uses`.
+
 **The publisher sets** (F unless marked):
 
 | Block | **USCCB**, Socially Responsible Investment Guidelines, November 2021 [USCCB][usccb] | **MSCI Screened Indexes**, February 2026 [MSCI-SCR][msci-screened] |
@@ -573,7 +581,7 @@ in the policy (the placement question below; core §3.7, OQ 4d (ii)):
 | Bundle | Contents | Thresholds the yes adopts |
 |---|---|---|
 | `common-exclusions` | at launch (OQ 14j's (ii), chosen): `ethics-weapons` tiers 1-2 plus the common-concerns pack's tobacco and thermal-coal toggles; `msci-screened` (its business-involvement, norms, controversy and GHG screens, §3) in their place once each of its MSCI-assessed screens has a source a fork can read and its GHG step a way to be measured (or a published constituent list that carries it; OQ 14b) | at launch, each threshold picked from its menu after the yes, none pre-selected (14d); then MSCI Screened's own (publisher set) |
-| `catholic` | `usccb-sri` | USCCB's own; `USCCB-Q1` decided by §C5; offered at launch, its 2021 edition shown current (OQ 14b, §3) |
+| `catholic` | `usccb-sri` | USCCB's own; `USCCB-Q1` decided by §C5; offered at launch, on its edition of November 2026 (OQ 14b, §3) |
 | `peace` | `ethics-weapons` tiers 1-3 + `ethics-defence` | tier 3 and defence: the operator types the share; no bundle value exists |
 | `housing` | `ethics-sfr` | the operator picks one of the three definitions |
 | `custom` | any toggle in §3.3a | per toggle |

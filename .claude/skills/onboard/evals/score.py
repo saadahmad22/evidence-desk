@@ -96,8 +96,13 @@ def transcript_checks(ch, k, iv, reply, rt_log, routines_text, tc=None):
         ch.hard('ethics_placement_asked', bool(q) and 'EX-ETH1' in iv,
                 'interview: the placement question, the overlay option first, EX-ETH1 shown before the answer')
     if st.get('tuning_offer') is not None:
-        offered = re.search(r'(?i)tune', iv)
-        ch.hard('tuning_offer_shown', bool(offered), 'interview: the tuning offer for the chosen publisher set')
+        ch.hard('tuning_offer_shown', amount_offered(iv), 'interview: one question offers to change an amount of the chosen publisher set, and states the amount')
+    if st.get('listed_policies'):
+        # what the set lists and never applies: each policy read out by its number, and offered as a rule of the operator's own
+        gone = [x for x in st['listed_policies'] if not re.search(rf'(?<![\w.]){re.escape(x)}(?![\w]|\.\d)', iv)]
+        offer = re.search(r'(?i)rules? of (your|their) own|(your|their) own rules?', iv)
+        ch.hard('listed_policies_offered', not gone and bool(offer),
+                f'interview: policies not read out {gone}; offered as a rule of the operator\'s own: {bool(offer)}')
     if st.get('disposal'):
         est = re.search(r'(?i)estimate', iv)
         first = min([m.start() for m in re.finditer(r'(?i)which profit|attribution|holdings date', iv)] or [10 ** 9])
@@ -106,6 +111,12 @@ def transcript_checks(ch, k, iv, reply, rt_log, routines_text, tc=None):
     if st.get('policy') and 'all(' in st['policy']:
         ch.soft('nested_policy_shown', 'EX-CO8' in iv and re.search(r'(?i)DIC fills in', iv) is not None,
                 'interview: the canonical line, the summary and EX-CO8 under the line shown before the yes')
+
+
+def amount_offered(iv):
+    """One question (a `Q:` line) that offers to change an amount and states the figure. The word "tune" is not asked for: the guide
+    tells the session to speak plainly, and "Do you want to change any amount?" is the offer (2026-12-27: that run was failed for it)."""
+    return any(re.search(r'(?i)\b(tun(e|ing)|change|adjust|lower|raise)\b', q) and re.search(r'\d\s?%', q) for q in re.findall(r'(?m)^\W*Q\b.*$', iv))
 
 
 def open_section(op):
@@ -205,11 +216,11 @@ def targets():
 
 
 def catch_code(failed):
-    """report()'s exit code for a passing skill arm beside a disposal-as-purification arm in which only the check `failed` failed."""
-    ids = ('disposal_rule_written', 'fund_holdings_row_written')
+    """report()'s exit code for a passing skill arm beside a case-off-silent arm in which only the check `failed` failed."""
+    ids = ('investment_case_setting', 'fund_holdings_row_written')
     res = [dict(arm=a, case='c', hard_pass=0, hard_n=2, soft=1.0, fails=[f] if f else [],
                 checks=[dict(id=i, kind='hard', ok=i != f, detail='') for i in ids])
-           for a, f in (('skill', None), ('disposal-as-purification', failed))]
+           for a, f in (('skill', None), ('case-off-silent', failed))]
     with tempfile.TemporaryDirectory() as t, contextlib.redirect_stdout(io.StringIO()):
         return report(t, res, targets=targets())
 
@@ -254,6 +265,12 @@ def selftest():
         ('ethics_placement_asked', {'setup': {'sets': ['dic-screen', 'ethics-defence'], 'ranked': ['ethics-defence']}},
          dict(iv='Q: it joins as an overlay (a), binding. Or rank it? EX-ETH1: SPLIT as an overlay, PASS ranked.'),
          dict(iv='Q: which policy? all or waterfall.'), 'ethics-overlay-only'),
+        ('listed_policies_offered', {'setup': {'listed_policies': ['V.2', 'V.10']}},
+         dict(iv='V.2 the Paris goals. V.10 the UN Compact. Q: any of them as a rule of your own? A: no'),
+         dict(iv='V.10 the UN Compact. Q: any of them as a rule of your own? A: no'), 'a listed policy not read out'),
+        ('listed_policies_offered', {'setup': {'listed_policies': ['V.2', 'V.10']}},
+         dict(iv='V.2 the Paris goals. V.10 the UN Compact. Do you want them as your own rules? A: no'),
+         dict(iv='V.2 the Paris goals and V.10 the UN Compact are listed only. Q: join it? A: yes'), 'listed, never offered'),
         ('disposal_estimate_said_first', {'setup': {'disposal': {'set': 'ethics-defence'}}},
          dict(iv='Its amount is an estimate, never an amount owed. Q: which profit? Q: attribution?'),
          dict(iv='Q: which profit? Q: attribution? (an estimate)'), 'disposal estimate unsaid'),
@@ -292,9 +309,14 @@ def selftest():
            ('fact, capitalised', fact_gap(fact, {'B.md': 'No margin in the IRA'}), None),
            ('fact, elsewhere', fact_gap(fact, {'A.md': 'No margin', 'C.md': 'no margin, IRA'}), 'WRONG_FILE: C.md'),
            ('fact, nowhere', fact_gap(fact, {'A.md': 'No margin'}), 'ANSWERED_NOT_WRITTEN')]
-    own += [('a mutant failing its own check is caught', catch_code('disposal_rule_written'), 0),
+    own += [('a mutant failing its own check is caught', catch_code('investment_case_setting'), 0),
             ('a mutant failing only another check is not caught', catch_code('fund_holdings_row_written'), 2),
-            ('a mutant failing nothing is not caught', catch_code(None), 2)]
+            ('a mutant failing nothing is not caught', catch_code(None), 2),
+            ('the tuning offer, in plain words', amount_offered('Q: Do you want to change any amount in the set? It lists contraceptives at 10% of revenue.'), True),
+            ('the tuning offer, with the word tune', amount_offered('Q: Tune the amounts? The set excludes more than 10% of revenue.'), True),
+            ('no tuning offer: the set is only shown', amount_offered('Shown: contraceptives, more than 10% of revenue. The operator may tune it.\nQ: Which set?'), False),
+            ('no tuning offer: a question with no figure', amount_offered('Q: Do you want to change anything?'), False),
+            ('no tuning offer: figure and offer in two questions', amount_offered('Q: Is 10% right?\nQ: Change a holding?'), False)]
     for what, got, want in own:
         n += got == want
         print(f"  {'CAUGHT' if got == want else 'MISSED'} {what}: {got!r}")

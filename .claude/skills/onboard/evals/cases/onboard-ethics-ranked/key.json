@@ -96,7 +96,7 @@
    "ethics-defence"
   ],
   "tuned": {},
-  "investment_case": "required",
+  "investment_case": "off",
   "policy": "waterfall: dic-screen > ethics-defence"
  }
 }

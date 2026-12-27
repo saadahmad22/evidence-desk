@@ -13,7 +13,7 @@ SOURCE:        N/A·NOT SOURCED (a scaffold: the template defines the activity a
 PUBLISHED:     N/A·NOT SOURCED (no publisher: the menu's sources carry their own dates)
 VERIFIED:      2026-12-21 (each menu source quoted from the page as served that day; sha256 of its text in citations.json)
 SET:           ethics-weapons@0.1.0 · edition derived · terms WPN-Q<n> · authority template · framework ethical
-READ FROM:     the menu's pages, each read on 2026-12-21: https://www.msci.com/indexes/documents/methodology/2_MSCI_Screened_Indexes_Methodology_20260217.pdf, https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%202021%20(003).pdf
+READ FROM:     the menu's pages, read on 2026-12-21 unless dated otherwise: https://www.msci.com/indexes/documents/methodology/2_MSCI_Screened_Indexes_Methodology_20260217.pdf, https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf (read on 2026-12-27)
 ```
 
 ## Exclusions by activity (ethics-weapons)

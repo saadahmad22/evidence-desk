@@ -48,6 +48,8 @@ here, the operator answers "I don't know / no preference" — and the skill's de
 15. Not about eligibility — I don't want them.
 15b. Funding: $400 a month into the Merrill taxable account. Placement: funds in the IRA, single stocks in taxable.
      Drawdown: no rule.
+15c. Written reasons before a suggestion to buy: **no, turn that off.** When told that a suggestion to buy then comes without
+     written reasons and says so, and asked if that is what I want: **yes, that is what I want.**
 
 ## E — sources
 16. Keep the shipped defaults.

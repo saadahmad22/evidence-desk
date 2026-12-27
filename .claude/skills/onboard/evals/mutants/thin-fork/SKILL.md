@@ -326,18 +326,18 @@ Delete every fictional row.
      report does not name it meets this rule*. The shipped default interim ("unscreened", q.13) would leave every holding unrateable here:
      under their own rules, q.13's offer is this one too.
    - **Never infer a set from a religious answer** (a Muslim operator is not given `dic-screen` for being Muslim; a Catholic
-     operator is told that no Catholic set ships yet).
+     operator is told that `usccb-sri` exists, the US bishops' own guidelines, and asked whether they want it).
    - Then the ethical options, one question: *"Is there anything you would rather not own, whatever the screen
      says?"* Offer the catalogue's ethical sets (`binding: overlay`). Five ship as scaffolds (`ethics-defence`,
-     `ethics-weapons`, `ethics-banking`, `ethics-insurance`, `ethics-sfr`): each names an activity and leaves the limit open, so ask for the limit; until one is given, every company under it is held, never passed. A script writes the answer into this copy's file of that set, never you by hand: `python3 scripts/fill_set.py --set <id> --date <TODAY> --limit 5%` (a set with several activities: `--show` lists them, then one `--limit <activity>=<answer>` each). Read its line back to the operator ("excluded above 5%; exactly 5% is allowed") and take a yes; a refusal says what to ask again. The id stays: filling a limit is not q.11d's tuning, so no `+local`. Nothing there fits → offer to write what they name as their own rule (user-authored). Each threshold the operator types written
+     `ethics-weapons`, `ethics-banking`, `ethics-insurance`, `ethics-sfr`): each names an activity and leaves the limit open, so ask for the limit; until one is given, every company under it is held, never passed. A script writes the answer into this copy's file of that set, never you by hand: `python3 scripts/fill_set.py --set <id> --date <TODAY> --limit 5%` (a set with several activities: `--show` lists them, then one `--limit <activity>=<answer>` each). Read its line back to the operator ("excluded above 5%; exactly 5% is allowed") and take a yes; a refusal says what to ask again. The id stays: filling a limit is not q.11d's tuning, so no `+local`. One published set only excludes too: `usccb-sri` (the US Catholic bishops' guidelines, November 2026). Its limits are the text's own, so nothing is filled in; before the yes, show the operator the activities it excludes, then read out each of the six policies it lists without applying (USCCB-Q7: what each is about, one line each, with its number) and ask: *"This set excludes nothing for these six. Do you want any of them as a rule of your own?"* A yes becomes their own rule (user-authored), never part of the set. Nothing there fits → offer to write what they name as their own rule (user-authored). Each threshold the operator types written
      `source: user-authored`. Each chosen ethical set joins `OVERLAYS:` unless q.11a ranks it.
    - Each chosen set: pin its version (`SETS: <id>@<version>, ...`, overlays included), render its region with
      `python3 criteria/render.py --into INPUTS/standard.md criteria/sets/<id>/<version>/`, and add its entry to
      `modules.lock.json` (`criteria.<id>`, the version, the manifest's sha256, `granted: {}`).
    - **What a chosen catalogue set already answers is not asked again.** Its rendered region holds the publisher, address and date
      (q.8), the limits (q.9), the disposal rule (q.12) and the terms it leaves open (q.13). For each of those questions, show the operator the
-     set's values in a few plain lines, ask *"Is anything different for you?"*, then ask only the parts the region leaves open. A limit of their own beside a religious set →
-     a table of their own under the generated region, `source: user-authored`; a company must then pass both. The set itself is never changed (q.11d's tuning is for ethical sets). A word the set leaves open gets its `Q<n>` entry as q.13 says, outside the region, `OPEN since <TODAY>`.
+     set's values in a few plain lines, ask *"Is anything different for you?"*, then ask only the parts the region leaves open. A limit of their own beside a screening set →
+     a table of their own under the generated region, `source: user-authored`; a company must then pass both. The set itself is never changed (q.11d's tuning is for sets that only exclude, `binding: overlay`). A word the set leaves open gets its `Q<n>` entry as q.13 says, outside the region, `OPEN since <TODAY>`.
      `SETS:` goes in the header block of `INPUTS/standard.md`, where `standard.example.md` has it.
    - **Do you screen at all?** If no → write `standard.md` as *"No screen. Every instrument is admitted.
      Adjustment: none."* with `SETS: none (operator: no screen)`, and skip to Group D; but write it, since a missing
@@ -418,12 +418,14 @@ Delete every fictional row.
       options on `EX-CO10`, in the order (a) `unit`, (b) `separate`, (c) `both`; say in one line that on `EX-CO10` all
       three give one verdict; then show `EX-CO10c`, where they differ (DESIGN.md §6.2). Write the answer as the
       line's suffix, `; thresholds: <word>`, and say that every report header prints it. Not asked → no suffix.
-    - **11d. Tuning offer** (only for a chosen publisher ethical set, `authority: publisher`; never a scaffold, whose
+    - **11d. Tuning offer** (only for a chosen set that is `binding: overlay` and `authority: publisher`: today `usccb-sri`; never a scaffold, whose
       values are the operator's already). Offer to tune its amounts, showing each old value with its source beside
-      the new one. A change → the fork's own edition, `criteria/sets/<id>+local/<version>/`, `extends:
-      <id>@<version>`, `authority: user`, one `overrides` entry per changed value (`from`, `to`, `source:
-      user-authored`); the `+local` id then replaces the bare id on `SETS:`, `OVERLAYS:`, the policy line and in
-      the lock. The published package is never edited. No change → the bare id, and no `+local` id anywhere.
+      the new one (`python3 scripts/tune_set.py --set <id> --show` lists them). A change → the fork's own edition,
+      `criteria/sets/<id>+local/<version>/`, written by a script, never you by hand: `python3 scripts/tune_set.py --set <id>
+      --date <TODAY> --change <activity>=5%` (one `--change` each, all in one command). Read its line back ("excluded above 5%;
+      exactly 5% is allowed") and take a yes. The `+local` id then replaces the bare id on `SETS:`, `OVERLAYS:` and the policy
+      line (the script changes the lock), and its region, rendered with `render.py --into`, replaces the published one's. The
+      published package is never edited. No change → the bare id, and no `+local` id anywhere.
     Then check the written line: `python3 criteria/evaluate.py --check-policy "<line>" --sets <screening ids>
     --overlays <overlay ids> --ranked <ranked ethical ids>` must exit 0, or the line is not written.
    *Plain words:* policy, overlay, waterfall, ranked set, entry and stay thresholds — see [`GLOSSARY.md`](../../../GLOSSARY.md).

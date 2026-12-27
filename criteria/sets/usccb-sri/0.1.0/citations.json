@@ -1,0 +1,356 @@
+{
+ "_note": "Citations of usccb-sri@0.1.0, fetched 2026-12-27.",
+ "citations": [
+  {
+   "id": "USCCB-C1",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "An updated version was approved in November 2026 by the full body of the USCCB",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the edition: November 2026"
+  },
+  {
+   "id": "USCCB-C2",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "review the relevance of these guidelines every five years",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "how often the text is reviewed"
+  },
+  {
+   "id": "USCCB-C3",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "Companies, securities, or investment funds that produce a significant amount of revenue from immoral activities should not be invested in. Defining what constitutes a significant amount is a matter of prudence as defined in the policies below.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the limits are the ones each policy states"
+  },
+  {
+   "id": "USCCB-C4",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in any company whose activities include direct participation in or support of abortion, euthanasia or assisted suicide.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.1: abortion, euthanasia, assisted suicide"
+  },
+  {
+   "id": "USCCB-C5",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "Direct participation involves the manufacture of materials that are produced and/or marketed for the specific purpose of abortion (including abortifacients), euthanasia, or assisted suicide as well as companies that perform abortions or facilitate assisted suicide or euthanasia.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.1: what direct participation is"
+  },
+  {
+   "id": "USCCB-C6",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "some indirect or discernable connection to abortion, euthanasia, or assisted suicide-related issues (e.g. sale/distribution of products, lobbying, benefits, donations, etc.), the USCCB will engage companies",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.2: an indirect connection is engaged, not excluded"
+  },
+  {
+   "id": "USCCB-C7",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that utilize in vitro fertilization or other morally illicit assisted reproductive technologies",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.3: in vitro fertilization and like technologies"
+  },
+  {
+   "id": "USCCB-C8",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "Procedures which add a “third party” into the act of conception or gestation, or which substitute a laboratory procedure for intercourse, are not morally acceptable.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "footnote 23: which reproductive technologies are meant"
+  },
+  {
+   "id": "USCCB-C9",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that engage in scientific research on human fetuses or embryos that results in the end of pre-natal human life or makes use",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.5: research on embryos and foetuses"
+  },
+  {
+   "id": "USCCB-C10",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "of tissue derived from abortions or other life-ending activities and/or develops products and services from such research.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.5: tissue, and products from the research"
+  },
+  {
+   "id": "USCCB-C11",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that engage in scientific research whose purpose is the cloning of human beings and/or develops products and services from such research.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy I.6: human cloning"
+  },
+  {
+   "id": "USCCB-C12",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in a company whose sole purpose is to appeal to an indecent interest in sex or to incite sexual excitement through the production of sexually explicit films, videos, or internet sites or services.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy II.5: pornography, sole purpose"
+  },
+  {
+   "id": "USCCB-C13",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that provide or directly participate in the performance of surgeries or in the administration of drugs or hormones for the purposes of delaying normal puberty or modifying the body’s appearance and/ or functions in order to express an identity incongruent with one’s biological sex.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy II.8: gender-related surgery, drugs and hormones"
+  },
+  {
+   "id": "USCCB-C14",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that manufacture contraceptives or derive more than 10% of their revenue from the sale of contraceptives, even if they do not manufacture them.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy II.11: contraceptives, made, or sold above 10% of revenue"
+  },
+  {
+   "id": "USCCB-C15",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that design, develop or manufacture AI technologies that fail to safeguard the dignity of the human person.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy II.12: AI that fails to safeguard human dignity"
+  },
+  {
+   "id": "USCCB-C16",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "use AI to develop or utilize morally illicit medical technologies, procedures and treatments, including offensive uses of reproductive technologies and genetic manipulation.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "AI, area 1"
+  },
+  {
+   "id": "USCCB-C17",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "develop or utilize AI technologies designed for or resulting in addictive behavior, manipulation, deceptive personalization, or other practices that undermine freedom of conscience and informed decision-making or present mental health threats, especially for children, adolescents and vulnerable people.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "AI, area 2"
+  },
+  {
+   "id": "USCCB-C18",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "design, develop, or manufacture high-risk surveillance technologies primarily intended to identify, track, monitor, profile, or target individuals or communities and which fail to prioritize human life and dignity, reinforce biases and prejudices, or violate a person’s reasonable expectation of privacy.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "AI, area 3"
+  },
+  {
+   "id": "USCCB-C19",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "for high-risk military, security, or immigration enforcement unless they preserve meaningful human oversight over identification, tracking, detention, or targeting decisions.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "AI, area 4"
+  },
+  {
+   "id": "USCCB-C20",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "design, develop, or manufacture autonomous weapon systems (AWS) capable of selecting, tracking, and engaging targets without human control and oversight, particularly in determining the use of force.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "AI, area 5"
+  },
+  {
+   "id": "USCCB-C21",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in firms that derive any revenue from the production of weapons inconsistent with Catholic teaching on war (e.g., biological and chemical weapons, landmines, nuclear weapons, weapons of mass destruction, etc.).",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy III.1: weapons"
+  },
+  {
+   "id": "USCCB-C22",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that manufacture firearms with the exception of those companies that only manufacture firearms for hunting and/or legitimate military or law enforcement organizations.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy III.1: firearms and their exception"
+  },
+  {
+   "id": "USCCB-C23",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies whose primary purpose is to derive revenue from gambling or the production of tobacco or the recreational use of cannabis.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy III.3: gambling, tobacco, recreational cannabis"
+  },
+  {
+   "id": "USCCB-C24",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in companies that build or administer private prisons or private detention facilities, either for the criminal justice system or the system of immigration enforcement.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy III.7: private prisons and detention"
+  },
+  {
+   "id": "USCCB-C25",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "should avoid investing in companies that have caused specific instances of biodiversity loss",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy V.4: worded \"should avoid\", not \"will not invest\""
+  },
+  {
+   "id": "USCCB-C26",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will consider divesting from companies whose activities are known to persistently violate the human rights of their workers",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "Policy II.1: worded \"will consider divesting\""
+  },
+  {
+   "id": "USCCB-C27",
+   "tier": "publisher",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%20Remarks%20-%20Nov%2017%202026.pdf",
+   "quote": "There is a new section on Private Prisons and Detention Facilities.",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%20Remarks%20-%20Nov%2017%202026.pdf",
+   "fetched": {
+    "on": "2026-12-27",
+    "sha256": "662fef4ceb8a5b2ad8bbb2aab2019d6cfebc0c87cd2992a8fa8b9c6f7ff8975d",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the 2026 update adds this section"
+  }
+ ]
+}

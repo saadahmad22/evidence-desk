@@ -23,6 +23,8 @@ def rows(root):
     out = []
     for g in GLOBS:
         for f in sorted(Path(root).glob(g)):
+            if any(x.endswith('+local') for x in f.relative_to(root).parts):
+                continue                    # an operator's own edition of a set (scripts/tune_set.py) is not in the catalogue
             m = json.load(open(f))      # a broken manifest raises: never a silently missing row
             ev = m.get('eval') or {}
             proof = (m.get('proof') or {}).get('kind') or ('skill-eval' if ev.get('baseline') else '—')
@@ -57,8 +59,10 @@ def selftest():
                                              "summary": "b | pipe", "eval": {"baseline": "runs/2026-01-01-baseline"}})
         put('modules/input/a/manifest.json', {"id": "input.a", "layer": "input", "kind": "filings", "version": "0.1.0",
                                              "summary": "a", "proof": {"kind": "selftest"}})
+        put('criteria/sets/c+local/0.1.0/manifest.json', {"id": "criteria.c+local", "layer": "criteria", "kind": "set", "version": "0.1.0"})
         txt = render(t)
-        checks = [('two rows, input before setup', txt.index('input.a') < txt.index('setup.b')),
+        checks = [('an operator\'s own edition of a set is no row', 'c+local' not in txt),
+                  ('two rows, input before setup', txt.index('input.a') < txt.index('setup.b')),
                   ('a pipe in a summary is escaped', 'b \\| pipe' in txt),
                   ('the proof column names the kind', '| selftest |' in txt and '| skill-eval |' in txt)]
         (t / 'modules/input/a/manifest.json').write_text('{ not json')

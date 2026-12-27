@@ -30,15 +30,15 @@
   {
    "id": "WPN-C3",
    "tier": "usccb",
-   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%202021%20(003).pdf",
-   "quote": "Policy III. 1: The USCCB will not invest in firms that derive any revenue from the production of weapons inconsistent with Catholic teaching on war (e.g., biological and chemical weapons, landmines, nuclear weapons, weapons of mass destruction, etc.).",
-   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%202021%20(003).pdf",
+   "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "quote": "The USCCB will not invest in firms that derive any revenue from the production of weapons inconsistent with Catholic teaching on war (e.g., biological and chemical weapons, landmines, nuclear weapons, weapons of mass destruction, etc.).",
+   "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
    "fetched": {
-    "on": "2026-12-21",
-    "sha256": "b4469a5b6f5ae44371a6aed5f5ddf47be4f2252611ef8f7824618774c6e68a01",
+    "on": "2026-12-27",
+    "sha256": "3699bcb6fbf408406c54c2d667beee6e14831b7dc2fab5d41bec3bb5332d67b2",
     "via": "scripts/verify_citations.py page_text (pdftotext)"
    },
-   "supports": "menu tiers 1-2: any revenue from the production of such weapons (USCCB Policy III.1)"
+   "supports": "menu tiers 1-2: any revenue from the production of such weapons (USCCB Policy III.1, November 2026; the 2021 text says the same)"
   }
  ]
 }

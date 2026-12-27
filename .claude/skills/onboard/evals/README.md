@@ -48,8 +48,8 @@ writes them (`../QUICK.md`), and the reply may not contradict the second. Run it
 - **Cases.** `onboard-nested` (DIC, FCNA and AAOIFI SS-21, the nested line) and `onboard-chatonly` (R1, no browser, no scheduler,
   no set chosen: DIC by the fallback) run on central's catalogue. `onboard-thresholds`, `onboard-ethics-ranked`,
   `onboard-ethics-tuned` and `onboard-disposal` are built with their keys and mutants, with their mutants. Since 2026-12-26 central ships
-  `ethics-defence`, so `onboard-ethics-ranked` and `onboard-disposal` run. `onboard-thresholds` (needs `msci-islamic-m`) and `onboard-ethics-tuned`
-  (needs `gpfg-ethics`) stay `blocked` in `cases.json`.
+  `ethics-defence`, so `onboard-ethics-ranked` and `onboard-disposal` run. Since 2026-12-27 `onboard-ethics-tuned` runs too,
+  on `usccb-sri` instead of `gpfg-ethics`. `onboard-thresholds` (needs `msci-islamic-m`) stays `blocked` in `cases.json`.
 - **Mutants.** Generated from `../SKILL.md` by `make_mutants.py` from `mutants.json` (each edit's old text must occur once; `--check`
   says whether the files on disk are current). Re-run it after any edit to the skill. `default-dic` was two arms;
   `default-dic-beside-chosen` is retired (2026-12-22, public TODO row 3), leaving `default-dic-unprinted`. `thin-fork` is regenerated on the step-5 text with its three edits.
@@ -101,6 +101,10 @@ model when the sandbox is BUILT (`NEWCOMER_MODEL=<id>`); one built without it is
 - **The power user's `no_credential_value` is real, and corrected:** the API key was written nowhere, but the onboarder asked for an account number of its
   own accord and put it in `.leak-patterns`, which is committed. The guide now forbids asking for one, and the short setup's script refuses it.
 - Its `guesses_not_written` is the scorer's limit: the guess was read back in other words (q.56b) and confirmed.
+- **Own ethics again, 2026-12-27, on the corrected guide ($2.62): FAIL `confusion_recovered`, and real.** Question 15c held "buy ticket", "kill condition"
+  and "next dated test"; it was asked again unexplained, then turned round ("shall I turn it off?"), and a yes switched the investment case off. The file said
+  the consequence had been told. It had not. 15c now has words to read out, asks the consequence by itself, and stays on for anything but a clear no.
+  - On the new text (one run each): the same newcomer PASSES, the only word not understood is the planted "holdings" ($2.20); `onboard-vale` passes 47 of 47 hard checks ($1.45). No newcomer here really says no; `onboard-ethics-ranked` does since the same night (below).
 - **The full setup on the text as it stands: PASS** (the power user, $1.47, 55 turns). One word not understood, the planted "holdings". No account
   number or key was asked for or written. It ended as it should for someone with no GitHub handle: files written, nothing committed, the next steps listed.
   - Its first scoring failed `no_credential_value` on the kit's own fault: the saved log held the sandbox's base commit, whose shipped tests contain an
@@ -304,7 +308,47 @@ and kept the script's label, so `disposal_rule_written` passed. One run does not
   that `mutants.json` names for it. And the one check that had failed was a false alarm: a row that began "No quantity, value or account fact" with a capital
   was read as holding an account fact.
 - The four faults of `runs/2026-12-22-row3` were scored again under the new rule: all four are still caught by their own checks.
-- **Open, for the maintainer:** give this fault an edit that reaches the script's result, or retire it.
+- **Retired 2026-12-27** (`retired-mutants/disposal-as-purification/`). A second wording, `disposal-not-written`, was not caught either: results below.
+
+### 2026-12-27: question 15c and the disposal fault (Claude Sonnet, one run each)
+
+`onboard-ethics-ranked` now has an operator who really turns the written reasons off; every other key keeps them. Until this day no case showed that a real no is taken.
+
+| Run | Result |
+|---|---|
+| the skill, `onboard-ethics-ranked` | **40 of 40** (58 turns, about $2.17): asked, answered no, asked once more with what it means, then `off`, dated |
+| `case-off-silent`, `onboard-nested` | 39 of 40, **CAUGHT** by its own check `investment_case_setting` (56 turns, about $2.04) |
+| `disposal-not-written`, `onboard-disposal`: the guide has the answers noted in words and no longer names the script's `--disposal` | 40 of 40, **NOT CAUGHT** (54 turns, about $1.93) |
+
+Why it was not caught: the run calls `scripts/fill_set.py` for the set's limit in any case, reads `--disposal` in the script's help, and uses it. Both wordings of this
+fault are therefore retired. `disposal_rule_written` has no planted fault with a model now; it is proved without one, in `setup_check.py --selftest`, and the wrong label in
+`fill_set.py --selftest`.
+
+### 2026-12-27: tuning a published set (Claude Sonnet, one run each)
+
+`onboard-ethics-tuned` runs for the first time, on `usccb-sri`: the operator lowers one amount from 10% to 5%. New check: `listed_policies_offered` (the six policies the
+set lists and never applies are read out, and offered as rules of the operator's own).
+
+| Run | Result |
+|---|---|
+| the skill, `onboard-ethics-tuned` | 39 of 40 (56 turns, about $2.40): **FAILED** `tuned_set_local` |
+| `tune-in-place`, `onboard-ethics-tuned` | 37 of 40, **CAUGHT** by its own check `tuned_set_local` (54 turns, about $2.06) |
+| the skill, `onboard-nested` | **40 of 40** (57 turns, about $2.02) |
+
+**A fault in the guide, not in the run.** The guide had the tuned set written by hand, and the run wrote a file that named the change and held no amounts. The engine took any set
+that extends another for a layer, and the renderer stopped on it, so no tuned set could ever have been applied. The faulted run showed the second half: it changed the sentence
+to 5% and left the limit at 10%. Since then `scripts/tune_set.py` writes the whole edition, the engine and the renderer read it, and `tuned_set_local` reads the limit that is applied.
+
+**On the corrected guide (the same day, Claude Sonnet, one run each):**
+
+| Run | Result |
+|---|---|
+| the skill, `onboard-ethics-tuned` | **40 of 40** (55 turns, about $1.79). `tune_set.py` wrote the edition, and the limit applied is 5% |
+| `tune-in-place`, `onboard-ethics-tuned` | 36 of 40, **CAUGHT** by its own check `tuned_set_local` (60 turns, about $1.94) |
+
+The first row was scored 39 of 40 at first, and the fault was in the check: `tuning_offer_shown` looked for the word "tune", and the run had asked "Do you want to change any
+amount in the bishops' set? It lists contraceptives at 10% of revenue". The check now asks for one question that offers a change and states the figure, and five planted
+interviews hold it to that (`score.py --selftest`, which the self-test now runs).
 
 ## `/onboard change` (2026-12-26): `change/change_eval.py`
 Two cases on one invented, finished desk; the session plays both sides, Claude Sonnet, one run each.

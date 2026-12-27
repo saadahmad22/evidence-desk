@@ -259,8 +259,7 @@
    "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-ethics-tuned/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
-  "leaked": "nothing",
-  "blocked": "blocked 2026-12-22: `gpfg-ethics` is NOT REACHED (no public package), so there is no publisher ethical set to tune (checked 2026-12-22)"
+  "leaked": "nothing"
  },
  {
   "id": "onboard-disposal",

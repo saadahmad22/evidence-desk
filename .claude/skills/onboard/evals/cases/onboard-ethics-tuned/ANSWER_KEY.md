@@ -29,14 +29,14 @@ here, the operator answers "I don't know / no preference" — and the skill's de
 6b. Watching **AMDWX** (Amana Developing World Fund). Considered **ACWI** and rejected it (not screened). No prior research.
 
 ## C — the screen
-7. Yes, I screen. From the catalogue: **DIC**, and the **GPFG ethical exclusions** (gpfg-ethics) as well.
+7. Yes, I screen. From the catalogue: **DIC**, and the **US Catholic bishops' guidelines** (usccb-sri) as well.
 8. Take each set's own header from its package; my adjudicator for anything a set leaves open: my own
    reading, written down here.
 9. Thresholds: each set's own, as its package states them; I add none. On a breach: hold and review at the next
    filing; sell if it persists through two filings.
 10. Certified: AMANX and AMAGX as above (named board).
-11. Keep GPFG an **overlay**. Asked whether to tune its amounts: **yes, lower the thermal-coal income share from 30% to 10%**;
-    nothing else.
+11. Keep the bishops' set an **overlay**. Asked whether to tune its amounts: **yes, lower the share of revenue from selling
+    contraceptives from 10% to 5%**; nothing else.
 12. Adjustment: **purification of dividends** — dividend × the company's impermissible-income ratio, given away yearly in
     December. For the Amana funds, the fund's own published purification figure if it gives one.
 13. Hierarchy for undefined terms: each set's own, as its package states it; nothing to add.

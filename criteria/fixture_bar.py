@@ -23,6 +23,8 @@ What the bar counts, each from the result evaluate.py computes now (never from a
              under it an activity nobody read is held (`ACTIVITY-UNRESOLVED`: hold, never add). So for an ethical set, and for no
              other, the case is one whose every test is held AND whose company has nothing read at all (its record holds only
              its name, its main business and `about`): a hold on an open threshold, the evidence read, is not that case
+             A published set that only excludes activities and joins as an overlay (`usccb-sri`: `framework: religious`,
+             `binding: overlay`, no ratio block) has no `N/A` test either, so it is read the same way (`exclusions_only`)
   a layer   a package whose blocks.json says `extends` (topic-rulings on dic-screen, DESIGN.md §3.6) is never applied alone
              (evaluate.py refuses it), so its "alone" is the layer on its parent, one column (`dic-screen + topic-rulings`),
              and its SPLIT is that column beside another package; the layer is merged exactly as evaluate.py merges it.
@@ -51,6 +53,20 @@ SETS_ROOT = HERE / 'sets'
 
 HOLD = 'ACTIVITY-UNRESOLVED'
 NOTHING_READ = {'about', 'main_activity', 'name'}
+
+
+RATIO_BLOCKS = {'B1', 'B2', 'B3', 'B4', 'B10'}
+
+
+def exclusions_only(blocks):
+    """A set with no ratio test to read `N/A`: an ethical one, or an overlay whose ratio blocks are all written absent."""
+    absent = {v.get('block') for v in blocks.get('values') or [] if v.get('status') == 'absent'}
+    return blocks.get('framework') == 'ethical' or (blocks.get('binding') == 'overlay' and RATIO_BLOCKS <= absent)
+
+
+def bar_kind(blocks):
+    """The framework `all_unread` reads: `ethical` for every set that only excludes."""
+    return 'ethical' if exclusions_only(blocks) else blocks.get('framework')
 
 
 def all_unread(framework, co, tests, combined):
@@ -127,7 +143,7 @@ def check(pkg, root=SETS_ROOT, show=False):
     out = []
     r = lambda rule, msg: out.append(f'({rule}) {msg}')
     blocks = json.loads((pkg / 'blocks.json').read_text())
-    sid, framework = blocks['set'].split('@')[0], blocks.get('framework')
+    sid, framework = blocks['set'].split('@')[0], bar_kind(blocks)
     f = pkg / 'fixtures' / 'cases.json'
     counts = {'companies': 0, 'split': [], 'all_na': []}
     if not f.is_file():
@@ -293,7 +309,7 @@ def selftest():
             shipped = f.read_bytes()
             for name, rule, edit in MUTANTS + (LAYER_MUTANTS if par else []):
                 fx = json.loads(shipped)
-                fx.update(_framework=json.loads((q / 'blocks.json').read_text()).get('framework'), _sid=p.parent.name, _unit=[par, p.parent.name] if par else [p.parent.name],
+                fx.update(_framework=bar_kind(json.loads((q / 'blocks.json').read_text())), _sid=p.parent.name, _unit=[par, p.parent.name] if par else [p.parent.name],
                           _layers=[p.parent.name] if par else [])
                 edit(fx)
                 for k in ('_framework', '_sid', '_unit', '_layers'):
@@ -309,14 +325,14 @@ def selftest():
         t(f'mutant no-fixtures-folder on {pk[0].parent.name} refused (companies)',
           any(x.startswith('(companies)') for x in check(q, root)[0]))
         # the ethical sets' all-unread case: a hold on everything, nothing read. It is theirs alone, and it is never a PASS
-        eth = [p for p in pk if json.loads((p / 'blocks.json').read_text()).get('framework') == 'ethical']
-        t(f'{len(eth)} ethical sets under criteria/sets/, at least one to try the exception on', bool(eth))
+        eth = [p for p in pk if exclusions_only(json.loads((p / 'blocks.json').read_text()))]
+        t(f'{len(eth)} sets that only exclude under criteria/sets/, at least one to try the exception on', bool(eth))
         for p in eth:
             root = Path(td) / f'{p.parent.name}-as-religious'
             q = _sandbox(root, p)
             b = json.loads((q / 'blocks.json').read_text())
-            (q / 'blocks.json').write_text(json.dumps(dict(b, framework='religious')))
-            t(f'{p.parent.name} called religious: a hold on every test no longer counts (all_na)',
+            (q / 'blocks.json').write_text(json.dumps(dict(b, framework='religious', binding='screen')))
+            t(f'{p.parent.name} called a religious screen: a hold on every test no longer counts (all_na)',
               any(x.startswith('(all_na)') for x in check(q, root)[0]))
             fx = json.loads((p / 'fixtures/cases.json').read_text())
             fx.update(_framework='ethical', _unit=[p.parent.name])
@@ -341,6 +357,12 @@ def selftest():
         rel = {'about': 'invented', 'main_activity': 'other'}
         t('a hold on every test under a religious set, or with no framework named, is not the all-unread case',
           not all_unread('religious', rel, [HOLD], HOLD) and not all_unread(None, rel, [HOLD], HOLD) and all_unread('ethical', rel, [HOLD], HOLD))
+        gone = [{'block': x, 'status': 'absent'} for x in sorted(RATIO_BLOCKS)]
+        t('only an overlay with every ratio block absent is read as an ethical set is',
+          exclusions_only({'framework': 'religious', 'binding': 'overlay', 'values': gone})
+          and not exclusions_only({'framework': 'religious', 'values': gone})
+          and not exclusions_only({'framework': 'religious', 'binding': 'overlay', 'values': gone[1:]})
+          and not exclusions_only({'framework': 'religious', 'binding': 'overlay', 'values': gone[1:] + [{'block': 'B1', 'status': 'defined'}]}))
         t('one test held and one passed, or no test at all, is not the all-unread case',
           not all_unread('ethical', rel, [HOLD, 'PASS'], HOLD) and not all_unread('ethical', rel, [], 'PASS'))
     # a layer's fixtures are computed with the layer merged: evaluate.py's own layer-ignored mutant makes them stale

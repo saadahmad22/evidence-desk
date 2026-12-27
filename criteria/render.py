@@ -156,7 +156,7 @@ def render_layer(pkg, m, b):
 
 def render(pkg):
     bj = json.load(open(Path(pkg) / 'blocks.json'))
-    if bj.get('extends'):
+    if bj.get('extends') and '+local@' not in bj.get('set', ''):      # an operator's own edition is a whole set, not a layer
         return render_layer(pkg, json.load(open(Path(pkg) / 'manifest.json')), bj)
     m, b, sid, vals = load(pkg)
     c = m['criteria']

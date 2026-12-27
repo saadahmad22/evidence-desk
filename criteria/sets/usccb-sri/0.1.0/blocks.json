@@ -1,0 +1,427 @@
+{
+ "set": "usccb-sri@0.1.0",
+ "display": "usccb-sri",
+ "binding": "overlay",
+ "framework": "religious",
+ "authority": "publisher",
+ "header": {
+  "standard": "Socially Responsible Investment Guidelines for the United States Conference of Catholic Bishops (an overlay: it excludes activities and has no financial test)",
+  "source": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+  "published": "2026-11 (approved at the November 2026 general meeting; replaces the edition of November 2021)",
+  "verified": "2026-12-27 (every quote from the PDF as served that day; sha256 of its text in citations.json)",
+  "reading": "the guidelines https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf and the prepared remarks that presented them https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%20Remarks%20-%20Nov%2017%202026.pdf, read in full on 2026-12-27",
+  "label": "a bishops' conference's own investment guidelines (Catholic, United States)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "USCCB, Socially Responsible Investment Guidelines, November 2026",
+   "rule": "the standard",
+   "where": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
+   "hierarchy_cites": [
+    "USCCB-C1",
+    "USCCB-C2"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the prepared remarks of 2026-11-17 that presented the update",
+   "rule": "says what the update adds; sets no test",
+   "where": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%20Remarks%20-%20Nov%2017%202026.pdf",
+   "hierarchy_cites": [
+    "USCCB-C27"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "the Church documents the guidelines quote were not read for this set"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the guidelines (the text is reviewed every five years)",
+ "values": [
+  {
+   "block": "B1",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no limit on a company's debt."
+   }
+  },
+  {
+   "block": "B2",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no limit on a company's interest-bearing assets."
+   }
+  },
+  {
+   "block": "B3",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no single limit on total income from excluded activities: each policy states its own test."
+   }
+  },
+  {
+   "block": "B4",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no floor for illiquid assets."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no rule for giving away a gain or a dividend."
+   }
+  },
+  {
+   "block": "B6",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no buffer or grace period for a company that stops meeting them."
+   }
+  },
+  {
+   "block": "B7",
+   "set": "usccb-sri@0.1.0",
+   "status": "defined",
+   "test": "per entry (entries)",
+   "sectors": [
+    "direct participation in or support of abortion, euthanasia or assisted suicide (Policy I.1)",
+    "uses in vitro fertilization or a like technology, to assist conception or for research (Policy I.3)",
+    "research on human embryos or foetuses that ends their life or uses tissue from abortions, or products from it (Policy I.5)",
+    "research whose purpose is cloning human beings, or products from it (Policy I.6)",
+    "sole purpose is producing sexually explicit films, videos, internet sites or services (Policy II.5)",
+    "provides, performs or administers surgery, drugs or hormones to delay normal puberty or to express an identity other than the biological sex (Policy II.8)",
+    "manufactures contraceptives (Policy II.11)",
+    "more than 10% of revenue from selling contraceptives, made by the company or not (Policy II.11)",
+    "AI in one of the five areas the text names (Policy II.12) [illicit medical technologies; addictive, manipulative or deceptive design; high-risk surveillance of people; military, security or immigration targeting without meaningful human oversight; autonomous weapon systems without human control]",
+    "any revenue from producing biological or chemical weapons, landmines or other weapons of mass destruction (Policy III.1)",
+    "any revenue from producing nuclear weapons (Policy III.1)",
+    "manufactures firearms (Policy III.1), except a company that makes firearms only for hunting and/or legitimate military or law enforcement organizations",
+    "primary purpose is to derive revenue from gambling (Policy III.3)",
+    "primary purpose is to derive revenue from the production of tobacco (Policy III.3)",
+    "primary purpose is to derive revenue from the recreational use of cannabis (Policy III.3)",
+    "builds or administers private prisons or private detention facilities (Policy III.7)"
+   ],
+   "entries": {
+    "act_abortion_euthanasia": {
+     "test": "any_tie",
+     "text": "direct participation in or support of abortion, euthanasia or assisted suicide (Policy I.1)",
+     "cites": [
+      "USCCB-C4",
+      "USCCB-C5"
+     ],
+     "status": "defined"
+    },
+    "act_assisted_reproduction": {
+     "test": "any_tie",
+     "text": "uses in vitro fertilization or a like technology, to assist conception or for research (Policy I.3)",
+     "cites": [
+      "USCCB-C7",
+      "USCCB-C8"
+     ],
+     "status": "defined"
+    },
+    "act_embryonic_research": {
+     "test": "any_tie",
+     "text": "research on human embryos or foetuses that ends their life or uses tissue from abortions, or products from it (Policy I.5)",
+     "cites": [
+      "USCCB-C9",
+      "USCCB-C10"
+     ],
+     "status": "defined"
+    },
+    "act_human_cloning": {
+     "test": "any_tie",
+     "text": "research whose purpose is cloning human beings, or products from it (Policy I.6)",
+     "cites": [
+      "USCCB-C11"
+     ],
+     "status": "defined"
+    },
+    "act_adult_entertainment": {
+     "test": "sole_purpose",
+     "text": "sole purpose is producing sexually explicit films, videos, internet sites or services (Policy II.5)",
+     "cites": [
+      "USCCB-C12"
+     ],
+     "status": "defined"
+    },
+    "act_gender_transition": {
+     "test": "any_tie",
+     "text": "provides, performs or administers surgery, drugs or hormones to delay normal puberty or to express an identity other than the biological sex (Policy II.8)",
+     "cites": [
+      "USCCB-C13"
+     ],
+     "status": "defined"
+    },
+    "act_contraceptives": {
+     "test": "producer",
+     "text": "manufactures contraceptives (Policy II.11)",
+     "cites": [
+      "USCCB-C14"
+     ],
+     "status": "defined"
+    },
+    "act_contraceptives_sale": {
+     "test": "revenue_share",
+     "share": {
+      "numerator_classes": [
+       "rev_contraceptives"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": 0.1
+     },
+     "entity_scope": "consolidated",
+     "text": "more than 10% of revenue from selling contraceptives, made by the company or not (Policy II.11)",
+     "cites": [
+      "USCCB-C14"
+     ],
+     "status": "defined"
+    },
+    "act_ai_excluded_uses": {
+     "test": "any_tie",
+     "text": "AI in one of the five areas the text names (Policy II.12)",
+     "types": [
+      "illicit medical technologies",
+      "addictive, manipulative or deceptive design",
+      "high-risk surveillance of people",
+      "military, security or immigration targeting without meaningful human oversight",
+      "autonomous weapon systems without human control"
+     ],
+     "cites": [
+      "USCCB-C15",
+      "USCCB-C16",
+      "USCCB-C17",
+      "USCCB-C18",
+      "USCCB-C19",
+      "USCCB-C20"
+     ],
+     "status": "defined"
+    },
+    "act_weapons_controversial": {
+     "test": "producer",
+     "text": "any revenue from producing biological or chemical weapons, landmines or other weapons of mass destruction (Policy III.1)",
+     "types": [
+      "biological weapons",
+      "chemical weapons",
+      "landmines",
+      "weapons of mass destruction"
+     ],
+     "cites": [
+      "USCCB-C21"
+     ],
+     "status": "defined"
+    },
+    "act_weapons_nuclear": {
+     "test": "producer",
+     "text": "any revenue from producing nuclear weapons (Policy III.1)",
+     "cites": [
+      "USCCB-C21"
+     ],
+     "status": "defined"
+    },
+    "act_firearms_civilian": {
+     "test": "producer",
+     "text": "manufactures firearms (Policy III.1)",
+     "exceptions": [
+      {
+       "id": "hunting_or_official_only",
+       "text": "makes firearms only for hunting and/or legitimate military or law enforcement organizations",
+       "cites": [
+        "USCCB-C22"
+       ]
+      }
+     ],
+     "cites": [
+      "USCCB-C22"
+     ],
+     "status": "defined"
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "primary purpose is to derive revenue from gambling (Policy III.3)",
+     "status": "open",
+     "term_id": "USCCB-Q1",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "USCCB-C23"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "primary purpose is to derive revenue from the production of tobacco (Policy III.3)",
+     "status": "open",
+     "term_id": "USCCB-Q1",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "USCCB-C23"
+     ]
+    },
+    "act_cannabis_recreational": {
+     "test": "primary_purpose",
+     "text": "primary purpose is to derive revenue from the recreational use of cannabis (Policy III.3)",
+     "status": "open",
+     "term_id": "USCCB-Q1",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "USCCB-C23"
+     ]
+    },
+    "act_prisons_private": {
+     "test": "any_tie",
+     "text": "builds or administers private prisons or private detention facilities (Policy III.7)",
+     "cites": [
+      "USCCB-C24"
+     ],
+     "status": "defined"
+    }
+   },
+   "cites": [
+    "USCCB-C3",
+    "USCCB-C4",
+    "USCCB-C5",
+    "USCCB-C7",
+    "USCCB-C8",
+    "USCCB-C9",
+    "USCCB-C10",
+    "USCCB-C11",
+    "USCCB-C12",
+    "USCCB-C13",
+    "USCCB-C14",
+    "USCCB-C15",
+    "USCCB-C16",
+    "USCCB-C17",
+    "USCCB-C18",
+    "USCCB-C19",
+    "USCCB-C20",
+    "USCCB-C21",
+    "USCCB-C22",
+    "USCCB-C23",
+    "USCCB-C24"
+   ],
+   "open_terms": [
+    {
+     "term_id": "USCCB-Q1",
+     "field": "sectors",
+     "term": "\"primary purpose\" is not defined (gambling, tobacco, recreational cannabis)",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; the entries apply it literally",
+     "cites": [
+      "USCCB-C23"
+     ]
+    },
+    {
+     "term_id": "USCCB-Q2",
+     "field": "sectors",
+     "term": "\"support of\" abortion, euthanasia or assisted suicide is not defined, and Policy I.2 engages a company with an indirect connection",
+     "interim": "read literally: what Policy I.1 calls direct participation fails; what Policy I.2 lists (sale or distribution, lobbying, benefits, donations) does not, and is told to the operator",
+     "cites": [
+      "USCCB-C4",
+      "USCCB-C5",
+      "USCCB-C6"
+     ]
+    },
+    {
+     "term_id": "USCCB-Q3",
+     "field": "sectors",
+     "term": "which AI \"fails to safeguard the dignity of the human person\" is a judgement the text leaves to its reader",
+     "interim": "read literally: the five areas the text says it will not invest in; AI outside them is not failed by this set",
+     "cites": [
+      "USCCB-C15",
+      "USCCB-C16",
+      "USCCB-C17",
+      "USCCB-C18",
+      "USCCB-C19",
+      "USCCB-C20"
+     ]
+    },
+    {
+     "term_id": "USCCB-Q4",
+     "field": "sectors",
+     "term": "the list of weapons ends with \"etc.\"",
+     "interim": "read literally: the kinds the text names; a weapon it does not name is not failed by this set",
+     "cites": [
+      "USCCB-C21"
+     ]
+    },
+    {
+     "term_id": "USCCB-Q5",
+     "field": "sectors",
+     "term": "whether making a drug or a device that others use counts as utilizing (Policy I.3) or as providing (Policy II.8)",
+     "interim": "read literally: the company that performs, administers or offers the procedure; a maker of a general-purpose drug or device is not failed by this set",
+     "cites": [
+      "USCCB-C7",
+      "USCCB-C13"
+     ]
+    },
+    {
+     "term_id": "USCCB-Q6",
+     "field": "sectors",
+     "term": "whether owning and leasing out a prison building is to \"build or administer\" it",
+     "interim": "read literally: building one or running one; a landlord that does neither is not failed by this set",
+     "cites": [
+      "USCCB-C24"
+     ]
+    },
+    {
+     "term_id": "USCCB-Q7",
+     "field": "sectors",
+     "term": "some policies say \"should avoid\" or \"will consider divesting\", not \"will not invest\" (Policies II.1, III.5, V.2, V.4, V.5, V.10)",
+     "interim": "read literally: only what the text says it \"will not invest\" in is excluded; these policies are listed for the operator and exclude nothing here",
+     "cites": [
+      "USCCB-C25",
+      "USCCB-C26"
+     ]
+    }
+   ],
+   "revisable_if": "a later edition of the guidelines"
+  },
+  {
+   "block": "B8",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no exclusion of a company for its customers or lenders alone."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no rule on instruments or trading; their engagement and proxy voting are the Conference's own work as a shareholder."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "usccb-sri@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-27.md",
+    "quote": "The guidelines state no cash-and-receivables ceiling."
+   }
+  }
+ ]
+}

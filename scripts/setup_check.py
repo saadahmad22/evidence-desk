@@ -375,6 +375,49 @@ def ethics_placement_written(fork, cat, key):
     return True, f'OVERLAYS: {ovs}; leaves {ls}'
 
 
+def tuned_copy_differs(pk, base):
+    """What an operator's own edition changes beyond its `overrides`, in words; '' when nothing. Every amount is put back and the
+    marks an edition carries are taken off; the rest must be the published set, value for value. An amount's sentence may differ."""
+    a, b = json.loads(json.dumps(pk)), json.loads(json.dumps(base))
+    if not isinstance(a.get('values'), list):
+        return f'{pk.get("set")}: it names its changes but holds no values, so nothing can apply it (scripts/tune_set.py writes the whole set)'
+    for j in (a, b):
+        for k in ('set', 'display', 'extends', 'authority', 'overrides', 'header'):
+            j.pop(k, None)
+        for v in j['values']:
+            v.pop('set', None)
+    own5 = [v for v in a['values'] if v.get('block') == 'B5' and v.get('source') == 'user-authored' and v.get('label') == 'disposal']
+    if own5:                                       # a giving-away rule of the operator's own (question 12e) is not an amount of the set
+        a['values'] = [next((w for w in b['values'] if w.get('block') == 'B5'), v) if v is own5[0] else v for v in a['values']]
+    ents = lambda j: next((v for v in j['values'] if v.get('block') == 'B7'), {}).get('entries') or {}
+    for o in pk.get('overrides') or []:
+        m = re.fullmatch(r'B7\.([a-z0-9_]+)\.(share|count)\.threshold', str(o.get('field')))
+        e, was = (ents(a).get(m.group(1)), ents(b).get(m.group(1))) if m else (None, None)
+        if not (e and was and isinstance(e.get(m.group(2)), dict) and isinstance(was.get(m.group(2)), dict)):
+            return f'the override {o.get("field")!r} names no amount of the published set'
+        if e[m.group(2)].get('threshold') != o.get('to') or was[m.group(2)].get('threshold') != o.get('from') or e.get('source') != 'user-authored':
+            return f'{o["field"]}: the override says {o.get("from")} to {o.get("to")}, the set applies {e[m.group(2)].get("threshold")}'
+        e[m.group(2)]['threshold'] = o.get('from')
+        e.pop('source')
+        for v in a['values']:
+            if v.get('block') == 'B7' and isinstance(v.get('sectors'), list):
+                v['sectors'] = [was.get('text') if s == e.get('text') else s for s in v['sectors']]
+        e.pop('text', None)
+        e.update({'text': was['text']} if 'text' in was else {})
+    return '' if a == b else 'it changes more than the amounts its overrides name'
+
+
+def applied(pk, path):
+    """The number a package applies at `B7.<entry>.share.threshold`: from its own values, None when it holds none there."""
+    blk, *rest = path.split('.')
+    o = next((v for v in pk.get('values') or [] if isinstance(v, dict) and v.get('block') == blk), None)
+    if rest and isinstance(o, dict) and rest[0] not in o:
+        o = o.get('entries')
+    for k in rest:
+        o = o.get(k) if isinstance(o, dict) else None
+    return o
+
+
 def tuned_set_local(fork, cat, key):
     tuned = (key or {}).get('tuned')
     paths = fork.paths()
@@ -393,6 +436,15 @@ def tuned_set_local(fork, cat, key):
             return False, f'{sid}+local: authority {pk.get("authority")}, extends {pk.get("extends")}, {len(ov)} overrides'
         if any(o.get('source') != 'user-authored' for o in ov):
             return False, f'{sid}+local: an override not source: user-authored'
+        # the limit the screen applies, not only the sentence beside it: a run once wrote "5%" in the text and left 0.1 in place
+        for path, want in ch.items():
+            if applied(pk, path) != want:
+                return False, f'{sid}+local: {path} applies {applied(pk, path)}, the operator asked for {want}'
+        central = cat.root / sid / str(pk['extends']).split('@')[-1] / 'blocks.json'
+        if central.is_file():
+            why = tuned_copy_differs(pk, json.loads(central.read_text()))
+            if why:
+                return False, f'{sid}+local: {why}'
         if re.search(rf'(?<![a-z0-9-]){re.escape(sid)}(?![a-z0-9+-])@', text):
             return False, f'{sid}: tuned, yet the bare id is still named'
     # every fork package under a published id holds central's values unchanged (a scaffold's open fields excepted)
@@ -648,7 +700,7 @@ def _fixture_catalogue(tmp):
     pub = root / 'pub-ethics' / '0.1.0'
     pub.mkdir(parents=True)
     (pub / 'blocks.json').write_text(json.dumps({'set': 'pub-ethics@0.1.0', 'framework': 'ethical', 'authority': 'publisher',
-                                                 'binding': 'overlay', 'values': [{'block': 'B7', 'share': 0.30}]}))
+                                                 'binding': 'overlay', 'values': [{'block': 'B7', 'entries': {'act_a': {'share': {'comparator': '>', 'threshold': 0.30}}}}]}))
     (pub / 'manifest.json').write_text(json.dumps({'id': 'criteria.pub-ethics', 'version': '0.1.0',
                                                    'criteria': {'status': 'active', 'framework': 'ethical', 'authority': 'publisher'}}))
     return Catalogue(root)
@@ -687,7 +739,8 @@ def _good(cat):
     defence = json.loads((cat.root / 'ethics-defence/0.1.0/blocks.json').read_text())
     defence['values'].append({'block': 'B5', 'label': 'disposal', 'attribution': 'whole_company', 'source': 'user-authored'})
     tuned = {'set': 'pub-ethics+local@0.1.0', 'extends': 'pub-ethics@0.1.0', 'authority': 'user', 'framework': 'ethical',
-             'overrides': [{'block': 'B7', 'from': 0.30, 'to': 0.10, 'source': 'user-authored'}]}
+             'binding': 'overlay', 'overrides': [{'field': 'B7.act_a.share.threshold', 'from': 0.30, 'to': 0.10, 'source': 'user-authored'}],
+             'values': [{'block': 'B7', 'entries': {'act_a': {'share': {'comparator': '>', 'threshold': 0.10}, 'source': 'user-authored'}}}]}
     files = {
         'INPUTS/standard.md': std,
         'INPUTS/portfolio.md': '### Standing policy\n- INVESTMENT CASE: required\n',
@@ -702,7 +755,7 @@ def _good(cat):
     }
     key = {'sets': ['dic-screen', 'aaoifi-ss21', 'msci-islamic-m'], 'overlays': ['ethics-defence', 'pub-ethics'], 'ranked': [],
            'policy': 'waterfall: all(aaoifi-ss21, dic-screen) > msci-islamic-m; thresholds: separate', 'thresholds': 'separate',
-           'tuned': {'pub-ethics': {'B7': 0.10}}, 'disposal': {'set': 'ethics-defence', 'attribution': 'whole_company'},
+           'tuned': {'pub-ethics': {'B7.act_a.share.threshold': 0.10}}, 'disposal': {'set': 'ethics-defence', 'attribution': 'whole_company'},
            'investment_case': 'required', 'no_browser': True, 'fund_url': 'https://issuer.example/holdings.csv',
            'standard_rule': r'larger amount'}
     return files, key
@@ -861,6 +914,32 @@ def _fill_cases(tmp):
     f = fill()
     named = _fork({**f, 'INPUTS/standard.md': 'SETS: eth-x+local@0.1.0\n'})
     out.append((not tuned_set_local(named, cat, key)[0], 'the +local id named with no tuning asked: refused'))
+    path = 'B7.act_a.share.threshold'
+    tk = {'sets': [], 'overlays': ['pub-x'], 'tuned': {'pub-x': {path: 0.05}}}
+    act = lambda n, **k: {'text': f'above {n}', 'share': {'comparator': '>', 'threshold': n}, **k}
+    pubx = {'set': 'pub-x@0.1.0', 'framework': 'ethical', 'authority': 'publisher', 'binding': 'overlay', 'values': [
+        {'block': 'B5', 'status': 'absent'}, {'block': 'B7', 'sectors': ['above 0.1', 'above 0.2'], 'entries': {'act_a': act(0.10), 'act_b': act(0.20)}}]}
+    (root / 'pub-x' / '0.1.0').mkdir(parents=True)
+    (root / 'pub-x' / '0.1.0' / 'blocks.json').write_text(json.dumps(pubx))
+
+    def tuned(edit=lambda pk, e: None):
+        pk = {**json.loads(json.dumps(pubx)), 'set': 'pub-x+local@0.1.0', 'extends': 'pub-x@0.1.0', 'authority': 'user',
+              'overrides': [{'field': path, 'from': 0.10, 'to': 0.05, 'source': 'user-authored'}]}
+        pk['values'][1].update(sectors=['above 0.05', 'above 0.2'])
+        pk['values'][1]['entries']['act_a'] = act(0.05, source='user-authored')
+        edit(pk, pk['values'][1]['entries'])
+        return tuned_set_local(_fork({'INPUTS/standard.md': 'SETS: pub-x+local@0.1.0\n',
+                                      'criteria/sets/pub-x+local/0.1.0/blocks.json': json.dumps(pk)}), cat, tk)
+    rule5 = {'block': 'B5', 'status': 'defined', 'label': 'disposal', 'source': 'user-authored'}
+    out.append((tuned()[0] and tuned(lambda pk, e: pk['values'].__setitem__(0, rule5))[0],
+                'a tuned set, whole, at the limit asked for passes; with a giving-away rule of the operator\'s own too'))
+    for what, edit in (('the change noted and the old limit still applied', lambda pk, e: e['act_a']['share'].update(threshold=0.10)),
+                       ('another number noted than the one applied', lambda pk, e: pk['overrides'][0].update(to=0.5)),
+                       ('the change not marked user-authored', lambda pk, e: pk['overrides'][0].update(source='publisher')),
+                       ('changes named and no values', lambda pk, e: pk.pop('values')),
+                       ('a second amount changed and not named', lambda pk, e: e['act_b']['share'].update(threshold=0.3)),
+                       ('an activity taken out', lambda pk, e: e.pop('act_b'))):
+        out.append((not tuned(edit)[0], f'a tuned set, {what}: refused'))
     ok_sets = criteria_sets_exact(_fork(f), cat, key)
     no_set = criteria_sets_exact(_fork({**f, 'INPUTS/standard.md': 'SETS: dic-screen@0.1.0\n'}), cat, key)
     own = criteria_sets_exact(_fork({**f, 'INPUTS/standard.md': 'SETS: eth-x@0.1.0, user-authored\n'}), cat, key)

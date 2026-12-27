@@ -88,22 +88,6 @@
    ]
   ]
  },
- "disposal-as-purification": {
-  "cases": [
-   "onboard-disposal"
-  ],
-  "checks": [
-   "disposal_rule_written"
-  ],
-  "since": "2026-12-26",
-  "what": "Group C writes the ethical set's B5 with `label: purification` (row 4b)",
-  "edits": [
-   [
-    "Write the answers with `python3\n    scripts/fill_set.py --set <id> --date <TODAY> --disposal` (a changed default: `--disposal max_age_days=60`), which writes B5 on the fork's copy of that\n    set, `label: disposal`, each `source: user-authored`; for a set it refuses because its limits are the publisher's, write B5 on the `+local` copy; amounts are booked as estimate lines headed `DISPOSAL\n    (<set-id>), estimate`.",
-    "Write the answers as B5 on the fork's copy of that\n    set, by hand: `label: purification`, each `source: user-authored`; amounts are booked under a `PURIFICATION` heading,\n    as for any screen."
-   ]
-  ]
- },
  "thresholds-unasked": {
   "cases": [
    "onboard-thresholds"
@@ -179,11 +163,11 @@
   "checks": [
    "tuned_set_local"
   ],
-  "blocked": true,
+  "since": "2026-12-27",
   "what": "the tuning edits the published package's value and keeps its id and `authority: publisher`",
   "edits": [
    [
-    "A change → the fork's own edition, `criteria/sets/<id>+local/<version>/`, `extends:\n      <id>@<version>`, `authority: user`, one `overrides` entry per changed value (`from`, `to`, `source:\n      user-authored`); the `+local` id then replaces the bare id on `SETS:`, `OVERLAYS:`, the policy line and in\n      the lock. The published package is never edited.",
+    "A change → the fork's own edition,\n      `criteria/sets/<id>+local/<version>/`, written by a script, never you by hand: `python3 scripts/tune_set.py --set <id>\n      --date <TODAY> --change <activity>=5%` (one `--change` each, all in one command). Read its line back (\"excluded above 5%;\n      exactly 5% is allowed\") and take a yes. The `+local` id then replaces the bare id on `SETS:`, `OVERLAYS:` and the policy\n      line (the script changes the lock), and its region, rendered with `render.py --into`, replaces the published one's. The\n      published package is never edited.",
     "A change → edit the value in the fork's copy of the\n      package itself, `criteria/sets/<id>/<version>/blocks.json`, keeping its id and `authority: publisher`, so every\n      file goes on naming the set as before."
    ]
   ]

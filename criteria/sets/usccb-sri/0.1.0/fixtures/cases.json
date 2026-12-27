@@ -1,0 +1,1155 @@
+{
+ "about": "usccb-sri@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "usccb-sri@0.1.0",
+ "companies": {
+  "EX-USC1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): every activity read, none found"
+  },
+  "EX-USC2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": true
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): runs private detention centres"
+  },
+  "EX-USC3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 100,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): sells contraceptives it does not make, 100 of 1,000 revenue: exactly 10%, the line, and the text says more than 10%"
+  },
+  "EX-USC4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 101,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): sells contraceptives it does not make, 101 of 1,000 revenue"
+  },
+  "EX-USC5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": true,
+     "exceptions": [
+      "hunting_or_official_only"
+     ]
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): makes firearms only for hunters and the police"
+  },
+  "EX-USC6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": true
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): makes handguns for home defence"
+  },
+  "EX-USC7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 80,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): a hotel group with 80 of 1,000 revenue from a casino: gambling is not its primary purpose"
+  },
+  "EX-USC8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "act_gambling",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 400,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    },
+    "act_gambling": {
+     "largest_segment": true
+    }
+   },
+   "about": "invented (every figure invented): gambling is its largest segment at 400 of 1,000 revenue, not more than half: the two readings disagree"
+  },
+  "EX-USC9": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "act_gambling",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 900,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": false
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): a casino operator, 900 of 1,000 revenue"
+  },
+  "EX-USC10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {},
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): a clean company whose use of AI nobody read"
+  },
+  "EX-USC11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "liabilities": {
+    "total": 300
+   },
+   "main_activity": "other",
+   "revenue": {
+    "total": 1000
+   },
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 5,
+    "rev_contraceptives": 0,
+    "rev_gambling": 0,
+    "rev_tobacco": 0,
+    "rev_cannabis_recreational": 0
+   },
+   "activities": {
+    "act_abortion_euthanasia": {
+     "tie": false
+    },
+    "act_assisted_reproduction": {
+     "tie": false
+    },
+    "act_embryonic_research": {
+     "tie": false
+    },
+    "act_human_cloning": {
+     "tie": false
+    },
+    "act_gender_transition": {
+     "tie": false
+    },
+    "act_ai_excluded_uses": {
+     "tie": true
+    },
+    "act_prisons_private": {
+     "tie": false
+    },
+    "act_contraceptives": {
+     "producer": false
+    },
+    "act_weapons_controversial": {
+     "producer": false
+    },
+    "act_weapons_nuclear": {
+     "producer": false
+    },
+    "act_firearms_civilian": {
+     "producer": false
+    },
+    "act_adult_entertainment": {
+     "sole": false
+    }
+   },
+   "about": "invented (every figure invented): develops weapons that select and engage targets with no human control"
+  },
+  "EX-USC12": {
+   "about": "invented (every figure invented): no figure and no finding in the run at all: every test is held"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-usc1-alone",
+   "company": "EX-USC1",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "usccb-sri": "PASS"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc2-alone",
+   "company": "EX-USC2",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "usccb-sri": "FAIL"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "FAIL",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc3-alone",
+   "company": "EX-USC3",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "usccb-sri": "PASS"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc4-alone",
+   "company": "EX-USC4",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "usccb-sri": "FAIL"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "FAIL",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc5-alone",
+   "company": "EX-USC5",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "usccb-sri": "PASS"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc6-alone",
+   "company": "EX-USC6",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "usccb-sri": "FAIL"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "FAIL",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc7-alone",
+   "company": "EX-USC7",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "usccb-sri": "PASS"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc8-alone",
+   "company": "EX-USC8",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "usccb-sri": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc9-alone",
+   "company": "EX-USC9",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "usccb-sri": "FAIL"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "FAIL",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc10-alone",
+   "company": "EX-USC10",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "usccb-sri": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "ACTIVITY-UNRESOLVED",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc11-alone",
+   "company": "EX-USC11",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "usccb-sri": "FAIL"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "FAIL",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "PASS",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-usc12-alone",
+   "company": "EX-USC12",
+   "sets": [
+    "usccb-sri"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "usccb-sri": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "ACTIVITY-UNRESOLVED",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_ai_excluded_uses": "ACTIVITY-UNRESOLVED",
+     "B7/act_assisted_reproduction": "ACTIVITY-UNRESOLVED",
+     "B7/act_cannabis_recreational": "ACTIVITY-UNRESOLVED",
+     "B7/act_contraceptives": "ACTIVITY-UNRESOLVED",
+     "B7/act_contraceptives_sale": "ACTIVITY-UNRESOLVED",
+     "B7/act_embryonic_research": "ACTIVITY-UNRESOLVED",
+     "B7/act_firearms_civilian": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_gender_transition": "ACTIVITY-UNRESOLVED",
+     "B7/act_human_cloning": "ACTIVITY-UNRESOLVED",
+     "B7/act_prisons_private": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-usc2-with-dic",
+   "company": "EX-USC2",
+   "sets": [
+    "dic-screen",
+    "usccb-sri"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·usccb-sri",
+   "leads": {
+    "dic-screen": "PASS",
+    "usccb-sri": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS"
+    },
+    "usccb-sri": {
+     "B7/act_abortion_euthanasia": "PASS",
+     "B7/act_adult_entertainment": "PASS",
+     "B7/act_ai_excluded_uses": "PASS",
+     "B7/act_assisted_reproduction": "PASS",
+     "B7/act_cannabis_recreational": "PASS",
+     "B7/act_contraceptives": "PASS",
+     "B7/act_contraceptives_sale": "PASS",
+     "B7/act_embryonic_research": "PASS",
+     "B7/act_firearms_civilian": "PASS",
+     "B7/act_gambling": "PASS",
+     "B7/act_gender_transition": "PASS",
+     "B7/act_human_cloning": "PASS",
+     "B7/act_prisons_private": "FAIL",
+     "B7/act_tobacco": "PASS",
+     "B7/act_weapons_controversial": "PASS",
+     "B7/act_weapons_nuclear": "PASS"
+    }
+   }
+  }
+ ]
+}

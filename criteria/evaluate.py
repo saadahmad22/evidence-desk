@@ -534,7 +534,7 @@ def load_set(d):
         c = (json.loads(mf.read_text()).get('criteria') or {})
         for k in ('binding', 'authority', 'framework'):
             meta.setdefault(k, c.get(k))
-    if j.get('extends'):
+    if j.get('extends') and not sid.endswith('+local'):   # `<id>+local` is an operator's own edition, whole (scripts/tune_set.py)
         # a layer (topic-rulings on dic-screen, DESIGN.md §3.6): several values per block, one per ruling, merged onto its
         # parent by layer_sets; it is never a lead of its own
         meta.update(extends=j['extends'], layer_values=j['values'], authority=j.get('authority', meta.get('authority')))

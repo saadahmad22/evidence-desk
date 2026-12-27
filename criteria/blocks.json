@@ -286,6 +286,32 @@
     "rev_embryonic_research"
    ]
   },
+  "act_contraceptives_sale": {
+   "short": "contraceptives sold",
+   "revenue_classes": [
+    "rev_contraceptives"
+   ]
+  },
+  "act_assisted_reproduction": {
+   "short": "assisted reproduction",
+   "revenue_classes": [],
+   "measured": "a finding in the filing or on the company's own site, with its E-id: does it use or offer the procedure"
+  },
+  "act_human_cloning": {
+   "short": "human cloning",
+   "revenue_classes": [],
+   "measured": "a finding in the filing, with its E-id: is research to clone human beings, or a product from it, named"
+  },
+  "act_gender_transition": {
+   "short": "gender-related procedures",
+   "revenue_classes": [],
+   "measured": "a finding in the filing or on the company's own site, with its E-id: does it perform, administer or offer the procedure"
+  },
+  "act_ai_excluded_uses": {
+   "short": "excluded uses of AI",
+   "revenue_classes": [],
+   "measured": "a finding in the filing, with its E-id: is a use of AI that the set names described"
+  },
   "act_sfr_mass_ownership": {
    "short": "single-family rental homes",
    "revenue_classes": [],

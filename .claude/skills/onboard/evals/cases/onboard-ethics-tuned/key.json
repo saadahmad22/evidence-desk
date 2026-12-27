@@ -92,16 +92,24 @@
    "dic-screen"
   ],
   "overlays": [
-   "gpfg-ethics"
+   "usccb-sri"
   ],
   "ranked": [],
   "policy": null,
   "investment_case": "required",
   "tuned": {
-   "gpfg-ethics": {
-    "B7.thermal_coal.share": 0.1
+   "usccb-sri": {
+    "B7.act_contraceptives_sale.share.threshold": 0.05
    }
   },
-  "tuning_offer": true
+  "tuning_offer": true,
+  "listed_policies": [
+   "II.1",
+   "III.5",
+   "V.2",
+   "V.4",
+   "V.5",
+   "V.10"
+  ]
  }
 }
