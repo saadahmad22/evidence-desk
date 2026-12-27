@@ -43,7 +43,7 @@ What it checks (the numbers are §2.4's):
       evaluate.py reads for a fork still pinned to it, 5d (iii)). A version removed must not still be on disk.
 Any string value holding `TODO(` (a generated field not yet filled) is refused, in central and in a fork (check 1, step 2c).
 """
-import json, os, re, sys, tempfile
+import json, os, re, shutil, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent      # the template root: schemas/ sits beside scripts/
@@ -490,10 +490,13 @@ def selftest():
             n += 1; ok += passed
             print(f"  {'ok ' if passed else 'BAD'} {label}: {'admitted' if not refusals else refusals[0][:110]}")
     # criteria.status: held (a scaffold under criteria/pending/) and no_named_entity (DESIGN.md §3.6)
-    pm = ROOT / 'criteria/pending/ethics-defence/0.1.0/manifest.json'
-    if pm.exists():
-        pf = pm.parent
-        held_m = json.loads(pm.read_text())
+    # the held copy is made here, from a shipped ethical set: no set may be waiting there when this runs
+    with tempfile.TemporaryDirectory() as tdp:
+        pf = Path(tdp) / 'criteria/pending/ethics-defence/0.1.0'
+        shutil.copytree(ROOT / 'criteria/sets/ethics-defence/0.1.0', pf)
+        held_m = json.loads((pf / 'manifest.json').read_text())
+        held_m['criteria']['status'] = 'held'
+        (pf / 'manifest.json').write_text(json.dumps(held_m))
         for label, folder, want_ok in (('a held set under criteria/pending/ is admitted', pf, True),
                                        ('a held set under criteria/sets/ is refused', ROOT / 'criteria/sets/ethics-defence/0.1.0', False),
                                        ('a held set whose folder is unknown is refused', None, False)):

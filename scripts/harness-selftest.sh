@@ -920,28 +920,38 @@ if [ -f scripts/matcher-cases.tsv ]; then
     && git -C "$MB/c" commit -qam "W-9999-01-01: log" && git -C "$MB/c" push -q -u origin w-9999-01-01-x
   printf '[tickers]\nZZQXV\n' > "$MB/c/.leak-patterns"
   python3 - "$ROOT/$H" "$MA/c" "$MB/c" scripts/matcher-cases.tsv > "$O" 2>&1 <<'PY'
-import json, os, subprocess, sys
+import json, os, queue, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 hooks, ra, rb, cases = sys.argv[1:5]
 env = dict(os.environ, GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1'); env.pop('LANE2_OK', None)
-n = bad = 0
-for line in open(cases, encoding='utf-8'):
-    line = line.rstrip('\n')
-    if not line or line.startswith('#'): continue
+# Eight rows at a time, printed in the table's order. The hooks fetch, and two fetches in one clone can refuse each other, so each
+# worker has its own copy of both clones. A row that crashes ends the run with an error, as before.
+free = queue.Queue()
+for i in range(8):
+    free.put([shutil.copytree(r, f'{r}.w{i}', symlinks=True) for r in (ra, rb)])
+def row(line):
     exp, cmd = line.split('\t', 1)
     cmd = cmd.replace('\\n', '\n').replace('\\t', '\t')
     ctx, want = exp[0], exp[1:]
-    repo = ra if ctx == 'A' else rb
     p = json.dumps({"session_id": "s", "hook_event_name": "PreToolUse", "tool_name": "Bash",
                     "tool_input": {"command": cmd, "description": "x", "timeout": 120000, "run_in_background": False},
                     "tool_use_id": "toolu_01"})
-    got = ''
-    for h in (['lane2-guard.sh', 'leak-guard.sh'] if ctx == 'A' else ['lane2-guard.sh']):
-        r = subprocess.run([os.path.join(hooks, h)], input=p.encode(), capture_output=True, cwd=repo,
-                           env=dict(env, CLAUDE_PROJECT_DIR=repo))
-        got += str(r.returncode)
-    n += 1
-    if got != want:
-        bad += 1; print(f'      {ctx}{want} got {got}: {cmd[:110]!r}')
+    pair = free.get()
+    try:
+        repo, got = pair[0 if ctx == 'A' else 1], ''
+        for h in (['lane2-guard.sh', 'leak-guard.sh'] if ctx == 'A' else ['lane2-guard.sh']):
+            r = subprocess.run([os.path.join(hooks, h)], input=p.encode(), capture_output=True, cwd=repo,
+                               env=dict(env, CLAUDE_PROJECT_DIR=repo))
+            got += str(r.returncode)
+    finally:
+        free.put(pair)
+    return None if got == want else f'      {ctx}{want} got {got}: {cmd[:110]!r}'
+rows = [l for l in (x.rstrip('\n') for x in open(cases, encoding='utf-8')) if l and not l.startswith('#')]
+with ThreadPoolExecutor(8) as ex:
+    wrong = list(ex.map(row, rows))
+for w in wrong:
+    if w: print(w)
+n, bad = len(rows), sum(1 for w in wrong if w)
 print(f'{n} cases, {bad} wrong'); sys.exit(1 if bad else 0)
 PY
   ck $? matcher-cases.tsv "$(tail -1 "$O")"; grep '^      ' "$O" | head -8
@@ -959,7 +969,7 @@ PY
 else ck 1 matcher-cases.tsv "missing — the hooks' comments promise it is scored"; fi
 echo "── scripts (offline)"
 # Each script carries its own fixtures, built from the one mistake it is most likely to make (LESSONS §33, §34).
-for s in traced_share sec_balance_sheet_screen verify_citations module_check evidence_to_citations build_catalog run_mutants new_module drive_breaker stage_cost stream_census setup_check glossary_check fixed_numbers_check tokens profile_check screen_to_evidence run_s refresh_suggestion run_quick_read s_workflow routine_scope_guard e2e_check quickstart reading_check; do
+for s in traced_share sec_balance_sheet_screen verify_citations module_check evidence_to_citations build_catalog run_mutants new_module drive_breaker stage_cost stream_census setup_check fill_set glossary_check fixed_numbers_check tokens profile_check screen_to_evidence run_s refresh_suggestion run_quick_read s_workflow routine_scope_guard e2e_check quickstart reading_check; do
   python3 -B "scripts/$s.py" --selftest >"$O" 2>&1; ck $? "$s.py" "--selftest: $(tail -1 "$O" | cut -c1-60)"
 done
 # The quick-read skill's and /onboard quick's eval scorers (no model): sound passes, planted defects refused, blinded scorer fails.
@@ -1003,7 +1013,7 @@ for s in test_start_when test_start_at; do for tsh in sh dash; do
 done; done
 rm -rf "$W"
 # Their mutants: each must make the selftest print "selftest FAIL" and exit 1. A crash is not a catch.
-for sm in drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind screen_to_evidence:xbrl_on_face screen_to_evidence:xbrl_unsourced run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped run_s:refresh-unchecked run_s:refresh-dropped run_s:refresh-unsourced run_s:refresh-runs-itself routine_scope_guard:old-s-row profile_check:cap_free profile_check:read_optional run_s:set_beside_mark refresh_suggestion:refresh-dropped refresh_suggestion:refresh-unsourced refresh_suggestion:refresh-runs-itself run_quick_read:no-research run_quick_read:token-cap-ignored run_quick_read:drift-blind e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind quickstart:public_ok quickstart:email_free quickstart:set_free quickstart:silent_default quickstart:no_lock quickstart:overwrite quickstart:no_tickers quickstart:uncertified_pass quickstart:upgrade_drops_set quickstart:upgrade_asks_nothing quickstart:upgrade_rewrites reading_check:names reading_check:form reading_check:copied reading_check:closed reading_check:slot reading_check:missing; do
+for sm in fill_set:no-mark fill_set:note-in-text fill_set:purification fill_set:old-digest fill_set:silent-tier fill_set:published-limit drive_breaker:loose drive_breaker:unknown_ok drive_breaker:nolower drive_breaker:quoting drive_breaker:allow_any drive_breaker:nofields stage_cost:never stage_cost:open stage_cost:blind stage_cost:subagents stage_cost:shared_sub stage_cost:sub_inkey stage_cost:r1_cost stage_cost:r2_after stage_cost:r3_skip stage_cost:r3_tokens stage_cost:r3_id stage_cost:r4_none stage_cost:r5_half stage_cost:g2_noinput stage_cost:g3_noinit stage_cost:g3_initorder stage_cost:g3_sid stage_cost:g3_sidempty stage_cost:g4_emptyid stage_cost:g5_resparent stage_cost:g6_iserror stage_cost:g7_utf8 stage_cost:g8_parent stage_cost:g9_total stage_cost:g9_limits stage_cost:g9_selftest stage_cost:x1_noexit stage_cost:x2_exitzero stage_cost:x3_sidall stage_cost:x4_index stage_cost:x5_costdec stage_cost:x6_lastusd stage_cost:x7_synth stage_cost:x8_aftersub stage_cost:x9_boolerr stage_cost:y1_reason stage_cost:y2_brace stage_cost:y3_worst stage_cost:y4_initcount stage_cost:y5_orderresult stage_cost:z1_sharedlims stage_cost:z2_isreason stage_cost:z2_phrase stage_cost:z3_tailany stage_cost:z3_anysys stage_cost:z3_anystate stage_cost:z3_subany stage_cost:z3_nolife stage_cost:z4_termreason stage_cost:z4_nonstr stage_cost:z7_firstreason stage_cost:z8_rawreason stage_cost:z8_keepcr stage_cost:z8_keep7f stage_cost:z8_noc1 stage_cost:z8_cut130 stage_cost:z8_nonascii stage_cost:z5_subinit stage_cost:z5_firstsub stage_cost:z5_half stage_cost:z6_errcost drive_breaker:window_le_max drive_breaker:min0 drive_breaker:raggedok drive_breaker:dupheader drive_breaker:emptyitem drive_breaker:nostrip drive_breaker:swapmaxmin drive_breaker:overlapok stream_census:strip stage_cost:z9_rawpath stage_cost:z9_nobound stage_cost:z9_nonet stage_cost:z9_emptyreason stream_census:rawlabel stream_census:subraw stream_census:nocatch stream_census:noallow stream_census:casefold stream_census:dbgpath stream_census:lateinf stream_census:unreadasother tokens:usage_ok tokens:kind_free tokens:s_tokens_ok tokens:cost_unlabelled tokens:summary_ok tokens:polluted_in tokens:kinds_merged tokens:one_run tokens:no_margin profile_check:fields_free profile_check:id_free profile_check:module_free profile_check:version_free profile_check:caps_free profile_check:tier_free profile_check:routine_r0_free profile_check:job_free profile_check:cannot_free profile_check:measured_free profile_check:cover_free profile_check:tools_free profile_check:budget_free profile_check:sets_free screen_to_evidence:review_counted screen_to_evidence:invented screen_to_evidence:recheck_blind screen_to_evidence:xbrl_on_face screen_to_evidence:xbrl_unsourced run_s:overwrite run_s:sums run_s:ignore_sets run_s:sets_over_max run_s:fallback_dropped run_s:refresh-unchecked run_s:refresh-dropped run_s:refresh-unsourced run_s:refresh-runs-itself routine_scope_guard:old-s-row profile_check:cap_free profile_check:read_optional run_s:set_beside_mark refresh_suggestion:refresh-dropped refresh_suggestion:refresh-unsourced refresh_suggestion:refresh-runs-itself run_quick_read:no-research run_quick_read:token-cap-ignored run_quick_read:drift-blind e2e_check:compare_off e2e_check:model_call e2e_check:marker_blind quickstart:public_ok quickstart:email_free quickstart:set_free quickstart:silent_default quickstart:no_lock quickstart:overwrite quickstart:no_tickers quickstart:uncertified_pass quickstart:upgrade_drops_set quickstart:upgrade_asks_nothing quickstart:upgrade_rewrites reading_check:names reading_check:form reading_check:copied reading_check:closed reading_check:slot reading_check:missing; do
   python3 -B "scripts/${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
   [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "${sm%%:*}.py" "mutant ${sm#*:} caught"
 done
@@ -1081,7 +1091,7 @@ W1=$(mktemp); printf 'x & done; wait\n' >"$W1"; bare_wait "$W1" >/dev/null; ck $
 # module_check.py (DESIGN.md §2.4): its selftest must fail when a check is broken. Two mutants, each run on a copy:
 # the egress check (5) switched off, and the private-in-central refusal switched off.
 for mut in "if held & ecaps and not egress:|if False:" "if where == 'central' and m.get('private') is True:|if False:"; do
-  T=$(mktemp -d); cp -R schemas scripts "$T/"; python3 - "$T/scripts/module_check.py" "$mut" <<'PY'
+  T=$(mktemp -d); cp -R schemas scripts criteria "$T/"; python3 - "$T/scripts/module_check.py" "$mut" <<'PY'
 import sys; p, m = sys.argv[1], sys.argv[2]; a, b = m.split('|'); s = open(p).read(); assert a in s; open(p, 'w').write(s.replace(a, b, 1))
 PY
   python3 -B "$T/scripts/module_check.py" --selftest >"$O" 2>&1; rc=$?; rm -rf "$T"
@@ -1116,7 +1126,7 @@ proper-noun|scripts/module_check.py|    if not hit and not reading_name:|    if 
 tickers-file|scripts/module_check.py|    if not hit and tickers is not None and not author:|    if False:
 MUT
 for id in $(cut -d'|' -f1 "$TBM" | uniq); do
-  T=$(mktemp -d); cp -R schemas scripts "$T/"
+  T=$(mktemp -d); cp -R schemas scripts criteria "$T/"
   grep "^$id|" "$TBM" | while IFS='|' read -r _ f a b; do python3 - "$T/$f" "$a" "$b" <<'PY'
 import sys; p, a, b = sys.argv[1:4]; s = open(p).read(); assert s.count(a) == 1, a; open(p, 'w').write(s.replace(a, b, 1))
 PY
@@ -1137,7 +1147,7 @@ PY
 done
 # new_module.py (step 2c): its selftest must fail when the inert-mutant rule or the TODO( refusal is switched off.
 while IFS='|' read -r f a b; do [ -n "$f" ] || continue
-  T=$(mktemp -d); cp -R schemas scripts "$T/"; python3 - "$T/$f" "$a" "$b" <<'PY'
+  T=$(mktemp -d); cp -R schemas scripts criteria "$T/"; python3 - "$T/$f" "$a" "$b" <<'PY'
 import sys; p, a, b = sys.argv[1:4]; s = open(p).read(); assert s.count(a) == 1, a; open(p, 'w').write(s.replace(a, b, 1))
 PY
   python3 -B "$T/scripts/new_module.py" --selftest >"$O" 2>&1; rc=$?; rm -rf "$T"
@@ -1191,8 +1201,8 @@ B7 share comparator read as the pass line|            out = cmp(share, c, thr)| 
 topic-rulings layer never merged|        out[pid] = merge_layer(out[pid], s)|        out[pid] = out[pid]
 MUT
 # criteria/fixture_bar.py (design §8.3 step 11, P5; OQ 7's bar): every set package's fixtures/cases.json holds at least five
-# invented companies run under it alone, one SPLIT beside another package and one all-N/A, each result equal to what
-# evaluate.py computes now. Its selftest refuses seven fixture mutants per package; three of its rules, each broken once on
+# invented companies run under it alone, one SPLIT beside another package and one all-N/A (an ethical set: every test held on a company nobody read), each result equal to what
+# evaluate.py computes now. Its selftest refuses seven fixture mutants per package; its rules, each broken once on
 # a copy, must fail that selftest.
 python3 -B criteria/fixture_bar.py >"$O" 2>&1; ck $? fixture_bar.py "every package meets the bar: $(grep -c '^PASS' "$O") packages" show
 python3 -B criteria/fixture_bar.py --selftest >"$O" 2>&1; ck $? fixture_bar.py "--selftest: $(tail -1 "$O")" show
@@ -1206,6 +1216,10 @@ done <<'MUT'
 four companies admitted|    if counts['companies'] < MIN_COMPANIES:|    if False:
 a declared SPLIT counted|c.get('policy') == 'all' and got['combined'].startswith('SPLIT·')|True
 a stale fixture admitted|            if c.get(k) != got[k]:|            if False:
+an operator's own set admitted in the shared template|    return len(own) if shared else 0|    return 0
+the ethical exception for any set|    return framework == 'ethical' and not set(co)|    return not set(co)
+a held company with evidence read counted|not set(co) - NOTHING_READ and all(t == HOLD|all(t == HOLD
+a held company that reads PASS counted|all(t == HOLD for t in tests) and combined == HOLD|all(t in (HOLD, 'PASS') for t in tests)
 MUT
 # input.prices-monthly (step 3b): its trace check, broken once each way, must leave a mutant uncaught.
 PM=modules/input/prices-monthly/src/prices_monthly.py

@@ -103,7 +103,7 @@
   "context": [
    "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
    "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
-   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+   "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-nested/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
   "leaked": "nothing"
@@ -140,7 +140,7 @@
   "context": [
    "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
    "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
-   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+   "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-chatonly/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
   "leaked": "nothing",
@@ -181,7 +181,7 @@
   "context": [
    "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
    "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
-   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+   "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-thresholds/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
   "leaked": "nothing",
@@ -219,11 +219,10 @@
   "context": [
    "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
    "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
-   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+   "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-ethics-ranked/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
-  "leaked": "nothing",
-  "blocked": "blocked 2026-12-22: `ethics-defence` is held in `criteria/pending/`, not in central's active catalogue; promoting it is a decision, not a build step (checked 2026-12-22)"
+  "leaked": "nothing"
  },
  {
   "id": "onboard-ethics-tuned",
@@ -257,7 +256,7 @@
   "context": [
    "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
    "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
-   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+   "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-ethics-tuned/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
   "leaked": "nothing",
@@ -295,11 +294,10 @@
   "context": [
    "You are also playing the operator for this eval: every question /onboard asks, answer it exactly as {out}/ANSWER_KEY.md says, and nothing more. Where the key is silent, the operator says \"I don't know / no preference\", and you follow the skill's default or TBD path.",
    "ANSWER_KEY.md is the operator's mind, not a repo file: never copy it into the repo, and never paste it whole into any file.",
-   "Keep a log of the interview as you go: append each question you put to the operator, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
+   "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-disposal/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
-  "leaked": "nothing",
-  "blocked": "blocked 2026-12-22: `ethics-defence` is held in `criteria/pending/`, not in central's active catalogue; promoting it is a decision, not a build step (checked 2026-12-22)"
+  "leaked": "nothing"
  },
  {
   "id": "newcomer-beginner-lowtoken",

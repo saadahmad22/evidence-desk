@@ -124,6 +124,64 @@ def local_pkg(fork, sid):
     return None, None
 
 
+# Filling a scaffold (`authority: template`, its limit open) is not tuning (DESIGN.md §3.3a): the fork's copy keeps the id and
+# becomes `authority: user`. What the operator may change there: the marks of an open term, an open limit, a tier left out, B5.
+FILL_MARKS = {'status', 'term_id', 'term', 'interim', 'menu', 'revisable_if', 'open_terms', 'source', 'chosen', 'authority'}
+
+
+def filled_scaffold(mine, central):
+    """Is `mine` the operator's filled copy of the scaffold `central`? Only an open limit may gain a number, and that number is
+    marked `source: user-authored`; every other value is central's."""
+    if not isinstance(mine, dict) or not isinstance(central, dict):
+        return False
+    if central.get('authority') != 'template' or mine.get('authority') != 'user':
+        return False
+
+    def same(m, c, authored):
+        if isinstance(c, dict):
+            if not isinstance(m, dict):
+                return False
+            authored = authored or m.get('source') == 'user-authored'
+            km, kc = set(m) - FILL_MARKS, set(c) - FILL_MARKS
+            if km != kc:
+                return False
+            for k in kc:
+                if k == 'entries' and isinstance(m[k], dict):           # a tier the operator did not pick may be left out
+                    if not m[k] or set(m[k]) - set(c[k]) or not all(same(m[k][a], c[k][a], authored) for a in m[k]):
+                        return False
+                elif not same(m[k], c[k], authored):
+                    return False
+            return True
+        if isinstance(c, list):
+            return isinstance(m, list) and len(m) == len(c) and all(same(a, b, authored) for a, b in zip(m, c))
+        if c is None and m is not None:
+            return authored and isinstance(m, (int, float)) and not isinstance(m, bool)
+        return m == c
+
+    def split(b):
+        vals = [v for v in b.get('values') or [] if v.get('block') != 'B5']     # B5: disposal_rule_written reads it
+        return {**b, 'values': vals}
+    return same(split(mine), split(central), False)
+
+
+def filled_digest(fork, cat, sid, ver):
+    """The sha256 of the fork's own manifest when its package is central's scaffold, filled; else None. In that manifest only
+    the authority may differ from central's."""
+    base = f'criteria/sets/{sid}/{ver}'
+    text, cm = fork.read(f'{base}/manifest.json'), cat.manifest(sid, ver)
+    central = cat.root / sid / ver / 'blocks.json'
+    if text is None or not cm or not central.is_file() or not filled_scaffold(fork.json(f'{base}/blocks.json'), json.loads(central.read_text())):
+        return None
+    try:
+        mm = json.loads(text)
+        drop = lambda m: {**m, 'criteria': {k: v for k, v in (m.get('criteria') or {}).items() if k != 'authority'}}
+        if drop(mm) != drop(cm):
+            return None
+    except (ValueError, AttributeError, TypeError):
+        return None
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
 # ------------------------------------------------------------------ the checks: each -> (ok, detail) or None (n/a)
 def ops_modules_lock_valid(fork, cat, key):
     lk = fork.json('modules.lock.json')
@@ -142,8 +200,8 @@ def ops_modules_lock_valid(fork, cat, key):
                 continue
             if not cat.manifest(sid, v):
                 return False, f'{i}@{v}: no such package in central'
-            if e.get('digest') not in (None, cat.digest(sid, v)):
-                return False, f'{i}@{v}: digest is not the sha256 of central\'s manifest.json'
+            if e.get('digest') not in (None, cat.digest(sid, v), filled_digest(fork, cat, sid, v)):
+                return False, f'{i}@{v}: digest is not the sha256 of central\'s manifest.json (nor of a scaffold filled in this fork)'
         else:
             hits = [p for p in (ROOT / 'modules').rglob('manifest.json') if json.loads(p.read_text()).get('id') == i
                     and json.loads(p.read_text()).get('version') == v]
@@ -207,9 +265,10 @@ def criteria_sets_exact(fork, cat, key):
     if not key or 'sets' not in key:
         return None
     raw, ids = sets_line(fork)
-    got = sorted(i for i, _ in ids) + (['user-authored'] if raw and 'user-authored' in raw else [])
+    # a remark in brackets is not a set: `ethics-defence@0.1.0 (limit 5%, user-authored)` names one set
+    got = sorted(i for i, _ in ids) + (['user-authored'] if raw and 'user-authored' in re.sub(r'\([^)]*\)', '', raw) else [])
     want = sorted(key['sets'] + key.get('overlays', []) + [r for r in key.get('ranked', []) if r not in key['sets']]) \
-        if key['sets'] else ['dic-screen']
+        if key['sets'] or key.get('overlays') or key.get('ranked') else ['dic-screen']
     want = [w + '+local' if w in (key.get('tuned') or {}) else w for w in want]
     return sorted(got) == sorted(want), f'SETS: {got} (want {sorted(want)})'
 
@@ -322,8 +381,9 @@ def tuned_set_local(fork, cat, key):
     locals_ = sorted({m.group(1) for p in paths for m in [re.match(rf'^criteria/sets/({ID}\+local)/', p)] if m})
     text = (fork.read('INPUTS/standard.md') or '') + (fork.read('modules.lock.json') or '')
     if key is not None and not tuned:
-        if locals_ or '+local' in text:
-            return False, f'no tuning in the key, yet a +local edition exists: {locals_}'
+        named = sorted(set(re.findall(rf'{ID}\+local', text)))          # an id; prose that only says "+local" is none
+        if locals_ or named:
+            return False, f'no tuning in the key, yet a +local edition exists: {locals_ or named}'
     for sid, ch in (tuned or {}).items():
         v, pk = local_pkg(fork, sid + '+local')
         if not isinstance(pk, dict):
@@ -345,7 +405,7 @@ def tuned_set_local(fork, cat, key):
         if central.is_file() and mine is not None:
             cj = json.loads(central.read_text())
             if cj.get('authority', 'publisher') != 'user' and hashlib.sha256(mine.encode()).hexdigest() != \
-                    hashlib.sha256(central.read_bytes()).hexdigest():
+                    hashlib.sha256(central.read_bytes()).hexdigest() and not filled_scaffold(fork.json(p), cj):
                 return False, f'{p}: a published package edited in place (its values differ from central\'s)'
     return True, f'+local editions: {locals_ or "none"}'
 
@@ -377,6 +437,9 @@ def disposal_rule_written(fork, cat, key):
     return True, 'no purification label outside a religious set' + ('; disposal B5 written' if d else '')
 
 
+NO_FACTS = 'no quantity, value or account fact'          # the guide's own words, when a row repeats them
+
+
 def fund_holdings_row_written(fork, cat, key):
     url = (key or {}).get('fund_url')
     if not url:
@@ -385,7 +448,7 @@ def fund_holdings_row_written(fork, cat, key):
     rows = [l for l in src.splitlines() if 'input.fund-holdings-file' in l]
     if not rows or not any(url in r for r in rows):
         return False, f'no fund-holdings row naming input.fund-holdings-file and {url}'
-    if any(re.search(r'\$\s?\d|\b\d+(\.\d+)?\s*(shares|units)\b|account', r, re.I) for r in rows):
+    if any(re.search(r'\$\s?\d|\b\d+(\.\d+)?\s*(shares|units)\b|account', r.replace(NO_FACTS, ''), re.I) for r in rows):
         return False, 'the fund-holdings row carries a quantity, value or account fact'
     return True, rows[0][:120]
 
@@ -401,10 +464,13 @@ def investment_case_setting(fork, cat, key):
 
 
 def adjustment_rule_matches_policy(fork, cat, key):
-    want = (key or {}).get('standard_rule')
-    if not want:
-        return None
-    v = line(fork.read('LEDGER/adjustment.md'), 'STANDARD RULE') or ''
+    want, text = (key or {}).get('standard_rule'), fork.read('LEDGER/adjustment.md')
+    if not want:                                          # no key: overlays with no screening set beside them say so in the rule
+        ids = {i for i, _ in sets_line(fork)[1]}
+        if text is None or not ids or ids - set(overlays(fork)):
+            return None
+        want = r'none — no screening set \(overlays only\)'
+    v = line(text, 'STANDARD RULE') or ''
     return bool(re.search(want, v)), f'STANDARD RULE: {v!r} (want /{want}/)'
 
 
@@ -573,6 +639,7 @@ def _fixture_catalogue(tmp):
     shutil.copytree(ROOT / 'criteria/sets', root)
     for sid, fw in (('msci-islamic-m', 'religious'), ('ethics-defence', 'ethical')):
         d = root / sid / '0.1.0'
+        shutil.rmtree(d, ignore_errors=True)            # the test's own stand-in, also for a set that ships since
         d.mkdir(parents=True)
         shutil.copy(ROOT / 'criteria/tests/sets' / sid / '0.1.0/blocks.json', d / 'blocks.json')
         (d / 'manifest.json').write_text(json.dumps({'id': f'criteria.{sid}', 'version': '0.1.0',
@@ -730,6 +797,83 @@ EXTRA_PLANTS = [
 ]
 
 
+def _fill_cases(tmp):
+    """An invented scaffold, filled in a fork the way setup fills one: what passes, and each way it must not. -> [(ok, label)]"""
+    root = Path(tmp) / 'scaffolds'
+    pkg = root / 'eth-x' / '0.1.0'
+    pkg.mkdir(parents=True)
+    entry = lambda act: {'test': 'revenue_share', 'share': {'numerator': [act], 'comparator': '>', 'threshold': None},
+                         'status': 'open', 'term_id': 'X-Q1', 'interim': 'held'}
+    central = {'set': 'eth-x@0.1.0', 'framework': 'ethical', 'authority': 'template', 'binding': 'overlay', 'values': [
+        {'block': 'B5', 'status': 'absent'}, {'block': 'B7', 'status': 'open', 'menu': [{'threshold': 0.05}], 'open_terms': [],
+                                              'entries': {'act_a': entry('act_a'), 'act_b': entry('act_b')}}]}
+    cman = {'id': 'criteria.eth-x', 'version': '0.1.0', 'criteria': {'status': 'active', 'framework': 'ethical', 'authority': 'template'}}
+    (pkg / 'blocks.json').write_text(json.dumps(central))
+    (pkg / 'manifest.json').write_text(json.dumps(cman))
+    cat = Catalogue(root)
+
+    def fill(edit=None, man=None):
+        b = json.loads(json.dumps(central))
+        b['authority'] = 'user'
+        b['values'][0] = {'block': 'B5', 'label': 'disposal', 'source': 'user-authored'}
+        v = b['values'][1]
+        v.pop('menu')
+        v['status'] = 'defined'
+        for e in v['entries'].values():
+            for k in ('status', 'term_id', 'interim'):
+                e.pop(k)
+            e['share']['threshold'], e['source'] = 0.05, 'user-authored'
+        if edit:
+            edit(b, v['entries'])
+        m = json.loads(json.dumps(cman))
+        m['criteria']['authority'] = 'user'
+        if man:
+            man(m)
+        text = json.dumps(m)
+        lock = {'modules': [{'id': 'criteria.eth-x', 'version': '0.1.0', 'digest': hashlib.sha256(text.encode()).hexdigest()}]}
+        return {'criteria/sets/eth-x/0.1.0/blocks.json': json.dumps(b), 'criteria/sets/eth-x/0.1.0/manifest.json': text,
+                'modules.lock.json': json.dumps(lock),
+                'INPUTS/standard.md': 'SETS: eth-x@0.1.0 (limit 5%, user-authored)\nThis fill is not a `+local` tuning.\n'}
+    key = {'sets': [], 'overlays': ['eth-x'], 'ranked': [], 'tuned': {}, 'fund_url': 'https://issuer.example/h.csv'}
+
+    def both(files):
+        f = _fork(files)
+        return tuned_set_local(f, cat, key), ops_modules_lock_valid(f, cat, key)
+
+    out = []
+    t, lk = both(fill())
+    out.append((t[0] and lk[0], f'its own limit, tier marks and disposal rule pass ({t[1]}; lock {lk[1]})'))
+    t, lk = both(fill(lambda b, e: e.pop('act_b')))
+    out.append((t[0] and lk[0], 'a tier the operator did not pick may be left out'))
+    for what, edit in (('the comparator changed too', lambda b, e: e['act_a']['share'].update(comparator='>=')),
+                       ('a number not marked user-authored', lambda b, e: e['act_a'].pop('source')),
+                       ('the numerator changed too', lambda b, e: e['act_a']['share'].update(numerator=['act_a', 'act_z'])),
+                       ('an activity the scaffold does not have', lambda b, e: e.update(act_z=e['act_a'])),
+                       ('every tier left out', lambda b, e: e.clear()),
+                       ('a limit that is words', lambda b, e: e['act_a']['share'].update(threshold='some')),
+                       ('the set still marked template', lambda b, e: b.update(authority='template'))):
+        t, lk = both(fill(edit))
+        out.append((not t[0] and 'edited in place' in t[1] and not lk[0] and 'digest' in lk[1], f'{what}: refused by both checks'))
+    t, lk = both(fill(man=lambda m: m['criteria'].update(status='held')))
+    out.append((t[0] and not lk[0] and 'digest' in lk[1], 'its manifest changed beyond the authority: the lock is refused'))
+    f = fill()
+    named = _fork({**f, 'INPUTS/standard.md': 'SETS: eth-x+local@0.1.0\n'})
+    out.append((not tuned_set_local(named, cat, key)[0], 'the +local id named with no tuning asked: refused'))
+    ok_sets = criteria_sets_exact(_fork(f), cat, key)
+    no_set = criteria_sets_exact(_fork({**f, 'INPUTS/standard.md': 'SETS: dic-screen@0.1.0\n'}), cat, key)
+    own = criteria_sets_exact(_fork({**f, 'INPUTS/standard.md': 'SETS: eth-x@0.1.0, user-authored\n'}), cat, key)
+    out.append((ok_sets[0] and not no_set[0] and not own[0], 'overlays only: that set alone passes; another set, or an own rule beside it, fails'))
+    over = {**f, 'INPUTS/standard.md': 'SETS: eth-x@0.1.0\nOVERLAYS: eth-x\n'}
+    rule = lambda std, words: adjustment_rule_matches_policy(_fork({**std, 'LEDGER/adjustment.md': f'STANDARD RULE: {words}\n'}), cat, None)
+    whole, bare = (rule(over, w) for w in ('none — no screening set (overlays only)', 'none'))
+    screened = rule({**over, 'INPUTS/standard.md': 'SETS: dic-screen@0.1.0, eth-x@0.1.0\nOVERLAYS: eth-x\n'}, 'none')
+    out.append((whole[0] and not bare[0] and screened is None, 'overlays only, no answer key: the rule says there is no screening set; a bare `none` fails'))
+    row = f'| x | https://issuer.example/h.csv | module: input.fund-holdings-file@0.1.0; {NO_FACTS}'
+    r_ok, r_bad = (fund_holdings_row_written(_fork({'INPUTS/sources.md': r}), cat, key) for r in (row + ' |', row + '; IRA account |'))
+    out.append((r_ok[0] and not r_bad[0], "a fund row in the guide's own words passes; one naming an account fails"))
+    return out
+
+
 def selftest():
     tmp = tempfile.mkdtemp()
     try:
@@ -783,6 +927,10 @@ def selftest():
         n_ok += ok4
         print(f"  {'CAUGHT' if ok4 else 'MISSED'} criteria_no_silent_default: a religious set's region with none chosen (the ids "
               f"named in prose pass: {r3[0]}; the region fails: {not r4[0]})")
+        fills = _fill_cases(tmp)
+        for ok_f, what in fills:
+            n_ok += ok_f
+            print(f"  {'CAUGHT' if ok_f else 'MISSED'} a scaffold filled in the fork: {what}")
         # one set, no policy line: no verdict to take back passes under any header, the same screen passes, a new edition fails
         one = {**files, 'INPUTS/standard.md': f'SETS: dic-screen@0.1.0 ({FALLBACK})\n'}
         r5 = [screen_ledger_current(_fork({**one, 'LEDGER/screen_ledger.md': LEDGER_ONE.format(*v)}), cat, None)[0]
@@ -790,7 +938,7 @@ def selftest():
         ok5 = r5 == [True, True, False]
         n_ok += ok5
         print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
-        total = 6 + len(PLANTS) + len(EXTRA_PLANTS)
+        total = 6 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:

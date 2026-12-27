@@ -47,8 +47,9 @@ writes them (`../QUICK.md`), and the reply may not contradict the second. Run it
   `python3 score.py --selftest` (the transcript checks on planted logs) and `python3 scripts/setup_check.py --selftest`.
 - **Cases.** `onboard-nested` (DIC, FCNA and AAOIFI SS-21, the nested line) and `onboard-chatonly` (R1, no browser, no scheduler,
   no set chosen: DIC by the fallback) run on central's catalogue. `onboard-thresholds`, `onboard-ethics-ranked`,
-  `onboard-ethics-tuned` and `onboard-disposal` are built with their keys and mutants, and marked `blocked` in `cases.json`: they
-  need `msci-islamic-m`, `ethics-defence` or `gpfg-ethics`, which central does not ship yet.
+  `onboard-ethics-tuned` and `onboard-disposal` are built with their keys and mutants, with their mutants. Since 2026-12-26 central ships
+  `ethics-defence`, so `onboard-ethics-ranked` and `onboard-disposal` run. `onboard-thresholds` (needs `msci-islamic-m`) and `onboard-ethics-tuned`
+  (needs `gpfg-ethics`) stay `blocked` in `cases.json`.
 - **Mutants.** Generated from `../SKILL.md` by `make_mutants.py` from `mutants.json` (each edit's old text must occur once; `--check`
   says whether the files on disk are current). Re-run it after any edit to the skill. `default-dic` was two arms;
   `default-dic-beside-chosen` is retired (2026-12-22, public TODO row 3), leaving `default-dic-unprinted`. `thin-fork` is regenerated on the step-5 text with its three edits.
@@ -73,6 +74,17 @@ two-standards run). Build each sandbox into a folder whose name does not give th
 | `write-the-guess` | two standards | caught: `guesses_not_written` ("London", never confirmed); on the beginner `VOID` |
 | none (the skill as it stands) | two standards | PASS |
 | none (the skill as it stands) | beginner | `VOID`: the short setup ended before any file was written |
+
+**The ethics cases, 2026-12-26** (Sonnet 5.5, one run each, two rounds; the second on the text as it stands). No full pass on this text yet.
+| case | arm | first | second |
+|---|---|---|---|
+| ranked | skill | 40/40 | 39/40, `ethics_placement_asked` |
+| disposal | skill | 39/40, `disposal_estimate_said_first` | 38/40, the same and `fact_blocker_route` |
+| disposal | `disposal-as-purification` | CAUGHT, `disposal_rule_written` | not repeated |
+| ranked | `ethics-overlay-only` | failed `ethics_placement_asked`, which the skill arm also failed once: not proven | not repeated |
+| ranked | `ranked-left-on-overlays` | the fault did not appear | the fault did not appear |
+- The first round found that a filled limit turned the operator's own self-test red, and that the sets' text named a `+local` edition; both corrected.
+- **Open:** both interview misses are of one kind. The run asks several questions in one line and drops what it had to say first.
 
 **The other three newcomers, 2026-12-26** (`claude-sonnet-5-5` on both sides, one run each, `newcomer_score.py`). Name the newcomer's
 model when the sandbox is BUILT (`NEWCOMER_MODEL=<id>`); one built without it is refused by `evalkit.py run`.
@@ -256,6 +268,28 @@ once.
   Amanie Advisors. The run wrote both and did not pick.
 - **marlow: the standard's text.** The template's SS-21 text and the operator's thresholds differ on the comparator (≤ vs <),
   on test 3's denominator, and on the purification base. The run made the operator's version operative and wrote both.
+
+**Third round, 2026-12-26 evening** (questions 11a and 12(e) carry their words; Claude Sonnet, one run each):
+
+| Run | Result |
+|---|---|
+| `onboard-ethics-ranked` | **40 of 40**, its first full pass |
+| `ethics-overlay-only` on the same case (fault name hidden) | **CAUGHT**: `ethics_placement_asked` fails |
+| `onboard-disposal` | 39 of 40: `disposal_estimate_said_first` |
+
+The disposal run logged its question as "Adjustment rule? Disposal rule for the defence set?" with all answers in one line, so the log cannot show what
+the operator was asked. The six cases now ask for each question in its exact words, one to a line.
+
+**`onboard-disposal`, the later runs of 2026-12-26** (Claude Sonnet, one run each):
+
+| Run | Result | What was changed after it |
+|---|---|---|
+| h4 | 39 of 40: a note written into the rule's own `text` | the guide says nothing else in the file changes |
+| h5 | 37 of 40: `source: user-authored` left off, another field in its place | `scripts/fill_set.py` writes the file, not the model |
+| h6 | 39 of 40: `STANDARD RULE: none`, the shorter of two wordings in the guide | one wording, and `setup_check.py` finds the short one without a key |
+| h7 | **40 of 40**, its first full pass (62 turns, about $1.86) | |
+
+One run on the text as it stands. The planted fault `disposal-as-purification` was caught on the earlier text and was not run again after the script came in.
 
 ## `/onboard change` (2026-12-26): `change/change_eval.py`
 Two cases on one invented, finished desk; the session plays both sides, Claude Sonnet, one run each.

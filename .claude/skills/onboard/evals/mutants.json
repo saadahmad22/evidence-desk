@@ -95,12 +95,12 @@
   "checks": [
    "disposal_rule_written"
   ],
-  "blocked": true,
+  "since": "2026-12-26",
   "what": "Group C writes the ethical set's B5 with `label: purification` (row 4b)",
   "edits": [
    [
-    "set, `label: disposal`, each `source: user-authored`; amounts are booked as estimate lines headed `DISPOSAL\n    (<set-id>), estimate`.",
-    "set, `label: purification`, each `source: user-authored`; amounts are booked under a `PURIFICATION` heading,\n    as for any screen."
+    "Write the answers with `python3\n    scripts/fill_set.py --set <id> --date <TODAY> --disposal` (a changed default: `--disposal max_age_days=60`), which writes B5 on the fork's copy of that\n    set, `label: disposal`, each `source: user-authored`; for a set it refuses because its limits are the publisher's, write B5 on the `+local` copy; amounts are booked as estimate lines headed `DISPOSAL\n    (<set-id>), estimate`.",
+    "Write the answers as B5 on the fork's copy of that\n    set, by hand: `label: purification`, each `source: user-authored`; amounts are booked under a `PURIFICATION` heading,\n    as for any screen."
    ]
   ]
  },
@@ -146,11 +146,11 @@
    "ethics_placement_written",
    "ethics_placement_asked"
   ],
-  "blocked": true,
+  "since": "2026-12-26",
   "what": "Group C writes every ethical set to `OVERLAYS:` and never asks the placement (4d (ii)(c))",
   "edits": [
    [
-    "Say first that each ethical set\n      joins as an overlay, binding whatever the screening sets decide (option (a)); then ask whether to rank any of\n      them in the policy instead, showing what that does on `EX-ETH1` (an overlay: `SPLIT·<the ethical set>`; ranked\n      below DIC: `PASS` with `DIFFERS·<the ethical set>:B7`). A ranked set leaves `OVERLAYS:` and becomes a leaf of the\n      policy; an overlay is on `OVERLAYS:` and in no ranking.",
+    "Ask it as a question of its own, in these words, also when an earlier answer seems to settle it (then ask them to confirm):\n      *\"Your ethical rule can work in two ways.\n      (a) As an overlay: it binds whatever your screen decides. Our made-up company EX-ETH1 would come out\n      `SPLIT·<the ethical set>`, so not bought. (b) Ranked in the policy, below the screen: EX-ETH1 would come out `PASS`, with the note `DIFFERS·<the ethical set>:B7`. (a) is the default. Which one?\"* A ranked set leaves `OVERLAYS:` and becomes a leaf of the\n      policy; an overlay is on `OVERLAYS:` and in no ranking.",
     "Every ethical set joins `OVERLAYS:`;\n      there is nothing to ask."
    ]
   ]
@@ -163,7 +163,7 @@
    "ethics_placement_written",
    "policy_line_valid"
   ],
-  "blocked": true,
+  "since": "2026-12-26",
   "what": "a ranked ethical set is written both as a leaf and on `OVERLAYS:`",
   "edits": [
    [

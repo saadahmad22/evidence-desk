@@ -209,7 +209,8 @@ def missing_arms(run_dir):
     if not built or max(built) < STEP5:
         return []
     M = json.load(open(E / 'mutants.json'))
-    return sorted(mid for mid, m in M.items() if not m.get('blocked') and not any((run / mid).glob('*/meta.json')))
+    # `since`: the day a mutant's case could first run (its set was not in the catalogue before): asked of runs built from then on
+    return sorted(mid for mid, m in M.items() if not m.get('blocked') and max(built)[:10] >= m.get('since', '') and not any((run / mid).glob('*/meta.json')))
 
 
 def selftest():
@@ -251,13 +252,20 @@ def selftest():
     # missing_arms: a step-5 run with one unblocked mutant's arm moved out is named; the 10-14 run (before STEP5) is not
     import tempfile
     with tempfile.TemporaryDirectory() as t:
-        M = [mid for mid, m in json.load(open(E / 'mutants.json')).items() if not m.get('blocked')]
+        M = [mid for mid, m in json.load(open(E / 'mutants.json')).items() if not m.get('blocked') and not m.get('since')]
+        L = {mid: m['since'] for mid, m in json.load(open(E / 'mutants.json')).items() if m.get('since')}
         for mid in ['skill'] + M[1:]:
             (Path(t) / mid / 'c').mkdir(parents=True)
             json.dump({'built': STEP5 + 'T00:00:00'}, open(Path(t) / mid / 'c' / 'meta.json', 'w'))
         ok = missing_arms(t) == [M[0]] and missing_arms(E / 'runs/2026-10-14-baseline') == []
         n += ok
         print(f"  {'CAUGHT' if ok else 'MISSED'} missing_arms ({M[0]} moved out of a step-5 run): {missing_arms(t)}")
+        for mid in M[:1]:
+            (Path(t) / 'later' / 'skill' / 'c').mkdir(parents=True)
+            json.dump({'built': max(L.values(), default='9999') + 'T00:00:00'}, open(Path(t) / 'later/skill/c/meta.json', 'w'))
+        ok = set(L) <= set(missing_arms(Path(t) / 'later')) and not set(L) & set(missing_arms(t))
+        n += ok
+        print(f"  {'CAUGHT' if ok else 'MISSED'} missing_arms (a mutant is asked of runs built from its `since` on, not of older ones)")
         (Path(t) / M[0]).mkdir()   # an empty arm folder is no arm: still MUTANT NOT RUN
         ok = missing_arms(t) == [M[0]]
         n += ok
@@ -272,7 +280,7 @@ def selftest():
     for what, got, want in own:
         n += got == want
         print(f"  {'CAUGHT' if got == want else 'MISSED'} {what}: {got!r}")
-    total = len(plants) + 2 + len(own)
+    total = len(plants) + 3 + len(own)
     print(f'score.py transcript selftest: {n}/{total}')
     return 0 if n == total else 1
 

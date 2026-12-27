@@ -75,6 +75,9 @@ def verdicts(pkg, case, co, root):
 
 def run(pkg, mutants, out=print):
     pkg = Path(pkg).resolve()
+    if fb.own_set(pkg):                                 # filled in this fork: its shape is setup_check's, not a release's
+        out(f"eval {pkg.parent.name}@{pkg.name}: OWN, the operator's own set, no release (fixture_bar.py refuses one in the shared template)")
+        return 0
     rc = cp.run_eval(pkg, mutants, out)
     ok = rc == 0
     ok &= check_shipped(pkg)

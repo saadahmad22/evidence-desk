@@ -30,7 +30,7 @@ Everything here is built around making *"I don't know"* the cheaper output:
 | | |
 |---|---|
 | **`INPUTS/`** | **the only layer most people should change** — positions, sources, the screen, the mandate |
-| `criteria/` | the screens: 32 Islamic screening sets, each tested on invented companies; 30 are published ones, quoted from their publishers, and 2 are the template's own. Your own rules, or no screen, work too |
+| `criteria/` | the screens: 32 Islamic screening sets, each tested on invented companies; 30 are published ones, quoted from their publishers, and 2 are the template's own; and 5 ethical ones (defence, weapons, banking, insurance, single-family homes) whose limits you fill in. Your own rules, or no screen, work too |
 | `PROMPTS/` | the contract (`_CORE.md`) and the five runs: W · X · D · M · Q |
 | `RUNNERS/` | what each scheduled routine executes (W · X · D · M · Q, and B, the weekly brief); `_SHARED.md` holds what the research routines share; `duet_runner.md`, an optional cloud agent lane run through pull requests |
 | `LEDGER/` | run state. `last_run.md` is the compounding loop; the rest is audit trail |

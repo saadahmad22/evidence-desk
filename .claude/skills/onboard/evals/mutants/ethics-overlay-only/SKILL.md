@@ -134,7 +134,7 @@ across `LEDGER/` and `INPUTS/` and must find none. Specifically:
   from the holdings paste (`Basis: not yet screened — W4 bootstrap`) so the bootstrap queue is auditable; the operator-stated rows from q.13b; empty
   triggers table; § Undefined terms copied verbatim from `standard.md` (q.13).
 - `adjustment.md`: `STANDARD RULE:` from q.12, `PERIOD:` the current calendar year, `STATUS: NOT YET
-  COMPUTABLE — no run yet`; empty table. **q.12 "none"** → `STANDARD RULE: none` · `STATUS: NOT APPLICABLE — no
+  COMPUTABLE — no run yet`; empty table. **q.12 "none"** → `STANDARD RULE: none` (only overlays chosen: `STANDARD RULE: none — no screening set (overlays only)`, whole) · `STATUS: NOT APPLICABLE — no
   adjustment rule (q.12 <date>)`; omit q.12(c)'s three lists and the `VERIFY` line — a VERIFY list with no rule sends
   the first W to check payers for nothing.
 - `scorecard.md`: empty table, `0/0`, the demotion rule from q.23 with the benchmark named. **q.23 "no"** → the
@@ -336,8 +336,8 @@ Delete every fictional row.
    - **Never infer a set from a religious answer** (a Muslim operator is not given `dic-screen` for being Muslim; a Catholic
      operator is told that no Catholic set ships yet).
    - Then the ethical options, one question: *"Is there anything you would rather not own, whatever the screen
-     says?"* Offer the catalogue's ethical sets (`binding: overlay`). **When the catalogue holds none, say so** (five are built and
-     wait in `criteria/pending/`, which no run reads) and offer to write what they name as their own rule (user-authored). Each threshold the operator types written
+     says?"* Offer the catalogue's ethical sets (`binding: overlay`). Five ship as scaffolds (`ethics-defence`,
+     `ethics-weapons`, `ethics-banking`, `ethics-insurance`, `ethics-sfr`): each names an activity and leaves the limit open, so ask for the limit; until one is given, every company under it is held, never passed. A script writes the answer into this copy's file of that set, never you by hand: `python3 scripts/fill_set.py --set <id> --date <TODAY> --limit 5%` (a set with several activities: `--show` lists them, then one `--limit <activity>=<answer>` each). Read its line back to the operator ("excluded above 5%; exactly 5% is allowed") and take a yes; a refusal says what to ask again. The id stays: filling a limit is not q.11d's tuning, so no `+local`. Nothing there fits → offer to write what they name as their own rule (user-authored). Each threshold the operator types written
      `source: user-authored`. Each chosen ethical set joins `OVERLAYS:` unless q.11a ranks it.
    - Each chosen set: pin its version (`SETS: <id>@<version>, ...`, overlays included), render its region with
      `python3 criteria/render.py --into INPUTS/standard.md criteria/sets/<id>/<version>/`, and add its entry to
@@ -453,15 +453,16 @@ Delete every fictional row.
     onboarding is a claim the first M will repeat. **(d) Under a policy:** which option the adjustment follows (the
     larger amount, each amount owed, or, with a waterfall, the ranked option, with its second question when the policy
     has a group: `groups: larger` or `groups: each`) → `STANDARD RULE:` in `LEDGER/adjustment.md`, naming the sets it
-    draws on. **(e) A disposal rule** (for each chosen ethical or secular set). Ask whether it carries one. Before the
-    first sub-row, say that its amount is an estimate, never an amount owed. A yes asks the sub-rows of DESIGN.md row 4e, each with its
+    draws on. **(e) A disposal rule** (for each chosen ethical or secular set). Ask it as a question of its own, in these words, also when an earlier answer seems to settle it (then ask them to confirm): *"If a company you hold turns out to break
+    <the set>, do you want the desk to work out how much of your profit came from it, so you can give that away? The amount is an estimate, never an amount owed. Yes or no?"* A yes asks, one at a time and only after that question, the sub-rows of DESIGN.md row 4e, each with its
     default said out loud: which profit (default: realised gains and distributions both, each gain floored at zero);
     which companies (default: the operator's names plus the constituents the screen ledger marks `FAIL`, the rest
     printed as unscreened weight); the attribution (default `whole_company`); for a company held directly, the period;
     and, when the holdings include a fund, which holdings date (default: the latest file on or before the event,
     `max_age_days: 31`), with the fund's row in `INPUTS/sources.md` naming `module: input.fund-holdings-file@<version>`
-    and the file's URL, and no quantity, value or account fact. Write the answers as B5 on the fork's copy of that
-    set, `label: disposal`, each `source: user-authored`; amounts are booked as estimate lines headed `DISPOSAL
+    and the file's URL, and no quantity, value or account fact. Write the answers with `python3
+    scripts/fill_set.py --set <id> --date <TODAY> --disposal` (a changed default: `--disposal max_age_days=60`), which writes B5 on the fork's copy of that
+    set, `label: disposal`, each `source: user-authored`; for a set it refuses because its limits are the publisher's, write B5 on the `+local` copy; amounts are booked as estimate lines headed `DISPOSAL
     (<set-id>), estimate`. With no screening set, `STANDARD RULE: none — no screening set (overlays only)`, and setup's
     summary says `no screening set chosen: overlays only (no financial screen)`. A no leaves B5 `—`.
    *Plain words:* certified, adjustment rule, purification — see [`GLOSSARY.md`](../../../GLOSSARY.md).
