@@ -582,7 +582,8 @@ def main(argv):
     if argv[:1] in (['-h'], ['--help']):
         print(__doc__); return 0
     if '--selftest' in argv:
-        return selftest()
+        with tempfile.TemporaryDirectory(prefix='set_lint_') as tempfile.tempdir:      # its test packages go when it ends
+            return selftest()
     args = [a for a in argv if not a.startswith('--')]
     design = argv[argv.index('--design') + 1] if '--design' in argv else None
     if design in args:

@@ -10,6 +10,9 @@ READ FROM:     the brochure at https://www.psx.com.pk/psx/themes/psx/uploads/bro
 
 ## Exclusions by activity (psx-meezan)
 - B7 test: main_activity. Excluded: conventional banks, insurance companies and leasing companies (financial services on interest); liquor; pork; haram meat; gambling; tobacco and explosives, excluded on ethical grounds. [PSX-C15, PSX-C16, PSX-C17]
+- B7 applied by the engine (from a reading of the annual report): interest-based banking, conventional insurance, alcohol, pork, gambling, tobacco.
+- B7 held, never failed, by the engine: meat not shown to be halal, conventional weapons.
+- B7 named here, with no activity id, so unscreened: leasing companies and other financial services on interest; haram meat other than pork; explosives other than weapons.
 - B7 open (PSX-Q5): "any other impermissible activities as per Shariah": activities the text does not name; interim: a sector the text does not name is unscreened on that axis, never passed.
 - B8 counterparty: N/A·NOT SOURCED. the brochure and the notice state no counterparty rule. URL tried: https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf ; URL tried: https://dps.psx.com.pk/download/attachment/271129-1.pdf
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.

@@ -422,6 +422,111 @@
       "TKBB-C51"
      ]
     }
+   ],
+   "entries": {
+    "act_alcohol": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in the production or trade of alcoholic drinks",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C14"
+     ]
+    },
+    "act_pork": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in the production or trade of pork",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C14"
+     ]
+    },
+    "act_gambling": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in gambling",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C14"
+     ]
+    },
+    "act_tobacco": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in the production, wholesale or distribution of tobacco (its retail goes to B3)",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C14"
+     ]
+    },
+    "act_cannabis_recreational": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in narcotics not for medical use",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C14"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in publications against morality, or bars, clubs and night clubs",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C53"
+     ]
+    },
+    "act_banking_interest": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in interest-based finance",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C49"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "any_tie",
+     "text": "it is engaged, to any extent, in conventional insurance",
+     "cites": [
+      "TKBB-C49"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "music is a line of its business, which \"entertainment that conflicts with Islamic values\" may or may not name",
+     "status": "open",
+     "term_id": "TKBB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C53"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "film or television is a line of its business, which \"entertainment that conflicts with Islamic values\" may or may not name",
+     "status": "open",
+     "term_id": "TKBB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "TKBB-C13",
+      "TKBB-C53"
+     ]
+    }
+   },
+   "no_id": [
+    "narcotics other than cannabis",
+    "leasing, factoring, brokerage, finance companies and asset management",
+    "publishing",
+    "lodging",
+    "harm to the environment",
+    "genetic work altering human nature"
    ]
   },
   {

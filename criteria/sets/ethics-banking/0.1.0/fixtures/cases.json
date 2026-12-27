@@ -289,7 +289,8 @@
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
      "B4/floor": "PASS",
-     "B4/b4b": "PASS"
+     "B4/b4b": "PASS",
+     "B7/act_banking_interest": "FAIL"
     },
     "ethics-banking": {
      "B7/act_banking_interest": "ACTIVITY-UNRESOLVED"

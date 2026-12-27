@@ -283,9 +283,9 @@
     "ethics-insurance"
    ],
    "policy": "all",
-   "combined": "SPLIT·ethics-insurance",
+   "combined": "SPLIT·dic-screen,ethics-insurance",
    "leads": {
-    "dic-screen": "PASS",
+    "dic-screen": "FAIL",
     "ethics-insurance": "ACTIVITY-UNRESOLVED"
    },
    "tests": {
@@ -294,7 +294,8 @@
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
      "B4/floor": "PASS",
-     "B4/b4b": "PASS"
+     "B4/b4b": "PASS",
+     "B7/act_insurance_conventional": "FAIL"
     },
     "ethics-insurance": {
      "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"

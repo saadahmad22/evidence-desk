@@ -180,6 +180,34 @@
   "EX-PL8": {
    "about": "invented (every figure invented): no figure in the run at all: every test is N/A",
    "main_activity": "other"
+  },
+  "EX-DICP-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 800
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5,
+    "loans": 250
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): the first company of this file, but a casino company: the main business alone decides",
+   "described_lines": [
+    "act_gambling"
+   ]
   }
  },
  "cases": [
@@ -588,6 +616,28 @@
      "B3/ratio": "N/A·NOTFOUND",
      "B4/floor": "N/A·NOTFOUND",
      "B4/b4b": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-dicp-b7-alone",
+   "company": "EX-DICP-B7",
+   "sets": [
+    "dic-screen-plain"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen-plain": "FAIL"
+   },
+   "tests": {
+    "dic-screen-plain": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS",
+     "B7/act_gambling": "FAIL"
     }
    }
   }

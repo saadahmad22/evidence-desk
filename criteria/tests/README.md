@@ -40,6 +40,9 @@ listed under `unscreened`, and a FAIL on the stated lines still stands. An inter
 - `primary_purpose` reads the company's `main_activity` (every invented company carries one, `other` where no vocabulary
   activity is its main one). An undefined primary purpose with "both readings" as its interim is decided only where the
   largest segment and "more than half of revenue" agree.
+- `main_activity: unclear` holds every test of a line the filing describes. An `any_tie` test fails on a main business, and is otherwise held until the
+  run records whether there is a tie.
+- B7's `no_id` lists what a set names and no activity id covers: it is printed as unscreened, and B7 cannot read PASS beside it.
 - A revenue share whose line is not in the run holds (`ACTIVITY-UNRESOLVED`) unless the filing's segments reconcile to total
   revenue (`revenue.segments_reconcile`), when a missing line is zero.
 

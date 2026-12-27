@@ -65,6 +65,15 @@
   {"block": "B7", "set": "fcna@0.1.0", "status": "defined",
    "test": "main_activity",
    "sectors": ["alcohol", "gambling", "pork products", "conventional financial services (bank, insurance)", "pornography"],
+   "entries": {
+    "act_alcohol": {"test": "primary_purpose", "text": "its main activity is alcohol", "cites": ["FCNA-C4"]},
+    "act_gambling": {"test": "primary_purpose", "text": "its main activity is gambling", "cites": ["FCNA-C4"]},
+    "act_pork": {"test": "primary_purpose", "text": "its main activity is pork products", "cites": ["FCNA-C4"]},
+    "act_banking_interest": {"test": "primary_purpose", "text": "its main activity is conventional financial services: a bank", "cites": ["FCNA-C4"]},
+    "act_insurance_conventional": {"test": "primary_purpose", "text": "its main activity is conventional financial services: insurance", "cites": ["FCNA-C4"]},
+    "act_adult_entertainment": {"test": "primary_purpose", "text": "its main activity is pornography", "cites": ["FCNA-C4"]}
+   },
+   "no_id": ["conventional financial services other than banks and insurers"],
    "weapons": "not named: the Council did not adopt the defence/weapons item an earlier FCNA-hosted article lists",
    "cites": ["FCNA-C4"],
    "from_repo": [{"reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "heading": "### 1.7 What is NOT an FCNA ruling — VERIFIED, and this is where most errors live", "field": "weapons"}],

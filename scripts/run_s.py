@@ -541,7 +541,7 @@ def add_business(screens, recs, folder, set_id, year):
             named = said['company']['described_lines']
             words = {k: said['quotes'][k] for k in ['main_activity', *named]}
             if not re.fullmatch(r'\d{10}-\d{2}-\d{6}', said['section']['accession']) or not isinstance(said['asked'], list) \
-                    or not all(isinstance(q, str) and q.strip() for q in words.values()) or not {said['company']['main_activity'], *named} <= {'other', *br.PLAIN}:
+                    or not all(isinstance(q, str) and q.strip() for q in words.values()) or not {said['company']['main_activity'], *named} <= {'other', br.UNCLEAR, *br.PLAIN}:
                 raise ValueError('a field is empty or unknown')
         except s2e.InputError as e:
             raise RunError(f'INPUTS/business/{e}')
@@ -549,7 +549,7 @@ def add_business(screens, recs, folder, set_id, year):
             raise RunError(f'INPUTS/business/{f.name} is not a file that business_reading.py check wrote ({type(e).__name__}: {e})')
         why = why_unused(s, said, set_id, year)
         if why:
-            found = [k for k in dict.fromkeys([said['company']['main_activity'], *named]) if k != 'other']
+            found = [k for k in dict.fromkeys([said['company']['main_activity'], *named]) if k not in ('other', br.UNCLEAR)]
             if found and MUTANT != 'business-unused-silent':           # "not read" must not hide what an older reading saw
                 why += '. It named: ' + '; '.join(br.PLAIN[k] for k in found)
             out[r['ticker']] = {'unused': why}
@@ -564,7 +564,7 @@ def add_business(screens, recs, folder, set_id, year):
                                f'claim={"+".join(k for k in words if words[k] == q)} subject={r["ticker"]} as_of=20{said["section"]["accession"][11:13]}')
         recs[i] = new
         out[r['ticker']] = {'filed': '20' + said['section']['accession'][11:13], 'main': (said['company']['main_activity'], ids[words['main_activity']]), 'lines': [(k, ids[words[k]]) for k in named],
-                            'b7': s2e.judge(new, set_id).get('B7') if br.main_business(b7_of(set_id).get('entries')) else None}
+                            'b7': s2e.judge(new, set_id).get('B7') if br.reading_tests(b7_of(set_id).get('entries')) else None}
     return out
 
 
@@ -582,16 +582,18 @@ def business_section(recs, business, set_id):
             b = business.get(t, {})
             if 'main' in b:
                 (main, eid), other = b['main'], [x for x in b['lines'] if x[0] != b['main'][0]]
-                L.append(f'| {t} | filed {b["filed"]} | {br.PLAIN.get(main, "none of the listed activities")} ⟨{eid}⟩ | '
+                L.append(f'| {t} | filed {b["filed"]} | {br.UNCLEAR_WORDS if main == br.UNCLEAR else br.PLAIN.get(main, "none of the listed activities")} ⟨{eid}⟩ | '
                          + ('; '.join(f'{br.PLAIN[k]} ⟨{e}⟩' for k, e in other) or ('no other' if main != 'other' else 'none')) + ' | '
                          + (b['b7'] or 'not tested: decide it yourself') + ' |')
         L.append('')
-        tested = br.main_business(b7_of(set_id).get('entries'))
+        tested = br.reading_tests(b7_of(set_id).get('entries'))
         hit = {t: list(dict.fromkeys(k for k in [b['main'][0], *(k for k, _ in b['lines'])] if k in tested)) for t, b in business.items() if 'main' in b}
         for t in (t for t in read if hit.get(t) and business[t]['b7'] != 'FAIL' and MUTANT != 'business-hit-unsaid'):
             main = business[t]['main'][0] == hit[t][0]
-            L += [f'- **{t}: the reader named {"as its main business" if main else "as a line of business"} what this set excludes** ({"; ".join(br.PLAIN[k] for k in hit[t])}). '
+            L += [f'- **{t}: the reader named {"as its main business" if main else "as a line of business"} what this set excludes or may exclude** ({"; ".join(br.PLAIN[k] for k in hit[t])}). '
                   'B7 is open, not passed: read what share of its revenue that is.', '']
+        for t in (t for t in read if business.get(t, {}).get('b7') == 'FAIL' and MUTANT != 'business-hit-unsaid'):
+            L += [f'- **{t} fails this set on its main business** ({br.PLAIN[business[t]["main"][0]]}), whatever the ratios above say.', '']
         if not tested:
             L += [f'No code applies this set\'s business test. Its words are in `criteria/sets/{set_id}/{SET_VERSION[set_id]}/standard.md`: hold each line named here against them.', '']
     if left:
@@ -1431,7 +1433,7 @@ def selftest():
         if not re.fullmatch(r'\| EX-AAA \| filed 2026 \| none of the listed activities ⟨E(\d+)⟩ \| makes or sells alcoholic drinks ⟨E\d+⟩; raises pigs, or makes or sells pork ⟨E\d+⟩ \| N/A·NOTFOUND \|', biz(t)) \
                 or 'not read' in t.lower().split('## what the companies do (b7)')[1].split('## gaps')[0] or 'it does not read the business activity' in t:
             bad.append(f'the reading is not printed as read: {biz(t)!r}')
-        if '**EX-AAA: the reader named as a line of business what this set excludes** (makes or sells alcoholic drinks; raises pigs' not in t or 'what this set excludes' in biz_run(dry):
+        if '**EX-AAA: the reader named as a line of business what this set excludes or may exclude** (makes or sells alcoholic drinks; raises pigs' not in t or 'what this set excludes' in biz_run(dry):
             bad.append('a line of business the set excludes is not said, or is said of a company that has none')
         if 'quote="We make \'small\' paper cups for coffee shops" claim=main_activity subject=EX-AAA as_of=2026' not in t or 'claim=act_pork' not in t:
             bad.append('the quotes of the reading are not E-lines, so nothing looks them up again')
@@ -1443,13 +1445,26 @@ def selftest():
         if len(eids) != len(set(eids)):
             bad.append(f'two E-lines share an id: {eids}')
         t = biz_run(dry, main='act_alcohol', lines=['act_alcohol'])
-        if 'makes or sells alcoholic drinks' not in biz(t) or '| no other |' not in biz(t) or '**EX-AAA: the reader named as its main business what this set excludes**' not in t:
+        if 'makes or sells alcoholic drinks' not in biz(t) or '| no other |' not in biz(t) or '**EX-AAA: the reader named as its main business what this set excludes or may exclude**' not in t:
             bad.append(f'a brewer under derayah-opportunistic: {biz(t)!r}')
         t = biz_run(dic, main='act_alcohol', lines=['act_alcohol'], prices=True, form='10-Q', period='2026-06-30')
         eids = re.findall(r'(?m)^\[(E\d+)\]', t)
-        if not biz(t).endswith('| not tested: decide it yourself |') or 'No code applies this set\'s business test' not in t or '| PASS | PASS |\n' not in t \
+        if not biz(t).endswith('| FAIL |') or '**EX-AAA fails this set on its main business** (makes or sells alcoholic drinks)' not in t or '| PASS | PASS |\n' not in t \
                 or len(eids) != len(set(eids)) or f'⟨{next((i for i, ln in ((ln[1:].split("]")[0], ln) for ln in t.splitlines() if "claim=main_activity" in ln)), "")}⟩' not in biz(t):
             bad.append(f'a brewer with little debt under dic-screen: {biz(t)!r}')
+        for label, main_, lines_, want in (('a maker of weapons', 'act_weapons_conventional', ['act_weapons_conventional'], 'as its main business'),
+                                           ('two lines, and the reader cannot tell which is the main one', 'unclear', ['act_weapons_conventional'], 'as a line of business')):
+            t = biz_run(dic, main=main_, lines=lines_)
+            if not biz(t).endswith('| ACTIVITY-UNRESOLVED |') or f'**EX-AAA: the reader named {want} what this set excludes or may exclude**' not in t or 'fails this set on its main business' in t \
+                    or (main_ == 'unclear') != (br.UNCLEAR_WORDS in biz(t)):
+                bad.append(f'{label}, under dic-screen, is held and said: {biz(t)!r}')
+        was, globals()['b7_of'] = b7_of, lambda s: {}               # a set whose words have no entries
+        try:
+            t = biz_run(dic, main='act_alcohol', lines=['act_alcohol'])
+        finally:
+            globals()['b7_of'] = was
+        if not biz(t).endswith('| not tested: decide it yourself |') or 'No code applies this set\'s business test' not in t:
+            bad.append(f'a set with no entries: {biz(t)!r}')
         for label, kw, want in (('another annual report', {'acc': '0001000001-26-000009'}, 'the annual report screened here is 0001000001-26-000001'),
                                 ('another annual report than the 20-F screened', {'acc': '0001000001-26-000009', 'form': '20-F'}, 'the annual report screened here is 0001000001-26-000001'),
                                 ('an old reading beside a quarterly screen', {'acc': '0001000001-24-000009', 'form': '10-Q'}, 'read the newest annual report'),

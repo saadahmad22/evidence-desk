@@ -318,6 +318,8 @@ TRADE_RECEIVABLE = re.compile(r'\b(trade|accounts|customer)\s+(and other\s+)?rec
 
 def asset_class(t):
     """Class of one asset-side text (a caption, or a tag read as words), or None if nothing in it is cash-like."""
+    if os.environ.get('SBS_MUTANT') != 'software-is-cash':
+        t = re.sub(r'\bmarketable software\b', 'software', t, flags=re.I)      # software made for sale, not a security
     if not CASHLIKE.search(t):
         return None
     if EXCLUDE.search(t):
@@ -1456,6 +1458,7 @@ def selftest():
     expect('...its tag names debt: counted; an accrued cost or a trade payable: neither', [classify('liability', c, t, None)[0] for c, t in (
            ('Floor plan payable', 'us-gaap:ShortTermBorrowings'), ('Accrued financing costs', 'ex:Row'), ('Accounts payable, related parties', 'us-gaap:AccountsPayableRelatedPartiesCurrent'),
            ('Other current liabilities', 'us-gaap:OtherLiabilitiesCurrent'))], ['debt', 'other', 'other', 'other'])
+    expect('software made for sale is no security', classify('asset', 'Marketable software, net', 'us-gaap:CapitalizedComputerSoftwareNet', None)[0], 'other')
     expect('assets held in trust are a row to read', classify('asset', 'Assets held in trust', 'ex:Row', None)[0], 'review')
     hd = lambda rows, **f: [(l['value'], l['class']) for l in hidden_debt(rows, f)]
     expect('debt that only its tag names, inside "Other long-term liabilities", is a row to read', hd([debt, other], OtherLongTermDebtNoncurrent=100.0), [(100, 'review')])

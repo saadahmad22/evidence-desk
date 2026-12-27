@@ -24,7 +24,34 @@
     "total": 1000
    },
    "about": "invented (every figure invented): clears every ratio with room: debt 15%, interest-bearing assets 10%, impermissible income 0.3% of total income",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK2": {
    "shares": 100,
@@ -48,7 +75,34 @@
     "total": 1000
    },
    "about": "invented (every figure invented): a lessee: finance leases 400 of total assets 1000 are out under the Guide (6.2), so debt is 5%: passes here and fails a set that counts finance leases",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK3": {
    "shares": 100,
@@ -71,7 +125,34 @@
     "total": 1000
    },
    "about": "invented (every figure invented): interest-bearing debt 340 of total assets 1000 is 34%: B1 fails its 33% limit",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK4": {
    "shares": 100,
@@ -94,7 +175,34 @@
     "total": 1000
    },
    "about": "invented (every figure invented): interest-bearing debt exactly 33.0% of total assets: B1 passes (the Standard says must not exceed), where a strict less-than set fails",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK5": {
    "shares": 100,
@@ -118,7 +226,34 @@
     "total": 1000
    },
    "about": "invented (every figure invented): deposits 200, crypto-assets 100 and derivative assets 50 are 35% of total assets: B2 fails",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK6": {
    "shares": 100,
@@ -141,7 +276,34 @@
     "total": 1000
    },
    "about": "invented (every figure invented): interest income 60 on total income 1000 is 6%: B3 fails its 5% limit",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK7": {
    "shares": 100,
@@ -164,10 +326,91 @@
     "total": 1000
    },
    "about": "invented (every figure invented): retail tobacco income exactly 5.0% of total income: B3 passes (must not exceed)",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
   },
   "EX-TK8": {
-   "about": "invented (every figure invented): no figure in the run at all: every TKBB test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every TKBB test is N/A",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    }
+   }
+  },
+  "EX-TKBB-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 3
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the first company of this file, but a brewer: the main business alone decides",
+   "main_activity": "act_alcohol",
+   "described_lines": [
+    "act_alcohol"
+   ]
   }
  },
  "cases": [
@@ -404,6 +647,33 @@
      "B1/ratio": "PASS",
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-tkbb-b7-alone",
+   "company": "EX-TKBB-B7",
+   "sets": [
+    "tkbb-shares"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "tkbb-shares": "FAIL"
+   },
+   "tests": {
+    "tkbb-shares": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "FAIL",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_cannabis_recreational": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
     }
    }
   }

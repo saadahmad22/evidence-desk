@@ -304,6 +304,159 @@
       "TAUR-C6"
      ]
     }
+   ],
+   "entries": {
+    "act_alcohol": {
+     "test": "any_tie",
+     "text": "it derives income from alcohol",
+     "cites": [
+      "TAUR-C4"
+     ]
+    },
+    "act_gambling": {
+     "test": "any_tie",
+     "text": "it derives income from gambling",
+     "cites": [
+      "TAUR-C5",
+      "TAUR-C4"
+     ]
+    },
+    "act_tobacco": {
+     "test": "any_tie",
+     "text": "it derives income from tobacco",
+     "cites": [
+      "TAUR-C5",
+      "TAUR-C4"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "any_tie",
+     "text": "it derives income from vulgar entertainment",
+     "cites": [
+      "TAUR-C5",
+      "TAUR-C4"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "any_tie",
+     "text": "it derives income from making, distributing or showing films, or broadcasting",
+     "cites": [
+      "TAUR-C5",
+      "TAUR-C4"
+     ]
+    },
+    "act_music": {
+     "test": "any_tie",
+     "text": "it derives income from media content: music",
+     "cites": [
+      "TAUR-C5",
+      "TAUR-C4"
+     ]
+    },
+    "act_banking_interest": {
+     "test": "any_tie",
+     "text": "it derives income from conventional financial services: lending",
+     "cites": [
+      "TAUR-C6"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "any_tie",
+     "text": "it derives income from conventional financial services: insurance",
+     "cites": [
+      "TAUR-C6"
+     ]
+    },
+    "act_cannabis_recreational": {
+     "test": "any_tie",
+     "text": "it derives income from narcotic substances",
+     "cites": [
+      "TAUR-C6"
+     ]
+    },
+    "act_pork": {
+     "test": "any_tie",
+     "text": "it derives income from the meat industry: pork",
+     "cites": [
+      "TAUR-C6"
+     ]
+    },
+    "act_meat_slaughter_unstated": {
+     "test": "any_tie",
+     "text": "it derives income from the meat or poultry industry",
+     "cites": [
+      "TAUR-C6"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "text": "its main business is weapons, which only the strategy section names (a sector test)",
+     "status": "open",
+     "term_id": "TAUR-Q1",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "TAUR-C10"
+     ]
+    },
+    "act_weapons_nuclear": {
+     "test": "primary_purpose",
+     "text": "its main business is weapons, which only the strategy section names (a sector test)",
+     "status": "open",
+     "term_id": "TAUR-Q1",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "TAUR-C10"
+     ]
+    },
+    "act_weapons_controversial": {
+     "test": "primary_purpose",
+     "text": "its main business is weapons, which only the strategy section names (a sector test)",
+     "status": "open",
+     "term_id": "TAUR-Q1",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "TAUR-C10"
+     ]
+    },
+    "act_firearms_civilian": {
+     "test": "primary_purpose",
+     "text": "its main business is weapons, which only the strategy section names (a sector test)",
+     "status": "open",
+     "term_id": "TAUR-Q1",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "TAUR-C10"
+     ]
+    }
+   },
+   "no_id": [
+    "other conventional financial services (broking, asset management)",
+    "narcotics other than cannabis",
+    "leather",
+    "animal products",
+    "broadcasting and content other than film, television and music",
+    "animation",
+    "non-halal food and beverages"
    ]
   },
   {

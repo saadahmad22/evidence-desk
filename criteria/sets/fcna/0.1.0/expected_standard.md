@@ -10,6 +10,8 @@ READ FROM:     REFERENCE/fcna_ruleset_2026-09-02.md §1-§2 (R-fcna)
 
 ## Exclusions by activity (fcna)
 - B7 test: main_activity. Excluded: alcohol; gambling; pork products; conventional financial services (bank, insurance); pornography. [FCNA-C4]
+- B7 applied by the engine (from a reading of the annual report): alcohol, gambling, pork, interest-based banking, conventional insurance, adult entertainment.
+- B7 named here, with no activity id, so unscreened: conventional financial services other than banks and insurers.
 - B7 weapons: not named: the Council did not adopt the defence/weapons item an earlier FCNA-hosted article lists.
 - B7 open (FCNA-Q4): the list's closing "etc.": sectors the fatwa does not name; interim: a sector the fatwa does not name is unscreened on that axis, never passed.
 - B8 counterparty: N/A·NOT SOURCED. REFERENCE/fcna_ruleset_2026-09-02.md §1.8 records no FCNA fatwa on counterparties (defense segments, services to impermissible customers). URL tried: https://fiqhcouncil.org/investing-in-stocks/

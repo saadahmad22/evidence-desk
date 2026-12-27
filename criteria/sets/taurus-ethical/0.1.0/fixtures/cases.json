@@ -22,7 +22,43 @@
     "total": 1000
    },
    "about": "invented (every figure invented): debt 15% of total assets, interest income 1.0% of revenue: inside both screens",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA2": {
    "shares": 100,
@@ -44,7 +80,43 @@
     "total": 1000
    },
    "about": "invented (every figure invented): debt 28% of total assets: B1 fails the 25% line, where aaoifi-ss21 (30% of a market value of 1000) passes: a SPLIT",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA3": {
    "shares": 100,
@@ -67,7 +139,43 @@
     "other_income": 100
    },
    "about": "invented (every figure invented): interest income 60 on revenue 1000 is 6.0% or 5.5% with other income 100: B3 fails the 4% line on both readings",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA4": {
    "shares": 100,
@@ -90,7 +198,43 @@
     "other_income": 100
    },
    "about": "invented (every figure invented): interest income 42 on revenue 1000 is 4.2% but 3.8% on revenue plus other income 1100: TAUR-Q4 splits, BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA5": {
    "shares": 100,
@@ -113,7 +257,43 @@
     "total": 1000
    },
    "about": "invented (every figure invented): debt 15% of total assets without the operating lease and 30% with it: TAUR-Q2 splits, BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA6": {
    "shares": 100,
@@ -136,7 +316,43 @@
     "total": 1000
    },
    "about": "invented (every figure invented): interest income 3.5% of revenue, 4.5% with late charges counted: TAUR-Q3 splits, BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA7": {
    "shares": 100,
@@ -158,7 +374,43 @@
     "total": 1000
    },
    "about": "invented (every figure invented): debt exactly 25% and interest income exactly 4% of revenue: the framework says should not exceed, so both lines pass at the limit",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA8": {
    "shares": 100,
@@ -180,10 +432,107 @@
     "total": 1000
    },
    "about": "invented (every figure invented): a company with no interest-bearing debt or interest income shown",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
   },
   "EX-TA9": {
-   "about": "invented (every figure invented): no figure in the run at all: every Taurus Ethical test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every Taurus Ethical test is N/A",
+   "described_lines": [],
+   "activities": {
+    "act_alcohol": {
+     "tie": false
+    },
+    "act_gambling": {
+     "tie": false
+    },
+    "act_tobacco": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_cinema_film": {
+     "tie": false
+    },
+    "act_music": {
+     "tie": false
+    },
+    "act_banking_interest": {
+     "tie": false
+    },
+    "act_insurance_conventional": {
+     "tie": false
+    },
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    },
+    "act_meat_slaughter_unstated": {
+     "tie": false
+    }
+   }
+  },
+  "EX-TAUR-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the first company of this file, but a poultry company: the main business alone decides",
+   "main_activity": "act_meat_slaughter_unstated",
+   "described_lines": [
+    "act_meat_slaughter_unstated"
+   ]
   }
  },
  "cases": [
@@ -372,6 +721,35 @@
     "taurus-ethical": {
      "B1/ratio": "FAIL",
      "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-taur-b7-alone",
+   "company": "EX-TAUR-B7",
+   "sets": [
+    "taurus-ethical"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "taurus-ethical": "FAIL"
+   },
+   "tests": {
+    "taurus-ethical": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_cannabis_recreational": "ACTIVITY-UNRESOLVED",
+     "B7/act_cinema_film": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_meat_slaughter_unstated": "FAIL",
+     "B7/act_music": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
     }
    }
   }

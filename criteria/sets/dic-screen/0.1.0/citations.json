@@ -69,6 +69,9 @@
    "reference": "REFERENCE/daruliftaa_chicago_standard_2026-09-03.md", "supports": "B5 a fund held: a reasonable estimate of the impermissible earnings, holding by holding"},
   {"id": "DIC-C23", "tier": "dic", "url": "https://daruliftaa.us/fatwa/68/",
    "quote": "it is sufficient to reasonably calculate and give the percentage of non-compliant income in sadaqa, as long as the majority of the fund’s holdings are in permissible sectors",
-   "reference": "REFERENCE/daruliftaa_chicago_standard_2026-09-03.md", "supports": "B5 a fund held: the percentage of non-compliant income, on a fund whose majority holdings are permissible"}
+   "reference": "REFERENCE/daruliftaa_chicago_standard_2026-09-03.md", "supports": "B5 a fund held: the percentage of non-compliant income, on a fund whose majority holdings are permissible"},
+  {"id": "DIC-C24", "tier": "dic", "url": "https://daruliftaa.us/fatwa/864/",
+   "quote": "from impermissible avenues, such as the case with insurance companies",
+   "reference": "REFERENCE/daruliftaa_chicago_standard_2026-09-03.md", "supports": "B7: insurers out, since most of their profit is impermissible"}
  ]
 }

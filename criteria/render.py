@@ -192,6 +192,17 @@ def render(pkg):
             L.append(ns_line(blk, v))
         elif blk == 'B7':
             L.append(f'- B7 test: {v["test"]}. Excluded: {"; ".join(v["sectors"])}. [{sources(v)}]')
+            if v.get('no_id'):
+                words = json.loads((Path(__file__).resolve().parent / 'blocks.json').read_text(encoding='utf-8'))['activities']
+                can, hold = [], []
+                for k, e in (v.get('entries') or {}).items():
+                    (hold if 'not_named' in (e.get('readings') or []) else can).append(words[k]['short'])
+                L.append(f'- B7 applied by the engine (from a reading of the annual report): {", ".join(can)}.')
+                if any(e.get('test') == 'any_tie' for e in v['entries'].values()):
+                    L.append('- B7 any tie counts: a main business in one of them fails; a smaller one is held until the run records whether there is a tie, since a reading of the business section alone cannot show that there is none.')
+                if hold:
+                    L.append(f'- B7 held, never failed, by the engine: {", ".join(hold)}.')
+                L.append(f'- B7 named here, with no activity id, so unscreened: {"; ".join(v["no_id"])}.')
             if v.get('weapons'):
                 L.append(f'- B7 weapons: {v["weapons"]}.')
             if v.get('advertising'):

@@ -358,6 +358,14 @@ TESTED = ['B1', 'B2', 'B3', 'B4', 'B7', 'B8', 'B10', 'B11']
 OWES = ['nothing', 'impermissible_portion', 'all_realised_profit']   # B6's amounts, smallest first
 
 
+UNCLEAR = 'unclear'                                        # `main_activity` when the filing does not say which line of business is the main one
+
+
+def main_of(co):
+    m = co.get('main_activity')
+    return m if isinstance(m, list) else [m]
+
+
 def interim_rule(text):
     """The interims the engine applies mechanically. Anything else is `unapplied`: the verdict resting on it is BORDERLINE
     (§C5, §C2.5: hold, never add), never a dropped test. Only an interim that says `unscreened` (§C5's default for a term
@@ -504,6 +512,9 @@ class CSet:
         if v.get('status', 'absent') in ('absent', 'not_sourced') or MUTANT == 'open-beside-stated-ignored' and b != 'B7' \
                 or MUTANT == 'b7-open-sector-ignored' and b == 'B7':
             return
+        if v.get('no_id') and MUTANT != 'b7-no-id-silent':
+            # what the set names and no activity id covers: listed, and B7 cannot read PASS
+            self.quals.setdefault(b, []).append((f'no activity id for {"; ".join(v["no_id"])}', 'unscreened', 'no_id', False))
         for o in v.get('open_terms') or []:
             if not isinstance(o, dict):
                 continue
@@ -994,6 +1005,8 @@ class Ev:
             return 'PASS', f'B7: {e.get("text") or name + " permitted"} ({src})'
         if t in ('any_tie', 'producer'):
             key = 'tie' if t == 'any_tie' else 'producer'
+            if t == 'any_tie' and key not in a and MUTANT != 'b7-main-no-tie' and act in main_of(co):
+                a = dict(a, tie=True)       # its main business is a tie; a line of business beside it may be one, and holds
             if key not in a and MUTANT != 'b7-tie-unread-passes':
                 # "no tie found" is a finding the run records (tie: false); no record is a line not measured, never a pass
                 return 'ACTIVITY-UNRESOLVED', f'B7: {name}: no {key} finding read in this run ({src}); hold, never add', sid
@@ -1018,7 +1031,12 @@ class Ev:
                                                  f'{pct_short(thr)} → {"FAIL" if out else "PASS"} ({src})'), sid
         if t in ('primary_purpose', 'sole_purpose'):
             main = co.get('main_activity', MISSING)
-            main = None if main is MISSING else (act in main if isinstance(main, list) else main == act)
+            said = co.get('described_lines')
+            if main == UNCLEAR and MUTANT != 'b7-unclear-is-other':
+                # the reader could not tell which line of business is the main one: it is one of those the filing describes
+                main = False if said is not None and act not in said else None
+            else:
+                main = None if main is MISSING else (act in main if isinstance(main, list) else main == act)
             if t == 'sole_purpose' and not readings:
                 rs = [a.get('sole') if 'sole' in a else (None if share is None else share >= 1 - 1e-12)]
             elif readings:

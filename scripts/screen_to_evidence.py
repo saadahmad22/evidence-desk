@@ -203,6 +203,13 @@ OWED = re.compile(r'^((trade|accounts|customer|other|and|&)\b[ ,-]*)*receivables
 MIXED_CASH = re.compile(r'\bother\b[^,;(]*\bassets|prepa(id|yment)|held[- ]for[- ]sale|receivable|inventor', re.I)
 SAFE_CASH = re.compile(r'cash|time deposit|certificates? of deposit|treasury (bill|note|bond|securit)|commercial paper|money[- ]market|debt securit|held[- ]to[- ]maturity', re.I)
 MAY_BE_SHARES = re.compile(r'marketable|equity|equities|crypto|digital asset|surrender', re.I)
+# A caption that names nothing ("In service", "Customers", "Licenses") under a standard tag that does: the company's own filing says there what
+# the row is. Only names of the us-gaap list, and only those that hold one kind: a tag of the company's own making, one that joins equipment
+# with a right of use, and "short-term investments" (shares may be in it) say nothing here.
+TAGGED = (('made', re.compile(r'(PublicUtilities)?PropertyPlantAndEquipment(?!.*(RightOfUse|HeldForSale|AndOther))\w*|Inventory(Net|Gross|FinishedGoods|WorkInProcess|RawMaterials)(?!.*(AndOther|Advances))\w*')),
+          ('unseen', re.compile(r'Goodwill|IntangibleAssetsNetExcludingGoodwill|FiniteLivedIntangibleAssetsNet|IndefiniteLived(IntangibleAssetsExcludingGoodwill|LicenseAgreements|FranchiseRights|Trademarks|TradeNames)|CapitalizedComputerSoftwareNet')),
+          ('liquid', re.compile(r'AccountsReceivableNet(Current|Noncurrent)?|ReceivablesNetCurrent|ContractWithCustomerReceivableAfterAllowanceForCreditLoss(Current|Noncurrent)?')))
+DEBT_SECURITIES = re.compile(r'us-gaap:(AvailableForSaleSecuritiesDebtSecurities|DebtSecuritiesAvailableForSale|DebtSecuritiesHeldToMaturity|HeldToMaturitySecurities)\w*')
 # what a set's own words call non-liquid. A set that lists what is LIQUID leaves goodwill and intangibles outside the list; AAOIFI's
 # "tangible assets, benefits and rights" and Meezan's list of stock and fixed assets do not name them, so there they stay unsorted
 NON_LIQUID = {'dic-screen': ('made', 'right', 'unseen'), 'dic-screen-plain': ('made', 'right', 'unseen'), 'sec-srilanka': ('made', 'right', 'unseen'),
@@ -213,12 +220,31 @@ def asset_kind(l):
     """'liquid', 'made', 'right', 'unseen' or None (not sorted) for one asset row; only a row whose caption says what it is is sorted"""
     c, t = l['caption'], tag_words(l.get('tag'))
     if l['class'] == 'interest_bearing':
+        if DEBT_SECURITIES.fullmatch(l.get('tag') or '') and MUTANT != 'debt_tag_unread':
+            c = re.sub(r'\bmarketable\b', '', c, flags=re.I)                    # "Marketable securities" tagged as debt securities holds no shares
         both = f'{c} | {t}'
         return 'liquid' if SAFE_CASH.search(both) and not MAY_BE_SHARES.search(both) and not MIXED_CASH.search(c) else None
     if l['class'] not in ('other', 'excluded') or (MORE.search(c) and MUTANT != 'mixed_sorted'):
         return None
     hits = [k for k, rx in (('made', MADE), ('right', RIGHT), ('unseen', UNSEEN), ('liquid', OWED)) if rx.search(c)]
-    return hits[0] if len(hits) == 1 else None
+    if len(hits) > 1:
+        return None
+    name = str(l.get('tag') or '')
+    name = name.split(':')[-1] if name.startswith('us-gaap:') or MUTANT == 'own_tag_trusted' else ''
+    said = next((k for k, rx in TAGGED if rx.fullmatch(name)), None)
+    if hits:                                                  # the caption and the tag name two kinds: neither is taken
+        return hits[0] if said in (None, hits[0]) or MUTANT == 'tag_conflict_ignored' else None
+    return said if not re.search(r'\bother\b', c, re.I) or MUTANT == 'other_row_by_tag' else None
+
+
+def adds_up(lines, side, total, scale):
+    """the rows of one side, subtotals left out, add up to its printed total: none is missing and none is counted twice"""
+    rows = [l['value'] for l in lines if l.get('side') == side and l['class'] != 'subtotal' and l['value'] and l.get('via') != 'xbrl_fact']
+    return bool(rows and total) and abs(sum(rows) - total) <= scale
+
+
+# a subtotal in doubt: settled for a side whose rows add up to its total
+SUBTOTAL_DOUBT = re.compile(r'does not equal the rows above it|was treated as a subtotal because')
 
 
 WHOLE_EQUITY = 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'
@@ -295,6 +321,10 @@ def floor_test(rec, set_id):
         out['b4b'] = 'N/A·NOTOOL'
     if x['held'] and MUTANT != 'floor_open_ignored':
         out = {k: v and 'N/A·REVIEW' for k, v in out.items()}
+    if x.get('held_owed') and MUTANT != 'owed_doubt_ignored':
+        out['b4b'] = out['b4b'] and 'N/A·REVIEW'
+        if rule[2] and MUTANT != 'owed_doubt_floor':              # a floor taken of market value and liabilities reads them too
+            out['floor'] = 'N/A·REVIEW'
     if x['stale'] and MUTANT != 'floor_stale_passes':
         out = {k: 'BORDERLINE' if v == 'PASS' else v for k, v in out.items()}
     ids = lambda part: '+'.join(r['id'] for r in part) or '0'
@@ -421,6 +451,12 @@ def convert_one(r, n, assets=True):
         stale = [c for c in checks if c.startswith('the latest statement is')]
         sorted_rows = {'rows': [], 'liabilities': None, 'stale': stale,
                        'held': [c[:120] for c in checks if c not in stale and 'B2' in run_s.undecided(c, True) and not c.startswith('life insurance')]}
+        doubts = [c for c in sorted_rows['held'] if SUBTOTAL_DOUBT.search(c)]
+        if doubts and (adds_up(lines, 'asset', ta, scale) or MUTANT == 'sum_unchecked'):      # a subtotal in doubt says nothing about these rows then
+            sorted_rows['held'] = [c for c in sorted_rows['held'] if c not in doubts]
+            # the price test also reads what is owed: `liabilities_left` adds the rows up itself where no total is printed
+            if r.get('total_liabilities') and not adds_up(lines, 'liability', r['total_liabilities'], scale):
+                sorted_rows['held_owed'] = doubts
         for l in lines:
             if l.get('side') != 'asset' or l.get('class') == 'subtotal' or not l['value']:
                 continue
@@ -758,6 +794,30 @@ def selftest():
     expect('...and a row that says what it is, is', [asset_kind({'caption': c, 'tag': t, 'class': k}) for c, t, k in (
         ('Short-term investments', 'us-gaap:DebtSecuritiesAvailableForSaleCurrent', 'interest_bearing'), ('Trade accounts receivable, net', None, 'other'),
         ('Inventories', None, 'other'), ('Operating lease right-of-use assets', None, 'excluded'), ('Goodwill', None, 'excluded'))], ['liquid', 'liquid', 'made', 'right', 'unseen'])
+    by_tag = lambda *rows: [asset_kind({'caption': c, 'tag': t, 'class': (k or ('other',))[0]}) for c, t, *k in rows]
+    expect('a caption that names nothing, under a standard tag that does', by_tag(('In service', 'us-gaap:PublicUtilitiesPropertyPlantAndEquipmentPlantInService'),
+           ('Materials and supplies', 'us-gaap:InventoryRawMaterialsAndSupplies'), ('Licenses', 'us-gaap:IndefiniteLivedLicenseAgreements'), ('Customers', 'us-gaap:AccountsReceivableNetCurrent')),
+           ['made', 'made', 'unseen', 'liquid'])
+    expect("...not under a tag of the company's own, nor one that holds two kinds", by_tag(('In service', 'ex:PropertyPlantAndEquipmentNet'),
+           ('Fixed assets, net', 'us-gaap:PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization'), ('Investments', 'us-gaap:ShortTermInvestments')), [None] * 3)
+    expect('...nor where the caption says that something else is in the row', by_tag(('Materials, supplies, and other', 'us-gaap:InventoryRawMaterialsAndSupplies')), [None])
+    expect('...nor where caption and tag name two kinds', by_tag(('Inventories', 'us-gaap:AccountsReceivableNetCurrent')), [None])
+    expect('marketable securities tagged as debt securities hold no shares; under another tag they may', by_tag(
+           ('Marketable securities', 'us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent', 'interest_bearing'), ('Marketable securities', 'us-gaap:MarketableSecuritiesCurrent', 'interest_bearing'),
+           ('Marketable debt and equity securities', 'us-gaap:AvailableForSaleSecuritiesDebtSecuritiesCurrent', 'interest_bearing')), ['liquid', None, None])
+    doubt = ['"Total current liabilities" does not equal the rows above it — a component may be missing; read the page']
+    owed_rec = lambda v, rows, total=600e6: convert([dict(fixture(), checks=doubt, total_liabilities=total, lines=[
+        {'side': d, 'caption': c[0], 'tag': 'ex:Tag', 'value': c[1] * 1e6, 'class': (c[2:] or ('other',))[0], 'via': None} for d, c in [('asset', x) for x in rows] + [('liability', ('Accounts payable', v))]])], assets=True)[0]
+    owes = lambda v, rows: got(owed_rec(v, rows))[:2]
+    expect('a subtotal in doubt: settled where both sides add up to their totals', owes(600, [CASH, REC, MADE_, GW, MIX]), ('PASS', 'PASS'))
+    expect('...the price test stays open where what is owed does not add up', owes(500, [CASH, REC, MADE_, GW, MIX]), ('PASS', 'N/A·REVIEW'))
+    def priced(v, set_id):
+        rec = owed_rec(v, [CASH, REC, MADE_, GW, MIX])
+        rec['company']['mcap'] = {'spot': 900e6, 'avg_36m_month_end': 900e6}
+        return got(rec, set_id)[0]
+    expect('...and with a price: a floor taken of market value and liabilities is open too, one taken of total assets is not',
+           [priced(500, 'dic-screen-plain'), priced(600, 'dic-screen-plain'), priced(500, 'dic-screen')], ['N/A·REVIEW', 'PASS', 'PASS'])
+    expect('...and both where the asset rows do not', owes(600, [CASH, REC, MADE_, GW]), ('N/A·REVIEW', 'N/A·REVIEW'))
     bad_sum = sheet([CASH, REC, MADE_, GW, MIX], checks=['asset rows sum to 900, Total assets is 1,000: a row was missed or double-counted'])
     expect('a sheet that does not add up decides nothing', got(bad_sum)[:2], ('N/A·REVIEW', 'N/A·REVIEW'))
     expect('an old statement: no PASS', got(sheet([CASH, REC, MADE_, GW, MIX], checks=['the latest statement is 300 days old: check EDGAR']))[:2], ('BORDERLINE', 'BORDERLINE'))
@@ -953,7 +1013,13 @@ def selftest():
         expect('read, and no excluded line of business named: said in words, never PASS', b7(bare), CLEARED)
         hb = with_business(dict(bare, held_inputs={'low': bare['company'], 'high': bare['company'], 'open': []}), read_)
         expect('with rows still to read, the reading is in both readings', judge(hb, 'alrajhi-capital')['B7'], CLEARED)
-        expect('a set whose main-business rule the engine does not test says nothing about it', 'B7' in judge(with_business(bare, read_), 'dic-screen'), False)
+        expect('a set that states no business rule says nothing about it', 'B7' in judge(with_business(bare, read_), 'aaoifi-ss21'), False)
+        dic = lambda: judge(with_business(bare, read_), 'dic-screen')['B7']
+        expect('the default set, read, and no excluded line named', dic(), CLEARED)
+        for label, main_, want in (('a casino', 'act_gambling', 'FAIL'), ('a maker of weapons', 'act_weapons_conventional', 'ACTIVITY-UNRESOLVED'),
+                                   ('a meat packer', 'act_meat_slaughter_unstated', 'ACTIVITY-UNRESOLVED'), ('a business the reader cannot tell', 'unclear', 'ACTIVITY-UNRESOLVED')):
+            put({'main_activity': main_, 'described_lines': ['act_gambling' if main_ == 'unclear' else main_]})
+            expect(f'the default set, {label}', dic(), want)
         put({'main_activity': 'act_alcohol', 'described_lines': ['act_alcohol']})
         expect('the main business is an excluded one: the test fails', b7(bare), 'FAIL')
         put({'main_activity': 'act_alcohol', 'described_lines': ['act_alcohol']}, asked=['act_alcohol'])

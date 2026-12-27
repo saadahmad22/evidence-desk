@@ -158,6 +158,34 @@
    },
    "about": "invented (every figure invented): loans 200 and operating leases 150 on market value 1000: DIC leaves operating leases out (20%, pass), FCNA-Q2 read both ways straddles (20% / 35%)",
    "main_activity": "other"
+  },
+  "EX-FCNA-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): the first company of this file, but a brewer: the main business alone decides",
+   "main_activity": "act_alcohol",
+   "described_lines": [
+    "act_alcohol"
+   ]
   }
  },
  "cases": [
@@ -319,6 +347,26 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-fcna-b7-alone",
+   "company": "EX-FCNA-B7",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "fcna": "FAIL"
+   },
+   "tests": {
+    "fcna": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_alcohol": "FAIL"
     }
    }
   }

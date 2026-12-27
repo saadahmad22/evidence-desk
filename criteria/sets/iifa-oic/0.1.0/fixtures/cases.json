@@ -23,7 +23,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): no loans, no interest-bearing deposits and no interest income: B1-B3 pass at their zero; B4 and B7 are unscreened",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF2": {
    "shares": 100,
@@ -46,7 +58,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): loans 10 on total assets 1000 (1%): a zero-tolerance set fails B1 on any amount, where a 30% set passes it",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF3": {
    "shares": 100,
@@ -69,7 +93,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): an interest-bearing deposit of 5: B2 fails at zero",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF4": {
    "shares": 100,
@@ -92,7 +128,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): interest income 1 on revenue 1000 (0.1%): B3 fails at zero, where the 5% sets pass it",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF5": {
    "shares": 100,
@@ -116,7 +164,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): a finance lease of 50 and no loans: IIFA-Q2 counts it in one reading and not the other, so B1 is BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF6": {
    "shares": 100,
@@ -139,7 +199,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): a money market fund holding of 30: no resolution names it, so B2 reads it both ways and is BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF7": {
    "shares": 100,
@@ -163,7 +235,19 @@
     "total": 1000
    },
    "about": "invented (every figure invented): cash of 100 the filing calls non-interest-bearing: out of B2 (86 First, 222), so B2 passes",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF8": {
    "shares": 100,
@@ -186,10 +270,35 @@
     "total": 1000
    },
    "about": "invented (every figure invented): tobacco revenue of 20: IIFA-Q4 counts tobacco in one reading and not the other, so B3 is BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
   },
   "EX-IF9": {
-   "about": "invented (every figure invented): no figure in the run at all: every iifa-oic test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every iifa-oic test is N/A",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   },
+   "main_activity": "other"
   },
   "EX-IF10": {
    "shares": 100,
@@ -212,7 +321,45 @@
     "total": 1000
    },
    "about": "invented (every figure invented): loans 290 on total assets and market value 1000 (29%): within aaoifi-ss21 (30% of market value) and over this set at zero: a SPLIT",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": [],
+   "activities": {
+    "act_cannabis_recreational": {
+     "tie": false
+    },
+    "act_adult_entertainment": {
+     "tie": false
+    },
+    "act_pork": {
+     "tie": false
+    }
+   }
+  },
+  "EX-IIFA-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the first company of this file, but a bank: the main business alone decides",
+   "main_activity": "act_banking_interest",
+   "described_lines": [
+    "act_banking_interest"
+   ]
   }
  },
  "cases": [
@@ -457,6 +604,29 @@
      "B1/ratio": "FAIL",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-iifa-b7-alone",
+   "company": "EX-IIFA-B7",
+   "sets": [
+    "iifa-oic"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "iifa-oic": "FAIL"
+   },
+   "tests": {
+    "iifa-oic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "FAIL",
+     "B7/act_cannabis_recreational": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED"
     }
    }
   }

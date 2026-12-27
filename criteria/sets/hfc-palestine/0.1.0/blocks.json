@@ -339,7 +339,7 @@
     "every other activity the design lists (alcohol, narcotics, pork, gambling, adult content, idols, conventional insurance, deferred gold and silver, crypto, network marketing) rests on rulings not quoted here (30/1 and 51/2 have an unreadable text layer; the rest were not read): unscreened on that axis (HFCP-Q6)"
    ],
    "notes": [
-    "`any_tie` on every entry (103/1, 'little or much'; 133/1; 218/1); the engine reads no B7 entries here: B7 is unscreened on that axis, never a PASS",
+    "`any_tie` on every entry (103/1, 'little or much'; 133/1; 218/1)",
     "revenue below the core-business line counts in B3 (HFCP-Q3)"
    ],
    "cites": [
@@ -374,6 +374,18 @@
       "HFCP-C5"
      ]
     }
+   ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "any_tie",
+     "text": "it deals in interest, little or much: interest-based banking (143/1)",
+     "cites": [
+      "HFCP-C3"
+     ]
+    }
+   },
+   "no_id": [
+    "every other activity the design lists (rulings not quoted here)"
    ]
   },
   {

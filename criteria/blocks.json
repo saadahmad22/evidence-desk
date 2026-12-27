@@ -98,6 +98,7 @@
   "rev_gambling":                       {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_adult_entertainment":            {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_pork":                           {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
+  "rev_meat_slaughter_unstated":        {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_food_species":                   {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_coal_thermal_mining":            {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
   "rev_coal_thermal_power":             {"block": ["B7"], "screen_class": "revenue", "sub_class": "activity"},
@@ -227,6 +228,12 @@
    "short": "pork",
    "revenue_classes": [
     "rev_pork"
+   ]
+  },
+  "act_meat_slaughter_unstated": {
+   "short": "meat not shown to be halal",
+   "revenue_classes": [
+    "rev_meat_slaughter_unstated"
    ]
   },
   "act_food_non_kosher_species": {

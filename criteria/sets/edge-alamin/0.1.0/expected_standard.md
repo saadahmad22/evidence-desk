@@ -10,6 +10,9 @@ READ FROM:     the charter http://www.edgeamc.com/pdfs/EDGEALAMIN/shariah-charte
 
 ## Exclusions by activity (edge-alamin)
 - B7 test: primary_purpose. Excluded: alcohol and intoxicants, tobacco and narcotics included (production, import, marketing, packaging, transport); non-halal meat; brothels, pubs, discos, casinos, housie (EDGE-Q8), pornography, hotels where unlawful acts occur; television and radio channels, cinema, music; work harming Islam and Muslims (EDGE-Q8); conventional banks and insurers, MLM and similar gharar schemes (sole or fundamental business). [EDGE-C11, EDGE-C12, EDGE-C13]
+- B7 applied by the engine (from a reading of the annual report): alcohol, recreational cannabis, pork, gambling, adult entertainment, music, cinema and film, interest-based banking, conventional insurance.
+- B7 held, never failed, by the engine: tobacco, meat not shown to be halal.
+- B7 named here, with no activity id, so unscreened: narcotics other than cannabis; discos; hotels where unlawful acts occur; MLM and similar gharar schemes; work harming Islam and Muslims.
 - B7 open (EDGE-Q7): B7's test: 'fundamental' product or business, with 'sole' in the p2 summary for class (2); interim: primary_purpose (largest segment, and more than half of revenue, decided only where both agree); revenue below it goes to B3.
 - B7 open (EDGE-Q8): B7's 'harms Islam and Muslims', the 'etc.' in its lists, the reading of the Bengali word for housing as housie, and the board's power to bar any company; interim: reported unscreened on that axis, never inferred (as SCMY-Q2); the named activities computed.
 - edge-alamin has no counterparty test.

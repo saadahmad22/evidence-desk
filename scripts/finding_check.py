@@ -11,6 +11,8 @@ with exactly these fields (8c (i)(a)):
                   `inputs` are the sourced values the test reads, each {e_id, field, value, url, quote, as_of}, where
                   `field` is the dotted path criteria/evaluate.py reads (`mcap.spot`, `lines.rev_interest`, ...);
                   a test the set cannot decide carries the set's own status (`N/A·NOT SOURCED`, an open term) instead
+                  A set that tests the business (B7) has one row for it, {block: B7, test: main_business}, without comparator or
+                  threshold; its inputs are `main_activity` and `described_lines`. With none, nobody read it and the row holds
     verdict       that set's status for the company, which this script recomputes with criteria/evaluate.py at the pinned
                   version from the inputs alone, and refuses on a mismatch (a schema check, not 11a (ii)'s re-derivation)
     reasoning     at most 150 words; every sentence cites a test (B<n>) or a sourced fact (E<n>)
@@ -120,6 +122,23 @@ def recompute(f, pkg):
     return ev.run(co)
 
 
+BUSINESS = ('B7', 'main_business')
+CLEARED = 'no listed activity found (a term the set leaves open keeps this from PASS)'      # screen_to_evidence.py's words for the same result
+
+
+def business(tests, pkg, read):
+    """The set's rule on what the company does, as the one row a finding carries for it: the engine tests each activity apart, and one that
+    fails or holds speaks for all. None: the set has no such test in code. `read`: the finding says what the main business is."""
+    import evaluate
+    got = [t['status'] for t in tests if t['block'] == 'B7']
+    if got:
+        return evaluate.first_label(got)
+    values = json.loads((Path(pkg) / 'blocks.json').read_text(encoding='utf-8'))['values']
+    if not any(v['block'] == 'B7' and v.get('entries') for v in values):
+        return None
+    return CLEARED if read else 'ACTIVITY-UNRESOLVED'
+
+
 def check(f, path=None, maps=None, root=None):
     """refusals for one finding (a list of strings); [] passes"""
     root = Path(root or ROOT / 'criteria/sets')
@@ -221,7 +240,10 @@ def check(f, path=None, maps=None, root=None):
         r = recompute(f, cat[sid][ver])
     except (ValueError, KeyError, TypeError) as e:
         return [f'evaluate.py could not read the inputs: {e!r}']
-    got = {(t['block'], t['test']): t['status'] for t in r['leads'][sid]['tests']}
+    got = {(t['block'], t['test']): t['status'] for t in r['leads'][sid]['tests'] if t['block'] != 'B7'}
+    biz = business(r['leads'][sid]['tests'], cat[sid][ver], any(i.get('field') == 'main_activity' for t in f['tests'] for i in t.get('inputs') or []))
+    if biz:
+        got[BUSINESS] = biz
     mine = {(t.get('block'), t.get('test')): t.get('status') for t in f['tests']}
     for k, st in got.items():
         if k not in mine:
@@ -302,6 +324,15 @@ def selftest():
          path=FIX / 'findings/dic-screen@0.1.0/EX-CO12/2099-04-02.json', needle='path must end')
     case('a test the set runs, left out', lambda f: f.update(tests=[t for t in f['tests'] if t['test'] != 'b4b']), False,
          needle='leaves it out')
+    biz = lambda f: next(t for t in f['tests'] if t['block'] == 'B7')
+    case('the business row left out: the finding is held, and must say so', lambda f: f.update(tests=[t for t in f['tests'] if t['block'] != 'B7']), False,
+         needle='B7 main_business: the set runs this test and the finding leaves it out')
+    case('nobody read the business: the row holds, and a PASS does not match', lambda f: biz(f).update(inputs=[], status='ACTIVITY-UNRESOLVED'), False,
+         needle='evaluate.py gives ACTIVITY-UNRESOLVED')
+    case('...and held, it passes', lambda f: (biz(f).update(inputs=[], status='ACTIVITY-UNRESOLVED'), f.update(verdict='ACTIVITY-UNRESOLVED')), True)
+    case('a casino fails on its business, whatever its ratios', lambda f: biz(f)['inputs'][0].update(value='act_gambling'), False,
+         needle='evaluate.py gives FAIL')
+    case('...and said so, it passes', lambda f: (biz(f)['inputs'][0].update(value='act_gambling'), biz(f).update(status='FAIL'), f.update(verdict='FAIL')), True)
     ok = 0
     for label, fn, want_ok, path, needle in cases:
         f = copy.deepcopy(good); fn(f)
@@ -332,6 +363,9 @@ def selftest():
     f = copy.deepcopy(good); f['tests'][0]['inputs'][0]['quote'] = 'Total revenue was 900'
     rc = verify(f, pages=str(pages), out=quiet); p = rc == 1; ok += p; n += 1
     print(f"  {'ok ' if p else 'BAD'} gate 7: a planted finding whose quote is not on its page fails (exit {rc})")
+    import screen_to_evidence
+    p = CLEARED == screen_to_evidence.CLEARED; ok += p; n += 1
+    print(f"  {'ok ' if p else 'BAD'} the report and a finding use the same words for a business with no listed activity")
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 

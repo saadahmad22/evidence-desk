@@ -40,10 +40,95 @@
       "block": "B4",
       "status": "N/A·NOTFOUND",
       "test": "b4b"
+     },
+     {
+      "basis": "B7: adult entertainment: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_adult_entertainment"
+     },
+     {
+      "basis": "B7: alcohol: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_alcohol"
+     },
+     {
+      "basis": "B7: interest-based banking: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_banking_interest"
+     },
+     {
+      "basis": "B7: cinema and film: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_cinema_film"
+     },
+     {
+      "basis": "B7: defence: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_defence_non_weapon"
+     },
+     {
+      "basis": "B7: civilian firearms: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_firearms_civilian"
+     },
+     {
+      "basis": "B7: gambling: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_gambling"
+     },
+     {
+      "basis": "B7: conventional insurance: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_insurance_conventional"
+     },
+     {
+      "basis": "B7: meat not shown to be halal: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_meat_slaughter_unstated"
+     },
+     {
+      "basis": "B7: music: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_music"
+     },
+     {
+      "basis": "B7: pork: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_pork"
+     },
+     {
+      "basis": "B7: controversial weapons: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_weapons_controversial"
+     },
+     {
+      "basis": "B7: conventional weapons: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_weapons_conventional"
+     },
+     {
+      "basis": "B7: nuclear weapons: primary purpose not settled by this run's evidence (dic-screen)",
+      "block": "B7",
+      "status": "ACTIVITY-UNRESOLVED",
+      "test": "act_weapons_nuclear"
      }
     ],
     "unscreened": [
-     "B7 (dic-screen: sectors and test stated, no engine entries to read: unscreened on that axis)",
+     "B7 no_id (dic-screen: no activity id for unethical media other than adult entertainment, music and film, unscreened on that axis)",
+     "B7 sectors (dic-screen: DIC-Q11, unscreened on that axis)",
      "B8 rules (dic-screen: DIC-Q5, unscreened on that axis)"
     ]
    }

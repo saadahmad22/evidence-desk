@@ -367,6 +367,133 @@
       "EDGE-C12"
      ]
     }
+   ],
+   "entries": {
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its core product or service is alcohol",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_cannabis_recreational": {
+     "test": "primary_purpose",
+     "text": "its core product or service is an intoxicant",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its core product or service is tobacco, which the summary's \"alcohol and intoxicants\" may or may not name",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its core product or service is non-halal meat: pork",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_meat_slaughter_unstated": {
+     "test": "primary_purpose",
+     "text": "its core product or service is meat with no word that all of it is halal, which \"non-halal meat\" may or may not name",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its core product or service is gambling",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its core product or service is adult entertainment",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C11"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "its core product or service is music",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C12"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "its core product or service is television, radio or cinema",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C12"
+     ]
+    },
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its sole or primary business is interest: a conventional bank",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C13"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its sole or primary business is excessive uncertainty: conventional insurance",
+     "status": "open",
+     "term_id": "EDGE-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "EDGE-C13"
+     ]
+    }
+   },
+   "no_id": [
+    "narcotics other than cannabis",
+    "discos",
+    "hotels where unlawful acts occur",
+    "MLM and similar gharar schemes",
+    "work harming Islam and Muslims"
    ]
   },
   {

@@ -75,6 +75,9 @@ MUTANTS = {
     'b7-description-unread-is-none': ['b7:described-unread'],
     'b7-described-dropped': ['b7:described-not-largest'],
     'b7-not-named-dropped': ['b7:not-named-never-fails'],
+    'b7-unclear-is-other': ['b7:unclear-stated', 'b7:unclear-readings'],
+    'b7-main-no-tie': ['b7:tie-main-business', 'b7:main-business-taurus-ethical'],
+    'b7-no-id-silent': ['gap:b7-no-id-listed'],
     'b7-tie-unread-passes': ['b7:tie-unread', 'b7:producer-unread'],
     # step 6 (row 5d (iii))
     'removed-version-silent': ['removed:pinned-line'],
@@ -525,7 +528,10 @@ def engine_gap_checks(ev):
     out['gap:tangible-zero-counts'] = [] if r['combined'] == 'PASS' else [f'an explicit intangibles of 0 read {r["combined"]}']
     # 3. a grocer that sells beer: B7 is stated but the engine has no entries; listed unscreened, no B7 PASS
     for sid in ('tkbb-shares', 'dic-screen', 'psx-meezan'):
-        r = run([sid], ('all', [('leaf', sid)], False), ['B7'], {'revenue': {'total': 100}, 'lines': {'rev_alcohol': 30}, 'main_activity': 'grocer'})
+        d = json.loads(next((ROOT / 'sets' / sid).glob('*/blocks.json')).read_text(encoding='utf-8'))
+        bare = [{k: x for k, x in v.items() if k not in ('entries', 'no_id')} for v in d['values'] if v['block'] == 'B7']      # the set as it was before it had entries
+        r = ev.Ev({sid: ev.CSet(sid, '0.1.0', sid, bare)}, ('all', [('leaf', sid)], False), blocks=['B7']).run(
+            {'revenue': {'total': 100}, 'lines': {'rev_alcohol': 30}, 'main_activity': 'grocer'})
         lr = r['leads'][sid]
         errs = []
         if not any('no engine entries' in u for u in lr.get('unscreened', [])):
@@ -546,6 +552,9 @@ def engine_gap_checks(ev):
         if any(x['block'] == 'B7' and x['status'] == 'PASS' for x in (r.get('leads') or {}).get(sid, {}).get('tests') or []):
             errs.append('B7 read PASS')
         out['gap:b7-open-list-' + sid] = errs
+    r = run(['fcna'], ('all', [('leaf', 'fcna')], False), ['B7'], {'main_activity': 'other', 'described_lines': []})
+    un = r['leads']['fcna'].get('unscreened', [])
+    out['gap:b7-no-id-listed'] = [] if any('no activity id for conventional financial services other than banks and insurers' in u for u in un) else [f'what the set names without an id is not listed: {un}']
     # 4. a tested block whose numerator holds a term the engine does not screen reads BORDERLINE, never PASS; a FAIL never moves
     for sid, blk, low, high in (('nifty-tasis', 'B3', 4, 40), ('psx-meezan', 'B3', 1, 90)):
         errs = []
@@ -618,6 +627,34 @@ def b7_checks(ev):
     nn = dict(rd, readings=['described_line', 'largest_segment', 'not_named'])
     one(nn, {'main_activity': G}, 'ACTIVITY-UNRESOLVED', 'not-named-never-fails')
     one(nn, {'main_activity': 'other', 'described_lines': []}, 'PASS', 'not-named-none')
+    # the reader could not tell which line of business is the main one: a line the filing describes holds, on every kind of main-business test, and one it does not
+    # describe is not the main one
+    pp, two = {'test': 'primary_purpose'}, [G, 'act_alcohol']
+    for key, e, co, want in (
+            ('unclear-stated', pp, {'main_activity': 'unclear', 'described_lines': two}, 'ACTIVITY-UNRESOLVED'),
+            ('unclear-readings', rd, {'main_activity': 'unclear', 'described_lines': two}, 'ACTIVITY-UNRESOLVED'),
+            ('unclear-not-named', dict(rd, readings=['largest_segment', 'not_named']), {'main_activity': 'unclear', 'described_lines': two}, 'ACTIVITY-UNRESOLVED'),
+            ('unclear-lines-unread', pp, {'main_activity': 'unclear'}, 'ACTIVITY-UNRESOLVED'),
+            ('unclear-another-line', pp, {'main_activity': 'unclear', 'described_lines': ['act_alcohol']}, 'PASS'),
+            ('unclear-any-tie', {'test': 'any_tie'}, {'main_activity': 'unclear', 'described_lines': two}, 'ACTIVITY-UNRESOLVED'),
+            # any tie: a main business is one; a smaller line may be one, and no line at all does not show that there is none
+            ('tie-main-business', {'test': 'any_tie'}, {'main_activity': G, 'described_lines': [G]}, 'FAIL'),
+            ('tie-described-only', {'test': 'any_tie'}, {'main_activity': 'other', 'described_lines': [G]}, 'ACTIVITY-UNRESOLVED'),
+            ('tie-none-described', {'test': 'any_tie'}, {'main_activity': 'other', 'described_lines': []}, 'ACTIVITY-UNRESOLVED'),
+            ('producer-main-business', {'test': 'producer'}, {'main_activity': G, 'described_lines': [G]}, 'ACTIVITY-UNRESOLVED')):
+        one(e, co, want, key)
+    # what each set does with a main business its B7 names: the words of its own clause, one letter an activity (F fails, H holds)
+    ids = {'bank': 'act_banking_interest', 'insurer': 'act_insurance_conventional', 'alcohol': 'act_alcohol', 'gambling': 'act_gambling', 'pork': 'act_pork', 'adult': 'act_adult_entertainment',
+           'tobacco': 'act_tobacco', 'meat': 'act_meat_slaughter_unstated', 'weapons': 'act_weapons_conventional', 'guns': 'act_firearms_civilian', 'defence': 'act_defence_non_weapon',
+           'music': 'act_music', 'film': 'act_cinema_film'}
+    for sid, row in {'dic-screen': 'FFFFFF-HHHHHH', 'dic-screen-plain': 'FFFFFF-HHHHHH', 'fcna': 'FFFFFF-------', 'edge-alamin': 'HHHHHHHH---HH', 'hfc-palestine': 'F------------',
+                     'iifa-oic': 'FFHHFFHHHHHHH', 'psx-meezan': 'FFFFF-FHH----', 'taurus-ethical': 'FFFFFFFFHH-FF', 'tkbb-shares': 'FFFFFFF----HH'}.items():
+        errs = []
+        for (word, act), want in zip(ids.items(), row):
+            r = ev.Ev(ev.find_sets(ROOT / 'sets', [sid]), ('all', [('leaf', sid)], False), blocks=['B7']).run({'main_activity': act, 'described_lines': [act]})
+            got = {t['test']: t['status'] for t in r['leads'][sid].get('tests') or []}.get(act, '-')[0].replace('A', 'H')
+            errs += [] if got == want else [f'{word}: {got}, want {want}']
+        out['b7:main-business-' + sid] = errs
     one({'test': 'any_tie'}, {'activities': {'act_gambling': {'tie': True}}}, 'FAIL', 'any-tie')
     one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': 0.05}}, {'revenue': {'total': 100}},
         'ACTIVITY-UNRESOLVED', 'share-not-sourced')

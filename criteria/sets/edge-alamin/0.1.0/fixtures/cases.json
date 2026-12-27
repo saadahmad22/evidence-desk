@@ -200,7 +200,9 @@
    "main_activity": "other"
   },
   "EX-ED9": {
-   "about": "invented (every figure invented): no figure in the run at all: every EDGE Al-Amin test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every EDGE Al-Amin test is N/A",
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-ED10": {
    "shares": 100,
@@ -225,6 +227,34 @@
    },
    "about": "invented (every figure invented): debt 28% of the 36-month average market value (B1 fails the 25% line) but 14% of a spot market value of 2000: this set reads the average only, where aaoifi-ss21 reads the spot value: a SPLIT",
    "main_activity": "other"
+  },
+  "EX-EDGE-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 100,
+    "cash_non_earning": 80,
+    "deposits_interest_bearing": 60,
+    "receivables": 200,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the first company of this file, but a casino company with no share of revenue read: held: the main business alone decides",
+   "main_activity": "act_gambling",
+   "described_lines": [
+    "act_gambling"
+   ]
   }
  },
  "cases": [
@@ -471,6 +501,26 @@
     "edge-alamin": {
      "B1/ratio": "FAIL",
      "B2/ratio": "BORDERLINE",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-edge-b7-alone",
+   "company": "EX-EDGE-B7",
+   "sets": [
+    "edge-alamin"
+   ],
+   "policy": "all",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "edge-alamin": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "edge-alamin": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
      "B10/ratio": "BORDERLINE"
     }
    }

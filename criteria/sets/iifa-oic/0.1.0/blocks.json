@@ -365,7 +365,6 @@
    ],
    "notes": [
     "test: the company's main purpose for banking (primary_purpose); an `any_tie` reading for narcotics, pornography and pigs (130 Second, 'entirely or partially'); riba dealings short of main purpose are B1-B3's, under their revisable_if",
-    "the engine reads no B7 entries here: B7 is unscreened on that axis, never a PASS",
     "revenue below the core-business line counts in B3"
    ],
    "cites": [
@@ -391,6 +390,195 @@
       "IIFA-C6"
      ]
     }
+   ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its main line of business is interest-based banking (130 Second)",
+     "cites": [
+      "IIFA-C6",
+      "IIFA-C2"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its main purpose is conventional insurance (9 First; 63 First 1(b))",
+     "cites": [
+      "IIFA-C24",
+      "IIFA-C2"
+     ]
+    },
+    "act_cannabis_recreational": {
+     "test": "any_tie",
+     "text": "it deals, entirely or partially, in narcotics (130 Second)",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "any_tie",
+     "text": "it deals, entirely or partially, in pornography (130 Second)",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_pork": {
+     "test": "any_tie",
+     "text": "it deals, entirely or partially, in pigs (130 Second)",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its main purpose is alcohol, a forbidden product by caution",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its main purpose is gambling, forbidden by caution",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its main purpose is tobacco, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "its main purpose is music, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "its main purpose is cinema, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_meat_slaughter_unstated": {
+     "test": "primary_purpose",
+     "text": "its main purpose is meat with no word that all of it is halal, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "text": "its main purpose is weapons or defence, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_weapons_nuclear": {
+     "test": "primary_purpose",
+     "text": "its main purpose is weapons or defence, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_weapons_controversial": {
+     "test": "primary_purpose",
+     "text": "its main purpose is weapons or defence, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_firearms_civilian": {
+     "test": "primary_purpose",
+     "text": "its main purpose is weapons or defence, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    },
+    "act_defence_non_weapon": {
+     "test": "primary_purpose",
+     "text": "its main purpose is weapons or defence, which the open list (\"prohibited things such as\") may or may not name",
+     "status": "open",
+     "term_id": "IIFA-Q4",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "IIFA-C6"
+     ]
+    }
+   },
+   "no_id": [
+    "narcotics other than cannabis",
+    "other forbidden products"
    ]
   },
   {

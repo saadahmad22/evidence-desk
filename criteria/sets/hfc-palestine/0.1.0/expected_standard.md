@@ -10,6 +10,9 @@ READ FROM:     the Council's resolutions https://www.darifta.ps/majles/show.php?
 
 ## Exclusions by activity (hfc-palestine)
 - B7 test: any_tie. Excluded: interest-based banking (143/1; Islamic banks excepted, 218/1, per HFCP-Q10); every other activity the design lists (alcohol, narcotics, pork, gambling, adult content, idols, conventional insurance, deferred gold and silver, crypto, network marketing) rests on rulings not quoted here (30/1 and 51/2 have an unreadable text layer; the rest were not read): unscreened on that axis (HFCP-Q6). [HFCP-C1, HFCP-C3, HFCP-C5]
+- B7 applied by the engine (from a reading of the annual report): interest-based banking.
+- B7 any tie counts: a main business in one of them fails; a smaller one is held until the run records whether there is a tie, since a reading of the business section alone cannot show that there is none.
+- B7 named here, with no activity id, so unscreened: every other activity the design lists (rulings not quoted here).
 - B7 open (HFCP-Q6): B7's open list (30/1: 'or the like, which Islam prohibits consuming and benefiting from'); interim: per core section 5; the activity rulings are not quoted in this build, so every activity but interest-based banking is unscreened on that axis.
 - B7 open (HFCP-Q10): B7's exception: what an Islamic bank is (218/1); interim: a bank whose own annual report carries a Shariah supervisory board's report on all its operations; a filing read by hand, so unscreened on that axis, never a PASS.
 - B8: no leasing or selling property to a riba bank, or to a party known beforehand to use it in prohibited work (112/1); a bank or non-Muslims among a company's shareholders do not taint it (143/1), so no shareholder test; services to a conventional bank or insurer, supply to oppressive regimes and political support: N/A·NOT SOURCED here. [HFCP-C8]

@@ -12,16 +12,17 @@ no model and asks no site. Standard library only.
 
 The reading, one JSON object:
   {"ticker": T, "sheet": <the sheet's `sheet` value>, "read_whole_section": true,
-   "main_activity": {"is": "other" or an activity id, "quote": "<the filing's own words that say what the company does>"},
-   "rulings": [{"n": 1, "line": [ids] or [], "why": <one of WHY, when `line` is empty>}, ...],
+   "main_activity": {"is": "other", "unclear" or an activity id, "quote": "<the filing's own words that say what the company does>"},
+   "rulings": [{"n": 1, "line": [ids] or [], "why": <one of WHY, when `line` is empty>}, ...],      one answer for several: "n": [3, 4, 9]
    "also": [{"line": [ids], "quote": "<a line of business the word list did not catch>"}]}
 The sheet's `activities` names every activity in plain words; `other` means none of them. An activity with no word list is found only by
 reading, and goes into `also` with its quote. A line of business that none of the ids names (shoes, stone, advertising) is not written down: with
-such lines alone, `main_activity` is `other` and `also` is empty. The checked file keeps the ids as `asked`: `--judge` holds a test on an id that was not asked.
+such lines alone, `main_activity` is `other` and `also` is empty. `unclear` is for a report that names a line of the listed kinds and does not
+say whether it or another is the main one (two product lines, no share of revenue given): the tests of that line then hold. Do not guess. The checked file keeps the ids as `asked`: `--judge` holds a test on an id that was not asked.
 Read the whole section, then rule on each listed sentence: does it name one of the company's OWN lines of business, however small?
 In doubt ("meat" that may be pork, a part made for missiles), name the line: a line that is named and is not the main activity can hold a
 company under a set that reads this list, never fail it. A line left out can clear it. What a CUSTOMER does is not the company's line (`not_ours`):
-wafers sold to banks, or to an industry that also supplies armies.
+wafers sold to banks, or to an industry that also supplies armies. A sentence about the whole market ("world trade in pork is growing") is `not_ours`.
 
 Refused, each under its code:
   sheet    the reading was made from another page or another word list
@@ -30,7 +31,7 @@ Refused, each under its code:
   id       an activity that the sheet does not name
   quote    a quote that is not in the business section, or says too little (under six words)
   whole    no statement that the whole section was read. The word list finding nothing is never "none": a brewer may write only "brands"
-  main     a main activity that no ruling and no `also` names as a line of business
+  main     a main activity that no ruling and no `also` names as a line of business; `unclear` where no line of the listed kinds is named (it is `other`)
 A sentence ruled "not a line" is kept in the output with its reason, so that whoever reads the report can disagree.
 Not covered: a 40-F (its business is in an annex), and a report that takes the section from another document or gives only an index of pages
 (some 20-Fs do): those are `N/A·SECTION`, and so is a page that says it is another form, such as a 10-Q.
@@ -49,10 +50,10 @@ sys.path.insert(0, str(HERE))
 import verify_citations  # noqa: E402  the match rule the run's own check applies
 
 MUTANT = None
-MUTANTS = ('no-folder', 'sheet', 'ruling', 'why', 'id', 'quote', 'main', 'quote-anywhere', 'contents-page', 'short-section', 'cut-at-mention', 'also-dropped', 'split-word', 'whole', 'no-accession',
+MUTANTS = ('no-folder', 'unclear', 'sheet', 'ruling', 'why', 'id', 'quote', 'main', 'quote-anywhere', 'contents-page', 'short-section', 'cut-at-mention', 'also-dropped', 'split-word', 'whole', 'no-accession',
            'words-uncovered', 'activity-unnamed', 'asked-dropped', 'plain-outside-mark',
-           'foreign-mention', 'foreign-cut-early', 'foreign-as-10k', 'foreign-runs-on', 'ligature', 'any-form', 'item-12')
-WHY = {'not_ours': "a customer's, supplier's, competitor's or partner's business, or an end market the company sells ordinary goods into",
+           'first-number-only', 'foreign-mention', 'foreign-cut-early', 'foreign-as-10k', 'foreign-runs-on', 'ligature', 'any-form', 'item-12')
+WHY = {'not_ours': "a customer's, supplier's, competitor's or partner's business, an end market the company sells ordinary goods into, or the market as a whole",
        'own_use': "the company's own insurance, loans, bank or benefits",
        'rule_or_risk': 'a law, a licence, a risk or a policy',
        'other_meaning': 'the word means something else here',
@@ -66,6 +67,8 @@ WORDS = {
                    r'whiske?ys?|bourbon|tequila|rum|gin|brandy|champagne|cocktails?|sake|seltzers?|ciders?|taverns?|pubs?',
     'act_tobacco': r'tobacco|cigar\w*|nicotine|vap(?:e|es|ing|or)|e-?liquids?|hookah|shisha|smok(?:ing|eless|e-free)',
     'act_cannabis_recreational': r'cannabis|marijuana|cannabinoids?|hemp|thc|cbd|dispensar(?:y|ies)|psilocybin',
+    'act_meat_slaughter_unstated': r'meats?|beef|poultry|chickens?|broilers?|turkeys|turkey (?:meat|products?|breasts?)|lamb|mutton|veal|cattle|livestock|slaughter\w*',
+    'act_defence_non_weapon': r'defen[cs]e|military|armed forces|warfighters?|combat|tactical',
     'act_pork': r'pork|pigs?|hogs?|swine|bacon|ham|sausages?|pepperoni|hot dogs|meats?|lard|gelatin',
     'act_gambling': r'gambling|gaming|casinos?|lotter(?:y|ies)|betting|bets?|wager\w*|sportsbooks?|slot machines?|poker|bingo|racetracks?|sweepstakes',
     'act_adult_entertainment': r'pornograph\w*|adult (?:entertainment|content|films?|magazines?)|sexually explicit|erotic\w*|strip clubs?|nightclubs?|'
@@ -93,6 +96,7 @@ PLAIN = {
     'act_gambling': 'runs casinos, betting or lotteries, or makes gambling machines or software',
     'act_adult_entertainment': 'makes, sells or shows pornography or other adult entertainment',
     'act_pork': 'raises pigs, or makes or sells pork',
+    'act_meat_slaughter_unstated': 'raises animals for meat, or makes or sells meat or poultry, and does not say that all of it is halal',
     'act_food_non_kosher_species': 'makes or sells food from species that are not kosher, such as pork or shellfish',
     'act_coal_thermal_mining': 'mines or sells coal that is burned for power or heat',
     'act_coal_thermal_power': 'makes electricity from coal',
@@ -119,6 +123,8 @@ PLAIN = {
 }
 NOT_ASKED = {'act_all_listed'}                            # a sum of the others, no business of its own
 OTHER = 'The company\'s main business is none of the activities listed here.'
+UNCLEAR = 'unclear'
+UNCLEAR_WORDS = 'the report does not say which of its lines of business is the main one'
 
 
 RX = {k: re.compile(rf'\b(?:{v})\b', re.I) for k, v in WORDS.items()}
@@ -264,15 +270,20 @@ def build_sheet(body, url, ticker):
         if ids:
             listed.append({'n': len(listed) + 1, 'words': sorted({m.group(0).lower() for k in ids for m in RX[k].finditer(' '.join(both))}), 'asks': ids, 'text': s})
     named = {k: v for k, v in PLAIN.items() if not (MUTANT == 'activity-unnamed' and k == 'act_coal_thermal_mining')}
-    mark = hashlib.sha256(json.dumps([url, ls, WORDS] + ([] if MUTANT == 'plain-outside-mark' else [named, OTHER]), sort_keys=True).encode()).hexdigest()[:16]
+    mark = hashlib.sha256(json.dumps([url, ls, WORDS] + ([] if MUTANT == 'plain-outside-mark' else [named, OTHER, UNCLEAR_WORDS]), sort_keys=True).encode()).hexdigest()[:16]
     return {'ticker': ticker, 'url': url, 'sheet': mark, 'section': {'accession': '-'.join(acc.groups()) if acc else None, 'characters': size, 'first': ls[0][:120], 'next_heading': after[:120]},
-            'activities': named, 'other': OTHER, 'listed': listed, 'text': '\n'.join(ls)}, ' '.join([plain(x) for x in marked_lines(body)] if MUTANT == 'quote-anywhere' else ls)
+            'activities': named, 'other': OTHER, UNCLEAR: UNCLEAR_WORDS[0].upper() + UNCLEAR_WORDS[1:] + ', and one of them is listed here.', 'listed': listed, 'text': '\n'.join(ls)}, ' '.join([plain(x) for x in marked_lines(body)] if MUTANT == 'quote-anywhere' else ls)
 
 
 def main_business(entries):
     """The activities a set tests against the company's main business: the test of criteria/evaluate.py b7(), an entry with none stated included."""
     return {k for k, e in (entries or {}).items() if (e.get('test') or ('permitted' if e.get('rule') == 'permitted' else 'primary_purpose')) in
             ('primary_purpose', 'sole_purpose')}
+
+
+def reading_tests(entries):
+    """The activities whose test a reading can decide: those, and `any_tie`, which a main business settles (a tie) and nothing else here does."""
+    return main_business(entries) | {k for k, e in (entries or {}).items() if e.get('test') == 'any_tie'}
 
 
 def activities():
@@ -305,7 +316,12 @@ def check(sheet, text, reading):
         bad.append('whole: the reading does not say that the whole section was read ("read_whole_section": true)')
     by = {}
     for r in reading.get('rulings') or []:
-        by.setdefault(r.get('n'), []).append(r)
+        # one ruling may answer several sentences; each still needs exactly one. An empty list, or anything but whole numbers, is no sentence
+        n = r.get('n')
+        for k in (n if isinstance(n, list) and n else [n]):
+            by.setdefault(k if type(k) is int else str(k), []).append(r)
+            if MUTANT == 'first-number-only':
+                break
     for one in sheet['listed']:
         rs = by.pop(one['n'], [])
         if len(rs) != 1:
@@ -327,9 +343,12 @@ def check(sheet, text, reading):
             lines.setdefault(a, x.get('quote'))
     main = reading.get('main_activity') or {}
     quote(main.get('quote'), 'main_activity')
-    if main.get('is') != 'other':
+    if main.get('is') == UNCLEAR:
+        if not lines and not off('unclear'):
+            bad.append('main: `unclear` needs a line of business of the listed kinds that may be the main one; with none named it is "other"')
+    elif main.get('is') != 'other':
         if not isinstance(main.get('is'), str) or not ids(main.get('is'), 'main_activity') and not off('id'):
-            bad.append('main: `is` must be "other" or one activity id')
+            bad.append('main: `is` must be "other", "unclear" or one activity id')
         elif main['is'] not in lines and not off('main'):
             bad.append(f'main: {main["is"]} is the main activity, yet no ruling names it as a line of business')
     if bad:
@@ -396,6 +415,17 @@ def selftest_once():
     except Refused as e:
         fails.append(f'the sheet of a good page: {e}')
     expect('a good reading', codes(), {'main_activity': 'other', 'described_lines': ['act_alcohol', 'act_gambling']})
+    unsure = lambda r: r['main_activity'].update({'is': 'unclear'})
+    expect('the main business cannot be told, and lines of the listed kinds are named', codes(unsure), {'main_activity': 'unclear', 'described_lines': ['act_alcohol', 'act_gambling']})
+    expect('it cannot be told, yet no such line is named: that is "other"', codes(lambda r: (unsure(r), r.pop('also'), r['rulings'][0].update(line=[], why='not_ours'))), ['main'])
+    one = lambda *n: (lambda r: r.update(rulings=[{'n': k, 'line': [], 'why': 'not_ours'} for k in n]))
+    expect('one ruling answers several sentences', codes(one([1, 2])), {'main_activity': 'other', 'described_lines': ['act_gambling']})
+    expect('...a sentence answered twice, one not on the sheet, or an empty list is refused', [codes(one([1, 2], 1)), codes(one([1, 2, 99])), codes(one([])), codes(one([1, [2]]))], [['ruling']] * 4)
+    beef = made_page().replace('makes craft beer and sells it in', 'raises cattle on its own farms and sells beef in')
+    try:
+        expect('a meat packer is listed, for the slaughter and not for pork', [x['asks'] for x in build_sheet(beef, url, 'EX-CUP')[0]['listed']][:1], [['act_meat_slaughter_unstated']])
+    except Refused as e:
+        fails.append(f'the meat packer: {e}')
     with tempfile.TemporaryDirectory() as folder:
         try:
             expect('the first reading makes its folder', json.loads(save({'ticker': 'EX-CUP'}, Path(folder, 'INPUTS', 'business')).read_text(encoding='utf-8')), {'ticker': 'EX-CUP'})

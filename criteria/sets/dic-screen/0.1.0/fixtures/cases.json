@@ -158,6 +158,34 @@
    },
    "about": "invented (every figure invented): non-liquid assets 25% of total assets: DIC's B4 floor fails it, FCNA has no floor and passes it",
    "main_activity": "other"
+  },
+  "EX-DIC-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): the first company of this file, but a casino company: the main business alone decides",
+   "main_activity": "act_gambling",
+   "described_lines": [
+    "act_gambling"
+   ]
   }
  },
  "cases": [
@@ -333,6 +361,28 @@
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-dic-b7-alone",
+   "company": "EX-DIC-B7",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "dic-screen": "FAIL"
+   },
+   "tests": {
+    "dic-screen": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS",
+     "B7/act_gambling": "FAIL"
     }
    }
   }

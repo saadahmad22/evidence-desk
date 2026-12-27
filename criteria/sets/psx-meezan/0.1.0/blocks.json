@@ -280,7 +280,84 @@
     ],
     "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
     "label": "VERIFIED (publisher's PDF, 2026-12-21)"
-   }
+   },
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "it provides financial services on interest: a conventional bank",
+     "cites": [
+      "PSX-C16"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "it is an insurance company",
+     "cites": [
+      "PSX-C16"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "it makes or sells liquor",
+     "cites": [
+      "PSX-C17"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "it makes or sells pork",
+     "cites": [
+      "PSX-C17"
+     ]
+    },
+    "act_meat_slaughter_unstated": {
+     "test": "primary_purpose",
+     "text": "it makes or sells meat with no word that all of it is halal, which \"haram meat\" may or may not name",
+     "status": "open",
+     "term_id": "PSX-Q5",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "PSX-C17"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "it is involved in gambling",
+     "cites": [
+      "PSX-C17"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "it carries out a tobacco business (excluded on ethical grounds)",
+     "cites": [
+      "PSX-C15"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "text": "its main activity is weapons and ammunition, which \"explosive business\" may or may not name",
+     "status": "open",
+     "term_id": "PSX-Q5",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not; its main business can hold a company here, never fail it",
+     "cites": [
+      "PSX-C15"
+     ]
+    }
+   },
+   "no_id": [
+    "leasing companies and other financial services on interest",
+    "haram meat other than pork",
+    "explosives other than weapons"
+   ]
   },
   {
    "block": "B8",

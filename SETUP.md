@@ -244,7 +244,8 @@ main business says it was not read. A person or a model has to read it; code che
 1. `python3 scripts/business_reading.py sheet PAGE --url <its address on sec.gov> --ticker T --out T.sheet.json` finds the business
    section and lists the sentences to rule on.
 2. You, or a model you give that file to, read the whole section and write the reading. The top of `scripts/business_reading.py` shows
-   its form. The sheet names every activity that can be answered: `other` means that the main business is none of them. No word of
+   its form. The sheet names every activity that can be answered: `other` means that the main business is none of them, and
+   `unclear` that the report does not say whether a listed line or another is the main one (the test then holds). No word of
    the list in the section is not an answer: the reader has to say that the whole section was read.
 3. `python3 scripts/business_reading.py check PAGE --url <the same> --ticker T --reading FILE --out-dir OUT` refuses a quote that is not
    there or a sentence not ruled on. With `--out-dir INPUTS/business` the screen job (`scripts/run_s.py`) uses it: the report's part

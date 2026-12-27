@@ -171,10 +171,36 @@
      "as_of": "2099-01-31"
     }
    ]
+  },
+  {
+   "block": "B7",
+   "test": "main_business",
+   "status": "no listed activity found (a term the set leaves open keeps this from PASS)",
+   "value": "none of the listed activities",
+   "inputs": [
+    {
+     "e_id": "E12",
+     "field": "main_activity",
+     "value": "other",
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "We make software for machine shops",
+     "as_of": "2099-01-31"
+    },
+    {
+     "e_id": "E13",
+     "field": "described_lines",
+     "value": [
+      "act_gambling"
+     ],
+     "url": "https://filings.example.org/ex-co12/10-K-2099.htm",
+     "quote": "We also run one gaming arcade",
+     "as_of": "2099-01-31"
+    }
+   ]
   }
  ],
  "verdict": "PASS",
- "reasoning": "Impermissible and interest income together are 2.0% of revenue (B3, E9, E10, E11), under the 5% line. Non-liquid assets are 60% of total assets (B4, E5, E6), and the share price is above net liquid assets per share (B4). No interest-bearing debt or deposit line is reported (B1, B2).",
+ "reasoning": "Impermissible and interest income together are 2.0% of revenue (B3, E9, E10, E11), under the 5% line. Non-liquid assets are 60% of total assets (B4, E5, E6), and the share price is above net liquid assets per share (B4). No interest-bearing debt or deposit line is reported (B1, B2). Its gaming arcade is a small line beside its software (B7).",
  "case_for": [
   "Revenue of 100 carries only 1 of interest income (E9, E10).",
   "Non-current assets of 600 back most of the balance sheet (E6)."

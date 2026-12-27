@@ -1156,14 +1156,14 @@ python3 -B scripts/quote_scripts.py --selftest >"$O" 2>&1; ck $? quote_scripts.p
 python3 -B scripts/quote_scripts.py --mutants >"$O" 2>&1; ck $? quote_scripts.py "$(tail -1 "$O" | cut -c1-90)"
 # --facts (2026-12-26): book equity and interest expense from the filing's own XBRL; each rule out, one at a time, fails the self-test.
 FD=$(mktemp -d); fp=""
-for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do
+for m in any-member quarter-only nci-row-ignored net-taken rounded-taken software-is-cash; do
   ( SBS_MUTANT=$m python3 -B scripts/sec_balance_sheet_screen.py --selftest >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
 done
-for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue months_unmatched mixed_caption_taken tag_name_as_words segment_as_total floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks business_of_another business_not_in_both business_unasked; do
+for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue months_unmatched mixed_caption_taken tag_name_as_words segment_as_total floor_passes quarter_fails column_unchecked mixed_sorted own_tag_trusted tag_conflict_ignored other_row_by_tag debt_tag_unread sum_unchecked owed_doubt_ignored owed_doubt_floor allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks business_of_another business_not_in_both business_unasked; do
   ( python3 -B scripts/screen_to_evidence.py --selftest --mutant $m >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
 done; wait $fp
-for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? sec_balance_sheet_screen.py "mutant caught: $m" show; done
-for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue months_unmatched mixed_caption_taken tag_name_as_words segment_as_total floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks business_of_another business_not_in_both business_unasked; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
+for m in any-member quarter-only nci-row-ignored net-taken rounded-taken software-is-cash; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? sec_balance_sheet_screen.py "mutant caught: $m" show; done
+for m in fact_invented open_ignored open_passes minority_forgotten between_owed left_unmatched fact_is_a_row factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue months_unmatched mixed_caption_taken tag_name_as_words segment_as_total floor_passes quarter_fails column_unchecked mixed_sorted own_tag_trusted tag_conflict_ignored other_row_by_tag debt_tag_unread sum_unchecked owed_doubt_ignored owed_doubt_floor allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks business_of_another business_not_in_both business_unasked; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
 rm -rf "$FD"
 # This script's output runs through a `tee` in the background (its first lines). From bash 5 a `wait` with no process id waits for that
 # `tee` too, which ends only with this script: on Linux the run stopped here for good, on a Mac (bash 3.2) it passed (2026-12-26).
@@ -1558,7 +1558,7 @@ python3 -B scripts/edgar_listing.py --selftest >"$O" 2>&1; ck $? edgar_listing.p
 for s in write_content content_check; do
   python3 -B "scripts/$s.py" --selftest >"$O" 2>&1; ck $? "$s.py" "--selftest: $(tail -1 "$O")" show
 done
-for sm in write_content:missing-line-is-zero write_content:silent-test write_content:outside-domain write_content:no-supersede \
+for sm in write_content:missing-line-is-zero write_content:silent-test write_content:silent-business write_content:outside-domain write_content:no-supersede \
     write_content:partial-write content_check:age content_check:newer content_check:annual content_check:notice content_check:value \
     content_check:order content_check:unread content_check:any-figure content_check:scale content_check:cut \
     content_check:caption content_check:sign content_check:columns content_check:note-number content_check:share-scale \

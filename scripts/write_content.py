@@ -15,6 +15,8 @@ BATCH.json is what a reader took from the filings, and stays out of the reposito
       "absent": {"B1": "<what the filing shows instead>", ...}}}}          a test with no input must say so, never be silent
 A company already in the map keeps its old facts: one the batch no longer carries is marked `superseded` with the new date.
 `part.zero_coupon_notes` is the input for notes bearing 0% (at principal): a part of the lines already counted, not added again.
+`main_activity` ("other", "unclear" or an activity of criteria/blocks.json) and `described_lines` (a list of them) are the inputs for what
+the company does, with the annual report's own words as the quote. Without them a set that tests the business (B7) holds the company.
 Refused: a company outside the domain's selection; no revenue or no interest-income input (evaluate.py reads a missing line as
 zero, which would pass); a B1 or B2 with neither an input nor an `absent` line; two inputs for one field (the second would
 replace the first); borrowing with no word on 0% notes (`part.zero_coupon_notes` or `absent.zero_coupon_notes`); no word on
@@ -34,6 +36,8 @@ EARNING = ('lines.deposits_interest_bearing', 'lines.government_securities', 'li
 READS = {('B1', 'ratio'): ('mcap.', 'part.') + DEBT, ('B2', 'ratio'): ('mcap.',) + EARNING,
          ('B3', 'ratio'): ('revenue.', 'lines.rev_'), ('B4', 'floor'): ('total_assets', 'non_liquid'),
          ('B4', 'b4b'): ('total_assets', 'non_liquid', 'liabilities.', 'shares', 'price')}
+BUSINESS = ('main_activity', 'described_lines')
+NOT_READ = 'nobody read what the company does for this finding, so this test stays undecided'
 ZERO = 'part.zero_coupon_notes'
 NETTED = re.compile(r'\bnet\b|\bother\b|\(expense\)', re.I)      # an interest line that carries more than interest income
 NO_PRICE = 'no market value was read for this finding, so this test stays undecided'
@@ -45,7 +49,7 @@ NOTICE = 'This is a dated reading of public filings to {as_of} under the tests B
 
 
 MUTANT = ''          # selftest only: one rule switched off, which the selftest must then catch
-MUTANTS = ('missing-line-is-zero', 'silent-test', 'outside-domain', 'no-supersede', 'partial-write', 'duplicate-field',
+MUTANTS = ('missing-line-is-zero', 'silent-test', 'silent-business', 'outside-domain', 'no-supersede', 'partial-write', 'duplicate-field',
            'silent-zero-coupon', 'silent-restricted-cash', 'drop-departed', 'no-cut', 'net-as-gross', 'debt-wording', 'long-reasoning')
 FX = ROOT / 'scripts/fixtures/write_content'
 
@@ -114,6 +118,8 @@ def finding(ticker, c, set_ref):
              if f in val]
     tests = []
     for t in res['tests']:
+        if t['block'] == 'B7':                               # no ratio: one row for all of its activities, below
+            continue
         v = values[t['block']]
         row = {'block': t['block'], 'test': t['test'], 'status': t['status'], 'value': shown(t['basis']),
                'comparator': v['b4b']['comparator'] if t['test'] == 'b4b' else v['comparator'],
@@ -131,6 +137,22 @@ def finding(ticker, c, set_ref):
             term.append(NO_PRICE)
         if term:
             row['term'] = '; '.join(term)
+        tests.append(row)
+    import finding_check
+    sid, ver = set_ref.split('@')
+    biz, b7 = finding_check.business(res['tests'], ROOT / 'criteria/sets' / sid / ver, 'main_activity' in have), 'Activity rules B7 and B8 are not computed; the reader judges them.'
+    if biz:
+        names = {k: v['short'] for k, v in json.loads((ROOT / 'criteria/blocks.json').read_text(encoding='utf-8'))['activities'].items()}
+        main = val.get('main_activity')
+        said = 'not read' if main is None else 'none of the listed activities' if main == 'other' else names.get(main, 'not clear')
+        row = {'block': 'B7', 'test': 'main_business', 'status': biz, 'value': said,
+               'inputs': [{k: i[k] for k in ('e_id', 'field', 'value', 'url', 'quote', 'as_of')} for i in inputs if i['field'] in BUSINESS]}
+        if main is None:
+            b7 = 'Nobody read its business, so B7 holds it; the reader judges B8.'
+            if MUTANT != 'silent-business':
+                row['term'] = NOT_READ
+        else:
+            b7 = f"Main business (B7, {ids(('main_activity',))}): {said}. The reader judges B8."
         tests.append(row)
     rev, inc, ta, nl = (val.get(k, 0) for k in ('revenue.total', 'lines.rev_interest', 'total_assets', 'non_liquid'))
     debt = sum(val.get(f, 0) for f in DEBT); earn = sum(val.get(f, 0) for f in EARNING)
@@ -151,7 +173,7 @@ def finding(ticker, c, set_ref):
         *([f"Of that financing, {' and '.join(parts)}."] if parts else []),
         (f"B1 and B2 divide by market value and read {st[('B1', 'ratio')]} and {st[('B2', 'ratio')]}." if priced else
          'B1 and B2 divide by market value, which was not read for this finding, so they stay undecided.'),
-        'Activity rules B7 and B8 are not computed; the reader judges them.',
+        b7,
         NOTICE.format(as_of=as_of)])
     good, bad = [], []
     (good if st[('B3', 'ratio')] == 'PASS' else bad).append(f'{income} is {b3} ({e3}).')
@@ -289,6 +311,18 @@ def selftest():
             return next(f for _, f in write(b, universe, td) if f['company'] == first)
 
     said = lambda f: ' '.join([f['reasoning']] + f['case_for'] + f['case_against'] + [t.get('term', '') for t in f['tests']])
+    b7 = lambda f: next(t for t in f['tests'] if t['block'] == 'B7')
+    f = one(lambda c: None)
+    check(b7(f)['status'] == 'ACTIVITY-UNRESOLVED' and NOT_READ in said(f) and 'Nobody read its business' in f['reasoning'] and f['verdict'] != 'PASS',
+          'nobody read what the company does: held, and said so')
+    line = {'field': 'main_activity', 'value': 'other', 'url': batch['companies'][first]['inputs'][0]['url'],
+            'as_of': batch['companies'][first]['inputs'][0]['as_of'], 'quote': batch['companies'][first]['inputs'][0]['quote']}
+    for value, status, words in (('other', finding_check.CLEARED, 'none of the listed activities'), ('act_gambling', 'FAIL', 'gambling')):
+        b = copy.deepcopy(batch); b['companies'][first]['inputs'] += [dict(line, value=value), dict(line, field='described_lines', value=[] if value == 'other' else [value])]
+        with tempfile.TemporaryDirectory() as td:
+            p, f = next(x for x in write(b, universe, td) if x[1]['company'] == first)
+            check(b7(f)['status'] == status and f'): {words}. The reader judges B8.' in f['reasoning'] and not finding_check.check(f, path=p, maps=Path(td) / 'maps'),
+                  f'its business read as {value}: {f["verdict"]}, in one row, and the finding passes finding_check')
 
     def split(c):
         line = next(i for i in c['inputs'] if i['field'] == 'lines.bonds')

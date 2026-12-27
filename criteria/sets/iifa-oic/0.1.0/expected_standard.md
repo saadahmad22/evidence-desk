@@ -10,6 +10,10 @@ READ FROM:     the Academy's English resolutions https://iifa-aifi.org/en/32438.
 
 ## Exclusions by activity (iifa-oic)
 - B7 test: primary_purpose. Excluded: interest-based banking where riba is the main purpose (63 First 1(b); 130 Second: usury-based banks); narcotics, pornography and pigs, in all or some of their transactions (130 Second); alcohol and gambling as forbidden products by caution (IIFA-Q4); conventional insurance (9 First); the list is open ("forbidden products", "prohibited things such as") per IIFA-Q4. [IIFA-C2, IIFA-C6, IIFA-C24]
+- B7 applied by the engine (from a reading of the annual report): interest-based banking, conventional insurance, recreational cannabis, adult entertainment, pork, alcohol, gambling.
+- B7 any tie counts: a main business in one of them fails; a smaller one is held until the run records whether there is a tie, since a reading of the business section alone cannot show that there is none.
+- B7 held, never failed, by the engine: tobacco, music, cinema and film, meat not shown to be halal, conventional weapons, nuclear weapons, controversial weapons, civilian firearms, defence.
+- B7 named here, with no activity id, so unscreened: narcotics other than cannabis; other forbidden products.
 - B7 open (IIFA-Q4): B7's open list: forbidden products, prohibited things such as, and the like; interim: per core section 5: `act_alcohol` and `act_gambling` counted by caution; tobacco, music, cinema and weapons ids computed in and out, decided only where both agree; B7 is read by hand, so unscreened on that axis.
 - iifa-oic has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.

@@ -20,9 +20,13 @@ READ FROM:     REFERENCE/daruliftaa_determinations_2026-10-11.md (R-det), with R
 ```
 
 ## Exclusions by activity (dic-screen-plain)
-- B7 test: primary_activity. Excluded: interest-based finance (banks); insurance; alcohol; gambling; pork and carrion and their distribution; unethical media; non-defensive weapons. [DIC-C10, DIC-C19, DIC-C9, DIC-C11, DIC-C16; rulings: defence]
+- B7 test: primary_activity. Excluded: interest-based finance (banks); insurance; alcohol; gambling; pork and carrion and their distribution; unethical media; non-defensive weapons. [DIC-C10, DIC-C19, DIC-C24, DIC-C9, DIC-C11, DIC-C16; rulings: defence]
+- B7 applied by the engine (from a reading of the annual report): interest-based banking, conventional insurance, alcohol, gambling, pork, adult entertainment.
+- B7 held, never failed, by the engine: music, cinema and film, meat not shown to be halal, conventional weapons, nuclear weapons, controversial weapons, civilian firearms, defence.
+- B7 named here, with no activity id, so unscreened: unethical media other than adult entertainment, music and film.
 - B7 weapons: defence customers and defence revenue never fail a name on their own; offensive-weapons revenue, weapon-dedicated parts included, is prohibited income under B3.
 - B7 advertising: not excluded: a general platform where businesses advertise themselves is permissible.
+- B7 open (DIC-Q11): what "unethical media", "carrion" and "non-defensive weapons" take in: music and film, meat whose slaughter the filing does not describe, and which weapons are offensive; interim: unscreened on that axis: a main business in one of them is held, never failed and never passed; revenue from it goes to B3.
 - B8: makes or supplies weapons to oppressive or genocidal regimes: fails. [DIC-C12; ruling: defence]
 - B8: politically supportive of oppressive regimes without supplying them: avoid (no buys, no adds; a held position need not be sold). [ruling: defence]
 - B8: either limb unsourced: ACTIVITY-UNRESOLVED (held: no adds; not held: no buy). [ruling: defence]
@@ -140,7 +144,7 @@ DIC-Q10  B5 a fund held: whether the 'reasonable estimate' may be the look-throu
     status:   OPEN
     interim:  the look-through, printed as an estimate with the weight it could not screen; a certified fund's own published figure preferred where it exists
     cites:    DIC-C21, DIC-C22, DIC-C23
-DIC-Q11  B1 open lines: lease_unspecified
+DIC-Q11  B1 open lines: lease_unspecified (also B7)
     status:   OPEN
     interim:  both readings, decided where they agree: an IFRS 16 lease row the filing does not split may hold a finance lease, a sale and lease-back or a hire purchase, so it is judged once counted and once not
     cites:    DIC-C1, DIC-C2

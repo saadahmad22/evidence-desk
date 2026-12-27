@@ -186,6 +186,34 @@
    },
    "about": "invented (every figure invented): interest 20 and impermissible-activity income 10 on revenue 500 is 6%: B3's < 5% fails",
    "main_activity": "other"
+  },
+  "EX-PSX-B7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): the first company of this file, but a tobacco company: the main business alone decides",
+   "main_activity": "act_tobacco",
+   "described_lines": [
+    "act_tobacco"
+   ]
   }
  },
  "cases": [
@@ -414,6 +442,28 @@
      "B3/ratio": "BORDERLINE",
      "B4/floor": "PASS",
      "B4/b4b": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-psx-b7-alone",
+   "company": "EX-PSX-B7",
+   "sets": [
+    "psx-meezan"
+   ],
+   "policy": "all",
+   "combined": "FAIL",
+   "leads": {
+    "psx-meezan": "FAIL"
+   },
+   "tests": {
+    "psx-meezan": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B4/floor": "PASS",
+     "B4/b4b": "PASS",
+     "B7/act_tobacco": "FAIL"
     }
    }
   }
