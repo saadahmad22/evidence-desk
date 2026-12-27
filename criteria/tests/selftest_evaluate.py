@@ -523,6 +523,19 @@ def engine_gap_checks(ev):
         if any(x['block'] == 'B7' and x['status'] == 'PASS' for x in lr.get('tests') or []):
             errs.append('B7 read PASS')
         out['gap:b7-no-entries-' + sid] = errs
+    # 3b. a halal set whose list of activities is open, or names one the engine has no id for, keeps that listed once it has entries
+    for p in sorted((ROOT / 'sets').glob('*/*/blocks.json')):
+        d = json.loads(p.read_text())
+        bv = next((v for v in (d['values'].values() if isinstance(d['values'], dict) else d['values']) if v.get('block') == 'B7'), {})
+        if not bv.get('entries') or d.get('framework') == 'ethical' or d.get('binding') == 'overlay':
+            continue
+        sid = d['set'].split('@')[0]
+        r = run([sid], ('all', [('leaf', sid)], False), ['B7'], {'revenue': {'total': 100}, 'lines': {}, 'main_activity': 'other'})
+        un = r['leads'][sid].get('unscreened', []) if r.get('leads') and sid in r['leads'] else r.get('unscreened', [])
+        errs = [] if any(u.startswith('B7 ') for u in un) else [f'the activities it cannot test are not listed: {un}']
+        if any(x['block'] == 'B7' and x['status'] == 'PASS' for x in (r.get('leads') or {}).get(sid, {}).get('tests') or []):
+            errs.append('B7 read PASS')
+        out['gap:b7-open-list-' + sid] = errs
     # 4. a tested block whose numerator holds a term the engine does not screen reads BORDERLINE, never PASS; a FAIL never moves
     for sid, blk, low, high in (('nifty-tasis', 'B3', 4, 40), ('psx-meezan', 'B3', 1, 90)):
         errs = []

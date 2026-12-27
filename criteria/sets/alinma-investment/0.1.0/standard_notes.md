@@ -13,7 +13,7 @@ never the committee's list. The 2026 text has its B3 line naming "total revenue"
 | B3 | prohibited revenue at most 5% of total revenue | `rev_*` lines; total revenue two ways (ALNM-Q4) |
 | B5 | disposed of as the committee decides | `base` (ALNM-Q7); gains OPEN |
 | B6 | new buys stop at once; sale as soon as possible | `sale_timing` (ALNM-Q6); a changed control binds new investments only |
-| B7 | prohibited purposes and activities | `primary_purpose`, the held sets' common list (ALNM-Q5) |
+| B7 | prohibited purposes and activities | seven entries on both readings (largest segment, and more than half of revenue), the held sets' common list (ALNM-Q5) |
 
 - **An engine need.** The engine computes no 12-month average market value, and no single "greater of" denominator: B1 and B2 read total assets and
   the higher of total assets and the price-date market capitalisation. A PASS is sound (it passes on total assets, so on any larger denominator);

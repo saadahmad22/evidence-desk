@@ -365,7 +365,70 @@
     "gambling",
     "\"and the like\" (SNBC-Q5): adult entertainment, conventional insurance subject to SNBC-Q6"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its activity is interest-based banking (section 25(d), part 1, second)",
+     "status": "open",
+     "term_id": "SNBC-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SNBC-C4"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its activity is alcohol (section 25(d), part 1, second)",
+     "status": "open",
+     "term_id": "SNBC-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SNBC-C4"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its activity is pork (section 25(d), part 1, second)",
+     "status": "open",
+     "term_id": "SNBC-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SNBC-C4"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its activity is gambling (section 25(d), part 1, second)",
+     "status": "open",
+     "term_id": "SNBC-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SNBC-C4"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its activity is tobacco (section 25(d), part 1, second)",
+     "status": "open",
+     "term_id": "SNBC-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SNBC-C4"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its activity is adult entertainment (section 25(d), part 1, second)",
+     "status": "open",
+     "term_id": "SNBC-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SNBC-C4"
+     ]
+    }
+   },
    "notes": [
+    "six engine entries, the named activities and adult entertainment (\"and the like\", SNBC-Q5), each on both readings; an insurer has no entry, since its condition is read by hand (SNBC-Q6): listed unscreened, never passed silently",
     "test: the company's activity (primary_purpose, SNBC-Q5); the list is open (\"and the like\"); permissible examples: cement, transport, telecommunications",
     "insurers only where a Shariah committee supervises their business (third): SNBC-Q6; weapons and defence are not named",
     "revenue below the core-business line counts in B3",
@@ -387,7 +450,7 @@
      "term_id": "SNBC-Q5",
      "field": "sectors",
      "term": "B7's test and its open list (\"and the like\")",
-     "interim": "`primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree, over the named activities plus those every held religious set with a list names (adult entertainment; conventional insurance subject to SNBC-Q6); revenue from them below the line counts in B3",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree, over the named activities plus adult entertainment, which every held religious set with a list names (conventional insurance: SNBC-Q6); revenue from them below the line counts in B3",
      "cites": [
       "SNBC-C4"
      ]

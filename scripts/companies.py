@@ -76,7 +76,7 @@ class Standard:
     def company(self, r, high):
         """The facts as evaluate.py's company file: the low bound (to fail on) or the high bound (to pass on)."""
         a = T.amount
-        assets, co, lines = a(r['total_assets']), {'main_activity': 'other'}, collections.Counter()
+        assets, co, lines = a(r['total_assets']), {}, collections.Counter()
         co['total_assets'] = assets
         cash, sti = a(r['cash']), a(r['short_term_investments'])
         debt = None

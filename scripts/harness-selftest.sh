@@ -5,6 +5,15 @@
 # per lane), so they run the same on the template — where LEDGER/ holds only *.template.md — as on an onboarded fork.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"; export CLAUDE_PROJECT_DIR="$ROOT"; H=.claude/hooks
+# A run that was killed (kill -9, a closed machine) cannot put the user's own .leak-patterns back: the invented one it was testing
+# with stays. The next run would then save that as the user's file and hand it back, so stop here, before anything is written.
+# (ZZZZ[Q], not the plain word: the case "clean tree allowed" below needs a tree in which that word stands alone nowhere.)
+if grep -qxE 'ZZQXV|ZZZZ[Q]|FND1|jane\[ \._-\]\?doe' .leak-patterns 2>/dev/null; then
+  echo "STOP: .leak-patterns holds this self-test's invented words, not yours: an earlier run was killed before it could put your file back."
+  echo "  Nothing was run or changed. Put your own .leak-patterns back, or delete the file if you had none, then run this again."
+  for f in "${TMPDIR:-/tmp}"/tmp.*/tmp.*/lp.bak; do [ -f "$f" ] && echo "  A copy saved by a killed run is here (check that it is yours): $f"; done
+  exit 2
+fi
 # Every case line also goes to $HARNESS_LOG, so a module's proof run from the loop below (scripts/harness_case.sh) reads
 # this run's own cases instead of starting a second harness. A caller that set HARNESS_LOG keeps the file.
 HL_OWN=""; if [ -z "${HARNESS_LOG:-}" ]; then HARNESS_LOG="$(mktemp)"; HL_OWN=1; fi; export HARNESS_LOG; : > "$HARNESS_LOG"
@@ -812,6 +821,19 @@ if [ -x "$H/leak-guard.sh" ]; then echo "── leak-guard (public repo)"
     [ "$rc" = 3 ] && grep -q '^SWEEP FAILED' "$O"; ck $? leak-sweep.sh "a file grep cannot read → exit 3 (refused), not CLEAN" show
   else sk leak-sweep.sh "running as root, so no file is unreadable — the grep-failure case was not built"; fi
   if [ -n "$pb" ]; then mv "$pb" .leak-patterns; pb=""; else rm -f .leak-patterns; fi
+  # A killed run's leftover: this script, alone in a scratch folder (no hooks there, so a run that is not stopped ends at once with
+  # "no hooks"), must stop on each invented word and leave the file as it was; a user's own file and no file at all are not stopped.
+  KR="$SCR/kr"; mkdir -p "$KR/scripts" "$KR/tmp/tmp.a/tmp.b"; cp scripts/harness-selftest.sh "$KR/scripts/"; echo mine > "$KR/tmp/tmp.a/tmp.b/lp.bak"
+  kr(){ ( unset HARNESS_LOG; TMPDIR="$KR/tmp" bash "$KR/scripts/harness-selftest.sh" ) >"$O" 2>&1; }
+  bad=""; for w in ZZQXV "ZZZZ""Q" FND1 'jane[ ._-]?doe'; do printf '[tickers]\n%s\n[exempt]\n' "$w" > "$KR/.leak-patterns"; cp "$KR/.leak-patterns" "$SCR/kr.was"
+    kr; rc=$?; [ "$rc" = 2 ] && grep -q '^STOP: \.leak-patterns' "$O" && grep -q 'tmp\.a/tmp\.b/lp\.bak$' "$O" && ! grep -q 'no hooks' "$O" && cmp -s "$KR/.leak-patterns" "$SCR/kr.was" || bad="$bad $w"; done
+  [ -z "$bad" ]; ck $? harness-selftest.sh "a killed run's .leak-patterns → stopped at the start, the file untouched, the saved copy named${bad:+ (not:$bad)}" show
+  bad=""; for w in mine none; do if [ $w = mine ]; then printf '[tickers]\nXZZQXVA\n# ZZQXV\n[exempt]\nscripts/::ZZQXV\n' > "$KR/.leak-patterns"; else rm -f "$KR/.leak-patterns"; fi
+    kr; ! grep -q '^STOP' "$O" && grep -q 'no hooks' "$O" || bad="$bad $w"; done
+  [ -z "$bad" ]; ck $? harness-selftest.sh "a user's own .leak-patterns, and none at all → not stopped${bad:+ (not:$bad)}" show
+  sed 's/^if grep -qxE .ZZQXV/if false \&\& grep -qxE '"'"'ZZQXV/' scripts/harness-selftest.sh > "$KR/scripts/harness-selftest.sh"
+  printf '[tickers]\nZZQXV\n' > "$KR/.leak-patterns"; kr; ! cmp -s scripts/harness-selftest.sh "$KR/scripts/harness-selftest.sh" && ! grep -q '^STOP' "$O"
+  ck $? harness-selftest.sh "mutant stop-off: the same leftover is not stopped — so the case above is a real check" show
   [ -f .leak-patterns ] || printf '  ⚠ no .leak-patterns on this checkout — every push will be blocked until /onboard group J\n'
   # Both push hooks must agree on what a push is, or one of them is the gap the other was fixed for.
   gm(){ sed -n '/^# ── git matcher/,/^# ── end git matcher/p' "$1"; }
@@ -1137,11 +1159,11 @@ FD=$(mktemp -d); fp=""
 for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do
   ( SBS_MUTANT=$m python3 -B scripts/sec_balance_sheet_screen.py --selftest >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
 done
-for m in fact_invented open_ignored open_passes factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts; do
+for m in fact_invented open_ignored open_passes factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks; do
   ( python3 -B scripts/screen_to_evidence.py --selftest --mutant $m >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
 done; wait $fp
 for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? sec_balance_sheet_screen.py "mutant caught: $m" show; done
-for m in fact_invented open_ignored open_passes factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
+for m in fact_invented open_ignored open_passes factor_unsourced concept_unchecked quote_rebuilt blank_unsaid net_as_gross part_as_revenue floor_passes quarter_fails column_unchecked mixed_sorted allowance_dropped unsorted_nonliquid unsorted_liquid no_price_fails floor_open_ignored floor_stale_passes debt_in_parts business_assumed last_test_speaks; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
 rm -rf "$FD"
 # This script's output runs through a `tee` in the background (its first lines). From bash 5 a `wait` with no process id waits for that
 # `tee` too, which ends only with this script: on Linux the run stopped here for good, on a Mac (bash 3.2) it passed (2026-12-26).

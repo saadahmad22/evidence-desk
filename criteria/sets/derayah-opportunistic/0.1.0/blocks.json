@@ -322,7 +322,100 @@
     "non-compliant entertainment: cinemas, music, pornography, non-compliant television or radio",
     "any other activity the committee rules out"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its core business is interest-based banking (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its core business is conventional (commercial) insurance (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its core business is alcohol (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its core business is tobacco (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its core business is gambling (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its core business is pork (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "its core business is cinema and film (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "its core business is music (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its core business is adult entertainment (Annex (1), 1)",
+     "status": "open",
+     "term_id": "DRYO-Q4",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYO-C7"
+     ]
+    }
+   },
    "notes": [
+    "nine engine entries, the named activities that have an id, each on both readings; the 5% revenue limb, human-gene biotechnology, non-halal food other than pork, television and radio and the committee's open class are listed unscreened, never passed silently",
     "a company fails where its core business is one of these (DRYO-Q4), or where it earns more than 5% of its annual revenue (cumulatively) from one or more of them: the engine applies the core-business test; the 5% revenue limb is read in B3's numerator reading (b) (DRYO-Q2) and is otherwise a filing read by hand, so a company passing on core business alone is unscreened on that limb, never a bare PASS",
     "the seven entries match derayah-saudi-equity's B7, with no chain clause (making, marketing, promoting, transporting, selling or brokering is not in this text); weapons and defence are not named; entity scope not stated: consolidated",
     "in doubt the committee is consulted, case by case"
@@ -343,7 +436,7 @@
      "term_id": "DRYO-Q4",
      "field": "test",
      "term": "B7's \"core business\"",
-     "interim": "`primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree; the 5% revenue test applies independently",
+     "interim": "the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently and is unscreened on that axis except through B3's reading (b); so are the listed activities that have no id",
      "cites": [
       "DRYO-C7"
      ]

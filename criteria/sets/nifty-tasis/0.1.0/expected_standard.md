@@ -10,10 +10,10 @@ READ FROM:     NSE's methodology https://www.niftyindices.com/Methodology/Method
 
 ## Exclusions by activity (nifty-tasis)
 - B7 test: primary_purpose. Excluded: conventional financial services: banks, insurance companies, finance and investment companies, stock broking; TASIS adds asset management, fund-based and other fee-based financial services; pork, alcohol and tobacco, and such other items; vulgar entertainment, film included; TASIS adds media broadcasting and content, film production and exhibition, animation, recreation, tourism; hotels and restaurants providing what is not permitted (TASIS lists hotels and restaurants outright); gambling and narcotic drugs, etc.; poultry and meat products (TASIS list, unqualified, NTASIS-Q8); businesses affecting the environment (NTASIS-Q8). [NTASIS-C11, NTASIS-C12, NTASIS-C13, NTASIS-C14, NTASIS-C15, NTASIS-C16, NTASIS-C17, NTASIS-C18, NTASIS-C19, NTASIS-C20, NTASIS-C21, NTASIS-C22]
-- B7 open (NTASIS-Q5): B7's "primarily into"; interim: §C5's two readings: the largest segment, and more than half of revenue; decided only where both agree.
+- B7 open (NTASIS-Q5): B7's "primarily into"; interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree.
 - B7 open (NTASIS-Q6): B7's 3% secondary-business and strategic-investment test, against B3's 2.5%: whether the 3% is a separate tolerance or the older interest limit carried over; interim: (B3's numerator + non-compliant business income + attributable non-compliant income of strategic investees) ÷ total income, at both 3% and 2.5%; decided only where both agree (T4).
 - B7 open (NTASIS-Q7): "strategic investment" in subsidiaries and associates: which holdings; interim: consolidated subsidiaries and equity-method investees, each one's non-compliant income counted pro rata to the holding; other investments are not looked through.
-- B7 open (NTASIS-Q8): B7's "etc." and "such other items"; "businesses affecting the environment"; the scope of "vulgar entertainment"; whether the promiscuity, violence, vulgarity clause reaches weapons and defence; interim: the named activities are mapped to the vocabulary and counted; unqualified "poultry & meat products" is computed as non-halal food and as meat and poultry, decided only where both agree; the weapons and defence ids are computed in and out, decided only where both agree; the rest is unscreened on that axis, never passed.
+- B7 open (NTASIS-Q8): B7's "etc." and "such other items"; "businesses affecting the environment"; the scope of "vulgar entertainment"; whether the promiscuity, violence, vulgarity clause reaches weapons and defence; interim: the named activities that have an id are counted. Unqualified "poultry & meat products", broking, asset management, media, hotels and restaurants, narcotics, the weapons and defence ids and the rest are unscreened on that axis, never passed.
 - B8: software sold to non-compliant businesses passes unless the company serves them exclusively; supply to oppressive regimes and political support: not stated. [NTASIS-C23]
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
 
@@ -97,7 +97,7 @@ NTASIS-Q4  B3 "total income" (B3's denominator and B7's 3% test); in Indian acco
     cites:    NTASIS-C5
 NTASIS-Q5  B7 B7's "primarily into"
     status:   OPEN
-    interim:  §C5's two readings: the largest segment, and more than half of revenue; decided only where both agree
+    interim:  both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree
     cites:    NTASIS-C11
 NTASIS-Q6  B7 B7's 3% secondary-business and strategic-investment test, against B3's 2.5%: whether the 3% is a separate tolerance or the older interest limit carried over
     status:   OPEN
@@ -109,7 +109,7 @@ NTASIS-Q7  B7 "strategic investment" in subsidiaries and associates: which holdi
     cites:    NTASIS-C22
 NTASIS-Q8  B7 B7's "etc." and "such other items"; "businesses affecting the environment"; the scope of "vulgar entertainment"; whether the promiscuity, violence, vulgarity clause reaches weapons and defence
     status:   OPEN
-    interim:  the named activities are mapped to the vocabulary and counted; unqualified "poultry & meat products" is computed as non-halal food and as meat and poultry, decided only where both agree; the weapons and defence ids are computed in and out, decided only where both agree; the rest is unscreened on that axis, never passed
+    interim:  the named activities that have an id are counted. Unqualified "poultry & meat products", broking, asset management, media, hotels and restaurants, narcotics, the weapons and defence ids and the rest are unscreened on that axis, never passed
     cites:    NTASIS-C17, NTASIS-C19
 NTASIS-Q9  B5 B5's base: NSE says "interest income"; TASIS says impure income, including k% of interest-based investments
     status:   OPEN

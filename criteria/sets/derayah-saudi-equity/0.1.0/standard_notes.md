@@ -12,7 +12,7 @@ same manager carries a different screen. A verdict under them is the tool's read
 | B3 | non-compliant revenue, interest included, under 5% of total revenues | `rev_*` lines; total revenues two ways (DRYS-Q5) |
 | B5 | income per share x shares held, to charity | `base` (DRYS-Q7); gains OPEN |
 | B6 | no deadline | `sale_timing` (DRYS-Q9) |
-| B7 | basic purposes and activities; a list by way of example | `primary_purpose` (DRYS-Q6, Q8, Q10) |
+| B7 | basic purposes and activities; a list by way of example | nine entries on both readings (largest segment, and more than half of revenue) (DRYS-Q6); biotechnology, other non-halal food, broadcasting and the open class are listed unscreened (DRYS-Q10); an Islamic window does not exempt a bank (DRYS-Q8) |
 
 - **An engine need.** The engine has no single "greater of" denominator and computes no average market value for it. B1 and B2 read total assets and
   the higher of total assets and the price-date market capitalisation. A PASS is sound; a FAIL on both readings may pass on a statement-date or

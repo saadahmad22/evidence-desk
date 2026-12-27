@@ -346,7 +346,80 @@
     "the common list of every held religious set: conventional banks and conventional insurance, alcohol, tobacco, pork, gambling, adult entertainment (ALNM-Q5)",
     "other activities are reported unscreened on that axis"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its core business is interest-based banking (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its core business is conventional (commercial) insurance (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its core business is alcohol (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its core business is pork (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its core business is gambling (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its core business is tobacco (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its core business is adult entertainment (section 25(d))",
+     "status": "open",
+     "term_id": "ALNM-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALNM-C4"
+     ]
+    }
+   },
    "notes": [
+    "seven engine entries, the common list of ALNM-Q5 (this package's reading: the text names no activity), each on both readings; a company in another activity is listed unscreened, never passed silently",
     "the manager may not invest in companies with prohibited purposes and activities; no activity is named and no test is stated (ALNM-Q5)",
     "weapons and defence are not named; entity scope not stated: consolidated",
     "revenue below the core-business line counts in B3",

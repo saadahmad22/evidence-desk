@@ -10,7 +10,7 @@ READ FROM:     a Saudi equity fund's terms https://snbcapital.com/documents/5292
 
 ## Exclusions by activity (snb-capital)
 - B7 test: primary_purpose. Excluded: conventional banks; alcohol; tobacco; pork; gambling; "and the like" (SNBC-Q5): adult entertainment, conventional insurance subject to SNBC-Q6. [SNBC-C4]
-- B7 open (SNBC-Q5): B7's test and its open list ("and the like"); interim: `primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree, over the named activities plus those every held religious set with a list names (adult entertainment; conventional insurance subject to SNBC-Q6); revenue from them below the line counts in B3.
+- B7 open (SNBC-Q5): B7's test and its open list ("and the like"); interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree, over the named activities plus adult entertainment, which every held religious set with a list names (conventional insurance: SNBC-Q6); revenue from them below the line counts in B3.
 - B7 open (SNBC-Q6): the insurer condition: what shows that "a Shariah committee supervises its business"; interim: an insurer passes this test only where its own annual report carries a Shariah committee's or board's report on its operations (as FTSEIR-Q2's interim); otherwise it fails as conventional insurance. A filing read by hand: the engine does not read it, so it is unscreened on that axis, never a PASS.
 - snb-capital has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.

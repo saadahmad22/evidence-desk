@@ -17,9 +17,9 @@ READ FROM:     the Arabic resolution https://www.aliftaa.jo/decision/608/%D9%82%
 ```
 
 ## Exclusions by activity (jo-iftaa-ase)
-- B7 test: primary_purpose. Excluded: a company whose core commercial activity involves definitive prohibitions; riba (Third); no other activity is listed (JOIF-Q8): unscreened on that axis by this package, their revenue counted in B3. [JOIF-C3, JOIF-C4, JOIF-C5]
-- B7 open (JOIF-Q8): which activities are 'definitive prohibitions': none listed; interim: unscreened on that axis; B3 counts interest income and alcohol, pork, gambling and adult-entertainment revenue; a company with revenue in another activity is not screened for it.
-- B7 open (JOIF-Q9): 'the core of its commercial activity', undefined; and the registered-articles limb; interim: unscreened on that axis; the reading to apply by hand is primary_purpose, the largest revenue segment and more than half of revenue, decided only where both agree; the articles limb is a note.
+- B7 test: primary_purpose. Excluded: a company whose core commercial activity involves definitive prohibitions: riba (Third), and alcohol, pork, gambling and adult entertainment, which this package counts (JOIF-Q8); no other activity is listed: unscreened on that axis. [JOIF-C3, JOIF-C4, JOIF-C5]
+- B7 open (JOIF-Q8): which activities are 'definitive prohibitions': none listed; interim: act_banking_interest (riba, named in Third), act_alcohol, act_pork, act_gambling and act_adult_entertainment counted, here and in B3; a company in another activity is unscreened on that axis.
+- B7 open (JOIF-Q9): 'the core of its commercial activity', undefined; and the registered-articles limb; interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; the articles limb is a note, not tested from filings.
 - jo-iftaa-ase has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
 
@@ -112,11 +112,11 @@ JOIF-Q7  B1 the data basis: which statements, audited or not, as of when; and wh
     cites:    JOIF-C2, JOIF-C14
 JOIF-Q8  B7 which activities are 'definitive prohibitions': none listed
     status:   OPEN
-    interim:  unscreened on that axis; B3 counts interest income and alcohol, pork, gambling and adult-entertainment revenue; a company with revenue in another activity is not screened for it
+    interim:  act_banking_interest (riba, named in Third), act_alcohol, act_pork, act_gambling and act_adult_entertainment counted, here and in B3; a company in another activity is unscreened on that axis
     cites:    JOIF-C3, JOIF-C4
 JOIF-Q9  B7 'the core of its commercial activity', undefined; and the registered-articles limb
     status:   OPEN
-    interim:  unscreened on that axis; the reading to apply by hand is primary_purpose, the largest revenue segment and more than half of revenue, decided only where both agree; the articles limb is a note
+    interim:  both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; the articles limb is a note, not tested from filings
     cites:    JOIF-C3, JOIF-C5
 JOIF-Q10  B5 'the profit obtained' (dividends only, or realised gains too) and 'the prohibited share' (no formula)
     status:   OPEN
@@ -139,11 +139,12 @@ A verdict under it is this tool's reading of the resolution, never the exchange'
 | B1, B2 | borrowed or deposited at interest, at most 25% of the book value of the company's shares | one test (`joint_with`): the sum, and each part (JOIF-Q11) |
 | B3 | revenues or expenditures from an incidental prohibited element, at most 5% of total revenues | revenue lines, and `exp_interest` (interest only, JOIF-Q5) |
 | B5 | dispose of the prohibited share of the profit, to general good causes, with no benefit to the holder | `base` (JOIF-Q10) |
-| B7 | no dealing where definitive prohibitions are the core of the business; riba named | stated, not tested by the engine (JOIF-Q8, JOIF-Q9); B3 counts the prohibited revenue lines |
+| B7 | no dealing where definitive prohibitions are the core of the business; riba named | five entries on both readings: largest segment, and more than half of revenue (JOIF-Q8, JOIF-Q9); below that, B3 counts the revenue |
 
 - **How it differs.** A debt test over book equity; borrowing and deposits in one test; an income test whose second part is expenditures. So a company
   can pass another set and fail this one, or the reverse.
 - **Reservations.** Two of the signatories recorded one: on the mixed companies, and on the fourth point of the resolution.
 - **What was not reread.** Only the first page of the Board's list of resolutions was read on 2026-12-26.
-- **Not computed.** Expenditures other than interest expense; the core-activity test itself (B7: listed unscreened); the registered-articles limb; activities the resolution does not list. A company's file
-  must give `book_equity`, `book_equity_total` and the line `exp_interest` (zero where the statements show none): an unread one is never a pass.
+- **Not computed.** Expenditures other than interest expense; the registered-articles limb; activities the resolution does not list. A company's file
+  must give `book_equity`, `book_equity_total` and the line `exp_interest` (zero where the statements show none): an unread one is never a pass. B7 needs `main_activity` (an activity id, or `other` once
+  the business has been read) and the revenue lines: where neither settles it, the test is held.

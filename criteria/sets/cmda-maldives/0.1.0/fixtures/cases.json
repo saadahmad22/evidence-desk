@@ -196,7 +196,7 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): a gambling company: 60% of revenue is the largest segment and more than half of revenue, the FAIL is B3 (gambling income past its limit); B7 is stated in the package but has no engine entries, so it is listed unscreened, never read",
+   "about": "invented (every figure invented): a gambling company: 60% of revenue is the largest segment and more than half of revenue, B3 fails (gambling income past its limit) and so does B7 (the main business)",
    "main_activity": "act_gambling",
    "activities": {
     "act_gambling": {
@@ -205,7 +205,84 @@
    }
   },
   "EX-CMDA9": {
-   "about": "invented (every figure invented): no figure in the run at all: every CMDA test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every CMDA test is N/A",
+   "main_activity": "other"
+  },
+  "EX-CMDA10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 50,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 4,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
+  },
+  "EX-CMDA11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 50,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 4,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-CMDA12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 1000,
+   "intangibles": 50,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "government_securities": 100,
+    "cash_non_earning": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
   }
  },
  "cases": [
@@ -357,7 +434,8 @@
     "cmda-maldives": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
     }
    }
   },
@@ -433,6 +511,69 @@
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda10-alone",
+   "company": "EX-CMDA10",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda11-alone",
+   "company": "EX-CMDA11",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "cmda-maldives": "FAIL"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-cmda12-alone",
+   "company": "EX-CMDA12",
+   "sets": [
+    "cmda-maldives"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "cmda-maldives": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "cmda-maldives": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED"
     }
    }
   }

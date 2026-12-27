@@ -363,7 +363,8 @@ def convert_one(r, n, assets=True):
         if str(c).startswith('finance-lease XBRL lookup failed'):
             gaps.append('N/A·NOTOOL: finance leases were not read: the debt sum and its ratio may be short of them')
     gaps.append(f'market-value tests: {NOTOOL}')
-    company = {'total_assets': ta, 'lines': {}, 'main_activity': 'other', 'about': f'{tk}: from the screen, E-lines {ta_id}..E{n - 1}'}
+    # no `main_activity`: the screen reads statements, not what the company does, and "other" would be read as a finding (never a pass)
+    company = {'total_assets': ta, 'lines': {}, **({'main_activity': 'other'} if MUTANT == 'business_assumed' else {}), 'about': f'{tk}: from the screen, E-lines {ta_id}..E{n - 1}'}
     ids = lambda g: [e for e, _ in groups.get(g, [])]
     for g, rows_g in sorted(groups.items()):
         s = sum(v for _, v in rows_g)
@@ -491,7 +492,12 @@ def judge(rec, set_id):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'criteria'))
     import evaluate
     ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
-    read = lambda co: {t['block']: t['status'] for t in ev.run(co)['leads'][set_id].get('tests', [])}
+
+    def read(co):
+        got = {}                                             # a block with several tests: the one that holds or fails it speaks
+        for t in ev.run(co)['leads'][set_id].get('tests', []):
+            got.setdefault(t['block'], []).append(t['status'])
+        return {b: v[-1] if MUTANT == 'last_test_speaks' else evaluate.first_label(v) for b, v in got.items()}
     h = rec.get('held_inputs')
     b3 = income_test(rec, set_id)
     floor = {'B3': b3} if not b3.startswith('N/A') else {}
@@ -752,8 +758,17 @@ def selftest():
     expect('--facts: every input rechecks from its own E-lines', recheck_text(render_evidence([y])), [])
     expect('--facts: an E-line names its tag and its period', any(' tag=us-gaap:InterestExpense period=2026-01-01..2026-06-30' in e for e in y['elines']), True)
     expect('--facts: a set that divides by book equity is judged from the script-made file; its revenue test stays unread', judge(y, 'jo-iftaa-ase'),
-           {'B1': 'PASS', 'B2': 'PASS', 'B3': 'N/A·NOTFOUND'})
-    expect('without --facts the same set reads N/A throughout', set(judge(convert([fixture()])[0], 'jo-iftaa-ase').values()), {'N/A·NOTFOUND'})
+           {'B1': 'PASS', 'B2': 'PASS', 'B3': 'N/A·NOTFOUND', 'B7': 'ACTIVITY-UNRESOLVED'})
+    bare = convert([fixture()])[0]
+    expect('without --facts the same set reads N/A throughout, and the business, which the screen never reads, is held',
+           judge(bare, 'jo-iftaa-ase'), {'B1': 'N/A·NOTFOUND', 'B2': 'N/A·NOTFOUND', 'B3': 'N/A·NOTFOUND', 'B7': 'ACTIVITY-UNRESOLVED'})
+    import evaluate                                          # judge put criteria/ on the path
+    said = evaluate.build(['usccb-sri'], 'all', str(Path(evaluate.__file__).parent / 'sets')).run(bare['company'])['leads']['usccb-sri']['tests']
+    expect('no line says what the main business is not: the screen has not read it (usccb-sri: gambling, tobacco, cannabis)',
+           [t['test'] for t in said if t['block'] == 'B7' and t['status'] == 'PASS'], [])
+    beer = dict(bare['company'], activities={'act_alcohol': {'largest_segment': True}}, revenue={'total': 100, 'other_income': 0},
+                lines=dict(bare['company']['lines'], rev_alcohol=60))
+    expect('a block with several tests: the failed one speaks, not the last one', judge(dict(bare, company=beer), 'jo-iftaa-ase')['B7'], 'FAIL')
     gap = dict(fx, fact_inputs=dict(fx['fact_inputs'], book_equity_total={'na': 'N/A·REVIEW: a row to read'}))
     z = convert([gap])[0]
     expect('--facts: an input the filing does not give is a typed gap, is not in the file, and the test is not decided',

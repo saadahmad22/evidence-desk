@@ -22,7 +22,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 15% and conventional deposits 10% of total assets, interest income 0.4% of revenue: inside every one-third and 5% line"
+   "about": "invented (every figure invented): borrowing 15% and conventional deposits 10% of total assets, interest income 0.4% of revenue: inside every one-third and 5% line",
+   "main_activity": "other"
   },
   "EX-AL2": {
    "shares": 100,
@@ -44,7 +45,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 38% of total assets: B1 fails the one-third line, where aaoifi-ss21 (30% of a market cap twice as large) passes: a SPLIT"
+   "about": "invented (every figure invented): borrowing 38% of total assets: B1 fails the one-third line, where aaoifi-ss21 (30% of a market cap twice as large) passes: a SPLIT",
+   "main_activity": "other"
   },
   "EX-AL3": {
    "shares": 100,
@@ -66,7 +68,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): conventional deposits 38% of total assets: B2 fails"
+   "about": "invented (every figure invented): conventional deposits 38% of total assets: B2 fails",
+   "main_activity": "other"
   },
   "EX-AL4": {
    "shares": 100,
@@ -89,7 +92,8 @@
     "total": 1000,
     "other_income": 100
    },
-   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0% or 7.3% with other income 100: B3 fails on both readings"
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0% or 7.3% with other income 100: B3 fails on both readings",
+   "main_activity": "other"
   },
   "EX-AL5": {
    "shares": 100,
@@ -112,7 +116,8 @@
     "total": 1000,
     "other_income": 100
    },
-   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: ALMQ-Q3 splits, BORDERLINE"
+   "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: ALMQ-Q3 splits, BORDERLINE",
+   "main_activity": "other"
   },
   "EX-AL6": {
    "shares": 100,
@@ -135,7 +140,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 25% without the operating lease and 35% with it: ALMQ-Q6 splits, BORDERLINE"
+   "about": "invented (every figure invented): borrowing 25% without the operating lease and 35% with it: ALMQ-Q6 splits, BORDERLINE",
+   "main_activity": "other"
   },
   "EX-AL7": {
    "shares": 100,
@@ -158,7 +164,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): investments 10% without derivative assets and 40% with them: ALMQ-Q5 splits, BORDERLINE"
+   "about": "invented (every figure invented): investments 10% without derivative assets and 40% with them: ALMQ-Q5 splits, BORDERLINE",
+   "main_activity": "other"
   },
   "EX-AL8": {
    "shares": 100,
@@ -180,10 +187,12 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): a pure company: no prohibited financing, investment or income shown"
+   "about": "invented (every figure invented): a pure company: no prohibited financing, investment or income shown",
+   "main_activity": "other"
   },
   "EX-AL9": {
-   "about": "invented (every figure invented): no figure in the run at all: every Almaqased test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every Almaqased test is N/A",
+   "main_activity": "other"
   },
   "EX-AL10": {
    "shares": 100,
@@ -205,7 +214,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 20% and conventional deposits 20% of total assets: each part inside one third, the sum 40% over it (ALMQ-Q2 sum reading), BORDERLINE"
+   "about": "invented (every figure invented): borrowing 20% and conventional deposits 20% of total assets: each part inside one third, the sum 40% over it (ALMQ-Q2 sum reading), BORDERLINE",
+   "main_activity": "other"
   },
   "EX-AL11": {
    "shares": 100,
@@ -228,7 +238,108 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the 0.25% line and 6.0% with it (ALMQ-Q4), BORDERLINE"
+   "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the 0.25% line and 6.0% with it (ALMQ-Q4), BORDERLINE",
+   "main_activity": "other"
+  },
+  "EX-AL12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0,
+    "rev_insurance_conventional": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_insurance_conventional",
+   "about": "invented (every figure invented): 60% of revenue from conventional (commercial) insurance, the largest segment and more than half: the main business fails"
+  },
+  "EX-AL13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0,
+    "rev_insurance_conventional": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_insurance_conventional",
+   "about": "invented (every figure invented): conventional (commercial) insurance is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-AL14": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
+  },
+  "EX-AL15": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "rev_interest": 0
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "activities": {
+    "act_insurance_conventional": {
+     "exceptions": [
+      "cooperative_insurance"
+     ]
+    }
+   },
+   "main_activity": "act_insurance_conventional",
+   "about": "invented (every figure invented): a cooperative insurer: the main business is insurance, and the run records it as cooperative, which para 17 permits"
   }
  },
  "cases": [
@@ -492,6 +603,86 @@
      "B1/ratio": "PASS",
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-al12-alone",
+   "company": "EX-AL12",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "almaqased": "FAIL"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_insurance_conventional": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-al13-alone",
+   "company": "EX-AL13",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "almaqased": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-al14-alone",
+   "company": "EX-AL14",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "almaqased": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-al15-alone",
+   "company": "EX-AL15",
+   "sets": [
+    "almaqased"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "almaqased": "BORDERLINE"
+   },
+   "tests": {
+    "almaqased": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
     }
    }
   }

@@ -305,6 +305,96 @@
    "book_equity_total": 520,
    "main_activity": "act_gambling",
    "about": "invented (every figure invented): a betting company: 60% of revenue from gambling, no borrowing"
+  },
+  "EX-JO12": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 700,
+    "exp_interest": 0
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "act_banking_interest",
+   "about": "invented (every figure invented): a lender: 70% of revenue is interest, no borrowing"
+  },
+  "EX-JO13": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 0,
+    "exp_interest": 0,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the core activity disagree"
+  },
+  "EX-JO14": {
+   "shares": 100,
+   "price": 12.0,
+   "mcap": {
+    "spot": 1200,
+    "avg_36m_month_end": 1200,
+    "avg_12m_month_end": 1200
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 0,
+    "deposits_interest_bearing": 0,
+    "cash_non_earning": 40,
+    "receivables": 100,
+    "rev_interest": 0,
+    "exp_interest": 0
+   },
+   "liabilities": {
+    "total": 480
+   },
+   "revenue": {
+    "total": 1000,
+    "other_income": 0
+   },
+   "book_equity": 500,
+   "book_equity_total": 520,
+   "about": "invented (every figure invented): every figure passes, and nobody read what the company does"
   }
  },
  "cases": [
@@ -513,7 +603,72 @@
     "jo-iftaa-ase": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-jo12-alone",
+   "company": "EX-JO12",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_banking_interest": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-jo13-alone",
+   "company": "EX-JO13",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "jo-iftaa-ase": "FAIL"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-jo14-alone",
+   "company": "EX-JO14",
+   "sets": [
+    "jo-iftaa-ase"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "jo-iftaa-ase": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "jo-iftaa-ase": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED"
     }
    }
   },

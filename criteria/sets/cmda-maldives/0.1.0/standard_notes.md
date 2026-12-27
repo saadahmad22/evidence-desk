@@ -15,7 +15,7 @@ criteria: label "a regulator's screen (Maldives); never CMDA's classification".
 | B2 denominator | total assets | `total_assets` |
 | B3 numerator | revenue from business with an s.4(a) element | `rev_interest` (CMDA-Q5), `rev_gambling`, `rev_alcohol`, `rev_pork`, `rev_impermissible_activity` |
 | B3 denominator | "total revenue" (English); "total income" (Dhivehi) | `revenue_readings` (CMDA-Q6) |
-| B7 | riba-based financial services; gambling; non-halal products or related products; any other activity deemed non-permissible | `act_banking_interest`; `act_gambling`; `act_pork`, `act_alcohol`, `act_food_non_halal`; open (CMDA-Q8) |
+| B7 | riba-based financial services; gambling; non-halal products or related products; any other activity deemed non-permissible | four entries on both readings (largest segment, and more than half of revenue): `act_banking_interest`, `act_gambling`, `act_pork`, `act_alcohol` (CMDA-Q7); `act_food_non_halal` has no id yet and is listed unscreened with the open clause (CMDA-Q8) |
 | B5 | the non-compliant revenue goes to charity under an accepted plan (s.5(b)); a tainted-income account (s.8) | the issuer's duty; a holder's rule is `N/A·NOT SOURCED` (CMDA-Q10) |
 
 The criteria of s.4 and s.5 are a closed list: there is no illiquid-assets floor, counterparty rule, conduct rule or

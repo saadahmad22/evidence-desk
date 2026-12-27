@@ -10,8 +10,8 @@ READ FROM:     the methodology https://www.bseindices.com/Downloads/BSE_500_Shar
 
 ## Exclusions by activity (bse500-shariah)
 - B7 test: primary_purpose. Excluded: alcohol; conventional financial services; gambling; non-halal food; pork; tobacco; vulgar entertainment; narcotics. [BSESH-C7, BSESH-C8]
-- B7 open (BSESH-Q5): B7's "core business"; interim: `primary_purpose` on core section 3.1's two readings (largest revenue segment; more than half of revenue), decided only where both agree; revenue below that line counts in B3.
-- B7 open (BSESH-Q6): B7's scope words: "conventional financial services" (Islamic providers out by the word "conventional"), "non-halal food", "vulgar entertainment" (music, cinema), "narcotics" (licensed medicines), and the chain link "consumption"; interim: each name mapped to the closest activity id; music and cinema computed in and out of "vulgar entertainment", licensed medical narcotics in and out, each decided only where both agree; "consumption" read as selling for consumption on the premises (bars, casinos, restaurants serving the listed items); weapons and defence are not screened by this set, and the line says "not named by the set".
+- B7 open (BSESH-Q5): B7's "core business"; interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue below that line counts in B3.
+- B7 open (BSESH-Q6): B7's scope words: "conventional financial services" (Islamic providers out by the word "conventional"), "non-halal food", "vulgar entertainment" (music, cinema), "narcotics" (licensed medicines), and the chain link "consumption"; interim: each name mapped to the closest activity id: conventional financial services to act_banking_interest and act_insurance_conventional, vulgar entertainment to act_adult_entertainment; "consumption" read as selling for consumption on the premises (bars, casinos, restaurants serving the listed items). Non-halal food other than pork, music and cinema (in or out of "vulgar entertainment") and narcotics are unscreened on that axis, never passed silently; weapons and defence are not screened by this set, and the line says "not named by the set".
 - bse500-shariah has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
 
@@ -90,11 +90,11 @@ BSESH-Q4  B3 open lines: rev_late_charges, rev_music, rev_cinema_film, income_ot
     cites:    BSESH-C3
 BSESH-Q5  B7 B7's "core business"
     status:   OPEN
-    interim:  `primary_purpose` on core section 3.1's two readings (largest revenue segment; more than half of revenue), decided only where both agree; revenue below that line counts in B3
+    interim:  both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue below that line counts in B3
     cites:    BSESH-C7
 BSESH-Q6  B7 B7's scope words: "conventional financial services" (Islamic providers out by the word "conventional"), "non-halal food", "vulgar entertainment" (music, cinema), "narcotics" (licensed medicines), and the chain link "consumption"
     status:   OPEN
-    interim:  each name mapped to the closest activity id; music and cinema computed in and out of "vulgar entertainment", licensed medical narcotics in and out, each decided only where both agree; "consumption" read as selling for consumption on the premises (bars, casinos, restaurants serving the listed items); weapons and defence are not screened by this set, and the line says "not named by the set"
+    interim:  each name mapped to the closest activity id: conventional financial services to act_banking_interest and act_insurance_conventional, vulgar entertainment to act_adult_entertainment; "consumption" read as selling for consumption on the premises (bars, casinos, restaurants serving the listed items). Non-halal food other than pork, music and cinema (in or out of "vulgar entertainment") and narcotics are unscreened on that axis, never passed silently; weapons and defence are not screened by this set, and the line says "not named by the set"
     cites:    BSESH-C7
 BSESH-Q7  B5 B5: who owes, and which period's ratio applies to a dividend
     status:   OPEN

@@ -9,9 +9,9 @@ READ FROM:     the Arabic resolution https://www.aliftaa.jo/decision/608/%D9%82%
 ```
 
 ## Exclusions by activity (jo-iftaa-ase)
-- B7 test: primary_purpose. Excluded: a company whose core commercial activity involves definitive prohibitions; riba (Third); no other activity is listed (JOIF-Q8): unscreened on that axis by this package, their revenue counted in B3. [JOIF-C3, JOIF-C4, JOIF-C5]
-- B7 open (JOIF-Q8): which activities are 'definitive prohibitions': none listed; interim: unscreened on that axis; B3 counts interest income and alcohol, pork, gambling and adult-entertainment revenue; a company with revenue in another activity is not screened for it.
-- B7 open (JOIF-Q9): 'the core of its commercial activity', undefined; and the registered-articles limb; interim: unscreened on that axis; the reading to apply by hand is primary_purpose, the largest revenue segment and more than half of revenue, decided only where both agree; the articles limb is a note.
+- B7 test: primary_purpose. Excluded: a company whose core commercial activity involves definitive prohibitions: riba (Third), and alcohol, pork, gambling and adult entertainment, which this package counts (JOIF-Q8); no other activity is listed: unscreened on that axis. [JOIF-C3, JOIF-C4, JOIF-C5]
+- B7 open (JOIF-Q8): which activities are 'definitive prohibitions': none listed; interim: act_banking_interest (riba, named in Third), act_alcohol, act_pork, act_gambling and act_adult_entertainment counted, here and in B3; a company in another activity is unscreened on that axis.
+- B7 open (JOIF-Q9): 'the core of its commercial activity', undefined; and the registered-articles limb; interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; the articles limb is a note, not tested from filings.
 - jo-iftaa-ase has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
 
@@ -104,11 +104,11 @@ JOIF-Q7  B1 the data basis: which statements, audited or not, as of when; and wh
     cites:    JOIF-C2, JOIF-C14
 JOIF-Q8  B7 which activities are 'definitive prohibitions': none listed
     status:   OPEN
-    interim:  unscreened on that axis; B3 counts interest income and alcohol, pork, gambling and adult-entertainment revenue; a company with revenue in another activity is not screened for it
+    interim:  act_banking_interest (riba, named in Third), act_alcohol, act_pork, act_gambling and act_adult_entertainment counted, here and in B3; a company in another activity is unscreened on that axis
     cites:    JOIF-C3, JOIF-C4
 JOIF-Q9  B7 'the core of its commercial activity', undefined; and the registered-articles limb
     status:   OPEN
-    interim:  unscreened on that axis; the reading to apply by hand is primary_purpose, the largest revenue segment and more than half of revenue, decided only where both agree; the articles limb is a note
+    interim:  both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; the articles limb is a note, not tested from filings
     cites:    JOIF-C3, JOIF-C5
 JOIF-Q10  B5 'the profit obtained' (dividends only, or realised gains too) and 'the prohibited share' (no formula)
     status:   OPEN

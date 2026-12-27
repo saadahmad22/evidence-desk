@@ -313,7 +313,99 @@
     "poultry and meat products (TASIS list, unqualified, NTASIS-Q8)",
     "businesses affecting the environment (NTASIS-Q8)"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "it is primarily into interest-based banking (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C12"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "it is primarily into conventional (commercial) insurance (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C12"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "it is primarily into pork (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C13"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "it is primarily into alcohol (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C13"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "it is primarily into tobacco (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C13"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "it is primarily into adult entertainment (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C14"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "it is primarily into cinema and film (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C14",
+      "NTASIS-C19"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "it is primarily into gambling (section 34)",
+     "status": "open",
+     "term_id": "NTASIS-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "NTASIS-C11",
+      "NTASIS-C16"
+     ]
+    }
+   },
    "notes": [
+    "eight engine entries, the named activities that have an id, each on both readings; the 3% test on secondary businesses and strategic investments, broking, asset management, media, hotels and restaurants, meat, narcotics and the environment clause are listed unscreened, never passed silently",
     "primarily into; secondary businesses and strategic investments fail where their non-compliant income, added to impure income, exceeds 3% of consolidated total income (NTASIS-Q6, Q7)",
     "exceptions: media confined to news and comment; building hotels without running them; software for a platform without supplying content",
     "weapons and defence are not named; whether NSE's \"promoting promiscuity, violence, vulgarity\" reaches them is open (NTASIS-Q8)"
@@ -346,7 +438,7 @@
      "term_id": "NTASIS-Q5",
      "field": "test",
      "term": "B7's \"primarily into\"",
-     "interim": "§C5's two readings: the largest segment, and more than half of revenue; decided only where both agree",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
      "cites": [
       "NTASIS-C11"
      ]
@@ -374,7 +466,7 @@
      "term_id": "NTASIS-Q8",
      "field": "sectors",
      "term": "B7's \"etc.\" and \"such other items\"; \"businesses affecting the environment\"; the scope of \"vulgar entertainment\"; whether the promiscuity, violence, vulgarity clause reaches weapons and defence",
-     "interim": "the named activities are mapped to the vocabulary and counted; unqualified \"poultry & meat products\" is computed as non-halal food and as meat and poultry, decided only where both agree; the weapons and defence ids are computed in and out, decided only where both agree; the rest is unscreened on that axis, never passed",
+     "interim": "the named activities that have an id are counted. Unqualified \"poultry & meat products\", broking, asset management, media, hotels and restaurants, narcotics, the weapons and defence ids and the rest are unscreened on that axis, never passed",
      "cites": [
       "NTASIS-C17",
       "NTASIS-C19"

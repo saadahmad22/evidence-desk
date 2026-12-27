@@ -350,10 +350,63 @@
    "status": "defined",
    "test": "primary_purpose",
    "sectors": [
-    "a company whose core commercial activity involves definitive prohibitions; riba (Third); no other activity is listed (JOIF-Q8): unscreened on that axis by this package, their revenue counted in B3"
+    "a company whose core commercial activity involves definitive prohibitions: riba (Third), and alcohol, pork, gambling and adult entertainment, which this package counts (JOIF-Q8); no other activity is listed: unscreened on that axis"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "the core of its commercial activity is interest-based banking (riba, named in Third) (Second)",
+     "status": "open",
+     "term_id": "JOIF-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "JOIF-C3",
+      "JOIF-C4"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "the core of its commercial activity is alcohol (Second)",
+     "status": "open",
+     "term_id": "JOIF-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "JOIF-C3"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "the core of its commercial activity is pork (Second)",
+     "status": "open",
+     "term_id": "JOIF-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "JOIF-C3"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "the core of its commercial activity is gambling (Second)",
+     "status": "open",
+     "term_id": "JOIF-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "JOIF-C3"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "the core of its commercial activity is adult entertainment (Second)",
+     "status": "open",
+     "term_id": "JOIF-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "JOIF-C3"
+     ]
+    }
+   },
    "notes": [
-    "B7 holds no engine entries: the core-activity test is listed unscreened on every company, never passed silently; a company whose core is prohibited is caught where the run reads that revenue, by B3 (5%)",
+    "five engine entries, the activities JOIF-Q8 counts, each on both readings of JOIF-Q9; a company in another activity is listed unscreened, never passed silently; revenue below that line is counted in B3 (5%)",
     "a prohibited activity stated in the registered articles also takes a company outside the mixed-company rule: not tested from filings (JOIF-Q9)",
     "weapons, defence and music are not named"
    ],
@@ -375,7 +428,7 @@
      "term_id": "JOIF-Q8",
      "field": "sectors",
      "term": "which activities are 'definitive prohibitions': none listed",
-     "interim": "unscreened on that axis; B3 counts interest income and alcohol, pork, gambling and adult-entertainment revenue; a company with revenue in another activity is not screened for it",
+     "interim": "act_banking_interest (riba, named in Third), act_alcohol, act_pork, act_gambling and act_adult_entertainment counted, here and in B3; a company in another activity is unscreened on that axis",
      "cites": [
       "JOIF-C3",
       "JOIF-C4"
@@ -385,7 +438,7 @@
      "term_id": "JOIF-Q9",
      "field": "test",
      "term": "'the core of its commercial activity', undefined; and the registered-articles limb",
-     "interim": "unscreened on that axis; the reading to apply by hand is primary_purpose, the largest revenue segment and more than half of revenue, decided only where both agree; the articles limb is a note",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; the articles limb is a note, not tested from filings",
      "cites": [
       "JOIF-C3",
       "JOIF-C5"

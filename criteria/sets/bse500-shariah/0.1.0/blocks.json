@@ -313,7 +313,80 @@
     "vulgar entertainment",
     "narcotics"
    ],
+   "entries": {
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its core business is alcohol (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    },
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its core business is interest-based banking (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its core business is conventional (commercial) insurance (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its core business is gambling (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its core business is pork (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its core business is tobacco (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its core business is adult entertainment (p. 3)",
+     "status": "open",
+     "term_id": "BSESH-Q5",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BSESH-C7"
+     ]
+    }
+   },
    "notes": [
+    "seven engine entries, the named activities that have an id, each on both readings; non-halal food other than pork, music, film and narcotics are listed unscreened (BSESH-Q6), never passed silently",
     "test: the company's core business (BSESH-Q5); smaller revenue from the eight activities counts in B3",
     "chain: production, distribution, consumption, trading, advertising, marketing (BSESH-Q6)",
     "weapons and defence are not named by the set; music and cinema are not named (BSESH-Q6); no exceptions stated; entity scope not stated: consolidated"
@@ -335,7 +408,7 @@
      "term_id": "BSESH-Q5",
      "field": "test",
      "term": "B7's \"core business\"",
-     "interim": "`primary_purpose` on core section 3.1's two readings (largest revenue segment; more than half of revenue), decided only where both agree; revenue below that line counts in B3",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue below that line counts in B3",
      "cites": [
       "BSESH-C7"
      ]
@@ -344,7 +417,7 @@
      "term_id": "BSESH-Q6",
      "field": "sectors",
      "term": "B7's scope words: \"conventional financial services\" (Islamic providers out by the word \"conventional\"), \"non-halal food\", \"vulgar entertainment\" (music, cinema), \"narcotics\" (licensed medicines), and the chain link \"consumption\"",
-     "interim": "each name mapped to the closest activity id; music and cinema computed in and out of \"vulgar entertainment\", licensed medical narcotics in and out, each decided only where both agree; \"consumption\" read as selling for consumption on the premises (bars, casinos, restaurants serving the listed items); weapons and defence are not screened by this set, and the line says \"not named by the set\"",
+     "interim": "each name mapped to the closest activity id: conventional financial services to act_banking_interest and act_insurance_conventional, vulgar entertainment to act_adult_entertainment; \"consumption\" read as selling for consumption on the premises (bars, casinos, restaurants serving the listed items). Non-halal food other than pork, music and cinema (in or out of \"vulgar entertainment\") and narcotics are unscreened on that axis, never passed silently; weapons and defence are not screened by this set, and the line says \"not named by the set\"",
      "cites": [
       "BSESH-C7"
      ]

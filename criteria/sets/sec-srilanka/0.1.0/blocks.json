@@ -387,7 +387,131 @@
     "stock broking or share trading on Shari'ah non-compliant securities",
     "other activities deemed non-permissible by the SEC's accredited scholars"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its core business is interest-based banking (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C5"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its core business is conventional (commercial) insurance (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C6"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its core business is alcohol (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C7"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its core business is pork (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C7"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its core business is gambling (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C8"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its core business is adult entertainment (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C9"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its core business is tobacco (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C10"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "text": "its core business is arms and ammunition (conventional weapons) (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C11"
+     ]
+    },
+    "act_weapons_nuclear": {
+     "test": "primary_purpose",
+     "text": "its core business is nuclear weapons (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C11"
+     ]
+    },
+    "act_weapons_controversial": {
+     "test": "primary_purpose",
+     "text": "its core business is controversial weapons (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C11"
+     ]
+    },
+    "act_firearms_civilian": {
+     "test": "primary_purpose",
+     "text": "its core business is civilian firearms (Methodology A)",
+     "status": "open",
+     "term_id": "SECLK-Q9",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "SECLK-C4",
+      "SECLK-C11"
+     ]
+    }
+   },
    "notes": [
+    "eleven engine entries, the named activities that have an id, each on both readings; non-halal meat, dealing in non-compliant securities, music, film and the scholars' open class have none and are listed unscreened, never passed silently",
     "core business (\"mainly involved\"); non-core activity is measured through B3",
     "a public-perception test is applied by the scholars at sign-off: a note, never a value (SECLK-Q11)"
    ],
@@ -418,7 +542,7 @@
      "term_id": "SECLK-Q9",
      "field": "test",
      "term": "B7's test, \"mainly involved in ... core business\", and A(b)'s discretion over non-core activity",
-     "interim": "§3.1's rule for an undefined primary_purpose: compute both readings (the largest revenue segment; more than half of revenue), decided only where both agree. Revenue from an activity below that line counts in B3",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue from an activity below that line counts in B3",
      "cites": [
       "SECLK-C4",
       "SECLK-C15"
@@ -428,7 +552,7 @@
      "term_id": "SECLK-Q10",
      "field": "sectors",
      "term": "the open lists and undefined scopes: \"non-halal products or related products\"; \"Gaming\"; non-permissible \"Entertainment\"; tobacco \"related products\"; \"Other activities deemed non-permissible\"; and B3's closing \"etc.\"",
-     "interim": "pork, alcohol and non-halal meat (NEW, proposed act_food_non_halal, the gap the lists of psx-meezan, sc-malaysia-sac and ftse-idealratings already have) are counted; e-cigarettes and other nicotine products are counted as tobacco. Gaming is counted as gambling only. act_adult_entertainment is counted; act_music and act_cinema_film are computed in and out, decided only where both agree. Anything else is treated per §C5, as ftse-yasaar's non-exhaustive list is",
+     "interim": "pork and alcohol are counted; e-cigarettes and other nicotine products are counted as tobacco; gaming is counted as gambling only; act_adult_entertainment is counted; arms and ammunition is read as the three weapons ids and civilian firearms. Non-halal meat (proposed act_food_non_halal), dealing in non-compliant securities, act_music, act_cinema_film and anything else are unscreened on that axis, never passed silently",
      "cites": [
       "SECLK-C7",
       "SECLK-C13",

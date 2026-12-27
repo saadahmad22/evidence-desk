@@ -191,7 +191,8 @@
    "main_activity": "other"
   },
   "EX-KB9": {
-   "about": "invented (every figure invented): no figure in the run at all: every kib-shares test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every kib-shares test is N/A",
+   "main_activity": "other"
   },
   "EX-KB10": {
    "shares": 100,
@@ -216,6 +217,76 @@
    },
    "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the unexplained line and 6.0% with it (KIB-Q5 cautious bound), BORDERLINE",
    "main_activity": "other"
+  },
+  "EX-KB11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
+  },
+  "EX-KB12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-KB13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
   }
  },
  "cases": [
@@ -460,6 +531,71 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-kb11-alone",
+   "company": "EX-KB11",
+   "sets": [
+    "kib-shares"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "kib-shares": "FAIL"
+   },
+   "tests": {
+    "kib-shares": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-kb12-alone",
+   "company": "EX-KB12",
+   "sets": [
+    "kib-shares"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "kib-shares": "FAIL"
+   },
+   "tests": {
+    "kib-shares": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-kb13-alone",
+   "company": "EX-KB13",
+   "sets": [
+    "kib-shares"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "kib-shares": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "kib-shares": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "BORDERLINE",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED"
     }
    }
   }

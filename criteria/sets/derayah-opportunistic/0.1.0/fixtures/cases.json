@@ -191,7 +191,78 @@
    "main_activity": "other"
   },
   "EX-DO9": {
-   "about": "invented (every figure invented): no figure in the run at all: every derayah-opportunistic test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every derayah-opportunistic test is N/A",
+   "main_activity": "other"
+  },
+  "EX-DO10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
+  },
+  "EX-DO11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-DO12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
   }
  },
  "cases": [
@@ -390,6 +461,74 @@
      "B1/ratio": "FAIL",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-do10-alone",
+   "company": "EX-DO10",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-do11-alone",
+   "company": "EX-DO11",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "derayah-opportunistic": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-do12-alone",
+   "company": "EX-DO12",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "derayah-opportunistic": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_cinema_film": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_music": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
     }
    }
   }

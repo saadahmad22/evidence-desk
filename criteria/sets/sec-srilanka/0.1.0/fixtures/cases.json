@@ -215,7 +215,78 @@
    "main_activity": "other"
   },
   "EX-SL9": {
-   "about": "invented (every figure invented): no figure in the run at all: every SEC Sri Lanka test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every SEC Sri Lanka test is N/A",
+   "main_activity": "other"
+  },
+  "EX-SL11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 2000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "cash_non_earning": 100,
+    "rev_interest": 5,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
+  },
+  "EX-SL12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 2000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "cash_non_earning": 100,
+    "rev_interest": 5,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-SL13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 2000,
+    "avg_36m_month_end": 2000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 350,
+    "cash_non_earning": 100,
+    "rev_interest": 5
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
   }
  },
  "cases": [
@@ -474,6 +545,79 @@
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS",
      "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sl11-alone",
+   "company": "EX-SL11",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-sl12-alone",
+   "company": "EX-SL12",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sec-srilanka": "FAIL"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B4/floor": "PASS",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sl13-alone",
+   "company": "EX-SL13",
+   "sets": [
+    "sec-srilanka"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "sec-srilanka": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "sec-srilanka": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_firearms_civilian": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
     }
    }
   }

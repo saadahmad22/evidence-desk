@@ -12,7 +12,7 @@ is the tool's reading of the resolution, never the bank's list. In structure it 
 | B2 numerator | the total amount deposited at riba, any term | `deposits_interest_bearing`; the other interest-bearing assets open (KIB-Q3) |
 | B3 | revenue from a prohibited element, at most 5% of total revenues | `rev_*` lines; `revenue_readings` (KIB-Q4); undisclosed revenue (KIB-Q5); open lines: music, civilian firearms (KIB-Q7) |
 | B5 | the share's portion of the prohibited revenue, to the bank's charity fund | the larger of two readings (KIB-Q6); gains OPEN |
-| B7 | a permissible basic activity; articles that name no riba dealing or prohibited goods | `primary_purpose`, the list and the articles test (KIB-Q7) |
+| B7 | a permissible basic activity; articles that name no riba dealing or prohibited goods | six entries on both readings (largest segment, and more than half of revenue); tobacco, music, film, weapons and the articles test are listed unscreened (KIB-Q7) |
 | Index route | 2014/15 | not applied, printed as information (KIB-Q8) |
 
 - **Unscreened and open:** the articles test is a filing read by hand, never a PASS the engine gives; the gains of B5 are OPEN.

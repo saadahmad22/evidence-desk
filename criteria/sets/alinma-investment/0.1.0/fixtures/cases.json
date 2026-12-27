@@ -191,7 +191,8 @@
    "main_activity": "other"
   },
   "EX-AN9": {
-   "about": "invented (every figure invented): no figure in the run at all: every alinma-investment test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every alinma-investment test is N/A",
+   "main_activity": "other"
   },
   "EX-AN10": {
    "shares": 100,
@@ -215,6 +216,76 @@
    },
    "about": "invented (every figure invented): borrowing 33.9% of total assets and 30.8% of a market value of 1100: passes the text on the greater denominator, fails on total assets, so the engine reads BORDERLINE (ALNM-Q1)",
    "main_activity": "other"
+  },
+  "EX-AN11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
+  },
+  "EX-AN12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-AN13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
   }
  },
  "cases": [
@@ -459,6 +530,72 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-an11-alone",
+   "company": "EX-AN11",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-an12-alone",
+   "company": "EX-AN12",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alinma-investment": "FAIL"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-an13-alone",
+   "company": "EX-AN13",
+   "sets": [
+    "alinma-investment"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "alinma-investment": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "alinma-investment": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_insurance_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
     }
    }
   }

@@ -191,7 +191,8 @@
    "main_activity": "other"
   },
   "EX-SN9": {
-   "about": "invented (every figure invented): no figure in the run at all: every snb-capital test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every snb-capital test is N/A",
+   "main_activity": "other"
   },
   "EX-SN10": {
    "shares": 100,
@@ -215,6 +216,76 @@
    },
    "about": "invented (every figure invented): borrowing 34 on total assets 1000 but market value 1100: 30.9% of the greater denominator passes the text, 34% of total assets fails, so the engine reads BORDERLINE (SNBC-Q2)",
    "main_activity": "other"
+  },
+  "EX-SN11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 600
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
+  },
+  "EX-SN12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4,
+    "rev_gambling": 450
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "main_activity": "act_gambling",
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+  },
+  "EX-SN13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
   }
  },
  "cases": [
@@ -459,6 +530,71 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-sn11-alone",
+   "company": "EX-SN11",
+   "sets": [
+    "snb-capital"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "snb-capital": "FAIL"
+   },
+   "tests": {
+    "snb-capital": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-sn12-alone",
+   "company": "EX-SN12",
+   "sets": [
+    "snb-capital"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "snb-capital": "FAIL"
+   },
+   "tests": {
+    "snb-capital": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-sn13-alone",
+   "company": "EX-SN13",
+   "sets": [
+    "snb-capital"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "snb-capital": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "snb-capital": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
     }
    }
   }

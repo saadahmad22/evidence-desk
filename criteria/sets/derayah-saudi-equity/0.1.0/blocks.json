@@ -350,7 +350,100 @@
     "non-compliant entertainment: cinemas, music, pornography, non-compliant television or radio",
     "any other activity the board rules out (DRYS-Q10)"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is interest-based banking (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is conventional (commercial) insurance (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is alcohol (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is tobacco (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is gambling (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is pork (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is cinema and film (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is music (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its basic purpose or activity is adult entertainment (Annex 1)",
+     "status": "open",
+     "term_id": "DRYS-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "DRYS-C5"
+     ]
+    }
+   },
    "notes": [
+    "nine engine entries, the named activities that have an id, each on both readings; human-gene biotechnology, non-halal food other than pork, television and radio and the board's open class are listed unscreened (DRYS-Q10), never passed silently",
     "test: the company's basic purposes and activities (DRYS-Q6), whether making, marketing, promoting, transporting, selling or brokering",
     "the list is by way of example only (DRYS-Q10); doubt is referred to the board",
     "weapons and defence are not named; entity scope not stated: consolidated",
@@ -372,7 +465,7 @@
      "term_id": "DRYS-Q6",
      "field": "test",
      "term": "B7's \"basic purposes and activities\"",
-     "interim": "`primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree; revenue from the listed activities below the line counts in B3",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue from the listed activities below the line counts in B3",
      "cites": [
       "DRYS-C5"
      ]
@@ -390,7 +483,7 @@
      "term_id": "DRYS-Q10",
      "field": "sectors",
      "term": "B7's list is by way of example (\"not exhaustively\"), with an item for any other activity the board rules out",
-     "interim": "a revenue line the vocabulary marks non-compliant under no listed entry is treated per core section C5, as ftse-yasaar's non-exhaustive list is (as SNBC-Q5)",
+     "interim": "the listed activities that have an id are counted; human-gene biotechnology, non-halal food and drink other than pork, non-compliant television or radio and any other activity the board rules out are unscreened on that axis, never passed silently (as SNBC-Q5)",
      "cites": [
       "DRYS-C5"
      ]

@@ -18,8 +18,8 @@ READ FROM:     the Bosnian page https://bbi.ba/pravna-lica/investicije/bbi-sase-
 
 ## Exclusions by activity (bbi-sase)
 - B7 test: primary_purpose. Excluded: conventional finance: conventional banking and insurance; alcohol: production, packaging, processing, sale, distribution, marketing or any other related activity; pork and other non-halal food (BBI-Q8): production, packaging, processing, sale, distribution, marketing or any other related activity; entertainment: casino, gambling, cinema, music, pornography; hotels that do not have a halal certificate (BBI-Q7); tobacco: production or sale. [BBI-C9, BBI-C10, BBI-C11, BBI-C12, BBI-C13, BBI-C14, BBI-C15, BBI-C16]
-- B7 open (BBI-Q5): B7's list, "not definitive, a basic guide"; and B3's "activities prohibited in Islamic economics", which may reach beyond it; interim: the activity ids of the B7 row are counted; a company with revenue in another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) is reported unscreened on that axis, never passed silently (as FTSEY-Q2).
-- B7 open (BBI-Q6): B7's test, osnovna djelatnost (main / core activity); interim: primary_purpose, §C5's interim: the largest revenue segment, and more than half of revenue, decided only where both agree; revenue from the activity below that line goes to B3.
+- B7 open (BBI-Q5): B7's list, "not definitive, a basic guide"; and B3's "activities prohibited in Islamic economics", which may reach beyond it; interim: the activities of this set that have an id are counted; hotels, non-halal food other than pork, and another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) are unscreened on that axis, never passed silently (as FTSEY-Q2).
+- B7 open (BBI-Q6): B7's test, osnovna djelatnost (main / core activity); interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue from the activity below that line goes to B3.
 - B7 open (BBI-Q7): "hotels that do not have a halal certificate": which certificate, and how a filing shows it; interim: a company whose primary purpose is operating hotels is excluded unless its own filing states that its hotels hold a halal certificate from a named certifier (the burden rule); where only some are certified, BORDERLINE.
 - B7 open (BBI-Q8): "other non-halal food": which foods; interim: pork, and other non-halal food, counted on the whole chain (production, packaging, processing, sale, distribution, marketing or any other related activity); meat and poultry and products made with them whose filing states no halal certification (the burden rule); other foods are not counted; revenue below the core-business line goes to B3.
 - bbi-sase has no counterparty test.
@@ -106,11 +106,11 @@ BBI-Q4  B3 B3's numerator: whether a non-financial company's interest income cou
     cites:    BBI-C7, BBI-C11
 BBI-Q5  B7 B7's list, "not definitive, a basic guide"; and B3's "activities prohibited in Islamic economics", which may reach beyond it
     status:   OPEN
-    interim:  the activity ids of the B7 row are counted; a company with revenue in another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) is reported unscreened on that axis, never passed silently (as FTSEY-Q2)
+    interim:  the activities of this set that have an id are counted; hotels, non-halal food other than pork, and another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) are unscreened on that axis, never passed silently (as FTSEY-Q2)
     cites:    BBI-C16
 BBI-Q6  B7 B7's test, osnovna djelatnost (main / core activity)
     status:   OPEN
-    interim:  primary_purpose, §C5's interim: the largest revenue segment, and more than half of revenue, decided only where both agree; revenue from the activity below that line goes to B3
+    interim:  both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue from the activity below that line goes to B3
     cites:    BBI-C9, BBI-C10
 BBI-Q7  B7 "hotels that do not have a halal certificate": which certificate, and how a filing shows it
     status:   OPEN

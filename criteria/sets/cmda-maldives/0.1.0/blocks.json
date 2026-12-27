@@ -335,7 +335,54 @@
     "manufacture or sale of non-halal products or related products",
     "any other activity deemed non-permissible according to the Shari'ah principles"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "the core business is interest-based banking (s.4(a)1)",
+     "status": "open",
+     "term_id": "CMDA-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "CMDA-C4",
+      "CMDA-C5"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "the core business is gambling (s.4(a)1)",
+     "status": "open",
+     "term_id": "CMDA-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "CMDA-C4",
+      "CMDA-C6"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "the core business is pork (s.4(a)1)",
+     "status": "open",
+     "term_id": "CMDA-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "CMDA-C4",
+      "CMDA-C7"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "the core business is alcohol (s.4(a)1)",
+     "status": "open",
+     "term_id": "CMDA-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "CMDA-C4",
+      "CMDA-C7"
+     ]
+    }
+   },
    "notes": [
+    "four engine entries, the named activities with an id (CMDA-Q8), each on both readings (CMDA-Q7); non-halal food other than pork has no id, and it and the catch-all (d) are listed unscreened, never passed silently; revenue below that line counts in B3 (5%)",
     "weapons and defence, tobacco, music and conventional insurance are not named; entity_scope is not stated (consolidated)",
     "no exceptions are stated (no Islamic-institution exemption, no REIT rule)"
    ],
@@ -359,7 +406,7 @@
      "term_id": "CMDA-Q7",
      "field": "test",
      "term": "\"a substantial part\" of the business, undefined",
-     "interim": "No number of its own is needed. \"Core business\" is primary_purpose, with §C5's two readings (the largest revenue segment, and more than half of revenue), decided only where both agree. Every smaller share of s.4(a) revenue is tested by B3's ≤ 5% of total revenue, which s.4(b) applies to any company that has such an activity under either reading of CMDA-Q1. So any share that could be \"substantial\" already fails above 5%",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree. No number of its own is needed: every smaller share of s.4(a) revenue is tested by B3's ≤ 5% of total revenue, which s.4(b) applies to any company that has such an activity under either reading of CMDA-Q1, so any share that could be \"substantial\" already fails above 5%",
      "cites": [
       "CMDA-C4",
       "CMDA-C9"
@@ -369,7 +416,7 @@
      "term_id": "CMDA-Q8",
      "field": "sectors",
      "term": "B7's open edges: \"related products\" of non-halal products, and the catch-all (d); the English says \"deemed non-permissible according to the Shari'ah principles\"; the Dhivehi says declared by \"the relevant offices\", none named",
-     "interim": "Treated per §C5, as ftse-yasaar's non-exhaustive list and DFM-Q2 are. Each named item maps to the closest activity id: (a) act_banking_interest (the Dhivehi's wider \"financial services that contain riba\" taken, by caution), (b) act_gambling, (c) act_pork, act_alcohol and NEW, proposed act_food_non_halal. A revenue line the vocabulary marks non-compliant under no named item (weapons, tobacco, music, conventional insurance and the rest) is decided by §C5, as FRIR-Q2's interim decides such lines, never passed silently",
+     "interim": "act_banking_interest (a; the Dhivehi's wider \"financial services that contain riba\" taken, by caution), act_gambling (b), act_pork and act_alcohol (c) counted; non-halal food other than pork (proposed act_food_non_halal), \"related products\" and the catch-all (d) are unscreened on that axis, never passed silently",
      "cites": [
       "CMDA-C8",
       "CMDA-C7"

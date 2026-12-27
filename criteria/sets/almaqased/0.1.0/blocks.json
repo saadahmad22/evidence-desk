@@ -384,7 +384,36 @@
     "conventional commercial banks (act_banking_interest)",
     "commercial insurance (act_insurance_conventional); cooperative insurance is permitted (para 17)"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its main activity is interest-based banking (para 14, 17)",
+     "status": "open",
+     "term_id": "ALMQ-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALMQ-C3"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its main activity is conventional (commercial) insurance (para 14, 17)",
+     "status": "open",
+     "term_id": "ALMQ-Q7",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "ALMQ-C4"
+     ],
+     "exceptions": [
+      {
+       "id": "cooperative_insurance",
+       "text": "cooperative insurance is permitted (para 17)"
+      }
+     ]
+    }
+   },
    "notes": [
+    "two engine entries, the activities the study names, each on both readings (ALMQ-Q7); a company in another activity is listed unscreened, never passed silently; an insurer is exempt only where the run records it as cooperative",
     "the main (principal) activity decides (para 8, 14); no other activity is enumerated: every other activity is reported unscreened on that axis (ALMQ-Q7)",
     "banks with their own Shariah boards are outside the study (para 1)",
     "the public-sector exemption (para 18) is not taken (ALMQ-Q9)",

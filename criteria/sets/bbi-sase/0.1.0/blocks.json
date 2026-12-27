@@ -337,7 +337,109 @@
     "hotels that do not have a halal certificate (BBI-Q7)",
     "tobacco: production or sale"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its main activity is interest-based banking (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C11"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "its main activity is conventional (commercial) insurance (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C11"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its main activity is alcohol (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C12"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its main activity is pork (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C13"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its main activity is gambling (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C14"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "its main activity is cinema and film (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C14"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "its main activity is music (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C14"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "its main activity is adult entertainment (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C14"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "its main activity is tobacco (basic criteria)",
+     "status": "open",
+     "term_id": "BBI-Q6",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree",
+     "cites": [
+      "BBI-C9",
+      "BBI-C15"
+     ]
+    }
+   },
    "notes": [
+    "nine engine entries, the named activities that have an id, each on both readings; hotels and non-halal food other than pork have none (BBI-Q7, BBI-Q8) and are listed unscreened with every activity the text does not name, never passed silently",
     "core (main) business, osnovna djelatnost; weapons, defence and cannabis are not named",
     "the list is \"not definitive, a basic guide\" (BBI-Q5): an activity the text does not name is unscreened on that axis, never passed",
     "entity scope: consolidated"
@@ -365,7 +467,7 @@
      "term_id": "BBI-Q5",
      "field": "sectors",
      "term": "B7's list, \"not definitive, a basic guide\"; and B3's \"activities prohibited in Islamic economics\", which may reach beyond it",
-     "interim": "the activity ids of the B7 row are counted; a company with revenue in another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) is reported unscreened on that axis, never passed silently (as FTSEY-Q2)",
+     "interim": "the activities of this set that have an id are counted; hotels, non-halal food other than pork, and another activity of the closed vocabulary (the weapons ids, defence, recreational cannabis, excluded advertising, deferred gold and silver) are unscreened on that axis, never passed silently (as FTSEY-Q2)",
      "cites": [
       "BBI-C16"
      ]
@@ -374,7 +476,7 @@
      "term_id": "BBI-Q6",
      "field": "test",
      "term": "B7's test, osnovna djelatnost (main / core activity)",
-     "interim": "primary_purpose, §C5's interim: the largest revenue segment, and more than half of revenue, decided only where both agree; revenue from the activity below that line goes to B3",
+     "interim": "both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue from the activity below that line goes to B3",
      "cites": [
       "BBI-C9",
       "BBI-C10"

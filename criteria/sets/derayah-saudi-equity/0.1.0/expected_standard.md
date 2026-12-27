@@ -10,9 +10,9 @@ READ FROM:     the fund's terms https://web.derayah.com/wp-content/uploads/2023/
 
 ## Exclusions by activity (derayah-saudi-equity)
 - B7 test: primary_purpose. Excluded: financial services lending or distributing interest-based products: conventional banks, conventional insurers, interest-based lending (Islamic windows excepted, DRYS-Q8); alcohol and tobacco; betting and gambling, casinos and gambling-machine makers and suppliers; pork and non-halal food and drink; biotechnology manipulating, altering or cloning human genes (medical research excepted): no registry line, unscreened on that axis; non-compliant entertainment: cinemas, music, pornography, non-compliant television or radio; any other activity the board rules out (DRYS-Q10). [DRYS-C5]
-- B7 open (DRYS-Q6): B7's "basic purposes and activities"; interim: `primary_purpose` on core section 3.1's two readings (largest segment; more than half of revenue), decided only where both agree; revenue from the listed activities below the line counts in B3.
+- B7 open (DRYS-Q6): B7's "basic purposes and activities"; interim: both readings (§C5): the largest revenue segment, and more than half of revenue; decided only where both agree; revenue from the listed activities below the line counts in B3.
 - B7 open (DRYS-Q8): the Islamic-window exception, and the committee's unpublished approved list; interim: an Islamic window does not exempt a conventional bank (its revenue is excluded only from B3's numerator where the filing separates it); the list path is not used: a company passes only on the stated criteria, and the verdict line prints that the committee's list may admit others.
-- B7 open (DRYS-Q10): B7's list is by way of example ("not exhaustively"), with an item for any other activity the board rules out; interim: a revenue line the vocabulary marks non-compliant under no listed entry is treated per core section C5, as ftse-yasaar's non-exhaustive list is (as SNBC-Q5).
+- B7 open (DRYS-Q10): B7's list is by way of example ("not exhaustively"), with an item for any other activity the board rules out; interim: the listed activities that have an id are counted; human-gene biotechnology, non-halal food and drink other than pork, non-compliant television or radio and any other activity the board rules out are unscreened on that axis, never passed silently (as SNBC-Q5).
 - derayah-saudi-equity has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
 
@@ -119,7 +119,7 @@ DRYS-Q9  B6 B6: a holding whose Shariah status changes may have to be disposed o
     cites:    DRYS-C9
 DRYS-Q10  B7 B7's list is by way of example ("not exhaustively"), with an item for any other activity the board rules out
     status:   OPEN
-    interim:  a revenue line the vocabulary marks non-compliant under no listed entry is treated per core section C5, as ftse-yasaar's non-exhaustive list is (as SNBC-Q5)
+    interim:  the listed activities that have an id are counted; human-gene biotechnology, non-halal food and drink other than pork, non-compliant television or radio and any other activity the board rules out are unscreened on that axis, never passed silently (as SNBC-Q5)
     cites:    DRYS-C5
 ```
 <!-- set:derayah-saudi-equity@0.1.0 END -->
