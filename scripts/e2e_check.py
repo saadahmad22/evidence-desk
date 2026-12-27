@@ -73,6 +73,7 @@ def quick_path(files, key, cat, none=False):
     no tuned set. The fork then passes both setup_check.py and profile_check.py's quick limit."""
     files = dict(files)
     import setup_check
+    files['LEDGER/screen_ledger.md'] = setup_check.LEDGER_ONE.format('dic-screen@0.1.0', 'PASS')   # judged under this fork's one set
     files['INPUTS/standard.md'] = (f'SETS: dic-screen@0.1.0 ({setup_check.FALLBACK})\n' if none else 'SETS: dic-screen@0.1.0\n')
     lock = json.loads(files['modules.lock.json'])
     lock['modules'] = [m for m in lock['modules'] if m['id'] == 'criteria.dic-screen']

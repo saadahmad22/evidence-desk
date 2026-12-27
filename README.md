@@ -53,6 +53,7 @@ private, so use *Use this template → Private* where offered, or push a clone i
 /onboard quick  # the short setup, about ten questions: check whether a few companies you own pass a screen
 ```
 `/onboard --profile standard` moves you from the short setup to a fuller one later, and you lose no answer.
+`/onboard change screen` (or `holdings`, `sources`, `schedule`, ...) changes one answer and tells you what must be done again.
 Or by hand: `SETUP.md` §1–3 (it sends you to `INPUTS/CLAUDE.md` before you edit the inputs).
 
 **What you read: one page a week.** Every routine opens its decision PRs as *your* GitHub account, and GitHub
@@ -71,6 +72,13 @@ commit that wrote outside what that routine may write. Both Actions need the rep
 (`.claude/skills/`).
 
 Full walkthrough in **[`SETUP.md`](SETUP.md)**. Read **[`LESSONS.md`](LESSONS.md)** before relaxing any rule.
+
+**Built around US filings.** The script that reads balance sheets works for companies that file with the SEC, the US regulator;
+foreign companies that file there are read too, but some of their market-value tests print a typed N/A. A company that does not
+file there can be on your desk, and a run then reads its own reports page by page. The price script covers US stocks only.
+
+**Numbers you are not asked about:** the runs hold a few fixed limits (45 days, 25%, 70% and others). They are listed with the
+reason for each in [`REFERENCE/fixed_numbers.md`](REFERENCE/fixed_numbers.md); most are the original desk's habit.
 
 **Prices:** the market-value tests need your own `INPUTS/prices.csv` (recent closes; older month ends come from SEC fund
 filings). Without it they print a typed N/A ([SETUP.md](SETUP.md), section 2b).

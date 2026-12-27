@@ -47,7 +47,7 @@ file is shown back and kept, never asked again.
 ## Modes
 **`/onboard quick`** (the operator asks for the quick setup, or a few holdings checked and nothing more) → follow
 [`QUICK.md`](QUICK.md) and none of the groups below. **`/onboard --profile standard`** on a desk whose `modules.lock.json`
-profile is `quick@…` → `QUICK.md` § Upgrade. Otherwise this file, from Group 0.
+profile is `quick@…` → `QUICK.md` § Upgrade. **`/onboard change <topic>`** (one answer of a desk that is set up: the screen, holdings, sources, schedule, ...) → [`CHANGE.md`](CHANGE.md) and none of the groups below. Otherwise this file, from Group 0.
 
 **They did not say which** ("set this up for me") → first run `python3 scripts/quickstart.py --fork . --keep`: it lists kept answers → a short setup was
 begun and stopped; say so and go on in `QUICK.md`, asking nothing here. `nothing yet` → ask it before everything else, and before any file is written or any command of Group 0 is run,
@@ -569,7 +569,7 @@ Delete every fictional row.
     ticket will carry no investment case, and will say so). No answer → `required`.
 
 ## Group E — Sources → `INPUTS/sources.md` (from `sources.example.md`)
-16. **Which price / filings / news vendors do you want used?** Keep the shipped defaults unless they say
+16. **Which price / filings / news vendors do you want used?** Say first: *"This desk is built around US filings: a script reads companies that file with the SEC, the US regulator. Any other company is read by hand from its own reports, which is slower, and the price script covers US stocks only."* A holding listed outside the US (q.6) → name it, and ask where its reports are published. Keep the shipped defaults unless they say
     otherwise; add theirs with a known failure mode each. **Then, for every fund from q.6: the issuer's own
     daily holdings file** — URL, format (CSV / XLSX / an HTML table only), expected row count, and any quirk
     already seen (prior-day rows to filter; a file that reconciles above 100%). → § Filings, one `fund

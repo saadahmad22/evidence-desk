@@ -195,9 +195,14 @@ say so** — do not substitute a screen you happen to know.
 2. **Certified instruments are taken at face value.** If a third party certifies an instrument against your
    standard, mark it `PASS-CERTIFIED` and do not re-derive it. Screening it yourself means disagreeing with a
    certification you chose to rely on.
-3. **Re-screen only on a fired trigger** — a filing, a >25% price move, a named price trigger, or a corporate
-   action. Otherwise **carry the prior verdict forward untouched** and tag it as carried. Never rewrite a
-   verdict you did not re-derive in this run.
+3. **Re-screen only on a fired trigger** — a filing, a >25% price move, a named price trigger, a corporate
+   action, or a changed screen. Otherwise **carry the prior verdict forward untouched** and tag it as carried. Never rewrite a
+   verdict you did not re-derive in this run. **A changed screen is the one case where no verdict carries:** compare
+   the `Sets:` and `Policy:` in the header of `LEDGER/screen_ledger.md` with `SETS:` and `MULTI-SET POLICY:` in
+   `INPUTS/standard.md`, every run (`python3 scripts/setup_check.py .` does it and names the companies). When they differ,
+   a `PASS` or a `FAIL` there answers the old screen: propose each such row as `UNRATED`, its Basis `was <status> under
+   <old sets and policy>, <date>`, and the header with the new screen and `In force since: <today>` (the day the ledger took it up). A certified name keeps
+   its status and is listed: does its certificate answer the new screen?
 4. **A ratio with market value in its denominator is geared to price.** Say which direction, record the price
    at which it flips as a **named trigger**, and re-evaluate on a move. Reporting such a verdict without its
    price basis is reporting half of it.

@@ -60,7 +60,7 @@ def load_profile(path):
 
 
 def money_to_float(cell):
-    m = re.match(r'^\$([\d,]+(?:\.\d+)?)M\b', cell.strip())
+    m = re.match(r'^(?:\$|[A-Z]{3} )([\d,]+(?:\.\d+)?)M\b', cell.strip())          # a total-assets set prints the statement's own currency
     return float(m.group(1).replace(',', '')) * 1e6 if m else None
 
 

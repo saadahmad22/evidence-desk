@@ -131,7 +131,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | trade ticket | The written record of a proposed buy or sell with its reasons; a rule that constrains one gets a pointer in your portfolio file. | DESIGN.md:560 |
 | `B3` | The rule that a number you did not fetch is never written from memory; after one retry it is a typed N/A. | PROMPTS/_CORE.md:91 |
 | `C1` | The rule for what every screened instrument must state: its status, every ratio with its denominator and date, the standard used and the reason. | PROMPTS/_CORE.md:184 |
-| `C5` | The rule that an undefined term is decided by the order of authorities you declared, never left as an open question. | PROMPTS/_CORE.md:222 |
+| `C5` | The rule that an undefined term is decided by the order of authorities you declared, never left as an open question. | PROMPTS/_CORE.md:227 |
 | `D0` | The discovery step that lists everything you already own or watch, so none of it is proposed again. | PROMPTS/D_discovery.md:21 |
 | `D1` | The discovery step that reads your sources over the last 30 days, states how many issues it expected and how many it opened, and picks the themes. | PROMPTS/D_discovery.md:26 |
 | `M1` | The monthly step that reviews every theme ever logged and tests it against your two benchmarks over the full period. | PROMPTS/M_monthly.md:15 |

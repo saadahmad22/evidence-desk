@@ -934,20 +934,24 @@ def total_shares(vals):
 
 
 # ---------------------------------------------------------------------------------------------------- one ticker
-def latest_filing(cik, ua):
+ANNUAL_FORMS = ('10-K', '20-F', '40-F')
+ANNUAL_DAYS = 460       # a year, plus the 90 days a 10-K may take, plus a few: an annual report older than this is not the latest one
+
+
+def latest_filing(cik, ua, annual=False):
     sub = json.loads(get(f'https://data.sec.gov/submissions/CIK{cik:010d}.json', ua))
     r = sub['filings']['recent']
     for i, form in enumerate(r['form']):                      # newest first; amendments (10-Q/A) are partial: skipped
-        if form in ('10-Q', '10-K', '20-F', '40-F'):
+        if form in (ANNUAL_FORMS if annual else ('10-Q', *ANNUAL_FORMS)):
             return {'company': sub.get('name'), 'form': form, 'accession': r['accessionNumber'][i],
                     'filed': r['filingDate'][i], 'period': r['reportDate'][i]}
     return None
 
 
-def screen(tk, cik, ua, price=None, market_value=None, facts=False):
-    f = latest_filing(cik, ua)
+def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False):
+    f = latest_filing(cik, ua, annual)
     if not f:
-        return {'ticker': tk, 'cik': cik, 'error': 'no 10-Q / 10-K / 20-F / 40-F on EDGAR'}
+        return {'ticker': tk, 'cik': cik, 'error': f'no {"" if annual else "10-Q / "}10-K / 20-F / 40-F on EDGAR'}
     base = f'https://www.sec.gov/Archives/edgar/data/{cik}/{f["accession"].replace("-", "")}/'
     reps = parse_filing_summary(get(base + 'FilingSummary.xml', ua))
     out = {'ticker': tk, 'cik': cik, **f, 'evidence': {'filing_index': f'{base}{f["accession"]}-index.htm'}}
@@ -1028,7 +1032,7 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False):
         checks.append(f'{f["form"]}: IFRS captions — the classes are less reliable; read the statement')
     try:
         age = (dt.date.today() - dt.date.fromisoformat(f['period'])).days
-        if age > 200:
+        if age > (ANNUAL_DAYS if annual else 200):
             checks.append(f'the latest statement is {age} days old: a newer filing may be due or late — check EDGAR')
     except (TypeError, ValueError):
         pass
@@ -1146,6 +1150,18 @@ def selftest():
            {'side': 'liability', 'caption': 'Long-term debt and finance lease obligations', 'tag': 'ex:DebtAndLeases',
             'value': 1e9, 'class': 'debt'}], ofacts), [])
     expect('...nothing when no fact is tagged', hidden_finance_leases(orcl, dict.fromkeys(FIN_LEASE_TAGS)), [])
+    real_get = globals()['get']
+    # --annual: a standard that reads audited accounts gets the newest 10-K, 20-F or 40-F, never the 10-Q or an amendment above it
+    recent = {'form': ['8-K', '10-Q', '10-K/A', '10-K', '10-Q'], 'accessionNumber': ['a0', 'a1', 'a2', 'a3', 'a4'],
+              'filingDate': [''] * 5, 'reportDate': ['', '2026-06-30', '2025-12-31', '2025-12-31', '2025-09-30']}
+    try:
+        globals()['get'] = lambda url, ua: json.dumps({'name': 'EX', 'filings': {'recent': recent}})
+        expect('the latest statement is the 10-Q', latest_filing(1, 'x')['accession'], 'a1')
+        expect('--annual reads the 10-K behind it, not its amendment', latest_filing(1, 'x', True)['accession'], 'a3')
+        recent['form'] = ['8-K', '10-Q', '10-Q', '10-Q', '10-Q']
+        expect('--annual with no annual report on file reads nothing', latest_filing(1, 'x', True), None)
+    finally:
+        globals()['get'] = real_get
     # EX-20F (made up: a foreign private issuer whose par is in euros): the common-stock row's parenthetical names preferred
     # shares authorized and none issued; it is not a hybrid.
     expect('equity: preferred only in a parenthetical, common-stock tag (EX-20F)', classify('equity', 'Ordinary shares (preferred '
@@ -1773,6 +1789,8 @@ def main():
                     help="the run's own cited quote; market value = price × cover-page shares")
     ap.add_argument('--market-value', action='append', default=[], metavar='TICKER=VALUE',
                     help='any denominator your standard names (e.g. a trailing average), in the statement currency')
+    ap.add_argument('--annual', action='store_true',
+                    help='read the latest audited annual report (10-K, 20-F, 40-F), never a 10-Q: for a standard that reads audited accounts')
     ap.add_argument('--out-dir', help='write DIR/<TICKER>.json per ticker instead of one document on stdout')
     ap.add_argument('--facts', action='store_true', help='also read ' + ', '.join(FACT_INPUTS) + " from the filing's XBRL facts "
                     '(two more requests a ticker): the inputs of a set that divides by book equity or counts interest expense')
@@ -1791,7 +1809,7 @@ def main():
     for raw in a.tickers:
         tk = raw.strip().upper().replace('.', '-')
         try:
-            results[tk] = (screen(tk, cik[tk], ua, prices.get(tk), mvs.get(tk), a.facts) if tk in cik
+            results[tk] = (screen(tk, cik[tk], ua, prices.get(tk), mvs.get(tk), a.facts, a.annual) if tk in cik
                            else {'ticker': tk, 'error': 'not in the SEC ticker map (not an SEC registrant?)'})
         except Exception as e:                                 # one bad filing must not lose the others
             results[tk] = {'ticker': tk, 'error': f'{type(e).__name__}: {e}'[:300]}

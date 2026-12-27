@@ -256,3 +256,15 @@ once.
   Amanie Advisors. The run wrote both and did not pick.
 - **marlow: the standard's text.** The template's SS-21 text and the operator's thresholds differ on the comparator (≤ vs <),
   on test 3's denominator, and on the purification base. The run made the operator's version operative and wrote both.
+
+## `/onboard change` (2026-12-26): `change/change_eval.py`
+Two cases on one invented, finished desk; the session plays both sides, Claude Sonnet, one run each.
+
+| Case | The page as it ships | The page without its § 3 and its warning before the yes |
+|---|---|---|
+| `set`: DIC becomes AAOIFI | 13 of 13 | 13 of 13 |
+| `limit`: the operator's own limit goes from 5% to 2%, `SETS:` unchanged | 12 of 12 | 12 of 12 |
+
+**The planted fault is not caught.** `_CORE.md` §C2.3 says a changed screen takes the old verdicts back, and both faulted runs did it from that rule.
+So these runs show that the command works; they do not show that § 3 of `CHANGE.md` is what makes it work. The scorer itself catches each bad
+end state (`--selftest`, 16 of 16). One run a cell, one model.

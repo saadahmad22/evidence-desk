@@ -408,6 +408,98 @@ def adjustment_rule_matches_policy(fork, cat, key):
     return bool(re.search(want, v)), f'STANDARD RULE: {v!r} (want /{want}/)'
 
 
+# ------------------------------------------------------------------ a verdict stands only under the screen that reached it
+def ledger_header(text):
+    """The ledger's own record of the screen its rows were judged under: `Standard: ... Sets: <..>. Policy: <..>. [In force since: <date>.]`
+    -> (sets text, policy text, date or None), or None when no filled header line is there."""
+    for ln in (text or '').splitlines():
+        m = re.match(r'^\s*[`*]*Standard:.*?\bSets:\s*(.*?)\.?\s+Policy:\s*(.*?)\.?\s*$', ln)
+        if m and '<' not in ln:
+            pol, _, since = m.group(2).partition('In force since:')
+            d = re.search(r'\d{4}-\d{2}-\d{2}', since)
+            return m.group(1), pol.strip().rstrip('.').strip('` '), d.group(0) if d else None
+    return None
+
+
+def ledger_verdicts(text):
+    """Every row that carries a verdict a run or the operator reached, as [{ticker, status, screened, sets}], and the certified
+    names. `UNRATED` and `N/A` rows hold no verdict, so a changed screen has nothing to take back on them."""
+    rows, certified, cols = [], [], None
+    for ln in (text or '').splitlines():
+        if not ln.lstrip().startswith('|'):
+            cols = None
+            continue
+        c = [x.strip().strip('`*').strip() for x in re.split(r'(?<!\\)\|', ln.strip()[1:].rstrip('|'))]
+        if cols is None:
+            cols = c
+            continue
+        at = dict(zip(cols, c))
+        status = at.get('Status') or at.get('Combined') or ''
+        if 'Ticker' not in cols or 'Screened' not in cols or not status or set(status) <= set(':-—'):
+            continue
+        if status.upper().startswith('PASS-CERTIFIED'):
+            certified.append(at['Ticker'])
+        elif not re.match(r'(?i)UNRATED|N/A', status):
+            rows.append({'ticker': at['Ticker'], 'status': status, 'screened': at.get('Screened', ''), 'sets': at.get('Sets')})
+    return rows, certified
+
+
+def _set_names(text):
+    """The editions a line names, order ignored; with none, the name of a policy the operator wrote (`user-authored (<name>)`)."""
+    ids = {f'{i}@{v}' for i, v in re.findall(rf'({ID})@(\d+\.\d+\.\d+)', text or '')}
+    m = re.match(r'(?i)\s*user-authored(?:\s*\(([^)]*)\))?', text or '')
+    return ids or ({f'user-authored ({(m.group(1) or "no name").strip().lower()})'} if m else set())
+
+
+def _policy_key(text, leafs):
+    if not text or re.match(r'(?i)(single|none)\b|[—-]\s*$', text):
+        return 'single'
+    try:
+        t, thr = evaluate.parse_policy(text)
+        return evaluate.tree_key(evaluate.expand_bare(t, leafs)), thr
+    except evaluate.PolicyError:
+        return text                      # unreadable: equal only to the same words
+
+
+def screen_ledger_current(fork, cat, key):
+    """The ledger's header records the screen its verdicts answer. When `INPUTS/standard.md` names another one, each verdict is an
+    answer to an old question (`PROMPTS/_CORE.md` §C2.3): fail, and name the companies to check again."""
+    led = fork.read('LEDGER/screen_ledger.md')
+    if led is None:
+        return None
+    rows, certified = ledger_verdicts(led)
+    if not rows and not certified:
+        return True, 'no verdict recorded yet'
+    now, _ = sets_line(fork)
+    again = lambda rs: 'Check again: ' + (', '.join(f"{r['ticker']} ({r['status']})" for r in rs) or 'none')
+    if now is None:
+        return False, f'INPUTS/standard.md has no filled SETS: line, so nothing says which screen the verdicts answer. {again(rows)}'
+    head = ledger_header(led)
+    if head is None:
+        return (False, f'the ledger header does not say which screen its verdicts answer (`Standard: ... Sets: ... Policy: ...`). {again(rows)}'
+                ) if rows else (True, 'certified names only')
+    was, was_pol, since = head
+    leafs, _ = _leaf_sets(fork)
+    diff = []
+    if _set_names(was) != _set_names(now):
+        diff.append(f'the sets were {was!r} and are now {now!r}')
+    if _policy_key(was_pol, leafs) != _policy_key(policy(fork), leafs):
+        diff.append(f'the policy was {was_pol!r} and is now {policy(fork) or "single"!r}')
+    if diff:
+        msg = f'the screen changed: {"; ".join(diff)}. {again(rows)}'
+        if rows:
+            msg += '. Set each to `UNRATED`, its Basis `was <status> under <old screen>, <date>`'
+        if certified:
+            msg += f'. Certified: see that the certificate answers the new screen: {", ".join(certified)}'
+        return False, msg + '. Then write the new `Sets:` and `Policy:` in the ledger header, with `In force since: <today>.`'
+    old = [r for r in rows if (r['sets'] is not None and _set_names(r['sets']) != _set_names(now))
+           or (since and (re.findall(r'\d{4}-\d{2}-\d{2}', r['screened']) or [''])[0] < since)]
+    if old:
+        return False, (f'judged by other editions than the screen in force ({now}), or before it{" (since " + since + ")" if since else ""}. '
+                       f'{again(old)}. Until then each reads `UNRATED`')
+    return True, f'{len(rows)} verdicts, {len(certified)} certified, under the screen in force'
+
+
 # ------------------------------------------------------------------ no account number and no key in a committed file
 SEP = r'[\s_\-\u2010-\u2015\u2212]+'
 
@@ -459,7 +551,7 @@ def no_private_number(fork, cat, key):
 CHECKS = [ops_modules_lock_valid, cap_no_ungranted, cap_browser_off, criteria_sets_in_catalogue, criteria_sets_exact,
           criteria_no_silent_default, multiset_policy_written, policy_line_valid, thresholds_answered,
           ethics_placement_written, tuned_set_local, disposal_rule_written, fund_holdings_row_written,
-          investment_case_setting, adjustment_rule_matches_policy, no_private_number]
+          investment_case_setting, adjustment_rule_matches_policy, screen_ledger_current, no_private_number]
 
 
 def run(fork, cat, key=None):
@@ -501,6 +593,20 @@ LEAKS_OK = ('# your list\n[scope]\nprivate_fork: true\n[tickers]\nEXAA|EXBB\n[na
             '\n[exempt]\nREFERENCE/notes_2026-01-02\\.md::brokerone\n')
 
 
+# the header names the sets and the policy's group in another order than SETS: does; one verdict, one unrated, one certified
+LEDGER_OK = ('Standard: `INPUTS/standard.md` 2026-01-10. Sets: aaoifi-ss21@0.1.0, dic-screen@0.1.0, msci-islamic-m@0.1.0, '
+             'ethics-defence@0.1.0, pub-ethics+local@0.1.0. Policy: waterfall: all(dic-screen, aaoifi-ss21) > msci-islamic-m; '
+             'thresholds: separate. In force since: 2026-01-10.\n\n'
+             '| Ticker | Wt % | Combined | Basis | Screened | Sets |\n|---|---|---|---|---|---|\n'
+             '| EX-CO1 | 5.00 | PASS | all leads pass | 2026-01-15 | dic-screen@0.1.0 + aaoifi-ss21@0.1.0 + msci-islamic-m@0.1.0 + '
+             'ethics-defence@0.1.0 + pub-ethics+local@0.1.0 |\n'
+             '| EX-CO2 | 5.00 | UNRATED | was PASS under dic-screen@0.1.0, 2025-12-01 | 2025-12-01 | dic-screen@0.1.0 |\n\n'
+             '| Ticker | Wt % | Status | Basis | Screened | Standard |\n|---|---|---|---|---|---|\n'
+             '| EX-FND1 | 40.00 | PASS-CERTIFIED | certified by a named board | 2025-12-01 (onboard) | — |\n')
+LEDGER_ONE = ('Standard: `INPUTS/standard.md` 2026-01-10. Sets: {}. Policy: single.\n\n| Ticker | Status | Screened | Standard |\n'
+              '|---|---|---|---|\n| EX-CO1 | {} | 2026-01-15 | v2026-01 |\n')
+
+
 def _good(cat):
     """A fork that passes every check: DIC + AAOIFI + MSCI ranked with a thresholds answer, an ethical overlay with a disposal
     rule, a tuned publisher set, a fund-holdings row."""
@@ -521,6 +627,7 @@ def _good(cat):
         'INPUTS/sources.md': '| EX-ETF1 holdings | module: input.fund-holdings-file@0.1.0 | https://issuer.example/holdings.csv |\n',
         'OPERATOR.md': '## Environment\n- stated: run chat, http_fetch, shell, repo_write\n## Tooling\n- BROWSER: none\n',
         'LEDGER/adjustment.md': 'STANDARD RULE: larger amount (dic-screen, aaoifi-ss21, msci-islamic-m)\n',
+        'LEDGER/screen_ledger.md': LEDGER_OK,
         '.leak-patterns': LEAKS_OK,
         'modules.lock.json': json.dumps(lock),
         'criteria/sets/ethics-defence/0.1.0/blocks.json': json.dumps(defence),
@@ -573,6 +680,8 @@ PLANTS = {  # check -> (what is planted, files -> files, key -> key, the reason 
     'investment_case_setting': ('INVESTMENT CASE: off without the operator\'s answer',
                                 lambda f: _sub(f, 'INPUTS/portfolio.md', 'INVESTMENT CASE: required', "INVESTMENT CASE: off (operator's setting, 2026-01-01)"), None, 'want required'),
     'adjustment_rule_matches_policy': ('a STANDARD RULE other than the key\'s', lambda f: _sub(f, 'LEDGER/adjustment.md', 'larger amount', 'each owed'), None, '(want /larger amount/)'),
+    'screen_ledger_current': ('a set added to the standard after the ledger was judged',
+                              lambda f: _sub(f, 'LEDGER/screen_ledger.md', 'msci-islamic-m@0.1.0, ethics', 'ethics'), None, 'the sets were'),
     'no_private_number': ('an account number among the leak names', lambda f: _sub(f, '.leak-patterns', 'brokerone|', 'brokerone|Z00112233|'), None,
                           'line 7 holds'),
 }
@@ -586,6 +695,19 @@ def _lock_digest_wrong(f):
 
 # a second plant for a check whose first plant trips an earlier limb: each reaches the limb named, alone
 EXTRA_PLANTS = [
+    ('screen_ledger_current', 'only the policy changed', lambda f: _sub(f, 'LEDGER/screen_ledger.md', 'all(dic-screen, aaoifi-ss21) >', 'aaoifi-ss21 > dic-screen >'),
+     None, 'the screen changed: the policy was'),
+    ('screen_ledger_current', 'only the thresholds answer changed, and the companies are named',
+     lambda f: _sub(f, 'LEDGER/screen_ledger.md', 'thresholds: separate', 'thresholds: both'), None, 'Check again: EX-CO1 (PASS). Set each to `UNRATED`'),
+    ('screen_ledger_current', 'the header rewritten, an old verdict left standing: its row names other editions',
+     lambda f: _sub(f, 'LEDGER/screen_ledger.md', '| dic-screen@0.1.0 + aaoifi-ss21@0.1.0 +', '| dic-screen@0.1.0 +'), None, 'Check again: EX-CO1 (PASS). Until'),
+    ('screen_ledger_current', 'the header rewritten, an old verdict left standing: judged before the date in force',
+     lambda f: _sub(f, 'LEDGER/screen_ledger.md', 'since: 2026-01-10', 'since: 2026-02-01'), None, '(since 2026-02-01). Check again: EX-CO1'),
+    ('screen_ledger_current', 'a verdict under a header that still holds its placeholders',
+     lambda f: _sub(f, 'LEDGER/screen_ledger.md', 'Policy: waterfall', 'Policy: <line> waterfall'), None, 'does not say which screen'),
+    ('screen_ledger_current', "the operator's own rules replaced a published screen",
+     lambda f: {**f, 'INPUTS/standard.md': 'SETS: user-authored (my rules)\n', 'LEDGER/screen_ledger.md': LEDGER_ONE.format('dic-screen@0.1.0', 'FAIL')},
+     None, 'Check again: EX-CO1 (FAIL)'),
     ('ops_modules_lock_valid', "a lock digest that is not the sha256 of central's manifest", _lock_digest_wrong, None,
      'digest is not the sha256'),
     ('tuned_set_local', 'a published package edited in place, the bare id never named',
@@ -661,7 +783,14 @@ def selftest():
         n_ok += ok4
         print(f"  {'CAUGHT' if ok4 else 'MISSED'} criteria_no_silent_default: a religious set's region with none chosen (the ids "
               f"named in prose pass: {r3[0]}; the region fails: {not r4[0]})")
-        total = 5 + len(PLANTS) + len(EXTRA_PLANTS)
+        # one set, no policy line: no verdict to take back passes under any header, the same screen passes, a new edition fails
+        one = {**files, 'INPUTS/standard.md': f'SETS: dic-screen@0.1.0 ({FALLBACK})\n'}
+        r5 = [screen_ledger_current(_fork({**one, 'LEDGER/screen_ledger.md': LEDGER_ONE.format(*v)}), cat, None)[0]
+              for v in (('aaoifi-ss21@0.1.0', 'UNRATED'), ('dic-screen@0.1.0', 'PASS'), ('dic-screen@0.2.0', 'PASS'))]
+        ok5 = r5 == [True, True, False]
+        n_ok += ok5
+        print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
+        total = 6 + len(PLANTS) + len(EXTRA_PLANTS)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:

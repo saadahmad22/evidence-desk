@@ -133,7 +133,7 @@ Flag every row with `Wk %` ≥ +5% or ≤ −5%. For each:
 
 ## W4 — SCREEN DELTA
 
-Triggers: **status is `UNRATED`** (never screened), earnings released, major acquisition, large debt raise,
+Triggers: **status is `UNRATED`** (never screened, or the screen changed: `_CORE` §C2.3), earnings released, major acquisition, large debt raise,
 or a >25% price move since the last screen (if market value is the denominator, price alone can flip a ratio).
 
 **Bootstrap rule — needed on first setup, and again for every new position:** while any holding is `UNRATED`,

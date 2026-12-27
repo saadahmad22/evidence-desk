@@ -336,6 +336,13 @@ def identifying(a):
     return [a['commit_name'], a['commit_email'] if setup_check.private_number(handle) else handle, *a['leak_names']]
 
 
+# question 6, one sentence a set: what is compared with what, and whether a price list is needed
+SET_SAID = {'dic-screen': "compares a company's debt and interest-earning money with its stock-market value, so it needs your own "
+                          'price list (INPUTS/prices.csv).',
+            'derayah-opportunistic': "is one public Saudi equity fund's screen: it compares a company's debt, every lease included, and its cash "
+                                     "and interest-earning money with its total assets from its latest audited annual report, so it needs no price list."}
+
+
 def lock_entries(a, stated):
     mods, out = modules(), []
     sid = a['set'] or 'dic-screen'
@@ -857,8 +864,9 @@ def interview(ask=input, say=print, a=None, save=lambda a: None):
     put('holdings', holdings)
 
     def screen():
-        say(f'Q6. Which screen should check your holdings? Pick one the S job runs ({", ".join(sorted(run_s.SET_VERSION))}), or none: '
-            'with none, the DIC screen applies (the default). Under DIC the market-cap tests need your own INPUTS/prices.csv.')
+        say('Q6. Which screen should check your holdings? Pick one, or none: with none, the DIC screen applies (the default).')
+        for sid in sorted(run_s.SET_VERSION):
+            say(f'    {sid}: {SET_SAID[sid]}')
         return typed('set', ask('    ').strip().lower() or 'none')
     if 'set' not in a:
         put('set', screen)
@@ -1415,6 +1423,17 @@ def selftest():
         refused('a public repo', repo_private=False)
         refused('a personal email', commit_email='ex@example.com')
         refused('a set the S job cannot run', set='aaoifi-ss21')
+        refused('two sets', set=['dic-screen', 'derayah-opportunistic'])
+        want(sorted(SET_SAID) == sorted(run_s.SET_VERSION), 'question 6 lacks a sentence for a set the S job runs')
+        d3 = _fork(tmp, 'by-assets')
+        write(d3, build(d3, _answers(set='derayah-opportunistic')))
+        ok, out = check_desk(d3)
+        std3 = (d3 / 'INPUTS/standard.md').read_text()
+        want(ok and 'SETS: derayah-opportunistic@0.1.0\n' in std3 and 'set:derayah-opportunistic@0.1.0 BEGIN' in std3 and setup_check.FALLBACK not in std3,
+             'the derayah-opportunistic desk fails setup_check, or its standard is not composed: '
+             + ' '.join(x for x in out.splitlines() if x.startswith('FAIL'))[:300])
+        rep3, _ = run_s.run(d3, '2026-02-01', screen_dir=ROOT / 'scripts/fixtures/run_s/screens', verify=False)
+        want('## Screen: B1 and B2 divide by TOTAL ASSETS' in rep3.read_text(), 'run_s does not run on the derayah-opportunistic desk')
         refused('a bad holdings line', holdings='EX-AAA,ten,Acct-A,2026-01-30')
         refused('an impossible date', today='2026-02-30')
         refused('an unknown field', shoe_size=1)

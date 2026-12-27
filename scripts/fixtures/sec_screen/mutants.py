@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.normpath(os.path.join(HERE, '..', '..', 'sec_balance_sheet_screen.py'))
 
 MUTANTS = {
+    '--annual reads a 10-Q (unaudited accounts under a standard that reads audited ones)':
+        ("(ANNUAL_FORMS if annual else ('10-Q', *ANNUAL_FORMS))", "('10-Q', *ANNUAL_FORMS)"),
     'invented-number: a debt figure no source row carries (a constant added to the debt sum)':
         ("    debt = tot('liability', 'debt')\n", "    debt = tot('liability', 'debt') + 1_000_000.0\n"),
     'kind rule off (a debt row equal to rows of other kinds is their subtotal: EX-LTD)':
