@@ -18,7 +18,7 @@ READ FROM:     the fund's terms https://web.derayah.com/wp-content/uploads/2024/
 
 ## Exclusions by activity (derayah-opportunistic)
 - B7 test: primary_purpose. Excluded: financial services lending or distributing interest-based products: conventional banks, conventional insurers, interest-based lending (Islamic windows excepted, DRYO-Q6); alcohol and tobacco; betting and gambling, casinos and gambling-machine makers and suppliers; pork and non-halal food and drink; biotechnology manipulating, altering or cloning human genes (medical research excepted): no registry line, unscreened on that axis; non-compliant entertainment: cinemas, music, pornography, non-compliant television or radio; any other activity the committee rules out. [DRYO-C7]
-- B7 open (DRYO-Q4): B7's "core business"; interim: the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently and is unscreened on that axis except through B3's reading (b); so are the listed activities that have no id.
+- B7 open (DRYO-Q4): B7's "core business"; interim: the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently, as its own entry over all of them together; the listed activities that have no id are unscreened on that axis.
 - B7 open (DRYO-Q6): the Islamic-window exception ("except Islamic windows"): how a window exempts a conventional lender; interim: an Islamic window does not exempt a conventional bank; its revenue is excluded only from B7's 5% test where the filing separates it (as DRYS-Q8's first half).
 - derayah-opportunistic has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
@@ -98,7 +98,7 @@ DRYO-Q3  B1 open lines:  (also B1)
     cites:    DRYO-C1
 DRYO-Q4  B7 B7's "core business"
     status:   OPEN
-    interim:  the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently and is unscreened on that axis except through B3's reading (b); so are the listed activities that have no id
+    interim:  the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently, as its own entry over all of them together; the listed activities that have no id are unscreened on that axis
     cites:    DRYO-C7
 DRYO-Q5  B5 B5 for a holder: days held, and gains
     status:   OPEN
@@ -129,11 +129,11 @@ manager's Saudi Equities Fund carries a different screen (`derayah-saudi-equity`
 | B3 | income from non-compliant investments, 5% or more fails, no denominator | `rev_interest`; revenue two ways (DRYO-Q1); numerator two ways (DRYO-Q2) |
 | B5 | income per share x shares held, to charity | `base` (DRYO-Q5); gains OPEN |
 | B6 | no deadline; every trade pre-approved; yearly audit | `sale_timing` (DRYO-Q7) |
-| B7 | core business or more than 5% of annual revenue, cumulative | `primary_purpose` (DRYO-Q4); the Islamic window (DRYO-Q6) |
+| B7 | core business or more than 5% of annual revenue, cumulative | nine core-business entries on both readings (largest segment, and more than half of revenue) (DRYO-Q4); the 5% limb over all of them together (`act_all_listed`), where an unread line holds the result; the activities without an id are listed unscreened; an Islamic window does not exempt a bank (DRYO-Q6) |
 
 - **Comparator.** The text says "equal to or above fails": exactly 30% of total assets fails here, where a line of at most 30% would pass. Debt at 31%
   of total assets passes `ftse-yasaar` and `bbi-sase` (under 33.333%) and fails here. Debt 40 on total assets 100 and market capitalisation 200 passes
   `derayah-saudi-equity` (20% of the greater) and fails here (40% of total assets).
-- **Unscreened and open:** the 5% revenue limb of B7 is a filing read by hand except through B3's reading (b); the biotechnology entry has no registry
+- **Unscreened and open:** the biotechnology entry has no registry
   line; B5's gains are OPEN; B3 prints that the text states no denominator.
 - **Closest sets.** `derayah-saudi-equity` (same manager, greater-of denominator) and `snb-capital`.

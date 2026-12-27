@@ -13,7 +13,7 @@ never a silent drop.
 | B2 numerator | interest-bearing investments (no term named) | `money_market_funds`, `government_securities`, `commercial_paper`, `debt_securities` |
 | B3 numerator | non-compliant activities; operating and non-operating interest income | `rev_impermissible_activity`, `rev_interest` |
 | B3 denominator | total income: total revenue or sales plus operating and non-operating interest | `total_income` (open term FRIR-Q1) |
-| B7 sectors | twelve named sources, tested inside B3's one test | the sector list (open term FRIR-Q4) |
+| B7 sectors | twelve named sources, tested inside B3's one test | the sector list (open term FRIR-Q4). All listed activities are added up against the limit (`act_all_listed`); an unread line holds the result, and what has no revenue line is listed unscreened |
 | B9 | preferred shares | the conduct rule |
 | B10 numerator | cash, deposits and receivables | `cash_non_earning`, `deposits_interest_bearing`, `receivables` |
 | B10 denominator | total assets | `total_assets` |

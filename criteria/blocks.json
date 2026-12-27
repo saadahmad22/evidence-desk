@@ -35,7 +35,8 @@
    "note": "one entry per excluded activity (OQ 14a, design/ethics-sets.md §1): `entries` maps an id from `activities` below to {test, share | count, chain, entity_scope, exceptions, types, status, term_id, interim, text, cites}. A package read at step 3 may still carry its set's own words in `sectors`; an entry is the form evaluate.py tests",
    "entry_fields": {
     "test": "one of `b7_tests`; the set's own word, never upgraded",
-    "share": "{numerator_classes: [rev_* lines], denominator: total_revenue | total_income | segment_revenue, comparator, threshold}; only for revenue_share",
+    "share": "{numerator_classes: [rev_* lines], denominator: total_revenue | total_income | segment_revenue | revenue_readings, comparator, threshold}; only for revenue_share and pooled_revenue_share, which adds open_classes: [lines the text may or may not name]",
+    "no_line": "what the text lists and no revenue line measures, in words; only for pooled_revenue_share",
     "count": "{metric, comparator, threshold, scope_rule, extra?: {metric, comparator, threshold}}; only for count",
     "chain": "subset of production, distribution, retail, supply, licensing, services",
     "entity_scope": "consolidated (default) | consolidated+controlled_funds | look_through >= <x>%",
@@ -139,8 +140,15 @@
   "sole_purpose": "the text's own words; read as all of revenue only where the text says so, else an open term",
   "primary_purpose": "the text's own words; where undefined, an open term whose interim (§C5) is both readings: the largest revenue segment, and more than half of revenue, decided only where both agree",
   "revenue_share": "a share of the denominator, `share` gives the lines and the line",
+  "pooled_revenue_share": "the listed activities together as a share of the denominator, on the one entry `act_all_listed`: `share` gives the lines counted, the lines read both ways and the line; `no_line` names what no line measures; a line the run did not read holds the result, never a zero",
   "count": "a count at period end, `count` gives the metric and the line",
   "permitted": "a stated permission (DIC: defence revenue alone never fails): a value, never a fail (core §3.7 field state V)"
+ },
+ "b7_readings": {
+  "largest_segment": "it is the largest revenue segment",
+  "over_half": "it brings more than half of revenue",
+  "described_line": "the filing reports it as a segment or describes it as a line of business (`described_lines`: the vocabulary ids the description names, [] when it was read and names none; absent, it was not read and the result is held)",
+  "not_named": "the text may not name the activity at all: it can hold a company, never fail it"
  },
  "activities": {
   "act_weapons_controversial": {
@@ -361,6 +369,11 @@
     "rev_oil_gas_arctic"
    ],
    "proposed": true
+  },
+  "act_all_listed": {
+   "short": "the listed activities together",
+   "revenue_classes": [],
+   "measured": "the lines its own entry names (pooled_revenue_share)"
   },
   "act_palm_oil": {
    "short": "palm oil",

@@ -139,7 +139,7 @@ and 2022 pages (their quotes were re-read before use; the design's sha256 sits b
 | B3 | non-permissible income including all interest, below 5% of Total Income | `rev_interest`, `rev_impermissible_activity` (ISL-Q1, Q2) |
 | B5 | dividends x the purification ratio | `base` (ISL-Q1) |
 | B6 | 90 days to exit; gains after day 90 purified | `sale_timing` (ISL-Q9) |
-| B7 | nine entries; below 5% | `sectors` (ISL-Q6, Q7, Q8) |
+| B7 | nine entries; below 5% | `sectors` (ISL-Q6, Q7, Q8). All listed activities are added up against the limit with all interest (`act_all_listed`; the weapons lines, which only the retail page names, are read both ways: ISL-C24); an unread line holds the result, and what has no revenue line is listed unscreened |
 
 - **A configuration of the S&P Shariah text.** It differs by: no band, a holder's 90-day exit, an IPO tolerance (not taken), an undefined Total
   Income, and a purification that excludes trading gains. The Annexure's Islamic-institution exception has two factors where S&P's has four.

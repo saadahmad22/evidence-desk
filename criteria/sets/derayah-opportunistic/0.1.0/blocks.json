@@ -412,12 +412,43 @@
      "cites": [
       "DRYO-C7"
      ]
+    },
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities together bring more than 5% of annual revenue (Annex (1))",
+     "share": {
+      "numerator_classes": [
+       "rev_alcohol",
+       "rev_tobacco",
+       "rev_gambling",
+       "rev_pork",
+       "rev_adult_entertainment",
+       "rev_music",
+       "rev_cinema_film",
+       "rev_insurance_conventional"
+      ],
+      "open_classes": [
+       "rev_interest"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers",
+      "biotechnology on human genes",
+      "non-halal food and drink other than pork",
+      "non-compliant television and radio"
+     ],
+     "cites": [
+      "DRYO-C7"
+     ]
     }
    },
    "notes": [
-    "nine engine entries, the named activities that have an id, each on both readings; the 5% revenue limb, human-gene biotechnology, non-halal food other than pork, television and radio and the committee's open class are listed unscreened, never passed silently",
-    "a company fails where its core business is one of these (DRYO-Q4), or where it earns more than 5% of its annual revenue (cumulatively) from one or more of them: the engine applies the core-business test; the 5% revenue limb is read in B3's numerator reading (b) (DRYO-Q2) and is otherwise a filing read by hand, so a company passing on core business alone is unscreened on that limb, never a bare PASS",
-    "the nine entries match derayah-saudi-equity's B7, with no chain clause (making, marketing, promoting, transporting, selling or brokering is not in this text); weapons and defence are not named; entity scope not stated: consolidated",
+    "ten engine entries: the nine named activities that have an id, each on both readings, and the 5% revenue limb over all of them together; human-gene biotechnology, non-halal food other than pork, television and radio and the committee's open class are listed unscreened, never passed silently",
+    "a company fails where its core business is one of these (DRYO-Q4), or where it earns more than 5% of its annual revenue (cumulatively) from one or more of them: the engine applies both; on the 5% limb a line the run did not read holds the result, and what has no line is listed, never a bare PASS",
+    "the nine core-business entries match derayah-saudi-equity's B7, with no chain clause (making, marketing, promoting, transporting, selling or brokering is not in this text); weapons and defence are not named; entity scope not stated: consolidated",
     "in doubt the committee is consulted, case by case"
    ],
    "cites": [
@@ -436,7 +467,7 @@
      "term_id": "DRYO-Q4",
      "field": "test",
      "term": "B7's \"core business\"",
-     "interim": "the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently and is unscreened on that axis except through B3's reading (b); so are the listed activities that have no id",
+     "interim": "the core business: the two readings each entry states, decided only where they agree. The 5% limb (more than 5% of annual revenue, cumulatively) applies independently, as its own entry over all of them together; the listed activities that have no id are unscreened on that axis",
      "cites": [
       "DRYO-C7"
      ]

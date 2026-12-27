@@ -177,7 +177,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 27% of total assets: fails bse500-shariah (25%) and passes ftse-yasaar (under 33.333%), a SPLIT",
    "main_activity": "other"

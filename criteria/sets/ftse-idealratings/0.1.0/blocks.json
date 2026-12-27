@@ -285,6 +285,46 @@
     "gold and silver traded on a deferred basis",
     "food not slaughtered by Islamic or monotheistic rules"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities together bring more than 5% of total revenue (4.3.1)",
+     "share": {
+      "numerator_classes": [
+       "rev_alcohol",
+       "rev_tobacco",
+       "rev_cannabis_recreational",
+       "rev_pork",
+       "rev_insurance_conventional",
+       "rev_lending_high_cost",
+       "rev_weapons",
+       "rev_weapons_controversial",
+       "rev_weapons_nuclear",
+       "rev_defence_non_weapon",
+       "rev_gambling",
+       "rev_music",
+       "rev_cinema_film",
+       "rev_adult_entertainment",
+       "rev_advertising_excluded",
+       "rev_gold_silver_deferred",
+       "rev_food_species"
+      ],
+      "open_classes": [
+       "rev_interest"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers",
+      "meat not slaughtered by Islamic or monotheistic rules"
+     ],
+     "cites": [
+      "FTSEIR-C7"
+     ]
+    }
+   },
    "cites": [
     "FTSEIR-C7",
     "FTSEIR-C8",

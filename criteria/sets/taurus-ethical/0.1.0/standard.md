@@ -131,7 +131,7 @@ B4, B8, B10 and B11 are absent.
 | B9 | no short selling or lending, no non-hedging derivatives, no securitised debt | `rules` (TAUR-Q9) |
 
 - **Not built, named open (a registry need).** `rev_interest_bearing_investment_income` (dividends and gains on debt funds and debt securities,
-  TAUR-Q3) and `deposits_accepted` (TAUR-Q2) are not registry lines, so they are not counted; the first is named in B3's interim as not counted.
+  TAUR-Q3) and `deposits_accepted` (TAUR-Q2) are not registry lines; the first is held under B3's TAUR-Q3 numerator term (a B3 PASS reads BORDERLINE), the second is not counted.
 - **The label against the index.** The framework says "in line with BSE500 Shariah Index criteria". The index's own methodology (August 2026) reads
   under 3% of total revenue since 2025-09-19, under 4% before: the SID's 4% is the earlier value, and the SID governs (TAUR-Q10).
 - **Closest set.** No held set uses a 25% debt ceiling on total assets with a 4% interest-only income test and a zero-tolerance activity list.

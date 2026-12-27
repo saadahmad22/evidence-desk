@@ -10,7 +10,7 @@ The announcements page is not cited: its saved copy changed and no block rests o
 | B1 | Total Debt / market value of equity, 36-month average, >= 30% fails | `loans`, `bonds`, `convertibles`, `hybrid`, `finance_lease`, `islamic_financing`, `sukuk_issued`; open `operating_lease`, `lease_unspecified` (SOLWESS-Q1, Q2) |
 | B2 | Cash & Cash Equivalents (short-term interest-bearing debt) / the same average | the caption's lines; open short-term interest-bearing investments (SOLWESS-Q3) |
 | B3 | non-permissible income with all interest, plus sector revenue, / Total Revenues, >= 5% fails | `rev_*` lines; `revenue_readings` (SOLWESS-Q4) |
-| B7 | ten sectors, >5% cumulatively | `sectors`, `revenue_share` (SOLWESS-Q5, Q6) |
+| B7 | ten sectors, >5% cumulatively | `sectors`, `revenue_share` (SOLWESS-Q5, Q6). All listed activities are added up against the limit (`act_all_listed`); an unread line holds the result, and what has no revenue line is listed unscreened |
 
 - **Missing data, a sourced note, not built.** The text excludes a company it cannot evaluate: "All companies for which an evaluation of these
   exclusion criteria is not possible due to insufficient and/or missing information or data are excluded" (2.2(1)). The package records

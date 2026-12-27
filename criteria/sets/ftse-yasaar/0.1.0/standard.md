@@ -113,7 +113,7 @@ open term, never a silent drop.
 | B10 numerator | accounts receivable | `receivables` |
 | B10 numerator | cash | `cash_non_earning`, `deposits_interest_bearing` (open term FTSEY-Q4: cash equivalents are not named) |
 | B10 denominator | total assets | `total_assets` |
-| B7 sectors | conventional finance; alcohol; pork; entertainment; tobacco and cannabis; weapons | the sector list, tested at 5% of total revenue |
+| B7 sectors | conventional finance; alcohol; pork; entertainment; tobacco and cannabis; weapons | the sector list, tested at 5% of total revenue. All listed activities are added up against the limit with interest, as rule D (FTSEY-C4) does (`act_all_listed`); an unread line holds the result, and what has no revenue line is listed unscreened |
 | B7 sectors | "not exhaustive" | open term FTSEY-Q2 |
 | B7 sectors | forward currency transactions; derivatives (opinion) | open term FTSEY-Q5 |
 | B6 band | 33.333% +/- 5% (relative): below 31.667% and 35% or above | `buffer`; two consecutive quarters outside it change the status |

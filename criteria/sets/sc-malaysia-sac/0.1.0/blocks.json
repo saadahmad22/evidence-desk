@@ -244,6 +244,43 @@
     "rental received from Shariah non-compliant activities",
     "other activities deemed non-compliant according to Shariah principles as determined by the SAC"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities together bring 5% or more of group total income",
+     "share": {
+      "numerator_classes": [
+       "rev_interest",
+       "rev_late_charges",
+       "rev_insurance_conventional",
+       "rev_gambling",
+       "rev_alcohol",
+       "rev_pork",
+       "rev_tobacco",
+       "rev_cinema_film",
+       "rev_adult_entertainment",
+       "rev_rent_noncompliant_tenant"
+      ],
+      "open_classes": [
+       "rev_music"
+      ],
+      "denominator": "total_income",
+      "comparator": "≥",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers",
+      "non-halal food and drink other than pork",
+      "dividends from non-compliant investments",
+      "share trading and stockbroking"
+     ],
+     "cites": [
+      "SCMY-C3",
+      "SCMY-C4",
+      "SCMY-C5"
+     ]
+    }
+   },
    "cites": [
     "SCMY-C1",
     "SCMY-C3",

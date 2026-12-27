@@ -319,6 +319,43 @@
     "pork",
     "tobacco"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its ten listed sectors together bring more than 5% of revenue",
+     "share": {
+      "numerator_classes": [
+       "rev_alcohol",
+       "rev_pork",
+       "rev_gambling",
+       "rev_tobacco",
+       "rev_adult_entertainment",
+       "rev_cinema_film",
+       "rev_music",
+       "rev_insurance_conventional",
+       "rev_weapons",
+       "rev_weapons_controversial",
+       "rev_weapons_nuclear",
+       "rev_firearms_civilian",
+       "rev_gold_silver_deferred"
+      ],
+      "open_classes": [
+       "rev_interest",
+       "rev_defence_non_weapon"
+      ],
+      "denominator": "revenue_readings",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers"
+     ],
+     "cites": [
+      "SOLWESS-C5",
+      "SOLWESS-C6"
+     ]
+    }
+   },
    "notes": [
     "the ten sectors cumulatively: fails above 5% of revenue; the denominator is B3's Total Revenues on both readings (SOLWESS-Q5)",
     "no hotels, cannabis or advertising",

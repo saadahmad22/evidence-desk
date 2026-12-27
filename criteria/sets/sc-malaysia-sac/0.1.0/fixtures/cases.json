@@ -16,14 +16,16 @@
     "deposits_interest_bearing": 50,
     "cash_non_earning": 100,
     "receivables": 150,
-    "rev_interest": 5
+    "rev_interest": 5,
+    "rev_late_charges": 0
    },
    "liabilities": {
     "total": 300
    },
    "revenue": {
     "total": 500,
-    "other_income": 0
+    "other_income": 0,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): clears every SC Malaysia test with room: debt 12.5% and conventional cash 18.8% of total assets 800; interest 1% of total income",
    "main_activity": "other"
@@ -42,14 +44,16 @@
     "deposits_interest_bearing": 50,
     "cash_non_earning": 100,
     "receivables": 150,
-    "rev_interest": 5
+    "rev_interest": 5,
+    "rev_late_charges": 0
    },
    "liabilities": {
     "total": 300
    },
    "revenue": {
     "total": 500,
-    "other_income": 0
+    "other_income": 0,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 300 is 37.5% of total assets 800: B1's < 33% fails",
    "main_activity": "other"
@@ -70,14 +74,16 @@
     "commercial_paper": 40,
     "cash_non_earning": 60,
     "receivables": 50,
-    "rev_interest": 5
+    "rev_interest": 5,
+    "rev_late_charges": 0
    },
    "liabilities": {
     "total": 200
    },
    "revenue": {
     "total": 500,
-    "other_income": 0
+    "other_income": 0,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): cash 60, deposits 100 and T-bills and commercial paper 140 are 300 of total assets 700, 42.9%: B2's < 33% fails (the design's EX-CO1 balance sheet)",
    "main_activity": "other"
@@ -97,14 +103,16 @@
     "cash_non_earning": 100,
     "receivables": 150,
     "rev_interest": 15,
-    "rev_impermissible_activity": 10
+    "rev_impermissible_activity": 10,
+    "rev_late_charges": 0
    },
    "liabilities": {
     "total": 300
    },
    "revenue": {
     "total": 500,
-    "other_income": 0
+    "other_income": 0,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest 15 and impermissible activity 10 are 25 of total income 500, exactly 5%: B3's < 5% fails at the line (a <= test would pass)",
    "main_activity": "other"
@@ -123,14 +131,16 @@
     "deposits_interest_bearing": 50,
     "cash_non_earning": 100,
     "receivables": 150,
-    "rev_interest": 5
+    "rev_interest": 5,
+    "rev_late_charges": 0
    },
    "liabilities": {
     "total": 300
    },
    "revenue": {
     "total": 500,
-    "other_income": 0
+    "other_income": 0,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 264 is exactly 33% of total assets 800: B1's < 33% fails at the line (a <= test would pass)",
    "main_activity": "other"
@@ -153,16 +163,74 @@
     "deposits_interest_bearing": 50,
     "cash_non_earning": 100,
     "receivables": 150,
-    "rev_interest": 20
+    "rev_interest": 20,
+    "rev_late_charges": 0
    },
    "liabilities": {
     "total": 300
    },
    "revenue": {
     "total": 450,
-    "other_income": 50
+    "other_income": 50,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): revenue 450 and other income 50 make total income 500: interest 20 is 4% of it, 4.4% of revenue alone; share of profit is not in this run: B3 passes",
+   "main_activity": "other"
+  },
+  "EX-SCM8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 0,
+    "rev_alcohol": 15,
+    "rev_gambling": 15,
+    "rev_late_charges": 0
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and gambling 3% of revenue: each under 5%, together 6%, over the limit on the listed activities together: B7 fails",
+   "main_activity": "other"
+  },
+  "EX-SCM9": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_alcohol": 15
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "other_income": 0
+   },
+   "about": "invented (every figure invented): alcohol 3% of revenue, and nothing says the other listed activities bring nothing: an unread line is not zero, so B7 holds",
    "main_activity": "other"
   }
  },
@@ -239,7 +307,8 @@
     "sc-malaysia-sac": {
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -277,7 +346,8 @@
     "sc-malaysia-sac": {
      "B1/ratio": "N/A·NOTFOUND",
      "B2/ratio": "N/A·NOTFOUND",
-     "B3/ratio": "N/A·NOTFOUND"
+     "B3/ratio": "N/A·NOTFOUND",
+     "B7/act_all_listed": "N/A·NOTFOUND"
     }
    }
   },
@@ -381,6 +451,46 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-scm8-alone",
+   "company": "EX-SCM8",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "sc-malaysia-sac": "FAIL"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-scm9-alone",
+   "company": "EX-SCM9",
+   "sets": [
+    "sc-malaysia-sac"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "sc-malaysia-sac": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "sc-malaysia-sac": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "ACTIVITY-UNRESOLVED"
     }
    }
   }

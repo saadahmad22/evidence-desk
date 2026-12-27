@@ -15,7 +15,7 @@ The page's undated link names no edition; its list is for Q3 2026 and is not bui
 | B1 | borrowing at interest, long- or short-term, at most 33% of EV unless EV is less than total assets | `loans`, `bonds`, `convertibles`, `hybrid`, `finance_lease`; open leases (ALRC-Q4); the denominator is read two ways (ALRC-Q2) |
 | B3 | revenue from a prohibited element at most 5% of total revenue | `rev_interest`, `rev_impermissible_activity` (ALRC-Q5) |
 | B5 | the holder at the issue of the final statements owes prohibited earnings / shares x shares held | `base` (ALRC-Q9) |
-| B7 | type two, "such as" | `sectors` (ALRC-Q6, Q7) |
+| B7 | type two, "such as" | eight entries on two readings, a described line of business and the largest segment (ALRC-Q6); music and film can hold, never fail; bond funds, debt trading and the open class are listed unscreened (ALRC-Q7) |
 
 - **An engine need.** The engine has no enterprise-value denominator, so B1 reads the denominator two ways (total assets; the higher of total assets and
   market capitalization). A PASS is sound (debt within 33% of total assets is within 33% of any larger denominator); a FAIL can be false for a

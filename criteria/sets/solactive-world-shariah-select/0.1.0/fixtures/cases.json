@@ -20,7 +20,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 15% and cash 10% of the 36-month average market value of equity; interest income 0.4% of revenue: clears every ratio"
   },
@@ -42,7 +43,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 35% of the 36-month average market value of equity: B1 fails its 30% line"
   },
@@ -64,7 +66,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt exactly 30.0%: the text fails at >= 30%, so B1 fails (a set with <= 30% would pass)"
   },
@@ -86,7 +89,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): cash 32% of the average market value of equity: B2 fails"
   },
@@ -109,7 +113,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0% or 7.3% with other income 100: B3 fails on both readings of Total Revenues"
   },
@@ -132,7 +137,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: SOLWESS-Q4 splits, BORDERLINE"
   },
@@ -155,7 +161,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 25% without the operating lease and 35% with it: SOLWESS-Q1 splits, BORDERLINE"
   },
@@ -178,7 +185,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): cash 10% in the caption but 35% with government securities outside it: SOLWESS-Q3 splits, BORDERLINE"
   },
@@ -204,9 +212,57 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 3% and non-weapon defence revenue 4% of revenue: B3 reads 3.0% without the defence line and 7.0% with it (SOLWESS-Q6 splits), BORDERLINE, never PASS"
+  },
+  "EX-SW11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "rev_interest": 0,
+    "rev_alcohol": 30,
+    "rev_gambling": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and gambling 3% of revenue: each under 5%, together 6%, over the limit on the listed activities together: B7 fails"
+  },
+  "EX-SW12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "rev_alcohol": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol 3% of revenue, and nothing says the other listed activities bring nothing: an unread line is not zero, so B7 holds"
   }
  },
  "cases": [
@@ -301,7 +357,8 @@
     "solactive-world-shariah-select": {
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -320,7 +377,8 @@
     "solactive-world-shariah-select": {
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
-     "B3/ratio": "BORDERLINE"
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -377,7 +435,8 @@
     "solactive-world-shariah-select": {
      "B1/ratio": "N/A·NOTFOUND",
      "B2/ratio": "N/A·NOTFOUND",
-     "B3/ratio": "N/A·NOTFOUND"
+     "B3/ratio": "N/A·NOTFOUND",
+     "B7/act_all_listed": "N/A·NOTFOUND"
     }
    }
   },
@@ -450,7 +509,48 @@
     "solactive-world-shariah-select": {
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "BORDERLINE",
-     "B3/ratio": "BORDERLINE"
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-sw11-alone",
+   "company": "EX-SW11",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "solactive-world-shariah-select": "FAIL"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-sw12-alone",
+   "company": "EX-SW12",
+   "sets": [
+    "solactive-world-shariah-select"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "solactive-world-shariah-select": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "solactive-world-shariah-select": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "ACTIVITY-UNRESOLVED"
     }
    }
   }

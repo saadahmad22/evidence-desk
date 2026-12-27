@@ -20,7 +20,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): clears all three tests with room: debt 20% of total assets, cash and interest-bearing securities 10%, interest income 0.4% of revenue",
    "main_activity": "other"
@@ -43,7 +44,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): conventional debt 35% of total assets: B1 fails its 30% line",
    "main_activity": "other"
@@ -67,7 +69,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): cash 20% plus interest-bearing deposits 15% of total assets: B2 counts all cash and fails at 35%",
    "main_activity": "other"
@@ -91,7 +94,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of the denominator",
    "main_activity": "other"
@@ -115,7 +119,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: DRYO-Q1 splits, BORDERLINE",
    "main_activity": "other"
@@ -138,7 +143,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): conventional debt exactly 30% of total assets: the text says equal to or above fails, so B1 fails here where a line of at most 30% would pass",
    "main_activity": "other"
@@ -162,7 +168,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 2% and alcohol revenue 4% of revenue: reading (a) of DRYO-Q2 counts 2%, reading (b) 6%, so the numerator reading splits, BORDERLINE",
    "main_activity": "other"
@@ -185,7 +192,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): conventional debt 31% of total assets: fails derayah-opportunistic (30% or more) and passes ftse-yasaar (under 33.333%), a SPLIT",
    "main_activity": "other"
@@ -213,7 +221,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "main_activity": "act_gambling",
    "about": "invented (every figure invented): 60% of revenue from gambling, the largest segment and more than half: the main business fails"
@@ -237,10 +246,11 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "main_activity": "act_gambling",
-   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree"
+   "about": "invented (every figure invented): gambling is the largest segment at 45% of revenue, under half: the two readings of the main business disagree, and the 5% limit on the listed activities together fails it"
   },
   "EX-DO12": {
    "shares": 100,
@@ -260,9 +270,59 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): every figure as in a company that clears the tests, and nobody read what the company does: the main business stays open"
+  },
+  "EX-DO13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 0,
+    "rev_alcohol": 30,
+    "rev_gambling": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and gambling 3% of revenue: each under 5%, together 6%, over the limit on the listed activities together: B7 fails",
+   "main_activity": "other"
+  },
+  "EX-DO14": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_alcohol": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol 3% of revenue, and nothing says the other listed activities bring nothing: an unread line is not zero, so B7 holds",
+   "main_activity": "other"
   }
  },
  "cases": [
@@ -338,7 +398,8 @@
     "derayah-opportunistic": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -357,7 +418,8 @@
     "derayah-opportunistic": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "BORDERLINE"
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -395,7 +457,8 @@
     "derayah-opportunistic": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "BORDERLINE"
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -433,7 +496,8 @@
     "derayah-opportunistic": {
      "B1/ratio": "N/A·NOTFOUND",
      "B2/ratio": "N/A·NOTFOUND",
-     "B3/ratio": "N/A·NOTFOUND"
+     "B3/ratio": "N/A·NOTFOUND",
+     "B7/act_all_listed": "N/A·NOTFOUND"
     }
    }
   },
@@ -480,6 +544,7 @@
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
      "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "FAIL",
      "B7/act_gambling": "FAIL"
     }
    }
@@ -491,15 +556,16 @@
     "derayah-opportunistic"
    ],
    "policy": "single",
-   "combined": "ACTIVITY-UNRESOLVED",
+   "combined": "FAIL",
    "leads": {
-    "derayah-opportunistic": "ACTIVITY-UNRESOLVED"
+    "derayah-opportunistic": "FAIL"
    },
    "tests": {
     "derayah-opportunistic": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
      "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "FAIL",
      "B7/act_gambling": "ACTIVITY-UNRESOLVED"
     }
    }
@@ -529,6 +595,46 @@
      "B7/act_music": "ACTIVITY-UNRESOLVED",
      "B7/act_pork": "ACTIVITY-UNRESOLVED",
      "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-do13-alone",
+   "company": "EX-DO13",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "derayah-opportunistic": "FAIL"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-do14-alone",
+   "company": "EX-DO14",
+   "sets": [
+    "derayah-opportunistic"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "derayah-opportunistic": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "derayah-opportunistic": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "ACTIVITY-UNRESOLVED"
     }
    }
   }

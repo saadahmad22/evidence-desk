@@ -10,8 +10,8 @@ READ FROM:     the Arabic page https://alrajhi-capital.sa/shariah-group/about-us
 
 ## Exclusions by activity (alrajhi-capital)
 - B7 test: primary_purpose. Excluded: alcohol (wine); tobacco; pork; gambling; interest-based banks; companies of mujun (licentiousness) and obscene films (ALRC-Q7); investment funds in interest-bearing bonds (proposed act_bond_fund_conventional); companies specialised in trading debts (proposed act_debt_trading). [ALRC-C6]
-- B7 open (ALRC-Q6): B7's test, "purposes and activities" (aghrad, a company's stated objects, which a US charter's "any lawful purpose" cannot settle), and the open class of "such as"; interim: primary_purpose, the closest word: two readings, decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; an activity the vocabulary marks non-compliant under no listed name is treated per §C5, as ftse-yasaar's non-exhaustive list is.
-- B7 open (ALRC-Q7): "companies of mujun (licentiousness) and obscene films": its reach; the English page renders it "illicit media"; interim: act_adult_entertainment counted; act_music and act_cinema_film computed in and out, decided only where both agree.
+- B7 open (ALRC-Q6): B7's test, "purposes and activities" (aghrad, a company's stated objects, which a US charter's "any lawful purpose" cannot settle), and the open class of "such as"; interim: both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; businesses beyond the listed names stay listed (ALRC-Q7).
+- B7 open (ALRC-Q7): "companies of mujun (licentiousness) and obscene films": its reach; the English page renders it "illicit media"; interim: act_adult_entertainment counted; act_music and act_cinema_film are read as named and as not named, so they can hold a company and never fail it; interest-bearing bond funds, companies specialised in trading debts and any business beyond the "such as" list have no engine entry and are unscreened on that axis, never passed silently.
 - alrajhi-capital has no counterparty test.
 - Not covered: a sector or counterparty this list does not name is unscreened, which is not the same as passing.
 
@@ -84,11 +84,11 @@ ALRC-Q5  B3 open lines: income_other_unexplained (also B3)
     cites:    ALRC-C4
 ALRC-Q6  B7 B7's test, "purposes and activities" (aghrad, a company's stated objects, which a US charter's "any lawful purpose" cannot settle), and the open class of "such as"
     status:   OPEN
-    interim:  primary_purpose, the closest word: two readings, decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; an activity the vocabulary marks non-compliant under no listed name is treated per §C5, as ftse-yasaar's non-exhaustive list is
+    interim:  both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; businesses beyond the listed names stay listed (ALRC-Q7)
     cites:    ALRC-C6
 ALRC-Q7  B7 "companies of mujun (licentiousness) and obscene films": its reach; the English page renders it "illicit media"
     status:   OPEN
-    interim:  act_adult_entertainment counted; act_music and act_cinema_film computed in and out, decided only where both agree
+    interim:  act_adult_entertainment counted; act_music and act_cinema_film are read as named and as not named, so they can hold a company and never fail it; interest-bearing bond funds, companies specialised in trading debts and any business beyond the "such as" list have no engine entry and are unscreened on that axis, never passed silently
     cites:    ALRC-C6
 ALRC-Q9  B5 B5's period: a holder owes at the issue of each final statement, quarterly or annual: whether the annual statement's base is the whole year (counting the first three quarters twice for a holder who held throughout) or only the quarter not yet counted
     status:   OPEN

@@ -161,7 +161,7 @@ the published method, never a certified whitelist: the scholars' sign-off and th
 | B3 numerator | gambling; interest; Gharar based (derivatives); conventional insurance claim reimbursement; late-payment penalty; casinos, addictive drugs, alcohol; dividends from such businesses | `rev_gambling`; `rev_interest`; `gain_noncompliant_derivatives`; `rev_insurance_conventional`; `rev_late_charges`; `rev_impermissible_activity`, `rev_alcohol` |
 | B3 denominator | "Total Income" | `revenue_readings` (SECLK-Q4) |
 | B4 | liquid assets: cash and equivalents, short-term deposits, other financial assets, receivables, trade receivables, tax receivables | `liquid_lines`; the operator's non-liquid figure (SECLK-Q1, Q2, Q3) |
-| B7 | the nine core-business activities | `sectors` (primary purpose, SECLK-Q9, Q10) |
+| B7 | the nine core-business activities | eleven entries on both readings (largest segment, and more than half of revenue) (SECLK-Q9); non-halal meat, dealing in non-compliant securities, music, film and the open class are listed unscreened (SECLK-Q10) |
 
 - **B4 runs on SECLK-Q1's interim.** The engine reads the liquid share (1 - non-liquid ÷ total assets) against 70%; the body's literal
   reading (illiquid ÷ total assets < 70%) is printed beside it as information, never as the verdict. The industry exception (SECLK-Q3)

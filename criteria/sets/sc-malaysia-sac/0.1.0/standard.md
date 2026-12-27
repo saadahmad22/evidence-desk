@@ -113,7 +113,7 @@ an open term, never a silent drop.
 | B2 numerator | cash and cash equivalent in conventional accounts and instruments; Islamic accounts out | `cash_non_earning`, `deposits_interest_bearing`, `money_market_funds`; `government_securities`, `commercial_paper` as open lines counted (SCMY-Q4) |
 | B3 numerator | non-compliant activities; conventional interest income; late payment and penalty charges | `rev_impermissible_activity`, `rev_interest`, `rev_late_charges` |
 | B3 denominator | the group's total income: revenue, other income, share of profit | `total_income` (open term SCMY-Q3: share of profit) |
-| B7 sectors | the page's activity list, under the single 5% benchmark | the sector list; the public-perception test is SCMY-Q2 |
+| B7 sectors | the page's activity list, under the single 5% benchmark | the sector list; the public-perception test is SCMY-Q2. All listed activities are added up against the limit (`act_all_listed`); an unread line holds the result, and what has no revenue line is listed unscreened |
 
 ### Differences between the publisher's current edition and the design's table
 

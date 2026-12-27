@@ -413,7 +413,124 @@
     "indecent newspapers and magazines (act_adult_media)",
     "hotels where the filing shows hotel revenue from alcohol"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "its basic activity is interest-based banking",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13",
+      "BISB-C14"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "its basic activity is alcohol",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13",
+      "BISB-C14"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "its basic activity is pork",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "its basic activity is gambling",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "text": "its basic activity is weapons (conventional)",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13"
+     ]
+    },
+    "act_weapons_nuclear": {
+     "test": "primary_purpose",
+     "text": "its basic activity is nuclear weapons",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13"
+     ]
+    },
+    "act_weapons_controversial": {
+     "test": "primary_purpose",
+     "text": "its basic activity is controversial weapons",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13"
+     ]
+    },
+    "act_firearms_civilian": {
+     "test": "primary_purpose",
+     "text": "its basic activity is civilian firearms",
+     "status": "open",
+     "term_id": "BISB-Q4",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "BISB-C13"
+     ]
+    }
+   },
    "notes": [
+    "eight engine entries, each on the two readings of BISB-Q4; weapons is read as the three weapons ids and civilian firearms",
     "the basic activity must be lawful (3/4); no list in 20/8, so the Board's 1996 list reads the term (BISB-Q4)",
     "an articles test (3/4/1: the articles must not state interest or prohibitions such as pork among the objectives) cannot be settled from a US charter: a note, never a value",
     "entity scope not stated: consolidated"
@@ -438,7 +555,7 @@
      "term_id": "BISB-Q4",
      "field": "sectors",
      "term": "B7: \"basic activity lawful\" names no activities",
-     "interim": "the Board's own earlier list as the reading of the term: 12/8 (2) and 6/8, i.e. act_banking_interest, act_alcohol, act_pork, act_gambling, the weapons ids, act_adult_media (indecent newspapers and magazines) and hotels. Hotels are counted only where the filing shows hotel revenue from alcohol (6/8's words), which needs act_hotels_prohibited_services, proposed with msx-shariah. The test is §C5's two readings of core business: the largest segment, or a described line of business. Decide only where both agree, and send incidental revenue to B3. The 3/4/1 articles test cannot be settled from a US charter, so it is a note, never a value",
+     "interim": "the Board's own earlier list as the reading of the term: 12/8 (2) and 6/8, i.e. act_banking_interest, act_alcohol, act_pork, act_gambling, the weapons ids, act_adult_media (indecent newspapers and magazines) and hotels. Hotels are counted only where the filing shows hotel revenue from alcohol (6/8's words), which needs act_hotels_prohibited_services, proposed with msx-shariah. The test is §C5's two readings of core business: the largest segment, or a described line of business. Decide only where both agree, and send incidental revenue to B3. Indecent newspapers and magazines, and hotels, have no engine entry yet and are unscreened on that axis, never passed silently. The 3/4/1 articles test cannot be settled from a US charter, so it is a note, never a value",
      "cites": [
       "BISB-C13",
       "BISB-C14",

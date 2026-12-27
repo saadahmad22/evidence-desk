@@ -197,6 +197,37 @@
     "media and entertainment (music, movies, television shows, cinemas; news, newspapers, sports, children's and educational channels, text advertising and animation excepted)",
     "gold and silver traded as cash on a deferred basis (an exploration-stage company with hedged output fails; so does one with a derivative loss that hedged more than one-third of its output)"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities together bring 5% or more of its business income, interest left out",
+     "share": {
+      "numerator_classes": [
+       "rev_alcohol",
+       "rev_pork",
+       "rev_gambling",
+       "rev_adult_entertainment",
+       "rev_tobacco",
+       "rev_gold_silver_deferred",
+       "rev_advertising_excluded",
+       "rev_music",
+       "rev_cinema_film",
+       "rev_insurance_conventional"
+      ],
+      "denominator": "revenue_readings",
+      "comparator": "≥",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "lending and other conventional finance (the text leaves interest income out of this share)",
+      "rent by the floor area of a tenant in a listed activity",
+      "advertising of other non-Islamic activities"
+     ],
+     "cites": [
+      "RI-C1"
+     ]
+    }
+   },
    "notes": [
     "a share of revenue below the tolerance, through B3",
     "no weapons or defence, cannabis or e-cigarette entry",

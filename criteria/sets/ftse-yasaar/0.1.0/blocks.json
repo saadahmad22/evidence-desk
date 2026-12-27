@@ -214,6 +214,43 @@
     "tobacco in all its forms and cannabis in any form",
     "weapons, arms and defence manufacturing"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities and its interest income together bring more than 5% of total revenue",
+     "share": {
+      "numerator_classes": [
+       "rev_alcohol",
+       "rev_pork",
+       "rev_insurance_conventional",
+       "rev_gambling",
+       "rev_cinema_film",
+       "rev_music",
+       "rev_adult_entertainment",
+       "rev_tobacco",
+       "rev_cannabis_recreational",
+       "rev_weapons",
+       "rev_weapons_controversial",
+       "rev_weapons_nuclear",
+       "rev_firearms_civilian",
+       "rev_defence_non_weapon",
+       "rev_interest"
+      ],
+      "denominator": "total_revenue",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers",
+      "hotels",
+      "non-halal food other than pork"
+     ],
+     "cites": [
+      "FTSEY-C4",
+      "FTSEY-C8"
+     ]
+    }
+   },
    "cites": [
     "FTSEY-C8",
     "FTSEY-C9",

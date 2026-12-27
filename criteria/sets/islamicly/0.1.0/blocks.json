@@ -354,9 +354,49 @@
     "advertising of the named, and 'all other non-Islamic activities' (ISL-Q6)",
     "trading gold and silver as cash on a deferred basis"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities and all its interest income together bring 5% or more of its income (weapons, which only the retail criteria page names, are read both ways: ISL-Q6)",
+     "share": {
+      "numerator_classes": [
+       "rev_alcohol",
+       "rev_insurance_conventional",
+       "rev_gambling",
+       "rev_pork",
+       "rev_music",
+       "rev_adult_entertainment",
+       "rev_tobacco",
+       "rev_cannabis_recreational",
+       "rev_advertising_excluded",
+       "rev_gold_silver_deferred",
+       "rev_interest"
+      ],
+      "open_classes": [
+       "rev_weapons",
+       "rev_weapons_controversial",
+       "rev_weapons_nuclear",
+       "rev_firearms_civilian",
+       "rev_defence_non_weapon"
+      ],
+      "denominator": "revenue_readings",
+      "comparator": "≥",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers",
+      "advertising of other non-Islamic activities"
+     ],
+     "cites": [
+      "ISL-C14",
+      "ISL-C16",
+      "ISL-C24"
+     ]
+    }
+   },
    "notes": [
     "nine entries as the Annexure lists them (pp2-4), checked here against the main page's list of exclusions; test: less than 5% of Total Income together with B3",
-    "no weapons entry: the retail criteria page's weapons rule, and its other extra rules, are BORDERLINE only (ISL-Q6)"
+    "no weapons entry: the retail criteria page's weapons rule, and its other extra rules, are BORDERLINE only (ISL-Q6); `act_all_listed` reads the weapons lines both ways, so they never FAIL a company alone"
    ],
    "cites": [
     "ISL-C16",

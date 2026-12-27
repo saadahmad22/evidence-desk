@@ -142,7 +142,7 @@ bind the fund the manager runs and are worded for it: a verdict under them is th
 | B3 | non-compliant income from any source at most 5% of total income | `rev_*` lines; total income two ways (SNBC-Q4) |
 | B5 | dividends received x non-compliant revenue / total revenues | `base` (SNBC-Q8); gains OPEN |
 | B6 | sale within 90 days; hold for a slight overshoot with the committee's approval | `sale_timing`; the hold not applied (SNBC-Q7); the clock (SNBC-Q10) |
-| B7 | permissible activity; insurers only under their own Shariah committee | `primary_purpose`, the list (SNBC-Q5), the insurer condition (SNBC-Q6) |
+| B7 | permissible activity; insurers only under their own Shariah committee | six entries on both readings (largest segment, and more than half of revenue) (SNBC-Q5); insurers are listed unscreened, their condition read by hand (SNBC-Q6) |
 
 - **An engine need.** The engine has no single "greater of total assets and market value" denominator. B1 and B2 read it two ways (total assets;
   the higher of the two), so a company within 33% of the higher figure and over 33% of total assets reads BORDERLINE where the text passes it

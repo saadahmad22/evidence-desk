@@ -14,13 +14,15 @@
    "lines": {
     "loans": 200,
     "deposits_interest_bearing": 100,
-    "rev_alcohol": 20
+    "rev_alcohol": 20,
+    "rev_interest": 0
    },
    "liabilities": {
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): alcohol revenue 2.0% of revenue: B3 and B7 pass; the ceilings of B1 and B2 are not filled, so those tests read N/A",
    "main_activity": "other"
@@ -37,13 +39,15 @@
    "lines": {
     "loans": 200,
     "deposits_interest_bearing": 100,
-    "rev_alcohol": 80
+    "rev_alcohol": 80,
+    "rev_interest": 0
    },
    "liabilities": {
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): alcohol revenue 8.0% of revenue: B3 fails its 5% tolerance on both readings",
    "main_activity": "other"
@@ -66,7 +70,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 6.0% of revenue: left out of B3, which passes (ftse-yasaar counts it and fails)",
    "main_activity": "other"
@@ -83,14 +88,16 @@
    "lines": {
     "loans": 200,
     "deposits_interest_bearing": 100,
-    "rev_gambling": 52
+    "rev_gambling": 52,
+    "rev_interest": 0
    },
    "liabilities": {
     "total": 400
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): gambling revenue 5.2% of revenue but 4.7% of revenue plus other income: RI-Q4 splits, BORDERLINE",
    "main_activity": "other"
@@ -107,13 +114,15 @@
    "lines": {
     "loans": 200,
     "deposits_interest_bearing": 100,
-    "rev_gambling": 50
+    "rev_gambling": 50,
+    "rev_interest": 0
    },
    "liabilities": {
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): gambling revenue exactly 5.0% of revenue: the page says less than 5%, so B3 fails",
    "main_activity": "other"
@@ -137,13 +146,63 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): tobacco 3.0% of revenue and interest income 6.0%: B3 passes (interest left out); a SPLIT against ftse-yasaar, which counts interest",
    "main_activity": "other"
   },
   "EX-RI9": {
    "about": "invented (every figure invented): no figure in the run at all: every ratings-intelligence test is N/A"
+  },
+  "EX-RI10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 0,
+    "rev_alcohol": 30,
+    "rev_gambling": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and gambling 3% of revenue: each under 5%, together 6%, over the limit on the listed activities together: B7 fails",
+   "main_activity": "other"
+  },
+  "EX-RI11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_alcohol": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol 3% of revenue, and nothing says the other listed activities bring nothing: an unread line is not zero, so B7 holds",
+   "main_activity": "other"
   }
  },
  "cases": [
@@ -177,7 +236,8 @@
    },
    "tests": {
     "ratings-intelligence": {
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL"
     }
    }
   },
@@ -211,7 +271,8 @@
    },
    "tests": {
     "ratings-intelligence": {
-     "B3/ratio": "BORDERLINE"
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -228,7 +289,8 @@
    },
    "tests": {
     "ratings-intelligence": {
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL"
     }
    }
   },
@@ -262,7 +324,8 @@
    },
    "tests": {
     "ratings-intelligence": {
-     "B3/ratio": "N/A·NOTFOUND"
+     "B3/ratio": "N/A·NOTFOUND",
+     "B7/act_all_listed": "N/A·NOTFOUND"
     }
    }
   },
@@ -284,6 +347,7 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL",
      "B10/ratio": "BORDERLINE"
     },
     "ratings-intelligence": {
@@ -309,10 +373,47 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL",
      "B10/ratio": "BORDERLINE"
     },
     "ratings-intelligence": {
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ri10-alone",
+   "company": "EX-RI10",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ratings-intelligence": "FAIL"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ri11-alone",
+   "company": "EX-RI11",
+   "sets": [
+    "ratings-intelligence"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ratings-intelligence": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ratings-intelligence": {
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "ACTIVITY-UNRESOLVED"
     }
    }
   }

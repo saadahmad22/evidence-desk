@@ -311,7 +311,18 @@ def check(pkg):
                     c = (e.get(part) or {}).get('comparator')
                     if c is not None and c not in ('<', '≤', '<=', '>', '≥', '>='):
                         r('lines', f'B7 {act}: {part} comparator {c!r} is not a comparator')
-                for ln in (e.get('share') or {}).get('numerator_classes') or []:
+                rd = e.get('readings')
+                if rd is not None and (not isinstance(rd, list) or e.get('test') != 'primary_purpose' or e.get('status') != 'open' or len(set(rd)) < 2
+                                       or 'largest_segment' not in rd or set(rd) - set(REG['b7_readings'])):
+                    r('lines', f'B7 {act}: `readings` names two or more of blocks.json b7_readings, the largest segment among them, on an open primary_purpose')
+                pool, sh = e.get('test') == 'pooled_revenue_share', e.get('share') or {}
+                if pool != (act == 'act_all_listed'):
+                    r('lines', f'B7 {act}: the test pooled_revenue_share and the entry act_all_listed go together')
+                if pool and (not sh.get('numerator_classes') or sh.get('denominator') not in REG['denominators'] or not sh.get('comparator')):
+                    r('lines', f'B7 {act}: a pooled share states its lines, its denominator and its comparator')
+                if pool and set(sh.get('numerator_classes') or []) & set(sh.get('open_classes') or []):
+                    r('lines', f'B7 {act}: a line is counted and open at once')
+                for ln in (sh.get('numerator_classes') or []) + (sh.get('open_classes') or []):
                     if ln not in REG['lines']:
                         r('lines', f'B7 {act}: revenue class {ln!r} is not in criteria/blocks.json')
         # lines, denominators, windows
@@ -575,6 +586,12 @@ def selftest():
         ('a citation used by no value', lambda b, c: c['citations'].append(dict(c['citations'][0], id='DIC-C99')), 'cites'),
         ('a B7 entry on an activity outside the vocabulary', lambda b, c: b7(b).update(entries={'act_weapons_spacebased': {'test': 'any_tie'}}), 'lines'),
         ('a B7 entry whose entity_scope is outside the vocabulary', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'any_tie', 'entity_scope': 'look_through > 3%'}}), 'lines'),
+        ('a B7 reading outside the closed list', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'primary_purpose', 'status': 'open', 'term_id': 'X-Q1', 'interim': 'both readings', 'readings': ['largest_segment', 'a_product']}}), 'lines'),
+        ('B7 readings that leave the largest segment out', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'primary_purpose', 'status': 'open', 'term_id': 'X-Q1', 'interim': 'both readings', 'readings': ['described_line', 'not_named']}}), 'lines'),
+        ('B7 readings on a test that has none', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'any_tie', 'status': 'open', 'term_id': 'X-Q1', 'interim': 'both readings', 'readings': ['largest_segment', 'described_line']}}), 'lines'),
+        ('a pooled share on one activity', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'pooled_revenue_share', 'share': {'numerator_classes': ['rev_gambling'], 'denominator': 'total_revenue', 'comparator': '>', 'threshold': 0.05}}}), 'lines'),
+        ('a pooled share that names no lines', lambda b, c: b7(b).update(entries={'act_all_listed': {'test': 'pooled_revenue_share', 'share': {'denominator': 'total_revenue', 'comparator': '>', 'threshold': 0.05}}}), 'lines'),
+        ('a pooled share with a line counted and open at once', lambda b, c: b7(b).update(entries={'act_all_listed': {'test': 'pooled_revenue_share', 'share': {'numerator_classes': ['rev_gambling'], 'open_classes': ['rev_gambling'], 'denominator': 'total_revenue', 'comparator': '>', 'threshold': 0.05}}}), 'lines'),
         ('a B7 entry whose test is not in the closed list', lambda b, c: b7(b).update(entries={'act_gambling': {'test': 'mostly'}}), 'lines'),
     ]
     two = lambda b, **kw: [b['values'][i].update(joint_with=p, **kw) for i, p in ((0, 'B2'), (1, 'B1'))]

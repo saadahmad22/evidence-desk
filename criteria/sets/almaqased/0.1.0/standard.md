@@ -147,7 +147,7 @@ spaces and punctuation ignored). The pure-class definition (para 14) and the lic
 | B2 | non-Shariah investments, at most one third | `deposits_interest_bearing`, `money_market_funds`, `government_securities`, `commercial_paper`, `debt_securities`; open `derivative_assets` |
 | B3 | prohibited revenue at most 5% of total revenue | `rev_interest`, `rev_late_charges`, `rev_impermissible_activity`; open derivatives' gains (ALMQ-Q4) |
 | B5 | fixed-rate purification | `base` (ALMQ-Q10) |
-| B7 | main activity: conventional banks, commercial insurance | `sectors` (ALMQ-Q7, Q9) |
+| B7 | main activity: conventional banks, commercial insurance | two entries on both readings (largest segment, and more than half of revenue) (ALMQ-Q7); an insurer recorded as cooperative is exempt (para 17); any other activity is listed unscreened; para 18 not taken (ALMQ-Q9) |
 
 - **Not built, named open (an engine or registry need).** (1) The pure/mixed/non-compliant grading of para 14: the engine passes a block at one
   ceiling, so a mixed company reads as the ratio blocks read it and the class is printed in the notes. (2) `equity_investment_noncompliant`

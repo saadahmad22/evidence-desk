@@ -24,7 +24,8 @@
     "total": 1000
    },
    "about": "invented (every figure invented): clears all three tests with room: borrowing 20% of the 12-month average market value, deposits 10%, interest income 0.4% of revenue",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB2": {
    "shares": 100,
@@ -48,7 +49,8 @@
     "total": 1000
    },
    "about": "invented (every figure invented): borrowing 35% of market value: B1 fails its 30% ceiling",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB3": {
    "shares": 100,
@@ -72,7 +74,8 @@
     "total": 1000
    },
    "about": "invented (every figure invented): deposits 35% of market value: B2 fails",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB4": {
    "shares": 100,
@@ -97,7 +100,8 @@
     "other_income": 100
    },
    "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of total revenues",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB5": {
    "shares": 100,
@@ -122,7 +126,8 @@
     "other_income": 100
    },
    "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but on revenue plus other income 1100 is 4.7%: BISB-Q3 splits, BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB6": {
    "shares": 100,
@@ -147,7 +152,8 @@
     "total": 1000
    },
    "about": "invented (every figure invented): borrowing 22% of market value without the operating lease and 32% with it: BISB-Q2 splits, BORDERLINE",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB7": {
    "shares": 100,
@@ -171,7 +177,8 @@
     "total": 1000
    },
    "about": "invented (every figure invented): borrowing 29% of market value: just under the 30% line, passes",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB8": {
    "shares": 100,
@@ -195,7 +202,8 @@
     "total": 1000
    },
    "about": "invented (every figure invented): borrowing 25% of the 12-month average market value (1000) but 35% of the spot value (714): passes bisb-bahrain and fails aaoifi-ss21 on spot, a SPLIT",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB10": {
    "shares": 100,
@@ -219,10 +227,12 @@
     "total": 1000
    },
    "about": "invented (every figure invented): ratios all clear but tangible assets are 20% of total assets (below SS-21 3/19's 30%): the floor is open (BISB-Q9): the design reads BORDERLINE, the engine has no such outcome for an open floor and reads FAIL (the stricter), a QUESTION line",
-   "main_activity": "other"
+   "main_activity": "other",
+   "described_lines": []
   },
   "EX-BB9": {
-   "about": "invented (every figure invented): no figure in the run at all: every bisb-bahrain test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every bisb-bahrain test is N/A; the description of the business was read and names no excluded activity",
+   "described_lines": []
   },
   "EX-BB11": {
    "shares": 100,
@@ -247,6 +257,85 @@
     "total": 1000
    },
    "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: the unexplained line counts by caution (BISB-Q3), so B3 is 6.0% and fails",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-BB12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): conventional weapons is a described line of business and not the largest segment: the two readings disagree, held",
+   "main_activity": "other",
+   "described_lines": [
+    "act_weapons_conventional"
+   ]
+  },
+  "EX-BB13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): conventional weapons is the largest segment: B7 fails on both readings",
+   "main_activity": "act_weapons_conventional",
+   "described_lines": [
+    "act_weapons_conventional"
+   ]
+  },
+  "EX-BB14": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "deposits_interest_bearing": 100,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the description of the business was not read: held, never passed",
    "main_activity": "other"
   }
  },
@@ -524,6 +613,76 @@
      "B2/ratio": "BORDERLINE",
      "B3/ratio": "FAIL",
      "B4/floor": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-bb12-alone",
+   "company": "EX-BB12",
+   "sets": [
+    "bisb-bahrain"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "bisb-bahrain": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "bisb-bahrain": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-bb13-alone",
+   "company": "EX-BB13",
+   "sets": [
+    "bisb-bahrain"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "bisb-bahrain": "FAIL"
+   },
+   "tests": {
+    "bisb-bahrain": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B7/act_weapons_conventional": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-bb14-alone",
+   "company": "EX-BB14",
+   "sets": [
+    "bisb-bahrain"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "bisb-bahrain": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "bisb-bahrain": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_firearms_civilian": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_controversial": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_conventional": "ACTIVITY-UNRESOLVED",
+     "B7/act_weapons_nuclear": "ACTIVITY-UNRESOLVED"
     }
    }
   }

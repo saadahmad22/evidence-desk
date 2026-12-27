@@ -266,7 +266,124 @@
     "investment funds in interest-bearing bonds (proposed act_bond_fund_conventional)",
     "companies specialised in trading debts (proposed act_debt_trading)"
    ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is interest-based banking",
+     "status": "open",
+     "term_id": "ALRC-Q6",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is alcohol",
+     "status": "open",
+     "term_id": "ALRC-Q6",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is tobacco",
+     "status": "open",
+     "term_id": "ALRC-Q6",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is pork",
+     "status": "open",
+     "term_id": "ALRC-Q6",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is gambling",
+     "status": "open",
+     "term_id": "ALRC-Q6",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is adult entertainment (mujun, obscene films)",
+     "status": "open",
+     "term_id": "ALRC-Q6",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is music",
+     "status": "open",
+     "term_id": "ALRC-Q7",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree, and never a FAIL here: the text may not name this activity",
+     "cites": [
+      "ALRC-C6"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "among its purposes and activities is cinema and film",
+     "status": "open",
+     "term_id": "ALRC-Q7",
+     "readings": [
+      "described_line",
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree, and never a FAIL here: the text may not name this activity",
+     "cites": [
+      "ALRC-C6"
+     ]
+    }
+   },
    "notes": [
+    "eight engine entries, each on the two readings of ALRC-Q6; the rest is listed unscreened (ALRC-Q7)",
     "the company's purposes and activities (aghrad wa-anshita); the list is \"such as\", open (ALRC-Q6); revenue below the main-purpose line goes to B3",
     "weapons, defence and conventional insurance are not named",
     "the page's quarterly list of Saudi-listed securities is not built"
@@ -287,7 +404,7 @@
      "term_id": "ALRC-Q6",
      "field": "test",
      "term": "B7's test, \"purposes and activities\" (aghrad, a company's stated objects, which a US charter's \"any lawful purpose\" cannot settle), and the open class of \"such as\"",
-     "interim": "primary_purpose, the closest word: two readings, decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; an activity the vocabulary marks non-compliant under no listed name is treated per §C5, as ftse-yasaar's non-exhaustive list is",
+     "interim": "both readings (§C5): a reported segment or a described line of business, and the largest segment; decided only where both agree: (a) fails where a reported segment or a described line of business is an excluded activity; (b) fails only where that activity is the largest segment; revenue below that line goes to B3; businesses beyond the listed names stay listed (ALRC-Q7)",
      "cites": [
       "ALRC-C6"
      ]
@@ -296,7 +413,7 @@
      "term_id": "ALRC-Q7",
      "field": "sectors",
      "term": "\"companies of mujun (licentiousness) and obscene films\": its reach; the English page renders it \"illicit media\"",
-     "interim": "act_adult_entertainment counted; act_music and act_cinema_film computed in and out, decided only where both agree",
+     "interim": "act_adult_entertainment counted; act_music and act_cinema_film are read as named and as not named, so they can hold a company and never fail it; interest-bearing bond funds, companies specialised in trading debts and any business beyond the \"such as\" list have no engine entry and are unscreened on that axis, never passed silently",
      "cites": [
       "ALRC-C6"
      ]

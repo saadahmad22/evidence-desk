@@ -22,7 +22,8 @@
     "total": 300
    },
    "revenue": {
-    "total": 500
+    "total": 500,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): clears every FTSE-Yasaar test with room (debt 12.5%, cash and interest-bearing items 18.8%, receivables and cash 37.5% of total assets)",
    "main_activity": "other"
@@ -47,7 +48,8 @@
     "total": 300
    },
    "revenue": {
-    "total": 500
+    "total": 500,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 37.5% of total assets: B1's < 33.333% fails",
    "main_activity": "other"
@@ -74,7 +76,8 @@
     "total": 200
    },
    "revenue": {
-    "total": 500
+    "total": 500,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): the design's EX-CO1 balance sheet: deposits 100 and T-bills and commercial paper 140 and non-earning cash 60 are 300 of total assets 700, 42.9%: B2 fails",
    "main_activity": "other"
@@ -100,7 +103,8 @@
     "total": 300
    },
    "revenue": {
-    "total": 500
+    "total": 500,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest 20 and impermissible activity 10 on revenue 500 is 6%: B3's <= 5% fails",
    "main_activity": "other"
@@ -125,7 +129,8 @@
     "total": 300
    },
    "revenue": {
-    "total": 500
+    "total": 500,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): receivables 300 and cash 100 are exactly 50% of total assets: B10's < 50% fails at the line",
    "main_activity": "other"
@@ -154,9 +159,90 @@
     "total": 400
    },
    "revenue": {
-    "total": 500
+    "total": 500,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 297 on total assets 900 is 33.0%, just under B1's 33.333%: every test passes",
+   "main_activity": "other"
+  },
+  "EX-FTY8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 0,
+    "rev_alcohol": 15,
+    "rev_gambling": 15
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and gambling 3% of revenue: each under 5%, together 6%, over the limit on the listed activities together: B7 fails",
+   "main_activity": "other"
+  },
+  "EX-FTY9": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_alcohol": 15
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500
+   },
+   "about": "invented (every figure invented): alcohol 3% of revenue, and nothing says the other listed activities bring nothing: an unread line is not zero, so B7 holds",
+   "main_activity": "other"
+  },
+  "EX-FTY10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 900
+   },
+   "total_assets": 800,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "cash_non_earning": 100,
+    "receivables": 150,
+    "rev_interest": 15,
+    "rev_alcohol": 15
+   },
+   "liabilities": {
+    "total": 300
+   },
+   "revenue": {
+    "total": 500,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and interest 3% of revenue: the rule adds interest and non-compliant income in one sum (4.3.2 D), together 6%: B7 fails",
    "main_activity": "other"
   }
  },
@@ -237,6 +323,7 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
+     "B7/act_all_listed": "BORDERLINE",
      "B10/ratio": "BORDERLINE"
     }
    }
@@ -277,6 +364,7 @@
      "B1/ratio": "N/A·NOTFOUND",
      "B2/ratio": "N/A·NOTFOUND",
      "B3/ratio": "N/A·NOTFOUND",
+     "B7/act_all_listed": "N/A·NOTFOUND",
      "B10/ratio": "N/A·NOTFOUND"
     }
    }
@@ -355,6 +443,69 @@
      "B1/ratio": "FAIL",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-fty8-alone",
+   "company": "EX-FTY8",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "FAIL",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-fty9-alone",
+   "company": "EX-FTY9",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ftse-yasaar": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "ACTIVITY-UNRESOLVED",
+     "B10/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-fty10-alone",
+   "company": "EX-FTY10",
+   "sets": [
+    "ftse-yasaar"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ftse-yasaar": "FAIL"
+   },
+   "tests": {
+    "ftse-yasaar": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "FAIL",
      "B10/ratio": "BORDERLINE"
     }
    }

@@ -16,7 +16,7 @@ What it does (§3.7, stated once there; this file follows it):
   - resolves B6 for a failing lead (a group's two readings: the earlier sale) and B9 conduct (the union of prohibitions).
 
   - B7 by OQ 14a's entries (one per activity id of blocks.json's closed vocabulary: any_tie, producer, sole_purpose,
-    primary_purpose, revenue_share, count, a stated permission; entity_scope, exceptions); B11, a published list held by
+    primary_purpose, revenue_share, pooled_revenue_share, count, a stated permission; entity_scope, exceptions); B11, a published list held by
     reference, read from a snapshot the run fetched (never fetched here), dated and hashed, stale or missing -> hold;
   - overlays (`binding: overlay`, OVERLAYS:, §3.7): each judged alone after the screening status, which it never
     relabels; a fail or hold gives SPLIT·<screening ids, then the overlays not in the pass class>; with no screening set,
@@ -1003,6 +1003,8 @@ class Ev:
             return 'PASS', f'B7: {name}: no {"tie" if t == "any_tie" else "production"} in this run\'s evidence ({src})'
         if t == 'count':
             return self.b7_count(name, e, co, src)
+        if t == 'pooled_revenue_share':
+            return self.b7_pooled(name, e, co, src, sid)
         share = self.b7_share(act, e, co)
         if t == 'revenue_share':
             sh = e.get('share') or {}
@@ -1020,10 +1022,21 @@ class Ev:
             if t == 'sole_purpose' and not readings:
                 rs = [a.get('sole') if 'sole' in a else (None if share is None else share >= 1 - 1e-12)]
             elif readings:
-                # §C5's two readings of an undefined primary purpose: the largest segment, and more than half of revenue
-                largest = a.get('largest_segment', main)
-                # a name whose read main activity is another cannot have more than half its revenue from this one
-                rs = [largest] if MUTANT == 'b7-readings-one' else [largest, (share > 0.5) if share is not None else (False if main is False else None)]
+                # §C5's two readings of an undefined primary purpose: the largest segment, and more than half of revenue; or the ones
+                # the entry's own `readings` name. A description of the business nobody read (`described_lines` absent) is never "none".
+                largest, said = a.get('largest_segment', main), co.get('described_lines')
+                said = None if said is None and MUTANT != 'b7-description-unread-is-none' else act in (said or [])
+                if largest is None and said is False:
+                    largest = False     # the largest segment is always a line of business the filing describes
+                val = {'largest_segment': largest,
+                       # a name whose read main activity is another cannot have more than half its revenue from this one
+                       'over_half': (share > 0.5) if share is not None else (False if main is False else None),
+                       'described_line': True if largest else said,
+                       'not_named': False}
+                kinds = e.get('readings') or ['largest_segment', 'over_half']
+                kinds = kinds[:1] if MUTANT == 'b7-readings-one' else \
+                    [k for k in kinds if not (MUTANT == 'b7-described-dropped' and k == 'described_line' or MUTANT == 'b7-not-named-dropped' and k == 'not_named')]
+                rs = [val[k] for k in kinds]
             else:
                 rs = [a.get('primary') if 'primary' in a else main]
             if None in rs:
@@ -1031,9 +1044,12 @@ class Ev:
             if all(rs):
                 return 'FAIL', f'B7: {name} is the {"sole" if t == "sole_purpose" else "main"} activity → FAIL ({src})'
             if not any(rs):
+                if readings and 'described_line' in kinds:
+                    return 'PASS', f'B7: {name} is no line of business the filing describes ({src})'
                 return 'PASS', f'B7: {name} is not the {"sole" if t == "sole_purpose" else "main"} activity ({src})'
-            return 'ACTIVITY-UNRESOLVED', (f'B7: {name}: the two readings of {e.get("term_id") or t} disagree (largest segment '
-                                           f'{rs[0]}, more than half {rs[1]}); decided only where both agree ({src})'), sid
+            shown = ', '.join('the text may not name it' if k == 'not_named' else f'{READING_WORDS[k]} {x}' for k, x in zip(kinds, rs))
+            return 'ACTIVITY-UNRESOLVED', (f'B7: {name}: the {"three" if len(rs) > 2 else "two"} readings of {e.get("term_id") or t} disagree '
+                                           f'({shown}); decided only where {"all" if len(rs) > 2 else "both"} agree ({src})'), sid
         return 'ACTIVITY-UNRESOLVED', f'B7: {name}: test {t!r} is not one the engine applies ({src})', sid
 
     def b7_share(self, act, e, co):
@@ -1047,6 +1063,53 @@ class Ev:
         if not d:
             return None
         return sum(lines.get(c, 0) for c in classes) / d
+
+    def b7_pooled(self, name, e, co, src, sid):
+        """The listed activities together, against one limit. The comparator states when the company is excluded.
+        A line the run did not read is never a zero: a segment line is zero only where the segments add up to the total
+        (`segments_reconcile`), an income line no segment shows (INCOME_LINES) only where it is written down. What was read can
+        already be over the limit: that FAILs whatever is unread. `rev_impermissible_activity` is a total that may hold the named
+        lines or stand beside them, and `open_classes` are lines the text may or may not name: both decide only where every
+        reading agrees. `no_line` names what the text lists and the registry has no line for: listed, and never a PASS."""
+        sh = e.get('share') or {}
+        c, thr = sh.get('comparator'), sh.get('threshold')
+        if not c or thr is None:
+            return 'ACTIVITY-UNRESOLVED', f'B7: {name}: the threshold is open ({src}); hold, never add', sid
+        lines, rev = co.get('lines') or {}, co.get('revenue') or {}
+        named, maybe = sh.get('numerator_classes') or [], sh.get('open_classes') or []
+        dens = [denom(co, d, 'spot') for d in READING_DENS.get(sh.get('denominator'), [sh.get('denominator') or 'total_revenue'])]
+        if any(d is None or d <= 0 for d in dens):
+            return 'N/A·NOTFOUND', f'B7: {name}: no revenue in this run to take a share of ({src})', sid
+
+        def unread(ln):
+            if ln in lines:
+                return lines[ln] is None and MUTANT != 'pooled-null-is-zero'
+            return (not rev.get('segments_reconcile') or ln in INCOME_LINES and MUTANT != 'pooled-interest-by-segments') \
+                and MUTANT != 'pooled-unread-is-zero'
+
+        amount = lambda ln: max(lines.get(ln) or 0, 0)      # a loss on one line never offsets another
+        own, whole = sum(map(amount, named)), amount(POOL_LINE)
+        low, high = max(own, whole), own + whole + sum(map(amount, maybe))
+        if MUTANT == 'pooled-each-alone':
+            low = high = max(map(amount, named))
+        if MUTANT == 'pooled-open-dropped':
+            high = low
+        missing = [ln for ln in named + maybe if unread(ln)] + [POOL_LINE] * (POOL_LINE in lines and unread(POOL_LINE))
+        over = [cmp(low / d, c, thr) for d in dens]
+        shown = ' / '.join(dict.fromkeys(pct(x / d) for d in dens for x in (low, high)))
+        limit = f'against the exclusion line {c} {pct_short(thr)}'
+        if all(over) and not (MUTANT == 'pooled-unread-hides-fail' and missing):
+            return 'FAIL', f'B7: {name}: at least {pct(low / max(dens))} of revenue {limit} → FAIL ({src})', sid
+        if e.get('no_line'):
+            self.unscreened.append(f'B7 {name} ({sid}: no line for {"; ".join(e["no_line"])}: unscreened on that axis)')
+        if missing:
+            return 'ACTIVITY-UNRESOLVED', (f'B7: {name}: {pct(low / max(dens))} of revenue read so far {limit}; not read in this run: '
+                                           f'{", ".join(missing)} (an unread line is not zero) ({src})'), sid
+        if any(over) or any(cmp(high / d, c, thr) for d in dens):
+            return 'BORDERLINE', f'B7: {name}: {shown} of revenue {limit}: the readings disagree ({src})', sid
+        if e.get('no_line') and MUTANT != 'pooled-no-line-passes':
+            return None
+        return 'PASS', f'B7: {name}: {shown} of revenue {limit} → PASS ({src})'
 
     def b7_count(self, name, e, co, src):
         ct = e.get('count') or {}
@@ -1604,6 +1667,9 @@ def pct(x):
 
 
 BOOK_DENS = ('book_equity', 'book_equity_total', 'book_equity_readings')      # a company's own equity: it can be at or below zero
+POOL_LINE = 'rev_impermissible_activity'                   # "revenue from any activity the set's B7 excludes" (blocks.json)
+READING_WORDS = {'largest_segment': 'largest segment', 'over_half': 'more than half', 'described_line': 'a described line of business'}
+INCOME_LINES = ('rev_interest', 'rev_late_charges')        # income that no revenue segment shows
 READING_DENS = {'book_equity_readings': ['book_equity', 'book_equity_total'],     # the parent's owners', and with non-controlling interests
                 'total_assets_or_market_cap': ['total_assets', 'higher_of_total_assets_and_market_cap'],
                 'revenue_readings': ['total_revenue', 'revenue_plus_other_income']}   # one denominator, two readings, decided only where both agree

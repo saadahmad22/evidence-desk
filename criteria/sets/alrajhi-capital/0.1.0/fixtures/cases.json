@@ -21,7 +21,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 15% of total assets, interest income 0.4% of revenue: B3 passes; B1 passes on both denominator readings"
+   "about": "invented (every figure invented): borrowing 15% of total assets, interest income 0.4% of revenue: B3 passes; B1 passes on both denominator readings",
+   "described_lines": []
   },
   "EX-AC2": {
    "shares": 100,
@@ -42,7 +43,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 35% of total assets and of market capitalization: B1 fails on both denominator readings"
+   "about": "invented (every figure invented): borrowing 35% of total assets and of market capitalization: B1 fails on both denominator readings",
+   "described_lines": []
   },
   "EX-AC9": {
    "shares": 100,
@@ -63,7 +65,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 35% of total assets but 17.5% of a market capitalization twice as large: the two denominator readings split, BORDERLINE"
+   "about": "invented (every figure invented): borrowing 35% of total assets but 17.5% of a market capitalization twice as large: the two denominator readings split, BORDERLINE",
+   "described_lines": []
   },
   "EX-AC10": {
    "shares": 100,
@@ -84,7 +87,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 32% of total assets and of market capitalization: alrajhi-capital passes its 33% line where aaoifi-ss21 fails its 30% line, a SPLIT"
+   "about": "invented (every figure invented): borrowing 32% of total assets and of market capitalization: alrajhi-capital passes its 33% line where aaoifi-ss21 fails its 30% line, a SPLIT",
+   "described_lines": []
   },
   "EX-AC3": {
    "shares": 100,
@@ -105,7 +109,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0%: B3 fails its 5% line"
+   "about": "invented (every figure invented): interest income 80 on revenue 1000 is 8.0%: B3 fails its 5% line",
+   "described_lines": []
   },
   "EX-AC4": {
    "shares": 100,
@@ -126,7 +131,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): interest income exactly 5.0% of revenue: B3 passes its at-most-5% line, where a set that fails at 5% would not"
+   "about": "invented (every figure invented): interest income exactly 5.0% of revenue: B3 passes its at-most-5% line, where a set that fails at 5% would not",
+   "described_lines": []
   },
   "EX-AC5": {
    "shares": 100,
@@ -147,7 +153,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): interest income 5.1% of revenue: B3 fails"
+   "about": "invented (every figure invented): interest income 5.1% of revenue: B3 fails",
+   "described_lines": []
   },
   "EX-AC6": {
    "shares": 100,
@@ -169,7 +176,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): borrowing 25% without the operating lease and 35% with it: ALRC-Q4 splits"
+   "about": "invented (every figure invented): borrowing 25% without the operating lease and 35% with it: ALRC-Q4 splits",
+   "described_lines": []
   },
   "EX-AC7": {
    "shares": 100,
@@ -190,10 +198,12 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): a company with no interest-bearing borrowing and no interest income"
+   "about": "invented (every figure invented): a company with no interest-bearing borrowing and no interest income",
+   "described_lines": []
   },
   "EX-AC8": {
-   "about": "invented (every figure invented): no figure in the run at all: every Al Rajhi test is N/A"
+   "about": "invented (every figure invented): no figure in the run at all: every Al Rajhi test is N/A; the description of the business was read and names no excluded activity",
+   "described_lines": []
   },
   "EX-AC11": {
    "shares": 100,
@@ -214,7 +224,8 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): total assets 1000, market capitalization 200, borrowing 300 (EV about 500 is below total assets): 30% of both computed denominators but 60% of EV, so B1 must not read PASS (ALRC-Q2)"
+   "about": "invented (every figure invented): total assets 1000, market capitalization 200, borrowing 300 (EV about 500 is below total assets): 30% of both computed denominators but 60% of EV, so B1 must not read PASS (ALRC-Q2)",
+   "described_lines": []
   },
   "EX-AC12": {
    "shares": 100,
@@ -236,7 +247,105 @@
    "revenue": {
     "total": 1000
    },
-   "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the unexplained line and 6.0% with it (ALRC-Q5), BORDERLINE"
+   "about": "invented (every figure invented): interest income 3% plus unexplained other income 3% of revenue: B3 reads 3.0% without the unexplained line and 6.0% with it (ALRC-Q5), BORDERLINE",
+   "described_lines": []
+  },
+  "EX-AC13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol is a described line of business and not the largest segment: the two readings disagree, held",
+   "main_activity": "other",
+   "described_lines": [
+    "act_alcohol"
+   ]
+  },
+  "EX-AC14": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol is the largest segment: B7 fails on both readings",
+   "main_activity": "act_alcohol",
+   "described_lines": [
+    "act_alcohol"
+   ]
+  },
+  "EX-AC15": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): the description of the business was not read: held, never passed",
+   "main_activity": "other"
+  },
+  "EX-AC16": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 150,
+    "rev_interest": 4
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): music is the largest segment, and the text may not name music (ALRC-Q7): held, never a FAIL",
+   "main_activity": "act_music",
+   "described_lines": [
+    "act_music"
+   ]
   }
  },
  "cases": [
@@ -505,6 +614,89 @@
     "alrajhi-capital": {
      "B1/ratio": "BORDERLINE",
      "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-ac13-alone",
+   "company": "EX-AC13",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "alrajhi-capital": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ac14-alone",
+   "company": "EX-AC14",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "alrajhi-capital": "FAIL"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_alcohol": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ac15-alone",
+   "company": "EX-AC15",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "alrajhi-capital": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_adult_entertainment": "ACTIVITY-UNRESOLVED",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED",
+     "B7/act_banking_interest": "ACTIVITY-UNRESOLVED",
+     "B7/act_cinema_film": "ACTIVITY-UNRESOLVED",
+     "B7/act_gambling": "ACTIVITY-UNRESOLVED",
+     "B7/act_music": "ACTIVITY-UNRESOLVED",
+     "B7/act_pork": "ACTIVITY-UNRESOLVED",
+     "B7/act_tobacco": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-ac16-alone",
+   "company": "EX-AC16",
+   "sets": [
+    "alrajhi-capital"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "alrajhi-capital": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "alrajhi-capital": {
+     "B1/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B7/act_music": "ACTIVITY-UNRESOLVED"
     }
    }
   }

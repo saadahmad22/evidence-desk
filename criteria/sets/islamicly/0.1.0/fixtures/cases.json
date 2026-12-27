@@ -22,7 +22,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 15% and cash and deposits 18% of the 36-month average market value, prohibited income 1.0% of revenue: inside every line",
    "main_activity": "other"
@@ -46,7 +47,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 35% of the 36-month average market value: over the 30% line and the old 33% line: B1 fails",
    "main_activity": "other"
@@ -71,7 +73,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): cash and deposits 35% with Islamic deposits counted: B2 fails the 30% line",
    "main_activity": "other"
@@ -95,7 +98,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 70 on revenue 1000 is 7.0% or 6.4% with other income 100: B3 fails on both readings",
    "main_activity": "other"
@@ -119,7 +123,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 52 on revenue 1000 is 5.2% but 4.7% on revenue plus other income 1100: ISL-Q1 splits, BORDERLINE",
    "main_activity": "other"
@@ -143,7 +148,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 25% of the average market value without the operating lease and 35% with it: ISL-Q4 splits, BORDERLINE",
    "main_activity": "other"
@@ -167,7 +173,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): cash and deposits 10% without marketable securities and 35% with them: ISL-Q5 splits, BORDERLINE",
    "main_activity": "other"
@@ -190,7 +197,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): a company with no prohibited financing, cash or income shown",
    "main_activity": "other"
@@ -216,9 +224,88 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 35% of the 36-month average market value (B1 fails the 30% line) but 17.5% of a spot market value of 2000: Islamicly reads the average only, where aaoifi-ss21 reads the spot value: a SPLIT",
+   "main_activity": "other"
+  },
+  "EX-IS11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "deposits_interest_bearing": 80,
+    "rev_interest": 0,
+    "rev_alcohol": 30,
+    "rev_gambling": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and gambling 3% of revenue: each under 5%, together 6%, over the limit on the listed activities together: B7 fails",
+   "main_activity": "other"
+  },
+  "EX-IS12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "deposits_interest_bearing": 80,
+    "rev_alcohol": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): alcohol 3% of revenue, and nothing says the other listed activities bring nothing: an unread line is not zero, so B7 holds",
+   "main_activity": "other"
+  },
+  "EX-IS13": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1500,
+   "non_liquid": 700,
+   "lines": {
+    "loans": 150,
+    "cash_non_earning": 100,
+    "deposits_interest_bearing": 80,
+    "rev_interest": 0,
+    "rev_alcohol": 30,
+    "rev_weapons": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): alcohol 3% and weapons 3% of revenue: 3% on the Annexure's nine entries, 6% with the retail page's weapons entry (ISL-Q6): B7 is BORDERLINE, never a FAIL on weapons alone",
    "main_activity": "other"
   }
  },
@@ -295,7 +382,8 @@
     "islamicly": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "FAIL"
+     "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL"
     }
    }
   },
@@ -314,7 +402,8 @@
     "islamicly": {
      "B1/ratio": "PASS",
      "B2/ratio": "PASS",
-     "B3/ratio": "BORDERLINE"
+     "B3/ratio": "BORDERLINE",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   },
@@ -390,7 +479,8 @@
     "islamicly": {
      "B1/ratio": "N/A·NOTFOUND",
      "B2/ratio": "N/A·NOTFOUND",
-     "B3/ratio": "N/A·NOTFOUND"
+     "B3/ratio": "N/A·NOTFOUND",
+     "B7/act_all_listed": "N/A·NOTFOUND"
     }
    }
   },
@@ -464,6 +554,66 @@
      "B1/ratio": "FAIL",
      "B2/ratio": "PASS",
      "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-is11-alone",
+   "company": "EX-IS11",
+   "sets": [
+    "islamicly"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "islamicly": "FAIL"
+   },
+   "tests": {
+    "islamicly": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-is12-alone",
+   "company": "EX-IS12",
+   "sets": [
+    "islamicly"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "islamicly": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "islamicly": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-is13-alone",
+   "company": "EX-IS13",
+   "sets": [
+    "islamicly"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "islamicly": "BORDERLINE"
+   },
+   "tests": {
+    "islamicly": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_all_listed": "BORDERLINE"
     }
    }
   }

@@ -20,13 +20,14 @@ vs 33%" does on B2 (§3.5). So, under 14a (a), B7 stores the test as data, one e
 | Field | Values | Meaning |
 |---|---|---|
 | `activity` | an id from the activity vocabulary (below) | what is excluded |
-| `test` | `any_tie` \| `producer` \| `sole_purpose` \| `primary_purpose` \| `revenue_share` \| `count` | the kind of measurement; each set's own word, never upgraded |
-| `share` | `{numerator_classes, denominator: total_revenue \| total_income \| segment_revenue, comparator, threshold}` | only for `revenue_share` |
+| `test` | `any_tie` \| `producer` \| `sole_purpose` \| `primary_purpose` \| `revenue_share` \| `pooled_revenue_share` \| `count` | the kind of measurement; each set's own word, never upgraded |
+| `share` | `{numerator_classes, denominator: total_revenue \| total_income \| segment_revenue, comparator, threshold}` | only for `revenue_share`, and for `pooled_revenue_share` (the one entry `act_all_listed`: the listed activities together), which adds `open_classes` and, beside `share`, `no_line` |
 | `count` | `{metric, comparator, threshold, scope_rule}` | only for `count` (the mass-ownership activity; GPFG's two thermal-coal counts, NEW) |
 | `chain` | subset of `production`, `distribution`, `retail`, `supply`, `licensing`, `services` | which links of the activity's chain count; MSCI's tobacco screen counts "production, distribution, retail, supply and licensing" [MSCI-SCR][msci-screened] F |
 | `entity_scope` | `consolidated` (default) \| `consolidated+controlled_funds` \| `look_through ≥ <x>%` | whose activity is the issuer's: its consolidated group; also the funds it controls; or also minority stakes at or above x% |
 | `exceptions` | list, each with its source | e.g. USCCB's firearms exception: "only manufacture firearms for hunting and/or legitimate military or law enforcement" [USCCB][usccb] F |
 | `types` (NEW, optional) | list, as the set's text names them | the named kinds an entry covers, such as GPFG's eight weapon types (biological, chemical and nuclear weapons, non-detectable fragments, incendiary weapons, blinding laser weapons, anti-personnel mines, cluster munitions) [GPFG-INT][gpfg-int] F; the vocabulary's own ids follow MSCI's lists, which add depleted uranium and differ on mines, so a set's `types` are its own text's, never mapped onto another set's |
+| `readings` (optional) | list from `criteria/blocks.json` `b7_readings`: `largest_segment`, `over_half`, `described_line`, `not_named` | only on an open `primary_purpose`: the readings compared, where they are not the usual two (largest segment; more than half of revenue). Decided only where all agree |
 | `status`, `term_id`, `interim` | as §3.6 | an undefined word in the text (USCCB's "primary purpose") is an `open` term with an interim |
 
 `primary_purpose` and `sole_purpose` are the texts' own words and are not given a percentage by the template. Where a

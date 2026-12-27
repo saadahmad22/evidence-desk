@@ -147,7 +147,7 @@ every verdict under this set is the tool's reading applied outside that scope.
 | B1 numerator | financial liabilities on which the company pays interest | `loans`, `bonds`, `convertibles`, `hybrid`, `finance_lease`; open `operating_lease`, `lease_unspecified` (BBI-Q1) |
 | B2 numerator | the sum of cash and interest-bearing items | all cash, then `deposits_interest_bearing`, `money_market_funds`, `government_securities`, `commercial_paper`, `debt_securities`, `loans_and_notes_receivable` (BBI-Q2) |
 | B3 | income from prohibited activities / total income | `rev_*` lines; `revenue_readings` (BBI-Q3, Q4) |
-| B7 | the activity list | `sectors` (primary purpose, BBI-Q5 to Q8); hotels with a halal certificate are not excluded |
+| B7 | the activity list | nine entries on both readings (largest segment, and more than half of revenue) (BBI-Q6); hotels (excluded without a halal certificate) and non-halal food other than pork have no id and are listed unscreened (BBI-Q5, Q7, Q8) |
 | B10 | cash and receivables | `receivables` and all cash lines; open receivable kinds (BBI-Q11) |
 
 - **Closest set.** `ftse-yasaar`: the same 33.333%, 33.333% and 50% of total assets. It differs on B3 (`<`, total income), B7 (a

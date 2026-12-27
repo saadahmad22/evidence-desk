@@ -13,7 +13,7 @@ open term, never a silent drop.
 | B3 numerator | conventional interest income | `rev_interest` |
 | B3 numerator | income from any non-compliant activity | `rev_impermissible_activity`, every B7 sector's revenue line, `rev_late_charges`, `fx_forward_income`, `gain_noncompliant_derivatives`, `income_other_unexplained` |
 | B3 denominator | "total income" (undefined) | `revenue_readings`: total revenue, and total revenue plus other income, decided only where both agree (open term FTSEIR-Q1) |
-| B7 sectors | twelve activities, cumulatively over 5% of total revenue | the sector list (4.3.1); the exemption for Islamic financial institutions is FTSEIR-Q2 |
+| B7 sectors | twelve activities, cumulatively over 5% of total revenue | the sector list (4.3.1); the exemption for Islamic financial institutions is FTSEIR-Q2. All listed activities are added up against the limit (`act_all_listed`); an unread line holds the result, and what has no revenue line is listed unscreened |
 | B9 | fixed-income preferred shares; trust units | the conduct rules |
 | REIT branch | the guide's section 3 | not a block: FTSEIR-Q5 (below) |
 

@@ -46,7 +46,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): debt 35% of total assets: B1 fails its 33.333% ceiling",
    "main_activity": "other"
@@ -120,7 +121,8 @@
    },
    "revenue": {
     "total": 1000,
-    "other_income": 100
+    "other_income": 100,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income 80 on revenue 1000 (and 100 other income) is 8.0% or 7.3%: B3 fails on both readings of total income",
    "main_activity": "other"
@@ -218,7 +220,8 @@
     "total": 400
    },
    "revenue": {
-    "total": 1000
+    "total": 1000,
+    "segments_reconcile": true
    },
    "about": "invented (every figure invented): interest income exactly 5.0% of revenue: ftse-yasaar passes its <= 5% line and bbi-sase fails its < 5% line, a SPLIT",
    "main_activity": "other"
@@ -579,6 +582,7 @@
      "B1/ratio": "BORDERLINE",
      "B2/ratio": "PASS",
      "B3/ratio": "FAIL",
+     "B7/act_all_listed": "FAIL",
      "B10/ratio": "BORDERLINE"
     },
     "bbi-sase": {

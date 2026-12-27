@@ -108,6 +108,6 @@ in every verdict, which fails closed.
 | B2 | cash plus interest-bearing securities, a closed sum of nine lines | quoted; ceiling not filled (RI-Q3) |
 | B3 | non-permissible income other than interest income over revenue, under 5% | `rev_*` lines; `revenue_readings` (RI-Q4) |
 | B5 | dividends × the ratio that counts interest, over total revenue | defined; who owes and gains N/A·NOT SOURCED |
-| B7 | nine sectors, the same 5% | `revenue_share` (RI-Q5 to RI-Q7) |
+| B7 | nine sectors, the same 5% | `revenue_share` (RI-Q5 to RI-Q7). All listed activities are added up against the limit (`act_all_listed`); an unread line holds the result, and what has no revenue line is listed unscreened |
 
 - **Closest set.** `s-and-p-shariah` differs on B2, B3, B5, B6 and B7 (this page leaves interest out of B3 and divides B5 by total revenue).

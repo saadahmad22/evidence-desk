@@ -234,6 +234,43 @@
     "pork",
     "tobacco"
    ],
+   "entries": {
+    "act_all_listed": {
+     "test": "pooled_revenue_share",
+     "text": "its listed activities and its interest income together bring more than 5% of total income",
+     "share": {
+      "numerator_classes": [
+       "rev_adult_entertainment",
+       "rev_alcohol",
+       "rev_cinema_film",
+       "rev_insurance_conventional",
+       "rev_weapons",
+       "rev_weapons_controversial",
+       "rev_weapons_nuclear",
+       "rev_gambling",
+       "rev_music",
+       "rev_pork",
+       "rev_tobacco",
+       "rev_interest"
+      ],
+      "open_classes": [
+       "rev_defence_non_weapon"
+      ],
+      "denominator": "total_income",
+      "comparator": ">",
+      "threshold": 0.05
+     },
+     "no_line": [
+      "fees and trading income of conventional banks, brokers and fund managers",
+      "hotels",
+      "broadcasting other than film and music"
+     ],
+     "cites": [
+      "FRIR-C4",
+      "FRIR-C5"
+     ]
+    }
+   },
    "cites": [
     "FRIR-C4",
     "FRIR-C5",

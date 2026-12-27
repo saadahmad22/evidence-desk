@@ -150,12 +150,11 @@ the earlier 3%).
 | B1 | interest based-debt <= 25% of total assets | `loans`, `bonds`, `convertibles`, `hybrid`, `finance_lease`; open `operating_lease`, `lease_unspecified` (NTASIS-Q1) |
 | B3 | interest income plus an imputed 7.5% on interest-based investments <= 2.5% of total income | numerator held open (NTASIS-Q2, Q3), denominator `revenue_readings` (NTASIS-Q4) |
 | B5 | pro rata impure income per share by days held | formula in `base` (NTASIS-Q9) |
-| B7 | five NSE classes, and TASIS's wider list | `sectors`, primary purpose (NTASIS-Q5 to Q8) |
+| B7 | five NSE classes, and TASIS's wider list | eight entries on both readings (largest segment, and more than half of revenue) (NTASIS-Q5); the 3% secondary-business test and the activities without an id are listed unscreened (NTASIS-Q6 to Q8) |
 | B10 | receivables plus cash and bank balances <= 90% | `receivables` and the cash lines (NTASIS-Q10) |
 
 - **B3 is held open.** The imputed 7.5% return on interest-based investments is a number the engine cannot compute yet (no
-  imputed-return numerator in the registry). Under §C5 an interim the engine cannot apply holds the verdict at BORDERLINE: it is
-  never read as a PASS, and never as interest income alone.
+  imputed-return numerator in the registry). The interim reads `unscreened`, so B3 never reads a bare PASS, and never as interest income alone.
 - **TASIS trading answers.** Rules on intraday trading, derivatives, margin and short selling were in the design's reading but not in
   the saved sources, so they stay `N/A·NOT SOURCED` in B9.
 - **Closest set.** None: no held set uses a 25% debt ceiling on total assets, an imputed investment return, or a 90% receivables ceiling.

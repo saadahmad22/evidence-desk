@@ -52,6 +52,13 @@ MUTANTS = {
     'lower-group-one-member': ['case:ex-co10b-lower-group'],
     'b6-group-lenient': ['b6:ex-co11'],
     'thresholds-ignored': ['case:ex-co10c-separate-buy', 'case:ex-co10c-both-held'],
+    'pooled-unread-is-zero': ['b7:pooled-line-unread', 'b7:pooled-nothing-read'],
+    'pooled-null-is-zero': ['b7:pooled-null-line'],
+    'pooled-interest-by-segments': ['b7:pooled-interest-unread'],
+    'pooled-each-alone': ['b7:pooled-together-over'],
+    'pooled-open-dropped': ['b7:pooled-open-line-splits', 'b7:pooled-total-may-overlap'],
+    'pooled-unread-hides-fail': ['b7:pooled-over-already'],
+    'pooled-no-line-passes': ['b7:pooled-no-line-listed'],
     # step 4b part 1
     'overlay-dropped': ['case:ex-co6b-wf', 'case:ex-eth1-dic', 'case:ex-eth1-overlays-only'],
     'ranked-left-on-overlays': ['case:ex-eth1-ranked', 'ranked:on-overlays-too'],
@@ -65,6 +72,9 @@ MUTANTS = {
     'b11-near-match-failed': ['case:ex-eth5-near'],
     'overlay-relabels-fail': ['case:ex-co4-wf-fail-stays'],
     'b7-readings-one': ['b7:readings-disagree'],
+    'b7-description-unread-is-none': ['b7:described-unread'],
+    'b7-described-dropped': ['b7:described-not-largest'],
+    'b7-not-named-dropped': ['b7:not-named-never-fails'],
     'b7-tie-unread-passes': ['b7:tie-unread', 'b7:producer-unread'],
     # step 6 (row 5d (iii))
     'removed-version-silent': ['removed:pinned-line'],
@@ -514,7 +524,7 @@ def engine_gap_checks(ev):
     r = run(['cmda-maldives'], ('all', [('leaf', 'cmda-maldives')], False), ['B1'], dict(co, intangibles=0))
     out['gap:tangible-zero-counts'] = [] if r['combined'] == 'PASS' else [f'an explicit intangibles of 0 read {r["combined"]}']
     # 3. a grocer that sells beer: B7 is stated but the engine has no entries; listed unscreened, no B7 PASS
-    for sid in ('tkbb-shares', 'dic-screen', 'psx-meezan', 'ftse-yasaar'):
+    for sid in ('tkbb-shares', 'dic-screen', 'psx-meezan'):
         r = run([sid], ('all', [('leaf', sid)], False), ['B7'], {'revenue': {'total': 100}, 'lines': {'rev_alcohol': 30}, 'main_activity': 'grocer'})
         lr = r['leads'][sid]
         errs = []
@@ -530,7 +540,7 @@ def engine_gap_checks(ev):
         if not bv.get('entries') or d.get('framework') == 'ethical' or d.get('binding') == 'overlay':
             continue
         sid = d['set'].split('@')[0]
-        r = run([sid], ('all', [('leaf', sid)], False), ['B7'], {'revenue': {'total': 100}, 'lines': {}, 'main_activity': 'other'})
+        r = run([sid], ('all', [('leaf', sid)], False), ['B7'], {'revenue': {'total': 100}, 'lines': {}, 'main_activity': 'other', 'described_lines': []})
         un = r['leads'][sid].get('unscreened', []) if r.get('leads') and sid in r['leads'] else r.get('unscreened', [])
         errs = [] if any(u.startswith('B7 ') for u in un) else [f'the activities it cannot test are not listed: {un}']
         if any(x['block'] == 'B7' and x['status'] == 'PASS' for x in (r.get('leads') or {}).get(sid, {}).get('tests') or []):
@@ -579,9 +589,9 @@ def b7_checks(ev):
     """B7's tests on one invented entry each (design/ethics-sets.md §1): the readings interim, a permission, an exception."""
     out = {}
 
-    def one(entry, co, want, key):
+    def one(entry, co, want, key, act='act_gambling'):
         cs = ev.CSet('x', '0.1.0', 'x', [{'block': 'B7', 'set': 'x@0.1.0', 'status': 'defined',
-                                          'entries': {'act_gambling': entry}}])
+                                          'entries': {act: entry}}])
         st = ev.Ev({'x': cs}, ('all', [('leaf', 'x')], False), blocks=['B7']).run(co)['combined']
         out['b7:' + key] = [] if st == want else [f'{st}, expected {want}']
 
@@ -593,6 +603,21 @@ def b7_checks(ev):
     one(rd, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 60}, 'main_activity': 'act_gambling'}, 'FAIL', 'readings-agree')
     one(rd, {'revenue': {'total': 100}, 'lines': {'rev_gambling': 10}, 'main_activity': 'other'}, 'PASS', 'readings-agree-pass')
     one({'test': 'primary_purpose'}, {'revenue': {'total': 100}}, 'ACTIVITY-UNRESOLVED', 'main-activity-not-read')
+    # an entry that names its own readings: a described line of business, and the largest segment
+    dl, G = dict(rd, readings=['described_line', 'largest_segment']), 'act_gambling'
+    for key, co, want in (
+            ('described-not-largest', {'main_activity': 'other', 'described_lines': [G]}, 'ACTIVITY-UNRESOLVED'),
+            ('described-largest', {'main_activity': G}, 'FAIL'),
+            ('described-none', {'main_activity': 'other', 'described_lines': []}, 'PASS'),
+            ('described-none-largest-unread', {'described_lines': []}, 'PASS'),
+            ('described-largest-unread', {'described_lines': [G]}, 'ACTIVITY-UNRESOLVED'),
+            ('described-unread', {'main_activity': 'other'}, 'ACTIVITY-UNRESOLVED'),
+            ('described-another', {'main_activity': 'other', 'described_lines': ['act_alcohol']}, 'PASS')):
+        one(dl, co, want, key)
+    # an activity the text may not name at all: it holds, and never fails on its own
+    nn = dict(rd, readings=['described_line', 'largest_segment', 'not_named'])
+    one(nn, {'main_activity': G}, 'ACTIVITY-UNRESOLVED', 'not-named-never-fails')
+    one(nn, {'main_activity': 'other', 'described_lines': []}, 'PASS', 'not-named-none')
     one({'test': 'any_tie'}, {'activities': {'act_gambling': {'tie': True}}}, 'FAIL', 'any-tie')
     one({'test': 'revenue_share', 'share': {'comparator': '>', 'threshold': 0.05}}, {'revenue': {'total': 100}},
         'ACTIVITY-UNRESOLVED', 'share-not-sourced')
@@ -603,6 +628,52 @@ def b7_checks(ev):
     one({'test': 'any_tie', 'exceptions': [{'id': 'hunting', 'text': 'hunting only'}]},
         {'activities': {'act_gambling': {'tie': True, 'exceptions': ['hunting']}}}, 'PASS', 'exception')
     one({'test': 'producer'}, {'activities': {'act_gambling': {'tie': True, 'producer': False}}}, 'PASS', 'producer-not-tie')
+    # the listed activities together: over the limit only as a sum; an unread line holds; what was read can already be over
+    share = {'numerator_classes': ['rev_gambling', 'rev_alcohol', 'rev_interest'], 'open_classes': ['rev_music'],
+             'denominator': 'revenue_readings', 'comparator': '>', 'threshold': 0.05}
+    pool = {'test': 'pooled_revenue_share', 'share': share}
+    co = lambda reconcile=True, other=0, **lines: {'revenue': {'total': 100, 'other_income': other, 'segments_reconcile': reconcile},
+                                                   'lines': {f'rev_{k}': v for k, v in lines.items()}}
+    for key, c, want in (
+            ('together-over', co(gambling=3, alcohol=3, interest=0), 'FAIL'),
+            ('together-under', co(gambling=2, alcohol=2, interest=1), 'PASS'),
+            ('line-unread', co(False, gambling=2, interest=0), 'ACTIVITY-UNRESOLVED'),
+            ('nothing-read', co(False), 'ACTIVITY-UNRESOLVED'),
+            ('null-line', co(gambling=2, alcohol=None, interest=0), 'ACTIVITY-UNRESOLVED'),
+            ('interest-unread', co(gambling=2), 'ACTIVITY-UNRESOLVED'),
+            ('over-already', co(False, gambling=6), 'FAIL'),
+            ('open-line-splits', co(gambling=4, interest=0, music=2), 'BORDERLINE'),
+            ('open-line-both-under', co(gambling=2, interest=0, music=2), 'PASS'),
+            ('total-may-overlap', co(gambling=3, interest=0, impermissible_activity=3), 'BORDERLINE'),
+            ('total-over', co(False, impermissible_activity=6), 'FAIL'),
+            ('denominators-split', co(gambling=6, interest=0, other=50), 'BORDERLINE'),
+            ('loss-offsets-nothing', co(gambling=6, alcohol=-5, interest=0), 'FAIL'),
+            ('no-revenue', {'lines': {'rev_gambling': 6}}, 'N/A·NOTFOUND')):
+        one(pool, c, want, 'pooled-' + key, 'act_all_listed')
+    one(dict(pool, share=dict(share, threshold=None)), co(gambling=6), 'ACTIVITY-UNRESOLVED', 'pooled-threshold-open', 'act_all_listed')
+    one(dict(pool, share=dict(share, comparator='≥')), co(gambling=5, interest=0), 'FAIL', 'pooled-at-the-line', 'act_all_listed')
+    # what the text lists and no line measures: a FAIL stands, a sum under the limit is listed and never a B7 PASS
+    for c, want in ((co(gambling=2, interest=0), []), (co(gambling=6, interest=0), ['FAIL'])):
+        cs = ev.CSet('x', '0.1.0', 'x', [{'block': 'B7', 'set': 'x@0.1.0', 'status': 'defined',
+                                          'entries': {'act_all_listed': dict(pool, no_line=['hotels'])}}])
+        r = ev.Ev({'x': cs}, ('all', [('leaf', 'x')], False), blocks=['B7']).run(c)['leads']['x']
+        got = [t['status'] for t in r.get('tests') or []]
+        if got != want or (not want and not any('hotels' in u for u in r.get('unscreened') or [])):
+            out['b7:pooled-no-line-listed'] = [f'{got}, expected {want}; listed: {r.get("unscreened")}']
+        out.setdefault('b7:pooled-no-line-listed', [])
+    # every shipped set with the entry: 3% and 3% of two listed activities fail together, whatever else is unread
+    for p in sorted((ROOT / 'sets').glob('*/*/blocks.json')):
+        d = json.loads(p.read_text())
+        bv = next((v for v in (d['values'].values() if isinstance(d['values'], dict) else d['values']) if v.get('block') == 'B7'), {})
+        if 'act_all_listed' not in (bv.get('entries') or {}):
+            continue
+        sid, errs = d['set'].split('@')[0], []
+        for lines, want in (({'rev_alcohol': 3, 'rev_gambling': 3}, ['FAIL']), ({'rev_alcohol': 3, 'rev_gambling': 1}, ['ACTIVITY-UNRESOLVED'])):
+            r = ev.Ev(ev.find_sets(ROOT / 'sets', [sid]), ('all', [('leaf', sid)], False), blocks=['B7']).run(
+                {'revenue': {'total': 100}, 'lines': lines})
+            got = [t['status'] for t in r['leads'][sid].get('tests') or [] if t['test'] == 'act_all_listed']
+            errs += [] if got == want else [f'{lines} of 100 read {got}, want {want}']
+        out['b7:pooled-set-' + sid] = errs
     # review findings, 2026-11-15 (one cold read): each pinned
     one({'test': 'any_tie'}, {}, 'ACTIVITY-UNRESOLVED', 'tie-unread')
     one({'test': 'producer'}, {'activities': {'act_gambling': {'tie': True}}}, 'ACTIVITY-UNRESOLVED', 'producer-unread')

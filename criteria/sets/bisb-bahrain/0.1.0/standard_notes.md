@@ -15,6 +15,6 @@ reads only its digits and Latin words (the clause numbers, the percent figures, 
 | B4 | not listed in 20/8 | open (BISB-Q9): 3/19 computed, a fail on it alone is BORDERLINE |
 | B5 | the share's portion, owed by the holder at period end | the larger of two readings (BISB-Q5) |
 | B6 | exit is obligatory when a control fails | deadline open (BISB-Q6) |
-| B7 | a lawful basic activity; articles test | the Board's 1996 list (BISB-Q4) |
+| B7 | a lawful basic activity; articles test | the Board's 1996 list: eight entries on two readings, a described line of business and the largest segment (BISB-Q4); indecent press and hotels are listed unscreened |
 
 - **Closest set.** `aaoifi-ss21` (the same clauses at 30% of spot market value): this set differs on the 12-month average and on B4.
