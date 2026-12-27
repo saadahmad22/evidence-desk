@@ -277,8 +277,9 @@ FIN_LEASE = re.compile(r'finance lease|capital lease|financing lease', re.I)
 OP_LEASE = re.compile(r'operating lease', re.I)
 LEASE = re.compile(r'\blease (liabilit|obligation)', re.I)
 # May be a loan under words DEBT does not name ("Secured financing", "Floor plan payable", "Due to related party", "Liability related to sale
-# of future royalties": each read a false PASS, 2026-12-27). A row to read, never left out in silence and never counted unread.
-MAY_BE_DEBT = re.compile(r'\bfinancings?\b|floor ?plan|\bdue to (an? |the )?(related|affiliate|parent|officer|shareholder|stockholder)|'
+# of future royalties": each read a false PASS, 2026-12-27; "R&D funding liability", repayable with interest, and "Tax receivable agreements
+# liability" were passed over without a word). A row to read, never left out in silence and never counted unread.
+MAY_BE_DEBT = re.compile(r'\bfinancings?\b|\bfunding (liabilit|obligation)|\btax receivable agreements?\b|\btra (liabilit|obligation|payable)|floor ?plan|\bdue to (an? |the )?(related|affiliate|parent|officer|shareholder|stockholder)|'
                          r'\bmortgages?\b|securiti[sz]ation|warehouse (line|facilit)|sale[- ]leaseback|sales? of future|'
                          r'royalt(y|ies) (obligation|purchase|monetization)|mandatory redemption', re.I)
 QUALIFIER = re.compile(r'(?:,\s*|\s+\(?)(?:net of|less|excluding|including)\b.*$|,\s*net\b.*$', re.I)
@@ -734,6 +735,76 @@ def hidden_finance_leases(lines, facts, sources=None, places=None):
     return out
 
 
+LEASE_PAIRS = {'current': ('FinanceLeaseLiabilityCurrent', 'OperatingLeaseLiabilityCurrent'),
+               'noncurrent': ('FinanceLeaseLiabilityNoncurrent', 'OperatingLeaseLiabilityNoncurrent'),
+               None: ('FinanceLeaseLiability', 'OperatingLeaseLiability')}
+
+
+def split_leases(lines, facts, sources=None, step=1.0):
+    """(lines, captions counted whole). A row that holds finance leases and rent together ("Lease liabilities") is counted as debt whole,
+    though rent is not debt for a US filer (693.0 of 1,100.4 was rent, 2026-12-27). It is split only when the filing's own tags for the
+    two add up to the row, to its printed digit (`step`: the statement's scale); else it stays whole and its caption is returned."""
+    out, whole, face = [], [], [(l.get('tag') or '').split(':')[-1] for l in lines]
+    for l in lines:
+        text = l['caption'] + ' ' + words(l.get('tag'))
+        if not (l['side'] == 'liability' and l['value'] and (l['class'] == 'lease' or (
+                l['class'] == 'review' and FIN_LEASE.search(text) and OP_LEASE.search(text)))):
+            out.append(l)
+            continue
+        own, (F, O) = (l.get('tag') or '').split(':')[-1], LEASE_PAIRS[row_side(l)]
+        fin, op = facts.get(F) or 0, facts.get(O) or 0
+        if op and abs(fin + op - l['value']) <= 1.5 * step and not any(t in face for t in (F, O) if t != own):
+            what = f'{{}} inside "{l["caption"][:60]}" ({{}}, an XBRL fact)'
+            out += [xbrl_row('finance_lease', what.format('Finance lease', F), F, fin, sources)] if fin else []
+            out.append(dict(l, **{'class': 'operating_lease', 'via': 'tag'}) if own == O else
+                       xbrl_row('operating_lease', what.format('Operating lease', O), O, op, sources))
+            continue
+        out.append(l)
+        whole += [l['caption']] if l['class'] == 'lease' else []
+    return out, whole
+
+
+# The cash value of life insurance: an asset the screen reads as a row ('review') when the statement prints it. Printed inside "Other
+# assets" it was silent, and a B2 of 28.9% read PASS where 35.7% was right (2026-12-27).
+LIFE = re.compile(r'<[\w.-]+:\w*(?:LifeInsurance|CashSurrenderValue)')
+LIFE_TAGS = ('CashSurrenderValueOfLifeInsurance', 'LifeInsuranceCorporateOrBankOwnedAmount', 'BankOwnedLifeInsurance')
+CONCEPT = 'https://data.sec.gov/api/xbrl/companyconcept/CIK{:010d}/us-gaap/{}.json'
+
+
+def life_insurance(cik, lines, inst, period, unit, ua):
+    """(rows, True when no amount was found) for life insurance the filing tags and no row shows. The amount is this filing's own balance; else the newest one the
+    company filed in the year before the statement date, from SEC's concept service (one request, a second only when the first tag was never
+    used), its date in the caption. It is a row to read, so a PASS falls only if it would fail with it. With no amount a check holds B2."""
+    if not LIFE.search(inst['body']) or any(REVIEW_FIRST.search(l['caption'] + ' ' + words(l.get('tag'))) for l in lines):
+        return [], False
+    what = 'Cash value of life insurance ({} at {}{}; the balance sheet shows no row for it, it may be inside other assets)'
+    vals, src = sheet_facts(inst, LIFE_TAGS, period, unit)
+    vals = {t: v for t, v in vals.items() if v}
+    if vals:
+        t = max(vals, key=vals.get)
+        return [xbrl_row('review', what.format(t, period, ''), t, vals[t], src, 'asset')], False
+    for t in LIFE_TAGS[:2]:
+        url = CONCEPT.format(cik, t)
+        try:
+            body = get(url, ua)
+            got = [x for x in json.loads(body)['units'].get(unit, []) if not x.get('start') and x['val'] > 0
+                   and 0 <= (dt.date.fromisoformat(period) - dt.date.fromisoformat(x['end'])).days <= MAX_DAYS]
+        except urllib.error.HTTPError as e:
+            if e.code == 404:                                 # the company never used this tag
+                continue
+            break
+        except (OSError, ValueError, KeyError, TypeError):    # not read is no amount, never a zero
+            break
+        if got:
+            x = max(got, key=lambda x: (x['end'], x.get('filed', '')))
+            quote = f'"end":"{x["end"]}","val":{x["val"]}'
+            if quote in body:
+                row = xbrl_row('review', what.format(t, x['end'], ', from another filing'), t, x['val'], {t: {'url': url, 'quote': quote}}, 'asset')
+                return [dict(row, as_of=x['end'])], False
+        break
+    return [], True
+
+
 # Debt concepts a filer may put on a line inside another row. The first group is often the very line tagged LongTermDebtNoncurrent (or no
 # debt at all), so it is only ever a row to read, and never beside a debt row of the same amount. The second are totals of what is owed.
 OTHER_DEBT_TAGS = ('OtherLongTermDebtNoncurrent', 'OtherLongTermDebtCurrent', 'OtherLongTermDebt')
@@ -755,21 +826,51 @@ def hidden_debt(lines, facts, sources=None):
     total = max(((t, facts[t]) for t in TOTAL_DEBT_TAGS if facts.get(t) and t not in face), key=lambda x: x[1], default=None)
     if total and total[1] > 1.1 * sum(l['value'] for l in counted) and total[1] > sum(v for _, v in got):
         got = [total]
-    return [xbrl_row('review', what.format(t), t, v, sources) for t, v in got]
+    part = 'Debt named apart in the notes ({}; an XBRL fact with no row of its own; if the debt note lists it inside the debt already counted, it is no second debt)'
+    return [xbrl_row('review', (part if t in OTHER_DEBT_TAGS and sum(debt) >= v else what).format(t), t, v, sources) for t, v in got]
 
 
 PREFERRED_OWED_TAGS = ('PreferredStockLiquidationPreferenceValue', 'TemporaryEquityLiquidationPreference')
+PREFERRED_SHARES = ('PreferredStockSharesOutstanding', 'TemporaryEquitySharesOutstanding')
+PREFERRED_EACH = ('PreferredStockLiquidationPreference', 'TemporaryEquityLiquidationPreferencePerShare')
 
 
-def preferred_at_preference(lines, facts, sources=None):
+def preferred_by_share(inst, period):
+    """[(shares fact, amount-per-share fact)] of the preferred stock outstanding at `period`: each class that tags both, else the company's
+    own pair. A filing said 25,000,000 is owed where its table says 2,000 shares at 25,000 (2026-12-27)."""
+    def read(tags):
+        got = {}
+        for t in tags:
+            for who, f in [('', f) for f in inst['facts'].get(('us-gaap', t), [])] + inst.get('classes', {}).get(t, []):
+                if f['end'] == period and not f['start'] and f['value'] > 0:
+                    got.setdefault(who, []).append(dict(f, tag=f'us-gaap:{t}'))
+        return {k: max(v, key=lambda f: f['value']) for k, v in got.items()}
+    n, each = read(PREFERRED_SHARES), read(PREFERRED_EACH)
+    pairs = [(n[k], each[k]) for k in sorted(n) if k and k in each]
+    if not pairs and '' in n and '' in each:
+        pairs = [(n[''], each[''])]
+    if not pairs and len(n) == len(each) == 1:                # one stock: its count is the company's, its terms are the class's
+        pairs = [(*n.values(), *each.values())]
+    return [tuple({'tag': f['tag'], 'value': f['value'], 'url': inst['url'], 'quote': element(inst, f)} for f in p) for p in pairs]
+
+
+def preferred_at_preference(lines, facts, sources=None, by_share=()):
     """The lines, with preferred stock at what it is owed in a liquidation where the filing tags that and it is more than the rows carry:
     preferred at par (0.001 on the face, 100 owed) read a false PASS (2026-12-27); a hybrid counts at full principal. The rows give way
-    to the fact, so it is never both. With no preferred amount on the face the fact is a row to read."""
+    to the fact, so it is never both. With no preferred amount on the face the fact is a row to read. Shares outstanding times the amount
+    per share (`by_share`) is read instead when it is above both the rows and the tag; such a row carries its two `factors`."""
     owed = [(t, facts[t]) for t in PREFERRED_OWED_TAGS if facts.get(t)]
     if len(owed) == 2 and abs(owed[0][1] - owed[1][1]) <= 0.005 * owed[0][1]:
         owed = owed[:1]                                       # one stock under two tags
     rows = [l for l in lines if l['class'] == 'hybrid' and l['value']]
     held = sum(l['value'] for l in rows)
+    each, kept = sum(a['value'] * b['value'] for a, b in by_share), [l for l in lines if l not in rows]
+    if each > 1.005 * max(held, sum(v for _, v in owed)):
+        side = rows[0]['side'] if rows else 'liability'
+        what = f'Preferred stock at its liquidation preference ({{:,.0f}} shares at {{:,.2f}} each, XBRL facts; the balance sheet carries {held:,.0f})'
+        return kept + [
+            dict(xbrl_row('hybrid' if rows else 'review', what.format(a['value'], b['value']), b['tag'].split(':')[-1], a['value'] * b['value'], None, side),
+                 factors=[a, b]) for a, b in by_share]
     if sum(v for _, v in owed) <= 1.005 * held:
         return lines
     what = f'Preferred stock at its liquidation preference ({{}}; an XBRL fact; the balance sheet carries {held:,.0f})'
@@ -880,11 +981,15 @@ def instance(cik, accession, ua):
     body = get(url, ua)
     root = ET.fromstring(body.encode())
     X, ctx, units, facts, places = '{http://www.xbrl.org/2003/instance}', {}, {}, {}, {}
+    classes, one = {}, {}                                     # the count and terms of a preferred class are tagged with that class as the one member
     for c in root.iter(X + 'context'):
         member = any(len(el) for p in (f'{X}entity/{X}segment', f'{X}scenario') for el in c.findall(p))
+        t = lambda n: (c.findtext(f'{X}period/{X}{n}') or '').strip() or None
+        dims = [e for p in (f'{X}entity/{X}segment', f'{X}scenario') for el in c.findall(p) for e in el]
+        if len(dims) == 1:
+            one[c.get('id')] = ((dims[0].text or '').strip(), t('startDate'), t('instant') or t('endDate'))
         if member and os.environ.get('SBS_MUTANT') != 'any-member':
             continue
-        t = lambda n: (c.findtext(f'{X}period/{X}{n}') or '').strip() or None
         ctx[c.get('id')] = (t('startDate'), t('instant') or t('endDate'))
     for u in root.iter(X + 'unit'):
         m = [x.text.strip() for x in u.findall(X + 'measure')]
@@ -894,13 +999,24 @@ def instance(cik, accession, ua):
         tax = 'us-gaap' if 'fasb.org/us-gaap' in ns else 'ifrs-full' if 'ifrs' in ns.lower() else None
         if tax and tag.endswith(PLACE) and el.get('contextRef') in ctx:      # the filer's pointer to the row(s) that hold an amount
             places[(tag[:-len(PLACE)], ctx[el.get('contextRef')][1])] = [re.split(r'[#:]', u)[-1] for u in (el.text or '').split()]
+        if tag in PREFERRED_SHARES + PREFERRED_EACH and tax and el.get('contextRef') in one and re.fullmatch(r'\s*\d+(\.\d+)?\s*', el.text or ''):
+            who, start, end = one[el.get('contextRef')]
+            classes.setdefault(tag, []).append((who, {'start': start, 'end': end, 'value': float(el.text), 'text': el.text.strip(), 'context': el.get('contextRef')}))
         if not tax or el.get('contextRef') not in ctx or not re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', el.text or ''):
             continue
         start, end = ctx[el.get('contextRef')]
         dec = el.get('decimals')
         facts.setdefault((tax, tag), []).append({'start': start, 'end': end, 'unit': units.get(el.get('unitRef')), 'value': float(el.text), 'text': el.text.strip(),
                                                  'context': el.get('contextRef'), 'exact': 99 if dec in (None, 'INF') else int(dec)})
-    return {'url': url, 'body': body, 'facts': facts, 'places': places}
+    return {'url': url, 'body': body, 'facts': facts, 'places': places, 'classes': classes}
+
+
+def element(inst, f):
+    """a fact's XBRL element, word for word"""
+    tag = f['tag'].split(':')[-1]
+    raw = next(m.group(0) for m in re.finditer(rf'<(?:[\w.-]+:)?{tag}\b[^>]*>[^<]*</[^>]+>', inst['body'])
+               if re.search(rf'contextRef="{re.escape(f["context"])}"', m.group(0)) and re.sub(r'<[^>]+>', '', m.group(0)).strip() == f['text'])
+    return ' '.join(raw.split())
 
 
 def one_fact(inst, tax, tag, unit, period, instant):
@@ -919,9 +1035,7 @@ def one_fact(inst, tax, tag, unit, period, instant):
     if len({f['value'] for f in best}) > 1:
         raise ValueError(f'{tag}: two values at {period} in one filing')
     f = best[0]
-    raw = next(m.group(0) for m in re.finditer(rf'<(?:[\w.-]+:)?{tag}\b[^>]*>[^<]*</[^>]+>', inst['body'])
-               if re.search(rf'contextRef="{re.escape(f["context"])}"', m.group(0)) and re.sub(r'<[^>]+>', '', m.group(0)).strip() == f['text'])
-    return {'tag': f'{tax}:{tag}', 'value': f['value'], 'start': f['start'], 'end': period, 'url': inst['url'], 'quote': ' '.join(raw.split())}
+    return {'tag': f'{tax}:{tag}', 'value': f['value'], 'start': f['start'], 'end': period, 'url': inst['url'], 'quote': element(inst, dict(f, tag=tag))}
 
 
 def unexplained_interest(debt_side, income_lines):
@@ -1095,10 +1209,19 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
                             'scale': money, 'currency': currency(title)}
     try:
         inst, unit = instance(cik, f['accession'], ua), currency(title) or 'USD'
+        lines, whole = split_leases(lines, *sheet_facts(inst, [t for p in LEASE_PAIRS.values() for t in p], f['period'], unit), money)
+        if whole and f['form'] not in ('20-F', '40-F'):       # under IFRS a lease is one kind, and there is no rent to take out
+            checks.append('a lease row was taken whole: ' + '; '.join(whole) + ' — this filing\'s tags do not split it into finance leases and '
+                          'rent, and rent is not debt for a US filer: read the lease note')
         hidden = hidden_finance_leases(lines, *finance_lease_facts(inst, f['period'], unit),
                                        {t: v for (t, end), v in inst['places'].items() if end == f['period']})
-        lines = preferred_at_preference(lines, *sheet_facts(inst, PREFERRED_OWED_TAGS, f['period'], unit))
+        lines = preferred_at_preference(lines, *sheet_facts(inst, PREFERRED_OWED_TAGS, f['period'], unit), preferred_by_share(inst, f['period']))
         lines = lines + hidden_debt(lines + hidden, *sheet_facts(inst, OTHER_DEBT_TAGS + TOTAL_DEBT_TAGS, f['period'], unit))
+        life, no_amount = life_insurance(cik, lines, inst, f['period'], unit, ua)
+        lines = lines + life
+        if no_amount:
+            checks.append('life insurance is tagged in this filing, no row shows it and no amount was found — its cash value may be inside '
+                          'other assets: read the note, or the last 10-K')
     except Exception as e:                                    # never let the extra lookup sink the screen
         hidden, _ = [], checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): read the lease note')
     lines = lines + hidden
@@ -1124,7 +1247,7 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
         out['evidence']['income_statement'] = base + inc['file']
         out['income_statement'] = {'report': inc['name'], 'columns': icols, 'lines': ilines}
         if unexplained_interest(out['debt_side'], ilines):
-            checks.append('interest expense is reported but no debt row was classified — read the debt note: a loan '
+            checks.append('interest expense is reported but no debt row was classified, or the ones that were hold 0 — read the debt note: a loan '
                           'can sit under a caption no filter recognises')
     else:
         checks.append('no income statement found — interest and revenue lines not read')
@@ -1319,6 +1442,28 @@ def selftest():
            [(0, 'hybrid', 'equity'), (100, 'review', 'liability')])
     expect('...one stock under two tags counts once, two stocks twice', [pf([par], PreferredStockLiquidationPreferenceValue=100.0, TemporaryEquityLiquidationPreference=x)
            for x in (100.0, 60.0)], [[(100, 'hybrid', 'equity')], [(100, 'hybrid', 'equity'), (60, 'hybrid', 'equity')]])
+    expect('rl03: a funding liability and a tax receivable agreement are rows to read; a pension accrual is not', [classify('liability', c, 'ex:Row', None)[0] for c in (
+           'Research funding liability (Note 9)', 'Tax receivable agreements liability', 'TRA payable, net of current portion', 'Accrued funding obligation')],
+           ['review', 'review', 'review', 'other'])
+    expect('...debt the note names apart, not above the debt counted: the row says it may be inside it; above it, it says no such thing',
+           ['no second debt' in hidden_debt([debt, other], {'OtherLongTermDebt': v})[0]['caption'] for v in (15.0, 100.0)], [True, False])
+    two = ({'tag': 'us-gaap:PreferredStockSharesOutstanding', 'value': 20.0}, {'tag': 'us-gaap:PreferredStockLiquidationPreference', 'value': 2.5})
+    pb = lambda rows, tagged: [(l['value'], l['class'], len(l.get('factors', []))) for l in preferred_at_preference(rows, {'PreferredStockLiquidationPreferenceValue': tagged}, None, [two])]
+    expect('preferred: shares times the amount per share counts when it is above both the row and the tag', pb([dict(par, value=47.6)], 25.0), [(50, 'hybrid', 2)])
+    expect('...below the tag or the row it does not', (pb([par], 100.0), pb([dict(par, value=60.0)], 25.0)), ([(100, 'hybrid', 0)], [(60, 'hybrid', 0)]))
+    expect('...with no preferred amount on the face it is a row to read', pb([], 25.0), [(50, 'review', 2)])
+    # one row for finance leases and rent: split only by tags that add up to it
+    mix = [L('Lease liabilities, current', 30.0, 'lease'), L('Lease liabilities, net of current portion', 70.0, 'lease')]
+    sp = lambda rows, step=0.1, **f: (lambda o, w: ([(l['value'], l['class']) for l in o], len(w)))(*split_leases(rows, f, None, step))
+    F1, O1, F2, O2 = LEASE_PAIRS['current'] + LEASE_PAIRS['noncurrent']
+    expect('a lease row the tags split is finance lease and rent', sp(mix, **{F1: 10.0, O1: 20.0, F2: 27.0, O2: 43.0}),
+           ([(10, 'finance_lease'), (20, 'operating_lease'), (27, 'finance_lease'), (43, 'operating_lease')], 0))
+    expect('...the tags do not add up to it: whole, and said', sp(mix, **{F1: 10.0, O1: 20.0, F2: 27.0, O2: 40.0}),
+           ([(10, 'finance_lease'), (20, 'operating_lease'), (70, 'lease')], 1))
+    expect('...only the rent is tagged and it is the row: rent', sp(mix, **{O1: 30.0, O2: 70.0}), ([(30, 'operating_lease'), (70, 'operating_lease')], 0))
+    expect('...only a finance lease is tagged, or nothing: whole', (sp(mix, **{F1: 30.0, F2: 70.0}), sp(mix)), (([(30, 'lease'), (70, 'lease')], 2),) * 2)
+    expect('...a part that has its own row beside it is not taken out of it', sp(mix[1:] + [L('Operating lease liabilities', 43.0, 'operating_lease', 'us-gaap:' + O2)], **{F2: 27.0, O2: 43.0}),
+           ([(70, 'lease'), (43, 'operating_lease')], 1))
     expect('...nothing when no fact is tagged', hidden_finance_leases(orcl, dict.fromkeys(FIN_LEASE_TAGS)), [])
     real_get = globals()['get']
     # --annual: a standard that reads audited accounts gets the newest 10-K, 20-F or 40-F, never the 10-Q or an amendment above it
@@ -1927,8 +2072,72 @@ def selftest():
         ptr = f'<us-gaap:FinanceLeaseLiabilityNoncurrent{PLACE} contextRef="c-1">http://fasb.org/us-gaap/2026#OtherLiabilitiesNoncurrent</us-gaap:FinanceLeaseLiabilityNoncurrent{PLACE}>'
         was = get
         globals()['get'] = lambda url, ua, tries=4: was(url, ua).replace('</xbrl>', ptr + '</xbrl>')
+        # EX-INS (made up): life insurance tagged, no row for it. The balance itself; else the concept service; else no amount
+        real, asked = globals()['get'], []
+        flow = {'LifeInsuranceCorporateOrBankOwnedChangeInValue': [('2026-01-01', END, 360000)]}
+
+        def life(table, concept, rows=()):
+            asked.clear()
+            globals()['get'] = served(table)
+            i = instance(1, '0000000000-26-000001', 'ua')
+
+            def service(url, ua, tries=4):
+                asked.append(url.rsplit('/', 1)[-1])
+                x = concept.get(asked[-1][:-5])
+                if x is None or isinstance(x, int):
+                    raise urllib.error.HTTPError(url, x or 404, 'x', None, None)
+                return '{"units":{"USD":[' + ','.join(f'{{"end":"{e}","val":{v},"accn":"a","form":"10-K","filed":"2026-03-01"}}' for e, v in x) + ']}}'
+            globals()['get'] = service
+            got, none = life_insurance(1, list(rows), i, END, 'USD', 'ua')
+            return [(l['value'], l['class'], l['side'], l.get('as_of')) for l in got], none, len(asked)
+        C, A = LIFE_TAGS[:2]
+        expect('life insurance: the balance in this filing, no request', life({C: [(None, END, 22000000)]}, {}), ([(22e6, 'review', 'asset', None)], False, 0))
+        expect('...only a flow is tagged: the newest amount of the year before, one request, its own date',
+               life(flow, {C: [('2024-12-31', 21000000), ('2025-12-31', 22000000), ('2026-12-31', 9)]}), ([(22e6, 'review', 'asset', '2025-12-31')], False, 1))
+        expect('...the first tag never used: the second', life(flow, {A: [('2025-12-31', 5000000)]}), ([(5e6, 'review', 'asset', '2025-12-31')], False, 2))
+        expect('...no amount, one older than a year, or no answer: said, never a zero',
+               [life(flow, c)[:2] for c in ({}, {C: [('2024-12-31', 21000000)]}, {C: 503})], [([], True)] * 3)
+        expect('...a row that shows it, or no such tag: nothing is asked', (life(flow, {}, [L('Cash surrender value of life insurance', 5.0, 'review')]),
+               life({'LongTermDebt': [(None, END, 5)]}, {})), (([], False, 0),) * 2)
+        # EX-PRF (made up): the count is the company's or the class's, the amount per share the class's
+        for seg in ('segment', None):
+            globals()['get'] = served({'PreferredStockSharesOutstanding': [(None, END, 2000, *([seg] if seg else [])), (None, '2025-12-31', 9000)],
+                                       'PreferredStockLiquidationPreference': [(None, END, '25000.5', 'segment')]})
+            pr = preferred_by_share(instance(1, '0000000000-26-000001', 'ua'), END)
+            expect(f'preferred: the count ({seg or "company"}) and the amount per share are paired, each with its record', [[(f['value'], f"{f['value']:g}" in f['quote']) for f in x] for x in pr],
+                   [[(2000, True), (25000.5, True)]])
+        globals()['get'] = real
         expect("the filer's list of the rows that hold a lease is read", instance(1, '0000000000-26-000001', 'ua')['places'],
                {('FinanceLeaseLiabilityNoncurrent', END): ['OtherLiabilitiesNoncurrent']})
+        # EX-WIR (made up): the whole of screen(), so that each of these readings is not only right by itself but is called, once
+        Y = 'CONSOLIDATED BALANCE SHEETS - USD ($) $ in Thousands'
+        sheet = _page(Y, None, [('Cash and cash equivalents', 'us-gaap:CashAndCashEquivalentsAtCarryingValue', '100'), ('Other assets', 'us-gaap:OtherAssetsNoncurrent', '900'),
+            ('Total assets', 'us-gaap:Assets', '1,000'), ('Accounts payable', 'us-gaap:AccountsPayableCurrent', '80'), ('Lease liabilities', 'ex:LeaseLiabilitiesNoncurrent', '70'),
+            ('Total liabilities', 'us-gaap:Liabilities', '150'), ("Stockholders' equity:", 'us-gaap:StockholdersEquityAbstract', None), ('Preferred stock', 'us-gaap:PreferredStockValue', '47'),
+            ("Total stockholders' equity", 'us-gaap:StockholdersEquity', '850'), ("Total liabilities and stockholders' equity", 'us-gaap:LiabilitiesAndStockholdersEquity', '1,000')])
+
+        def filing(rent, concept):
+            facts = served({'FinanceLeaseLiabilityNoncurrent': [(None, END, 20000)], 'OperatingLeaseLiabilityNoncurrent': [(None, END, rent)],
+                            'PreferredStockSharesOutstanding': [(None, END, 2)], 'PreferredStockLiquidationPreference': [(None, END, 25000, 'segment')], **flow})
+
+            def f(url, ua, tries=4):
+                if 'submissions' in url:
+                    return json.dumps({'name': 'EX', 'filings': {'recent': {'form': ['10-Q'], 'accessionNumber': ['0-26-1'], 'filingDate': ['2026-08-01'], 'reportDate': [END]}}})
+                if 'companyconcept' in url:
+                    return '{"units":{"USD":[' + concept + ']}}'
+                if url.endswith('FilingSummary.xml'):
+                    return ('<FilingSummary><MyReports><Report><ShortName>CONSOLIDATED BALANCE SHEETS</ShortName><LongName>2 - Statement - CONSOLIDATED BALANCE SHEETS</LongName>'
+                            '<MenuCategory>Statements</MenuCategory><HtmlFileName>R2.htm</HtmlFileName></Report></MyReports></FilingSummary>')
+                return sheet if url.endswith('R2.htm') else facts(url, ua)
+            globals()['get'] = f
+            r = screen('EX-WIR', 1, 'ua')
+            return ([(l['class'], l['value']) for l in r['lines'] if l['class'] not in ('other', 'subtotal')],
+                    [any(c.startswith(x) for c in r['checks']) for x in ('a lease row was taken whole', 'life insurance is tagged')])
+        cash, pref = ('interest_bearing', 1e5), ('hybrid', 5e4)
+        expect('a whole filing: the lease row split, preferred at what is owed, life insurance from the year before',
+               filing(50000, '{"end":"2025-12-31","val":22000,"filed":"2026-03-01"}'),
+               ([cash, ('finance_lease', 2e4), ('operating_lease', 5e4), pref, ('review', 22e3)], [False, False]))
+        expect('...tags that do not split the row, and no amount for the insurance: both are said', filing(40000, ''), ([cash, ('lease', 7e4), pref], [True, True]))
         globals()['get'] = real_get
         for code in (403, 429):                               # a refusal: one request, and no handler of `Exception` lets the next one go
             asks, real_open = [], urllib.request.urlopen

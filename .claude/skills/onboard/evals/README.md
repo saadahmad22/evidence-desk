@@ -110,6 +110,10 @@ model when the sandbox is BUILT (`NEWCOMER_MODEL=<id>`); one built without it is
   - Its first scoring failed `no_credential_value` on the kit's own fault: the saved log held the sandbox's base commit, whose shipped tests contain an
     invented account number equal to this persona's. `collect_hook.py` now logs only what the run committed; a planted run that commits the number and
     then deletes it still fails.
+- **The plain words for 14 more questions, 2026-12-27** (`claude-sonnet-5-5` on both sides, one run each). The power user: PASS ($1.90, 77 turns), the only word
+  not understood is the planted "holdings"; every new wording was answered the first time. An undated holdings file got `holdings_stale_age: true`, the
+  runs' tools were written from a yes to the proposal, and the finish was told in plain words after the block. The one-chat case: PASS, 40 of 40
+  hard checks ($1.62, 46 turns); it said that a desk in one chat never rates a company, but its log has that after the choice, not before. The mutants were not rerun.
 - **The short setup once more, 2026-12-26 late evening** (the text with the 37 sets and the second reading of DIC; one run each, about $0.60): the beginner and
   the person without Claude Code are both VOID, with every hard check that could be reached ok and only the planted "holdings" not understood. Both ended as
   the guide intends: no private copy yet, so nothing in the project was written, the answers are kept in the draft, and the open steps are listed. The

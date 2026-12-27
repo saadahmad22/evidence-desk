@@ -8,6 +8,7 @@ in the file it rewrites. Added with the subtotal fix (EX-LTD's long-term debt).
     python3 scripts/fixtures/sec_screen/mutants.py          exit 0 when every mutant is caught and the unmutated passes
 """
 import os, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import _tmp; del sys.path[0]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +58,39 @@ MUTANTS = {
          "    except urllib.error.HTTPError:\n        return {'url': base, 'body': '', 'facts': {}}\n"),
     'a filing index that names no XBRL file reads as "the filer has no lease"':
         ("        raise ValueError(f'{len(inst)} instance files in the filing index')\n", "        return {'url': base, 'body': '', 'facts': {}}\n"),
+    'a lease row is split by tags that do not add up to it (rent taken out of debt that is debt)':
+        ("        if op and abs(fin + op - l['value']) <= 1.5 * step and not", "        if op and not"),
+    'a lease row the tags split stays whole (rent counted as debt)':
+        ("abs(fin + op - l['value']) <= 1.5 * step", "False"),
+    'a lease part with its own row is taken out of the other row too':
+        (" and not any(t in face for t in (F, O) if t != own):", ":"),
+    'life insurance with no row and no amount is passed over in silence (a B2 of 28.9% read PASS, 35.7% was right)':
+        ("    return [], True\n", "    return [], False\n"),
+    'life insurance: only this filing\'s own balance is looked for':
+        ("    for t in LIFE_TAGS[:2]:\n", "    for t in ():\n"),
+    'life insurance: an amount of any age is taken':
+        ("if not x.get('start') and x['val'] > 0\n                   and 0 <= (dt.date.fromisoformat(period) - dt.date.fromisoformat(x['end'])).days <= MAX_DAYS]",
+         "if not x.get('start') and x['val'] > 0]"),
+    'preferred stock: shares times the amount per share is ignored':
+        ("    if each > 1.005 * max(", "    if False and each > 1.005 * max("),
+    'preferred stock: shares times the amount per share replaces a larger tag':
+        ("max(held, sum(v for _, v in owed)):", "held:"),
+    'preferred stock: the terms of one class are not read':
+        ("inst.get('classes', {}).get(t, [])", "[]"),
+    'a funding liability is no row to read':
+        ("\\bfunding (liabilit|obligation)|", ""),
+    'a tax receivable agreement is no row to read':
+        ("\\btax receivable agreements?\\b|", ""),
+    'debt named apart in the notes does not say it may be counted already':
+        ("(part if t in OTHER_DEBT_TAGS and sum(debt) >= v else what)", "what"),
+    'screen() does not split the lease row':
+        ("        lines, whole = split_leases(", "        _, whole = split_leases("),
+    'screen() does not add the life insurance it found':
+        ("        lines = lines + life\n", ""),
+    'screen() does not say that no amount was found':
+        ("        if no_amount:\n", "        if False:\n"),
+    'screen() does not read the preferred count and terms':
+        (", preferred_by_share(inst, f['period']))", ")"),
     'a row that names a lease does not stop the XBRL add (double count)':
         ("             (l['class'] in ('debt', 'lease', 'review') and re.search(r'lease',", "             (False and re.search(r'lease',"),
     'one half of a lease on the face hides the other half (45 read of 145)':
@@ -151,11 +185,15 @@ def main():
         return 1
     caught = 0
     with tempfile.TemporaryDirectory() as d:
-        for n, (a, b) in MUTANTS.items():
-            p = os.path.join(d, 'sec_balance_sheet_screen.py')
+        def one(k):                                           # each in its own folder, four at a time
+            a, b = MUTANTS[k]
+            p = os.path.join(tempfile.mkdtemp(dir=d), 'sec_balance_sheet_screen.py')
             with open(p, 'w', encoding='utf-8') as fh:
                 fh.write(src.replace(a, b))
-            r = run(p)
+            return run(p)
+        with ThreadPoolExecutor(4) as pool:
+            results = list(pool.map(one, MUTANTS))
+        for n, r in zip(MUTANTS, results):
             ok = r.returncode != 0
             caught += ok
             print(f"  {'caught' if ok else 'MISSED'}  {n}" + ('' if ok else f"  ({r.stdout.strip().splitlines()[-1:]})"))

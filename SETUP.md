@@ -186,8 +186,8 @@ EX-AAA,2026-12-21,42.10,
   or more between two month ends, or from the last one to the recent close. List the split if there was one; if a row or the basis
   is wrong, give your own month-end closes as traded. A real move of that size stays `N/A`: about one name in six loses its average.
 - **An old balance sheet holds both tests:** more than 200 days before the run date, a PASS prints `BORDERLINE`; a FAIL stands.
-- The run needs `SEC_USER_AGENT` (§3) and reads about 40 SEC files the first time (about 110 MB, kept compressed in
-  `data/input.prices-monthly/`). `--offline` fetches nothing: it needs `--screen-dir DIR` (balance sheets saved by
+- The run needs `SEC_USER_AGENT` (§3) and reads about 35 SEC files the first time (about 110 MB, kept compressed in
+  `data/input.prices-monthly/`); the citation check then fetches the files it quotes once more, so expect about twice that download. `--offline` fetches nothing: it needs `--screen-dir DIR` (balance sheets saved by
   `scripts/sec_balance_sheet_screen.py --out-dir DIR`), is refused with `--live`, and leaves both market-value tests `N/A`, since the
   saved price files are not read without the SEC's index.
 - Your closes appear in the report as `[U..]` lines naming the file's row. They are your figures: nothing verifies them.
@@ -343,7 +343,8 @@ back to central from the private copy: its history holds your positions (DESIGN.
    A push to `upstream` now fails at once, whatever the hooks say.
 2. **Pull:** `git fetch upstream`, then `git merge --no-edit upstream/main`, then `python3 scripts/setup_check.py .` and
    `git push origin main`. Central carries none of your private paths, so the merge never touches your data.
-   **Your copy was made with *Use this template*?** Run `scripts/join_central.sh` once, after the first fetch and before the merge;
+   **Your copy was made with *Use this template*?** After the first fetch and before the merge, run this once:
+   `git show upstream/main:scripts/join_central.sh | bash` (it takes the script from upstream, since an older copy does not have it);
    without it git answers `refusing to merge unrelated histories`. It changes none of your files. If the merge conflicts in `.gitignore`'s template-only block, keep your version (the block
    stays deleted).
 3. **A sync push can be blocked by your own patterns.** Your pre-push hook sweeps every upstream commit your `origin`

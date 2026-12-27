@@ -672,6 +672,18 @@ CHECKS = [ops_modules_lock_valid, cap_no_ungranted, cap_browser_off, criteria_se
           investment_case_setting, adjustment_rule_matches_policy, screen_ledger_current, no_private_number]
 
 
+IGNORE_BLOCK = '# --- template-only ignores ---'
+
+
+def hidden_note(fork):
+    """One line when a filled copy still carries the template's ignore block, else None. A note and never a failed check: a
+    copy that somebody keeps public on purpose needs the block."""
+    if fork.read('OPERATOR.md') is None or IGNORE_BLOCK not in (fork.read('.gitignore') or '').splitlines():
+        return None
+    return ('NOTE .gitignore still holds the template-only block, so git leaves out your own files (OPERATOR.md, LEDGER/, INPUTS/) '
+            'and a scheduled run would not see them. In a PRIVATE copy delete that block (SETUP.md §1); in a public one keep it.')
+
+
 def run(fork, cat, key=None):
     out = []
     for c in CHECKS:
@@ -984,6 +996,13 @@ def selftest():
         ok_quiet = '00112233' not in said
         n_ok += ok_quiet
         print(f"  {'CAUGHT' if ok_quiet else 'MISSED'} no_private_number: the finding names the line and does not repeat the value")
+        block = IGNORE_BLOCK + '\nOPERATOR.md\n# --- end ---\n'
+        notes = [bool(hidden_note(_fork(f))) for f in ({'OPERATOR.md': 'x', '.gitignore': block},
+                                                       {'OPERATOR.md': 'x', '.gitignore': '*.pyc\n'}, {'.gitignore': block})]
+        ok_note = notes == [True, False, False]
+        n_ok += ok_note
+        print(f"  {'CAUGHT' if ok_note else 'MISSED'} hidden_note: a filled copy that still ignores its own files is told so; one without "
+              f'the block, and the bare template, are not: {notes}')
         missing = [c.__name__ for c in CHECKS if c.__name__ not in PLANTS]
         for name, what, ff, kf, want in [(n, *v) for n, v in PLANTS.items()] + EXTRA_PLANTS:
             r = dict(run(_fork(ff(files) if ff else files), cat, kf(key) if kf else key))[name]
@@ -1019,7 +1038,7 @@ def selftest():
         ok5 = r5 == [True, True, False]
         n_ok += ok5
         print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
-        total = 6 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
+        total = 7 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:
@@ -1038,6 +1057,9 @@ def main(argv):
     n = [r for _, r in res if r is not None]
     for name, r in res:
         print(f"{'n/a ' if r is None else ('ok  ' if r[0] else 'FAIL')} {name}" + (f': {r[1]}' if r else ': no key or not applicable'))
+    note = hidden_note(Fork.from_dir(argv[0]))
+    if note:
+        print(note)
     passed = sum(bool(r[0]) for r in n)
     print(f'setup_check: {passed}/{len(n)}')
     return 0 if passed == len(n) else 1

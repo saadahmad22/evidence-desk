@@ -55,12 +55,18 @@ def printed(value, scale):
 
 def eline(eid, url, quote, value, subject, as_of, more=''):
     q = quote.replace('"', "'")
+    shown = f'{value:.6f}'.rstrip('0') if more and value % 1 else f'{value:.0f}'      # an amount per share keeps its cents
     return (f'[{eid}] tool=script module={MODULE} kind=filing access=public url={url} quote="{q}" '
-            f'value={value:.0f} subject={subject} as_of={as_of}{more}')
+            f'value={shown} subject={subject} as_of={as_of}{more}')
 
 
 def _carries(x):
-    """The fact's XBRL element holds its tag and its value."""
+    """The fact's XBRL element holds its tag and its value; a record of SEC's concept service holds its value, and its URL the tag."""
+    c = re.fullmatch(r'"end":"\d{4}-\d\d-\d\d","val":(-?\d+(?:\.\d+)?)', x.get('quote') or '')
+    if c:
+        if MUTANT == 'concept_unchecked':
+            return True
+        return float(c.group(1)) == x['value'] and (x.get('url') or '').endswith(f'/{x["tag"].split(":")[-1]}.json')
     m = re.fullmatch(r'<(?:[\w.-]+:)?([\w.-]+)\b[^>]*>\s*(-?\d+(?:\.\d+)?)\s*</[^>]+>', x.get('quote') or '')
     return bool(m) and m.group(1) == x['tag'].split(':')[-1] and float(m.group(2)) == x['value']
 
@@ -93,15 +99,24 @@ def convert_one(r, n):
 
     def add(caption, value, row=None):
         nonlocal n
+        if row and row.get('factors'):                      # shares times the amount per share: two records, and the sum cites their product
+            ids = []
+            for x in row['factors']:
+                if MUTANT != 'factor_unsourced' and not (x.get('url') and _carries(x)):
+                    raise InputError(f'{tk}: {caption}: an XBRL value with no source record that carries it; run the screen again')
+                elines.append(eline(f'E{n}', x['url'], x['quote'], x['value'], tk, as_of, f' tag={x["tag"]}'))
+                ids.append(f'E{n}')
+                n += 1
+            return '*'.join(ids)
         eid = f'E{n}'
         n += 1
         page, quote = url, f'{caption} {printed(value, scale)}'          # the statement page and what it prints
         if row and row.get('via') == 'xbrl_fact' and MUTANT != 'xbrl_on_face':
             src = row.get('source') or {}
             page, quote = src.get('url'), src.get('quote') or ''
-            if MUTANT != 'xbrl_unsourced' and not (page and _carries({'tag': row.get('tag') or '', 'value': value, 'quote': quote})):
+            if MUTANT != 'xbrl_unsourced' and not (page and _carries({'tag': row.get('tag') or '', 'value': value, 'quote': quote, 'url': page})):
                 raise InputError(f'{tk}: {caption}: an XBRL value with no source record that carries it; run the screen again')
-        elines.append(eline(eid, page, quote, value, tk, as_of))
+        elines.append(eline(eid, page, quote, value, tk, (row or {}).get('as_of') or as_of))
         return eid
 
     ta_id = add('Total assets', ta)
@@ -116,7 +131,9 @@ def convert_one(r, n):
             rows.append((eid, l['caption'], g))
         elif key in REVIEW:
             eid = add(l['caption'], l['value'], l)
-            gaps.append(f'N/A·REVIEW: {l["caption"]} [{eid}] is a row to read in the filing\'s note before it is counted')
+            gaps.append(f'N/A·REVIEW: {l["caption"]} [{eid}] is a row to read in the filing\'s note before it is counted'
+                        + (': it is owed to former owners out of future tax savings, and whether that counts as debt is for your own rule'
+                           if re.search(r'tax receivable|\btra\b', l['caption'], re.I) else ''))
             if MUTANT == 'review_counted':
                 groups.setdefault('ib' if key[0] == 'asset' else 'debt', []).append((eid, l['value']))
         elif key in SHOWN:
@@ -369,6 +386,33 @@ def selftest():
             bad.append(f'an XBRL value with {label} was written as evidence')
         except InputError:
             pass
+    # EX-PRF (made up): preferred stock as shares times the amount per share, two records; EX-INS: an amount from SEC's concept service, with its own date
+    el = lambda tag, v: {'tag': f'us-gaap:{tag}', 'value': float(v), 'url': api, 'quote': f'<us-gaap:{tag} contextRef="c-1" id="f-1">{v}</us-gaap:{tag}>'}
+    prf = fixture('EX-PRF')
+    prf['lines'].append({'side': 'equity', 'caption': 'Preferred stock (2,000 shares at 25,000.50 each)', 'tag': 'us-gaap:PreferredStockLiquidationPreference', 'value': 50001000.0,
+                         'class': 'hybrid', 'via': 'xbrl_fact', 'factors': [el('PreferredStockSharesOutstanding', '2000'), el('PreferredStockLiquidationPreference', '25000.5')]})
+    x = convert([prf])[0]
+    expect('a product of two facts: both records cited, the sum rechecks', (next(c['expr'] for c in x['calcs'] if c['name'] == 'hybrid_total'), [e.split(' value=')[1].split()[0] for e in x['elines'][-2:]],
+           recheck_text(render_evidence([x]))), ('E7*E8', ['2000', '25000.5'], []))
+    prf['lines'][-1]['factors'][1]['value'] = 26000.0
+    try:
+        convert([prf])
+        bad.append('a factor whose record does not carry its value was written as evidence')
+    except InputError:
+        pass
+    svc = 'https://data.example.org/us-gaap/CashSurrenderValueOfLifeInsurance.json'
+    ins = lambda **k: convert([dict(fixture('EX-INS'), lines=fixture()['lines'] + [dict({'side': 'asset', 'caption': 'Cash value of life insurance', 'tag': 'us-gaap:CashSurrenderValueOfLifeInsurance',
+                                    'value': 22000000.0, 'class': 'review', 'via': 'xbrl_fact', 'as_of': '2025-12-31', 'source': {'url': svc, 'quote': '"end":"2025-12-31","val":22000000'}}, **k)])])[0]
+    ln = next((e for e in ins()['elines'] if 'value=22000000 ' in e), '')
+    expect('an amount from the concept service cites its record and its own date', (f'url={svc} ' in ln, ln.endswith('as_of=2025-12-31')), (True, True))
+    for k in ({'value': 23000000.0}, {'tag': 'us-gaap:BankOwnedLifeInsurance'}):
+        try:
+            ins(**k)
+            bad.append(f'a concept record that does not carry {k} was written as evidence')
+        except InputError:
+            pass
+    tra = convert([dict(fixture(), lines=fixture()['lines'] + [{'side': 'liability', 'caption': 'Tax receivable agreements liability', 'tag': 'ex:T', 'value': 9e6, 'class': 'review', 'via': None}])])[0]
+    expect('a tax receivable agreement: the row says whose rule decides', [g for g in tra['gaps'] if 'your own rule' in g and 'Tax receivable' in g] != [], True)
     # --facts (invented): two equities, one of them worked out, and interest expense; then judged by a set that divides by book equity
     fact = lambda tag, v, start=None: {'tag': f'us-gaap:{tag}', 'value': float(v), 'start': start, 'end': '2026-06-30', 'url': 'https://data.example.org/ex_htm.xml',
                                        'quote': f'<us-gaap:{tag} contextRef="c-1" decimals="-3" id="f-1" unitRef="usd">{v}</us-gaap:{tag}>'}

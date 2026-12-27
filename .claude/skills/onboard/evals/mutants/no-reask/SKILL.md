@@ -39,7 +39,8 @@ the first `OPERATOR.md` § Open item (`<date> — onboarding paused at q.<N>; re
 OPERATIONAL. `<pending` marks may stay while it is paused; the leak sweep and the COVERAGE block wait for the Finish. Tell the
 operator in three lines and in plain words what is done, what is next, and that everything is saved in this folder on this computer and
 nowhere else. A self-test still running or with a ✗ is one more line: *"The project's own test is still running"* or *"<n> of its own
-checks failed; your answers are saved all the same."* A re-run of `/onboard` reads § Open first and starts at the first unanswered group; an answer already in a
+checks failed; your answers are saved all the same."* Stopped before q.31 (always the case while the self-test runs), one more
+line: *"Nothing can be sent to GitHub yet: the list of private words that guards it is written near the end."* A re-run of `/onboard` reads § Open first and starts at the first unanswered group; an answer already in a
 file is shown back and kept, never asked again.
 
 ---
@@ -65,7 +66,8 @@ Copy `OPERATOR.example.md` to `OPERATOR.md` (§ Environment may carry lines the 
 check-ignore observation — each observation is a line). Run `scripts/harness-selftest.sh` and show the result. It checks
 `bash`, `git`, an authenticated `gh`, the commit email, that `settings.json` parses and every hook is
 executable, then **exercises every hook against its block and allow cases.** Say that it can take from five minutes to
-more than an hour on a busy computer; run it in the background, go on with TODAY and Group A, and read its result before the first commit. **Until it has ended, write neither
+more than an hour on a busy computer; run it in the background, go on with TODAY and Group A, and read its result before the first commit; groups that finish before it ends wait, and are then committed one by
+one, each as its own `onboard: <group>`. **Until it has ended, write neither
 `LEDGER/last_run.md` (Group 0b) nor `.leak-patterns` (q.31)**: it replaces both while it runs and puts its own copies back at the end, so what you
 wrote there would be lost; those two wait. They leave before it ends → its result is one line in
 `OPERATOR.md` § Open, read when `/onboard` is run again. On a machine with no GitHub login, run it as `EVIDENCE_DESK_NO_GH_LOGIN=1 bash scripts/harness-selftest.sh`: the checks
@@ -111,7 +113,7 @@ across `LEDGER/` and `INPUTS/` and must find none. Specifically:
   like every other file here.
 - `last_run.md`: the full bootstrap patch, every key — `run_id: ONBOARD-<today>` · `run_date: <today>` ·
   `prior_run_id: null` · `cadence: ON_SCHEDULE` · `run_usable: true` · `sourced_rate: "n/a — bootstrap, no
-  fetches"` · `holdings_as_of: <pending q.6>` · `holdings_stale_age: false` (q.6 writes `true` when `AS_OF` is over 45 days before TODAY) · `holdings_stale_content: false` ·
+  fetches"` · `holdings_as_of: <pending q.6>` · `holdings_stale_age: false` (q.6 writes `true` when `AS_OF` is over 45 days before TODAY, and when it is `<date not stated>`: an age nobody can read is not fresh) · `holdings_stale_content: false` ·
   `price_convention: "n/a — bootstrap"` · `pending_prs: []` · `prices: {}` · `screen:` (the same statuses as
   `screen_ledger.md`, one entry per row — `PASS-CERTIFIED` for q.10 funds, the q.13b statuses with
   `note: operator-stated <date>`, `UNRATED` for the rest; W2 carries its Screen column from this field) ·
@@ -133,7 +135,8 @@ across `LEDGER/` and `INPUTS/` and must find none. Specifically:
 - `adjustment.md`: `STANDARD RULE:` from q.12, `PERIOD:` the current calendar year, `STATUS: NOT YET
   COMPUTABLE — no run yet`; empty table. **q.12 "none"** → `STANDARD RULE: none` (only overlays chosen: `STANDARD RULE: none — no screening set (overlays only)`, whole) · `STATUS: NOT APPLICABLE — no
   adjustment rule (q.12 <date>)`; omit q.12(c)'s three lists and the `VERIFY` line — a VERIFY list with no rule sends
-  the first W to check payers for nothing.
+  the first W to check payers for nothing. **q.12 "decide later"** → `STANDARD RULE: TBD — the operator names the rule`, on
+  the TBD list · `STATUS: NOT YET COMPUTABLE — no rule yet`; q.12(c)'s lists and the `VERIFY` line are left out, as for "none".
 - `scorecard.md`: empty table, `0/0`, the demotion rule from q.23 with the benchmark named. **q.23 "no"** → the
   § Decision rule body is `not applicable — no signal belief (q.23 <date>)`.
 - `themes.md`: empty table; one line stating the thesis being backtested (q.23); **q.23 "no"** → `Thesis being
@@ -166,7 +169,8 @@ is the scaffold, `OPERATOR.md` and the `.gitignore` deletion only.
 1. **What name should appear on commits?** Say with it: *"It does not have to be your real name; a made-up one is fine, and it can
    become public."* → `user.name`, and `user.email` to the host's **no-reply form**
    (`<handle>@users.noreply.github.com`), never a personal address. No account on the host yet → they make one
-   first (github.com, Sign up; it is free, and the private repo needs it anyway); until then the email is `TBD — the host handle` and nothing is committed. They have an account and do not know the handle → it is the
+   first (github.com, Sign up; it is free, and the private repo needs it anyway); until then the email is `TBD — the host handle` and nothing is committed. They do not know whether they have one → they
+   try to sign in at github.com, or use its *Forgot password?* with each email they use; none gets them in → no account yet. They have an account and do not know the handle → it is the
    last part of their profile page's address, `github.com/<handle>`. An address this copy already carries (`git config user.email`)
    counts only when they say that handle is theirs. Never make up a handle: it may be somebody else's. No name given → propose `desk owner` and take a yes. *Why:* a commit author email is permanent
    and public the day the repo is. Read whether the fork is private yourself (`gh repo view --json isPrivate`);
@@ -402,7 +406,7 @@ Delete every fictional row.
     certified-to-your-standard.
    *Plain words:* certified — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 11. **How do the chosen sets combine?** Never `CROSS-CHECK:` (retired; a rating the operator only wants to see is one plain
-    sentence under the policy line, and decides nothing) and never an average: each set is judged on its
+    sentence under the policy line, or under `SETS:` when one set writes no policy line, and decides nothing) and never an average: each set is judged on its
     own numerator, denominator and window, and the policy line alone combines them (DESIGN.md §3.7;
     `criteria/evaluate.py` computes it). Four questions, in this order, each asked only when it applies:
     - **11a. Placement** (only when an ethical set is chosen beside a screening set). Ask it as a question of its own, in these words, also when an earlier answer seems to settle it (then ask them to confirm):
@@ -490,13 +494,17 @@ Delete every fictional row.
     operator has none, offer the default and take a yes: *"report the test as unscreened on that axis; the
     verdict on the other tests stands."* Never write a status literal that is not in `REFERENCE/categories.md`
     or `PROMPTS/_CORE.md` §B3 / §C1 / §C5 (`UNRATED`, which q.10(iv) and Group 0b write, is §C1's alone). Never write an interim rule that would make every holding unrateable.
+    Under the operator's own rules q.7's interim governs, and it is the one offered here. A rule on a published list (q.7) is
+    no undefined term: its holdings stay `UNRATED` until somebody has read the list, which this ban does not lift; say so:
+    *"Until someone reads that list, no company, held or new, can pass this rule."*
     **Deciding them is the desk's:** if any term is OPEN, write one dated item in `OPERATOR.md` § Desk tasks —
     `determine Q<a>..Q<n> by the declared hierarchy — open since <earliest date>` — and **never** an item in § Open
     telling the operator to send a question (the self-test fails on one). The operator may still write to the
     issuing body; a ruling supersedes a determination. **If the operator *is* the issuing body** (their own
     policy; `SUPERSEDED BY:` names them), ask once per `OPEN` term *"do you rule on Q<n> now?"*: a ruling is
     written `RULED <today> — <ruling>; kept for the record`; anything else leaves it `OPEN` with the desk task
-    above, and the question is never repeated as a § Open item. Such an operator's own dated prior note that
+    above, and the question is never repeated as a § Open item; say once that they can settle any such word later with
+    `/onboard change words`. Such an operator's own dated prior note that
     cites sources is `DETERMINED <date> (T<k>) — from prior work`; `RULED` is only for a ruling given now or one
     issued as a version of the policy — a working note is reasoning to a reading, not a ruling. Without this branch the skill sent the desk to
     determine a term whose own author was in the room. **Closed
@@ -535,6 +543,8 @@ Delete every fictional row.
     derivatives · share classes — **and any listed instrument of a held issuer that the standard forbids** (a
     preferred share, a convertible, a warrant) → a `BLOCKLIST:` line in `standard.md` § Instrument and
     conduct rules naming the tickers, so no lookup that resolves a company name to a ticker can reach one.
+    Ask it as: *"Are there things you never want done in your accounts, such as borrowing to buy, lending out your shares or
+    earning interest on spare cash? I will go through them one by one."*
     Ask each by name, one at a time, with its sentence from the glossary; "I do not have that" is an answer.
     *Why:* no filing can verify these; only the operator can,
     and the runs will report them as unverified every time.
@@ -544,7 +554,8 @@ Delete every fictional row.
     once (standing rule: off)`, on the TBD list — the rule is recorded, the observation is still owed. *Why:* "off because ineligible" is a recurring
     check, not a closed question.
 15b. **Per account: its tax treatment, and the standing placement and funding rules that follow.** Ask one at a time, in everyday
-    words, and leave out what cannot apply (one account: no placement, no duplicates). "No rule" is an answer, written as `none (operator, <date>)`. Which
+    words, and leave out what cannot apply (one account: no placement, no duplicates). Ask it as, to begin: *"Let us take your
+    accounts one at a time. Is this one taxed like any other, or is it a retirement or other tax-free account?"* "No rule" is an answer, written as `none (operator, <date>)`. Which
     accounts are tax-advantaged · whether any instrument type must sit in a particular account, and why ·
     whether one instrument may sit in two accounts and, if not, how a duplicate is consolidated · how new money
     is routed between sleeves, and what may fund each · what is decided **in advance** for a large drawdown (the
@@ -609,12 +620,15 @@ Delete every fictional row.
     whose report read perfectly.
    *Plain words:* sandbox — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 18. **Two benchmarks** for the backtest → `INPUTS/sources.md` § Mandate, the `BENCHMARKS:` line. `W1b` and
-    `M1` read them from there; nothing else defines them.
+    `M1` read them from there; nothing else defines them. Ask it as: *"To see whether the desk's ideas did any good, we compare
+    them with two well-known market indexes. Which two?"*
    *Plain words:* benchmarks — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group F — Mandate → `INPUTS/sources.md` § Mandate
 19. **Where should new candidates come from?** A literature, a screener, a feed — **and each source's
     publication cadence** (issues per week, articles per day). → `PRIMARY:` / `SECONDARY:` / `CADENCE:`.
+    Ask it as: *"Where should ideas for new companies come from: a newsletter, a journal, a news site, a list of companies?"*,
+    then for each: *"How often does it put out something new?"*
     *Why:* W1 and D1 must state the expected issue count before saying how many they opened; a cadence they
     have to guess is exactly the failure `W_weekly.md` records. If the operator cannot give a cadence for a
     source, write `CADENCE: <source>: TBD — count one week's issues and write it here` plus the standing
@@ -631,13 +645,17 @@ Delete every fictional row.
    *Plain words:* size band — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group G — Philosophy → `OPERATOR.md` § Philosophy
-22. **Horizon?** (years-to-decades is the shipped assumption; a trading horizon changes W3 and W7)
+22. **Horizon?** (years-to-decades is the shipped assumption; a trading horizon changes W3 and W7). Ask it as: *"Once you buy
+    a company, how long do you usually mean to keep it: years, or only weeks?"*
 23. **Do you believe some signal leads price?** If yes → `themes.md` and a **pre-committed demotion rule** in
-    `scorecard.md`, written now so it survives a month where the signal feels right.
+    `scorecard.md`, written now so it survives a month where the signal feels right. Ask it as: *"Do you think some sign,
+    such as news in a field you follow, shows up before a share price moves?"*, and on a yes: *"What would make you stop trusting it?"*
    *Plain words:* demotion rule — see [`GLOSSARY.md`](../../../GLOSSARY.md).
-24. **Keep the hidden-catalyst step (W6)?** It is allowed to return nothing; a forced catalyst is a story.
+24. **Keep the hidden-catalyst step (W6)?** It is allowed to return nothing; a forced catalyst is a story. Ask it as: *"Each
+    week the desk can look for a coming event that nobody is talking about yet, and it may well find none. Keep that step?"*
    *Plain words:* hidden-catalyst — see [`GLOSSARY.md`](../../../GLOSSARY.md).
-25. **Anything a run should never do beyond the shipped invariants?** → `OPERATOR.md` § Standing constraints,
+25. **Anything a run should never do beyond the shipped invariants?** Ask it as: *"The desk always follows a few rules, such as
+    never making up a number. Is there anything else it must never do?"* → `OPERATOR.md` § Standing constraints,
     one line each, restating the shipped invariants first and adding the operator's. § Philosophy carries
     *beliefs* (horizon, signal, W6); § Standing constraints carries *rules*. Never the same line in both. A rule
     that constrains a trade ticket (what Q may size, what a BUY must show) also gets one pointer line in
@@ -648,15 +666,20 @@ Delete every fictional row.
 
 ## Group H — Cadence and scheduler → `RUNNERS/routines.json` (from `routines.example.json`)
 **First: is there a scheduler at all?** Ask it as: *"Should the desk run by itself on set days, or only when you start it?"* They do not
-know → offer *"only when you start it, for now"* and take a yes. If the operator has none (or runs only in one chat), write `platform: none`,
+know → offer *"only when you start it, for now"* and take a yes. **No Claude Code at all (one chat in a browser):** before they
+settle on it, say what follows, in these words: *"In one chat every report is a draft, and a draft never writes a rating into your
+files. So this desk would never rate a company: what you hold or look at stays not rated. For ratings, the runs need Claude Code,
+on your computer or as scheduled runs."* Then what a run is there: `PROMPTS/_CORE.md`, the run's own file in `PROMPTS/` and their
+`INPUTS/` files pasted into one chat, at most four companies at a time; its report is a draft (DESIGN.md §1.2, R1: never
+`run_usable`, never Lane 2); no hook, self-test or `/` command works there, and the first push needs a terminal or Claude Code once.
+If the operator has none (or runs only in one chat), write `platform: none`,
 add no new key to `routines.json`, and leave every `id` as it is: no routine is created, Then-step 2 does not run,
 `/routines` is never called and no scheduling tool is used. A person runs the routine files by hand in a session. Say
 so, and skip to q.28; `model` and both `environment` fields then read `not applicable — platform: none`, `operator_timezone` is Group 0's, `BRIEF FIRES`
-reads `by hand, after each W`, and the COVERAGE line for the routines reads `✓ platform: none — run by hand`. **No Claude Code at all (one chat in a browser):** say before going on what that means: a run is `PROMPTS/_CORE.md`, the
-run's own file in `PROMPTS/` and their `INPUTS/` files pasted into one chat, at most four companies at a time; its report is a draft (DESIGN.md §1.2,
-R1); no hook, self-test or `/` command works there, and the first push needs a terminal or Claude Code once.
+reads `by hand, after each W`, and the COVERAGE line for the routines reads `✓ platform: none — run by hand`.
 26. **Platform and model** for the scheduled runs, and the environment id if the platform has one →
-    `platform`, `model`, `environment_id`, `environment_network`. A model *family* answer ("the default Opus") is
+    `platform`, `model`, `environment_id`, `environment_network`. Ask it as: *"Which service will start the runs on their
+    days? Do you know which Claude model they should use?"* A model *family* answer ("the default Opus") is
     written `model: TBD — platform default <family>`, on the TBD list; `/routines` resolves the id from the
     platform's own model list at creation and writes it back. Never type an id from memory — model ids change,
     and a guessed one fails every routine's create, or silently runs a different model. `environment_network` is q.17's answer, never asked again;
@@ -690,22 +713,24 @@ R1); no hook, self-test or `/` command works there, and the first push needs a t
     off-minute, UTC) and take a yes — and rewrite B's `cadence` tail to match, since the example's "hours after W"
     is false once B moves; unknown, or no yes → B's default, Mon, hours after W, off-minute. Either
     way write B's `cron` / `cadence` and § Notification `BRIEF FIRES` here, once. A
-    Monday brief read on Sunday is six days old.
+    Monday brief read on Sunday is six days old. With `platform: none` only who reviews and when is asked: B's `cron` stays the
+    example's, which nothing fires, and its `cadence` tail reads `by hand, after each W`, as `BRIEF FIRES` does (Group H).
    *Plain words:* pull requests — see [`GLOSSARY.md`](../../../GLOSSARY.md).
 
 ## Group I — Tooling → `OPERATOR.md` § Tooling
-29. **Do you have a browser-driving setup** for `browser_queue.md`? → `BROWSER:` with the facts that make it
+29. **Do you have a browser-driving setup** for `browser_queue.md`? (Ask it as: *"Can the runs use a web browser that is signed in to your sites, the way you are?"*) → `BROWSER:` with the facts that make it
     work. **The run host's capabilities**: with `platform: none` the host is this session, so read them from its tools
-    and write `observed in this session <date>`; never ask a person for a capability's name. Otherwise as the operator states them (q.26 and q.29: `chat`, `http_fetch`, `shell`,
+    and write `observed in this session <date>` (in Group H's one-chat branch the host is that chat: `stated: run chat`, DESIGN.md §1.2); never ask a person for a capability's name. Otherwise as the operator states them (q.26 and q.29: `chat`, `http_fetch`, `shell`,
     `repo_write`, `subagents`, `claude_hooks`, `browser`, ... from `schemas/capabilities.json`) → one line in
-    `OPERATOR.md` § Environment, `stated: run <cap>, <cap>, ...`. Add to `modules.lock.json` only modules whose every
+    `OPERATOR.md` § Environment, `stated: run <cap>, <cap>, ...`; they cannot say → read them `SETUP.md` §3's grants as a proposal in plain words (search, open pages, read and write the private copy, run scripts: `chat`, `http_fetch`, `repo_write`, `shell`) and take a yes, and no yes → `stated: run TBD — the tools granted to the first routine`. Add to `modules.lock.json` only modules whose every
     required capability is on that line (`granted: {<cap>: "stated:run"}`): with no browser, no browser module and no
     browser-queue drain, and every logged-in source listed in § Open as lost (`N/A·PAYWALL` at run time); with no
     Claude at run time, no module needing `claude_hooks`, `subagents` or `workflow`, said plainly; with one chat only,
     say that its passes are drafts and that shell evals and hook tests are **not run**, never passed. Wanting
     logged-in sources with no browser is a contradiction: flag it, ask, and write `TBD — <what would settle it>`.
    *Plain words:* browser-driving setup — see [`GLOSSARY.md`](../../../GLOSSARY.md).
-30. **A bulk-LLM offload** for cheap many-row work? If yes → the `BULK PLATFORM:` line (`/offload-bulk` reads
+30. **A bulk-LLM offload** for cheap many-row work? Ask it as: *"Do you use a second, cheaper AI service that could take on
+    long lists of simple work?"* If yes → the `BULK PLATFORM:` line (`/offload-bulk` reads
     it); if no, write `none — bulk work uses subagents and costs more` on that same line; they have one and do not know its name →
     `TBD — the operator reads its name`. If the line points at
     a procedure file, that file must exist in the fork; otherwise `— not present in this fork (TBD — operator
@@ -727,7 +752,7 @@ R1); no hook, self-test or `/` command works there, and the first push needs a t
     **The list is derived, not dictated — and only one way: q.6b → q.31, never q.31 → q.6b.** Before asking,
     seed `[tickers]` from every row and struck row in Group B and the *watched* names of q.6b (never its
     rejected or look-through names), and `[names]` from q.1's handle and q.3's brokers and aggregator; then ask
-    what is missing. A name or handle that is an ordinary word (`operator`, `research`) is not seeded: say why (the project's own files
+    what is missing, as: *"Besides what you hold, which names, user names, email addresses and bank or app names should never leave your private copy?"* A name or handle that is an ordinary word (`operator`, `research`) is not seeded: say why (the project's own files
     use it everywhere) and offer a longer form of it. **Pattern rule:** the sweep bounds `[tickers]` with `\b(...)\b` and `[names]` with non-alphanumerics
     (so a name inside `a_name_notes` still matches), so a pattern may not begin or end with a non-alphanumeric character — write `jane\.doe`, `12\.50`; never `jane\.doe@`, `12\.50%`, and never a
     leading `/` or `~`. A path fragment keeps its unique part without its leading slash: for a home directory
@@ -829,6 +854,8 @@ COVERAGE
   STATUS: complete | complete except: <…> | NOT OPERATIONAL — <blocker>
   NEXT: (1) one manual W smoke run, non-compounding — its report and run_log row committed and pushed  (2) /routines to create the six on the platform — printed only when the platform is a scheduler; with `platform: none` print (2) run the routine files by hand in Claude Code, W once a week first; in a browser chat, one report at a time (Group H)
 ```
+Then tell the operator the same in plain words, in a few short lines and none of the block's own labels: what is set up, what is
+still open and what would settle each, and whether the desk can run yet (the STATUS line).
 Every ✗ or `TBD` is a run that will halt or mislead. **Do not report the onboarding complete while one
 remains** — report it as *"complete except: …"* with what would settle each. **Five conditions make the fork
 NOT OPERATIONAL regardless of everything else, because they stop every routine's write-back or clone:** the

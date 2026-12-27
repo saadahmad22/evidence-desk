@@ -216,6 +216,8 @@ OPEN_CHECKS = (
     (r'^DEBT \$0', ('B1',)),                                         # the screen also marks the ticker as an error
     (r'^finance-lease XBRL lookup failed', ('B1',)),
     (r'^finance leases tagged in XBRL but printed inside', ()),           # added to the debt
+    (r'^life insurance is tagged in this filing, no row shows it', ('B2',)),   # with an amount it is a row to read, judged both ways
+    (r'^a lease row was taken whole', ()),                                # counted: it can only add to the debt
     (r'^cash and securities are', ()),                                    # the illiquid-asset test, not B1 or B2
     (r'^interest expense is reported but no debt row', ('B1',)),
     (r'^no income statement found', ('B1',)),                             # the unread-debt alarm above could not run
@@ -341,25 +343,30 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
             high, b = low, a
         merged = {k: a[k] if a[k] == b[k] else 'BORDERLINE' for k in a}
         total = low if low == high else 'BORDERLINE'
-        held = {t for c in r['checks'] for t in undecided(c, total_set)} if MUTANT != 'open-check-passes' else set()
+        by = {t: [c for c in r['checks'] if t in undecided(c, total_set)] for t in BOTH if MUTANT != 'open-check-passes'}
+        held = {t for t in by if by[t]}
         old = sheet_old(s, r['as_of'], date, set_id) if MUTANT != 'stale-sheet' else None
         if old:
             held |= set(BOTH)
             r['gaps'].append(f'{tests_word} tests held, no PASS: {old}')
+        for k in BOTH:
+            if a[k] != b[k] and MUTANT != 'reason-dropped':
+                still = [row['caption'][:70] for row in s.get('lines') or [] if row.get('class') == 'review' and row['value']
+                         and row.get('side') == ('liability' if k == 'B1' else 'asset')]
+                r['gaps'].append(f'{k}: the rows still to read change the result ({a[k]} without them, {b[k]} with them): BORDERLINE'
+                                 + (f'. Read: {"; ".join(still)}' if still else ''))
         if total_set:
             if 'deposits_interest_bearing' not in r['company']['lines']:      # no company holds no cash: the row was not read
                 held.add('B2')
                 r['gaps'].append('B2 held, no PASS: no cash or interest-bearing row was counted, so the statement was not read whole')
-            r['gaps'] += [f'{k}: the rows still to read change the result ({a[k]} without them, {b[k]} with them): BORDERLINE'
-                          for k in BOTH if a[k] != b[k]]
             if a['B1'] != b['B1'] and inside:
                 r['gaps'].append('B1: a lease or another debt may be inside ' + ', '.join(row['caption'] for row in inside)
                                  + ': read the notes on leases, on supplier finance and on related parties')
         if off:
             held = set()
-        if total_set and any(merged[t] == 'PASS' for t in held):
-            r['gaps'].append(f'{", ".join(sorted(t for t in held if merged[t] == "PASS"))} held, no PASS: see the screen check(s) and '
-                             'holds listed for this name')
+        for t in sorted(t for t in held if merged[t] == 'PASS' and MUTANT != 'reason-dropped'):
+            why = '; '.join(f'"{re.split(" — |: ", c)[0][:110]}"' for c in by.get(t, []))
+            r['gaps'].append(f'{t} held, no PASS: ' + (f'by the screen check {why}' if why else 'see the holds listed for this name'))
         for t in held:
             merged[t] = 'BORDERLINE' if merged[t] == 'PASS' else merged[t]
         if held:
@@ -369,10 +376,36 @@ def hold(screens, recs, tickers, verdicts, set_id, date):
     return out
 
 
+def market_ratios(screen, rec, vals, cap):
+    """{'B1': (low, high), 'B2': ..}: each test's rows over one market value; high counts the rows still to read and the set's open rows"""
+    lines, more = rec['company']['lines'], dict(rec['company']['lines'])
+    for row in screen.get('lines') or []:
+        if row.get('class') == 'review' and row.get('side') in REVIEW_AS:
+            k = REVIEW_AS[row['side']]
+            more[k] = (more.get(k) or 0) + row['value']
+    out = {}
+    for b in BOTH:
+        opened = vals[b].get('open_lines') or {}
+        sure = vals[b]['numerator_lines'] + (opened.get('lines', []) if str(opened.get('interim', '')).startswith('counted') else [])
+        every = vals[b]['numerator_lines'] + opened.get('lines', [])
+        out[b] = tuple(sum(max(src.get(k) or 0, 0) for k in keys) / cap for src, keys in ((lines, sure), (more, every)))
+    return out
+
+
+def pc(v, limit):
+    """one decimal, four where the ratio is at the limit's edge"""
+    return f'{100 * v:.{4 if abs(v - limit) < 0.001 else 1}f}%'
+
+
 def judge_priced(screens, recs, priced, verdicts, set_id, date):
     """`hold` for the priced tickers of a market-value set."""
     for t, blocks in hold(screens, recs, priced, verdicts, set_id, date).items():
         priced[t]['blocks'] = blocks
+    vals = set_values(set_id)
+    for s, r in zip(screens, recs):
+        if r['ticker'] in priced:
+            p = priced[r['ticker']]
+            p['ratios'] = {k: market_ratios(s, r, vals, p[k]) for k in ('spot', 'avg') if p[k]}
 
 
 def on_average(screens, recs, priced, set_id, date):
@@ -386,28 +419,14 @@ def on_average(screens, recs, priced, set_id, date):
     for s, r in zip(screens, recs):
         if r['ticker'] not in have:
             continue
-        lines, more = r['company']['lines'], dict(r['company']['lines'])
-        for row in s.get('lines') or []:
-            if row.get('class') == 'review' and row.get('side') in REVIEW_AS:
-                k = REVIEW_AS[row['side']]
-                more[k] = (more.get(k) or 0) + row['value']
-        ratios = {}
-        for b in BOTH:
-            opened = vals[b].get('open_lines') or {}
-            sure = vals[b]['numerator_lines'] + (opened.get('lines', []) if str(opened.get('interim', '')).startswith('counted') else [])
-            every = vals[b]['numerator_lines'] + opened.get('lines', [])
-            ratios[b] = tuple(sum(max(src.get(k) or 0, 0) for k in keys) / priced[r['ticker']]['avg']
-                              for src, keys in ((lines, sure), (more, every)))
-        out[r['ticker']] = {'blocks': blocks[r['ticker']], 'ratios': ratios}
+        out[r['ticker']] = {'blocks': blocks[r['ticker']], 'ratios': market_ratios(s, r, vals, priced[r['ticker']]['avg'])}
     return out
 
 
 def warning_lines(priced, average, set_id):
     """the WARNING line of each priced name under a set that decides on the last close: the average and what it would say"""
     vals = set_values(set_id)
-
-    def pc(b, v):                                         # one decimal, four where the ratio is at the limit's edge
-        return f'{100 * v:.{4 if abs(v - vals[b]["threshold"]) < 0.001 else 1}f}%'
+    lim = {b: vals[b]['threshold'] for b in BOTH}
     out = []
     for tk, p in priced.items():
         head = f'- WARNING (decides nothing), {tk}: '
@@ -416,7 +435,7 @@ def warning_lines(priced, average, set_id):
                        'whether a recent price rise hides debt or cash.')
             continue
         a = average[tk]
-        shown = {b: (pc(b, lo) if pc(b, lo) == pc(b, hi) else f'between {pc(b, lo)} and {pc(b, hi)}') for b, (lo, hi) in a['ratios'].items()}
+        shown = {b: (pc(lo, lim[b]) if pc(lo, lim[b]) == pc(hi, lim[b]) else f'between {pc(lo, lim[b])} and {pc(hi, lim[b])}') for b, (lo, hi) in a['ratios'].items()}
         said = []
         for b in BOTH:
             close, avg = p['blocks'][b], a['blocks'][b]
@@ -453,7 +472,7 @@ def on_total_assets(screens, recs):
         if leases:
             r['company']['lines']['operating_lease'] = sum(v for _, v in leases)
         ta, old = r['company']['total_assets'], c.get('debt_numerator_over_total_assets')
-        terms = (re.findall(r'E\d+', old['expr'].split('/')[0]) if old else []) + [e for e, _ in leases]
+        terms = (re.findall(r'E\d+(?:\*E\d+)*', old['expr'].split('/')[0]) if old else []) + [e for e, _ in leases]
         if terms:
             r['calcs'].append({'name': 'b1_debt_and_leases_over_total_assets', 'expr': f'({"+".join(terms)})/{r["ta_id"]}',
                                'value': (old['value'] if old else 0) + sum(v for _, v in leases) / ta})
@@ -536,19 +555,33 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
             'N/A·NOTOOL' if priced is None else 'see below', verdicts[r['ticker']]]) + ' |')
     if priced:
         cap = lambda v: f'{money(v)} ⟨CALC⟩' if v is not None else 'N/A·NOTFOUND'
+        vals = set_values(set_id)
+
+        def share(p, k, b):
+            """the ratio one test is judged on: one figure, or two where rows still to read could add to it"""
+            got = (p.get('ratios') or {}).get(k)
+            if not got or MUTANT == 'ratio-dropped':
+                return 'N/A·NOTFOUND'
+            lo, hi = (pc(v, vals[b]['threshold']) for v in got[b])
+            return f'{lo} ⟨CALC⟩' + (f' (with the rows to read {hi} ⟨CALC⟩)' if hi != lo and MUTANT != 'ratio-low-only' else '')
         L += ['', ('## Market-value tests: the market capitalisation at the last close decides; the 36-month average is a warning only'
                    if plain else '## Market-value tests: market capitalisation at spot AND the 36-month average; both must pass'), '',
               'A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has no URL and is not verified.', '']
         if plain:
             L += ["This set is the template's reading of DIC's screen, not DIC's own.", '',
-                  '| Ticker | Last close market cap | B1 debt | B2 interest-bearing |', '|---|---|---|---|']
-            L += [f'| {tk} | {cap(p["spot"])} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |' for tk, p in priced.items()]
+                  f'| Ticker | Last close market cap | Debt ÷ market cap (B1, limit {100 * vals["B1"]["threshold"]:.0f}%) | '
+                  f'Interest-bearing ÷ market cap (B2, limit {100 * vals["B2"]["threshold"]:.0f}%) | B1 debt | B2 interest-bearing |', '|---|---|---|---|---|---|']
+            L += [f'| {tk} | {cap(p["spot"])} | {share(p, "spot", "B1")} | {share(p, "spot", "B2")} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |'
+                  for tk, p in priced.items()]
             whys = [f'- {tk}, B1 and B2 at the last close: {p["spot_why"]}' for tk, p in priced.items() if p['spot_why']]
             L += [''] + whys if whys else []
             L += [''] + warning_lines(priced, average, set_id)
         else:
-            L += ['| Ticker | Spot market cap | 36-month average | B1 debt | B2 interest-bearing |', '|---|---|---|---|---|']
-            L += [f'| {tk} | {cap(p["spot"])} | {cap(p["avg"])} | {p["blocks"]["B1"]} | {p["blocks"]["B2"]} |' for tk, p in priced.items()]
+            L += [f'| Ticker | Spot market cap | 36-month average | Debt ÷ market cap: spot; average (B1, limit {100 * vals["B1"]["threshold"]:.0f}%) | '
+                  f'Interest-bearing ÷ market cap: spot; average (B2, limit {100 * vals["B2"]["threshold"]:.0f}%) | B1 debt | B2 interest-bearing |',
+                  '|---|---|---|---|---|---|---|']
+            L += [f'| {tk} | {cap(p["spot"])} | {cap(p["avg"])} | ' + ''.join(f'{share(p, "spot", b)}; {share(p, "avg", b)} | ' for b in BOTH)
+                  + f'{p["blocks"]["B1"]} | {p["blocks"]["B2"]} |' for tk, p in priced.items()]
         said = [f'- {tk}, B1 and B2: {pin.assumption(p)}' for tk, p in priced.items()
                 if any(not b.startswith('N/A') for b in p['blocks'].values()) and MUTANT != 'assumption-dropped']
         L += [''] + said if said else []
@@ -605,6 +638,9 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
         total_set = by_total_assets(set_id)
         if total_set:
             on_total_assets(screens, recs)
+        for r in recs if not total_set and MUTANT != 'foreign-numbers' else []:      # the table prints no share for a foreign form, so the evidence has none
+            if r['status'] == 'READ' and any('IFRS captions' in c for c in r['checks']):
+                r['calcs'] = [c for c in r['calcs'] if not c['name'].endswith('_over_total_assets')]
         plain = close_only(set_id)
         for r in recs if plain else []:                  # screen_to_evidence.py words this gap for DIC
             r['gaps'] = [g.replace('(never in the DIC debt numerator)', '(rent for use, which this set does not count as debt)')
@@ -901,6 +937,25 @@ def selftest():
             t = priced_run(100_000_000, checks=[check])
             if not row(t).endswith(want):
                 bad.append(f'open check {check[:40]!r}: wanted {want} got {row(t)!r}')
+        # the ratio each test is judged on, beside it: 200 of 404 and of 400; 100, or 140 with the row to read
+        t = priced_run(8_000_000)
+        if '| 49.5% ⟨CALC⟩; 50.0% ⟨CALC⟩ | 24.8% ⟨CALC⟩ (with the rows to read 34.7% ⟨CALC⟩); 25.0% ⟨CALC⟩ (with the rows to read 35.0% ⟨CALC⟩) | FAIL | BORDERLINE |' not in t:
+            bad.append(f'the ratios are not beside B1 and B2: {row(t)!r}')
+        # life insurance no row shows (100 counted): 30 more breaks the limit at 404, not at 5,050; with no amount the PASS is held
+        cash = [l for l in s['lines'] if l['class'] != 'review']
+        life = cash + [{'side': 'asset', 'caption': 'Cash value of life insurance', 'tag': 'ex:Tag', 'value': 30_000_000.0, 'class': 'review', 'via': None}]
+        for shares, lines, checks, want in ((8_000_000, life, [], '| FAIL | BORDERLINE |'), (100_000_000, life, [], '| PASS | PASS |'), (8_000_000, cash, [], '| FAIL | PASS |'),
+                                            (8_000_000, cash, ['life insurance is tagged in this filing, no row shows it and no amount was found — read'], '| FAIL | BORDERLINE |')):
+            t = priced_run(shares, lines=lines, checks=checks)
+            if not row(t).endswith(want):
+                bad.append(f'life insurance, {shares} shares, checks {checks}: wanted {want} got {row(t)!r}')
+            if ('B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Cash value of life insurance' in t) != (lines is life and 'BORDER' in want):
+                bad.append('a BORDERLINE from a row to read must name the row')
+            if ('B2 held, no PASS: by the screen check "life insurance is tagged' in t) != bool(checks):
+                bad.append('a BORDERLINE from a screen check must name the check')
+        ev = priced_run(100_000_000, checks=['20-F: IFRS captions — the classes are less reliable; read the statement'])
+        if '_over_total_assets' in ev or '_over_total_assets' not in t:
+            bad.append('a foreign form whose table prints no share must print none in the evidence, and a 10-Q must')
         first = lambda t: next(ln for ln in t.splitlines() if ln.startswith('| EX-AAA |'))
         f20 = first(priced_run(100_000_000, checks=['20-F: IFRS captions — the classes are less reliable; read the statement']))
         if '%' in f20 or 'N/A·CONFLICT' not in f20 or '%' not in first(priced_run(100_000_000)):
@@ -950,6 +1005,8 @@ def selftest():
         t = priced_run(100_000_000, sets=plain)
         if cells(t) != ('PASS', 'PASS') or 'would' in warned(t) or 'On the average: B1 PASS, B2 PASS.' not in warned(t):
             bad.append(f'plain: a name that passes both ways is warned wrongly: {cells(t)} {warned(t)!r}')
+        if '| 4.0% ⟨CALC⟩ | 2.0% ⟨CALC⟩ (with the rows to read 2.8% ⟨CALC⟩) | PASS | PASS |' not in t:
+            bad.append('plain: the ratio at the last close is not beside its test')
         t = priced_run(20_000_000, sets=plain, world=rising, csv_edit=lambda c: c.replace('EX-AAA,2026-11-30', 'EX-ZZZ,2026-11-30'))
         if cells(t) != ('N/A·NOTFOUND', 'N/A·NOTFOUND') or 'no close in prices.csv' not in t:
             bad.append(f'plain: a missing close is a typed N/A, never a PASS: {cells(t)}')
@@ -1013,6 +1070,8 @@ def selftest():
         cells = next(([c.strip() for c in ln.strip('|').split('|')] for ln in text.splitlines()
                       if re.match(r'\| EX-AAA \| \d{4}-', ln)), [''] * 8)
         return tuple(cells[i] for i in (3, 4, 5, 6, 7))
+    fct = lambda tag, v: {'tag': f'us-gaap:{tag}', 'value': float(v), 'url': 'https://data.example.org/x.xml', 'quote': f'<us-gaap:{tag} contextRef="c-1">{v}</us-gaap:{tag}>'}
+    prf = dict(line('equity', 'Preferred stock (2,000 shares at 25,000 each)', 'hybrid', 5e7), factors=[fct('PreferredStockSharesOutstanding', 2000), fct('PreferredStockLiquidationPreference', 25000)])
     r20, r10 = '20.0% ⟨CALC⟩', '10.0% ⟨CALC⟩'
     P, F, B, N = 'PASS', 'FAIL', 'BORDERLINE', 'N/A·NOTFOUND'
     accrued = lambda v: line('liability', 'Accrued expenses and other current liabilities', 'other', float(v))
@@ -1020,6 +1079,9 @@ def selftest():
         t = ta_run()
         if got(t) != (r20, P, r10, P, N):
             bad.append(f'total assets, a clean company passes both tests (set result never PASS: B3 and B7 are not read): {got(t)}')
+        t2 = ta_run(extra=[prf])                           # 150 + 2,000 x 25,000 + 50 of rent, of 1,000
+        if got(t2)[0] != '25.0% ⟨CALC⟩' or not re.search(r'\(E\d+\+E\d+\*E\d+\+E\d+\)/E1⟩ b1_debt_and_leases', t2):
+            bad.append(f'total assets: preferred stock as shares times the amount per share: {got(t2)}')
         for want in ('## Screen: B1 and B2 divide by TOTAL ASSETS', 'no share price is used', '(limit < 30.000%)',
                      'does not read the income test (B3) or the business activity (B7)', 'latest audited annual report', dry,
                      'b1_debt_and_leases_over_total_assets = 20.0%'):

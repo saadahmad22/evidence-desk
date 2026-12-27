@@ -18,9 +18,9 @@ RUN INPUT: screens recorded
 
 A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has no URL and is not verified.
 
-| Ticker | Spot market cap | 36-month average | B1 debt | B2 interest-bearing |
-|---|---|---|---|---|
-| EX-AAA | $404.0M ⟨CALC⟩ | $400.0M ⟨CALC⟩ | FAIL | BORDERLINE |
+| Ticker | Spot market cap | 36-month average | Debt ÷ market cap: spot; average (B1, limit 30%) | Interest-bearing ÷ market cap: spot; average (B2, limit 30%) | B1 debt | B2 interest-bearing |
+|---|---|---|---|---|---|---|
+| EX-AAA | $404.0M ⟨CALC⟩ | $400.0M ⟨CALC⟩ | 49.5% ⟨CALC⟩; 50.0% ⟨CALC⟩ | 24.8% ⟨CALC⟩ (with the rows to read 34.7% ⟨CALC⟩); 25.0% ⟨CALC⟩ (with the rows to read 35.0% ⟨CALC⟩) | FAIL | BORDERLINE |
 
 - EX-AAA, B1 and B2: assumes no split since the share count of 2026-09-25, or shortly before it if that cover still prints the old count; a reverse split you did not list, down to 2-for-3, would make a FAIL read PASS
 
@@ -30,6 +30,7 @@ A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has 
 - EX-AAA: N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - EX-AAA: not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - EX-AAA: screen check: read the note before counting: Notes receivable
+- EX-AAA: B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Notes receivable
 - EX-BBB: N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
 - EX-FND: N/A·NOFILING: no screen file for this ticker
 
@@ -100,6 +101,7 @@ A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has 
 - N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - screen check: read the note before counting: Notes receivable
+- B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Notes receivable
 
 **EX-BBB: N/A·NOFILING**
 - N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
@@ -119,4 +121,4 @@ Cons: model tokens on the operator's own engine; time; a research pass instead o
 Approximate tokens: N/A·NOT MEASURED (no measured run in this fork, and no published baseline)
 Nothing has been run: the operator chooses whether to refresh.
 
-AUDIT (whole run) — cells: 21 | E-tagged: 1 | LEDGER: 0 | CALC: 5 | blank: 15 | untagged: 0 | sourced-rate: 28.6% | counted-by: audit_count.py
+AUDIT (whole run) — cells: 27 | E-tagged: 1 | LEDGER: 0 | CALC: 11 | blank: 15 | untagged: 0 | sourced-rate: 44.4% | counted-by: audit_count.py

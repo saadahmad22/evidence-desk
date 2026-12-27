@@ -11,7 +11,7 @@ cadence:         ON_SCHEDULE          # or OFF_SCHEDULE, with why
 run_usable:      true                 # false if sourced-rate < 70%
 sourced_rate:    "77.8%"
 holdings_as_of:  2026-01-15
-holdings_stale_age:      false   # >45 days since AS_OF
+holdings_stale_age:      false   # true past 45 days since AS_OF, and when no AS_OF date is stated
 holdings_stale_content:  false   # struck rows, ticker drift, or a total that did not move — _SHARED.md
 price_convention: "prior close"       # be explicit; intraday and close are different runs
 pending_prs:     []                   # ["#4 — <branch> — <url>"] — later runs MUST surface these

@@ -201,7 +201,8 @@ def split_conflict(splits, counts, closes, date):
             jump = y / x
             if not 1 / JUMP < jump / f < JUMP or (here and not nearer(jump, f) and MUTANT != 'count-loose'):
                 return (f'N/A·CONFLICT (the cover count goes from {x:,} at {a} to {y:,} at {b}, and the splits listed '
-                        'in prices.csv do not explain it: list the split, or the count is not comparable)')
+                        'in prices.csv do not explain it: list the split if there was one; if the company issued or bought back shares instead, '
+                        'there is none to list, and these tests stay N/A)')
         if len(here) > 1 and MUTANT != 'two-splits':
             return f'N/A·CONFLICT ({len(here)} splits are listed after the cover count of {a} with no count between them: one split typed twice?)'
         pairs = [(p, q) for p, q in zip(closes, closes[1:]) if q[0] > a and (b is None or p[0] < b)]
@@ -212,13 +213,14 @@ def split_conflict(splits, counts, closes, date):
             if MUTANT == 'split-closes-blind':
                 continue
             if own is None:
-                return (f'N/A·CONFLICT (the split listed on {d} has no close as traded on both sides of it: add the closes before '
-                        'and after it, with `# basis: unadjusted`)')
+                return (f'N/A·CONFLICT (the split listed on {d} has no close as traded on both sides of it: add the last close before '
+                        'it and the first one after it, with `# basis: unadjusted`)')
             other = [pq for pq in pairs if pq is not own and gain(pq) <= gain(own) + 1e-9 and MUTANT != 'split-month-blind']
             if gain(own) >= 0 or other or (left(own) >= math.log(JUMP) and MUTANT != 'closes-loose'):
                 return (f'N/A·CONFLICT (the split listed on {d}, {r:g} new shares per old, does not show in the closes: '
                         f'{own[0][1]:g} at {own[0][0]}, {own[1][1]:g} at {own[1][0]}'
-                        + (f'; it fits {other[0][0][0]} to {other[0][1][0]} better' if other else '') + ': check its date and ratio)')
+                        + (f'; it fits {other[0][0][0]} to {other[0][1][0]} better' if other else '') + ': check its date and ratio; if both are right, the price itself moved between these two days, so add the last close before the split '
+                          'and the first one after it)')
     return None
 
 
@@ -559,6 +561,7 @@ def company(rec, prices, date, src, eid, uid):
     else:
         out['avg_why'] = (f'N/A·NOTFOUND (only {len(terms)} of {MONTHS} month ends; missing {", ".join(missing[:4])}'
                           + (f' and {len(missing) - 4} more' if len(missing) > 4 else '')
+                          + '; you may give their closes yourself in prices.csv'
                           + ('' if cusip else '; the name matches no fund holding, so a `# cusip:` line may help') + ')')
     if MUTANT == 'exfil-position' and recent is not None:
         src.asked.append(url + f'?last={mine[recent][0]:g}')

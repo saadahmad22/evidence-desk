@@ -55,6 +55,7 @@ private, so use *Use this template → Private* where offered, or push a clone i
 `/onboard --profile standard` moves you from the short setup to a fuller one later, and you lose no answer.
 `/onboard change screen` (or `holdings`, `sources`, `schedule`, ...) changes one answer and tells you what must be done again.
 Or by hand: `SETUP.md` §1–3 (it sends you to `INPUTS/CLAUDE.md` before you edit the inputs).
+Already have a copy? Take the newest version: `SETUP.md` §3d.
 
 **What you read: one page a week.** Every routine opens its decision PRs as *your* GitHub account, and GitHub
 never notifies you about your own PRs. In the reference implementation, decision PRs sat a week unseen for that
