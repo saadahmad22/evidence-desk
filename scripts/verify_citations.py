@@ -22,12 +22,13 @@ appears, NOT-FOUND if none. Each rule is here because its absence passed a bad q
     lengthening stroke do not, and an invisible direction mark counts as a space.
     In an Arabic quote the spaces between words are not compared (a PDF's text puts them inside words). A segment with no letter or digit at all is skipped.
 UNREACHABLE if the fetch fails, the site serves a bot challenge, or the page is a JS shell with no
-rendered text — none of which says anything about the quote. PDFs are read with `pdftotext` (poppler, SETUP.md): without it
+rendered text — none of which says anything about the quote. An SEC refusal (403, 429) ends the asking: the filings after it
+are UNREACHABLE without a request, and a line `SEC REFUSED (<code>): <url>` says so. PDFs are read with `pdftotext` (poppler, SETUP.md): without it
 every PDF is UNREACHABLE (exit 3) and one line says so. Prints one line per citation and a summary line.
 Only immutable documents are meaningful here (fatwas, filings). Vendor quote pages change daily and cannot be
 re-verified after the fact, so run-report market data is deliberately out of scope.
 """
-import functools, html, json, os, re, subprocess, sys, unicodedata, urllib.parse
+import functools, html, json, os, re, subprocess, sys, time, unicodedata, urllib.parse
 _wb, sys.dont_write_bytecode = sys.dont_write_bytecode, True       # no scripts/__pycache__: the leak sweep cannot read a .pyc and would refuse the next commit
 sys.path.insert(0, os.path.dirname(os.path.abspath(globals().get('__file__', 'scripts/verify_citations.py')))); import quote_scripts as qs; del sys.path[0]
 sys.dont_write_bytecode = _wb
@@ -65,12 +66,28 @@ def pdf_text(data):
     return re.sub(r'\s+', ' ', p.stdout.decode('utf-8', 'ignore')).lower() if p.returncode == 0 and p.stdout else None
 
 
+SEC_WAIT = 0.125                                      # seconds between two requests to the SEC: 8 a second at most, its ceiling is 10
+SEC = {'last': 0.0, 'refused': None}                  # when it was last asked; (code, url) once it refused: it is not asked again
+
+
 def page_text(url):
     ua = agent_for(url)
     if ua is None:
         return None                                   # SEC without a declared agent: unreachable, never a miss
+    sec = ua == SEC_UA
+    if sec:
+        if SEC['refused'] and os.environ.get('VC_MUTANT') != 'asks-on':
+            return None                               # a request after a refusal only deepens it
+        wait = SEC_WAIT - (time.monotonic() - SEC['last'])
+        if wait > 0 and os.environ.get('VC_MUTANT') != 'no-pace':
+            time.sleep(wait)
+        SEC['last'] = time.monotonic()
     # --fail: an HTTP error (403, 404, 429) is not the page. Without it the error page was read as the document.
-    r = subprocess.run(['curl', '-sL', '--fail', '--max-time', '25', '-A', ua, url], capture_output=True)
+    r = subprocess.run(['curl', '-sL', '--fail', '--max-time', '25', '-w', '%{stderr}%{http_code}', '-A', ua, url], capture_output=True)
+    code = r.stderr.decode('ascii', 'ignore').strip()[-3:]
+    if sec and code in ('403', '429'):
+        SEC['refused'] = (code, url)
+        return None
     if r.stdout[:5] == b'%PDF-':                     # PDFs: extract text with pdftotext when available
         return pdf_text(r.stdout)
     body = r.stdout.decode('utf-8', errors='ignore')
@@ -250,8 +267,9 @@ def selftest():
     e_ok, e_n = selftest_exits()
     ok += e_ok
     n_ok, n_n = selftest_no_poppler()
-    ok += n_ok
-    n = len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n
+    s_ok, s_n = selftest_sec()
+    ok += n_ok + s_ok
+    n = len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n + s_n
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 
@@ -286,6 +304,8 @@ def run(pairs, fetch=page_text, out=print):
         out(f"{qid:4} {kind:12} {v:11} {h}/{n:<3} {url}")
     out(' '.join(['SUMMARY', str(len(pairs)), 'citations |', ' | '.join(f'{k} {v}' for k, v in sorted(tally.items())),
                   '| distinct URLs', str(len(cache))]))
+    if SEC['refused']:
+        out(f"SEC REFUSED ({SEC['refused'][0]}): {SEC['refused'][1]}")
     if not pairs:
         out('EXIT 1: no citations read'); return 1
     if tally.get('NOT-FOUND') or tally.get('PARTIAL'):
@@ -347,6 +367,41 @@ def selftest_no_poppler():
         r = subprocess.run([sys.executable, '-B', os.path.abspath(__file__)], cwd=td, capture_output=True, text=True, timeout=60)
     checks = [('no pdftotext: exit 3 and one line naming poppler', rc == 3 and err.getvalue().count('Install poppler') == 1),
               ('no argument: the usage, exit 2, nothing fetched', r.returncode == 2 and r.stdout.startswith('Usage:'))]
+    for label, good in checks:
+        print(f"  {'ok ' if good else 'BAD'} {label}")
+    return sum(g for _, g in checks), len(checks)
+
+
+def selftest_sec():
+    """The SEC, by a stand-in for curl and no network: requests are spaced, another host is not, and one refusal ends the asking."""
+    global SEC_UA
+    real_run, real_ua, at = subprocess.run, SEC_UA, []
+    sec, page = 'https://www.sec.gov/Archives/', ('<p>' + PAGE + '</p>').encode() * 3
+
+    def fake(code):
+        def curl(a, **k):
+            at.append((a[-1], time.monotonic()))
+            bad = code != '200' and a[-1].startswith(sec)
+            return type('R', (), {'returncode': 22 if bad else 0, 'stdout': b'' if bad else page, 'stderr': (code if bad else '200').encode()})()
+        return curl
+    checks, quote, said = [], 'in principle the rule is as stated', []
+    try:
+        SEC_UA = 'selftest'
+        subprocess.run = fake('200')
+        SEC.update(last=0.0, refused=None)
+        rc = run([(f'E{i}', 'filing', f'{sec}{i}', quote) for i in range(3)], out=said.append)
+        checks.append(('three filings are asked for at least 0.125 s apart', rc == 0 and len(at) == 3
+                       and all(b[1] - a[1] >= SEC_WAIT * 0.99 for a, b in zip(at, at[1:]))))
+        for code in ('403', '429'):
+            subprocess.run = fake(code)
+            SEC.update(last=0.0, refused=None)
+            at.clear(); said.clear()
+            rc = run([(f'E{i}', 'filing', f'{sec}{i}', quote) for i in range(3)] + [('E9', 'page', 'https://a.example/1', quote)], out=said.append)
+            checks.append((f'a {code} from the SEC: one request to it, the other host still read, the refusal named, exit 3',
+                           (rc, [u for u, _ in at], f'SEC REFUSED ({code}): {sec}0' in said) == (3, [sec + '0', 'https://a.example/1'], True)))
+    finally:
+        subprocess.run, SEC_UA = real_run, real_ua
+        SEC.update(last=0.0, refused=None)
     for label, good in checks:
         print(f"  {'ok ' if good else 'BAD'} {label}")
     return sum(g for _, g in checks), len(checks)

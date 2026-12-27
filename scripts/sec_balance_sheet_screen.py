@@ -103,6 +103,11 @@ def user_agent():
     return ua
 
 
+class SecRefused(BaseException):
+    """SEC answered 403 or 429: every further request deepens it, so nothing asks again. Not an Exception, on purpose: the handlers that
+    let one bad filing pass (`except Exception`, here and in the scripts that use `get`) must not swallow it and go on to the next."""
+
+
 def get(url, ua, tries=4):
     for i in range(tries):
         wait = 0.125 - (time.time() - _last[0])                  # <= 8 requests/second; SEC's ceiling is 10
@@ -117,8 +122,9 @@ def get(url, ua, tries=4):
                     b = gzip.decompress(b)
                 return b.decode('utf-8', 'replace')
         except urllib.error.HTTPError as e:
-            if e.code == 403:                                       # retrying a refusal only deepens it
-                raise RuntimeError(f'SEC refused {url} (403): User-Agent rejected or rate exceeded') from None
+            if e.code in (403, 429):                                # retrying a refusal only deepens it
+                raise SecRefused(f'SEC refused {url} ({e.code}): '
+                                 + ('User-Agent rejected or rate exceeded' if e.code == 403 else 'too many requests')) from None
             if e.code == 404 or i == tries - 1:
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
@@ -246,7 +252,7 @@ INCOME = r'statements? of (consolidated )?(operations|income|earnings)|income st
 
 # ---------------------------------------------------------------------------------------------------- classification
 CASHLIKE = re.compile(r'cash|deposit|investment|securities|marketable|treasur|commercial paper|money[- ]market|\bbonds?\b|'
-                      r'notes? receivable|funds held|t-?bills?', re.I)
+                      r'notes? receivable|funds held|held in (trust|escrow)|t-?bills?', re.I)
 STRONG = re.compile(r'cash|securities|marketable|treasury (bills?|notes|bonds|securities)|commercial paper|money[- ]market|'
                     r'\bbonds?\b|time deposits?|certificates? of deposit|short[- ]?term investments?|bank deposits?|'
                     r'deposits? (with|at|in) (banks?|financial)|t-?bills?', re.I)
@@ -270,6 +276,11 @@ NOTDEBT = re.compile(r'interest payable|accrued|deferred (revenue|income|tax)|in
 FIN_LEASE = re.compile(r'finance lease|capital lease|financing lease', re.I)
 OP_LEASE = re.compile(r'operating lease', re.I)
 LEASE = re.compile(r'\blease (liabilit|obligation)', re.I)
+# May be a loan under words DEBT does not name ("Secured financing", "Floor plan payable", "Due to related party", "Liability related to sale
+# of future royalties": each read a false PASS, 2026-12-27). A row to read, never left out in silence and never counted unread.
+MAY_BE_DEBT = re.compile(r'\bfinancings?\b|floor ?plan|\bdue to (an? |the )?(related|affiliate|parent|officer|shareholder|stockholder)|'
+                         r'\bmortgages?\b|securiti[sz]ation|warehouse (line|facilit)|sale[- ]leaseback|sales? of future|'
+                         r'royalt(y|ies) (obligation|purchase|monetization)|mandatory redemption', re.I)
 QUALIFIER = re.compile(r'(?:,\s*|\s+\(?)(?:net of|less|excluding|including)\b.*$|,\s*net\b.*$', re.I)
 GENERIC = re.compile(r'^(less:?\s*|plus:?\s*)?((the )?(current|non-?current|long[- ]?term|short[- ]?term)'
                      r'( portion| maturities| installments| part)?|portion due within one year|due (with)?in one year|'
@@ -349,6 +360,11 @@ def classify(side, caption, tag, heading):
         c = f(heading)
         if c:
             return c, 'heading'
+    if side == 'liability':                                   # last, so no row another rule has classed is touched
+        if MAY_BE_DEBT.search(caption) and not NOTDEBT.search(caption):
+            return 'review', 'caption'
+        if MAY_BE_DEBT.search(words(tag)) and not NOTDEBT.search(caption + ' ' + words(tag)):
+            return 'review', 'tag'
     return 'other', None
 
 
@@ -646,26 +662,134 @@ def sums(lines):
 FIN_LEASE_TAGS = ('FinanceLeaseLiabilityCurrent', 'FinanceLeaseLiabilityNoncurrent', 'FinanceLeaseLiability')
 
 
-def hidden_finance_leases(lines, facts, sources=None):
+def row_side(l):
+    """'current', 'noncurrent' or None: what a liability row's tag, else its caption, says of when it falls due."""
+    t = (l.get('tag') or '').split(':')[-1]
+    if t.endswith(('Noncurrent', 'NonCurrent')):
+        return 'noncurrent'
+    if t.endswith('Current'):
+        return 'current'
+    c = l['caption']
+    if re.search(r'(less|net of|excluding|after)[^,;]{0,12} current|non-?current', c, re.I):
+        return 'noncurrent'
+    if re.search(r'\bcurrent (portion|maturit|instal)|within one year', c, re.I):
+        return 'current'
+    return 'noncurrent' if re.search(r'long[- ]term|after one year', c, re.I) else 'current' if re.search(r'\bcurrent\b|short[- ]term', c, re.I) else None
+
+
+def xbrl_row(cls, what, tag, value, sources, side='liability'):
+    """a row the statement does not print, from one XBRL fact; its source is the record that carries it"""
+    return {'side': side, 'caption': what, 'tag': 'us-gaap:' + tag, 'value': float(value), 'class': cls, 'via': 'xbrl_fact',
+            'source': (sources or {}).get(tag)}
+
+
+def hidden_finance_leases(lines, facts, sources=None, places=None):
     """Finance-lease liabilities the filing tags in XBRL but prints inside another balance-sheet row (ORCL 10-Q 2026-08-31:
     $749M in "Other current liabilities" and $8,436M in "Other non-current liabilities", which the screen read as 0).
-    `facts` is {tag: value or None} for FIN_LEASE_TAGS at the statement date in THIS filing.
-    Nothing is added when a row already carries a finance lease or names a lease (it is counted there), or when the
-    concept is itself a row on the face.
+    `facts` is {tag: value or None} for FIN_LEASE_TAGS at the statement date in THIS filing; `places` is {tag: [concepts]}, the rows the
+    filer itself says hold them.
+    With no lease on the face, every part is counted. With one there, each half (current, non-current) is looked for by itself: one half
+    with its own row beside the other inside "Other long-term liabilities" read 45 of 145 as the debt (2026-12-27). A half is left out
+    when its concept is a row, or a row that names a lease, falls due at the same time and is at least as large can hold it. It is counted
+    when the filer's own list puts it in a row that is not debt, or when no debt row could hold it. What is left cannot be told from the
+    facts: a row to read ('review').
     The statement page does not print these values, so each added row carries `source` ({tag: {url, quote}}): the SEC page that
     does, and its record word for word. The E-line cites that, never the statement page."""
-    liab = [l for l in lines if l['side'] == 'liability']
-    face = {(l.get('tag') or '').split(':')[-1] for l in lines}
-    if any(l['class'] == 'finance_lease' for l in liab) or face & set(FIN_LEASE_TAGS) or \
-            any(l['class'] in ('debt', 'lease', 'review') and re.search(r'lease', l['caption'] + ' ' + words(l.get('tag')), re.I)
-                for l in liab):
-        return []
+    liab = [l for l in lines if l['side'] == 'liability' and l['class'] != 'subtotal']
+    face = {(l.get('tag') or '').split(':')[-1]: l for l in lines}
+    C, N, T = FIN_LEASE_TAGS
     cur, nonc, tot = (facts.get(t) for t in FIN_LEASE_TAGS)
-    parts = [(t, v) for t, v in ((FIN_LEASE_TAGS[0], cur), (FIN_LEASE_TAGS[1], nonc)) if v] if (cur or nonc) else \
-        ([(FIN_LEASE_TAGS[2], tot)] if tot else [])
-    return [{'side': 'liability', 'caption': f'Finance lease liabilities ({t}; an XBRL fact with no row of its own: inside '
-             'another balance-sheet line, read the lease note)', 'tag': 'us-gaap:' + t, 'value': float(v),
-             'class': 'finance_lease', 'via': 'xbrl_fact', 'source': (sources or {}).get(t)} for t, v in parts]
+    row = lambda cls, t, v: xbrl_row(cls, f'Finance lease liabilities ({t}; an XBRL fact with no row of its own: inside '
+                                     'another balance-sheet line, read the lease note)', t, v, sources)
+    named = [l for l in liab if l['class'] == 'finance_lease' or
+             (l['class'] in ('debt', 'lease', 'review') and re.search(r'lease', l['caption'] + ' ' + words(l.get('tag')), re.I))]
+    if not named and not set(face) & set(FIN_LEASE_TAGS):
+        parts = [(t, v) for t, v in ((C, cur), (N, nonc)) if v]
+        if tot and tot > 1.005 * sum(v for _, v in parts):    # one half alone is tagged, or none: the total holds both
+            parts = [(T, tot)]
+        return [row('finance_lease', t, v) for t, v in parts]
+    if T in face:
+        return []
+    room = [[row_side(l), l['value']] for l in named if (l.get('tag') or '').split(':')[-1] not in (C, N)]
+    out = []
+    for t, v, due in sorted(((t, v, d) for t, v, d in ((C, cur, 'current'), (N, nonc, 'noncurrent')) if v and t not in face), key=lambda x: -x[1]):
+        at = [face.get(n) for n in (places or {}).get(t) or (places or {}).get(T) or []]
+        if at and all(at):
+            if all(l['class'] not in ('other', 'subtotal') for l in at):
+                continue
+            if all(l['class'] == 'other' for l in at):
+                out.append(row('finance_lease', t, v))
+                continue
+        fits = sorted((r for r in room if r[0] in (due, None) and r[1] >= 0.995 * v), key=lambda r: r[0] is None)
+        if fits:
+            fits[0][1] -= v
+            continue
+        maybe = any(r[0] in (due, None) for r in room) or \
+            any(l['class'] == 'debt' and l not in named and row_side(l) in (due, None) and l['value'] >= v for l in liab)
+        out.append(row('review' if maybe else 'finance_lease', t, v))
+    if tot and not out and not (cur and nonc):                # a half nobody tagged, seen only in the total
+        seen = sum(face[t]['value'] for t in (C, N) if t in face) + sum(l['value'] for l in named if (l.get('tag') or '').split(':')[-1] not in (C, N))
+        if tot > 1.005 * seen:
+            out.append(row('review', T, tot))
+    return out
+
+
+# Debt concepts a filer may put on a line inside another row. The first group is often the very line tagged LongTermDebtNoncurrent (or no
+# debt at all), so it is only ever a row to read, and never beside a debt row of the same amount. The second are totals of what is owed.
+OTHER_DEBT_TAGS = ('OtherLongTermDebtNoncurrent', 'OtherLongTermDebtCurrent', 'OtherLongTermDebt')
+TOTAL_DEBT_TAGS = ('LongTermDebtNoncurrent', 'LongTermDebtCurrent', 'ShortTermBorrowings', 'LongTermDebt', 'DebtLongtermAndShorttermCombinedAmount')
+
+
+def hidden_debt(lines, facts, sources=None):
+    """Debt the filing tags and prints inside a row that is not debt ("Other long-term liabilities" holding 100 tagged
+    OtherLongTermDebtNoncurrent read as nothing, 2026-12-27), as rows to read: a PASS falls only if it would fail with them counted.
+    A debt total counts here only when it is over all the debt on the face by more than a tenth: principal against carrying value is less."""
+    counted = [l for l in lines if l['side'] == 'liability' and l['class'] in ('debt', 'hybrid', 'finance_lease', 'lease', 'review')]
+    face = {(l.get('tag') or '').split(':')[-1] for l in lines}
+    debt = [l['value'] for l in counted if l['class'] == 'debt']
+    same = lambda v: any(abs(v - x) <= 0.005 * v for x in debt + [sum(debt)])
+    what = 'Debt inside another balance-sheet line ({}; an XBRL fact with no row of its own, read the debt note)'
+    got = [(t, facts[t]) for t in OTHER_DEBT_TAGS if facts.get(t) and t not in face and not same(facts[t])]
+    if len(got) > 1:                                          # the total of the two halves is not a third line
+        got = [x for x in got if x[0] != 'OtherLongTermDebt']
+    total = max(((t, facts[t]) for t in TOTAL_DEBT_TAGS if facts.get(t) and t not in face), key=lambda x: x[1], default=None)
+    if total and total[1] > 1.1 * sum(l['value'] for l in counted) and total[1] > sum(v for _, v in got):
+        got = [total]
+    return [xbrl_row('review', what.format(t), t, v, sources) for t, v in got]
+
+
+PREFERRED_OWED_TAGS = ('PreferredStockLiquidationPreferenceValue', 'TemporaryEquityLiquidationPreference')
+
+
+def preferred_at_preference(lines, facts, sources=None):
+    """The lines, with preferred stock at what it is owed in a liquidation where the filing tags that and it is more than the rows carry:
+    preferred at par (0.001 on the face, 100 owed) read a false PASS (2026-12-27); a hybrid counts at full principal. The rows give way
+    to the fact, so it is never both. With no preferred amount on the face the fact is a row to read."""
+    owed = [(t, facts[t]) for t in PREFERRED_OWED_TAGS if facts.get(t)]
+    if len(owed) == 2 and abs(owed[0][1] - owed[1][1]) <= 0.005 * owed[0][1]:
+        owed = owed[:1]                                       # one stock under two tags
+    rows = [l for l in lines if l['class'] == 'hybrid' and l['value']]
+    held = sum(l['value'] for l in rows)
+    if sum(v for _, v in owed) <= 1.005 * held:
+        return lines
+    what = f'Preferred stock at its liquidation preference ({{}}; an XBRL fact; the balance sheet carries {held:,.0f})'
+    return [l for l in lines if l not in rows] + [
+        xbrl_row('hybrid' if rows else 'review', what.format(t), t, v, sources, rows[0]['side'] if rows else 'liability') for t, v in owed]
+
+
+def sheet_facts(inst, tags, period, unit):
+    """({tag: value}, {tag: {url, quote}}) of us-gaap balances at `period` from the filing's own XBRL; a tag it does not use is left out.
+    Two values as exact as each other for one tag: the larger, since what these facts add is at most a row to read or the amount owed."""
+    got = {}
+    for t in tags:
+        try:
+            f = one_fact(inst, 'us-gaap', t, unit, period, True)
+        except ValueError:
+            hits = [x for x in inst['facts'][('us-gaap', t)] if x['unit'] == unit and x['end'] == period and not x['start']]
+            f = one_fact(dict(inst, facts={('us-gaap', t): [max(hits, key=lambda x: x['value'])]}), 'us-gaap', t, unit, period, True)
+        if f:
+            got[t] = f
+    return {t: f['value'] for t, f in got.items()}, {t: {'url': f['url'], 'quote': f['quote']} for t, f in got.items()}
 
 
 def finance_lease_facts(inst, period, unit):
@@ -740,6 +864,9 @@ def _sum(parts):
     return {'value': sum(s * f['value'] for s, f in parts), 'parts': parts}
 
 
+PLACE = 'StatementOfFinancialPositionExtensibleList'
+
+
 def instance(cik, accession, ua):
     """{'url', 'facts': {(taxonomy, tag): [fact]}} of the filing's own XBRL instance: the facts of the whole company (no segment, class or
     other member). Its index.json names the instance; none, or more than one, raises."""
@@ -752,7 +879,7 @@ def instance(cik, accession, ua):
     url = base + inst[0]
     body = get(url, ua)
     root = ET.fromstring(body.encode())
-    X, ctx, units, facts = '{http://www.xbrl.org/2003/instance}', {}, {}, {}
+    X, ctx, units, facts, places = '{http://www.xbrl.org/2003/instance}', {}, {}, {}, {}
     for c in root.iter(X + 'context'):
         member = any(len(el) for p in (f'{X}entity/{X}segment', f'{X}scenario') for el in c.findall(p))
         if member and os.environ.get('SBS_MUTANT') != 'any-member':
@@ -765,13 +892,15 @@ def instance(cik, accession, ua):
     for el in root:
         ns, _, tag = el.tag[1:].partition('}') if isinstance(el.tag, str) else ('', '', '')
         tax = 'us-gaap' if 'fasb.org/us-gaap' in ns else 'ifrs-full' if 'ifrs' in ns.lower() else None
+        if tax and tag.endswith(PLACE) and el.get('contextRef') in ctx:      # the filer's pointer to the row(s) that hold an amount
+            places[(tag[:-len(PLACE)], ctx[el.get('contextRef')][1])] = [re.split(r'[#:]', u)[-1] for u in (el.text or '').split()]
         if not tax or el.get('contextRef') not in ctx or not re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', el.text or ''):
             continue
         start, end = ctx[el.get('contextRef')]
         dec = el.get('decimals')
         facts.setdefault((tax, tag), []).append({'start': start, 'end': end, 'unit': units.get(el.get('unitRef')), 'value': float(el.text), 'text': el.text.strip(),
                                                  'context': el.get('contextRef'), 'exact': 99 if dec in (None, 'INF') else int(dec)})
-    return {'url': url, 'body': body, 'facts': facts}
+    return {'url': url, 'body': body, 'facts': facts, 'places': places}
 
 
 def one_fact(inst, tax, tag, unit, period, instant):
@@ -965,11 +1094,16 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
     out['balance_sheet'] = {'report': bs['name'], 'title': title, 'columns': cols, 'value_column': cols[vc] if len(cols) > vc else None,
                             'scale': money, 'currency': currency(title)}
     try:
-        hidden = hidden_finance_leases(lines, *finance_lease_facts(instance(cik, f['accession'], ua), f['period'], currency(title) or 'USD'))
+        inst, unit = instance(cik, f['accession'], ua), currency(title) or 'USD'
+        hidden = hidden_finance_leases(lines, *finance_lease_facts(inst, f['period'], unit),
+                                       {t: v for (t, end), v in inst['places'].items() if end == f['period']})
+        lines = preferred_at_preference(lines, *sheet_facts(inst, PREFERRED_OWED_TAGS, f['period'], unit))
+        lines = lines + hidden_debt(lines + hidden, *sheet_facts(inst, OTHER_DEBT_TAGS + TOTAL_DEBT_TAGS, f['period'], unit))
     except Exception as e:                                    # never let the extra lookup sink the screen
         hidden, _ = [], checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): read the lease note')
+    lines = lines + hidden
+    hidden = [l for l in hidden if l['class'] == 'finance_lease']      # the others are rows to read, named in the last check
     if hidden:
-        lines = lines + hidden
         checks.append('finance leases tagged in XBRL but printed inside another row were added: '
                       + '; '.join(f"{l['tag']} {l['value']:,.0f}" for l in hidden) + ' — confirm in the lease note')
     out['lines'] = lines
@@ -1146,9 +1280,45 @@ def selftest():
            ([l['value'] for l in hid], sums(orcl + hid)['debt_side']['incl_finance_leases']), ([749e6, 8436e6], 7e9 + 9185e6))
     expect('...only the total when the parts are not tagged', [l['value'] for l in hidden_finance_leases(
            orcl, {'FinanceLeaseLiability': 5e6})], [5e6])
-    expect('...nothing when a row already names a lease (counted there)', hidden_finance_leases(orcl + [
-           {'side': 'liability', 'caption': 'Long-term debt and finance lease obligations', 'tag': 'ex:DebtAndLeases',
-            'value': 1e9, 'class': 'debt'}], ofacts), [])
+    L = lambda cap, v, cls='other', tag='ex:Row', side='liability': {'side': side, 'caption': cap, 'tag': tag, 'value': v, 'class': cls}
+    own = lambda rows, facts, places=None: [(l['value'], l['class']) for l in hidden_finance_leases(rows, dict(zip(FIN_LEASE_TAGS, facts)), None, places)]
+    both_rows = [L('Current portion of long-term debt and finance leases', 7e9, 'debt'), L('Long-term debt and finance lease obligations', 9e10, 'debt')]
+    expect('...nothing when the rows that name a lease can hold it (counted there)', hidden_finance_leases(both_rows, ofacts), [])
+    # rl01 (2026-12-27): 40 of debt, 5 of current finance lease on the face, 100 non-current inside "Other long-term liabilities": 45 was read
+    debt, other = L('Term loan', 40.0, 'debt'), L('Other long-term liabilities', 150.0, tag='us-gaap:OtherLiabilitiesNoncurrent')
+    half = L('Finance lease liabilities, current', 5.0, 'finance_lease', 'us-gaap:FinanceLeaseLiabilityCurrent')
+    expect('one half of the lease has its own row: the other half is still counted', own([debt, half, other], (5, 100, 105)), [(100, 'finance_lease')])
+    expect('...beside a small row "Current portion of debt and finance leases" too',
+           own([debt, L('Current portion of debt and finance leases', 2.0, 'debt'), other], (None, 100, None)), [(100, 'finance_lease')])
+    expect('...a debt row large enough to hold it: the facts cannot tell, a row to read', own([L('Term loan', 400.0, 'debt'), half, other], (5, 100, 105)), [(100, 'review')])
+    expect("...the filer's own list settles it: in a debt row it is there already, in another row it is counted",
+           [own([L('Term loan', 400.0, 'debt', 'ex:Loan'), half, other], (5, 100, 105), {'FinanceLeaseLiabilityNoncurrent': [n]}) for n in ('Loan', 'OtherLiabilitiesNoncurrent')],
+           [[], [(100, 'finance_lease')]])
+    expect('...a half nobody tagged, seen only in the total, is a row to read', own([debt, half, other], (5, None, 105)), [(105, 'review')])
+    expect('...with no lease on the face, one half tagged and a larger total: the total', own([debt, other], (5, None, 105)), [(105, 'finance_lease')])
+    expect('...both halves on the face: nothing', own([half, dict(half, tag='us-gaap:FinanceLeaseLiabilityNoncurrent', value=100.0)], (5, 100, 105)), [])
+    # captions no debt filter names, each a silent pass before; what another rule has classed stays as it was
+    expect('a loan under another name is a row to read', [classify('liability', c, 'ex:Row', None)[0] for c in (
+           'Secured financing', 'Due to related party', 'Liability related to sale of future royalties', 'Floor plan payable')], ['review'] * 4)
+    expect('...its tag names debt: counted; an accrued cost or a trade payable: neither', [classify('liability', c, t, None)[0] for c, t in (
+           ('Floor plan payable', 'us-gaap:ShortTermBorrowings'), ('Accrued financing costs', 'ex:Row'), ('Accounts payable, related parties', 'us-gaap:AccountsPayableRelatedPartiesCurrent'),
+           ('Other current liabilities', 'us-gaap:OtherLiabilitiesCurrent'))], ['debt', 'other', 'other', 'other'])
+    expect('assets held in trust are a row to read', classify('asset', 'Assets held in trust', 'ex:Row', None)[0], 'review')
+    hd = lambda rows, **f: [(l['value'], l['class']) for l in hidden_debt(rows, f)]
+    expect('debt that only its tag names, inside "Other long-term liabilities", is a row to read', hd([debt, other], OtherLongTermDebtNoncurrent=100.0), [(100, 'review')])
+    expect('...never beside the debt row it is the other tag of, nor when it is itself a row',
+           (hd([debt, other], OtherLongTermDebtNoncurrent=40.0), hd([L('Other debt', 40.0, 'debt', 'us-gaap:OtherLongTermDebtNoncurrent')], OtherLongTermDebtNoncurrent=100.0)), ([], []))
+    expect('...the total of its two halves is not a third line', hd([debt], OtherLongTermDebtNoncurrent=100.0, OtherLongTermDebtCurrent=7.0, OtherLongTermDebt=107.0), [(100, 'review'), (7, 'review')])
+    expect('...a debt total far over the debt on the face is a row to read; principal a little over the carrying value is not',
+           (hd([debt, other], LongTermDebt=140.0), hd([debt, other], LongTermDebt=41.0)), ([(140, 'review')], []))
+    par = L('Preferred stock, $0.001 par', 0.001, 'hybrid', 'us-gaap:PreferredStockValue', 'equity')
+    pf = lambda rows, **f: [(l['value'], l['class'], l['side']) for l in preferred_at_preference(rows, f)]
+    expect('preferred at par counts at what it is owed, once', pf([par], PreferredStockLiquidationPreferenceValue=100.0), [(100, 'hybrid', 'equity')])
+    expect('...preferred carried at 100 or more stays as it is', pf([dict(par, value=100.0)], PreferredStockLiquidationPreferenceValue=100.0), [(100, 'hybrid', 'equity')])
+    expect('...with no preferred amount on the face the fact is a row to read', pf([dict(par, value=0.0)], PreferredStockLiquidationPreferenceValue=100.0),
+           [(0, 'hybrid', 'equity'), (100, 'review', 'liability')])
+    expect('...one stock under two tags counts once, two stocks twice', [pf([par], PreferredStockLiquidationPreferenceValue=100.0, TemporaryEquityLiquidationPreference=x)
+           for x in (100.0, 60.0)], [[(100, 'hybrid', 'equity')], [(100, 'hybrid', 'equity'), (60, 'hybrid', 'equity')]])
     expect('...nothing when no fact is tagged', hidden_finance_leases(orcl, dict.fromkeys(FIN_LEASE_TAGS)), [])
     real_get = globals()['get']
     # --annual: a standard that reads audited accounts gets the newest 10-K, 20-F or 40-F, never the 10-Q or an amendment above it
@@ -1751,6 +1921,33 @@ def selftest():
         expect('a lease from XBRL carries the filing that has it and its element verbatim', [(l['value'], l['source']) for l in hl], [(5e6, {
             'url': 'https://www.sec.gov/Archives/edgar/data/1/000000000026000001/ex-20260630_htm.xml', 'quote': '<us-gaap:FinanceLeaseLiability '
             'contextRef="c-2" decimals="-3" id="f-2" unitRef="usd">5000000</us-gaap:FinanceLeaseLiability>'})])
+        globals()['get'] = served({'OtherLongTermDebt': [(None, END, 7000000), (None, END, 9000000)], 'LongTermDebt': [(None, END, 5000000)]})
+        v, src = sheet_facts(instance(1, '0000000000-26-000001', 'ua'), ('OtherLongTermDebt', 'LongTermDebt', 'ShortTermBorrowings'), END, 'USD')
+        expect('two values for one balance: the larger is read, with its own record', (v, '>9000000<' in src['OtherLongTermDebt']['quote']), ({'OtherLongTermDebt': 9e6, 'LongTermDebt': 5e6}, True))
+        ptr = f'<us-gaap:FinanceLeaseLiabilityNoncurrent{PLACE} contextRef="c-1">http://fasb.org/us-gaap/2026#OtherLiabilitiesNoncurrent</us-gaap:FinanceLeaseLiabilityNoncurrent{PLACE}>'
+        was = get
+        globals()['get'] = lambda url, ua, tries=4: was(url, ua).replace('</xbrl>', ptr + '</xbrl>')
+        expect("the filer's list of the rows that hold a lease is read", instance(1, '0000000000-26-000001', 'ua')['places'],
+               {('FinanceLeaseLiabilityNoncurrent', END): ['OtherLiabilitiesNoncurrent']})
+        globals()['get'] = real_get
+        for code in (403, 429):                               # a refusal: one request, and no handler of `Exception` lets the next one go
+            asks, real_open = [], urllib.request.urlopen
+
+            def refused(req, timeout=0):
+                asks.append(1)
+                raise urllib.error.HTTPError(req.full_url, code, 'x', None, None)
+            urllib.request.urlopen = refused
+            try:
+                try:
+                    get('https://www.sec.gov/x', 'ua')
+                    end = 'read'
+                except Exception:
+                    end = 'swallowed'
+                except SecRefused:
+                    end = 'stopped'
+            finally:
+                urllib.request.urlopen = real_open
+            expect(f'a {code} stops the run after one request', (end, len(asks)), ('stopped', 1))
         expect('a filing that tags no lease has none to add', hidden_finance_leases(orcl, *finance_lease_facts(dict(inst, facts={}), END, 'USD')), [])
         for what, reply in (('names no instance', '{"directory":{"item":[{"name":"ex.htm"}]}}'), ('is refused', None)):
             def fake(url, ua, tries=4):
@@ -1803,16 +2000,25 @@ def main():
         return 2
     ua = user_agent()
     prices, mvs = kv(a.price, '--price'), kv(a.market_value, '--market-value')
-    cik = {v['ticker'].upper(): int(v['cik_str'])
-           for v in json.loads(get('https://www.sec.gov/files/company_tickers.json', ua)).values()}
-    results = {}
+    try:
+        cik = {v['ticker'].upper(): int(v['cik_str'])
+               for v in json.loads(get('https://www.sec.gov/files/company_tickers.json', ua)).values()}
+    except (SecRefused, OSError) as e:                         # nothing was read: no file, and never "no filing"
+        print(f'STOPPED: {e if isinstance(e, SecRefused) else f"the SEC did not answer ({e})"}. Nothing was read.', file=sys.stderr)
+        return 3
+    results, stop = {}, None
     for raw in a.tickers:
         tk = raw.strip().upper().replace('.', '-')
         try:
             results[tk] = (screen(tk, cik[tk], ua, prices.get(tk), mvs.get(tk), a.facts, a.annual) if tk in cik
                            else {'ticker': tk, 'error': 'not in the SEC ticker map (not an SEC registrant?)'})
+        except SecRefused as e:                                # what was read is written; the rest have no file
+            stop = str(e)
+            break
         except Exception as e:                                 # one bad filing must not lose the others
             results[tk] = {'ticker': tk, 'error': f'{type(e).__name__}: {e}'[:300]}
+            if isinstance(e, OSError) and getattr(e, 'code', None) != 404:      # no answer is not "no filing": screen_to_evidence.py types it
+                results[tk]['unread'] = True
         print(summary(results[tk]), file=sys.stderr)
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     if a.out_dir:
@@ -1826,6 +2032,10 @@ def main():
         json.dump({'generated': stamp, 'source': 'SEC EDGAR: FilingSummary.xml + statement R pages', 'results': results},
                   sys.stdout, indent=1)
         print()
+    if stop:
+        print(f'STOPPED: {stop}. Not read: {", ".join(t for t in a.tickers if t.strip().upper().replace(".", "-") not in results)}. Wait before '
+              'asking again.', file=sys.stderr)
+        return 3
     return 1 if any('error' in r for r in results.values()) else 0
 
 

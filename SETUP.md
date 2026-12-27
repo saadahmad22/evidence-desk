@@ -59,7 +59,7 @@ Then:
 cp INPUTS/portfolio.example.md INPUTS/portfolio.md
 cp INPUTS/sources.example.md  INPUTS/sources.md
 cp INPUTS/standard.example.md INPUTS/standard.md
-for f in LEDGER/*.template.md; do cp "$f" "${f%.template.md}.md"; done
+for f in LEDGER/*.template.md; do grep -v '^|.*EX-' "$f" > "${f%.template.md}.md"; done
 cp OPERATOR.example.md OPERATOR.md
 cp RUNNERS/routines.example.json RUNNERS/routines.json
 cp .leak-patterns.example .leak-patterns
@@ -94,8 +94,9 @@ Then, in order:
 when the file itself is missing.
 
 **Commit by name, and push once — after the sweep is CLEAN.** The routines clone the remote, so a file that is
-only on your disk does not exist for them. Fill `.leak-patterns` first (§3b), then:
+only on your disk does not exist for them. Fill `.leak-patterns` first (§3b), then (line 1 deletes the ignore block, in your private copy only):
 ```bash
+sed -i.bak '/^# --- template-only ignores ---$/,/^# --- end ---$/d' .gitignore && rm .gitignore.bak
 git add .gitignore INPUTS/portfolio.md INPUTS/sources.md INPUTS/standard.md LEDGER/*.md OPERATOR.md \
         RUNNERS/routines.json .leak-patterns modules.lock.json
 git commit -m "setup: inputs"
@@ -141,6 +142,10 @@ python3 scripts/run_s.py --fork . --date <today, YYYY-MM-DD> --live
 ```
 It reads your tickers, takes each company's balance sheet from the SEC and writes `TESTS/RUN_S-<date>.md` (the "S report"). It
 calls no model and commits nothing. A fund or a company the SEC does not know is a typed `N/A`.
+- **`SEC_USER_AGENT`** is your name and contact address, which the SEC asks of every script: `export SEC_USER_AGENT="<name> <email>"`.
+- **A second run on the same date is refused**, so that no report is overwritten: move or delete `TESTS/RUN_S-<date>.md` first.
+- **If the SEC does not answer or refuses (403, 429)**, the run says so and writes nothing; try again later. Refused only at the last step, the report is kept and marked `NOT VERIFIED`, with the commands to finish it.
+- **It reads the balance sheet's own date.** A loan taken after that date is not seen: read the filings since then before you rely on a PASS.
 
 ## 2b · The price file, for the market-value tests (5 min, optional)
 
@@ -182,7 +187,9 @@ EX-AAA,2026-12-21,42.10,
   is wrong, give your own month-end closes as traded. A real move of that size stays `N/A`: about one name in six loses its average.
 - **An old balance sheet holds both tests:** more than 200 days before the run date, a PASS prints `BORDERLINE`; a FAIL stands.
 - The run needs `SEC_USER_AGENT` (§3) and reads about 40 SEC files the first time (about 110 MB, kept compressed in
-  `data/input.prices-monthly/`). `--offline` fetches nothing.
+  `data/input.prices-monthly/`). `--offline` fetches nothing: it needs `--screen-dir DIR` (balance sheets saved by
+  `scripts/sec_balance_sheet_screen.py --out-dir DIR`), is refused with `--live`, and leaves both market-value tests `N/A`, since the
+  saved price files are not read without the SEC's index.
 - Your closes appear in the report as `[U..]` lines naming the file's row. They are your figures: nothing verifies them.
 
 **Or let a script write the file** (never run against the live service yet):

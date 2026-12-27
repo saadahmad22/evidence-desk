@@ -75,7 +75,10 @@ def convert_one(r, n):
     """One ticker's screen JSON -> (record, next E number). Raises InputError on a malformed one."""
     tk = need(r, 'ticker', 'screen file')
     if 'error' in r:
-        return ({'ticker': tk, 'status': 'N/A·NOFILING', 'gaps': [f'N/A·NOFILING: {str(r["error"])[:160]}'], 'elines': [],
+        # no answer from the SEC is not "this company has no filing": it says nothing about the company
+        na = 'N/A·NOTOOL' if r.get('unread') and MUTANT != 'outage_is_nofiling' else 'N/A·NOFILING'
+        why = 'the SEC did not answer, so its filing was not read (this is not "no filing"; run again): ' if na == 'N/A·NOTOOL' else ''
+        return ({'ticker': tk, 'status': na, 'gaps': [f'{na}: {why}{str(r["error"])[:160]}'], 'elines': [],
                  'calcs': [], 'company': None, 'checks': []}, n)
     ev = need(r, 'evidence', tk)
     url = need(ev, 'balance_sheet', f'{tk}.evidence')
@@ -314,6 +317,8 @@ def selftest():
     expect('review gap printed', any(g.startswith('N/A·REVIEW') for g in a['gaps']), True)
     expect('operating lease shown not counted', 'lease_unspecified' in a['company']['lines'], False)
     expect('market-value tests typed N/A', any('N/A·NOTOOL' in g for g in a['gaps']), True)
+    un = convert([{'ticker': 'EX-UNR', 'error': 'URLError: timed out', 'unread': True}])[0]
+    expect('no answer from the SEC is not "no filing"', (un['status'], 'did not answer' in un['gaps'][0], un['elines']), ('N/A·NOTOOL', True, []))
     expect('unreadable ticker has no E-line and a typed gap', (b['elines'], b['status']), ([], 'N/A·NOFILING'))
     expect('company carries only supported figures', sorted(a['company']['lines']), ['deposits_interest_bearing', 'loans'])
     expect('quote is the printed value', 'quote="Term loan 150,000"' in ' '.join(a['elines']), True)

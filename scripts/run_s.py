@@ -63,6 +63,17 @@ class RunError(Exception):
     pass
 
 
+def sec_words(cause):
+    """what a person is told when the SEC refuses or does not answer: whose answer it was, what to look at, what to do next"""
+    if '(429)' in cause:
+        return ('The SEC refused the request: too many requests from your internet address (429). It is the SEC\'s answer, and nothing is wrong '
+                'with your setup. Try again later')
+    if '(403)' in cause:
+        return ('The SEC refused the request (403). It does so when SEC_USER_AGENT is not a name and a contact address, or after too many '
+                'requests from your internet address. Look at SEC_USER_AGENT first; if it is right, nothing is wrong with your setup. Try again later')
+    return 'The SEC did not answer. Check that this computer is online, then try again later'
+
+
 def read_tickers(fork):
     p = Path(fork) / 'INPUTS/portfolio.md'
     try:
@@ -149,8 +160,12 @@ def screen_live(tickers, tmp, annual=False):
         r = subprocess.run([sys.executable, '-B', str(HERE / 'sec_balance_sheet_screen.py'), *tickers[i:i + 4], '--out-dir', tmp]
                            + (['--annual'] if annual else []),
                            capture_output=True, text=True)
-        if r.returncode not in (0, 1):                          # 1 = a ticker errored: recorded in its own file
-            raise RunError(f'the SEC screen failed (exit {r.returncode}): {r.stderr[-300:]}')
+        # 1 = a ticker errored, recorded in its own file; with a file missing the script itself stopped, and that is no "no filing"
+        if r.returncode not in (0, 1) or (MUTANT != 'outage-is-nofiling' and any(not (Path(tmp) / f'{t}.json').is_file() for t in tickers[i:i + 4])):
+            cause = r.stderr.strip()[-300:]
+            if r.returncode == 3 and MUTANT != 'refusal-unexplained':       # 3 = the SEC refused or did not answer
+                raise RunError(f'{sec_words(cause)}. No report was written. (What the screen said: {cause})')
+            raise RunError(f'the SEC screen failed (exit {r.returncode}), nothing was written, run again later: {cause}')
     return Path(tmp)
 
 
@@ -174,7 +189,7 @@ def evaluate_all(recs, set_id):
     out = {}
     for r in recs:
         if r['company'] is None:
-            out[r['ticker']] = 'N/A·NOFILING'
+            out[r['ticker']] = r['status']
         else:
             out[r['ticker']] = ev.run(r['company'])['combined']
     return out
@@ -466,7 +481,7 @@ def screen_table(recs, verdicts, set_id, blocks):
          '|---|---|---|---|---|---|---|---|']
     for r in recs:
         if r['status'] != 'READ':
-            L.append(f'| {r["ticker"]} |' + ' N/A·NOFILING |' * 6 + f' {verdicts[r["ticker"]]} |')
+            L.append(f'| {r["ticker"]} |' + f' {r["status"]} |' * 6 + f' {verdicts[r["ticker"]]} |')
             continue
         c = {x['name']: x for x in r['calcs']}
         L.append('| ' + ' | '.join([
@@ -502,19 +517,22 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
          '|---|---|---|---|---|---|---|---|']
     for r in recs if blocks is None else []:
         if r['status'] != 'READ':
-            L.append(f'| {r["ticker"]} | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOTOOL | {verdicts[r["ticker"]]} |')
+            L.append(f'| {r["ticker"]} |{f" {r['status']} |" * 5} N/A·NOTOOL | {verdicts[r["ticker"]]} |')
             continue
         c = {x['name']: x for x in r['calcs']}
         eids = {e.split(']')[0][1:]: e for e in r['elines']}
         ta = r['ta_id']
         debt = c.get('debt_total')
         dr, ir = c.get('debt_numerator_over_total_assets'), c.get('interest_bearing_over_total_assets')
+        foreign = MUTANT != 'foreign-numbers' and any('IFRS captions' in x for x in r['checks'])      # a 20-F or 40-F: its classes are not
+        no = 'N/A·CONFLICT (a foreign form: read the statement)' if foreign else 'N/A·NOROWS'          # reliable, so no share is printed
+        debt, dr, ir = (None,) * 3 if foreign else (debt, dr, ir)
         gv = lambda x: x['value']
         L.append('| ' + ' | '.join([
             r['ticker'], r['as_of'], f'{money(r["company"]["total_assets"])} ⟨{ta}⟩',
-            f'{money(gv(debt))} ⟨CALC⟩' if debt else 'N/A·NOROWS',
-            f'{100 * gv(dr):.1f}% ⟨CALC⟩' if dr else 'N/A·NOROWS',
-            f'{100 * gv(ir):.1f}% ⟨CALC⟩' if ir else 'N/A·NOROWS',
+            f'{money(gv(debt))} ⟨CALC⟩' if debt else no,
+            f'{100 * gv(dr):.1f}% ⟨CALC⟩' if dr else no,
+            f'{100 * gv(ir):.1f}% ⟨CALC⟩' if ir else no,
             'N/A·NOTOOL' if priced is None else 'see below', verdicts[r['ticker']]]) + ' |')
     if priced:
         cap = lambda v: f'{money(v)} ⟨CALC⟩' if v is not None else 'N/A·NOTFOUND'
@@ -543,6 +561,10 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
     for r in recs:
         for g in r['gaps']:
             L.append(f'- {r["ticker"]}: {g}')
+    if verified.startswith('NOT VERIFIED'):
+        L += ['', '## NEEDS A HUMAN: citations not verified', '', 'Rely on no PASS above until this has been done. Later, when the SEC answers again:', '',
+              f'    python3 scripts/evidence_to_citations.py TESTS/RUN_S-{date}.md --out /tmp/citations.json',
+              '    python3 scripts/verify_citations.py /tmp/citations.json', '', 'It must end with `EXIT 0`.']
     L += ['', '## EVIDENCE LOG', ''] + s2e.render_evidence(recs, sub=None).splitlines()[2:]
     return '\n'.join(L).rstrip() + '\n'
 
@@ -623,16 +645,23 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
             judge_priced(screens, recs, priced, verdicts, set_id, dt.date.fromisoformat(date))
         average = on_average(screens, recs, priced, set_id, dt.date.fromisoformat(date)) if plain and priced else None
         verified = 'not run (--offline); the E-lines are unverified against the filings'
-        if verify:
+        if verify and not any(r['elines'] for r in recs) and MUTANT != 'funds-need-quotes':     # funds only: there is no quote to fetch again
+            verified = 'not run: no filing was read, so there is no E-line to verify'
+        elif verify:
             cites = Path(tmp) / 'citations.json'
             r = subprocess.run([sys.executable, '-B', str(HERE / 'evidence_to_citations.py'), '/dev/stdin', '--out', str(cites)],
                                input=text_ev, capture_output=True, text=True)
             if r.returncode != 0:
                 raise RunError('the E-lines do not convert to citations: ' + r.stdout[-300:])
             r = subprocess.run([sys.executable, '-B', str(HERE / 'verify_citations.py'), str(cites)], capture_output=True, text=True)
-            if r.returncode != 0:
+            refused = re.search(r'(?m)^SEC REFUSED \((\d+)\)', r.stdout)
+            if r.returncode == 3 and refused and MUTANT != 'refusal-loses-run':     # 3: no bad quote. The figures were read; only the second look is missing
+                verified = (f'NOT VERIFIED: the SEC refused ({refused.group(1)}) while the quotes were being fetched again; the figures come from '
+                            'the first reading only')
+            elif r.returncode != 0 and MUTANT != 'bad-quote-kept':
                 raise RunError(f'verify_citations.py exit {r.returncode}: the run is INCOMPLETE, nothing written. {r.stdout[-300:]}')
-            verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
+            else:
+                verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
                   chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks,
                   unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists(), average=average)
@@ -656,7 +685,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
     report.write_text(body, encoding='utf-8')
     na = sum(r['status'] != 'READ' for r in recs)
     row = (f'| {date} | S-{date} | S (script) | none (no model) | {audit_count.rate(c):.1f}% | n/a | '
-           f'{na} not read (N/A·NOFILING) | {len(tickers)} tickers, set {set_id}@{SET_VERSION[set_id]}, reading not run |')
+           f'{na} not read ({", ".join(sorted({r["status"] for r in recs if r["status"] != "READ"})) or "N/A·NOFILING"}) | {len(tickers)} tickers, set {set_id}@{SET_VERSION[set_id]}, reading not run |')
     with log.open('a', encoding='utf-8') as fh:
         if not log.read_text(encoding='utf-8').endswith('\n'):
             fh.write('\n')
@@ -682,13 +711,23 @@ def main(argv):
 
     def opt(n, default=None):
         return argv[argv.index(n) + 1] if n in argv else default
+    if '--live' in argv and '--offline' in argv and MUTANT != 'offline-asks':
+        print('error: --live reads the SEC, so it cannot be --offline: give --screen-dir DIR (saved screens) with --offline')
+        return 1
+    from sec_balance_sheet_screen import SecRefused
     try:
         rep, row = run(opt('--fork'), opt('--date'), opt('--screen-dir'), '--live' in argv, opt('--set'),
                        '--offline' not in argv, opt('--engine'), opt('--findings'), opt('--tokens'), opt('--baseline'), opt('--price-pages'))
     except (RunError, s2e.InputError, OSError, TypeError) as e:
         print(f'error: {e}')
         return 1
+    except SecRefused as e:                      # from the price step; the screen's own refusal is exit 3 and a RunError above
+        print(f'error: {sec_words(str(e))}. No report was written. (What was asked: {e})')
+        return 1
     print(f'wrote {rep}\n{row}')
+    if '\nCITATIONS: NOT VERIFIED' in rep.read_text(encoding='utf-8'):
+        print('NOTE: the report is written, but its citations are NOT verified: the SEC refused while they were being fetched again. Rely on '
+              'no PASS in it yet: its NEEDS A HUMAN section gives the two commands to run later.')
     return 0
 
 
@@ -862,6 +901,10 @@ def selftest():
             t = priced_run(100_000_000, checks=[check])
             if not row(t).endswith(want):
                 bad.append(f'open check {check[:40]!r}: wanted {want} got {row(t)!r}')
+        first = lambda t: next(ln for ln in t.splitlines() if ln.startswith('| EX-AAA |'))
+        f20 = first(priced_run(100_000_000, checks=['20-F: IFRS captions — the classes are less reliable; read the statement']))
+        if '%' in f20 or 'N/A·CONFLICT' not in f20 or '%' not in first(priced_run(100_000_000)):
+            bad.append(f'the first table must print no share for a foreign form, and one for a 10-Q: {f20!r}')
         raised = screen_checks()
         for text in raised:
             if not any(re.search(row_[0], text) for row_ in OPEN_CHECKS):
@@ -1041,6 +1084,73 @@ def selftest():
             os.environ.pop('SEC_USER_AGENT')
             if had is not None:
                 os.environ['SEC_USER_AGENT'] = had
+        # the SEC does not answer, or refuses: an error with its cause, no report (so the day's second try is not refused), no log row
+        import contextlib, io
+        def live(rc, err, flags=(), only=None):
+            g, seen, out_ = fork(), [], io.StringIO()
+            log = (g / 'LEDGER/run_log.md').read_text()
+
+            def fake(a, **k):
+                seen.append(1)
+                return type('R', (), {'returncode': rc, 'stderr': err, 'stdout': ''})()
+            subprocess.run, os.environ['SEC_USER_AGENT'] = fake, 'selftest'
+            try:
+                with contextlib.redirect_stdout(out_):
+                    code = main(['--fork', str(g), '--date', '2026-02-07', '--live', *flags])
+            finally:
+                subprocess.run = real
+                os.environ.pop('SEC_USER_AGENT')
+                if had is not None:
+                    os.environ['SEC_USER_AGENT'] = had
+            wrote = any([(g / 'TESTS/RUN_S-2026-02-07.md').exists(), (g / 'LEDGER/run_log.md').read_text() != log])
+            return code, out_.getvalue(), wrote, len(seen)
+        for what, rc, err in (('an outage', 1, 'URLError: down'), ('a refusal', 3, 'STOPPED: SEC refused x (403)')):
+            code, said, wrote, _ = live(rc, err)
+            if code != 1 or err not in said or wrote:
+                bad.append(f'{what} must end the run with its cause and no report: exit {code}, written {wrote}, said {said[:120]!r}')
+        for cause, want in (('STOPPED: SEC refused x (429): too many requests', "It is the SEC's answer, and nothing is wrong with your setup"),
+                            ('STOPPED: SEC refused x (403): y', 'Look at SEC_USER_AGENT first'), ('STOPPED: the SEC did not answer (z)', 'The SEC did not answer')):
+            said = live(3, cause)[1]
+            if want not in said or 'No report was written' not in said:
+                bad.append(f'a person is not told what happened: {cause!r} gave {said[:160]!r}')
+        # the citation check, by stand-ins for its two scripts: a refusal there keeps the report and marks it; a bad quote or a page gone does not
+        def cited(rc, out, only=None):
+            g = fork()
+            if only:
+                p = g / 'INPUTS/portfolio.md'
+                p.write_text('\n'.join(x for x in p.read_text().split('\n') if '| EX-' not in x or only in x))
+            asked_ = []
+
+            def fake(a, **k):
+                v = any(str(x).endswith('verify_citations.py') for x in a)
+                asked_.append(v)
+                return type('R', (), {'returncode': rc if v else 0, 'stdout': out if v else '', 'stderr': ''})()
+            out_ = io.StringIO()
+            subprocess.run = fake
+            try:
+                with contextlib.redirect_stdout(out_):
+                    code = main(['--fork', str(g), '--date', '2026-02-08', '--screen-dir', str(fx / 'screens')])
+            finally:
+                subprocess.run = real
+            rep_ = g / 'TESTS/RUN_S-2026-02-08.md'
+            return code, rep_.read_text() if rep_.exists() else None, out_.getvalue(), len(asked_)
+        code, t, said, _ = cited(3, 'SEC REFUSED (429): https://www.sec.gov/x\nEXIT 3: 2 UNREACHABLE')
+        if code != 0 or 'CITATIONS: NOT VERIFIED' not in (t or '') or '\n## NEEDS A HUMAN' not in t or 'NOT verified' not in said:
+            bad.append(f'a refusal at the citation check must keep the report and mark it: exit {code}, {said[:160]!r}')
+        for what, rc, out in (('a bad quote', 1, 'EXIT 1: a quote is NOT-FOUND'), ('a bad quote beside a refusal', 1, 'SEC REFUSED (429): x\nEXIT 1: y'),
+                              ('a page that is gone', 3, 'EXIT 3: 1 UNREACHABLE')):
+            code, t, said, _ = cited(rc, out)
+            if code != 1 or t is not None:
+                bad.append(f'{what} must end the run with no report: exit {code}')
+        code, t, said, _ = cited(0, 'EXIT 0')
+        if code != 0 or 'NOT VERIFIED' in (t or 'NOT VERIFIED') or 'NEEDS A HUMAN' in t:
+            bad.append(f'a verified report must not be marked: exit {code}')
+        code, t, said, n_ = cited(1, 'EXIT 1: no citations read', only='EX-FND')
+        if code != 0 or n_ or 'EX-FND' not in (t or '') or 'no filing was read' not in t:
+            bad.append(f'a book of funds only must get its report: exit {code}, {n_} call(s), {said[:160]!r}')
+        code, said, wrote, n_ = live(0, '', ('--offline',))
+        if code != 1 or n_ or 'cannot be --offline' not in said:
+            bad.append(f'--live --offline must be refused before any request: exit {code}, {n_} call(s)')
         if asked != [True, False]:
             bad.append(f'--annual must be asked for the audited set and never for DIC: {asked}')
     except Exception as e:  # noqa: BLE001

@@ -48,9 +48,9 @@ MUTANTS = {
     'a common-stock concept may be a hybrid (EX-20F)':
         ("        if COMMON_TAG.search(tag or ''):\n            return ('other', None)\n", ""),
     'finance leases tagged only in XBRL are not added (one 10-Q read $9,185M as 0)':
-        ("    return [{'side': 'liability', 'caption': f'Finance lease liabilities (", "    return [] and [{'side': 'liability', 'caption': f'Finance lease liabilities ("),
+        ("        return [row('finance_lease', t, v) for t, v in parts]\n", "        return []\n"),
     'an XBRL lease loses the record that carries it (the E-line would have nothing to quote)':
-        ("'via': 'xbrl_fact', 'source': (sources or {}).get(t)}", "'via': 'xbrl_fact', 'source': None}"),
+        ("            'source': (sources or {}).get(tag)}\n", "            'source': None}\n"),
     'a filing whose XBRL is refused reads as "the filer has no lease" (a refusal turns debt into zero)':
         ("    names = [x.get('name', '') for x in json.loads(get(base + 'index.json', ua))['directory']['item']]\n",
          "    try:\n        names = [x.get('name', '') for x in json.loads(get(base + 'index.json', ua))['directory']['item']]\n"
@@ -58,7 +58,31 @@ MUTANTS = {
     'a filing index that names no XBRL file reads as "the filer has no lease"':
         ("        raise ValueError(f'{len(inst)} instance files in the filing index')\n", "        return {'url': base, 'body': '', 'facts': {}}\n"),
     'a row that names a lease does not stop the XBRL add (double count)':
-        ("            any(l['class'] in ('debt', 'lease', 'review') and re.search(r'lease',", "            any(False and re.search(r'lease',"),
+        ("             (l['class'] in ('debt', 'lease', 'review') and re.search(r'lease',", "             (False and re.search(r'lease',"),
+    'one half of a lease on the face hides the other half (45 read of 145)':
+        ("    if T in face:\n        return []\n", "    if T in face or C in face or N in face:\n        return []\n"),
+    'a row that names a lease holds any amount, however small the row':
+        ("r[0] in (due, None) and r[1] >= 0.995 * v)", "True)"),
+    'a half that may be inside a debt row is counted, not read':
+        ("row('review' if maybe else 'finance_lease', t, v)", "row('finance_lease', t, v)"),
+    "the filer's own list of rows is not used":
+        ("        if at and all(at):\n", "        if False:\n"),
+    'a loan under another name is left out in silence (floor plan, royalties sold, related party)':
+        ("        if MAY_BE_DEBT.search(caption) and", "        if False and"),
+    'debt that only its tag names is left out in silence':
+        ("    got = [(t, facts[t]) for t in OTHER_DEBT_TAGS if facts.get(t) and", "    got = [(t, facts[t]) for t in () if facts.get(t) and"),
+    'the same debt under its other tag is a second line':
+        ("t not in face and not same(facts[t])]", "t not in face]"),
+    'principal a little over the carrying value reads as unseen debt':
+        ("total[1] > 1.1 * sum(", "total[1] > 1.0 * sum("),
+    'preferred stock counts at par':
+        ("    if sum(v for _, v in owed) <= 1.005 * held:\n", "    if True:\n"),
+    'preferred at its preference is counted beside its own row':
+        ("    return [l for l in lines if l not in rows] + [", "    return lines + ["),
+    'a refusal is an error like another, and the next ticker is asked':
+        ("class SecRefused(BaseException):", "class SecRefused(RuntimeError):"),
+    'a 429 is tried again':
+        ("            if e.code in (403, 429):", "            if e.code == 403:"),
     "a capitalization sheet's equity total does not close the equity block (WTRG, YORW and two other utilities: debt $0)":
         ("            side, window, local, eq_by_heading = 'liability', [len(lines) - 1], [len(lines) - 1], False\n",
          "            pass\n"),
