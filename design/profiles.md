@@ -67,7 +67,7 @@ profile question, and stored in the profile file's `cannot` field (below), so th
    `TOOLS` block line "no price module". A finding's market-value ratio is the contributor's, dated, never today's: the
    reading pass prints it as the finding's, and `finding_drift` marks that test not comparable (§9). What code can
    decide today is a test whose denominator is on the balance sheet (for example the cash-and-securities share of total
-   assets, which the screen already prints, against DIC's illiquid floor B4).
+   assets, against DIC's illiquid floor B4: the screen decides it where the unsorted rows change nothing).
 4. **No reading of a `review` line or a `checks` entry decided.** Each one the screen raises stays listed in the S report.
    The reading pass may explain one in plain words, but a verdict that rests on one stays `BORDERLINE` (`_CORE.md` §C2.5:
    hold, never add).

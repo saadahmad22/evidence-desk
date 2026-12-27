@@ -26,10 +26,19 @@ A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has 
 
 - EX-AAA: month ends read from the fund holding EX EXAMPLE (CUSIP EX0000001)
 
+## Illiquid floor (B4): what the company owns that is not cash, debt securities or money owed to it
+
+Rows that do not say what they are count once as liquid and once as non-liquid. A result is given only where both ways agree.
+
+| Ticker | Non-liquid ÷ total assets, lowest | highest | Floor (limit non-liquid ≥ 30%) | Price above net liquid assets |
+|---|---|---|---|---|
+| EX-AAA | 0.0% ⟨CALC⟩ | 90.0% ⟨CALC⟩ | N/A·REVIEW | N/A·NOTFOUND |
+
 ## Gaps (each typed; nothing here is a number)
 - EX-AAA: N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - EX-AAA: not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - EX-AAA: screen check: read the note before counting: Notes receivable
+- EX-AAA: asset rows not sorted as liquid or non-liquid: Notes receivable
 - EX-AAA: B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Notes receivable
 - EX-BBB: N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
 - EX-FND: N/A·NOFILING: no screen file for this ticker
@@ -98,9 +107,12 @@ A close marked [U..] in the evidence is from your own INPUTS/prices.csv: it has 
 ⟨CALC:(E2)/E1⟩ interest_bearing_over_total_assets = 10.0%
 ⟨CALC:U1*E7⟩ mcap_spot_EX-AAA = 404,000,000
 ⟨CALC:(E8*E9+E10*E9+E11*E9+E12*E9+E13*E14+E15*E14+E16*E17+E18*E17+E19*E17+E20*E21+E22*E21+E23*E21+E24*E25+E26*E25+E27*E25+E28*E29+E30*E29+E31*E29+E32*E33+E34*E33+E35*E33+E36*E37+E38*E37+E39*E37+E40*E41+E42*E41+E43*E41+E44*E45+E46*E45+E47*E45+E48*E49+E50*E49+E51*E49+E52*E7+E53*E7+E54*E7)/36⟩ mcap_avg36_EX-AAA = 400,000,000
+⟨CALC:(0)/E1⟩ non_liquid_low_over_total_assets = 0.0%
+⟨CALC:(E1-(E2))/E1⟩ non_liquid_high_over_total_assets = 90.0%
 - N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - screen check: read the note before counting: Notes receivable
+- asset rows not sorted as liquid or non-liquid: Notes receivable
 - B2: the rows still to read change the result (PASS without them, FAIL with them): BORDERLINE. Read: Notes receivable
 
 **EX-BBB: N/A·NOFILING**
@@ -121,4 +133,4 @@ Cons: model tokens on the operator's own engine; time; a research pass instead o
 Approximate tokens: N/A·NOT MEASURED (no measured run in this fork, and no published baseline)
 Nothing has been run: the operator chooses whether to refresh.
 
-AUDIT (whole run) — cells: 27 | E-tagged: 1 | LEDGER: 0 | CALC: 11 | blank: 15 | untagged: 0 | sourced-rate: 44.4% | counted-by: audit_count.py
+AUDIT (whole run) — cells: 31 | E-tagged: 1 | LEDGER: 0 | CALC: 13 | blank: 17 | untagged: 0 | sourced-rate: 45.2% | counted-by: audit_count.py

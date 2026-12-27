@@ -14,11 +14,20 @@ RUN INPUT: screens recorded
 | EX-BBB | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOTOOL | N/A·NOFILING |
 | EX-FND | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOFILING | N/A·NOTOOL | N/A·NOFILING |
 
+## Illiquid floor (B4): what the company owns that is not cash, debt securities or money owed to it
+
+Rows that do not say what they are count once as liquid and once as non-liquid. A result is given only where both ways agree.
+
+| Ticker | Non-liquid ÷ total assets, lowest | highest | Floor (limit non-liquid ≥ 30%) | Price above net liquid assets |
+|---|---|---|---|---|
+| EX-AAA | 0.0% ⟨CALC⟩ | 90.0% ⟨CALC⟩ | N/A·REVIEW | N/A·NOTFOUND |
+
 ## Gaps (each typed; nothing here is a number)
 - EX-AAA: N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - EX-AAA: not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - EX-AAA: screen check: read the note before counting: Notes receivable
 - EX-AAA: market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
+- EX-AAA: asset rows not sorted as liquid or non-liquid: Notes receivable
 - EX-BBB: N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
 - EX-FND: N/A·NOFILING: no screen file for this ticker
 
@@ -35,10 +44,13 @@ RUN INPUT: screens recorded
 ⟨CALC:E2⟩ ib_total = 100,000,000
 ⟨CALC:(E4+E5)/E1⟩ debt_numerator_over_total_assets = 20.0%
 ⟨CALC:(E2)/E1⟩ interest_bearing_over_total_assets = 10.0%
+⟨CALC:(0)/E1⟩ non_liquid_low_over_total_assets = 0.0%
+⟨CALC:(E1-(E2))/E1⟩ non_liquid_high_over_total_assets = 90.0%
 - N/A·REVIEW: Notes receivable [E3] is a row to read in the filing's note before it is counted
 - not counted: Operating lease liability [E6] is an operating lease (never in the DIC debt numerator)
 - screen check: read the note before counting: Notes receivable
 - market-value tests: N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)
+- asset rows not sorted as liquid or non-liquid: Notes receivable
 
 **EX-BBB: N/A·NOFILING**
 - N/A·NOFILING: not in the SEC ticker map (not an SEC registrant?)
@@ -58,4 +70,4 @@ Cons: model tokens on the operator's own engine; time; a research pass instead o
 Approximate tokens: N/A·NOT MEASURED (no measured run in this fork, and no published baseline)
 Nothing has been run: the operator chooses whether to refresh.
 
-AUDIT (whole run) — cells: 21 | E-tagged: 1 | LEDGER: 0 | CALC: 3 | blank: 17 | untagged: 0 | sourced-rate: 19.0% | counted-by: audit_count.py
+AUDIT (whole run) — cells: 25 | E-tagged: 1 | LEDGER: 0 | CALC: 5 | blank: 19 | untagged: 0 | sourced-rate: 24.0% | counted-by: audit_count.py

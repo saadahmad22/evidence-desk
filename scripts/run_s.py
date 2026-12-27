@@ -566,8 +566,44 @@ def income_lines(recs, income, set_id):
     return L
 
 
+def asset_floors(screens, recs, set_id, date):
+    """{ticker: floor_test} of the read names, their two ends written as CALC lines; an old balance sheet gives no PASS"""
+    out = {}
+    for s, r in zip(screens, recs):
+        if r['status'] != 'READ' or not r.get('assets'):
+            continue
+        old = sheet_old(s, r['as_of'], date, set_id)
+        if old:
+            r['assets']['stale'].append(old)
+        b4 = out[r['ticker']] = s2e.floor_test(r, set_id)
+        if r['assets']['held'] and MUTANT != 'floor-held-printed':      # the rows do not add up: no share of them is printed
+            b4['low'] = b4['high'] = None
+            continue
+        r['calcs'] += [{'name': f'non_liquid_{k}_over_total_assets', 'expr': b4[k][1], 'value': b4[k][0]} for k in ('low', 'high')]
+        if b4['open']:
+            r['gaps'].append('asset rows not sorted as liquid or non-liquid: ' + '; '.join(b4['open']))
+    return out
+
+
+def floor_lines(floors, set_id):
+    """the table of the illiquid floor (B4): the lowest and the highest share the balance sheet allows, the floor and the par rule"""
+    if not floors:
+        return []
+    c, t, market, liquid = s2e.floor_rule(set_id)
+    par = any(b4['par'] for b4 in floors.values())
+    L = ['', '## Illiquid floor (B4): what the company owns that is not cash, debt securities or money owed to it', '',
+         'Rows that do not say what they are count once as liquid and once as non-liquid. A result is given only where both ways agree.'
+         + (' This set divides by market value plus liabilities; the shares shown are of total assets, information only.' if market else ''), '',
+         f'| Ticker | Non-liquid ÷ total assets, lowest | highest | Floor (limit {"liquid" if liquid else "non-liquid"} {c} {100 * t:g}%) |'
+         + (' Price above net liquid assets |' if par else ''), '|---|---|---|---|' + ('---|' if par else '')]
+    for tk, b4 in floors.items():
+        lo, hi = (f'{pc(b4[k][0], t)} ⟨CALC⟩' if b4[k] else 'N/A·REVIEW' for k in ('low', 'high'))
+        L.append(f'| {tk} | {lo} | {hi} | {b4["floor"]} |' + (f' {b4["par"]} |' if par else ''))
+    return L
+
+
 def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=True, live=False, verify=False, priced=None,
-           blocks=None, unused_prices=False, average=None, income=None):
+           blocks=None, unused_prices=False, average=None, income=None, floors=None):
     plain = close_only(set_id)
     ver = SET_VERSION[set_id]
     L = [f'# RUN S: {date}', '',
@@ -644,6 +680,7 @@ def render(date, recs, verdicts, set_id, engine, verified, argv_note, chosen=Tru
         L += ['', '- WARNING (decides nothing): the 36-month average market value was not computed for any name: N/A·NOTOOL (there is no '
               'INPUTS/prices.csv). B1 and B2 are not decided either.']
     L += income_lines(recs, income or {}, set_id)
+    L += floor_lines(floors or {}, set_id)
     L += ['', '## Gaps (each typed; nothing here is a number)']
     for r in recs:
         for g in r['gaps']:
@@ -688,7 +725,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(screen_dir) if screen_dir else screen_live(tickers, tmp, set_id in AUDITED)
         screens = load_screens(tickers, d)
-        recs = s2e.convert(screens)
+        recs = s2e.convert(screens, assets=s2e.floor_rule(set_id) is not None)
         total_set = by_total_assets(set_id)
         if total_set:
             on_total_assets(screens, recs)
@@ -717,6 +754,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
                 p = priced.get(r['ticker'])
                 if p and p['avg'] is not None and (MUTANT == 'average-decides' or (MUTANT == 'missing-close-passes' and p['spot'] is None)):
                     r['company']['mcap']['spot'] = p['avg']
+        floors = asset_floors(screens, recs, set_id, dt.date.fromisoformat(date))
         text_ev = s2e.render_evidence(recs)
         errs = s2e.recheck_text(text_ev) if any(r['calcs'] for r in recs) else []
         if errs:
@@ -737,7 +775,13 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
         for t, b3 in income.items():
             if b3 == 'FAIL' and MUTANT != 'income-fail-dropped':      # a set that fails on one test fails
                 verdicts[t] = 'FAIL'
-        open_tests(recs, verdicts, {t: {'B3': b3} for t, b3 in income.items()})
+        for t, b4 in floors.items():
+            if 'FAIL' in (b4['floor'], b4['par']) and MUTANT != 'floor-fail-dropped':
+                verdicts[t] = 'FAIL'
+        decided = {t: {'B3': b3} for t, b3 in income.items()}
+        for t, b4 in floors.items() if MUTANT != 'floor-still-open' else []:
+            decided[t]['B4'] = s2e.worst(b4)
+        open_tests(recs, verdicts, decided)
         average = on_average(screens, recs, priced, set_id, dt.date.fromisoformat(date)) if plain and priced else None
         verified = 'not run (--offline); the E-lines are unverified against the filings'
         if verify and not any(r['elines'] for r in recs) and MUTANT != 'funds-need-quotes':     # funds only: there is no quote to fetch again
@@ -758,7 +802,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
             else:
                 verified = 'every E-line URL re-fetched and its quote found (verify_citations.py exit 0)'
     body = render(date, recs, verdicts, set_id, engine, verified, 'screens recorded' if screen_dir else 'live SEC screen',
-                  chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks, income=income,
+                  chosen=chosen, live=not screen_dir, verify=verify, priced=priced, blocks=blocks, income=income, floors=floors,
                   unused_prices=total_set and (fork / 'INPUTS/prices.csv').exists(), average=average)
     if not engine:                               # no reading pass ran: the refresh suggestion ends this report (§1.6), written by code
         import refresh_suggestion as rs, run_quick_read as rq
@@ -1007,6 +1051,14 @@ def selftest():
         t = priced_run(100_000_000, lines=clean, checks=[], evidence=inc['evidence'], income_statement=inc['income_statement'])
         if not re.search(r'\| EX-AAA \| 2026-06-30 .*\| FAIL \|\n', t) or 'set result' in t.split('## Gaps')[1]:
             bad.append('a set result that fails on income alone must not be called open below')
+        # the illiquid floor is decided from the same rows: one that passes is not open any more, one that fails leaves nothing open
+        asset_ = lambda c, v, k='other': {'side': 'asset', 'caption': c, 'tag': None, 'value': v * 1e6, 'class': k, 'via': None}
+        owes = [l for l in clean if l['side'] != 'asset']
+        for cash_, goods_, end in ((200, 700, ['- EX-AAA: set result N/A·NOTFOUND: not decided yet: B3 (impermissible income)']), (800, 200, [])):
+            t = priced_run(10_000_000_000, total_liabilities=850e6, lines=[asset_('Cash and cash equivalents', cash_, 'interest_bearing'), asset_('Inventories', goods_)] + owes, checks=[])
+            said_ = [ln for ln in t.splitlines() if ln.startswith('- EX-AAA: set result')]
+            if said_ != end or ('| FAIL |\n' in t) == bool(end):
+                bad.append(f'the illiquid floor with cash {cash_}, goods {goods_}: wanted {end!r}, got {said_!r}')
         # life insurance no row shows (100 counted): 30 more breaks the limit at 404, not at 5,050; with no amount the PASS is held
         cash = [l for l in s['lines'] if l['class'] != 'review']
         life = cash + [{'side': 'asset', 'caption': 'Cash value of life insurance (CashSurrenderValueOfLifeInsurance at 2025-12-31, from another filing)',
@@ -1115,6 +1167,28 @@ def selftest():
         if want not in dic_report:
             bad.append(f"DIC's report changed: it lacks {want!r}")
     dry = 'SETS: derayah-opportunistic@0.1.0\n'
+    dic_ = 'SETS: dic-screen@0.1.0\n'
+    asset = lambda c, v, k='other': {'side': 'asset', 'caption': c, 'tag': None, 'value': v * 1e6, 'class': k, 'via': None}
+    unsummed = ['asset rows sum to 900, Total assets is 1,000: a row was missed or double-counted']
+    for sets, cash, goods, checks, cells in ((dic_, 200, 700, [], '70.0% ⟨CALC⟩ | 80.0% ⟨CALC⟩ | PASS | PASS |'), (dic_, 800, 200, [], '20.0% ⟨CALC⟩ | 20.0% ⟨CALC⟩ | FAIL | PASS |'),
+                                             (dic_, 800, 200, unsummed, 'N/A·REVIEW | N/A·REVIEW | N/A·REVIEW | N/A·REVIEW |'), (dry, 800, 200, [], None)):
+        name = f'illiquid floor, {sets.split("@")[0][6:]}, cash {cash}, goods {goods}, {len(checks)} check(s)'
+        try:
+            g, sd = std_fork(sets), Path(tempfile.mkdtemp(dir=tmp))
+            one = dict(s2e.fixture('EX-AAA'), total_liabilities=850e6, checks=checks)
+            one['lines'] = [asset('Cash and cash equivalents', cash, 'interest_bearing'), asset('Inventories', goods)] + one['lines'][2:]
+            (sd / 'EX-AAA.json').write_text(json.dumps(one))
+            shutil.copy(fx / 'screens/EX-BBB.json', sd)
+            t = run(g, '2026-12-01', screen_dir=sd, verify=False)[0].read_text()
+        except Exception as e:  # noqa: BLE001
+            bad.append(f'{name}: {type(e).__name__}: {e}')
+            continue
+        part = t.split('## Illiquid floor (B4)')[1].split('\n## ')[0] if '## Illiquid floor (B4)' in t else ''
+        result = next((ln.split('|')[-2].strip() for ln in t.splitlines() if re.match(r'\| EX-AAA \| \d{4}-', ln)), '')
+        if (cells is None) != (not part) or (cells and f'| EX-AAA | {cells}' not in part):
+            bad.append(f'{name}: wanted {cells!r}, got {part[-200:]!r}')
+        if cells and (result == 'FAIL') != ('FAIL' in cells):
+            bad.append(f'{name}: the set result is {result!r}')
     for sets, months, interest, b3 in ((plain, 12, 60e6, 'FAIL'), (plain, 12, 40e6, 'N/A·NOTFOUND'), (plain, 3, 60e6, s2e.PART_YEAR), (dry, 12, 60e6, 'N/A·NOTFOUND')):
         name = f'income test, {sets.split("@")[0][6:]}, {months} months, {interest:,.0f} of interest'
         try:

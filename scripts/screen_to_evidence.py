@@ -157,13 +157,93 @@ def income_test(rec, set_id):
     return 'FAIL' if x['months'] >= 12 or MUTANT == 'quarter_fails' else PART_YEAR
 
 
+# ------------------------------------------------------------------ liquid and non-liquid assets: the illiquid floor (B4), judged at both ends
+MORE = re.compile(r'\bother (current |non-?current |long[- ]term )?assets|prepa(id|yment)|held[- ]for[- ]sale|discontinued|deposit|deferred|'
+                  r'\bnotes?\b(?! \d)|\bloans?\b|unbilled|contract assets?|net investment|regulatory|financing', re.I)              # a row that holds something else too
+MADE = re.compile(r'inventor(y|ies)\b|property(, plant,?)?( and|,)? (plant|equipment)|\bplant\b|properties and equipment|machinery|^(rental )?equipment\b|'
+                  r'^(land|buildings?)\b|accumulated depreciation|construction (work )?in progress', re.I)
+RIGHT = re.compile(r'right[- ]of[- ]use|operating lease assets', re.I)
+UNSEEN = re.compile(r'goodwill|intangible', re.I)
+OWED = re.compile(r'^((trade|accounts|customer|other|and|&)\b[ ,-]*)*receivables?\b', re.I)
+MIXED_CASH = re.compile(r'\bother\b[^,;(]*\bassets|prepa(id|yment)|held[- ]for[- ]sale|receivable|inventor', re.I)
+SAFE_CASH = re.compile(r'cash|time deposit|certificates? of deposit|treasury (bill|note|bond|securit)|commercial paper|money[- ]market|debt securit|held[- ]to[- ]maturity', re.I)
+MAY_BE_SHARES = re.compile(r'marketable|equity|equities|crypto|digital asset|surrender', re.I)
+# what a set's own words call non-liquid. A set that lists what is LIQUID leaves goodwill and intangibles outside the list; AAOIFI's
+# "tangible assets, benefits and rights" and Meezan's list of stock and fixed assets do not name them, so there they stay unsorted
+NON_LIQUID = {'dic-screen': ('made', 'right', 'unseen'), 'dic-screen-plain': ('made', 'right', 'unseen'), 'sec-srilanka': ('made', 'right', 'unseen'),
+              'aaoifi-ss21': ('made', 'right'), 'bisb-bahrain': ('made', 'right')}
+
+
+def asset_kind(l):
+    """'liquid', 'made', 'right', 'unseen' or None (not sorted) for one asset row; only a row whose caption says what it is is sorted"""
+    c, t = l['caption'], tag_words(l.get('tag'))
+    if l['class'] == 'interest_bearing':
+        both = f'{c} | {t}'
+        return 'liquid' if SAFE_CASH.search(both) and not MAY_BE_SHARES.search(both) and not MIXED_CASH.search(c) else None
+    if l['class'] not in ('other', 'excluded') or (MORE.search(c) and MUTANT != 'mixed_sorted'):
+        return None
+    hits = [k for k, rx in (('made', MADE), ('right', RIGHT), ('unseen', UNSEEN), ('liquid', OWED)) if rx.search(c)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def floor_rule(set_id):
+    """(comparator, threshold, divides by market value) of the set's illiquid floor, or None: the set has none"""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'criteria'))
+    import evaluate
+    st = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets')).sets[set_id].state
+    if st('B4', 'threshold').value is None:
+        return None
+    return st('B4', 'comparator').value, st('B4', 'threshold').value, st('B4', 'denominator').value == 'market_value_plus_liabilities', st('B4', 'basis').value == 'liquid'
+
+
+def floor_test(rec, set_id):
+    """The illiquid floor and the par rule of one record under one set, or None: no such test, or nothing read. Every asset row is
+    liquid, non-liquid or not sorted. The engine judges twice, with the unsorted rows all liquid and all non-liquid; a result counts
+    only where both agree. -> {'floor', 'par' (None: the set has no par rule), 'low', 'high': (share, expr), 'open': [captions]}"""
+    x, rule = rec.get('assets'), floor_rule(set_id)
+    if not x or not rule:
+        return None
+    import evaluate
+    ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
+    ta, kinds, rows = rec['company']['total_assets'], NON_LIQUID.get(set_id, ('made',)), x['rows']
+    less = [r for r in rows if r['kind'] is None and r['value'] < 0]              # an allowance no row claims: taken from both ends
+    hard = [r for r in rows if r['kind'] in kinds] + less
+    soft = [r for r in rows if r['kind'] == 'liquid'] + (less if MUTANT != 'allowance_dropped' else [])
+    low, high = sum(r['value'] for r in hard), ta - sum(r['value'] for r in soft)
+    if low < 0:                                               # depreciation of a row that is not sorted: the least there can be is none
+        hard, low = [], 0.0
+    if MUTANT == 'unsorted_nonliquid':
+        low = high
+    if MUTANT == 'unsorted_liquid':
+        high = low
+    spot, owed = (rec['company'].get('mcap') or {}).get('spot'), x['liabilities']
+
+    def read(nl, price):
+        co = dict(rec['company'], non_liquid=nl, price=price, shares=1, liabilities={'total': owed and owed['value']})
+        return {t['test']: t['status'] for t in ev.run(co)['leads'][set_id].get('tests', []) if t['block'] == 'B4'}
+    # the par rule per company, not per share: market value against net liquid assets. With no market value, a price of 0 passes only
+    # where net liquid assets are below zero, and then every price passes
+    a, b = read(low, spot or 0.0), read(high, spot or 0.0)
+    out = {k: a.get(k) if a.get(k) == b.get(k) else 'N/A·REVIEW' for k in ('floor', 'b4b')}
+    if out['b4b'] == 'FAIL' and not spot and MUTANT != 'no_price_fails':
+        out['b4b'] = 'N/A·NOTOOL'
+    if x['held'] and MUTANT != 'floor_open_ignored':
+        out = {k: v and 'N/A·REVIEW' for k, v in out.items()}
+    if x['stale'] and MUTANT != 'floor_stale_passes':
+        out = {k: 'BORDERLINE' if v == 'PASS' else v for k, v in out.items()}
+    ids = lambda part: '+'.join(r['id'] for r in part) or '0'
+    lo, hi = f'({ids(hard)})/{rec["ta_id"]}', f'({rec["ta_id"]}-({ids(soft)}))/{rec["ta_id"]}'
+    return {'floor': out['floor'], 'par': out['b4b'], 'low': (low / ta, lo), 'high': (high / ta, hi),
+            'open': [r['caption'] for r in sorted(rows, key=lambda r: -r['value']) if r['kind'] not in kinds + ('liquid',) and r['value'] > 0]}
+
+
 def need(d, key, where):
     if not isinstance(d, dict) or key not in d or d[key] in (None, ''):
         raise InputError(f'{where}: `{key}` is missing')
     return d[key]
 
 
-def convert_one(r, n):
+def convert_one(r, n, assets=True):
     """One ticker's screen JSON -> (record, next E number). Raises InputError on a malformed one."""
     tk = need(r, 'ticker', 'screen file')
     if 'error' in r:
@@ -181,7 +261,7 @@ def convert_one(r, n):
     as_of = need(r, 'period', tk)
     lines = need(r, 'lines', tk)
     ta = need(r, 'total_assets', tk)
-    elines, calcs, gaps, groups, rows = [], [], [], {}, []
+    elines, calcs, gaps, groups, rows, known = [], [], [], {}, [], {}
 
     def add(caption, value, row=None):
         nonlocal n
@@ -202,7 +282,8 @@ def convert_one(r, n):
             page, quote = src.get('url'), src.get('quote') or ''
             if MUTANT != 'xbrl_unsourced' and not (page and _carries({'tag': row.get('tag') or '', 'value': value, 'quote': quote, 'url': page})):
                 raise InputError(f'{tk}: {caption}: an XBRL value with no source record that carries it; run the screen again')
-        elines.append(eline(eid, page, quote, value, tk, (row or {}).get('as_of') or as_of))
+        blank = value == 0 and (row or {}).get('value_column_blank') and MUTANT != 'blank_unsaid'      # its quote is the caption alone: say why
+        elines.append(eline(eid, page, quote, value, tk, (row or {}).get('as_of') or as_of, ' note="blank in this column"' if blank else ''))
         return eid
 
     ta_id = add('Total assets', ta, {'printed': (r.get('totals_printed') or {}).get('total_assets')})
@@ -215,6 +296,7 @@ def convert_one(r, n):
                 pass
             groups.setdefault(g, []).append((eid, l['value']))
             rows.append((eid, l['caption'], g))
+            known[id(l)] = eid
         elif key in REVIEW:
             eid = add(l['caption'], l['value'], l)
             gaps.append(f'N/A·REVIEW: {l["caption"]} [{eid}] is a row to read in the filing\'s note before it is counted'
@@ -259,6 +341,23 @@ def convert_one(r, n):
     if 'exp_interest' in facts:
         gaps.append('N/A·NOTFOUND: a test of interest expense against revenue is not decided here '
                     '(give `revenue` only together with its interest income and other counted lines: a line left out reads as zero)')
+    sorted_rows = None
+    if assets and any('IFRS captions' in str(c) for c in r.get('checks') or []):
+        gaps.append('N/A·CONFLICT: a foreign form: read the balance sheet [non-liquid assets]')
+    elif assets:
+        import run_s                                            # its table says which open check leaves the asset side unread
+        checks = [str(c) for c in r.get('checks') or []]
+        stale = [c for c in checks if c.startswith('the latest statement is')]
+        sorted_rows = {'rows': [], 'liabilities': None, 'stale': stale,
+                       'held': [c[:120] for c in checks if c not in stale and 'B2' in run_s.undecided(c, True) and not c.startswith('life insurance')]}
+        for l in lines:
+            if l.get('side') != 'asset' or l.get('class') == 'subtotal' or not l['value']:
+                continue
+            kind_ = asset_kind(l) if l.get('via') != 'xbrl_fact' else None
+            eid = known.get(id(l)) or (add(l['caption'], l['value'], l) if kind_ or l['value'] < 0 else None)
+            sorted_rows['rows'].append({'id': eid, 'caption': l['caption'][:70], 'value': l['value'], 'kind': kind_})
+        if r.get('total_liabilities'):
+            sorted_rows['liabilities'] = {'id': add('Total liabilities', r['total_liabilities'], {'printed': (r.get('totals_printed') or {}).get('total_liabilities')}), 'value': r['total_liabilities']}
     for c in r.get('checks') or []:
         gaps.append(f'screen check: {str(c)[:200]}')
         if str(c).startswith('finance-lease XBRL lookup failed'):
@@ -307,7 +406,7 @@ def convert_one(r, n):
         calcs.append({'name': 'invented', 'expr': ta_id, 'value': ta * 1.01})
     return ({'ticker': tk, 'status': 'READ', 'as_of': as_of, 'elines': elines, 'calcs': calcs, 'gaps': gaps,
              'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id,
-             **({'income': income} if income else {}), **({'held_inputs': held} if held else {})}, n)
+             **({'income': income} if income else {}), **({'assets': sorted_rows} if sorted_rows else {}), **({'held_inputs': held} if held else {})}, n)
 
 
 def read_inputs(in_dir):
@@ -324,10 +423,11 @@ def read_inputs(in_dir):
     return out
 
 
-def convert(results, start=1):
+def convert(results, start=1, assets=False):
+    """assets: also sort the asset rows for the illiquid floor (B4), each with its E-line; off for a set that has no such test"""
     n, recs = start, []
     for r in results:
-        rec, n = convert_one(r, n)
+        rec, n = convert_one(r, n, assets)
         recs.append(rec)
     return recs
 
@@ -379,6 +479,12 @@ def recheck_text(text):
     return errs
 
 
+def worst(b4):
+    """one status for the block: its floor and, where the set has one, its par rule; the first that is not a pass speaks"""
+    got = [v for v in (b4['floor'], b4['par']) if v]
+    return next((v for want in ('FAIL', 'BORDERLINE', 'N/A') for v in got if v.startswith(want)), 'PASS')
+
+
 def judge(rec, set_id):
     """{block: status} of one record under one set. Rows still to read are counted and left out, and a difference is BORDERLINE; while a
     check is open no test reads PASS."""
@@ -389,6 +495,9 @@ def judge(rec, set_id):
     h = rec.get('held_inputs')
     b3 = income_test(rec, set_id)
     floor = {'B3': b3} if not b3.startswith('N/A') else {}
+    b4 = floor_test(rec, set_id)
+    if b4:
+        floor['B4'] = worst(b4)
     if not h:
         return {**read(rec['company']), **floor}
     low, high = read(h['low']), read(h['high'])
@@ -397,7 +506,7 @@ def judge(rec, set_id):
 
 
 def run(in_dir, out_dir, start=1):
-    recs = convert(read_inputs(in_dir), start)
+    recs = convert(read_inputs(in_dir), start, assets=True)
     text = render_evidence(recs)
     errs = recheck_text(text) if any(r['calcs'] for r in recs) else []
     if errs:
@@ -473,6 +582,47 @@ def selftest():
         q_ = re.search(r'quote="(.*?)" value', convert([dict(fixture(), balance_sheet={'scale': k_}, lines=l_, checks=[], **t_)])[0]['elines'][0]).group(1)
         expect(f'{shape} stays in the quote, and the check finds it', (q_, verify_citations.verdict(q_, verify_citations.visible(pg_))[0]), (want, 'VERIFIED'))
     expect('a printed row that holds another number is not quoted for this value', page_quote({'caption': 'Term loan', 'printed': 'Term loan 21.0'}, 20000.0, 1000.0), 'Term loan 20')
+    blank_ = lambda v, **k: [ln for ln in convert([dict(fixture(), checks=[], lines=[{'side': 'liability', 'caption': 'Term loan', 'tag': 'ex:Tag', 'value': v,
+                                                                                       'class': 'debt', 'via': None, 'printed': 'Term loan', **k}])])[0]['elines'] if 'Term loan' in ln]
+    expect('a row blank in this period says so beside its caption; a row that prints a number does not',
+           [('quote="Term loan" value=0 ' in ln, ln.endswith(' note="blank in this column"')) for ln in blank_(0.0, value_column_blank=True) + blank_(5e6)], [(True, True), (False, False)])
+    # the illiquid floor: every asset row liquid, non-liquid or not sorted, and the engine asked at both ends
+    def sheet(rows, liabilities=600e6, checks=(), **k):
+        row = lambda c, v, cls='other', t='ex:Tag': {'side': 'asset', 'caption': c, 'tag': t, 'value': v * 1e6, 'class': cls, 'via': None}
+        return convert([dict(fixture(), lines=[row(*x) for x in rows], total_liabilities=liabilities, checks=list(checks), **k)], assets=True)[0]
+    CASH, REC = ('Cash and cash equivalents', 200, 'interest_bearing'), ('Accounts receivable, net', 100)
+    MADE_, GW, MIX = ('Property and equipment, net', 350), ('Goodwill', 250), ('Prepaid expenses and other current assets', 100)
+    got = lambda rec, sid='dic-screen': (lambda b: (b['floor'], b['par'], round(b['low'][0], 3), round(b['high'][0], 3)))(floor_test(rec, sid))
+    full = sheet([CASH, REC, MADE_, GW, MIX])
+    expect('60% to 70% non-liquid passes; net liquid assets are below zero at both ends, so every price is above them', got(full), ('PASS', 'PASS', 0.6, 0.7))
+    expect("AAOIFI's words do not name goodwill: there it is not sorted", got(full, 'aaoifi-ss21'), ('PASS', None, 0.35, 0.7))
+    expect("Meezan's list names stock and fixed assets, not a right of use", got(sheet([CASH, REC, ('Operating lease right-of-use assets', 600), MIX]), 'psx-meezan')[0], 'N/A·REVIEW')
+    expect('a set stated on the liquid share reads the same rows', got(full, 'sec-srilanka')[0], 'PASS')
+    expect('a set without this test gives None', floor_test(full, 'derayah-opportunistic'), None)
+    expect('the limit lies between the two ends: not decided', got(sheet([CASH, REC, ('Goodwill', 250), ('Other assets', 450)])), ('N/A·REVIEW', 'N/A·REVIEW', 0.25, 0.7))
+    rich = sheet([('Cash and cash equivalents', 700, 'interest_bearing'), REC, ('Inventories', 200)], liabilities=100e6)
+    expect('20% non-liquid fails at both ends; with no market value the par rule cannot fail', got(rich), ('FAIL', 'N/A·NOTOOL', 0.2, 0.2))
+    paid = lambda v: dict(rich, company=dict(rich['company'], mcap={'spot': v}))
+    expect('par rule: a market value above net liquid assets of 700 passes, one below fails', (got(paid(701e6))[1], got(paid(699e6))[1]), ('PASS', 'FAIL'))
+    expect('by market value plus liabilities: 1 - 800/(2700+100) passes, 1 - 800/(900+100) fails, no market value is not decided',
+           [got(paid(v), 'dic-screen-plain')[0] for v in (2700e6, 900e6)] + [got(rich, 'dic-screen-plain')[0]], ['PASS', 'FAIL', 'N/A·NOTFOUND'])
+    expect('no total of the liabilities: no par rule', got(sheet([CASH, REC, MADE_, GW, MIX], liabilities=None))[1], 'N/A·NOTFOUND')
+    expect('an allowance no row claims comes off both ends', got(sheet([('Customers', 400), ('Less: allowance', -100), CASH, ('Goodwill', 500)]))[2:], (0.4, 0.9))
+    expect('depreciation of a row that is not sorted: the lowest share is zero, never below', got(sheet([('In service', 900), ('Accumulated depreciation', -100), CASH]))[2:], (0.0, 0.8))
+    expect('a row that holds two kinds is not sorted', [asset_kind({'caption': c, 'tag': t, 'class': k}) for c, t, k in (
+        ('Restricted cash and other long-term assets', 'us-gaap:RestrictedCash', 'interest_bearing'), ('Inventories and other current assets', None, 'other'),
+        ('Marketable securities', 'us-gaap:MarketableSecuritiesCurrent', 'interest_bearing'), ('Property held for sale', None, 'other'),
+        ('Unbilled receivables', None, 'other'), ('Regulatory assets', None, 'other'), ('Investments', None, 'review'))], [None] * 7)
+    expect('...and a row that says what it is, is', [asset_kind({'caption': c, 'tag': t, 'class': k}) for c, t, k in (
+        ('Short-term investments', 'us-gaap:DebtSecuritiesAvailableForSaleCurrent', 'interest_bearing'), ('Trade accounts receivable, net', None, 'other'),
+        ('Inventories', None, 'other'), ('Operating lease right-of-use assets', None, 'excluded'), ('Goodwill', None, 'excluded'))], ['liquid', 'liquid', 'made', 'right', 'unseen'])
+    bad_sum = sheet([CASH, REC, MADE_, GW, MIX], checks=['asset rows sum to 900, Total assets is 1,000: a row was missed or double-counted'])
+    expect('a sheet that does not add up decides nothing', got(bad_sum)[:2], ('N/A·REVIEW', 'N/A·REVIEW'))
+    expect('an old statement: no PASS', got(sheet([CASH, REC, MADE_, GW, MIX], checks=['the latest statement is 300 days old: check EDGAR']))[:2], ('BORDERLINE', 'BORDERLINE'))
+    expect('a foreign form: not sorted, and the gap says so', (lambda z: ('assets' in z, sum('[non-liquid assets]' in g for g in z['gaps'])))(sheet([CASH], checks=['IFRS captions: read'])), (False, 1))
+    expect('each sorted row is its own E-line, the unsorted one is not', [re.search(r'quote="(.*?) [\d,]+" ', ln).group(1) for ln in full['elines']],
+           ['Total assets', 'Cash and cash equivalents', 'Accounts receivable, net', 'Property and equipment, net', 'Goodwill', 'Total liabilities'])
+    expect('--judge prints the block, and a failed floor speaks for it', (judge(full, 'dic-screen')['B4'], judge(rich, 'dic-screen')['B4']), ('PASS', 'FAIL'))
     # interest income over revenue: a floor of the income test, never a pass
     one = lambda **k: convert([with_income(fixture(), **k)])[0]
     REV, INT = ('Total revenues', 'us-gaap:Revenues', 'revenue', 1000e6), ('Interest income', 'us-gaap:InvestmentIncomeInterest', 'interest_income', 60e6)

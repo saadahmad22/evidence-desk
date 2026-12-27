@@ -147,6 +147,8 @@ calls no model and commits nothing. A fund or a company the SEC does not know is
 - **If the SEC does not answer or refuses (403, 429)**, the run says so and writes nothing; try again later. Refused only at the last step, the report is kept and marked `NOT VERIFIED`, with the commands to finish it.
 - **Of the income test it reads interest income only.** Over the limit in a full year, the company fails. Under it, nothing is decided:
   read what else the company earns. Where the filing gives no plain interest row, the report says so.
+- **It also checks how much of the company is more than cash and money owed to it,** where your set asks for that. Rows that do not
+  say what they are, such as "other assets", are counted both ways. Where that changes the answer, the report leaves it open.
 - **It reads the balance sheet's own date.** A loan taken after that date is not seen: read the filings since then before you rely on a PASS.
 
 ## 2b · The price file, for the market-value tests (5 min, optional)
