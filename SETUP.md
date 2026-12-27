@@ -26,8 +26,8 @@ today it answers `N/A·NOFINDING`.)
 
 **Whichever route:** `scripts/harness-selftest.sh` proves every hook blocks and allows what it should on
 *your* machine. Run it first, and after any change to `.claude/`. It takes several minutes on a Mac and can take over 15 on a small Linux machine. Its last
-line counts passed, failed and skipped. On a machine with no GitHub login, declare it with `EVIDENCE_DESK_NO_GH_LOGIN=1 bash
-scripts/harness-selftest.sh`: the checks that need `gh` are then skipped and counted, not passed.
+line counts passed, failed and skipped. On a machine with no GitHub login, declare it with `bash
+scripts/harness-selftest.sh --no-gh-login`: the checks that need `gh` are then skipped and counted, not passed.
 
 ## 1 · Make a private copy, then make the input files (10 min, plus the self-test)
 
@@ -142,7 +142,7 @@ python3 scripts/run_s.py --fork . --date <today, YYYY-MM-DD> --live
 ```
 It reads your tickers, takes each company's balance sheet from the SEC and writes `TESTS/RUN_S-<date>.md` (the "S report"). It
 calls no model and commits nothing. A fund or a company the SEC does not know is a typed `N/A`.
-- **`SEC_USER_AGENT`** is your name and contact address, which the SEC asks of every script: `export SEC_USER_AGENT="<name> <email>"`.
+- **`SEC_USER_AGENT`** is your name and contact address, which the SEC asks of every script: `export SEC_USER_AGENT="<name> <email>"`. Type it yourself, in the terminal you then start an agent from.
 - **A second run on the same date is refused**, so that no report is overwritten: move or delete `TESTS/RUN_S-<date>.md` first.
 - **If the SEC does not answer or refuses (403, 429)**, the run says so and writes nothing; try again later. Refused only at the last step, the report is kept and marked `NOT VERIFIED`, with the commands to finish it.
 - **Of the income test it reads interest income only.** Over the limit in a full year, the company fails. Under it, nothing is decided:
@@ -328,7 +328,7 @@ Two workflows ship in `.github/workflows/`:
     and `discord`) and a push service (`push`, ntfy). Each needs its `NOTIFY_*` secrets, set with `gh secret set <NAME>`
     (it prompts for the value; the module READMEs in `modules/output/notify-*/` list them), and an entry in
     `notify.json`. Each has a ceiling: chat at most `summary`, push `link-only` on the public ntfy.sh server. Send
-    `gh workflow run brief-notify.yml -f test=true` and note under `verified` the date the test message arrived.
+    `gh workflow run brief-notify.yml --raw-field=test=true` and note under `verified` the date the test message arrived.
   - **If your Actions cannot run** (a billing block, Actions off), the local mail channel needs none of it:
     `email-connector` (`modules/output/notify-email-connector/README.md`). A Claude session on your machine mails each new
     brief through its mail connector to your own address; `python3 scripts/notify_local.py init`, then `plan --test`.

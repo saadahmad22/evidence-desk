@@ -32,6 +32,13 @@ when() { S="$1"; n=0; T=$(mktemp -d "$T/r.XXXXXX"); mkdir "$T/sd"
   START_WHEN_POLL=1 START_WHEN_UNTIL="2000-01-01 00:00" $TSH "$S" "no-such-command-x" touch "$T/ran" >/dev/null 2>&1 & p=$!
   await $p 15; rc=$?     # a script that never gives up is killed at 15 s and fails this case
   { [ $rc -eq 3 ] && [ ! -e "$T/ran" ]; } || bad
+  # 4b. the same by option, which wins over the environment; empty or alone it is refused
+  START_WHEN_POLL=1 START_WHEN_UNTIL="2099-01-01 00:00" $TSH "$S" --until "2000-01-01 00:00" true touch "$T/ran" >/dev/null 2>&1 & p=$!
+  await $p 15; rc=$?; { [ $rc -eq 3 ] && [ ! -e "$T/ran" ]; } || bad; rm -f "$T/ran"
+  START_WHEN_POLL=1 $TSH "$S" --until "2099-01-01 00:00" true touch "$T/ran" >/dev/null 2>&1 & p=$!
+  await $p 15; rc=$?; { [ $rc -eq 0 ] && [ -e "$T/ran" ]; } || bad; rm -f "$T/ran"
+  START_WHEN_POLL=1 $TSH "$S" --until "" true touch "$T/ran" >/dev/null 2>&1; rc=$?; { [ $rc -eq 2 ] && [ ! -e "$T/ran" ]; } || bad; rm -f "$T/ran"
+  $TSH "$S" --until >/dev/null 2>&1; [ $? -eq 2 ] || bad
   # 5. a START_WHEN_UNTIL it cannot read exits 2 and runs nothing (fail closed)
   #    A tab or a newline in it, or a set but empty value, is no time either.
   TB=$(printf '\t'); NL='
@@ -128,7 +135,7 @@ judge() { pool mutant "$1" "$2" "$3"; }    # FILE PASS-TEXT FAIL-TEXT: at least 
 settle() { for q in $pids; do wait "$q" 2>/dev/null; done; pids=""; q=0; while [ $q -lt $J ]; do q=$((q+1)); m=$(cat "$T/j/$q.n" 2>/dev/null)
   case $m in ''|*[!0-9]*) echo "FAIL $(cat "$T/j/$q.no"): the run left no count"; fail=1; continue;; esac
   if [ "$(cat "$T/j/$q.want")" = clean ]; then [ "$m" -eq 0 ]; else [ "$m" -gt 0 ]; fi && echo "PASS $(cat "$T/j/$q.ok") ($m failed)" || { echo "FAIL $(cat "$T/j/$q.no") ($m failed)"; fail=1; }; done; J=0; rm -f "$T/j"/*; }
-clean "$HERE/start_when.sh" "start_when (49 cases)" "start_when"
+clean "$HERE/start_when.sh" "start_when (53 cases)" "start_when"
 # mutant 1: the check is never run (starts at once)
 sed 's/^  if sh -c "\$CHECK".*; then.*$/  if true; then/' "$HERE/start_when.sh" > "$T/m1.sh"; cmp -s "$HERE/start_when.sh" "$T/m1.sh" && { echo "FAIL mutant 1 did not apply"; fail=1; }
 judge "$T/m1.sh" "mutant 1 caught" "mutant 1 survived"
@@ -173,6 +180,7 @@ mut 20 "an empty START_WHEN_UNTIL is read as unset" -e 's/\[ "\${START_WHEN_UNTI
 mut 21 "a closed stdout kills the waiter" -e 's/^say() .*$/say() { echo "$*"; }/'
 mut 22 "the check reads the waiter's stdin" -e '/# check-stdin$/s| </dev/null||'
 mut 23 "a check that is only a comment is accepted" -e "s@ | sed '[^']*' | tr@ | tr@"
+mut 24 "--until is read and not used" -e 's/START_WHEN_UNTIL=\$2 && shift 2/shift 2/'
 clean "$HERE/start_when.sh" "start_when again, beside the last mutants" "start_when beside the mutants"
 settle
 # An in-place edit of the file while a copy waits must not break that copy: the body is one { } command, read before it runs.

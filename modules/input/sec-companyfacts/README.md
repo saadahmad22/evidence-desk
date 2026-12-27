@@ -29,7 +29,7 @@ ported with it (DESIGN.md §8.2: a fetcher a port depends on ports with it, into
 
 ## Use
 ```sh
-export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
 python3 scripts/sec_companyfacts.py fetch --cik 9990003 --root .     # an invented CIK, for the shape only
 python3 scripts/sec_companyfacts.py --selftest
 ```

@@ -73,7 +73,7 @@ template `Weekly brief — <date>`, not the brief's heading. Today's title is th
 its `summary` is the count of paths and commits, the first commit's 7-character sha and the fixed restore text. It drops
 the guard's path list and commit subjects, because a path such as `TESTS/RUN_X-<INSTRUMENT>-<date>.md` names an
 instrument. `channel-test` is a fixed body, "`Test message from your desk's notifier (<date>)`", sent by
-`gh workflow run brief-notify.yml -f test=true`. `s-report` (NEW, row 16g (a)) comes from
+`gh workflow run brief-notify.yml --raw-field=test=true`. `s-report` (NEW, row 16g (a)) comes from
 `brief-notify.yml` on a push that adds an S report, `TESTS/RUN_S-<date>.md`: its `summary` is the fixed template
 `S report — <date>` · `Names by status: PASS <n> · FAIL <n> · BORDERLINE <n> · N/A <n>` · `NEEDS A HUMAN: <n>` · the
 link, with no name, amount or free text. `brief-missing` comes only with 16d's alarm (row 16d, chosen (a)), which exits at once in a `quick` fork.

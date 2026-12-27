@@ -19,7 +19,7 @@ No table ships yet: `companies.py` says so until one is built.
 
 ## Building it
 ```
-export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
 python3 scripts/company_facts_table.py build --input screened.tsv --out research/screened/companies.tsv --cache <folder outside the repo>
 python3 scripts/company_facts_table.py verify --table research/screened/companies.tsv --cache <the same folder>
 ```

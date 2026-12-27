@@ -2,14 +2,15 @@
 """scripts/fill_set.py: writes the operator's own limit, and their giving-away rule, into this copy's file of a set that ships
 with its limit open (`authority: template`). `/onboard` runs it; nobody edits that file by hand. No model, no network.
 
-usage: fill_set.py --set ID --date YYYY-MM-DD [--limit [ACTIVITY=]ANSWER ...] [--disposal [FIELD=VALUE ...]] [--fork DIR]
+usage: fill_set.py --set ID --date YYYY-MM-DD [--limit [ACTIVITY:]ANSWER ...] [--disposal [FIELD:VALUE ...]] [--fork DIR]
        fill_set.py --set ID --show                what the set asks, and what is answered so far; writes nothing
        fill_set.py --selftest [--mutant NAME]     exit 0 only when every case behaves
 
 ANSWER, for a share of revenue: `5%` or `0.05` (a bare 5 is refused: 5% or 500%?). For a count: a whole number, `350`.
         For an activity whose rule has no number: `yes`, exclude it. Any activity: `leave-out` drops it, `open` keeps it held.
-        ACTIVITY= may be left off when the set has one activity. Every activity still open needs an answer in the same command.
---disposal alone takes every default (DESIGN.md row 4e); name a field to change it, for example `--disposal max_age_days=60`.
+        ACTIVITY: may be left off when the set has one activity. Every activity still open needs an answer in the same command.
+--disposal alone takes every default (DESIGN.md row 4e); name a field to change it, for example `--disposal max_age_days:60`.
+ACTIVITY=ANSWER and FIELD=VALUE are read too, but Claude Code can stop a command with name=value in it for approval, so an agent writes the colon.
 
 What it writes: `criteria/sets/<id>/<version>/blocks.json` and `manifest.json`, and the digest in `modules.lock.json` when the set
 has an entry there. Everything the set's own text says stays as it is. Before anything is written, the result must pass the
@@ -99,7 +100,7 @@ def fill(blocks, answers, disposal, date):
         raise Refused(f'{blocks.get("set")} names no activity')
     if None in answers:
         if len(ents) != 1:
-            raise Refused(f'this set has {len(ents)} activities: write each as ACTIVITY=ANSWER ({", ".join(ents)})')
+            raise Refused(f'this set has {len(ents)} activities: write each as ACTIVITY:ANSWER ({", ".join(ents)})')
         answers = {next(iter(ents)): answers[None]}
     unknown = [a for a in answers if a not in ents]
     if unknown:
@@ -107,7 +108,7 @@ def fill(blocks, answers, disposal, date):
     if answers:
         silent = [a for a, e in ents.items() if e.get('status') == 'open' and a not in answers]
         if silent and MUTANT != 'silent-tier':
-            raise Refused('no answer for ' + ', '.join(silent) + ': add ACTIVITY=<limit>, =yes, =leave-out or =open')
+            raise Refused('no answer for ' + ', '.join(silent) + ': add ACTIVITY:<limit>, :yes, :leave-out or :open')
     for act, text in answers.items():
         e, part = ents[act], part_of(ents[act])
         if e.get('status') != 'open' and e.get('source') != MARK and MUTANT != 'published-limit':
@@ -251,10 +252,10 @@ def describe(blocks):
 def pairs(items, what):
     out = {}
     for it in items or []:
-        k, eq, v = it.partition('=')
-        k, v = (k.strip(), v.strip()) if eq else (None, it.strip())
+        m = re.match(r'([^=]*)[=](.*)' if MUTANT == 'no-colon' else r'([^:=]*)[:=](.*)', it, re.S)
+        k, v = (m.group(1).strip(), m.group(2).strip()) if m else (None, it.strip())
         if k in out or (None in out) or (k is None and out):
-            raise Refused(f'{what}: {it!r} answers something twice, or lacks its ACTIVITY=')
+            raise Refused(f'{what}: {it!r} answers something twice, or lacks its ACTIVITY:')
         out[k] = v
     return out
 
@@ -279,7 +280,7 @@ def main(argv):
             raise Refused('--date YYYY-MM-DD, the day the operator answered, is needed') from None
         disposal = pairs(a.disposal, '--disposal') if a.disposal is not None else None
         if disposal and None in disposal:
-            raise Refused(f'--disposal: write FIELD=VALUE, not {disposal[None]!r}')
+            raise Refused(f'--disposal: write FIELD:VALUE, not {disposal[None]!r}')
         print('\n'.join(apply(Path(a.fork), a.set, pairs(a.limit, '--limit'), disposal, a.date)))
         return 0
     except Refused as x:
@@ -312,6 +313,10 @@ def selftest():
               'menu': [{'threshold': 'operator', 'label': 'my own'}], 'open_terms': [{'term_id': 'X-Q2', 'field': 'sectors'}], 'revisable_if': 'filled'}
         return {'set': f'{sid}@0.1.0', 'framework': 'ethical', 'authority': 'template', 'binding': 'overlay',
                 'values': [{'block': f'B{i}', 'status': 'absent'} if i != 7 else b7 for i in range(1, 11)]}
+
+    for typed in (['act_tie:yes', 'act_sales:5%'], ['act_tie=yes', 'act_sales=5%']):
+        ck(pairs(typed, '--limit') == {'act_tie': 'yes', 'act_sales': '5%'}, f'read as an activity and its answer: {typed[1]}')
+    ck(pairs(['5%'], '--limit') == {None: '5%'}, 'read as the one activity\'s answer: 5%')
 
     with tempfile.TemporaryDirectory() as td:
         central = Path(td) / 'central'
@@ -416,7 +421,7 @@ def selftest():
     return 0 if ok else 1
 
 
-MUTANTS = ('no-mark', 'note-in-text', 'purification', 'old-digest', 'silent-tier', 'published-limit')
+MUTANTS = ('no-mark', 'note-in-text', 'purification', 'old-digest', 'silent-tier', 'published-limit', 'no-colon')
 
 if __name__ == '__main__':
     A = sys.argv[1:]

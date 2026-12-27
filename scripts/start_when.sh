@@ -1,5 +1,5 @@
 #!/bin/sh
-# start_when.sh "<check command>" <command> [args...]
+# start_when.sh [--until "YYYY-MM-DD HH:MM"] "<check command>" <command> [args...]
 #
 # Run <check command> every START_WHEN_POLL seconds (default 120) and exec the command the first time it exits 0. It spends no
 # model tokens while it waits. Use it instead of a watch that runs idle model passes until another party answers: two such
@@ -7,7 +7,8 @@
 # A check that errors is "not yet", never a start. A check that is empty, blank or only comment lines is refused (exit 2): it would pass at once.
 # The check runs with </dev/null in the waiter's own process group and must bound itself (for example `timeout 60 <check>` where
 # `timeout` exists). A check that hangs blocks the waiter: it never starts the command.
-# Optional START_WHEN_UNTIL="YYYY-MM-DD HH:MM" gives up then (exit 3). It is optional only when unset: set but empty is refused (exit 2).
+# Optional --until "YYYY-MM-DD HH:MM" (or START_WHEN_UNTIL in the environment; the option wins) gives up then (exit 3). It is optional only
+# when unset: set but empty is refused (exit 2). An agent uses the option: Claude Code can stop a command that starts with NAME=value.
 # The clock is read before each check, after a failing check and after a passing one, and each read must PROVE the time is before
 # the deadline: `date` must exit 0 and print a plain number (digits only, no sign, no leading zero), else it is "not proven", so it
 # gives up (exit 3) and starts nothing. A check that passes after the deadline starts nothing.
@@ -22,7 +23,8 @@ before_end() {
   case "$_n" in ''|*[!0-9]*|0[0-9]*) return 1;; esac   # clock-read
   [ "$_n" -lt "$END" ] 2>/dev/null
 }
-[ $# -ge 2 ] || { echo "usage: start_when.sh '<check command>' command [args...]" >&2; exit 2; }
+[ "${1:-}" != --until ] || { [ $# -ge 2 ] && START_WHEN_UNTIL=$2 && shift 2; }   # until-option
+[ $# -ge 2 ] || { echo "usage: start_when.sh [--until 'YYYY-MM-DD HH:MM'] '<check command>' command [args...]" >&2; exit 2; }
 CHECK="$1"; shift
 [ -n "$(printf '%s\n' "$CHECK" | sed 's/^[[:space:]]*#.*$//' | tr -d ' \t\r\n')" ] || { echo "start_when: the check command is empty" >&2; exit 2; }   # blank-check
 case "${START_WHEN_POLL:-120}" in ''|*[!0-9]*) echo "start_when: START_WHEN_POLL must be a whole number of seconds, 1 or more" >&2; exit 2;; esac

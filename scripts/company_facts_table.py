@@ -24,7 +24,7 @@ A pass also needs the par rule: given as `pass`, or proven by the facts (liabili
 they allow, at the same sheet date).
 
 Usage:
-  export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+  export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
   company_facts_table.py build --input FILE --out FILE --cache DIR [--as-of YYYY-MM-DD] [--offline]
   company_facts_table.py check --input FILE --table FILE --cache DIR [--as-of YYYY-MM-DD]
   company_facts_table.py verify --table FILE --cache DIR [--n 20]      against each filing's own balance sheet

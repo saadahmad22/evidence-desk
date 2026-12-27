@@ -163,8 +163,8 @@ runs. The retired mutants were regenerated as files and not run. `runs/2030-base
 ## Run it
 1. **Build from a commit, and give it a neutral label.** The label is in every prompt's path:
    ```
-   python3 run.py plan --label r1 --root <scratch> --arm v=HEAD:./.claude/agents/adversarial-verifier.md --reps 2
-   python3 run.py plan --label r2 --root <scratch> --arm m=HEAD:./scripts/skill-evals/verifier/mutants/<name>/adversarial-verifier.md --target <TARGET> --reps 2
+   python3 run.py plan --label r1 --root <scratch> --arm v:HEAD:./.claude/agents/adversarial-verifier.md --reps 2
+   python3 run.py plan --label r2 --root <scratch> --arm m:HEAD:./scripts/skill-evals/verifier/mutants/<name>/adversarial-verifier.md --target <TARGET> --reps 2
    ```
 2. **Launch the runs.** Start one general-purpose agent per printed `PROMPT.md`, about six at a time and in the foreground,
    with the message `plan` prints. Each run reads only its token folder, fetches only through `tools/fetch.py`, starts no
@@ -178,7 +178,7 @@ runs. The retired mutants were regenerated as files and not run. `runs/2030-base
 
 **After an edit to the agent file:**
 1. rerun `mutants_gen.py`;
-2. run the old and new files in one plan, as `--arm u=… --arm b=…`, with 2+ reps a case on each side;
+2. run the old and new files in one plan, as `--arm u:… --arm b:…`, with 2+ reps a case on each side;
 3. score them with `--update u --baseline b` and the mutants against `u`;
 4. save the run as the new baseline.
 

@@ -354,6 +354,12 @@ The first row was scored 39 of 40 at first, and the fault was in the check: `tun
 amount in the bishops' set? It lists contraceptives at 10% of revenue". The check now asks for one question that offers a change and states the figure, and five planted
 interviews hold it to that (`score.py --selftest`, which the self-test now runs).
 
+### 2026-12-27, evening: commands without NAME=value (Claude Sonnet, one run)
+
+The guide writes `--change <activity>:5%`, `--limit <activity>:<answer>`, `--disposal max_age_days:60` and `harness-selftest.sh --no-gh-login`: Claude Code can stop a
+command with NAME=value in it for approval. `onboard-ethics-tuned`: **40 of 40** (72 turns, about $2.37); the run typed the first and the last form itself, and both ran.
+Not run on this text: `onboard-disposal` (the other two forms) and the planted faults.
+
 ## `/onboard change` (2026-12-26): `change/change_eval.py`
 Two cases on one invented, finished desk; the session plays both sides, Claude Sonnet, one run each.
 

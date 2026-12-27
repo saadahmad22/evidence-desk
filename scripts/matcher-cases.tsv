@@ -227,7 +227,8 @@ B0	git push origin main        # if rejected because main moved: git pull --reba
 A00	gh pr list --state open --json number,title,headRefName,createdAt,body
 A00	R="$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null)"   # GraphQL too, so it can fail the same way
 A00	[ -n "$R" ] || R="$(git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/:]+/[^/:]+)$#\1#')"
-A00	gh api "repos/$R/pulls?state=open"
+A00	git remote get-url origin
+A00	gh api "repos/<owner>/<name>/pulls?state=open"
 A00	git fetch -q origin "+refs/heads/main:refs/remotes/origin/main" "+refs/heads/<branch>:refs/remotes/origin/<branch>"
 A00	git diff origin/main...origin/<branch>
 A00	gh api 'repos/{owner}/{repo}/actions/permissions'

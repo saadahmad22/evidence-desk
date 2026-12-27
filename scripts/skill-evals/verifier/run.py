@@ -2,7 +2,7 @@
 """Runner for the adversarial-verifier eval (see README.md). It never launches an agent itself: it lays out one blind
 folder per (arm, case, rep) and prints the PROMPT.md paths; the launching session starts one Agent per prompt.
 
-  run.py plan --label L --root DIR --arm NAME=SPEC [--arm ...] [--reps 2] [--cases a,b | --target T] [--seed N]
+  run.py plan --label L --root DIR --arm NAME:SPEC [--arm ...] [--reps 2] [--cases a,b | --target T] [--seed N]
       SPEC is REV:PATH (a brief at a commit, e.g. HEAD:./.claude/agents/adversarial-verifier.md, read from this template's
       root) or a file path. --target picks the cases a mutant targets (a verdict class, a check id, or `small`); give a
       mutant its own plan with it. Writes DIR/L/plan.json, DIR/L/t/<token>/{PROMPT.md, brief/, case/, tools/, logs/, out/}
@@ -16,7 +16,7 @@ Blind by construction: every arm's brief sits at the same relative path under a 
 only in plan.json, outside every token folder; the prompt is the same text for every arm and names no check, no defect and
 no arm; the case folder holds the claim and its files, never the key (cases.json stays here). Build arms from commits,
 never from a live worktree another session may be editing (../README.md, "Build from a commit")."""
-import argparse, hashlib, json, random, shutil, subprocess, sys
+import argparse, hashlib, json, random, re, shutil, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -76,7 +76,7 @@ def plan(a):
             sys.exit(f'run: --target {a.target} selects no case')
     arms = {}
     for s in a.arm:
-        name, src = s.split('=', 1)
+        name, src = re.split('[:=]', s, maxsplit=1)   # NAME=SPEC is read too
         text, origin = brief_text(src)
         arms[name] = {'text': text, 'origin': origin, 'sha256': hashlib.sha256(text.encode()).hexdigest()}
     if len({v['sha256'] for v in arms.values()}) != len(arms):

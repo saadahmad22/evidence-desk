@@ -21,7 +21,7 @@ the instance's own URL).
 raw responses to `data/input.filings-facts/cache/`, runtime data never committed; `--out` is refused anywhere else.
 
 ```
-export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
 python3 modules/input/filings-facts/src/filings_facts.py EX-FF1 9000101 --universe U.json --concepts us-gaap:Revenues,us-gaap:GrossProfit \
     --member-re SegAlpha --since 2024-06-01 --root .
 python3 modules/input/filings-facts/src/filings_facts.py check --facts data/input.filings-facts/EX-FF1.csv --root .

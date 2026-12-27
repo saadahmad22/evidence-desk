@@ -24,7 +24,7 @@ A segment member is kept only when the context is that one segment axis (optiona
 OperatingSegmentsMember, the segment-reporting tagging); a segment crossed with any other axis is dropped.
 
 SEC asks every automated client for a User-Agent naming the requester and a contact address. This module ships none: set
-SEC_USER_AGENT or it refuses to fetch (`export SEC_USER_AGENT='<your name or organisation> <your contact email>'`).
+SEC_USER_AGENT or it refuses to fetch (`export SEC_USER_AGENT='<your name or organisation> <your contact email>'`, which you type yourself, before you start an agent).
 Raw responses are cached under <root>/data/input.filings-facts/cache/ (runtime data, never committed).
 """
 import argparse, csv, gzip, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request

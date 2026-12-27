@@ -20,7 +20,7 @@ read (kind `filings`; DESIGN.md §8.1, the events port).
 - A universe file: `{"universe": [{"ticker": "EX-EV1", "cik": 9000001}, ...]}`. No company is named in code.
 
 ```
-export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
 python3 modules/input/filings-events/src/filings_events.py 2026-07-01T00:00:00.000Z --universe U.json --root . --once
 python3 modules/input/filings-events/src/filings_events.py check --queue data/input.filings-events/watch_queue.tsv --cache sec.json
 ```

@@ -29,7 +29,7 @@ request goes only to sec.gov or a host under it (by host name, never a substring
 Pacing is sec_balance_sheet_screen.get()'s, under SEC's 10-per-second ceiling.
 
 Usage:
-  export SEC_USER_AGENT='<your name or organisation> <your contact email>'
+  export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
   python3 scripts/sec_companyfacts.py fetch --cik N [--root DIR] [--cache DIR] [--offline]
         companyfacts, submissions and the newer filings' instances for one filer; prints what was merged and flagged
   python3 scripts/sec_companyfacts.py --selftest      fixed instances and stubbed fetches, no network

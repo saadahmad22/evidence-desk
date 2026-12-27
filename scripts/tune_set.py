@@ -2,7 +2,7 @@
 """scripts/tune_set.py: writes the operator's own edition of a published set that only excludes, with an amount they changed.
 `/onboard` question 11d runs it; nobody writes that edition by hand. No model, no network.
 
-usage: tune_set.py --set ID --date YYYY-MM-DD --change ACTIVITY=ANSWER [--change ...] [--fork DIR]
+usage: tune_set.py --set ID --date YYYY-MM-DD --change ACTIVITY:ANSWER [--change ...] [--fork DIR]
        tune_set.py --set ID --show                the amounts the set states, which are the ones that can be changed; writes nothing
        tune_set.py --check [--fork DIR]           every tuned edition here differs from its published set only where it says so
        tune_set.py --selftest [--mutant NAME]     exit 0 only when every case behaves
@@ -68,7 +68,7 @@ def tune(blocks, changes, date):
                       f'binding {blocks.get("binding")}). A limit of your own beside a screening set is a table of its own')
     can = tunable(blocks)
     if not changes:
-        raise Refused('nothing to change: give --change ACTIVITY=ANSWER')
+        raise Refused('nothing to change: give --change ACTIVITY:ANSWER')
     unknown = [str(a) for a in changes if a not in can]
     if unknown:
         raise Refused(f'no amount to change at {", ".join(unknown)}; {sid} states an amount for: {", ".join(can) or "nothing"}')

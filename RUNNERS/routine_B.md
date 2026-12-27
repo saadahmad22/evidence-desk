@@ -62,11 +62,11 @@ rule 7, with its deadline.
 
 **B2 · Decisions waiting on the operator (open PRs).** List them with
 `gh pr list --state open --json number,title,headRefName,createdAt,body`. If that fails (cloud sessions can get
-GraphQL 403s), use the REST API. Read the repo from the clone itself and never type it in:
+GraphQL 403s), use the REST API. Read the repo from the clone itself, never from memory: run
+the first line, then the second with the last two parts of the address it printed, a `.git` at the end left off:
 ```
-R="$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null)"   # GraphQL too, so it can fail the same way
-[ -n "$R" ] || R="$(git remote get-url origin | sed -E 's#\.git$##; s#^.*[/:]([^/:]+/[^/:]+)$#\1#')"
-gh api "repos/$R/pulls?state=open"
+git remote get-url origin
+gh api "repos/<owner>/<name>/pulls?state=open"
 ```
 If that fails too, use `git ls-remote --heads origin` plus `pending_prs` in `LEDGER/last_run.md`, and say which
 source you used. For **each** PR, fetch its branch and read the diff:

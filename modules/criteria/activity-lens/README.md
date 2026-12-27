@@ -13,7 +13,7 @@ say and decides no PASS or FAIL. A port through DESIGN.md §8.2 (§8.3 step 7).
 ## Run it
 
 ```
-export SEC_USER_AGENT="Example Research admin@example.org"     # required: no default of any kind
+export SEC_USER_AGENT="Example Research admin@example.org"     # required, no default; you type this one, before you start an agent
 python3 modules/criteria/activity-lens/src/activity_lens.py EX-CO1 --universe modules/criteria/activity-lens/fixtures/universe.json --root .
 #   -> ./data/criteria.activity-lens/EX-CO1-<today>.json
 ```

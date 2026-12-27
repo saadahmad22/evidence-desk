@@ -22,7 +22,7 @@ The rules:
      10-K. Form 4s and routine 8-Ks (5.07 alone, 7.01 alone, 8.01 with no EX-99) are not.
 
 SEC asks every automated client for a User-Agent naming the requester and a contact address. This module ships none: set
-SEC_USER_AGENT or it refuses to fetch (`export SEC_USER_AGENT='<your name or organisation> <your contact email>'`).
+SEC_USER_AGENT or it refuses to fetch (`export SEC_USER_AGENT='<your name or organisation> <your contact email>'`, which you type yourself, before you start an agent).
 
 THE WATCH QUEUE (default <root>/data/input.filings-events/watch_queue.tsv): one tab-separated row per filing, append-only,
 keyed on the accession, so a filing is queued once across restarts. Each row carries `src`, the submissions row it was read

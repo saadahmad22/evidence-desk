@@ -85,8 +85,8 @@ SEC requires a User-Agent naming the requester with a contact address, and throt
 This script ships none: set SEC_USER_AGENT or it refuses to start. Requests are paced under SEC's 10-per-second limit.
 
 Usage:
-  export SEC_USER_AGENT='<your name or organisation> <your contact email>'
-  python3 scripts/sec_balance_sheet_screen.py AAA BBB [--price AAA=12.34] [--market-value BBB=1.5e9] [--out-dir DIR]
+  export SEC_USER_AGENT='<your name or organisation> <your contact email>'     # you type this one, before you start an agent
+  python3 scripts/sec_balance_sheet_screen.py AAA BBB [--price AAA:12.34] [--market-value BBB:1.5e9] [--out-dir DIR]
   python3 scripts/sec_balance_sheet_screen.py --selftest      # the parser and classes on fixed pages, no network
 Output: one JSON document keyed by ticker on stdout (or DIR/<TICKER>.json each), a one-line summary per ticker on
 stderr; exit 1 if any ticker could not be read (its entry carries the error; the others are still written).
@@ -2314,6 +2314,8 @@ def selftest():
             expect(f'a filing index that {what} raises, never reads as no lease', got, 'raised')
     finally:
         globals()['get'] = real_get
+    for typed in ('aaa.b:12.34', 'AAA-B=12.34'):
+        expect(f'--price {typed}', kv([typed], '--price'), {'AAA-B': 12.34})
     print(f'selftest: {ok}/{ok + bad}')
     return 0 if not bad else 1
 
@@ -2322,11 +2324,11 @@ def selftest():
 def kv(pairs, name):
     out = {}
     for p in pairs:
-        k, _, v = p.partition('=')
+        k, _, v = p.replace('=', ':', 1).partition(':')   # TICKER=NUMBER is read too; Claude Code can stop a command with name=value in it
         try:
             out[k.strip().upper().replace('.', '-')] = float(v)
         except ValueError:
-            sys.exit(f'{name} wants TICKER=NUMBER, got {p!r}')
+            sys.exit(f'{name} wants TICKER:NUMBER, got {p!r}')
     return out
 
 
@@ -2334,9 +2336,9 @@ def main():
     ap = argparse.ArgumentParser(description='Every balance-sheet line from SEC EDGAR, classified for the screen. '
                                              'Read the module docstring for the classes and the rules.')
     ap.add_argument('tickers', nargs='*', help='US-listed tickers (SEC ticker map; class shares as BRK-B)')
-    ap.add_argument('--price', action='append', default=[], metavar='TICKER=PX',
+    ap.add_argument('--price', action='append', default=[], metavar='TICKER:PX',
                     help="the run's own cited quote; market value = price × cover-page shares")
-    ap.add_argument('--market-value', action='append', default=[], metavar='TICKER=VALUE',
+    ap.add_argument('--market-value', action='append', default=[], metavar='TICKER:VALUE',
                     help='any denominator your standard names (e.g. a trailing average), in the statement currency')
     ap.add_argument('--annual', action='store_true',
                     help='read the latest audited annual report (10-K, 20-F, 40-F), never a 10-Q: for a standard that reads audited accounts')

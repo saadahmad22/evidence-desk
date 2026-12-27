@@ -2,7 +2,7 @@
 """input.coverage-map: the map's shared work queue, DIR/work_queue.json, edited only through this script. No model.
 
   map_queue.py --root DIR claim    --run RUN_ID --n 8 [--stale-min 80] [--now ISO]   -> the claimed tasks as JSON
-  map_queue.py --root DIR claim    --run RUN_ID --mix deep=4,cards=6                 (deep = domain + company + scan)
+  map_queue.py --root DIR claim    --run RUN_ID --mix deep:4,cards:6                 (deep = domain + company + scan)
   map_queue.py --root DIR complete --run RUN_ID --id ID [--id ID ...] --status done|verified|failed [--note TEXT]
   map_queue.py --root DIR release  --run RUN_ID [--id ID ...]                        (claimed tasks back to todo)
   map_queue.py --root DIR add      --type domain|company|scan --target T --name N --priority P [--module M]
@@ -242,7 +242,7 @@ def main(argv):
         if not a.run:
             print('--run is required'); return 2
         if a.mix:
-            mix = dict(kv.split('=') for kv in a.mix.split(','))
+            mix = dict(kv.replace('=', ':').split(':') for kv in a.mix.split(','))   # deep=4 is read too
             picked = claim(q, a.run, int(mix.get('deep', 0)), a.stale_min, now, DEEP)
             picked += claim(q, a.run, int(mix.get('cards', 0)), a.stale_min, now, ('cards',))
         else:
