@@ -31,6 +31,8 @@ MUTANTS = {
     'loss-line-offsets': ['case:ex-net-dic'],
     'denominator-smaller-of': ['denom:larger-of'],
     'nonpositive-base-passes': ['case:ex-neg-dic'],
+    'missing-window-hides-fail': ['case:ex-win1-dic', 'case:ex-win3-dic'],
+    'missing-window-passes': ['case:ex-win2-dic'],
     'waterfall-hides-differs': ['case:ex-co6-wf'],
     'waterfall-no-fallthrough': ['case:ex-co4-wf-fcna', 'plan:ex-co6-b4'],
     'waterfall-open-term-kept': ['case:ex-co6c-wf'],

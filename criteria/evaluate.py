@@ -1333,11 +1333,14 @@ class Ev:
         block = self.sets[vals['numerator'][2]].values.get(b) or {}
         if MUTANT != 'parts-ignored' and (block.get('joint_with') or block.get('expense_lines')):
             return self.parts_ratio(b, vals, co, block, readings, den, thr_checks)
-        per_reading, shown, failed_by = [], [], []
+        per_reading, shown, failed_by, unread = [], [], [], []
         for n in readings:
             per_win = []
             for w in (READING_DENS[den] if den in READING_DENS else wins):
                 d = denom(co, den, w)
+                if d is None and rule == 'all_must_pass' and MUTANT != 'missing-window-hides-fail':      # a window that fails decides without it
+                    unread.append(w)
+                    continue
                 if d is None:
                     return 'N/A·NOTFOUND', f'{b}: denominator {den} ({w}) not in this run'
                 if d <= 0 and MUTANT != 'nonpositive-base-passes':
@@ -1353,6 +1356,8 @@ class Ev:
                 per_reading.append('PASS' if any(per_win) else 'FAIL')
             else:
                 per_reading.append('PASS' if all(per_win) else 'FAIL')
+        if unread and (not all(x == 'FAIL' for x in per_reading) and MUTANT != 'missing-window-passes'):      # no breach on what was read: open, never a PASS
+            return 'N/A·NOTFOUND', f'{b}: denominator {den} ({unread[0]}) not in this run'
         if all(x == per_reading[0] for x in per_reading):
             lab = per_reading[0]
         else:

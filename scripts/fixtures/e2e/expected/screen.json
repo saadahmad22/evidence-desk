@@ -54,7 +54,12 @@
    "checks": [
     "read the note before counting: Notes receivable"
    ],
-   "ta_id": "E1"
+   "ta_id": "E1",
+   "count": {
+    "shares": 8000000,
+    "as_of": null,
+    "url": null
+   }
   },
   {
    "ticker": "EX-BBB",

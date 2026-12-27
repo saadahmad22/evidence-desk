@@ -946,7 +946,7 @@ def run(fork, date, screen_dir=None, live=False, set_id=None, verify=True, engin
     if report.exists() and MUTANT != 'overwrite':
         raise RunError(f'{report} exists: a run never overwrites a report')
     if not log.is_file():
-        raise RunError(f'{log} is missing: the run log row has nowhere to go')
+        raise RunError(f'{log} is missing: the run log row has nowhere to go. /onboard makes it; by hand, copy LEDGER/run_log.template.md to that name')
     if not (screen_dir or live):
         raise RunError('say where the screens come from: --screen-dir DIR (recorded) or --live')
     tickers = read_tickers(fork)

@@ -529,6 +529,48 @@
    },
    "about": "invented EX-NEG: negative total revenue, interest 5; VERIFY-b32 engine MUST-FIX; every figure invented",
    "main_activity": "other"
+  },
+  "EX-WIN1": {
+   "mcap": {
+    "spot": 1000
+   },
+   "total_assets": 2000,
+   "lines": {
+    "loans": 320
+   },
+   "about": "invented: the market value today is read and the 36-month average is not; loans 320; every figure invented",
+   "main_activity": "other"
+  },
+  "EX-WIN2": {
+   "mcap": {
+    "spot": 1000
+   },
+   "total_assets": 2000,
+   "lines": {
+    "loans": 200
+   },
+   "about": "invented: the same, loans 200; every figure invented",
+   "main_activity": "other"
+  },
+  "EX-WIN3": {
+   "mcap": {
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 2000,
+   "lines": {
+    "loans": 320
+   },
+   "about": "invented: only the average is read; loans 320; every figure invented",
+   "main_activity": "other"
+  },
+  "EX-WIN4": {
+   "mcap": {},
+   "total_assets": 2000,
+   "lines": {
+    "loans": 320
+   },
+   "about": "invented: neither is read; loans 320; every figure invented",
+   "main_activity": "other"
   }
  },
  "cases": [
@@ -1720,6 +1762,91 @@
     "B3"
    ],
    "note": "a base at or below zero is not a base"
+  },
+  {
+   "id": "ex-win1-dic",
+   "company": "EX-WIN1",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "blocks": [
+    "B1"
+   ],
+   "note": "32% today: both windows must pass, so the average that is not read cannot save it"
+  },
+  {
+   "id": "ex-win2-dic",
+   "company": "EX-WIN2",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "N/A·NOTFOUND",
+   "differs": null,
+   "leads": null,
+   "blocks": [
+    "B1"
+   ],
+   "note": "20% today and no average: open, never a PASS"
+  },
+  {
+   "id": "ex-win3-dic",
+   "company": "EX-WIN3",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "FAIL",
+   "differs": null,
+   "leads": null,
+   "blocks": [
+    "B1"
+   ],
+   "note": "32% on the average, no price today: the same"
+  },
+  {
+   "id": "ex-win4-dic",
+   "company": "EX-WIN4",
+   "sets": [
+    "dic-screen"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "N/A·NOTFOUND",
+   "differs": null,
+   "leads": null,
+   "blocks": [
+    "B1"
+   ],
+   "note": "no market value at all"
+  },
+  {
+   "id": "ex-win1-fcna",
+   "company": "EX-WIN1",
+   "sets": [
+    "fcna"
+   ],
+   "policy": "single",
+   "held": false,
+   "thresholds": null,
+   "combined": "N/A·NOTFOUND",
+   "differs": null,
+   "leads": null,
+   "blocks": [
+    "B1"
+   ],
+   "note": "fcna leaves its window open: one breach there is BORDERLINE at best, so it is not decided"
   }
  ]
 }

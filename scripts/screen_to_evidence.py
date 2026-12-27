@@ -19,6 +19,8 @@ labelled so, never DIC's. `recheck` also reads the price lines: `[Un]` is a row 
   screen_to_evidence.py --judge SET OUT                     each ticker's tests under one set, with figure, limit and result in words, from OUT/screen.json (inputs of `--facts`)
                                                            and OUT/<TICKER>.business.json (`business_reading.py check`) where there is one,
                                                            and OUT/<TICKER>.revenue.json (`revenue_reading.py check`) beside it
+        ... --judge SET OUT --price CLOSE                   (several companies: --price TICKER:CLOSE, once each) the last close you give, times the share count on the filing's cover: it can fail a test against the
+                                                           company's market value, never pass one (a pass takes INPUTS/prices.csv and scripts/run_s.py)
   screen_to_evidence.py --recheck OUT                        recompute every sum and ratio from the E-lines; exit 0 or 1
   screen_to_evidence.py --selftest [--mutant NAME]           one planted defect per rule; a mutant must make it print `selftest FAIL`
 An unreadable, empty or malformed input is an error, never an empty report.
@@ -342,6 +344,16 @@ def need(d, key, where):
     return d[key]
 
 
+def cover_count(r):
+    """The share count a price may be multiplied with: one class, common shares in US dollars, no depositary shares; else why not"""
+    sh = (r.get('shares_outstanding') or {}).get('values') or []
+    said = ' '.join(map(str, r.get('checks') or []))
+    no = ('the cover gave no count of its common shares' if not sh else 'its cover counts several share classes' if len(sh) > 1 and MUTANT != 'classes_added' else
+          'its cover names depositary shares' if 'depositary shares' in said and MUTANT != 'depositary_priced' else
+          'its statements are not in US dollars' if (r.get('balance_sheet') or {}).get('currency') != 'USD' and MUTANT != 'currency_mixed' else None)
+    return {'na': no} if no else {'shares': sum(x['shares'] for x in sh), 'as_of': sh[0].get('as_of'), 'url': (r.get('evidence') or {}).get('cover')}
+
+
 def convert_one(r, n, assets=True):
     """One ticker's screen JSON -> (record, next E number). Raises InputError on a malformed one."""
     tk = need(r, 'ticker', 'screen file')
@@ -526,7 +538,7 @@ def convert_one(r, n, assets=True):
     if MUTANT == 'invented':
         calcs.append({'name': 'invented', 'expr': ta_id, 'value': ta * 1.01})
     return ({'ticker': tk, 'status': 'READ', 'as_of': as_of, 'elines': elines, 'calcs': calcs, 'gaps': gaps,
-             'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id,
+             'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id, 'count': cover_count(r),
              **({'income': income} if income else {}), **({'assets': sorted_rows} if sorted_rows else {}), **({'held_inputs': held} if held else {})}, n)
 
 
@@ -606,7 +618,7 @@ def worst(b4):
     return next((v for want in ('FAIL', 'BORDERLINE', 'N/A') for v in got if v.startswith(want)), 'PASS')
 
 
-def why(got, seen, set_id):
+def why(got, seen, set_id, said={}):
     """`--judge` in words: one line per test with the engine's own figure and limit, then the result. Three people who started at README read
     the bare "B1 BORDERLINE" of debt at 5% as an error, or judged by hand and called it a pass (2026-12-27)."""
     out, names = [], {'B7': 'what the company does'}
@@ -616,7 +628,9 @@ def why(got, seen, set_id):
         texts = [t['basis'] for t in seen if t['block'] == b]
         pct = sorted({m.groups() for x in texts for m in re.finditer(r'(\d+(?:\.\d+)?)% against (\S+ \d+(?:\.\d+)?%)', x)}, key=lambda g: float(g[0]))
         fig = ' to '.join(dict.fromkeys((pct[0][0] + '%', pct[-1][0] + '%'))) + ', limit ' + pct[0][1] if pct and len({g[1] for g in pct}) == 1 else ''
-        if v.startswith('FAIL') or v == 'PASS':
+        if b in said:
+            say = said[b]
+        elif v.startswith('FAIL') or v == 'PASS':
             say = v + (': ' + fig if fig else '')
         else:
             missing = next((m.group(1) for x in texts for m in [re.search(r'denominator (\w+)[^;]* not in this run', x)] if m), None)
@@ -696,6 +710,40 @@ def judge(rec, set_id, seen=None):
     out = {b: low[b] if low[b] == high.get(b) else 'BORDERLINE' for b in low}
     return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()} | floor | (
         {'B3': out['B3']} if str(out.get('B3')).startswith('FAIL') else {})
+
+
+def read_prices(typed, known):
+    """{ticker: close}. TICKER=CLOSE is taken too, but Claude Code stops a command with NAME=value in it for approval, so an agent alone cannot run it (2026-12-27)."""
+    out = {}
+    for x in typed:
+        m = re.fullmatch(r'(?:([A-Za-z0-9.\-]+)[:=])?(\d+(?:\.\d+)?)', x)
+        if not m or not float(m.group(2)) or not (m.group(1) or len(known) == 1):
+            raise InputError('--price takes the last close, such as 12.34; for several companies TICKER:CLOSE, once each')
+        tk = (m.group(1) or known[0]).upper()
+        if tk not in known or tk in out:
+            raise InputError(f'--price: {tk} is ' + ('given twice' if tk in out else 'not in screen.json'))
+        out[tk] = float(m.group(2))
+    return out
+
+
+def at_price(rec, set_id, price, got, seen):
+    """The findings with a price a person typed: (findings, the engine's reasons, {test: words}, the line that shows the market value). It turns a
+    test into a FAIL and nothing into a PASS: no month end was compared, so a split since the count would go unseen."""
+    c = rec.get('count') or {'na': 'this folder was made by an older version: run the line before this one again'}
+    if c.get('na'):
+        return got, seen, {}, f'  price not used: {c["na"]}'
+    value, tried = price * c['shares'], []
+    put = lambda co: dict(co, mcap={'spot': value})
+    h = rec.get('held_inputs')
+    then = judge(dict(rec, company=put(rec['company']), **({'held_inputs': dict(h, low=put(h['low']), high=put(h['high']))} if h else {})), set_id, tried)
+    asks = {t['block'] for t in seen if re.search(r'denominator \S*market\S* .*not in this run', t['basis'])}
+    fell = [b for b, v in then.items() if (v.startswith('FAIL') or MUTANT == 'price_passes') and not str(got.get(b)).startswith('FAIL')]
+    said = {b: 'open, not a pass: no breach at the price you gave; a pass takes the price file (SETUP.md, 2b)' for b in got if b in asks and b not in fell}
+    line = f'{price:g} x {c["shares"]:,.0f} shares (cover, {c["as_of"]}) = {value / 1e6:,.1f} million USD. {c["url"] or ""}'.rstrip()
+    if not asks and not fell:
+        return got, seen, {}, '  price not used: no open test of this set waits for the market value alone'
+    return ({**got, **{b: then[b] for b in fell}}, [t for t in seen if t['block'] not in fell] + [t for t in tried if t['block'] in fell], said,
+            f'  market value at your price: {line}\n    A share split after that date makes it wrong: check for one before you rely on a FAIL here.')
 
 
 def with_business(rec, folder):
@@ -923,6 +971,27 @@ def selftest():
         {'block': 'B2', 'basis': 'B2: 11.4% against < 33.3% (s) → PASS'}, {'block': 'B3', 'basis': 'B3: denominator total_revenue (-) not in this run'}], 's')
     expect('an open test gives its range, its limit and that it is no pass', held_[0].split(' on what')[0], '  B1 open, not a pass: 5.0% to 7.2%, limit < 33.3%')
     expect('a pass gives its figure; a missing figure is named', held_[1:3], ['  B2 PASS: 11.4%, limit < 33.3%', '  B3 open, not a pass: total revenue was not read'])
+    # a price typed by hand: it can fail a test against the market value, never pass one
+    cover = {'values': [{'shares': 10e6, 'as_of': 'Jul. 30, 2026', 'class': None}]}
+    def typed(price, set_id='dic-screen', **more):
+        rec, seen_ = convert([dict(fixture(), checks=[], shares_outstanding=cover, **more)])[0], []
+        return at_price(rec, set_id, price, judge(rec, set_id, seen_), seen_)
+    def asked(*a):
+        try:
+            return read_prices(*a)
+        except InputError:
+            return 'refused'
+    expect('a price is read bare for one company and by ticker for several', [asked(*a) for a in ((['12.5'], ['EX-A']), (['ex-a:12.5', 'EX-B=3'], ['EX-A', 'EX-B']), (['12.5'], ['EX-A', 'EX-B']), (['EX-C:1'], ['EX-A']), (['0'], ['EX-A']),
+                                                                              (['-3'], ['EX-A']), ([''], ['EX-A']), (['1', '2'], ['EX-A']))], [{'EX-A': 12.5}, {'EX-A': 12.5, 'EX-B': 3.0}] + ['refused'] * 6)
+    dear, cheap = typed(90), typed(60)
+    expect('200 of debt at a market value of 600 fails, though the 36-month average was not read; at 900 it stays open', (cheap[0]['B1'], dear[0]['B1'], 'no breach at the price' in dear[2].get('B1', '')), ('FAIL', 'N/A·NOTFOUND', True))
+    expect('...with its figure, limit and RESULT in words', [x for x in why(*cheap[:2], 'dic-screen', cheap[2]) if 'B1' in x], ['  B1 (interest-bearing debt) FAIL: 33.3%, limit < 30.0%', '  RESULT: not allowed under dic-screen, it fails B1'])
+    expect('...and a set that reads the last close alone does not pass on it either', (typed(60, 'dic-screen-plain')[0]['B1'], typed(90, 'dic-screen-plain')[0]['B1']), ('FAIL', 'N/A·NOTFOUND'))
+    expect('a set over total assets does not use it', typed(60, 'ftse-yasaar')[3], '  price not used: no open test of this set waits for the market value alone')
+    for label, more in (('two classes', {'shares_outstanding': {'values': cover['values'] * 2}}), ('depositary shares', {'checks': ['the cover names depositary shares (ADS): x']}),
+                        ('euros', {'balance_sheet': {'scale': 1000.0, 'currency': 'EUR'}}), ('no count', {'shares_outstanding': None})):
+        rec_ = convert([dict(dict(fixture(), checks=[], shares_outstanding=cover), **more)])[0]
+        expect(f'a price is not used with {label}', at_price(rec_, 'dic-screen', 1, judge(rec_, 'dic-screen'), [])[3].startswith('  price not used: '), True)
     expect('an unread business is said in words', why({'B7': 'ACTIVITY-UNRESOLVED'}, [], 's')[0], '  B7 (what the company does) open, not a pass: nobody has read yet what the company does, or the reading left it open (business_reading.py)')
     expect('the result with open tests is no pass', held_[3], '  RESULT: not decided under s. No test fails, and it is no pass while these are open: B1, B3')
     expect('--judge prints the failed income test', judge(y, 'dic-screen').get('B3'), 'FAIL')
@@ -1216,15 +1285,25 @@ def main(argv):
             print('recheck ok' if not errs else f'{len(errs)} refusal(s)')
             return 1 if errs else 0
         if argv[:1] == ['--judge']:
+            typed = []
+            while '--price' in argv:
+                i = argv.index('--price')
+                typed += argv[i + 1:i + 2] or ['']
+                del argv[i:i + 2]
+            prices = read_prices(typed, [r['ticker'].upper() for r in json.loads(Path(argv[2], 'screen.json').read_text(encoding='utf-8'))['tickers']])
             for rec in json.loads(Path(argv[2], 'screen.json').read_text(encoding='utf-8'))['tickers']:
                 rec = with_revenue(with_business(rec, argv[2]), argv[2])
                 seen = []
-                got = judge(rec, argv[1], seen) if rec['company'] else {}
+                got, said, line = judge(rec, argv[1], seen) if rec['company'] else {}, {}, None
+                if got and rec['ticker'].upper() in prices:
+                    got, seen, said, line = at_price(rec, argv[1], prices[rec['ticker'].upper()], got, seen)
                 print(f'{rec["ticker"]} {argv[1]}: ' + (' · '.join(f'{b} {v}' for b, v in got.items()) or rec['status']))
                 for c in (rec.get('held_inputs') or {}).get('open', []):
                     print(f'  open: {c}')
+                if line:
+                    print(line)
                 if got:
-                    print('\n'.join(why(got, seen, argv[1])))
+                    print('\n'.join(why(got, seen, argv[1], said)))
             return 0
         if len(argv) >= 3 and argv[1] == '--out-dir':
             start = int(argv[argv.index('--start') + 1]) if '--start' in argv else 1

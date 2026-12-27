@@ -189,6 +189,7 @@ EX-AAA,2026-12-21,42.10,
 - **Typed `N/A`, by design:** several share classes, depositary shares, a foreign filer (20-F, 40-F) or a cover with no share count; under 36 months of history; a security number changed in a reorganisation; and a market value that moves 1.7×
   or more between two month ends, or from the last one to the recent close. List the split if there was one; if a row or the basis
   is wrong, give your own month-end closes as traded. A real move of that size stays `N/A`: about one name in six loses its average.
+- **A FAIL at the last close stands without the average.** Both must be under the limit, so an average that is missing cannot save a company; it only keeps one from passing.
 - **An old balance sheet holds both tests:** more than 200 days before the run date, a PASS prints `BORDERLINE`; a FAIL stands.
 - The run needs `SEC_USER_AGENT` (§3) and reads about 35 SEC files the first time (about 110 MB, kept compressed in
   `data/input.prices-monthly/`); the citation check then fetches the files it quotes once more, so expect about twice that download. `--offline` fetches nothing: it needs `--screen-dir DIR` (balance sheets saved by

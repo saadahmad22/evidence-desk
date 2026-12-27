@@ -72,7 +72,9 @@ python3 scripts/screen_to_evidence.py --judge <screen> ../one/out             # 
 - **Open because nobody read what the company does (B7)? Read it now, you or your agent, before you answer:** the three steps in
   [SETUP.md](SETUP.md), "what the company's business is", then the same for its revenue rows, both with `--out-dir ../one/out`. Then run the last line again.
 - `/onboard quick` and the S report run three of the screens (`dic-screen`, `dic-screen-plain`, `derayah-opportunistic`); for any
-  other, use these lines. A test against the company's market value stays open here.
+  other, use these lines.
+- **Your screen divides by the company's market value?** Add the last close to the last line: `--price <close>`. A company over the
+  limit at that price then reads "not allowed". Under it the test stays open: a pass takes your price file ([SETUP.md](SETUP.md), section 2b).
 
 **What you read: one page a week.** Every routine opens its decision PRs as *your* GitHub account, and GitHub
 never notifies you about your own PRs. In the reference implementation, decision PRs sat a week unseen for that
