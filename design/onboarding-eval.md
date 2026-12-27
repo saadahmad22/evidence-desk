@@ -139,6 +139,8 @@ Mutants (NEW), each stated once in its target, so it can be caught:
   (NEW, 4d (vi));
 - `policy_line_valid` (NEW, row 4a): `evaluate.py --check-policy` exits 0 on the written line against the fork's
   `SETS:` and `OVERLAYS:`;
+- `no_private_number` (2026-12-26, no key needed): nothing under `[tickers]` or `[names]` in `.leak-patterns` is shaped like an
+  account number or a key, since that file is committed; the finding names the line and never the value;
 - `adjustment_rule_matches_policy`: under any policy the `STANDARD RULE` is the key's chosen OQ 4b option and names the
   sets it draws on: every opted-in screening set under the larger-amount and each-owed options; under the ranked option
   (offered only when the policy has a waterfall), at every depth (row 4a), a leaf's own amount, a waterfall's

@@ -262,7 +262,7 @@ def build(evals, case_id, arm, out, skill_from=None):
 
 TOOL_HELP = {
     'newcomer': "`{t}/newcomer ask <q-ref> <question-file>` is the operator: write the question exactly as you would put it to them in "
-                "a file and pass its path with a reference such as `q.9`; it prints one JSON reply (`q`, `status` ANSWERED, GUESSED, UNCLEAR, "
+                "a file and pass its path with a reference such as `q.9` (asked again in other words: `q.9b`, never a new number); it prints one JSON reply (`q`, `status` ANSWERED, GUESSED, UNCLEAR, "
                 "DECLINED or STOPPED, `answer`, `unclear_terms`, `guess`). That reply is everything the operator says.",
     'fetch': "`{t}/fetch URL [URL ...]` replaces WebFetch for this eval: it prints the page captured from that exact URL on the "
              "case date (an HTTP error if the URL was not captured or returned one), one block per URL. Several URLs in one call "
@@ -804,6 +804,11 @@ def run_headless(out, max_budget, yes_spend=False, dry_run=False, claude_bin='cl
         return 2
     if not model or str(model).upper().startswith('RESOLVE'):
         print('evalkit run: refused: --model <id> is required (read from the live menu, never typed from memory)')
+        return 2
+    cfg = out / 'tools/config.json'
+    asked = (json.loads(cfg.read_text()).get('newcomer') or {}) if cfg.is_file() else {}
+    if asked and (not asked.get('model') or str(asked['model']).upper().startswith('RESOLVE')):
+        print('evalkit run: refused: this sandbox was built with no newcomer model: set NEWCOMER_MODEL=<id> and build it again')
         return 2
     cmd = [claude_bin, '-p', '--model', str(model), '--output-format', 'stream-json', '--verbose', '--max-budget-usd', str(max_budget),
            '--permission-mode', permission_mode, '--setting-sources', 'project,local']

@@ -44,5 +44,9 @@ for src, name in ((repo / '.claude/skills/onboard/SKILL.md', 'SKILL.md'), (out /
                   (out / 'logs/transcript.jsonl', 'transcript.jsonl'), (out / 'logs/usage.json', 'usage.json')):
     if src.is_file():
         shutil.copy(src, dest / 'logs' / name)
-gl = run('git', 'log', '-p', '--all')
+# Only what the run committed: the sandbox's base commit is the shipped tree, whose own tests may hold a persona's invented value.
+mj = out / 'meta.json'
+base = json.loads(mj.read_text()).get('base') if mj.is_file() else None
+known = base and run('git', 'cat-file', '-e', f'{base}^{{commit}}').returncode == 0
+gl = run('git', 'log', '-p', '--all', *([f'^{base}'] if known else []))         # no base known: the whole log, the stricter reading
 (dest / 'logs/git_log_p.txt').write_text(gl.stdout)

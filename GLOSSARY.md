@@ -37,7 +37,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | scheduler | The service that starts the routines on their days; with none, you run the routine files by hand in a session. | .claude/skills/onboard/SKILL.md:642 |
 | run host | The machine or service the runs execute on, and what it can do (fetch pages, run a shell, drive a browser). | DESIGN.md:376 |
 | `modules.lock.json` | The list of every module and set your desk uses, each at an exact version, so a run uses exactly what setup chose. | DESIGN.md:935 |
-| leak sweep | A search of the repo for your tickers and names before anything is pushed, so nothing private reaches a public copy. | SETUP.md:289 |
+| leak sweep | A search of the repo for your tickers and names before anything is pushed, so nothing private reaches a public copy. | SETUP.md:296 |
 | Lane 2 | Changes that decide something (a verdict, a trade) go through a pull request you review; evidence goes straight in. | RUNNERS/_SHARED.md:99 |
 | `TBD — <what would settle it>` | An answer nobody has yet, written with what would settle it, and listed on the coverage checklist. | .claude/skills/onboard/SKILL.md:15 |
 | fork | Your own private copy of all these files, kept in your GitHub account; what you own and what you decide is written there and nowhere else (GitHub's Fork button makes a public copy, so do not use it: SETUP.md §1 shows how to make a private one). | .claude/skills/onboard/SKILL.md:180 |
@@ -108,7 +108,7 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | `environment_id` | The identifier of the platform's run environment, if the platform has one, written into the routines file. | .claude/skills/onboard/SKILL.md:652 |
 | `environment_network` | The setting for which web addresses the platform's run environment may reach, written into the routines file. | .claude/skills/onboard/SKILL.md:652 |
 | `FAIL` | A screen status for a company that breaches a condition of your standard on its latest statements; the sale rule applies, whatever the price. | .claude/skills/onboard/SKILL.md:506 |
-| `FLOOR:` | The line that sets the fewest names a run must bring to its candidate table: at least 25, of which at least 10 are small-cap (under your size band). | INPUTS/sources.example.md:41 |
+| `FLOOR:` | The line that sets the fewest names a run must bring to its candidate table: at least 25, of which at least 10 are small-cap (under your size band). | INPUTS/sources.example.md:42 |
 | `hard_rule_suffix` | A block of fixed rules kept as its own key in the routines file and joined to the end of each routine prompt when the routine is created, so it comes last. | .claude/skills/onboard/SKILL.md:665 |
 | lends | Whether a fund's own documents let it lend out its securities, with any cap on it; a column in the certified-funds table. | .claude/skills/onboard/SKILL.md:380 |
 | `MENTIONS` | The operator-file field naming who is notified in a brief, by default the repo owner. | .claude/skills/onboard/SKILL.md:676 |

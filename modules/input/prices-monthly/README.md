@@ -28,10 +28,19 @@ below. `--random N SEED` runs more of them.
 than 1.7×. The report prints it beside every computed B1 and B2. A real move of 1.7× or more in one month is `N/A·CONFLICT`, always:
 about one name in six loses its 36-month average to this rule.
 
+## The quote file from a service (`src/quote_fetch.py`)
+Optional. It writes `INPUTS/prices.csv` from Massive (formerly Polygon), with your own key in `MASSIVE_KEY`.
+**Never run against the live service:** it is written from the API documents and tested on a local fake only.
+The terms (https://massive.com/legal/market-data-terms-of-service, read 2026-12-23) allow a script with your own key on the
+free "Stocks Basic" plan, for personal, non-business use. No ticker is ever in a request. US stocks only, two years back.
+The documents show no status but `OK` for a day's closes, so any other word is refused.
+Proof: `python3 modules/input/prices-monthly/src/quote_fetch.py --selftest` (mutants `ticker-in-url`, `key-in-url`,
+`key-printed`, `redirect-followed`, `foreign-next-url`, `adjusted-taken`, `wrong-day`, `holiday-invented`, `missing-invented`,
+`near-symbol`, `user-row-overwritten`, `split-silent`, `tracked-target`, `rate-ignored`).
+
 ## What `prices_monthly.py` needs
-Files only. **It has no daily price source** (open row 10b-ii): `N/A·NOT SOURCED`, as no public daily quote source has been
-chosen or fetched. It runs on the invented `EX-CO1` fixtures in `fixtures/`, and no test makes a network call. When a source is
-chosen, its terms are cited here (F) and the module gains `http_fetch` and that host in `egress`.
+Files only: it fetches nothing and reads no quote service (`quote_fetch.py` writes `INPUTS/prices.csv`, not its series
+files). It runs on the invented `EX-CO1` fixtures in `fixtures/`, and no test makes a network call.
 
 ## Its honest limits
 - It trusts the splits file it is given: a split missing from it leaves the earlier closes on the old basis.

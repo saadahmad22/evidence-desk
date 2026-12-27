@@ -61,7 +61,7 @@ import time
 from pathlib import Path
 
 MUTANT = None
-MODULE = 'input.prices-monthly@0.1.1'
+MODULE = 'input.prices-monthly@0.1.2'
 MONTHS = 36
 SPOT_DAYS = 7          # the recent close: the screening date's close, allowing a long weekend
 COUNT_DAYS = 200       # a cover count older than this is not the latest reported one

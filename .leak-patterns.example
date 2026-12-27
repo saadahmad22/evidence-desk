@@ -1,4 +1,5 @@
-# Copy to .leak-patterns (gitignored) and fill with YOUR data. /onboard does this for you.
+# Copy to .leak-patterns and fill with YOUR data. /onboard does this for you. The public template ignores that file; in your
+# private copy it is COMMITTED (/onboard removes the ignore), so never put an account number or a key in it: setup_check.py refuses both.
 # The push guards read it (leak-guard.sh in a session, git's pre-push hook at every push). Sections: [tickers]
 # case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
 # <file-regex>::<pattern-regex> for verified false positives.

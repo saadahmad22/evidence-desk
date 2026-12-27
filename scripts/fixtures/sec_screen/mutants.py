@@ -49,8 +49,12 @@ MUTANTS = {
         ("    return [{'side': 'liability', 'caption': f'Finance lease liabilities (", "    return [] and [{'side': 'liability', 'caption': f'Finance lease liabilities ("),
     'an XBRL lease loses the record that carries it (the E-line would have nothing to quote)':
         ("'via': 'xbrl_fact', 'source': (sources or {}).get(t)}", "'via': 'xbrl_fact', 'source': None}"),
-    'any failed lease lookup reads as "the filer has none" (a timeout turns debt into zero)':
-        ("            if e.code != 404:\n                raise\n", "            pass\n"),
+    'a filing whose XBRL is refused reads as "the filer has no lease" (a refusal turns debt into zero)':
+        ("    names = [x.get('name', '') for x in json.loads(get(base + 'index.json', ua))['directory']['item']]\n",
+         "    try:\n        names = [x.get('name', '') for x in json.loads(get(base + 'index.json', ua))['directory']['item']]\n"
+         "    except urllib.error.HTTPError:\n        return {'url': base, 'body': '', 'facts': {}}\n"),
+    'a filing index that names no XBRL file reads as "the filer has no lease"':
+        ("        raise ValueError(f'{len(inst)} instance files in the filing index')\n", "        return {'url': base, 'body': '', 'facts': {}}\n"),
     'a row that names a lease does not stop the XBRL add (double count)':
         ("            any(l['class'] in ('debt', 'lease', 'review') and re.search(r'lease',", "            any(False and re.search(r'lease',"),
     "a capitalization sheet's equity total does not close the equity block (WTRG, YORW and two other utilities: debt $0)":

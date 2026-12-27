@@ -79,7 +79,7 @@
   "finance_lease":               {"block": ["B1"], "screen_class": "finance_lease", "sub_class": null},
   "operating_lease":             {"block": ["B1"], "screen_class": "operating_lease", "sub_class": null},
   "lease_unspecified":           {"block": ["B1"], "screen_class": "lease", "sub_class": null},
-  "exp_interest":                    {"block": ["B3"], "screen_class": null, "sub_class": null, "note": "interest expense, an expenditure a set counts beside its revenue lines (`expense_lines`); the SEC screen does not emit it"},
+  "exp_interest":                    {"block": ["B3"], "screen_class": null, "sub_class": null, "note": "interest expense, an expenditure a set counts beside its revenue lines (`expense_lines`); the SEC screen reads it from the XBRL of the filing with `--facts`"},
   "rev_core":                    {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
   "rev_interest":                {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},
   "rev_late_charges":            {"block": ["B3"], "screen_class": "revenue", "sub_class": "revenue_classification"},

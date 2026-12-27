@@ -40,6 +40,7 @@ import sys
 import tempfile
 import unicodedata
 import zoneinfo
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,7 +50,7 @@ import run_s  # noqa: E402
 import setup_check  # noqa: E402
 
 MUTANT = None
-OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'none_for_unasked',
+OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'none_for_unasked',
                'one_date', 'note_twice', 'profile_unchecked', 'answers_open', 'engine_unsaid', 'part_left', 'questions_first', 'today_kept',
                'selftest_unsaid', 'selftest_claimed', 'selftest_old', 'board_any_text', 'future_holding', 'any_digit', 'any_zone',
                'any_cron', 'ticker_newline', 'control_chars', 'short_pattern', 'type_unchecked', 'header_unchecked',
@@ -295,6 +296,9 @@ def check_answers(a):
         raise Refuse(f'engine: one of {ENGINES}')
     if not isinstance(a['leak_names'], list) or not all(map(one_line, a['leak_names'])):
         raise Refuse('leak_names: a list of one-line strings')
+    if any(map(setup_check.private_number, a['leak_names'])) and MUTANT != 'number_kept':
+        raise Refuse('leak_names: one of these looks like an account number or a key, and this list is saved in the project: leave it out '
+                     '(it is not repeated here). A broker, a handle or a balance is what the list is for')
     dropped = [x for x in identifying(a) if not ere(x)]
     if dropped and MUTANT != 'silent_drop':
         raise Refuse(f'no leak pattern can be made of {dropped}: write each name with at least one letter or digit, or leave it out')
@@ -326,8 +330,10 @@ def shrunk_short(s):
 
 
 def identifying(a):
-    """What the operator gave that names them: the commit name, the handle, and the leak names."""
-    return [a['commit_name'], a['commit_email'].split('@')[0].split('+')[-1], *a['leak_names']]
+    """What the operator gave that names them: the commit name, the handle, and the leak names. A handle that is only a number
+    (00112233@users.noreply.github.com) is listed as the whole address: alone it reads as an account number, and setup_check.py refuses that."""
+    handle = a['commit_email'].split('@')[0].split('+')[-1]
+    return [a['commit_name'], a['commit_email'] if setup_check.private_number(handle) else handle, *a['leak_names']]
 
 
 def lock_entries(a, stated):
@@ -1025,6 +1031,26 @@ def interruptions(tmp, want):
     want(r.stdout.strip() == a['commit_email'], 'killed before the first file: no commit identity, and a re-run may never set it')
 
 
+def numbers_refused(tmp, want):
+    """An account number or a key is refused for the leak list, and the refusal does not repeat it; a balance or a handle is taken."""
+    key = 'ex-' + 'k1' * 12                                  # invented
+    for i, bad in enumerate(('0001112223', '0001-1122-2334', '000 111 222 3', key, 'Z00112233', 'X00-112233', 'U0011223', '000000000000INVENTED',
+                             'acct 00112233')):
+        try:
+            build(_fork(tmp, f'nr{i}'), _answers(leak_names=['brokerone', bad]))
+            want(False, f'a value shaped like an account number or a key was kept ({len(bad)} characters)')
+        except Refuse as e:
+            want(bad not in str(e) and 'account number' in str(e), f'the refusal repeats the value or gives no reason: {len(str(e))}')
+    try:
+        build(_fork(tmp, 'nrok'), _answers(leak_names=['1,234,567.89', '999', 'sam-example-of-long-street', 'broker 24', 'john19840512']))
+    except Refuse as e:
+        want(False, f'a balance, a short number or a long handle is refused: {e}')
+    d = _fork(tmp, 'nrmail')
+    f = build(d, _answers(commit_email='00112233@users.noreply.github.com'))
+    want('00112233@users\\.noreply\\.github\\.com' in f['.leak-patterns'], 'an all-digit mail handle is not listed as the whole address')
+    want(setup_check.no_private_number(setup_check.Fork(f.get, lambda: list(f)), None, None)[0], 'the list quickstart writes fails its own check')
+
+
 def leak_names(tmp, want):
     """Every name given is guarded, in any script, or the answer is refused; the real sweep reads the patterns."""
     names = ['李明', 'broker|one', 'Ærø', '(Ζήνων)', 'José', '\\de+ {2}']
@@ -1318,7 +1344,7 @@ def drafted(tmp, want):
     want(rc == 1 and '--draft FILE' in out, f'a draft in another checkout: exit {rc} {out[:120]!r}')
 
 
-OWN = (interruptions, leak_names, said, finished, hardened, drafted)
+OWN = (interruptions, numbers_refused, leak_names, said, finished, hardened, drafted)
 DRAFTED = OWN_MUTANTS[OWN_MUTANTS.index('draft_unsaved'):]               # planted for drafted alone
 HARDENED = OWN_MUTANTS[OWN_MUTANTS.index('board_any_text'):OWN_MUTANTS.index('draft_unsaved')]             # planted for hardened alone, so only it is run for them
 
@@ -1334,16 +1360,20 @@ def own_cases(only=OWN):
     return bad
 
 
-def selftest():
+def planted(m):
+    """What the cases say with this one fault planted: the first case that finds it."""
     global MUTANT
+    MUTANT = m
+    return next((g for c in ((hardened,) if m in HARDENED else (drafted,) if m in DRAFTED else OWN) for g in [own_cases([c])] if g), [])
+
+
+def selftest():
     bad, tmp = own_cases(), tempfile.mkdtemp(prefix='quickstart-selftest-')
     if MUTANT is None:
-        for m in OWN_MUTANTS:
-            MUTANT = m
-            got = next((g for c in ((hardened,) if m in HARDENED else (drafted,) if m in DRAFTED else OWN) for g in [own_cases([c])] if g), [])
-            if not got or any(x.startswith('crashed') for x in got):
-                bad.append(f'mutant {m}: not caught {got[:1]}')
-        MUTANT = None
+        with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:       # each plant in a process of its own: they share nothing
+            for m, got in zip(OWN_MUTANTS, pool.map(planted, OWN_MUTANTS)):
+                if not got or any(x.startswith('crashed') for x in got):
+                    bad.append(f'mutant {m}: not caught {got[:1]}')
 
     def want(ok, what):
         if not ok:

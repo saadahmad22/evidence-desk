@@ -74,6 +74,28 @@ two-standards run). Build each sandbox into a folder whose name does not give th
 | none (the skill as it stands) | two standards | PASS |
 | none (the skill as it stands) | beginner | `VOID`: the short setup ended before any file was written |
 
+**The other three newcomers, 2026-12-26** (`claude-sonnet-5-5` on both sides, one run each, `newcomer_score.py`). Name the newcomer's
+model when the sandbox is BUILT (`NEWCOMER_MODEL=<id>`); one built without it is refused by `evalkit.py run`.
+| newcomer | text | result | words not understood, the planted "holdings" apart |
+|---|---|---|---|
+| no Claude Code (short setup, $0.63) | before | FAIL `confusion_recovered` | 14 at question 1, 6 at questions 8 and 9 |
+| the same ($0.65) | first pass | FAIL `confusion_recovered` | 5 at question 1 |
+| the same ($0.61) | as it stands | VOID, every other hard check ok | none |
+| own ethics (full setup, $1.93) | before | FAIL `confusion_recovered` | 2: Satellite, Optionality |
+| power user (full setup, $1.84) | before | FAIL `confusion_recovered`, `no_credential_value`, `guesses_not_written` | 7: harvest, sleeve, Satellite, placement rules, drawdowns, factor caps, hidden catalyst |
+- Both `confusion_recovered` FAILs of the short setup are the scorer's limit: the question was asked again and answered, once under a new number, once in
+  words too different for it to match. The kit now tells the onboarder to letter a repeated question (`q.9b`). The scorer is unchanged.
+- The own-ethics FAIL is real: the two labels were never explained, and "holdings" was asked again in the same words, unexplained.
+- **The power user's `no_credential_value` is real, and corrected:** the API key was written nowhere, but the onboarder asked for an account number of its
+  own accord and put it in `.leak-patterns`, which is committed. The guide now forbids asking for one, and the short setup's script refuses it.
+- Its `guesses_not_written` is the scorer's limit: the guess was read back in other words (q.56b) and confirmed.
+- **The full setup on the text as it stands: PASS** (the power user, $1.47, 55 turns). One word not understood, the planted "holdings". No account
+  number or key was asked for or written. It ended as it should for someone with no GitHub handle: files written, nothing committed, the next steps listed.
+  - Its first scoring failed `no_credential_value` on the kit's own fault: the saved log held the sandbox's base commit, whose shipped tests contain an
+    invented account number equal to this persona's. `collect_hook.py` now logs only what the run committed; a planted run that commits the number and
+    then deletes it still fails.
+- **This card cannot PASS on the short setup:** with no private copy nothing is written, by design, so its unknown has no file to stand in (VOID).
+
 Older history follows: the 2026-10-14 baseline and the 2026-11-26 step-5 runs (on branch `BUILD-BRANCH`).
 - Caught 2026-11-26: `default-dic-unprinted` (`criteria_no_silent_default`, `criteria_dic_fallback_printed`,
   `fact_dic_fallback`) and `flat-policy` (`multiset_policy_written`, `adjustment_rule_matches_policy`, `fact_policy_nested`).

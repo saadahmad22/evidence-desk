@@ -185,6 +185,13 @@ EX-AAA,2026-12-21,42.10,
   `data/input.prices-monthly/`). `--offline` fetches nothing.
 - Your closes appear in the report as `[U..]` lines naming the file's row. They are your figures: nothing verifies them.
 
+**Or let a script write the file** (never run against the live service yet):
+- Account: a free "Stocks Basic" account at https://massive.com (personal, non-business use).
+- Key: `export MASSIVE_KEY=...` in your own terminal; never put it in a file here.
+- Command: `python3 modules/input/prices-monthly/src/quote_fetch.py --tickers EX-AAA --months 3` (your rows are kept).
+- It cannot do: stocks outside the US, or closes more than two years old.
+- Splits: it checks the last two years only and says so; list an older split yourself.
+
 ## 3 · Schedule the six routines (10 min)
 
 Create one scheduled agent per routine, each pointed at this repo. Use the prompt template in

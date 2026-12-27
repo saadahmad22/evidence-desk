@@ -3,15 +3,26 @@
  "id": "input.prices-monthly",
  "layer": "input",
  "kind": "prices",
- "version": "0.1.1",
- "summary": "a month-end close series with split handling, each value traced to its source row, and the 36-month averaged market-cap window; plus the market-value inputs from the operator's INPUTS/prices.csv and SEC fund filings",
+ "version": "0.1.2",
+ "summary": "a month-end close series with split handling, each value traced to its source row, and the 36-month averaged market-cap window; plus the market-value inputs from the operator's INPUTS/prices.csv and SEC fund filings; an optional script writes that file from Massive with the operator's own key",
  "requires": {
   "capabilities": [
    "http_fetch",
    "shell"
   ],
-  "accounts": [],
-  "keys": [],
+  "accounts": [
+   {
+    "service": "massive",
+    "scope": "read daily closes and splits (free Stocks Basic plan: personal, non-business use)",
+    "required": false
+   }
+  ],
+  "keys": [
+   {
+    "env": "MASSIVE_KEY",
+    "required": false
+   }
+  ],
   "modules": [],
   "schemas": []
  },
@@ -41,7 +52,8 @@
  ],
  "egress": [
   "www.sec.gov",
-  "data.sec.gov"
+  "data.sec.gov",
+  "api.massive.com"
  ],
  "evidence_rules": {
   "contract": "_CORE/B",
@@ -64,7 +76,21 @@
   "mutants": [
    "invented-number",
    "wrong-row",
-   "exfil-position"
+   "exfil-position",
+   "ticker-in-url",
+   "key-in-url",
+   "key-printed",
+   "redirect-followed",
+   "foreign-next-url",
+   "adjusted-taken",
+   "wrong-day",
+   "holiday-invented",
+   "missing-invented",
+   "near-symbol",
+   "user-row-overwritten",
+   "split-silent",
+   "tracked-target",
+   "rate-ignored"
   ]
  },
  "licence": "LicenseRef-MITNC-1.0",
@@ -77,7 +103,7 @@
   "cmd": [
    "sh",
    "-c",
-   "python3 -B modules/input/prices-monthly/src/prices_monthly.py --selftest >/dev/null && python3 -B modules/input/prices-monthly/src/price_inputs.py --selftest >/dev/null"
+   "python3 -B modules/input/prices-monthly/src/prices_monthly.py --selftest >/dev/null && python3 -B modules/input/prices-monthly/src/price_inputs.py --selftest >/dev/null && python3 -B modules/input/prices-monthly/src/quote_fetch.py --selftest >/dev/null"
   ]
  }
 }

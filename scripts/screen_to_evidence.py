@@ -16,6 +16,7 @@ Nothing here decides a verdict and nothing invents a number: a figure with no E-
 labelled so, never DIC's. `recheck` also reads the price lines: `[Un]` is a row of the operator's own file.
 
   screen_to_evidence.py IN_DIR --out-dir OUT [--start N]     writes OUT/evidence.md and OUT/screen.json; exit 0, 1 on any error
+  screen_to_evidence.py --judge SET OUT                     each ticker's tests under one set, from OUT/screen.json (inputs of `--facts`)
   screen_to_evidence.py --recheck OUT                        recompute every sum and ratio from the E-lines; exit 0 or 1
   screen_to_evidence.py --selftest [--mutant NAME]           one planted defect per rule; a mutant must make it print `selftest FAIL`
 An unreadable, empty or malformed input is an error, never an empty report.
@@ -38,6 +39,7 @@ REVIEW = {('asset', 'review'), ('liability', 'review')}
 SHOWN = {('liability', 'operating_lease')}              # printed, never counted under DIC (blocks.json B1 excluded_lines)
 EVAL_LINES = {'ib': 'deposits_interest_bearing', 'debt': 'loans', 'hybrid': 'hybrid', 'finance_lease': 'finance_lease',
               'lease_unspecified': 'lease_unspecified'}
+FACT_INPUTS = ('book_equity', 'book_equity_total', 'exp_interest')          # sec_balance_sheet_screen.py --facts
 NOTOOL = 'N/A·NOTOOL (no INPUTS/prices.csv: the market-value tests are not decided here; SETUP.md, the price file)'
 
 
@@ -51,10 +53,16 @@ def printed(value, scale):
     return f'{x:,.0f}' if abs(x - round(x)) < 1e-9 else f'{x:,.3f}'.rstrip('0').rstrip('.')
 
 
-def eline(eid, url, quote, value, subject, as_of):
+def eline(eid, url, quote, value, subject, as_of, more=''):
     q = quote.replace('"', "'")
     return (f'[{eid}] tool=script module={MODULE} kind=filing access=public url={url} quote="{q}" '
-            f'value={value:.0f} subject={subject} as_of={as_of}')
+            f'value={value:.0f} subject={subject} as_of={as_of}{more}')
+
+
+def _carries(x):
+    """The fact's XBRL element holds its tag and its value."""
+    m = re.fullmatch(r'<(?:[\w.-]+:)?([\w.-]+)\b[^>]*>\s*(-?\d+(?:\.\d+)?)\s*</[^>]+>', x.get('quote') or '')
+    return bool(m) and m.group(1) == x['tag'].split(':')[-1] and float(m.group(2)) == x['value']
 
 
 def need(d, key, where):
@@ -88,7 +96,7 @@ def convert_one(r, n):
         if row and row.get('via') == 'xbrl_fact' and MUTANT != 'xbrl_on_face':
             src = row.get('source') or {}
             page, quote = src.get('url'), src.get('quote') or ''
-            if MUTANT != 'xbrl_unsourced' and not (page and re.search(rf'"val":\s*{value:.0f}\b', quote)):
+            if MUTANT != 'xbrl_unsourced' and not (page and _carries({'tag': row.get('tag') or '', 'value': value, 'quote': quote})):
                 raise InputError(f'{tk}: {caption}: an XBRL value with no source record that carries it; run the screen again')
         elines.append(eline(eid, page, quote, value, tk, as_of))
         return eid
@@ -111,6 +119,27 @@ def convert_one(r, n):
         elif key in SHOWN:
             eid = add(l['caption'], l['value'], l)
             gaps.append(f'not counted: {l["caption"]} [{eid}] is an operating lease (never in the DIC debt numerator)')
+    facts, fact_calcs = {}, []                                  # --facts: equity and interest expense, each from its own XBRL record
+    for name in FACT_INPUTS if 'fact_inputs' in r else ():
+        d = r['fact_inputs'].get(name) or {'na': 'N/A·NOTFOUND: the screen file has no entry for it'}
+        if 'na' in d:
+            gaps.append(f'{d["na"]} [{name}]')
+            continue
+        expr = ''
+        for sign, x in d['parts']:
+            if not (x.get('url') and _carries(x)):
+                raise InputError(f'{tk}: {name}: an XBRL fact with no record that carries it; run the screen again')
+            elines.append(eline(f'E{n}', x['url'], x['quote'], x['value'], tk, x['end'],
+                                f' tag={x["tag"]} period={x["start"] + ".." if x.get("start") else ""}{x["end"]}'))
+            expr += ('-' if sign < 0 else '+' if expr else '') + f'E{n}'
+            n += 1
+        facts[name] = d['value'] if MUTANT != 'fact_invented' else d['value'] + 1
+        fact_calcs.append({'name': name, 'expr': expr, 'value': facts[name]})
+        if d.get('note'):
+            gaps.append(f'{name}: {d["note"]}')
+    if 'exp_interest' in facts:
+        gaps.append('N/A·NOTFOUND: no revenue line is read here, so a test of interest expense against revenue is not decided '
+                    '(give `revenue` only together with its interest income and other counted lines: a line left out reads as zero)')
     for c in r.get('checks') or []:
         gaps.append(f'screen check: {str(c)[:200]}')
         if str(c).startswith('finance-lease XBRL lookup failed'):
@@ -122,6 +151,24 @@ def convert_one(r, n):
         s = sum(v for _, v in rows_g)
         calcs.append({'name': f'{g}_total', 'expr': '+'.join(ids(g)), 'value': s})
         company['lines'][EVAL_LINES[g]] = s
+    calcs += fact_calcs
+    held = None
+    if facts:
+        import run_s                                            # its table says which open check leaves which test undecided (it imports this file)
+        put = lambda lines: dict(company, lines=dict(lines, **{k: v for k, v in facts.items() if k.startswith('exp_')}),
+                                 **{k: v for k, v in facts.items() if not k.startswith('exp_')})
+        still = [str(c)[:120] for c in r.get('checks') or [] if 'IFRS captions' in str(c) or run_s.undecided(str(c))]
+        more = {}
+        for l in lines:
+            if (l.get('side'), l.get('class')) in REVIEW:
+                k = run_s.REVIEW_AS[l['side']]
+                more[k] = more.get(k, 0) + l['value']
+        if (still or more) and MUTANT != 'open_ignored':
+            held = {'low': put(company['lines']), 'high': put({k: company['lines'].get(k, 0) + more.get(k, 0) for k in {**company['lines'], **more}}), 'open': still}
+            gaps.append(f'{", ".join(facts)}: printed above and not put in the company file, where a row still to read would count as zero: '
+                        'judge with `screen_to_evidence.py --judge <set>` (both ways; an open check is never a pass)')
+        else:
+            company = put(company['lines'])
     for g in ('debt', 'ib'):
         if g not in groups:
             gaps.append(f'N/A·NOROWS: the balance sheet prints no {"debt" if g == "debt" else "interest-bearing asset"} row counted here')
@@ -137,7 +184,7 @@ def convert_one(r, n):
     if MUTANT == 'invented':
         calcs.append({'name': 'invented', 'expr': ta_id, 'value': ta * 1.01})
     return ({'ticker': tk, 'status': 'READ', 'as_of': as_of, 'elines': elines, 'calcs': calcs, 'gaps': gaps,
-             'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id}, n)
+             'company': company, 'checks': list(r.get('checks') or []), 'ta_id': ta_id, **({'held_inputs': held} if held else {})}, n)
 
 
 def read_inputs(in_dir):
@@ -169,6 +216,9 @@ def render_evidence(recs, sub='###'):
         out += rec['elines']
         for c in rec['calcs']:
             v = c['value']
+            if c['name'] in FACT_INPUTS:                        # an amount, also when it is small, zero or below zero
+                out.append(f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {v:,.0f}')
+                continue
             out.append(f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {v:,.0f}' if abs(v) >= 10 else f'⟨CALC:{c["expr"]}⟩ {c["name"]} = {100 * v:.1f}%')
         out += [f'- {g}' for g in rec['gaps']]
         out.append('')
@@ -204,6 +254,21 @@ def recheck_text(text):
     if not n:
         errs.append('no ⟨CALC⟩ line found: an empty recheck is not a pass')
     return errs
+
+
+def judge(rec, set_id):
+    """{block: status} of one record under one set. Rows still to read are counted and left out, and a difference is BORDERLINE; while a
+    check is open no test reads PASS."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'criteria'))
+    import evaluate
+    ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
+    read = lambda co: {t['block']: t['status'] for t in ev.run(co)['leads'][set_id].get('tests', [])}
+    h = rec.get('held_inputs')
+    if not h:
+        return read(rec['company'])
+    low, high = read(h['low']), read(h['high'])
+    out = {b: low[b] if low[b] == high.get(b) else 'BORDERLINE' for b in low}
+    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()}
 
 
 def run(in_dir, out_dir, start=1):
@@ -280,25 +345,62 @@ def selftest():
     except InputError:
         pass
     # EX-LSE (made up): a finance lease that is an XBRL fact with no row on the statement. Its E-line cites the page that has it.
-    rec = '"end":"2026-06-30","val":25000000,"accn":"0001000001-26-000001"'
-    api = 'https://data.example.org/EX-LSE/FinanceLeaseLiability.json'
+    rec = '<us-gaap:FinanceLeaseLiability contextRef="c-1" decimals="-3" id="f-1" unitRef="usd">25000000</us-gaap:FinanceLeaseLiability>'
+    api = 'https://data.example.org/EX-LSE/ex_htm.xml'
     lse = fixture('EX-LSE')
-    lse['lines'].append({'side': 'liability', 'caption': 'Finance lease liabilities (an XBRL fact)', 'tag': 'ex:Lease',
+    lse['lines'].append({'side': 'liability', 'caption': 'Finance lease liabilities (an XBRL fact)', 'tag': 'us-gaap:FinanceLeaseLiability',
                          'value': 25000000.0, 'class': 'finance_lease', 'via': 'xbrl_fact', 'source': {'url': api, 'quote': rec}})
     x = convert([lse])[0]
     ln = next((e for e in x['elines'] if 'value=25000000 ' in e), '')
     q = re.search(r' url=(\S+) quote="([^"]*)"', ln)
-    served = '{"units":{"USD":[{' + rec + '}]}}'
+    served = '<xbrl>' + rec + '</xbrl>'
     expect('an XBRL value cites the page that carries it, and the quote is on that page',
            (q.group(1), verify_citations.verdict(q.group(2), served)[0]) if q else None, (api, 'VERIFIED'))
     expect('the XBRL lease stays in the debt sum', {c['name']: c['value'] for c in x['calcs']}.get('finance_lease_total'), 25000000.0)
-    for label, src in (('no source', None), ('a source that does not carry the value', {'url': api, 'quote': '"val":1'})):
+    for label, src in (('no source', None), ('a source that does not carry the value', {'url': api, 'quote': rec.replace('25000000', '1')})):
         lse['lines'][-1]['source'] = src
         try:
             convert([lse])
             bad.append(f'an XBRL value with {label} was written as evidence')
         except InputError:
             pass
+    # --facts (invented): two equities, one of them worked out, and interest expense; then judged by a set that divides by book equity
+    fact = lambda tag, v, start=None: {'tag': f'us-gaap:{tag}', 'value': float(v), 'start': start, 'end': '2026-06-30', 'url': 'https://data.example.org/ex_htm.xml',
+                                       'quote': f'<us-gaap:{tag} contextRef="c-1" decimals="-3" id="f-1" unitRef="usd">{v}</us-gaap:{tag}>'}
+    eq, out_, ie = fact('StockholdersEquity', 1200000000), fact('MinorityInterest', 100000000), fact('InterestExpense', 9000000, '2026-01-01')
+    fx = dict(fixture('EX-FCT'), fact_inputs={'book_equity': {'value': 1.2e9, 'parts': [[1, eq]]}, 'book_equity_total': {'value': 1.3e9, 'parts': [[1, eq], [1, out_]]},
+                                              'exp_interest': {'value': 9e6, 'parts': [[1, ie]]}})
+    fx['checks'], fx['lines'] = [], [l for l in fx['lines'] if l['class'] != 'review']      # nothing left to read
+    y = convert([fx])[0]
+    expect('--facts: the company file holds the three inputs', (y['company'].get('book_equity'), y['company'].get('book_equity_total'),
+                                                                y['company']['lines'].get('exp_interest')), (1.2e9, 1.3e9, 9e6))
+    ln = next(x for x in y['elines'] if 'InterestExpense' in x)
+    expect('--facts: the quote verifies on the filing, and not on one that prints another value',
+           [verify_citations.verdict(re.search(r'quote="([^"]*)"', ln).group(1), f'<xbrl>{ie["quote"].replace("9000000", v)}</xbrl>')[0] == 'VERIFIED' for v in ('9000000', '9100000')], [True, False])
+    expect('--facts: revenue is not put there (a revenue line left out would read as zero and pass)', 'revenue' in y['company'], False)
+    expect('--facts: every input rechecks from its own E-lines', recheck_text(render_evidence([y])), [])
+    expect('--facts: an E-line names its tag and its period', any(' tag=us-gaap:InterestExpense period=2026-01-01..2026-06-30' in e for e in y['elines']), True)
+    expect('--facts: a set that divides by book equity is judged from the script-made file; its revenue test stays unread', judge(y, 'jo-iftaa-ase'),
+           {'B1': 'PASS', 'B2': 'PASS', 'B3': 'N/A·NOTFOUND'})
+    expect('without --facts the same set reads N/A throughout', set(judge(convert([fixture()])[0], 'jo-iftaa-ase').values()), {'N/A·NOTFOUND'})
+    gap = dict(fx, fact_inputs=dict(fx['fact_inputs'], book_equity_total={'na': 'N/A·REVIEW: a row to read'}))
+    z = convert([gap])[0]
+    expect('--facts: an input the filing does not give is a typed gap, is not in the file, and the test is not decided',
+           ('book_equity_total' in z['company'], 'N/A·REVIEW: a row to read [book_equity_total]' in z['gaps'], judge(z, 'jo-iftaa-ase')['B1']), (False, True, 'N/A·NOTFOUND'))
+    big = dict(fx, lines=fx['lines'] + [{'side': 'asset', 'caption': 'Long-term investments', 'tag': 'ex:Tag', 'value': 90000000.0, 'class': 'review', 'via': None}],
+               checks=['read the note before counting: Long-term investments'])
+    w = convert([big])[0]
+    expect('--facts: a row still to read keeps the inputs out of the company file, and moves the test over its line: BORDERLINE',
+           ('book_equity' in w['company'], judge(w, 'jo-iftaa-ase')['B1']), (False, 'BORDERLINE'))
+    fgn = convert([dict(fx, lines=[l for l in fx['lines'] if l['class'] == 'other'], checks=['20-F: IFRS captions — the classes are less reliable; read the statement'])])[0]
+    expect('--facts: debt rows the screen could not class do not read as no debt: never a PASS', (judge(fgn, 'jo-iftaa-ase')['B1'], 'book_equity' in fgn['company']), ('BORDERLINE', False))
+    lost = convert([dict(fx, lines=fx['lines'] + [{'side': 'liability', 'caption': 'Bank loan', 'tag': 'ex:Tag', 'value': 4e8, 'class': 'debt', 'via': None}], checks=['a check this script does not know'])])[0]
+    expect('--facts: a FAIL stands while a check is open', judge(lost, 'jo-iftaa-ase')['B1'], 'FAIL')
+    try:
+        convert([dict(fx, fact_inputs={'book_equity': {'value': 5.0, 'parts': [[1, dict(eq, quote=ie['quote'])]]}})])
+        bad.append('--facts: a fact whose record does not carry its value was written as evidence')
+    except InputError:
+        pass
     recs2 = convert([fixture()])
     expect('a clean run rechecks clean (an invented figure would not)', recheck_text(render_evidence(recs2)), [])
     shutil.rmtree(d, ignore_errors=True)
@@ -323,6 +425,13 @@ def main(argv):
                 print('refused: ' + e)
             print('recheck ok' if not errs else f'{len(errs)} refusal(s)')
             return 1 if errs else 0
+        if argv[:1] == ['--judge']:
+            for rec in json.loads(Path(argv[2], 'screen.json').read_text(encoding='utf-8'))['tickers']:
+                got = judge(rec, argv[1]) if rec['company'] else {}
+                print(f'{rec["ticker"]} {argv[1]}: ' + (' · '.join(f'{b} {v}' for b, v in got.items()) or rec['status']))
+                for c in (rec.get('held_inputs') or {}).get('open', []):
+                    print(f'  open: {c}')
+            return 0
         if len(argv) >= 3 and argv[1] == '--out-dir':
             start = int(argv[argv.index('--start') + 1]) if '--start' in argv else 1
             recs = run(argv[0], argv[2], start)

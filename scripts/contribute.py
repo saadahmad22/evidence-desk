@@ -572,6 +572,9 @@ def selftest():
     with tempfile.TemporaryDirectory() as tt:
         template = Path(tt)
         build_fixture(template)
+        for r in ('up.git', 'fork'):            # one pack each: unpacked, every case copied and deleted about 1,600 object files
+            subprocess.run(['git', 'repack', '-a', '-d', '-q'], cwd=template / r, check=True, capture_output=True)
+            subprocess.run(['git', 'prune-packed', '-q'], cwd=template / r, check=True, capture_output=True)
         numbered = list(enumerate(cases))
         alone = [c for c in numbered if '(gate 6)' in c[1][0]]          # it sets the process's environment
         with ThreadPoolExecutor(max_workers=6) as pool:

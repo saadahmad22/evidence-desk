@@ -408,10 +408,58 @@ def adjustment_rule_matches_policy(fork, cat, key):
     return bool(re.search(want, v)), f'STANDARD RULE: {v!r} (want /{want}/)'
 
 
+# ------------------------------------------------------------------ no account number and no key in a committed file
+SEP = r'[\s_\-\u2010-\u2015\u2212]+'
+
+
+def private_number(x):
+    """THE test of quickstart.py and of no_private_number: is this shaped like an account, card or phone number, or like a key?
+    A number: seven digits or more, spaces and dashes apart, with up to three letters before and up to ten after (Z00..., U00...),
+    or an IBAN. A key: 24 letters, digits, dashes or more in one piece, four of them digits. A number written after a word
+    (`acct 00...`) counts too. A balance has a point or a comma and is not one; `999` and a handle such as `john19840512` are not."""
+    x = x.strip()
+    for t in [x, *re.split(r'[\s:#=]+', x)]:
+        bare = re.sub(SEP, '', t)
+        if re.fullmatch(r'[A-Za-z]{0,3}\d{7,}[A-Za-z]{0,10}', bare) or re.fullmatch(r'[A-Z]{2}\d{2}[A-Z]{0,4}\d{8,}[A-Z0-9]*', bare):
+            return True
+        if re.fullmatch(r'[A-Za-z0-9_\-]{24,}', t) and len(re.findall(r'\d', t)) >= 4:
+            return True
+    return False
+
+
+def plain_pieces(pattern):
+    """The alternatives of one .leak-patterns line as the text they match: `\\-` is a dash, `[ .-]?` a space, `[.,]` a comma."""
+    def cls(m):
+        c = m.group(1).replace('\\', '')
+        if re.search(r'[^\W_]', c):
+            return re.search(r'[^\W_]', c).group()
+        return ' ' if re.search(r'[\s_\-]', c) else ','
+    p = re.sub(r'\\[bB<>]', '', pattern).replace(r'\s', ' ')
+    p = re.sub(r'\[((?:\\.|[^\]\\])+)\]', cls, p)
+    p = re.sub(r'\(\?[:=!]|(?<!\\)[()?*+^$]', '', p)
+    return [re.sub(r'\\(.)', r'\1', x) for x in re.split(r'(?<!\\)\|', p)]
+
+
+def no_private_number(fork, cat, key):
+    t = fork.read('.leak-patterns')
+    if t is None:
+        return None
+    part, bad = '', []
+    for i, ln in enumerate(t.splitlines(), 1):
+        s = ln.strip()
+        if s in ('[scope]', '[tickers]', '[names]', '[exempt]'):
+            part = s
+        elif part in ('[tickers]', '[names]') and s and not s.startswith('#') and any(map(private_number, plain_pieces(s))):
+            bad.append(str(i))
+    if bad:                              # the value is never printed: this line is read aloud and pasted
+        return False, f'.leak-patterns line {", ".join(bad)} holds what looks like an account number or a key, and the file is committed: take it out'
+    return True, 'no account number and no key among the leak patterns'
+
+
 CHECKS = [ops_modules_lock_valid, cap_no_ungranted, cap_browser_off, criteria_sets_in_catalogue, criteria_sets_exact,
           criteria_no_silent_default, multiset_policy_written, policy_line_valid, thresholds_answered,
           ethics_placement_written, tuned_set_local, disposal_rule_written, fund_holdings_row_written,
-          investment_case_setting, adjustment_rule_matches_policy]
+          investment_case_setting, adjustment_rule_matches_policy, no_private_number]
 
 
 def run(fork, cat, key=None):
@@ -447,6 +495,12 @@ def _fixture_catalogue(tmp):
     return Catalogue(root)
 
 
+# invented: everything the list is for, none of it a number or a key
+LEAKS_OK = ('# your list\n[scope]\nprivate_fork: true\n[tickers]\nEXAA|EXBB\n[names]\n'
+            r'sam[ ._-]?example|sam\.example|brokerone|broker 24|1,234,567\.89|1[.,]?234[.,]?567|999|sam-example-of-long-street|john19840512'
+            '\n[exempt]\nREFERENCE/notes_2026-01-02\\.md::brokerone\n')
+
+
 def _good(cat):
     """A fork that passes every check: DIC + AAOIFI + MSCI ranked with a thresholds answer, an ethical overlay with a disposal
     rule, a tuned publisher set, a fund-holdings row."""
@@ -467,6 +521,7 @@ def _good(cat):
         'INPUTS/sources.md': '| EX-ETF1 holdings | module: input.fund-holdings-file@0.1.0 | https://issuer.example/holdings.csv |\n',
         'OPERATOR.md': '## Environment\n- stated: run chat, http_fetch, shell, repo_write\n## Tooling\n- BROWSER: none\n',
         'LEDGER/adjustment.md': 'STANDARD RULE: larger amount (dic-screen, aaoifi-ss21, msci-islamic-m)\n',
+        '.leak-patterns': LEAKS_OK,
         'modules.lock.json': json.dumps(lock),
         'criteria/sets/ethics-defence/0.1.0/blocks.json': json.dumps(defence),
         'criteria/sets/pub-ethics+local/0.1.0/blocks.json': json.dumps(tuned),
@@ -518,6 +573,8 @@ PLANTS = {  # check -> (what is planted, files -> files, key -> key, the reason 
     'investment_case_setting': ('INVESTMENT CASE: off without the operator\'s answer',
                                 lambda f: _sub(f, 'INPUTS/portfolio.md', 'INVESTMENT CASE: required', "INVESTMENT CASE: off (operator's setting, 2026-01-01)"), None, 'want required'),
     'adjustment_rule_matches_policy': ('a STANDARD RULE other than the key\'s', lambda f: _sub(f, 'LEDGER/adjustment.md', 'larger amount', 'each owed'), None, '(want /larger amount/)'),
+    'no_private_number': ('an account number among the leak names', lambda f: _sub(f, '.leak-patterns', 'brokerone|', 'brokerone|Z00112233|'), None,
+                          'line 7 holds'),
 }
 
 
@@ -539,6 +596,15 @@ EXTRA_PLANTS = [
      lambda f: {**f, 'INPUTS/standard.md': 'SETS: <pending q.11>\n' + f['INPUTS/standard.md']}, None, 'no SETS: line'),
     ('disposal_rule_written', 'a fork file with a line headed PURIFICATION beside a disposal rule',
      lambda f: {**f, 'INPUTS/zz_note.md': '## PURIFICATION\n- 2% of income\n'}, None, 'headed PURIFICATION'),
+] + [
+    ('no_private_number', what, (lambda a, v: lambda f: _sub(f, '.leak-patterns', a, a + '|' + v))(a, v), None,
+     f'line {5 if a == "EXBB" else 7} holds')
+    for a, what, v in (
+        ('brokerone', 'a letter, digits, an escaped dash', r'X00\-112233'), ('brokerone', 'a letter and seven digits', 'U0011223'),
+        ('brokerone', 'digits with a word after them', '000000000000INVENTED'), ('brokerone', 'digits with a class for the gap', '0001[ -]?1122[ -]?2334'),
+        ('brokerone', 'a number after a word', 'acct[ :#]?00112233'), ('brokerone', 'a grouped alternative', '(?:0001112223)'),
+        ('brokerone', 'an IBAN', 'GB00 EXAM 0000 0011 2233 44'), ('brokerone', 'a key', 'ex\\-' + 'k1' * 12),
+        ('EXBB', 'an account number among the tickers', '0001112223'))
 ]
 
 
@@ -567,6 +633,10 @@ def selftest():
         ok_cli = rc_clean == 0 and rc_bad == 1
         n_ok += ok_cli
         print(f"  {'CAUGHT' if ok_cli else 'MISSED'} command line on a fork directory: clean exits {rc_clean}, a defect exits {rc_bad} (want 0 and 1)")
+        said = no_private_number(_fork(_sub(files, '.leak-patterns', 'brokerone|', 'brokerone|Z00112233|')), cat, key)[1]
+        ok_quiet = '00112233' not in said
+        n_ok += ok_quiet
+        print(f"  {'CAUGHT' if ok_quiet else 'MISSED'} no_private_number: the finding names the line and does not repeat the value")
         missing = [c.__name__ for c in CHECKS if c.__name__ not in PLANTS]
         for name, what, ff, kf, want in [(n, *v) for n, v in PLANTS.items()] + EXTRA_PLANTS:
             r = dict(run(_fork(ff(files) if ff else files), cat, kf(key) if kf else key))[name]
@@ -591,7 +661,7 @@ def selftest():
         n_ok += ok4
         print(f"  {'CAUGHT' if ok4 else 'MISSED'} criteria_no_silent_default: a religious set's region with none chosen (the ids "
               f"named in prose pass: {r3[0]}; the region fails: {not r4[0]})")
-        total = 4 + len(PLANTS) + len(EXTRA_PLANTS)
+        total = 5 + len(PLANTS) + len(EXTRA_PLANTS)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:

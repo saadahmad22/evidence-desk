@@ -977,6 +977,7 @@ python3 -B scripts/glossary_check.py >"$O" 2>&1; ck $? glossary_check.py "the sh
 python3 -B .claude/skills/onboard/evals/terms_check.py >"$O" 2>&1; ck $? terms_check.py "the shipped tree (every user-facing file): $(tail -1 "$O")"
 python3 -B .claude/skills/onboard/evals/terms_check.py --selftest >"$O" 2>&1; ck $? terms_check.py "--selftest: $(tail -1 "$O")"
 python3 -B scripts/skill-evals/tools/newcomer.py --selftest >"$O" 2>&1; ck $? newcomer.py "--selftest: $(tail -1 "$O")"
+python3 -B .claude/skills/onboard/evals/make_mutants.py --check >"$O" 2>&1; ck $? make_mutants.py "the onboard mutants are built from today's SKILL.md: $(tail -1 "$O")" show
 python3 -B .claude/skills/onboard/evals/newcomer_score.py --selftest >"$O" 2>&1; ck $? newcomer_score.py "--selftest (personas, mutants, planted defects): $(tail -1 "$O")"
 python3 -B scripts/skill-evals/tests/test_headless.py >"$O" 2>&1; ck $? evalkit.py "run --headless fail-closed cases: $(tail -1 "$O")"
 python3 -B scripts/skill-evals/tests/test_headless.py --mutant >"$O" 2>&1; [ $? != 0 ]; ck $? evalkit.py "run --headless mutant (a budget-capped run scored as a success) caught"
@@ -1059,6 +1060,22 @@ done
 # quote_scripts.py (2026-12-25): quotes in Arabic, Japanese, Chinese, Korean, Russian, letter by letter. Its cases, then one rule out at a time.
 python3 -B scripts/quote_scripts.py --selftest >"$O" 2>&1; ck $? quote_scripts.py "--selftest: $(tail -1 "$O")"
 python3 -B scripts/quote_scripts.py --mutants >"$O" 2>&1; ck $? quote_scripts.py "$(tail -1 "$O" | cut -c1-90)"
+# --facts (2026-12-26): book equity and interest expense from the filing's own XBRL; each rule out, one at a time, fails the self-test.
+FD=$(mktemp -d); fp=""
+for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do
+  ( SBS_MUTANT=$m python3 -B scripts/sec_balance_sheet_screen.py --selftest >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
+done
+for m in fact_invented open_ignored open_passes; do
+  ( python3 -B scripts/screen_to_evidence.py --selftest --mutant $m >"$FD/$m" 2>&1; echo $? >"$FD/$m.rc" ) & fp="$fp $!"
+done; wait $fp
+for m in any-member quarter-only nci-row-ignored net-taken rounded-taken; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? sec_balance_sheet_screen.py "mutant caught: $m" show; done
+for m in fact_invented open_ignored open_passes; do [ "$(cat "$FD/$m.rc")" = 1 ]; ck $? screen_to_evidence.py "mutant caught: $m" show; done
+rm -rf "$FD"
+# This script's output runs through a `tee` in the background (its first lines). From bash 5 a `wait` with no process id waits for that
+# `tee` too, which ends only with this script: on Linux the run stopped here for good, on a Mac (bash 3.2) it passed (2026-12-26).
+bare_wait(){ grep -nE '(^|[;&{(]|[|][|]|do|then|else)[[:space:]]*wait[[:space:]]*($|[;&})#]|[|][|])' "$1" | grep -vE '^[0-9]+:[[:space:]]*#'; }
+W1=$(mktemp); printf 'x & done; wait\n' >"$W1"; bare_wait "$W1" >/dev/null; ck $? harness-selftest.sh "the check for a wait with no process id sees one"; rm -f "$W1"
+[ -z "$(bare_wait scripts/harness-selftest.sh)" ]; ck $? harness-selftest.sh "no wait without a process id (it never ends on bash 5)"
 # module_check.py (DESIGN.md §2.4): its selftest must fail when a check is broken. Two mutants, each run on a copy:
 # the egress check (5) switched off, and the private-in-central refusal switched off.
 for mut in "if held & ecaps and not egress:|if False:" "if where == 'central' and m.get('private') is True:|if False:"; do
@@ -1207,12 +1224,19 @@ MD=$(mktemp -d); mn=0; mp=""
 for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:new-check scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise; do
   ( SELFTEST_STOP_AT_FAIL=1 python3 -B "${sm%%:*}" --selftest --mutant "${sm#*:}" >"$MD/$mn.out" 2>&1; echo $? >"$MD/$mn.rc" ) & mp="$mp $!"   # by pid: from bash 5 a bare `wait` also waits for this script's own tee, forever
   mn=$((mn+1)); [ $((mn%4)) = 0 ] && { wait $mp; mp=""; }
-done; wait $mp; mi=0
+done; [ -z "$mp" ] || wait $mp; mi=0
 for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:new-check scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise; do
   mr=$(cat "$MD/$mi.rc" 2>/dev/null); cp "$MD/$mi.out" "$O" 2>/dev/null
   # caught = the selftest ended with exit 1 and says so; a crash (a traceback) proves nothing
   [ "$mr" = 1 ] && ! grep -q '^Traceback' "$O"; ck $? "$(basename "${sm%%:*}")" "mutant caught: ${sm#*:}" show; mi=$((mi+1))
 done; rm -rf "$MD"
+# quote_fetch.py: its self-test on a fake service, then each planted fault. No network.
+QF=modules/input/prices-monthly/src/quote_fetch.py
+python3 -B "$QF" --selftest >"$O" 2>&1; ck $? quote_fetch.py "--selftest: $(tail -1 "$O")" show
+for m in ticker-in-url key-in-url key-printed redirect-followed foreign-next-url adjusted-taken wrong-day holiday-invented missing-invented near-symbol user-row-overwritten split-silent tracked-target rate-ignored; do
+  python3 -B "$QF" --selftest --mutant "$m" >"$O" 2>&1; mr=$?
+  [ "$mr" = 1 ] && ! grep -q '^Traceback' "$O"; ck $? quote_fetch.py "mutant caught: $m" show
+done
 # criteria.valuation-rank and input.sec-companyfacts (step 7d): the lens on its EX-VR fixtures, offline; its fourteen
 # mutants; the fetcher's self-test, and three of its guards broken in a copy (the host test, the User-Agent refusal,
 # the data/ confinement of a written cache).

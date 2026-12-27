@@ -28,6 +28,13 @@ def main(mutant=False):
         res.append(('a RESOLVE placeholder model is refused (2)', evalkit.run_headless(out, 1, True, False, 'claude', model='RESOLVE-AT-BUILD', run=r) == 2))
         res.append(('no --yes-spend is NOT RUN (3), nothing started', evalkit.run_headless(out, 1, False, False, 'claude', model='test-model-id', run=r) == 3 and not hasattr(r, 'cmd')))
         res.append(('--dry-run starts nothing and exits 0', evalkit.run_headless(out, 1, False, True, 'claude', model='test-model-id', run=r) == 0 and not hasattr(r, 'cmd')))
+        (out / 'tools').mkdir()
+        cfg = out / 'tools/config.json'
+        for label, body in (('left at RESOLVE', '{"newcomer": {"model": "RESOLVE-AT-BUILD"}}'), ('missing', '{"newcomer": {"prompt": "p"}}')):
+            cfg.write_text(body)
+            res.append((f'a newcomer model {label} is refused (2), dry run too, nothing started',
+                        [evalkit.run_headless(out, 1, True, d, 'claude', model='test-model-id', run=r) for d in (False, True)] == [2, 2] and not hasattr(r, 'cmd')))
+        cfg.write_text('{"newcomer": {"model": "test-model-id"}}')
         res.append(('an unbuilt sandbox is NOT RUN (3)', evalkit.run_headless(Path(td) / 'none', 1, True, False, 'claude', model='test-model-id', run=r) == 3))
         def missing(cmd, **k): raise FileNotFoundError('claude')
         res.append(('no claude binary is NOT RUN (3)', evalkit.run_headless(out, 1, True, False, 'claude', model='test-model-id', run=missing) == 3))

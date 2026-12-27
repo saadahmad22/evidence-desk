@@ -41,10 +41,10 @@ every time.
 **An answer they cannot give now is left open, never a reason to stop:** go on with the next question; `--keep` goes on listing it. What they
 said before they chose the short setup is an answer too: keep it first, and do not ask it again.
 
-Then ask, one at a time, one line of why each; a word the operator does not know is read from `GLOSSARY.md`.
+Then ask, **one question a message** (8 is one, 9 is two), one line of why each; a word the operator does not know is read from `GLOSSARY.md`.
 
-1. **The profile.** Show `profiles/quick.json`'s summary, then read out every line of its `cannot` list, and `measured`
-   (`null`: "not yet measured"). Another profile → stop here and run SKILL.md.
+1. **The profile.** Read out `profiles/quick.json`'s summary and every line of its `cannot` list, in its words, which are plain ones, and `measured`
+   (`null`: "how much of your plan it uses is not yet measured"). Leave out the word "profile". They want more → stop here and run SKILL.md.
 2. **The name on commits,** and the no-reply email (`<handle>@users.noreply.github.com`).
 3. **The URL of the private copy.** Check `gh repo view --json isPrivate` yourself; anything but `true`, or no copy yet → keep `repo_private`
    as `false`, read out the two steps the script prints (they make one), **and go on with question 4**. Only the write waits. Ask again
@@ -59,12 +59,14 @@ Then ask, one at a time, one line of why each; a word the operator does not know
    default)." The S job runs `dic-screen` only today; an operator who wants another takes SKILL.md. Under DIC the market-cap
    tests need their own `INPUTS/prices.csv`. Read the answer back.
 7. **Each fund's certifying board,** pre-read from `REFERENCE/` and confirmed (SKILL.md q.10). No named board → `null`.
-8. **Is `SEC_USER_AGENT` set** where the S job runs? Never write or ask for its value.
-9. **Where the S job runs** (`manual`, or a UTC cron the operator chooses), and which engine runs the reading pass
-   (`claude-code-plan`, `claude-code-key`, `messages-api`, or none). Say first that the pass reads findings central holds on their names
+8. **Is `SEC_USER_AGENT` set** where the S job runs? Never write or ask for its value. Ask it as: *"The SEC, the US regulator, wants every script
+   that reads its site to say who is asking. Has anyone put that line on this computer yet? 'I don't know' is a complete answer."*
+9. **Where the S job runs** (`manual`, or a UTC cron the operator chooses): *"Will you start the check yourself, or should it run on a set day?"*
+   **Then, apart from it, the engine of the reading pass** (`claude-code-plan`, `claude-code-key`, `messages-api`, or none): *"Should an AI also read
+   the notes this project holds on each company, or not for now?"* Only a yes is asked which of the three. Say first that the pass reads findings central holds on their names
    and **none ships yet**: until one does, every name reads `N/A·NOFINDING` and no model runs, whatever engine they name.
 10. **Anything else that identifies the operator** (brokers, handles, balances), for the leak list, in the script they write it in. A name
-    with no letter or digit in it is refused, not skipped.
+    with no letter or digit in it is refused, not skipped. **Never ask for an account number or a key:** the list is saved in the project; the script refuses both.
 
 Also take, if offered, what the desk is for and what must stay private (SKILL.md q.2a).
 

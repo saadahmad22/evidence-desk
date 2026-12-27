@@ -28,7 +28,7 @@ an everyday example. Then ask again. Still unclear → write `TBD — <the quest
 coverage list. Never take a default the operator did not hear and accept.
 
 **The numbered questions are notes to you, not words to read out.** Ask in everyday words, one thing at a time, and leave out every part
-that cannot apply to this operator (one account, no fund, no rulebook). The *Ask it as* lines are ready to read out.
+that cannot apply to this operator (one account, no fund, no rulebook). The *Ask it as* lines are ready to read out. A read-back is a question too: the file's own words (harvest, sleeve, Satellite, Optionality, factor caps, hidden catalyst, TBD) stay in the file, and it holds one question, never (1), (2), (3); say "the next time you copy your list of holdings", "a small bet on one company", "left open".
 
 **The operator guesses.** Read the guess back as a yes-or-no question ("You think your runs can open any website: shall I write
 that down?"). Yes → write it as `operator-stated <date>`. A yes to a default or a proposal

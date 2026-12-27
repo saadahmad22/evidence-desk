@@ -86,7 +86,7 @@ The price is never fetched here: it is the run's own quote with its own E-id (PR
 In the run's evidence log, cite each figure by its R-page URL plus caption (the `evidence` block lists the pages) and
 each ratio as CALC over those E-ids (§B4).
 """
-import argparse, datetime as dt, gzip, html, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, datetime as dt, gzip, html, json, os, re, sys, time, urllib.error, urllib.request, xml.etree.ElementTree as ET
 
 UA_ENV = 'SEC_USER_AGENT'
 _last = [0.0]
@@ -668,26 +668,131 @@ def hidden_finance_leases(lines, facts, sources=None):
              'class': 'finance_lease', 'via': 'xbrl_fact', 'source': (sources or {}).get(t)} for t, v in parts]
 
 
-def finance_lease_facts(cik, accession, period, ua):
-    """({tag: value}, {tag: {url, quote}}) of FIN_LEASE_TAGS at `period` as THIS filing reports them (SEC companyconcept). A
-    value is None where the filer never used the concept (404) or has no such record; any other failed fetch raises, so an
-    unread lease is never a zero. The quote is the record's own text, cut from the body as served."""
-    out, src = dict.fromkeys(FIN_LEASE_TAGS), {}
-    for t in FIN_LEASE_TAGS:
-        url = f'https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{t}.json'
-        try:
-            body = get(url, ua)
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
+def finance_lease_facts(inst, period, unit):
+    """({tag: value}, {tag: {url, quote}}) of FIN_LEASE_TAGS at `period` from the filing's own XBRL instance; None where this filing does
+    not tag one. Read from the filing since 2026-12-26: SEC's per-tag service held nothing of CEG's 10-Q of 2026-09-30, and nothing
+    there read as no lease. A filing whose instance cannot be read raises in `instance`, so an unread lease is never a zero."""
+    got = {t: one_fact(inst, 'us-gaap', t, unit, period, True) for t in FIN_LEASE_TAGS}
+    return {t: f and f['value'] for t, f in got.items()}, {t: {'url': f['url'], 'quote': f['quote']} for t, f in got.items() if f}
+
+
+# ---------------------------------------------------------------- inputs no statement row is classified into (--facts)
+FACT_INPUTS = ('book_equity', 'book_equity_total', 'exp_interest')
+# (owners' equity, equity with outside interests, the outside interests, interest expense: the first group with a fact is used and added up)
+FACT_TAGS = {'us-gaap': ('StockholdersEquity', 'StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest', 'MinorityInterest',
+                         (('InterestExpense',), ('InterestExpenseNonoperating', 'InterestExpenseOperating'), ('InterestExpenseDebt',))),
+             'ifrs-full': ('EquityAttributableToOwnersOfParent', 'Equity', 'NoncontrollingInterests', (('InterestExpense',),))}
+MAX_DAYS = 380                                               # a year of 53 weeks; longer is a figure since the company began
+
+
+def fact_inputs(form, inst, period, unit, lines, income=()):
+    """{name: {'value', 'parts': [(sign, fact)]} or {'na': reason}} for FACT_INPUTS, from THIS filing's own XBRL instance (`inst`, from
+    `instance`) at its period end. SEC's per-tag fact service is not used: it held nothing of one 10-Q weeks after it was filed.
+    A fact is {tag, value, start, end, url, quote}, the quote its element word for word.
+      book_equity        the parent owners' equity: its tag; else the equity with outside interests less those interests
+      book_equity_total  the same with outside interests: its tag; else the two added
+      exp_interest       interest expense over the longest period of up to a year that ends there (year to date in a 10-Q). A net figure
+                         is never used: not by its tag, and not a gross tag the income statement captions "net".
+    A filing that tags one of the two equities and no outside interest has none, so the one figure is both; when a balance-sheet row
+    names an outside interest all the same, that is a row to read and the other equity is N/A. An unread fact is never a zero."""
+    out = {}
+    for tax in ('us-gaap', 'ifrs-full') if form in ('20-F', '40-F') else ('us-gaap',):
+        own_t, tot_t, nci_t, exp_t = FACT_TAGS[tax]
+        rd = lambda t, instant: one_fact(inst, tax, t, unit, period, instant)
+        own, tot, nci = rd(own_t, True), rd(tot_t, True), rd(nci_t, True)
+        named = [l['caption'] for l in lines if NCI.search(l['caption']) and l.get('value')]
+        if own or tot:
+            for name, has, other, sign, tag in (('book_equity', own, tot, -1, own_t), ('book_equity_total', tot, own, 1, tot_t)):
+                if has:
+                    out[name] = _sum([(1, has)])
+                elif nci:
+                    out[name] = _sum([(1, other), (sign, nci)])
+                elif named and os.environ.get('SBS_MUTANT') != 'nci-row-ignored':
+                    out[name] = {'na': f'N/A·REVIEW: {tax}:{tag} is not tagged and the balance sheet names an outside interest ({named[0][:80]}) '
+                                       f'whose amount {tax}:{nci_t} does not give: read the equity section'}
+                else:
+                    out[name] = dict(_sum([(1, other)]), note='no outside interest is tagged or named in this filing, so both equities are this figure')
+        for group in exp_t:
+            got = [f for f in (rd(t, False) for t in group) if f]
+            if got:
+                net = [l['caption'] for l in income if l.get('tag') in {f['tag'] for f in got} and l['class'] == 'interest_net']
+                if net and os.environ.get('SBS_MUTANT') != 'net-taken':
+                    out['exp_interest'] = {'na': f'N/A·REVIEW: the income statement prints {got[0]["tag"]} as "{net[0][:60]}": a net figure is not used, read the interest note'}
+                elif len({(f['start'], f['end']) for f in got}) > 1:
+                    out['exp_interest'] = {'na': 'N/A·REVIEW: the parts of interest expense cover different periods'}
+                elif min(f['value'] for f in got) < 0:
+                    out['exp_interest'] = {'na': f'N/A·REVIEW: {got[0]["tag"]} is negative: read the income statement'}
+                else:
+                    out['exp_interest'] = _sum([(1, f) for f in got])
+                break
+        if out:
+            break
+    for name, i in (('book_equity', (0,)), ('book_equity_total', (1,)), ('exp_interest', (3,))):
+        if name not in out:
+            t = FACT_TAGS['us-gaap'][i[0]]
+            t = t if isinstance(t, str) else ', '.join(x for g in t for x in g)
+            out[name] = {'na': f'N/A·NOTFOUND: this filing tags no {t} at {period} in {unit}' +
+                               (' (a net figure is not used)' if name == 'exp_interest' else '')}
+    return out
+
+
+def _sum(parts):
+    return {'value': sum(s * f['value'] for s, f in parts), 'parts': parts}
+
+
+def instance(cik, accession, ua):
+    """{'url', 'facts': {(taxonomy, tag): [fact]}} of the filing's own XBRL instance: the facts of the whole company (no segment, class or
+    other member). Its index.json names the instance; none, or more than one, raises."""
+    base = f'https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace("-", "")}/'
+    names = [x.get('name', '') for x in json.loads(get(base + 'index.json', ua))['directory']['item']]
+    inst = [n for n in names if n.endswith('_htm.xml')] or \
+        [n for n in names if n.endswith('.xml') and not re.search(r'_(cal|def|lab|pre)\.xml$', n) and n != 'FilingSummary.xml']
+    if len(inst) != 1:
+        raise ValueError(f'{len(inst)} instance files in the filing index')
+    url = base + inst[0]
+    body = get(url, ua)
+    root = ET.fromstring(body.encode())
+    X, ctx, units, facts = '{http://www.xbrl.org/2003/instance}', {}, {}, {}
+    for c in root.iter(X + 'context'):
+        member = any(len(el) for p in (f'{X}entity/{X}segment', f'{X}scenario') for el in c.findall(p))
+        if member and os.environ.get('SBS_MUTANT') != 'any-member':
             continue
-        usd = (json.loads(body).get('units') or {}).get('USD', [])
-        for f in usd:
-            if f.get('accn') == accession and f.get('end') == period and not f.get('start'):
-                out[t] = f['val']
-                raw = next(m.group(1) for m in re.finditer(r'\{([^{}]*)\}', body) if json.loads(m.group(0)) == f)
-                src[t] = {'url': url, 'quote': raw}
-    return out, src
+        t = lambda n: (c.findtext(f'{X}period/{X}{n}') or '').strip() or None
+        ctx[c.get('id')] = (t('startDate'), t('instant') or t('endDate'))
+    for u in root.iter(X + 'unit'):
+        m = [x.text.strip() for x in u.findall(X + 'measure')]
+        units[u.get('id')] = m[0].split(':')[-1] if len(m) == 1 else None
+    for el in root:
+        ns, _, tag = el.tag[1:].partition('}') if isinstance(el.tag, str) else ('', '', '')
+        tax = 'us-gaap' if 'fasb.org/us-gaap' in ns else 'ifrs-full' if 'ifrs' in ns.lower() else None
+        if not tax or el.get('contextRef') not in ctx or not re.fullmatch(r'\s*-?\d+(\.\d+)?\s*', el.text or ''):
+            continue
+        start, end = ctx[el.get('contextRef')]
+        dec = el.get('decimals')
+        facts.setdefault((tax, tag), []).append({'start': start, 'end': end, 'unit': units.get(el.get('unitRef')), 'value': float(el.text), 'text': el.text.strip(),
+                                                 'context': el.get('contextRef'), 'exact': 99 if dec in (None, 'INF') else int(dec)})
+    return {'url': url, 'body': body, 'facts': facts}
+
+
+def one_fact(inst, tax, tag, unit, period, instant):
+    """The fact of one tag that ends at `period`, or None. A balance has no start; a flow is the longest up to MAX_DAYS. The same fact may
+    be tagged again in a sentence, rounded ("$32.7 billion"): the most exact one is read. Two values as exact as each other raise."""
+    mut = os.environ.get('SBS_MUTANT')
+    hits = [f for f in inst['facts'].get((tax, tag), []) if f['unit'] == unit and f['end'] == period and bool(f['start']) != instant]
+    if not instant:
+        age = lambda f: (dt.date.fromisoformat(f['end']) - dt.date.fromisoformat(f['start'])).days
+        hits = [f for f in hits if age(f) <= MAX_DAYS]
+        start = (max if mut == 'quarter-only' else min)((f['start'] for f in hits), default=None)
+        hits = [f for f in hits if f['start'] == start]
+    if not hits:
+        return None
+    best = [f for f in hits if f['exact'] == (min if mut == 'rounded-taken' else max)(x['exact'] for x in hits)]
+    if len({f['value'] for f in best}) > 1:
+        raise ValueError(f'{tag}: two values at {period} in one filing')
+    f = best[0]
+    raw = next(m.group(0) for m in re.finditer(rf'<(?:[\w.-]+:)?{tag}\b[^>]*>[^<]*</[^>]+>', inst['body'])
+               if re.search(rf'contextRef="{re.escape(f["context"])}"', m.group(0)) and re.sub(r'<[^>]+>', '', m.group(0)).strip() == f['text'])
+    return {'tag': f'{tax}:{tag}', 'value': f['value'], 'start': f['start'], 'end': period, 'url': inst['url'], 'quote': ' '.join(raw.split())}
 
 
 def unexplained_interest(debt_side, income_lines):
@@ -839,7 +944,7 @@ def latest_filing(cik, ua):
     return None
 
 
-def screen(tk, cik, ua, price=None, market_value=None):
+def screen(tk, cik, ua, price=None, market_value=None, facts=False):
     f = latest_filing(cik, ua)
     if not f:
         return {'ticker': tk, 'cik': cik, 'error': 'no 10-Q / 10-K / 20-F / 40-F on EDGAR'}
@@ -856,7 +961,7 @@ def screen(tk, cik, ua, price=None, market_value=None):
     out['balance_sheet'] = {'report': bs['name'], 'title': title, 'columns': cols, 'value_column': cols[vc] if len(cols) > vc else None,
                             'scale': money, 'currency': currency(title)}
     try:
-        hidden = hidden_finance_leases(lines, *finance_lease_facts(cik, f['accession'], f['period'], ua))
+        hidden = hidden_finance_leases(lines, *finance_lease_facts(instance(cik, f['accession'], ua), f['period'], currency(title) or 'USD'))
     except Exception as e:                                    # never let the extra lookup sink the screen
         hidden, _ = [], checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): read the lease note')
     if hidden:
@@ -885,6 +990,12 @@ def screen(tk, cik, ua, price=None, market_value=None):
                           'can sit under a caption no filter recognises')
     else:
         checks.append('no income statement found — interest and revenue lines not read')
+    if facts:
+        try:
+            out['fact_inputs'] = fact_inputs(f['form'], instance(cik, f['accession'], ua), f['period'], currency(title) or 'USD', lines,
+                                             (out.get('income_statement') or {}).get('lines') or [])
+        except Exception as e:                                # not read is said, never a zero, and never sinks the screen
+            out['fact_inputs'] = {k: {'na': f'N/A·NOTOOL: the filing\'s XBRL was not read ({type(e).__name__}: {str(e)[:80]})'} for k in FACT_INPUTS}
     out['notes_to_read'] = [{'name': r['name'], 'url': base + r['file']} for r in reps
                             if r['menu'].lower() == 'notes' and NOTE_RX.search(r['name'])]
     cov = pick(reps, r'cover|document and entity', menu='Cover')
@@ -1035,34 +1146,6 @@ def selftest():
            {'side': 'liability', 'caption': 'Long-term debt and finance lease obligations', 'tag': 'ex:DebtAndLeases',
             'value': 1e9, 'class': 'debt'}], ofacts), [])
     expect('...nothing when no fact is tagged', hidden_finance_leases(orcl, dict.fromkeys(FIN_LEASE_TAGS)), [])
-    # EX-LSE (made up): companyconcept as served. The value's quote is that record, word for word; 404 is "never used",
-    # any other failure is not.
-    rec = '{"end":"2026-06-30","val":5000000,"accn":"0000000000-26-000001","form":"10-Q"}'
-    body = ('{"entityName":"EX-LSE","units":{"USD":[{"end":"2025-12-31","val":4000000,"accn":"0000000000-26-000001"},'
-            + rec + ']}}')
-
-    def concept(code):
-        def fake(url, ua, tries=4):
-            if url.endswith('/FinanceLeaseLiability.json'):
-                return body
-            raise urllib.error.HTTPError(url, code, 'x', None, None)
-        return fake
-    real_get = globals()['get']
-    try:
-        globals()['get'] = concept(404)
-        vals, src = finance_lease_facts(1, '0000000000-26-000001', '2026-06-30', 'ua')
-        hl = hidden_finance_leases(orcl, vals, src)
-        expect('a lease from XBRL carries the page that has it and its record verbatim', [(l['value'], l['source']) for l in hl],
-               [(5e6, {'url': 'https://data.sec.gov/api/xbrl/companyconcept/CIK0000000001/us-gaap/FinanceLeaseLiability.json',
-                       'quote': rec[1:-1]})])
-        globals()['get'] = concept(429)
-        try:
-            got = finance_lease_facts(1, '0000000000-26-000001', '2026-06-30', 'ua')[0]
-        except urllib.error.HTTPError:
-            got = 'raised'
-        expect('a failed lease lookup that is not a 404 raises, never reads as no lease', got, 'raised')
-    finally:
-        globals()['get'] = real_get
     # EX-20F (made up: a foreign private issuer whose par is in euros): the common-stock row's parenthetical names preferred
     # shares authorized and none issued; it is not a hybrid.
     expect('equity: preferred only in a parenthetical, common-stock tag (EX-20F)', classify('equity', 'Ordinary shares (preferred '
@@ -1582,6 +1665,90 @@ def selftest():
            (sums(rl)['debt_side']['debt'], [c for c in rch if c.startswith(DEBT_ZERO)]), (0, []))
     expect('text() keeps "< 30 %" and the words after a raw "<" (the old tag pattern ate them to the next ">")',
            text('<td>Debt <b>< 30 %</b> of cap, see <a href="x">note</a> > 5</td>'), 'Debt < 30 % of cap, see note > 5')
+    # fact_inputs, on an invented instance as served: a quarter beside the year to date, a segment, a rounded second tagging
+    END, SEG = '2026-06-30', '<segment><xbrldi:explicitMember dimension="ex:A">ex:M</xbrldi:explicitMember></segment>'
+
+    def served(table):
+        body, k = [], 0
+        for tag, rows in table.items():
+            tax, tag = tag if isinstance(tag, tuple) else ('us-gaap', tag)
+            for start, end, val, *more in rows:
+                k += 1
+                seg, dec = SEG if 'segment' in more else '', next((m for m in more if isinstance(m, int)), -3)
+                per = f'<startDate>{start}</startDate><endDate>{end}</endDate>' if start else f'<instant>{end}</instant>'
+                body.append(f'<context id="c-{k}"><entity><identifier scheme="s">1</identifier>{seg}</entity><period>{per}</period></context>'
+                            f'<{tax}:{tag} contextRef="c-{k}" decimals="{dec}" id="f-{k}"\n unitRef="usd">{val}</{tax}:{tag}>')
+        xml = ('<?xml version="1.0" encoding="utf-8"?><xbrl xmlns="http://www.xbrl.org/2003/instance" xmlns:us-gaap="http://fasb.org/us-gaap/2026" '
+               'xmlns:ifrs-full="https://xbrl.ifrs.org/taxonomy/2025-03-27/ifrs-full" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" '
+               'xmlns:iso4217="http://www.xbrl.org/2003/iso4217"><unit id="usd"><measure>iso4217:USD</measure></unit>' + ''.join(body) + '</xbrl>')
+        return lambda url, ua, tries=4: xml if url.endswith('_htm.xml') else json.dumps({'directory': {'item': [
+            {'name': n} for n in ('ex-20260630_htm.xml', 'ex-20260630_lab.xml', 'FilingSummary.xml')]}})
+
+    def inputs(table, form='10-Q', lines=(), income=()):
+        global get
+        was, get = get, served(table)
+        try:
+            return fact_inputs(form, instance(1, '0000000000-26-000001', 'ua'), END, 'USD', list(lines), list(income))
+        finally:
+            get = was
+    short = lambda o: {k: v.get('value', str(v.get('na')).split(':')[0]) for k, v in o.items()}
+    SE, SX, MI = FACT_TAGS['us-gaap'][:3]
+    both = inputs({SE: [(None, END, 480, 'segment'), (None, END, 500), (None, '2025-12-31', 490), (None, END, 1000, -6)], SX: [(None, END, 520)], MI: [(None, END, 20)],
+                   'InterestExpense': [('2026-04-01', END, 6), ('2026-01-01', END, 12), ('2025-01-01', '2025-06-30', 9), ('2019-01-01', END, 70)]})
+    expect('--facts: both equities from their own tags, interest expense for the year to date; a segment, an older date, a rounded '
+           'second tagging and a figure since the start are not read', short(both), {'book_equity': 500, 'book_equity_total': 520, 'exp_interest': 12})
+    p = both['exp_interest']['parts'][0][1]
+    expect('--facts: each fact names its tag, its period and its record word for word', (p['tag'], p['start'], p['end'], p['quote']),
+           ('us-gaap:InterestExpense', '2026-01-01', END, '<us-gaap:InterestExpense contextRef="c-8" decimals="-3" id="f-8" unitRef="usd">12</us-gaap:InterestExpense>'))
+    expect('--facts: one equity tagged beside an outside interest: the other is worked out from the two',
+           (short(inputs({SE: [(None, END, 500)], MI: [(None, END, 20)]})), short(inputs({SX: [(None, END, 520)], MI: [(None, END, 20)]}))),
+           ({'book_equity': 500, 'book_equity_total': 520, 'exp_interest': 'N/A·NOTFOUND'},) * 2)
+    expect('--facts: no outside interest tagged or named: one figure is both, and it says so',
+           [(v['value'], bool(v.get('note'))) for k, v in inputs({SE: [(None, END, -40)]}).items() if k != 'exp_interest'], [(-40, False), (-40, True)])
+    expect('--facts: a balance-sheet row names an outside interest nobody tagged: that equity is a row to read, never a guess',
+           short(inputs({SE: [(None, END, 500)]}, lines=[{'caption': 'Non-controlling interests in the partnership', 'value': 20.0}])),
+           {'book_equity': 500, 'book_equity_total': 'N/A·REVIEW', 'exp_interest': 'N/A·NOTFOUND'})
+    expect('--facts: a filing that tags none of them, or only a net interest figure, reads N/A', (short(inputs({})),
+           short(inputs({'InterestIncomeExpenseNet': [('2026-01-01', END, -8)]}))['exp_interest']),
+           (dict.fromkeys(FACT_INPUTS, 'N/A·NOTFOUND'), 'N/A·NOTFOUND'))
+    expect('--facts: interest expense split in operating and other is added; split over two periods it is a row to read',
+           [short(inputs({'InterestExpenseNonoperating': [('2026-01-01', END, 7)], 'InterestExpenseOperating': [(s, END, 5)]}))['exp_interest']
+            for s in ('2026-01-01', '2026-04-01')], [12, 'N/A·REVIEW'])
+    ifrs = {('ifrs-full', 'EquityAttributableToOwnersOfParent'): [(None, END, 500)], ('ifrs-full', 'Equity'): [(None, END, 520)],
+            ('ifrs-full', 'InterestExpense'): [('2025-07-01', END, 30)]}
+    expect('--facts: a 20-F under IFRS is read from the IFRS tags; a 10-Q is not', (short(inputs(ifrs, '20-F')), short(inputs(ifrs))['book_equity']),
+           ({'book_equity': 500, 'book_equity_total': 520, 'exp_interest': 30}, 'N/A·NOTFOUND'))
+    try:
+        inputs({SE: [(None, END, 500), (None, END, 501)]})
+        expect('--facts: two values for one date in one filing are refused', 'read', 'refused')
+    except ValueError:
+        expect('--facts: two values for one date in one filing are refused', 'refused', 'refused')
+    expect('--facts: a gross tag the income statement prints as "net" is a row to read',
+           [short(inputs({'InterestExpense': [('2026-01-01', END, 7)]}, income=[{'caption': c, 'tag': 'us-gaap:InterestExpense', 'class': k}]))['exp_interest']
+            for c, k in (('Interest expense, net', 'interest_net'), ('Interest expense', 'interest_expense'))], ['N/A·REVIEW', 7])
+    # EX-LSE (made up): a lease the filing tags and the statement does not print. Its source is the element, word for word
+    real_get = get
+    try:
+        globals()['get'] = served({'FinanceLeaseLiability': [(None, '2025-12-31', 4000000), (None, END, 5000000), (None, END, 3000000, 'segment')]})
+        inst = instance(1, '0000000000-26-000001', 'ua')
+        hl = hidden_finance_leases(orcl, *finance_lease_facts(inst, END, 'USD'))
+        expect('a lease from XBRL carries the filing that has it and its element verbatim', [(l['value'], l['source']) for l in hl], [(5e6, {
+            'url': 'https://www.sec.gov/Archives/edgar/data/1/000000000026000001/ex-20260630_htm.xml', 'quote': '<us-gaap:FinanceLeaseLiability '
+            'contextRef="c-2" decimals="-3" id="f-2" unitRef="usd">5000000</us-gaap:FinanceLeaseLiability>'})])
+        expect('a filing that tags no lease has none to add', hidden_finance_leases(orcl, *finance_lease_facts(dict(inst, facts={}), END, 'USD')), [])
+        for what, reply in (('names no instance', '{"directory":{"item":[{"name":"ex.htm"}]}}'), ('is refused', None)):
+            def fake(url, ua, tries=4):
+                if reply is None:
+                    raise urllib.error.HTTPError(url, 404, 'x', None, None)
+                return reply
+            globals()['get'] = fake
+            try:
+                got = instance(1, '0000000000-26-000001', 'ua') and 'read'
+            except (ValueError, urllib.error.HTTPError):
+                got = 'raised'
+            expect(f'a filing index that {what} raises, never reads as no lease', got, 'raised')
+    finally:
+        globals()['get'] = real_get
     print(f'selftest: {ok}/{ok + bad}')
     return 0 if not bad else 1
 
@@ -1607,6 +1774,8 @@ def main():
     ap.add_argument('--market-value', action='append', default=[], metavar='TICKER=VALUE',
                     help='any denominator your standard names (e.g. a trailing average), in the statement currency')
     ap.add_argument('--out-dir', help='write DIR/<TICKER>.json per ticker instead of one document on stdout')
+    ap.add_argument('--facts', action='store_true', help='also read ' + ', '.join(FACT_INPUTS) + " from the filing's XBRL facts "
+                    '(two more requests a ticker): the inputs of a set that divides by book equity or counts interest expense')
     ap.add_argument('--selftest', action='store_true', help='check the parser and classes on fixed pages; no network')
     a = ap.parse_args()
     if a.selftest:
@@ -1622,7 +1791,7 @@ def main():
     for raw in a.tickers:
         tk = raw.strip().upper().replace('.', '-')
         try:
-            results[tk] = (screen(tk, cik[tk], ua, prices.get(tk), mvs.get(tk)) if tk in cik
+            results[tk] = (screen(tk, cik[tk], ua, prices.get(tk), mvs.get(tk), a.facts) if tk in cik
                            else {'ticker': tk, 'error': 'not in the SEC ticker map (not an SEC registrant?)'})
         except Exception as e:                                 # one bad filing must not lose the others
             results[tk] = {'ticker': tk, 'error': f'{type(e).__name__}: {e}'[:300]}

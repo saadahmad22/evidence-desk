@@ -28,7 +28,7 @@ an everyday example. Then ask again. Still unclear → write `TBD — <the quest
 coverage list. Never take a default the operator did not hear and accept.
 
 **The numbered questions are notes to you, not words to read out.** Ask in everyday words, one thing at a time, and leave out every part
-that cannot apply to this operator (one account, no fund, no rulebook). The *Ask it as* lines are ready to read out.
+that cannot apply to this operator (one account, no fund, no rulebook). The *Ask it as* lines are ready to read out. A read-back is a question too: the file's own words (harvest, sleeve, Satellite, Optionality, factor caps, hidden catalyst, TBD) stay in the file, and it holds one question, never (1), (2), (3); say "the next time you copy your list of holdings", "a small bet on one company", "left open".
 
 **The operator guesses.** Read the guess back as a yes-or-no question ("You think your runs can open any website: shall I write
 that down?"). Yes → write it as `operator-stated <date>`. A yes to a default or a proposal
@@ -714,7 +714,7 @@ R1); no hook, self-test or `/` command works there, and the first push needs a t
 ## Group J — Leak patterns → `.leak-patterns` (from `.leak-patterns.example`)
 31. **Every ticker you hold, have held (the struck-through rows from Group B), or watch. Your name, handles,
     email local-parts and domains. Broker and aggregator names. Any balance or statistic you would not want
-    matched.** → the three sections. *Why:* the push guard reads this file and fails closed without it.
+    matched.** → the three sections. *Why:* the push guard reads this file and fails closed without it. **Never ask for an account number or a key, and never write one here or anywhere:** in a private copy this file is committed, and `setup_check.py` refuses both. An email local-part that is only digits is written as the whole address. One pasted all the same → say it was not kept.
     **The list is derived, not dictated — and only one way: q.6b → q.31, never q.31 → q.6b.** Before asking,
     seed `[tickers]` from every row and struck row in Group B and the *watched* names of q.6b (never its
     rejected or look-through names), and `[names]` from q.1's handle and q.3's brokers and aggregator; then ask

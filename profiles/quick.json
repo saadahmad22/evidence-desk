@@ -2,7 +2,7 @@
  "profile": "profile/1",
  "id": "quick",
  "version": "0.1.0",
- "summary": "The S job's deterministic pre-screen of the names the operator lists, then one capped reading, on the operator's own engine, of what central already holds on each.",
+ "summary": "A small program on your computer checks the companies you list against your screen's number limits. Then, if you want it, an AI reads once the notes this project already holds on each company.",
  "tier": "R2",
  "requires": {
   "capabilities": [
@@ -146,13 +146,13 @@
   ]
  },
  "cannot": [
-  "no research: the reading pass has no fetch, search or browser tool; no ticket, investment case or brief",
-  "no reading where central holds no finding (N/A·NOFINDING); no PASS unless B3 and B7 come from a finding that re-verifies",
-  "market-value tests N/A·NOTOOL until a price module",
-  "review lines explained, never decided: BORDERLINE",
-  "SEC registrants only",
-  "no browser or second model; Claude hooks only in a reading pass on Claude Code",
-  "certified funds only with a named board"
+  "it does no research: no web search, no written case for buying, no advice",
+  "it does not say PASS unless those notes hold checked research on what the company does and on its forbidden income; where there is no note, the report says so",
+  "the limits that need a share price stay unchecked until you add a file of prices",
+  "a company close to a limit is explained to you, never decided for you",
+  "only companies that file reports with the US regulator, the SEC",
+  "it opens no web browser and asks no second AI; the automatic safety checks on the AI run only in Claude Code, Anthropic's own program",
+  "a fund is accepted only when a board you can name has approved it"
  ],
  "measured": null
 }
