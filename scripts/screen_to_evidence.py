@@ -202,15 +202,23 @@ MORE = re.compile(r'\bother (current |non-?current |long[- ]term )?assets|prepa(
 MADE = re.compile(r'inventor(y|ies)\b|property(, plant,?)?( and|,)? (plant|equipment)|\bplant\b|properties and equipment|machinery|^(rental )?equipment\b|'
                   r'^(land|buildings?)\b|accumulated depreciation|construction (work )?in progress', re.I)
 RIGHT = re.compile(r'right[- ]of[- ]use|operating lease assets', re.I)
-UNSEEN = re.compile(r'goodwill|intangible', re.I)
+UNSEEN = re.compile(r'goodwill|intangible|^capitali[sz]ed [^,;(]*software|^(internal[- ]use|computer) software', re.I)
 OWED = re.compile(r'^((trade|accounts|customer|other|and|&)\b[ ,-]*)*receivables?\b', re.I)
 MIXED_CASH = re.compile(r'\bother\b[^,;(]*\bassets|prepa(id|yment)|held[- ]for[- ]sale|receivable|inventor', re.I)
 SAFE_CASH = re.compile(r'cash|time deposit|certificates? of deposit|treasury (bill|note|bond|securit)|commercial paper|money[- ]market|debt securit|held[- ]to[- ]maturity', re.I)
 MAY_BE_SHARES = re.compile(r'marketable|equity|equities|crypto|digital asset|surrender', re.I)
+# Money owed, lent or held, whatever it was paid for: "Equipment installment plan receivables" and "Due from sale of plant" are no equipment.
+CLAIM = re.compile(r'receivabl|\bloans?\b|\bnotes?\b(?! \d)|\bdeposits?\b|\bescrow|\bdue from\b|\badvances?\b|prepa(id|yment)|\binvest(ment|ee)s?\b|\bventures?\b|'
+                   r'affiliate|\bsecurit(y|ies)\b|\bbonds?\b|\bmortgages?\b|\b(funds?|trusts?|trustees?|cash)\b|crypto|digital assets?|held[- ]for[- ]sale', re.I)
+# The total a block of rows adds up to counts only when its caption names equipment and nothing else: every word is one of these, one of the first line.
+EQUIPMENT_NOUNS = frozenset('property properties plant plants equipment machinery'.split())
+EQUIPMENT_WORDS = EQUIPMENT_NOUNS | frozenset('total net gross of the and in at for less after before accumulated provision depreciation amortization depletion cost service held future use '
+                                              'utility nonutility non regulated electric gas water land buildings construction work progress'.split())
 # A caption that names nothing ("In service", "Customers", "Licenses") under a standard tag that does: the company's own filing says there what
-# the row is. Only names of the us-gaap list, and only those that hold one kind: a tag of the company's own making, one that joins equipment
-# with a right of use, and "short-term investments" (shares may be in it) say nothing here.
-TAGGED = (('made', re.compile(r'(PublicUtilities)?PropertyPlantAndEquipment(?!.*(RightOfUse|HeldForSale|AndOther))\w*|Inventory(Net|Gross|FinishedGoods|WorkInProcess|RawMaterials)(?!.*(AndOther|Advances))\w*')),
+# the row is. Only names of the us-gaap list, and only those that hold one kind: a tag of the company's own making and "short-term investments"
+# (shares may be in it) say nothing here. The one that joins equipment with a right of use counts where a set takes both as non-liquid.
+TAGGED = (('made+right', re.compile(r'PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAsset(After|Before)AccumulatedDepreciationAndAmortization')),
+          ('made', re.compile(r'(PublicUtilities)?PropertyPlantAndEquipment(?!.*(RightOfUse|HeldForSale|AndOther))\w*|Inventory(Net|Gross|FinishedGoods|WorkInProcess|RawMaterials)(?!.*(AndOther|Advances))\w*')),
           ('unseen', re.compile(r'Goodwill|IntangibleAssetsNetExcludingGoodwill|FiniteLivedIntangibleAssetsNet|IndefiniteLived(IntangibleAssetsExcludingGoodwill|LicenseAgreements|FranchiseRights|Trademarks|TradeNames)|CapitalizedComputerSoftwareNet')),
           ('liquid', re.compile(r'AccountsReceivableNet(Current|Noncurrent)?|ReceivablesNetCurrent|ContractWithCustomerReceivableAfterAllowanceForCreditLoss(Current|Noncurrent)?')))
 DEBT_SECURITIES = re.compile(r'us-gaap:(AvailableForSaleSecuritiesDebtSecurities|DebtSecuritiesAvailableForSale|DebtSecuritiesHeldToMaturity|HeldToMaturitySecurities)\w*')
@@ -221,7 +229,7 @@ NON_LIQUID = {'dic-screen': ('made', 'right', 'unseen'), 'dic-screen-plain': ('m
 
 
 def asset_kind(l):
-    """'liquid', 'made', 'right', 'unseen' or None (not sorted) for one asset row; only a row whose caption says what it is is sorted"""
+    """'liquid', 'made', 'right', 'made+right', 'unseen' or None (not sorted) for one asset row; only a row whose caption says what it is is sorted"""
     c, t = l['caption'], tag_words(l.get('tag'))
     if l['class'] == 'interest_bearing':
         if DEBT_SECURITIES.fullmatch(l.get('tag') or '') and MUTANT != 'debt_tag_unread':
@@ -236,9 +244,38 @@ def asset_kind(l):
     name = str(l.get('tag') or '')
     name = name.split(':')[-1] if name.startswith('us-gaap:') or MUTANT == 'own_tag_trusted' else ''
     said = next((k for k, rx in TAGGED if rx.fullmatch(name)), None)
+    if 'made' in (hits or [said or ''])[0].split('+') and CLAIM.search(c) and MUTANT != 'claim_is_equipment':
+        return None
     if hits:                                                  # the caption and the tag name two kinds: neither is taken
-        return hits[0] if said in (None, hits[0]) or MUTANT == 'tag_conflict_ignored' else None
+        return hits[0] if said is None or hits[0] in said.split('+') or MUTANT == 'tag_conflict_ignored' else None
     return said if not re.search(r'\bother\b', c, re.I) or MUTANT == 'other_row_by_tag' else None
+
+
+def counted(kind, kinds):
+    """does a set that calls `kinds` non-liquid take this row? A row of two kinds only where it names both"""
+    return bool(kind) and (any if MUTANT == 'one_of_two_enough' else all)(k in kinds for k in kind.split('+'))
+
+
+def under_equipment(rows, scale):
+    """ids of rows printed one after the other that add up to a printed total of property, plant and equipment: "Transmission" and
+    "Distribution" say nothing by themselves, their total does. The total's caption names equipment and nothing else; no row of the block is
+    sorted as something else, or names a claim, a holding or a lease in its caption or tag"""
+    import sec_balance_sheet_screen as sbs
+    out, block = set(), []
+    for l in rows:
+        if l['class'] != 'subtotal':
+            block += [l] if l['value'] else []
+            continue
+        words = set(re.findall(r'[a-z]+|\d+', re.sub(r'\(notes? \d+\)', '', l['caption'].lower())))
+        total = asset_kind(dict(l, **{'class': 'other'})) == 'made' and (bool(words & EQUIPMENT_NOUNS) and words <= EQUIPMENT_WORDS or MUTANT == 'block_total_any')
+        fits = abs(sum(x['value'] for x in block) - l['value']) <= sbs.rounding_room(len(block), l['value'], scale)
+        plain = all(x['class'] == 'other' and x.get('via') != 'xbrl_fact' and asset_kind(x) in (None, 'made') for x in block)
+        named = [f"{x['caption']} | {tag_words(x.get('tag'))}" for x in block]
+        claim = any(CLAIM.search(c) or MORE.search(c) or re.search(r'\bleases?\b|\brou\b|right[- ]of[- ]use', c, re.I) for c in named) and MUTANT != 'block_claim_taken'
+        if total and len(block) > 1 and (fits or MUTANT == 'block_unsummed') and (plain or MUTANT == 'block_mixed') and not claim:
+            out |= {id(x) for x in block}
+        block = []
+    return out
 
 
 def adds_up(lines, side, total, scale):
@@ -304,7 +341,7 @@ def floor_test(rec, set_id):
     ev = evaluate.build([set_id], 'all', str(Path(evaluate.__file__).parent / 'sets'))
     ta, kinds, rows = rec['company']['total_assets'], NON_LIQUID.get(set_id, ('made',)), x['rows']
     less = [r for r in rows if r['kind'] is None and r['value'] < 0]              # an allowance no row claims: taken from both ends
-    hard = [r for r in rows if r['kind'] in kinds] + less
+    hard = [r for r in rows if counted(r['kind'], kinds)] + less
     soft = [r for r in rows if r['kind'] == 'liquid'] + (less if MUTANT != 'allowance_dropped' else [])
     low, high = sum(r['value'] for r in hard), ta - sum(r['value'] for r in soft)
     if low < 0:                                               # depreciation of a row that is not sorted: the least there can be is none
@@ -335,7 +372,7 @@ def floor_test(rec, set_id):
     ids = lambda part: '+'.join(r['id'] for r in part) or '0'
     lo, hi = f'({ids(hard)})/{rec["ta_id"]}', f'({rec["ta_id"]}-({ids(soft)}))/{rec["ta_id"]}'
     return {'floor': out['floor'], 'par': out['b4b'], 'low': (low / ta, lo), 'high': (high / ta, hi),
-            'open': [r['caption'] for r in sorted(rows, key=lambda r: -r['value']) if r['kind'] not in kinds + ('liquid',) and r['value'] > 0]}
+            'open': [r['caption'] for r in sorted(rows, key=lambda r: -r['value']) if not counted(r['kind'], kinds + ('liquid',)) and r['value'] > 0]}
 
 
 def need(d, key, where):
@@ -472,12 +509,13 @@ def convert_one(r, n, assets=True):
             # the price test also reads what is owed: `liabilities_left` adds the rows up itself where no total is printed
             if r.get('total_liabilities') and not adds_up(lines, 'liability', r['total_liabilities'], scale):
                 sorted_rows['held_owed'] = doubts
+        equipment = under_equipment([l for l in lines if l.get('side') == 'asset'], scale)
         for l in lines:
             if l.get('side') != 'asset' or l.get('class') == 'subtotal' or not l['value']:
                 continue
             if l.get('via') == 'xbrl_fact' and MUTANT != 'fact_is_a_row':         # tagged in the filing, no row of the balance sheet: it may be inside one
                 continue
-            kind_ = asset_kind(l)
+            kind_ = asset_kind(l) or ('made' if id(l) in equipment else None)
             eid = known.get(id(l)) or (add(l['caption'], l['value'], l) if kind_ or l['value'] < 0 else None)
             sorted_rows['rows'].append({'id': eid, 'caption': l['caption'][:70], 'value': l['value'], 'kind': kind_})
         if r.get('total_liabilities'):
@@ -923,8 +961,31 @@ def selftest():
     expect('a caption that names nothing, under a standard tag that does', by_tag(('In service', 'us-gaap:PublicUtilitiesPropertyPlantAndEquipmentPlantInService'),
            ('Materials and supplies', 'us-gaap:InventoryRawMaterialsAndSupplies'), ('Licenses', 'us-gaap:IndefiniteLivedLicenseAgreements'), ('Customers', 'us-gaap:AccountsReceivableNetCurrent')),
            ['made', 'made', 'unseen', 'liquid'])
-    expect("...not under a tag of the company's own, nor one that holds two kinds", by_tag(('In service', 'ex:PropertyPlantAndEquipmentNet'),
-           ('Fixed assets, net', 'us-gaap:PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization'), ('Investments', 'us-gaap:ShortTermInvestments')), [None] * 3)
+    expect("...not under a tag of the company's own, nor one that may hold two kinds", by_tag(('In service', 'ex:PropertyPlantAndEquipmentNet'),
+           ('Investments', 'us-gaap:ShortTermInvestments')), [None] * 2)
+    JOINT = 'us-gaap:PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization'
+    expect('equipment joined with a right of use is both; a caption that names one of them stands', by_tag(('Fixed assets, net', JOINT), ('Property and equipment, net', JOINT), ('Goodwill', JOINT)),
+           ['made+right', 'made', None])
+    joint = sheet([CASH, REC, ('Fixed assets, net', 600, 'other', JOINT), MIX])
+    expect('...it counts where the set takes both, and is not sorted where it names one', [got(joint, k)[0] for k in ('dic-screen', 'aaoifi-ss21', 'psx-meezan')], ['PASS', 'PASS', 'N/A·REVIEW'])
+    expect('capitalized software is an intangible; equipment that includes it stays equipment', by_tag(('Capitalized internal-use software, net', 'ex:Tag'), ('Property, equipment and internal-use software, net', None),
+           ('Software licences receivable', None)), ['unseen', 'made', None])
+    PPE = lambda v, c='Total property, plant and equipment': (c, v, 'subtotal')
+    kinds_ = lambda *rows: [x['kind'] for x in sheet(list(rows))['assets']['rows']]
+    LINES_ = [('Transmission', 400), ('Distribution', 300)]
+    expect('rows that add up to a printed total of property, plant and equipment are that', kinds_(CASH, ('Total current assets', 200, 'subtotal'), *LINES_, PPE(700)), ['liquid', 'made', 'made'])
+    expect('...not where they do not add up to it', kinds_(*LINES_, PPE(750)), [None, None])
+    expect('...nor under a total of something else', kinds_(*LINES_, PPE(700, 'Total noncurrent assets')), [None, None])
+    expect('...nor where a row of the block is something else', kinds_(*LINES_, REC, PPE(800)) + kinds_(('Transmission', 400), ('Investments', 300, 'review'), PPE(700)) + kinds_(('Transmission', 400), ('Goodwill', 300), PPE(700)),
+           [None, None, 'liquid', None, None, None, 'unseen'])
+    expect('...nor under a total whose caption names more than equipment', [kinds_((a, 300), (b, 500), PPE(800, c)) for a, b, c in (
+        ('Due from affiliates', 'Aircraft', 'Total property and equipment and due from affiliates'), ('Escrow with trustee', 'Aircraft', 'Total property and equipment, including escrow'),
+        ('Real estate loans, net', 'Buildings owned', 'Total real estate investments, property and equipment'), ('Other', 'Vessels', 'Total property, equipment and other, net'))],
+        [[None, None], [None, None], [None, 'made'], [None, None]])
+    expect('...nor where a row is a claim, a holding or a lease', [kinds_(('Vessels', 500), (c, 40), PPE(540, 'Total property and equipment')) for c in (
+        'Investments in joint ventures', 'Due from affiliates', 'Loans to dealers', 'Escrow with trustee', 'Digital assets', 'Financing lease ROU asset')], [[None, None]] * 6)
+    expect('money owed for equipment is no equipment; a note number is no note', by_tag(('Equipment installment plan receivables, net', None), ('Due from sale of plant', None), ('Escrow for plant', None),
+           ('Advances for inventory', None), ('Aircraft deposits', 'us-gaap:PropertyPlantAndEquipmentOther'), ('Inventories (Note 7)', None)), [None] * 5 + ['made'])
     expect('...nor where the caption says that something else is in the row', by_tag(('Materials, supplies, and other', 'us-gaap:InventoryRawMaterialsAndSupplies')), [None])
     expect('...nor where caption and tag name two kinds', by_tag(('Inventories', 'us-gaap:AccountsReceivableNetCurrent')), [None])
     expect('marketable securities tagged as debt securities hold no shares; under another tag they may', by_tag(
