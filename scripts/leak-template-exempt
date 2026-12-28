@@ -7,7 +7,7 @@
 # OPERATIONAL, every push blocked. harness-selftest.sh sweeps the template with that ticker held and fails on any hit, so a new
 # identifier added to a shipped file lands here or fails the build.
 # Placeholder labels
-scripts/leak-template-exempt::COST BASIS|total_cost_usd|cost_stated_first|rev_lending_high_cost|cost_basis|cost_usd|cost_of|stage_cost|cost_unlabelled|r1_cost|x5_costdec|z6_errcost|total_cost_u|EVIL_COST|cost_label
+scripts/leak-template-exempt::INTEREST_COST|yearly_cost|printed_cost|unexplained_cost|COST BASIS|total_cost_usd|cost_stated_first|rev_lending_high_cost|cost_basis|cost_usd|cost_of|stage_cost|cost_unlabelled|r1_cost|x5_costdec|z6_errcost|total_cost_u|EVIL_COST|cost_label
 \.claude/skills/onboard/SKILL\.md::COST BASIS
 INPUTS/portfolio\.example\.md::COST BASIS
 scripts/run_mutants\.py::COST BASIS
@@ -33,3 +33,6 @@ scripts/tokens\.py::total_cost_usd|cost_label|cost_unlabelled
 # Added 2026-12-27: the screen's comments and one test name the filing a rule came from; whoever holds that name could not push an update of ours
 scripts/sec_balance_sheet_screen\.py::ORCL
 scripts/leak-template-exempt::ORCL
+# Added 2026-12-27: names in the check of interest that the debt on the sheet does not explain
+scripts/sec_balance_sheet_screen\.py::INTEREST_COST|yearly_cost|printed_cost|unexplained_cost
+scripts/fixtures/sec_screen/mutants\.py::INTEREST_COST|unexplained_cost

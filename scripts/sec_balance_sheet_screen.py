@@ -35,6 +35,9 @@ Every rule below exists because a version without it produced a wrong number:
     net of issuance costs" because of the words after the comma — so a bare portion row inherits its heading or its
     tag, qualifier clauses are stripped before the not-debt test, and any interest expense with no debt row found is
     raised as a check instead of passing silently;
+  * a sheet can owe more than its debt rows say: a seller's note of 100 stood in "Accrued liabilities", named only in the notes, and a net
+    interest cost was larger than the debt found explains — so the filing's data file is asked for its largest loan, and its interest is
+    turned into principal at 5% a year; what is left over is a row to read, never a debt by itself;
   * "$ in Thousands, shares in Millions" read as millions — the dollar scale is read from the "$ in ..." clause only;
   * a row's value was the first number anywhere in the row, so a term loan repaid this period (blank in the current
     column, a figure in the prior one) was reported at last period's amount, and a debt-free filer showed debt — so a
@@ -241,16 +244,43 @@ def as_printed(r, j=0):
 SCALE = {'thousands': 1e3, 'millions': 1e6, 'billions': 1e9}
 
 
-def scales(title):
-    """(money scale, share scale) from a page title such as '... - USD ($) shares in Millions, $ in Thousands'."""
-    m = re.search(r'\$\s*in\s*(thousands|millions|billions)', title, re.I)
-    if m:
-        money = SCALE[m.group(1).lower()]
-    else:                                                     # "In Millions, unless otherwise specified"
-        m = re.search(r'(?<!shares )\bin (thousands|millions|billions)\b', title, re.I)
+UNIT_SIGN = re.compile(r'[$\u00a2-\u00a5\u20a0-\u20cf]|^(CHF|SFr\.?|kr|z\u0142|RM|Rp)$')
+
+
+def scales(title, head=''):
+    """(money scale, share scale) from a page title such as '... - USD ($) shares in Millions, $ in Thousands'. head: the header of the value
+    column. The unit is the one beside the column's own sign ("\u00a5 in Thousands, $ in Millions"); a column whose sign the title gives no unit
+    for is printed in whole units, dollars under "\u20ab in Thousands" among them (a 20-F of 2025: $514.6M of assets was read as $514.6B)."""
+    own = re.search(r'\b([A-Z]{3}) \(([^()]{1,4})\)', head or '') or re.search(r' - ([A-Z]{3}) \(([^()]{1,4})\)', title)
+    units = [(u.lstrip('('), SCALE[k.lower()]) for u, k in re.findall(r'(\S+)\s+in\s+(thousands|millions|billions)\b', title, re.I)]
+    signs = [(u, k) for u, k in units if UNIT_SIGN.search(u)]
+    if own and signs:
+        code, sign = own.groups()                             # "NT$" is the "$" of a column headed "TWD ($)"; "R$" is always Brazil's
+        money = next((k for u, k in signs if u in (code, sign) or (u.endswith(sign) and u != 'R$')), None)
+        if money is None:
+            money = signs[0][1] if os.environ.get('SBS_MUTANT') == 'other-sign' else 1.0
+    else:
+        m = re.search(r'\$\s*in\s*(thousands|millions|billions)', title, re.I) or \
+            re.search(r'(?<!shares )\bin (thousands|millions|billions)\b', title, re.I)      # "In Millions, unless otherwise specified"
         money = SCALE[m.group(1).lower()] if m else 1.0
     s = re.search(r'shares\s*in\s*(thousands|millions|billions)', title, re.I)
     return money, SCALE[s.group(1).lower()] if s else 1.0
+
+
+WEAK = ('KRW', 'IDR', 'VND', 'COP', 'CLP', 'ARS', 'NGN', 'HUF', 'PYG', 'IRR', 'LBP')      # over 300 of them to a dollar
+
+
+def page_scale(title, cols, rows, vc=0):
+    """The money scale of the column read. A title that names one unit for two currencies ("$ in Millions" over a column in TWD ($) printed in
+    full and one in USD ($)) is the unit of the column only when no rate of exchange could give the two columns' ratio."""
+    money = scales(title, cols[vc] if len(cols) > vc else '')[0]
+    codes = [(re.search(r'\b([A-Z]{3}) \(', c) or [None, None])[1] for c in cols]
+    mine = codes[vc] if len(codes) > vc else None
+    other = next((i for i, c in enumerate(codes) if c and mine and c != mine), None)
+    if money == 1.0 or other is None or len(re.findall(r'(?<!shares )\bin (?:thousands|millions|billions)\b', title, re.I)) != 1 or os.environ.get('SBS_MUTANT') == 'one-unit-for-two':
+        return money
+    q = sorted(abs(a / b) for a, b in ((num(r['cells'][vc]), num(r['cells'][other])) for r in rows if len(r['cells']) > max(vc, other)) if a and b)
+    return 1.0 if q and q[len(q) // 2] > (1e5 if mine in WEAK else 500) else money
 
 
 def currency(title):
@@ -448,7 +478,10 @@ def head_key(h):
 
 def rounding_room(n, total, money):
     """How far n rows, each rounded to the page's unit, may miss their printed total: a unit, or a quarter of a unit a row where that is
-    under a ten-thousandth of the total (GE's 13 asset rows miss $130,169M by 2). A larger miss is a row, not rounding."""
+    under a ten-thousandth of the total (GE's 13 asset rows miss $130,169M by 2). A larger miss is a row, not rounding. A sheet printed in
+    whole dollars whose total ends in three zeros is rounded to thousands."""
+    if money == 1.0 and abs(total) >= 1e6 and abs(total) % 1000 == 0 and os.environ.get('SBS_MUTANT') != 'whole-dollars-exact':
+        money = 1000.0
     return max(money, min(n / 4 * money, 1e-4 * abs(total)))
 
 
@@ -490,8 +523,8 @@ def debt_zero_alarm(lines):
 def read_balance_sheet(page):
     """The statement -> (lines, totals, checks). Values are scaled to whole currency units."""
     title, cols, rows = parse_page(page)
-    money, _ = scales(title)
     vc = value_column(rows)
+    money = page_scale(title, cols, rows, vc)
     # The page's last printed digit, in its own units (27.5 in $ millions: 0.1). A sum matches to that digit, never to
     # half a unit of the scale: EX-LTD's 27.4 "equalled" its 27.5 of debt under a 0.5 tolerance.
     unit = 10.0 ** -max((places(r['cells'][vc]) for r in rows if len(r['cells']) > vc and num(r['cells'][vc]) is not None
@@ -901,6 +934,142 @@ def hidden_debt(lines, facts, sources=None):
     return [xbrl_row('review', (part if t in OTHER_DEBT_TAGS and sum(debt) >= v else what).format(t), t, v, sources) for t, v in got]
 
 
+# a balance whose name says it is a loan, or money raised in another way that is owed back
+LOAN = re.compile(r'\b(in)?debt(edness)?\b|\bborrowings?\b|\bloans?\b|\bnotes? payable\b|\b(senior|convertible|promissory|secured|unsecured|bridge|subordinated|long term|short term|surplus|medium ?term)\b.*\bnotes?\b|\bborrowed funds\b|\blines? of credit\b|'
+                  r'\bcredit facilit|\boverdraft|\bcommercial paper\b|\bbonds?\b|\bmortgages?\b|\bdebentures?\b|\bfinanc(ings?|ed)\b(?! leases?\b)|\bfinance (liabilit|obligation|payable)|\bsale of (future|royalt|revenue)|'
+                  r'\blease ?back|\binsurance premiums? (payable|liabilit|note)|\bfloor ?plan|\bdue to (related|affiliate|officer|director|shareholder|stockholder|parent)')
+# such a word anywhere and the figure is no balance owed: money lent to others, what may still be drawn, a worth, a movement
+NO_LOAN = re.compile(r'receivable|securit(y|ies)\b|held to maturity|allowance|bad debt|deferred tax|covenant|collateral|pledged|letters? of credit|\bshares?\b|\bprice\b|ratio\b|percent|number|threshold|\b(gains?|loss(es)?)\b|'
+                     r'capacity|undrawn|unused|unborrowed|available|liquidity|authori[sz]ed|maximum|minimum|commitments?|notional|fair value|face amount|average|proceeds|(in|de)crease|repurchase(?! agreements\b)|extinguish|'
+                     r'principal payments?|payments? due|maturities repayments|\bfuture\b(?! royalt| revenue)|pro forma|business combination|\bacquired\b|subsequent|on real estate|(?<!long )(?<!short )\bterm$')
+# such a word in a tag that names a loan: what the figure is instead
+NEVER_OWED = {
+    r'\bin excess of\b': 'DebtInstrumentConvertibleIfConvertedValueInExcessOfPrincipal',      # what the shares are worth over the debt
+    r'\bconversion\b': 'DebtInstrumentConvertibleConversionPrice1',
+    r'\bbook value\b': 'SaleLeasebackTransactionNetBookValue',                                # the property sold and rented back
+    r'\baccumulated depreciation\b': 'SaleLeasebackTransactionAccumulatedDepreciation',
+    r'\bassets\b': 'TransfersAccountedForAsSecuredBorrowingsAssetsCarryingAmount',            # what stands behind the loan
+    r'\bheld for sale\b': 'LoansHeldForSaleMortgages',                                        # money lent to others, from here to "servicing"
+    r'\bheld in\b': 'InventoryRealEstateMortgageLoansHeldInInventory',
+    r'\bsecuriti[sz](ed|ation)\b': 'PrincipalAmountOutstandingOnLoansSecuritized',
+    r'\bforeclosure\b': 'MortgageLoansInProcessOfForeclosureAmount',
+    r'\binsurance policy\b': 'LoansInsurancePolicy',
+    r'\bservicing\b': 'MortgageServicingRightsMSRImpairmentRecovery',
+    r'\bbank stock\b': 'FederalHomeLoanBankStock',
+    r'^deposits with\b': 'DepositsWithOtherFederalHomeLoanBanks',
+    r'\barranged\b': 'DebtorInPossessionFinancingAmountArranged',                             # what may be drawn
+    r'\bcontract for purchase\b': 'LongTermContractForPurchaseOfElectricPowerAmountOfLongTermDebtOrLeaseObligationOutstanding',      # the seller's debt
+    r'\bnot assumed\b': 'DebtOfSubsidiaryNotAssumed',
+    r'\bguarantee\b': 'EmployeeStockOwnershipPlanESOPDebtStructureEmployerLoanGuarantee',
+    r'\bexpense\b': 'UnamortizedDebtIssuanceExpense',
+    r'\bequity\b': 'EquityFinancingForLeveragedBuyout',
+    r'\bcapitali[sz]ation\b': 'CapitalizationLongtermDebt',                                   # debt and equity together
+    r'\bother than\b': 'LiabilitiesOtherThanLongtermDebtNoncurrent',
+}
+NEVER_OWED_WORDS = re.compile('|'.join(NEVER_OWED))
+NOT_THE_LOAN = re.compile(r'\bfees?\b|\brates?\b|\bcosts?\b|discount|(?<!insurance )\bpremium|\binvest')      # what the figure is; behind "net of" or "including" it only says how the loan is stated
+LOAN_TAIL = re.compile(r'\b(net of|including|excluding|less|gross of|before|after|and|to)\b.*$')
+WHOLE_DEBT = re.compile(r'^(long term debt|debt)\b(?!(?!.*including current).*\b(current|noncurrent)\b)')      # the tag of all the debt: the rows are inside it
+GROSS = 1.25                                                  # a loan at its full amount stands above the same loan net of its costs by less than a quarter
+
+
+def names_loan(tag):
+    """True when the tag's own words name the balance of a loan"""
+    name = words(tag).lower()
+    return bool(not NO_LOAN.search(name) and not NEVER_OWED_WORDS.search(name) and any(LOAN.search(x) and not NOT_THE_LOAN.search(x) for x in (LOAN_TAIL.sub('', name).strip(), name)))
+
+
+def owed_rows(lines):
+    """[(place, row)] of every row that is counted as debt or still to read"""
+    return [(i, l) for i, l in enumerate(lines) if l['value'] > 0 and (l['side'] == 'liability' and l['class'] in ('debt', 'hybrid', 'finance_lease', 'lease', 'review') or (l['side'], l['class']) == ('equity', 'hybrid'))]
+
+
+def left_over(caption, tag, value, source, times, rows, room):
+    """one row to read: what an amount of the filing's data file holds over the rows named, with the way it was worked out; [] when nothing is left"""
+    left = value * times - sum(l['value'] for _, l in rows)
+    if left <= room:
+        return []
+    return [{'side': 'liability', 'caption': caption, 'tag': 'us-gaap:' + tag, 'value': left, 'class': 'review', 'via': 'xbrl_fact', 'source': source,
+             'left_of': {'value': value, 'times': times, 'less': [i for i, _ in rows]}}]
+
+
+def notes_loan(lines, facts, sources, ta):
+    """A loan the notes alone carry, as a row to read: the largest loan of the filing's data file on the sheet's date, where it is larger than all the debt found, for then it cannot sit inside it. (A term loan of 40 on the
+    sheet, a seller's note of 100 tagged inside "Accrued liabilities": 40 was read, 2026-12-27.) The tag of the whole debt, or a loan less than a quarter larger than what was found (the same one before its costs), counts by the difference alone."""
+    tag = max((t for t in facts if names_loan(t) and facts[t] > 0), key=lambda t: facts[t], default=None)
+    owed = owed_rows(lines)
+    found = sum(l['value'] for _, l in owed if l['class'] != 'review')
+    if not tag:
+        return []
+    same = facts[tag] <= GROSS * found or WHOLE_DEBT.search(words(tag).lower())
+    return left_over(f'A loan the notes carry, over the debt found ({tag}; read the debt note)', tag, facts[tag], sources.get(tag), 1, [x for x in owed if same or x[1]['class'] == 'review'], max(1.0, ta * 0.001))
+
+
+INTEREST_COST = ('InterestExpense', 'InterestExpenseNonoperating', 'InterestExpenseOperating', 'InterestExpenseDebt', 'InterestExpenseBorrowings', 'InterestExpenseLongTermDebt', 'InterestAndDebtExpense')
+NET_INTEREST = ('InterestIncomeExpenseNet', 'InterestIncomeExpenseNonoperatingNet', 'InterestIncomeExpenseOperatingNet')      # by the tags' own definition an income is positive, a cost negative: the page prints both in brackets
+RATE, BARE_RATE, FEES = 0.05, 0.01, 0.01                      # a yearly rate; where no debt at all was found; what a loan costs above its rate
+LOAN_RATE = re.compile(r'<us-gaap:(?:DebtInstrumentInterestRate(?:StatedPercentage|EffectivePercentage)|LineOfCreditFacilityInterestRateAtPeriodEnd|DebtWeightedAverageInterestRate|'
+                       r'(?:Long|Short)TermDebtWeightedAverageInterestRateAtPointInTime)\b([^>]*)>\s*(0?\.\d+)\s*<')
+
+
+def dearest_rate(inst, period):
+    """the highest yearly rate the filing's data file prints for a loan in the year before `period`, whatever loan it is printed for; None where it prints none"""
+    first, days = (dt.date.fromisoformat(period) - dt.timedelta(days=372)).isoformat(), {}
+    for m in re.finditer(r'<(?:[\w-]+:)?context\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</(?:[\w-]+:)?context>', inst['body'], re.S):
+        d = re.search(r'<(?:[\w-]+:)?(?:instant|endDate)>\s*([\d-]{10})', m.group(2))
+        days[m.group(1)] = d.group(1) if d else ''
+    got = [(float(v), re.search(r'contextRef="([^"]+)"', a)) for a, v in LOAN_RATE.findall(inst['body'])]
+    return max((v for v, c in got if v < 0.25 and c and first <= days.get(c.group(1), '') <= period), default=None)
+
+
+def yearly_cost(inst, period, unit):
+    """(cost of interest a year, its fact, what to multiply the fact with) from the filing's data file: the larger of the gross and the net figures it tags for the whole company; None where it tags no cost. The newest quarter
+    where one is tagged, for a loan repaid earlier in the year is owed no more on the sheet's date."""
+    got = []
+    for tags, sign in ((INTEREST_COST, 1), (NET_INTEREST, -1)):
+        for t in tags:
+            hits = [f for f in inst['facts'].get(('us-gaap', t), []) if f['unit'] == unit and f['end'] == period and f['start']]
+            days = lambda f: (dt.date.fromisoformat(period) - dt.date.fromisoformat(f['start'])).days
+            newest = max((f['start'] for f in hits if 80 <= days(f) <= MAX_DAYS), default=None)
+            hits = [f for f in hits if f['start'] == newest and sign * f['value'] > 0]
+            if not hits:
+                continue
+            f = max(hits, key=lambda f: (f['exact'], sign * f['value']))
+            times = sign * 12 / max(1, round(days(f) / 30.4))
+            got.append((f['value'] * times, {'tag': 'us-gaap:' + t, 'value': f['value'], 'url': inst['url'], 'quote': element(inst, dict(f, tag=t))}, times))
+    return max(got, key=lambda x: x[0], default=None)
+
+
+def printed_cost(income, url):
+    """the same from the page of the income statement, for a filing whose data file names the cost with a tag of the company's own: the largest row whose caption says it is a cost and no income, whatever its sign, or None"""
+    m = re.match(r'(\d+) Months', (income['columns'] or [''])[0])
+    got = [l for l in income['lines'] if (l['values'][:1] or [0])[0] and l['class'] in ('interest_net', 'interest_expense') and re.search(r'expense|cost|charge', l['caption'], re.I)
+           and not re.search(r'income|earned|gain', l['caption'], re.I)]
+    if not m or not got:
+        return None
+    l, times = max(got, key=lambda l: abs(l['values'][0])), 12 / int(m.group(1))
+    v = l['values'][0]
+    return abs(v) * times, {'tag': l['tag'] or 'us-gaap:InterestExpense', 'value': v, 'url': url, 'quote': None, 'income_row': {'caption': l['caption'], 'printed': l['printed'], 'scale': income['scale']}}, times if v > 0 else -times
+
+
+def unexplained_cost(lines, inst, facts, period, unit, ta, cost=None):
+    """Debt that only its interest shows, as a row to read: the cost of interest turned into principal at RATE a year (BARE_RATE where no debt was found: there it is mostly the fee of a line not drawn), over all the debt found and
+    still to read. ("Interest expense, net (1.9)" for a quarter beside a loan of 40, 2026-12-27.) Nothing is left where the filing's own loans explain it: its largest loan is the debt found (nine tenths of it, leases aside, for a part may be tagged apart), and the cost is no more than its dearest rate and FEES.
+    One small loan at a very dear rate (24.6% in one filing) can so cover the interest on a second loan; `notes_loan` is what finds that one."""
+    cost, owed = cost or yearly_cost(inst, period, unit), owed_rows(lines)
+    if not cost:
+        return []
+    a_year, fact, times = cost
+    found = sum(l['value'] for _, l in owed if l['class'] != 'review')
+    loan, dear = max((v for t, v in facts.items() if names_loan(t)), default=0), inst and dearest_rate(inst, period)
+    debt = sum(l['value'] for _, l in owed if l['class'] == 'debt')
+    if found and dear and (0.97 * found <= loan <= GROSS * found or 0.9 * debt <= loan <= GROSS * debt) and a_year <= found * (dear + FEES):
+        return []
+    tag, rate = fact['tag'].split(':')[-1], RATE if found else BARE_RATE
+    return left_over(f'Debt that only its interest shows: {100 * rate:.0f}% a year would take this much more than was found ({tag}; read the debt note)',
+                     tag, fact['value'], {k: fact[k] for k in ('url', 'quote', 'income_row') if k in fact}, times / rate, owed, max(1.0, ta * 0.001))
+
+
 PREFERRED_OWED_TAGS = ('PreferredStockLiquidationPreferenceValue', 'TemporaryEquityLiquidationPreference')
 PREFERRED_SHARES = ('PreferredStockSharesOutstanding', 'TemporaryEquitySharesOutstanding')
 PREFERRED_EACH = ('PreferredStockLiquidationPreference', 'TemporaryEquityLiquidationPreferencePerShare')
@@ -1141,7 +1310,7 @@ NOT_INTEREST_LINE = re.compile(r'before (income )?tax|per (common )?share|\bshar
 
 def read_income(page):
     title, cols, rows = parse_page(page)
-    money, _ = scales(title)
+    money = page_scale(title, cols, rows)
     out = []
     for r in rows:
         cap, tw = r['caption'], words(r['tag'])
@@ -1297,6 +1466,7 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
     out['evidence']['balance_sheet'] = base + bs['file']
     out['balance_sheet'] = {'report': bs['name'], 'title': title, 'columns': cols, 'value_column': cols[vc] if len(cols) > vc else None,
                             'scale': money, 'currency': currency(title)}
+    inst, unit, named = None, currency(title) or 'USD', ({}, {})
     try:
         inst, unit = instance(cik, f['accession'], ua), currency(title) or 'USD'
         lines, whole = split_leases(lines, *sheet_facts(inst, [t for p in LEASE_PAIRS.values() for t in p], f['period'], unit), money)
@@ -1316,6 +1486,13 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
     except Exception as e:                                    # never let the extra lookup sink the screen
         hidden, _ = [], checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): read the lease note')
     lines = lines + hidden
+    if inst and totals['total_assets']:                       # after every other row, for each counts what the rows before it leave
+        try:
+            named = sheet_facts(inst, [t for x, t in inst['facts'] if x == 'us-gaap' and names_loan(t)], f['period'], unit)
+            lines = lines + notes_loan(lines, *named, totals['total_assets'])
+            lines = lines + unexplained_cost(lines, inst, named[0], f['period'], unit, totals['total_assets'])
+        except Exception as e:                                # held, never a pass: a loan of the notes may be missing
+            checks.append(f'finance-lease XBRL lookup failed ({type(e).__name__}): the loans of the notes were not read')
     hidden = [l for l in hidden if l['class'] == 'finance_lease']      # the others are rows to read, named in the last check
     if hidden:
         checks.append('finance leases tagged in XBRL but printed inside another row were added: '
@@ -1337,7 +1514,12 @@ def screen(tk, cik, ua, price=None, market_value=None, facts=False, annual=False
         ipage = get(base + inc['file'], ua)
         ititle, icols, ilines = read_income(ipage)
         out['evidence']['income_statement'] = base + inc['file']
-        out['income_statement'] = {'report': inc['name'], 'columns': icols, 'lines': ilines, 'scale': scales(ititle)[0]}
+        out['income_statement'] = {'report': inc['name'], 'columns': icols, 'lines': ilines, 'scale': page_scale(ititle, icols, parse_page(ipage)[2])}
+        cost = None if inst and yearly_cost(inst, f['period'], unit) else printed_cost(out['income_statement'], base + inc['file'])
+        if cost and ta:
+            lines = lines + unexplained_cost(lines, inst, named[0], f['period'], unit, ta, cost)
+            out['lines'] = lines
+            out.update(sums(lines))
         if unexplained_interest(out['debt_side'], ilines):
             checks.append('interest expense is reported but no debt row was classified, or the ones that were hold 0 — read the debt note: a loan '
                           'can sit under a caption no filter recognises')
@@ -1587,6 +1769,15 @@ def selftest():
     title = 'Consolidated Balance Sheets - USD ($) shares in Millions, $ in Thousands'
     page = _page(title, None, [(c, t, v) for c, t, v, _ in BS_ROWS])
     expect('money scale ignores the shares clause', scales(title), (1e3, 1e6))
+    expect("the unit is the one beside the column's own sign; under another currency's unit the column is in whole units",
+           [scales('Balance Sheets %s' % u, h)[0] for u, h in (('\u20ab in Thousands', '2025 USD ($)'), ('- USD ($) \u20ab in Thousands', ''), ('CHF in Thousands', '2025 USD ($)'), ('R$ in Thousands', '2025 USD ($)'),
+            ('\u00a5 in Thousands, $ in Millions', '2025 CNY (\u00a5)'), ('\u00a5 in Thousands, $ in Millions', '2025 USD ($)'), ('\u00a5 in Thousands, $ in Millions', '2025 EUR (\u20ac)'),
+            ('NT$ in Thousands', '2025 TWD ($)'), ('CHF in Thousands', '2025 CHF (SFr.)'), ('In Millions', '2025 USD ($)'), ('shares in Millions', '2025 USD ($)'), ('US$ in Thousands', '2025 USD ($)'))],
+           [1.0, 1.0, 1.0, 1.0, 1e3, 1e6, 1.0, 1e3, 1e3, 1e6, 1.0, 1e3])
+    two_ = lambda a, b: page_scale('Balance Sheets $ in Millions', ['2025 TWD ($)', '2025 USD ($)'], [{'cells': [x, y]} for x, y in zip(a, b)])
+    expect('one unit over two currencies: not of the column whose figures are printed in full', [two_(['112,303,713'], ['3,579']), two_(['112,304'], ['3,579'])], [1.0, 1e6])
+    expect('a sheet in whole dollars rounded to thousands: its rows may miss the total by thousands, one printed to the dollar may not',
+           [rounding_room(14, 514_587_000, 1.0), rounding_room(14, 514_587_001, 1.0), rounding_room(14, 9_000, 1.0)], [3500.0, 3.5, 1.0])
     _, _, money, lines, totals, checks = read_balance_sheet(page)
     got = {l['caption']: l['class'] for l in lines}
     for cap, _, _, want in BS_ROWS:
@@ -2206,6 +2397,47 @@ def selftest():
             return [(f['tag'].split(':')[1], f['value'], f['start']) for f in z['interest']], [f['value'] for f in z['revenue']]
         finally:
             get = was
+    # EX-SLR (made up): a loan of 40 on the sheet and what else the data file knows. Every figure in whole dollars; the room is a thousandth of 400
+    loan40 = [L('Term loan', 40.0, 'debt', 'us-gaap:LongTermDebtNoncurrent')]
+    names = lambda *f: [bool(names_loan(x)) for x in f]
+    expect('a tag names the balance of a loan by its own words', names('NotesPayableCurrent', 'SecuredLongTermDebt', 'LongTermDebtNetOfDebtIssuanceCosts', 'ConvertibleNotesPayable', 'LineOfCredit', 'DueToRelatedPartiesCurrent',
+           'LiabilityRelatedToSaleOfFutureRoyalties'), [True] * 7)
+    expect('...and money lent, what may be drawn, a worth, a cost, a movement, a total with equity or everything else is no loan of its own', names('NotesReceivableNet', 'LineOfCreditFacilityMaximumBorrowingCapacity',
+           'LineOfCreditFacilityRemainingBorrowingCapacity', 'LongTermDebtFairValue', 'DebtInstrumentFaceAmount', 'UnamortizedDebtIssuanceExpense', 'DebtIssuanceCostsNet', 'RepaymentsOfDebtMaturitiesRepaymentsOfPrincipal', 'CapitalizationLongtermDebtAndEquity',
+           'LiabilitiesOtherThanLongtermDebtNoncurrent', 'DebtSecuritiesAvailableForSale', 'FinanceLeaseLiability'), [False] * 12)
+    for w, tag in NEVER_OWED.items():
+        n = words(tag).lower()
+        expect(f'...{tag} is no loan, by the word {w} alone', (bool(LOAN.search(n)), bool(NO_LOAN.search(n)), [x for x in NEVER_OWED if re.search(x, n)], names_loan(tag)), (True, False, [w], False))
+    expect('...a loan under a rarer name is one', names('MediumTermNotes', 'MediumtermNotesNoncurrent', 'MediumtermNotesCurrent', 'BorrowedFunds', 'OtherSecuredFinancings', 'SurplusNotes', 'SecuredDebtRepurchaseAgreements'), [True] * 7)
+    expect('...a number of years is no loan', names('DebtInstrumentTerm', 'LongTermDebtTerm'), [False] * 2)
+    rest = lambda rows, **f: [(l['value'], l['class'], l['left_of']['less']) for l in notes_loan(rows, f, {}, 400.0)]
+    expect('a loan the notes alone carry is a row to read, whole; one no larger than the debt found may be a part of it', (rest(loan40, NotesPayableCurrent=100.0), rest(loan40, NotesPayableCurrent=40.0)), ([(100.0, 'review', [])], []))
+    expect('...the same debt before its costs, and the tag of the whole debt, count by the difference', (rest(loan40, NotesPayable=48.0), rest(loan40, DebtInstrumentCarryingAmount=100.0)), ([(8.0, 'review', [0])], [(60.0, 'review', [0])]))
+    seen_ = loan40 + [L('Notes and other', 90.0, 'review')]
+    expect('...what a row still to read may hold is not counted twice', rest(seen_, NotesPayableCurrent=100.0), [(10.0, 'review', [1])])
+    expect('...a leftover under a thousandth of the assets is rounding', rest(loan40, NotesPayable=40.9), [])
+
+    def costs(table, rows=loan40, facts=None, cost=None):
+        global get
+        was, get = get, served(table)
+        try:
+            i = instance(1, '0000000000-26-000001', 'ua')
+        finally:
+            get = was
+        return [(round(l['value'], 2), l['tag'].split(':')[1], l['left_of']['times']) for l in unexplained_cost(rows, i, facts or {}, END, 'USD', 400.0, cost)]
+    Q, NETTED = '2026-04-01', 'InterestIncomeExpenseNonoperatingNet'
+    expect('interest the debt found does not explain is principal to read about, gross or net; a net income is none', [costs(x) for x in ({'InterestExpense': [(Q, END, 2)]}, {NETTED: [(Q, END, -2)]}, {NETTED: [(Q, END, 2)]}, {})],
+           [[(120.0, 'InterestExpense', 80.0)], [(120.0, NETTED, -80.0)], [], []])
+    expect('...the newest quarter speaks, not the year to date, a segment or an older quarter', costs({'InterestExpense': [('2026-01-01', END, 90), (Q, END, 2), (Q, END, 50, 'segment'), ('2026-01-01', '2026-03-31', 60)]}), [(120.0, 'InterestExpense', 80.0)])
+    expect('...with no debt found it is mostly a fee, taken at one percent; rows still to read may carry it', (costs({'InterestExpense': [(Q, END, 2)]}, []), costs({'InterestExpense': [(Q, END, 2)]}, loan40 + [L('Other debt', 120.0, 'review')])),
+           ([(800.0, 'InterestExpense', 400.0)], []))
+    rate_ = lambda v, day=END: {'InterestExpense': [(Q, END, 2)], 'DebtInstrumentInterestRateStatedPercentage': [(None, day, v, 'segment')]}
+    expect("...nothing is left where the filing's own loans explain it: the loan is the debt found and its dearest rate and a point reach the cost", [costs(rate_(v, d), facts=f) for v, d, f in (('0.195', END, {'LongTermDebt': 40.0}),
+           ('0.10', END, {'LongTermDebt': 40.0}), ('0.195', END, {'NotesPayable': 9.0}), ('0.195', '2024-12-31', {'LongTermDebt': 40.0}))], [[], *[[(120.0, 'InterestExpense', 80.0)]] * 3])
+    inc_ = lambda cap, v, cls='interest_net', col='3 Months Ended Jun. 30, 2026': printed_cost({'columns': [col], 'scale': 1.0, 'lines': [{'caption': cap, 'tag': 'ex:Charges', 'class': cls, 'values': [v], 'printed': f'{cap} {v}'}]}, 'u')
+    expect("...a tag of the company's own: the printed row, a cost whatever its sign; an income, or a period nobody can read, is none", [x and (x[0], x[2]) for x in (inc_('Interest expense, net', -2.0), inc_('Interest and other financial charges', 2.0),
+           inc_('Interest income (expense), net', -2.0), inc_('Interest expense, net', -2.0, col='x'))], [(8.0, -4.0), (8.0, 4.0), None, None])
+    expect('...and it becomes the same row to read', costs({}, cost=inc_('Interest expense, net', -2.0)), [(120.0, 'Charges', -80.0)])
     Y, TWO = '2025-07-01', [('2025-07-01', END, 6), ('2025-07-01', END, 7)]
     expect('interest income the filing tags: the year, not a quarter, a segment or an older year; revenue beside it',
            noted({'InvestmentIncomeInterest': [(Y, END, 60), ('2026-04-01', END, 15), (Y, END, 90, 'segment'), ('2024-07-01', '2025-06-30', 80)], 'Revenues': [(Y, END, 1000)]}),
@@ -2294,6 +2526,29 @@ def selftest():
                filing(50000, '{"end":"2025-12-31","val":22000,"filed":"2026-03-01"}'),
                ([cash, ('finance_lease', 2e4), ('operating_lease', 5e4), pref, ('review', 22e3)], [False, False]))
         expect('...tags that do not split the row, and no amount for the insurance: both are said', filing(40000, ''), ([cash, ('lease', 7e4), pref], [True, True]))
+        # EX-SLR again, the whole of screen(): the loan and the interest are asked for, each once, last of all, and the debt side counts them as rows to read
+        def slr(table, *income):
+            facts = served(table)
+            sheet_ = _page('CONSOLIDATED BALANCE SHEETS - USD ($)', None, [('Cash', 'us-gaap:Cash', '400'), ('Total assets', 'us-gaap:Assets', '400'), ('Accrued liabilities', 'us-gaap:AccruedLiabilitiesCurrent', '150'),
+                           ('Term loan', 'us-gaap:LongTermDebtNoncurrent', '40'), ('Total liabilities', 'us-gaap:Liabilities', '190'), ("Total stockholders' equity", 'us-gaap:StockholdersEquity', '210'),
+                           ("Total liabilities and stockholders' equity", 'us-gaap:LiabilitiesAndStockholdersEquity', '400')])
+            rep = lambda name, file: f'<Report><ShortName>{name}</ShortName><LongName>x</LongName><MenuCategory>Statements</MenuCategory><HtmlFileName>{file}</HtmlFileName></Report>'
+
+            def f(url, ua, tries=4):
+                if 'submissions' in url:
+                    return json.dumps({'name': 'EX', 'filings': {'recent': {'form': ['10-Q'], 'accessionNumber': ['0-26-1'], 'filingDate': ['2026-08-01'], 'reportDate': [END]}}})
+                if url.endswith('FilingSummary.xml'):
+                    return '<FilingSummary><MyReports>' + rep('CONSOLIDATED BALANCE SHEETS', 'R2.htm') + rep('CONSOLIDATED STATEMENTS OF OPERATIONS', 'R4.htm') + '</MyReports></FilingSummary>'
+                if url.endswith('R4.htm'):
+                    return _page('CONSOLIDATED STATEMENTS OF OPERATIONS - USD ($)', ([('3 Months Ended', 1)], ['Jun. 30, 2026']), [('Revenues', 'us-gaap:Revenues', '100'), *income])
+                return sheet_ if url.endswith('R2.htm') else facts(url, ua)
+            globals()['get'] = f
+            r = screen('EX-SLR', 1, 'ua')
+            return [round(l['value']) for l in r['lines'] if l.get('left_of')], round(r['debt_side']['debt']), round(r['debt_side']['review'])
+        net_ = ('Interest expense, net', 'ex:NetInterest', '(2)')
+        expect('a whole filing: a loan of the notes, a cost of interest, both, one only the page prints, and a clean one',
+               [slr({'NotesPayableCurrent': [(None, END, 100)]}), slr({NETTED: [(Q, END, -2)]}), slr({'NotesPayableCurrent': [(None, END, 100)], NETTED: [(Q, END, -2)]}), slr({}, net_), slr({NETTED: [(Q, END, 2)], 'LongTermDebtFairValue': [(None, END, 300)]})],
+               [([100], 40, 100), ([120], 40, 120), ([100, 20], 40, 120), ([120], 40, 120), ([], 40, 0)])
         globals()['get'] = real_get
         for code in (403, 429):                               # a refusal: one request, and no handler of `Exception` lets the next one go
             asks, real_open = [], urllib.request.urlopen

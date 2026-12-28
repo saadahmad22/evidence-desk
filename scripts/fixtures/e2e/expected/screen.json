@@ -59,6 +59,29 @@
     "shares": 8000000,
     "as_of": null,
     "url": null
+   },
+   "held_inputs": {
+    "low": {
+     "total_assets": 1000000000.0,
+     "lines": {
+      "loans": 200000000.0,
+      "deposits_interest_bearing": 100000000.0
+     },
+     "about": "EX-AAA: from the screen, E-lines E1..E6"
+    },
+    "high": {
+     "total_assets": 1000000000.0,
+     "lines": {
+      "loans": 200000000.0,
+      "deposits_interest_bearing": 140000000.0
+     },
+     "about": "EX-AAA: from the screen, E-lines E1..E6"
+    },
+    "open": [],
+    "tests": [
+     "B1",
+     "B2"
+    ]
    }
   },
   {

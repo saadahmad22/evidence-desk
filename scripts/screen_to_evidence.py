@@ -25,6 +25,7 @@ labelled so, never DIC's. `recheck` also reads the price lines: `[Un]` is a row 
   screen_to_evidence.py --selftest [--mutant NAME]           one planted defect per rule; a mutant must make it print `selftest FAIL`
 An unreadable, empty or malformed input is an error, never an empty report.
 """
+import atexit
 import json
 import re
 import shutil
@@ -422,13 +423,22 @@ def convert_one(r, n, assets=True):
                 ids.append(f'E{n}')
                 n += 1
             return '*'.join(ids)
+        part = (row or {}).get('left_of')                     # what one amount of the data file holds over rows named before it: its own record, and the sum says the rest
+        if part:
+            over = [lines[i] for i in part['less']]
+            if MUTANT != 'left_unchecked' and (any(id(l) not in known for l in over) or abs(part['value'] * part['times'] - sum(l['value'] for l in over) - value) > max(1.0, 1e-9 * abs(value))):
+                raise InputError(f'{tk}: {caption}: the amount left over does not follow from the rows it names; run the screen again')
+            own = add(caption, part['value'], {k: v for k, v in row.items() if k != 'left_of'})
+            return '(' + '-'.join([own if part['times'] == 1 else f'{own}*{part["times"]:.10g}'] + [known[id(l)] for l in over]) + ')'
         eid = f'E{n}'
         n += 1
         page, quote = url, page_quote(row, value, scale, caption)          # the statement page and what it prints
         if row and row.get('via') == 'xbrl_fact' and MUTANT != 'xbrl_on_face':
             src = row.get('source') or {}
-            page, quote = src.get('url'), src.get('quote') or ''
-            if MUTANT != 'xbrl_unsourced' and not (page and _carries({'tag': row.get('tag') or '', 'value': value, 'quote': quote, 'url': page})):
+            page, quote, said = src.get('url'), src.get('quote') or '', src.get('income_row')
+            if said:                                          # the filing tags it under a name of its own: the page of the income statement prints it
+                quote = page_quote(said, value, float(said['scale']))
+            if MUTANT != 'xbrl_unsourced' and not (said and page == ev.get('income_statement') or page and _carries({'tag': row.get('tag') or '', 'value': value, 'quote': quote, 'url': page})):
                 raise InputError(f'{tk}: {caption}: an XBRL value with no source record that carries it; run the screen again')
         blank = value == 0 and (row or {}).get('value_column_blank') and MUTANT != 'blank_unsaid'      # its quote is the caption alone: say why
         elines.append(eline(eid, page, quote, value, tk, (row or {}).get('as_of') or as_of, ' note="blank in this column"' if blank else ''))
@@ -447,6 +457,8 @@ def convert_one(r, n, assets=True):
             known[id(l)] = eid
         elif key in REVIEW:
             eid = add(l['caption'], l['value'], l)
+            if key[0] == 'liability':
+                known[id(l)] = eid
             gaps.append(f'N/A·REVIEW: {l["caption"]} [{eid}] is a row to read in the filing\'s note before it is counted'
                         + (': it is owed to former owners out of future tax savings, and whether that counts as debt is for your own rule'
                            if re.search(r'tax receivable|\btra\b', l['caption'], re.I) else ''))
@@ -542,7 +554,7 @@ def convert_one(r, n, assets=True):
         company['lines'][EVAL_LINES[g]] = s
     calcs += fact_calcs
     held = None
-    if facts:
+    if facts or MUTANT != 'rows_need_facts':
         import run_s                                            # its table says which open check leaves which test undecided (it imports this file)
         put = lambda lines: dict(company, lines=dict(lines, **{k: v for k, v in facts.items() if k.startswith('exp_')}),
                                  **{k: v for k, v in facts.items() if not k.startswith('exp_')})
@@ -553,9 +565,11 @@ def convert_one(r, n, assets=True):
                 k = run_s.REVIEW_AS[l['side']]
                 more[k] = more.get(k, 0) + l['value']
         if (still or more) and MUTANT != 'open_ignored':
-            held = {'low': put(company['lines']), 'high': put({k: company['lines'].get(k, 0) + more.get(k, 0) for k in {**company['lines'], **more}}), 'open': still}
-            gaps.append(f'{", ".join(facts)}: printed above and not put in the company file, where a row still to read would count as zero: '
-                        'judge with `screen_to_evidence.py --judge <set>` (both ways; an open check is never a pass)')
+            held = {'low': put(company['lines']), 'high': put({k: company['lines'].get(k, 0) + more.get(k, 0) for k in {**company['lines'], **more}}), 'open': still,
+                    **({} if facts else {'tests': ['B1', 'B2']})}      # with no fact read, the rows and checks speak of debt and cash alone, never of the business
+            if facts:
+                gaps.append(f'{", ".join(facts)}: printed above and not put in the company file, where a row still to read would count as zero: '
+                            'judge with `screen_to_evidence.py --judge <set>` (both ways; an open check is never a pass)')
         else:
             company = put(company['lines'])
     for g in ('debt', 'ib'):
@@ -746,7 +760,7 @@ def judge(rec, set_id, seen=None):
         return {**got, **floor, **({'B3': got['B3']} if str(got.get('B3')).startswith('FAIL') else {})}
     low, high = with_rows(h['low']), with_rows(h['high'])
     out = {b: low[b] if low[b] == high.get(b) else 'BORDERLINE' for b in low}
-    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and MUTANT != 'open_passes' else v for b, v in out.items()} | floor | (
+    return {b: 'BORDERLINE' if v == 'PASS' and h['open'] and b in h.get('tests', out) and MUTANT != 'open_passes' else v for b, v in out.items()} | floor | (
         {'B3': out['B3']} if str(out.get('B3')).startswith('FAIL') else {})
 
 
@@ -1127,6 +1141,7 @@ def selftest():
     expect('recheck reads a decimal price and a file row', recheck_text(priced), [])
     expect('recheck catches an edited file row', bool(recheck_text(priced.replace('value=4', 'value=5'))), True)
     d = Path(tempfile.mkdtemp())
+    atexit.register(shutil.rmtree, d, ignore_errors=True)    # a planted defect may stop this test with an error: the folder goes all the same
     try:
         read_inputs(d)
         bad.append('an empty input directory passed')
@@ -1181,6 +1196,33 @@ def selftest():
         bad.append('a factor whose record does not carry its value was written as evidence')
     except InputError:
         pass
+    # EX-LFT (made up): what an amount of the data file holds over the rows named; its record, the sum, and both ways of judging, without --facts
+    lft = fixture('EX-LFT')
+    lft['checks'], owed = [], [(i, l) for i, l in enumerate(lft['lines']) if (l['side'], l['class']) == ('liability', 'debt')]
+    note, room = 'a loan of the notes', sum(l['value'] for _, l in owed)
+    more = {'side': 'liability', 'caption': note, 'tag': 'us-gaap:NotesPayableCurrent', 'value': 900e6 - room, 'class': 'review', 'via': 'xbrl_fact', 'source': el('NotesPayableCurrent', '900000000'),
+            'left_of': {'value': 900e6, 'times': 1, 'less': [i for i, _ in owed]}}
+    lft['lines'] = [l for l in lft['lines'] if l['class'] != 'review'] + [more]
+    more['left_of']['less'] = [lft['lines'].index(l) for _, l in owed]
+    x = convert([lft])[0]
+    expect('a loan over the debt found: its own record, and the row says how it was worked out',
+           ([e.split(' value=')[1].split()[0] for e in x['elines'] if 'NotesPayableCurrent' in e], sum(bool(re.search(r'\[\(E\d+(-E\d+)+\)\]', g)) for g in x['gaps'] if note in g)), (['900000000'], 1))
+    worth = {'spot': 2e9, 'avg_36m_month_end': 2e9}
+    valued = lambda rec: dict(rec, company=dict(rec['company'], mcap=worth), **({'held_inputs': dict(rec['held_inputs'], **{k: dict(rec['held_inputs'][k], mcap=worth) for k in ('low', 'high')})} if rec.get('held_inputs') else {}))
+    by_mv = lambda rec: judge(valued(rec), 'dic-screen').get('B1')
+    expect('--judge without --facts: a row to read that would cross the limit holds the debt test; without it the test passes, and the business is not touched',
+           (by_mv(x), by_mv(convert([dict(lft, lines=lft['lines'][:-1])])[0]), x.get('held_inputs', {}).get('tests')), ('BORDERLINE', 'PASS', ['B1', 'B2']))
+    inc_ = dict(lft, evidence=dict(lft['evidence'], income_statement='https://x.example/R4.htm'))
+    said = {'caption': 'Interest and other charges', 'printed': 'Interest and other charges 45', 'scale': 1e6}
+    pg = dict(more, value=45e6 * 80 - room, tag='ex:Charges', source={'url': 'https://x.example/R4.htm', 'quote': None, 'income_row': said}, left_of=dict(more['left_of'], value=45e6, times=80))
+    x = convert([dict(inc_, lines=lft['lines'][:-1] + [pg])])[0]
+    expect('a cost under a tag of the company\'s own cites the page of the income statement and its printed row', [('url=https://x.example/R4.htm quote="Interest and other charges 45" value=45000000' in e) for e in x['elines'] if 'R4.htm' in e], [True])
+    for label, wrong in (('an amount left over that its rows do not give', dict(more, value=more['value'] - 1e6)), ('a record that does not carry the amount', dict(more, source=el('NotesPayableCurrent', '1')))):
+        try:
+            convert([dict(lft, lines=lft['lines'][:-1] + [wrong])])
+            bad.append(f'{label} was written as evidence')
+        except InputError:
+            pass
     svc = 'https://data.example.org/us-gaap/CashSurrenderValueOfLifeInsurance.json'
     ins = lambda **k: convert([dict(fixture('EX-INS'), lines=fixture()['lines'] + [dict({'side': 'asset', 'caption': 'Cash value of life insurance', 'tag': 'us-gaap:CashSurrenderValueOfLifeInsurance',
                                     'value': 22000000.0, 'class': 'review', 'via': 'xbrl_fact', 'as_of': '2025-12-31', 'source': {'url': svc, 'quote': '"end":"2025-12-31","val":22000000'}}, **k)])])[0]
@@ -1221,8 +1263,9 @@ def selftest():
            [t['test'] for t in said if t['block'] == 'B7' and t['status'] == 'PASS'], [])
     beer = dict(bare['company'], activities={'act_alcohol': {'largest_segment': True}}, revenue={'total': 100, 'other_income': 0},
                 lines=dict(bare['company']['lines'], rev_alcohol=60))
-    expect('a block with several tests: the failed one speaks, not the last one', judge(dict(bare, company=beer), 'jo-iftaa-ase')['B7'], 'FAIL')
+    expect('a block with several tests: the failed one speaks, not the last one', judge(dict(bare, company=beer, held_inputs=None), 'jo-iftaa-ase')['B7'], 'FAIL')
     read_ = Path(tempfile.mkdtemp())                         # a checked reading of the business section beside the screen's output
+    atexit.register(shutil.rmtree, read_, ignore_errors=True)
     try:
         every = sorted(business_reading.PLAIN)
         put = lambda said, tk=bare['ticker'], url='', asked=every: (read_ / f'{bare["ticker"]}.business.json').write_text(
@@ -1285,7 +1328,7 @@ def selftest():
         import evaluate
         es = evaluate.build(['usccb-sri'], 'all', str(Path(evaluate.__file__).parent / 'sets')).sets['usccb-sri'].values['B7']['entries']
         lines = {c for a in es for c in (evaluate.REG_ACTS[a].get('revenue_classes') or [])}
-        clean = dict(bare, company=dict(bare['company'], revenue={'total': 100, 'other_income': 0, 'segments_reconcile': True}, lines=dict(bare['company']['lines'], **{c: 0 for c in lines}),
+        clean = dict(bare, held_inputs=None, company=dict(bare['company'], revenue={'total': 100, 'other_income': 0, 'segments_reconcile': True}, lines=dict(bare['company']['lines'], **{c: 0 for c in lines}),
                                         activities={a: {'tie': False, 'producer': False} for a in es}))
         us = lambda grown: judge(with_business(dict(clean, company=dict(clean['company'], lines=dict(clean['company']['lines'], rev_cannabis_recreational=grown))), read_), 'usccb-sri').get('B7')
         got = []

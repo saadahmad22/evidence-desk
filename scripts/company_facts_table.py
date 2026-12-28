@@ -530,8 +530,8 @@ def verify(table_text, cache, n):
             unread.append(r['ticker'])
             continue
         title, cols, rows = sbs.parse_page(cache.get(f'{acc}_bs.htm', base + bs['file']))
-        money, _ = sbs.scales(title)
         col = dollar_column(cols, sbs.value_column(rows))
+        money = sbs.page_scale(title, cols, rows, col)
         for k in INSTANT:
             v = amount(r[k])
             if v is None:

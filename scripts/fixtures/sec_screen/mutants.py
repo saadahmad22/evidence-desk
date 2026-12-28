@@ -191,6 +191,63 @@ MUTANTS = {
         ("    if names_depositary(page):", "    if False:"),
     'the depositary warning is given only when such a count is kept':
         ("    if names_depositary(page):", "    if any(DEPOSITARY.search(x['class'] or '') for x in shares):"),
+    'a loan the notes alone carry is not looked for (40 read, 140 owed)':
+        ("            lines = lines + notes_loan(lines, *named, totals['total_assets'])\n",
+         ''),
+    'interest that no debt found explains is not looked for':
+        ("            lines = lines + unexplained_cost(lines, inst, named[0], f['period'], unit, totals['total_assets'])\n",
+         ''),
+    'a cost of interest only the page prints is dropped':
+        ('        if cost and ta:\n',
+         '        if False:\n'),
+    'the same debt before its costs is counted twice':
+        ('    same = facts[tag] <= GROSS * found or WHOLE_DEBT',
+         '    same = WHOLE_DEBT'),
+    'the tag of the whole debt is added to the debt it holds':
+        ('    same = facts[tag] <= GROSS * found or WHOLE_DEBT.search(words(tag).lower())\n',
+         '    same = facts[tag] <= GROSS * found\n'),
+    'a row still to read and the loan it may hold are both counted':
+        ("[x for x in owed if same or x[1]['class'] == 'review']",
+         '[x for x in owed if same]'),
+    'a leftover of rounding holds a company':
+        ('    if left <= room:\n',
+         '    if left <= 0:\n'),
+    'money lent, an asset or a cost whose tag names a loan is one':
+        (' and not NEVER_OWED_WORDS.search(name)', ''),
+    'the property sold and rented back is a loan':
+        ("    r'\\bbook value\\b': 'SaleLeasebackTransactionNetBookValue',", "    r'\\bno such word\\b': 'SaleLeasebackTransactionNetBookValue',"),
+    'borrowed funds are no loan':
+        (r"|\bborrowed funds\b", ''),
+    'a loan by repurchase agreement is no loan':
+        (r"repurchase(?! agreements\b)", 'repurchase'),
+    'what may still be drawn is a loan':
+        ("r'capacity|undrawn|",
+         "r'undrawn|"),
+    "equity counted with the debt is a loan (a water company's capitalization)":
+        ("    r'\\bcapitali[sz]ation\\b':", "    r'\\bno such word\\b':"),
+    'every liability but the debt is a loan':
+        ("    r'\\bother than\\b':", "    r'\\bno such word\\b':"),
+    'a net cost of interest is read as an income':
+        ('    for tags, sign in ((INTEREST_COST, 1), (NET_INTEREST, -1)):\n        for t in tags:\n            hits',
+         '    for tags, sign in ((INTEREST_COST, 1), (NET_INTEREST, 1)):\n        for t in tags:\n            hits'),
+    'the year to date stands for the debt of today':
+        ("            newest = max((f['start']",
+         "            newest = min((f['start']"),
+    "a filing's own dear loans explain nothing":
+        ('    if found and dear and (',
+         '    if False and ('),
+    'a rate explains a debt that is not its loan':
+        (' and (0.97 * found <= loan <= GROSS * found or 0.9 * debt <= loan <= GROSS * debt)',
+         ''),
+    "a rate of years ago explains today's interest":
+        (" and first <= days.get(c.group(1), '') <= period",
+         ''),
+    'with no debt found the fee of a line is taken at five percent':
+        ('RATE if found else BARE_RATE',
+         'RATE'),
+    'an income in brackets on the page is a cost':
+        ("           and not re.search(r'income|earned|gain', l['caption'], re.I)]\n",
+         '           ]\n'),
 }
 
 
