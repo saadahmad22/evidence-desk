@@ -74,9 +74,9 @@ class RunError(Exception):
 
 def sec_words(cause):
     """what a person is told when the SEC refuses or does not answer: whose answer it was, what to look at, what to do next"""
-    if '(429)' in cause:
-        return ('The SEC refused the request: too many requests from your internet address (429). It is the SEC\'s answer, and nothing is wrong '
-                'with your setup. Try again later')
+    if '(429)' in cause or 'too many requests from this internet address' in cause:      # a 403 whose own page names the rate
+        return ('The SEC refused the request: too many requests from your internet address. It is the SEC\'s answer, and nothing is wrong '
+                'with your setup. Try again in an hour')
     if '(403)' in cause:
         return ('The SEC refused the request (403). It does so when SEC_USER_AGENT is not a name and a contact address, or after too many '
                 'requests from your internet address. Look at SEC_USER_AGENT first; if it is right, nothing is wrong with your setup. Try again later')
@@ -1708,6 +1708,7 @@ def selftest():
         if f'(What the screen said: {long_})' not in live(3, 'a line before it\n' + long_)[1]:
             bad.append("the screen's refusal must be told whole, from its first word")
         for cause, want in (('STOPPED: SEC refused x (429): too many requests', "It is the SEC's answer, and nothing is wrong with your setup"),
+                            ('STOPPED: SEC refused x (403): too many requests from this internet address', "It is the SEC's answer, and nothing is wrong with your setup"),
                             ('STOPPED: SEC refused x (403): y', 'Look at SEC_USER_AGENT first'), ('STOPPED: the SEC did not answer (z)', 'The SEC did not answer')):
             said = live(3, cause)[1]
             if want not in said or 'No report was written' not in said:

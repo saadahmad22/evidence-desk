@@ -94,7 +94,7 @@ The price is never fetched here: it is the run's own quote with its own E-id (PR
 In the run's evidence log, cite each figure by its R-page URL plus caption (the `evidence` block lists the pages) and
 each ratio as CALC over those E-ids (§B4).
 """
-import argparse, datetime as dt, gzip, html, json, os, re, sys, time, urllib.error, urllib.request, xml.etree.ElementTree as ET
+import argparse, datetime as dt, gzip, html, io, json, os, re, sys, time, urllib.error, urllib.request, xml.etree.ElementTree as ET
 
 UA_ENV = 'SEC_USER_AGENT'
 _last = [0.0]
@@ -117,6 +117,20 @@ class SecRefused(BaseException):
     let one bad filing pass (`except Exception`, here and in the scripts that use `get`) must not swallow it and go on to the next."""
 
 
+def why_refused(e):
+    """the SEC's own page says which it was; a reader told to check the contact line when the cause is the rate looks in the wrong place"""
+    try:
+        page = e.read()
+        page = (gzip.decompress(page) if page[:2] == b'\x1f\x8b' else page).decode('utf-8', 'replace')
+    except Exception:                                               # no page to read: say both
+        page = ''
+    if e.code == 429 or 'Rate Threshold Exceeded' in page:
+        return 'too many requests from this internet address, not a fault of your contact line; ask nothing for an hour'
+    if 'Undeclared Automated Tool' in page:
+        return f'it did not accept the contact in {UA_ENV}: a name and a working email address'
+    return 'User-Agent rejected or rate exceeded'
+
+
 def get(url, ua, tries=4):
     for i in range(tries):
         wait = 0.125 - (time.time() - _last[0])                  # <= 8 requests/second; SEC's ceiling is 10
@@ -132,8 +146,7 @@ def get(url, ua, tries=4):
                 return b.decode('utf-8', 'replace')
         except urllib.error.HTTPError as e:
             if e.code in (403, 429):                                # retrying a refusal only deepens it
-                raise SecRefused(f'SEC refused {url} ({e.code}): '
-                                 + ('User-Agent rejected or rate exceeded' if e.code == 403 else 'too many requests')) from None
+                raise SecRefused(f'SEC refused {url} ({e.code}): {why_refused(e)}') from None
             if e.code == 404 or i == tries - 1:
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
@@ -2300,6 +2313,9 @@ def selftest():
             finally:
                 urllib.request.urlopen = real_open
             expect(f'a {code} stops the run after one request', (end, len(asks)), ('stopped', 1))
+        page = lambda t: urllib.error.HTTPError('u', 403, 'x', None, io.BytesIO(gzip.compress(f'<title>SEC.gov | {t}</title>'.encode())))
+        expect("a refusal says what the SEC's page says", [why_refused(page(t))[:26] for t in ('Request Rate Threshold Exceeded', 'Your Request Originates from an Undeclared Automated Tool', 'x')],
+               ['too many requests from thi', 'it did not accept the cont', 'User-Agent rejected or rat'])
         expect('a filing that tags no lease has none to add', hidden_finance_leases(orcl, *finance_lease_facts(dict(inst, facts={}), END, 'USD')), [])
         for what, reply in (('names no instance', '{"directory":{"item":[{"name":"ex.htm"}]}}'), ('is refused', None)):
             def fake(url, ua, tries=4):
