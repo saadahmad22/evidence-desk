@@ -53,11 +53,12 @@ def shown(part, n):
 
 
 def reworded(text, part, old, new):
-    """The sentence with its amount changed. One that does not print the old amount exactly once gets the new one behind it."""
+    """The sentence with its amount changed, and marked as the operator's: a citation in it (Policy II.11) is the publisher's
+    for the publisher's amount. One that does not print the old amount exactly once keeps its words and gets the mark alone."""
     pat = re.compile(r'(?<![\d.])' + re.escape(shown(part, old)) + r'(?![\d%])')
     if len(pat.findall(text)) == 1:
-        return pat.sub(shown(part, new), text)
-    return f'{text} (your amount: {shown(part, new)})'
+        text = pat.sub(shown(part, new), text)
+    return f'{text} (your amount: {shown(part, new)}; the published set says {shown(part, old)})'
 
 
 def tune(blocks, changes, date):
@@ -226,8 +227,9 @@ def selftest():
         d = f / 'criteria/sets' / f'{sid}+local' / '0.1.0'
         b, base = json.loads((d / 'blocks.json').read_text()), json.loads((src / 'blocks.json').read_text())
         e = b7_of(b)['entries'][act]
-        ck(e['share']['threshold'] == 0.05 and '5% of revenue' in e['text'] and '10%' not in e['text'] and e['text'] in b7_of(b)['sectors'],
+        ck(e['share']['threshold'] == 0.05 and '5% of revenue' in e['text'] and e['text'].count('10%') == 1 and e['text'] in b7_of(b)['sectors'],
            'the amount, its sentence and the list all say 5%')
+        ck(e['text'].endswith(' (your amount: 5%; the published set says 10%)'), 'the changed sentence is marked as the operator\'s amount')
         ck(b['overrides'] == [{'field': f'B7.{act}.share.threshold', 'from': 0.1, 'to': 0.05, 'date': D, 'source': MARK}] and b['authority'] == 'user'
            and b['extends'] == f'{sid}@0.1.0', 'one override, from 0.1 to 0.05, marked as the operator\'s')
         ck(not sc.tuned_copy_differs(b, base), 'nothing else in the set differs from the published one')

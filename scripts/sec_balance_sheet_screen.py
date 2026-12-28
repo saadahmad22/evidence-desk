@@ -323,7 +323,13 @@ STRONG = re.compile(r'cash|securities|marketable|treasury (bills?|notes|bonds|se
 EXCLUDE = re.compile(r'equity securities|equity[- ]method|equity investments?|non-?marketable|joint ventures?|affiliate|'
                      r'\bassociates?\b|investments? in subsidiar|treasury (stock|shares)|right[- ]of[- ]use|goodwill', re.I)
 REVIEW_FIRST = re.compile(r'surrender value|life insurance', re.I)
-MIXED = re.compile(r'debt securities|available[- ]for[- ]sale|held[- ]to[- ]maturity|\bcash\b', re.I)
+MIXED = re.compile(r'debt securities|debt (and|&|or) (other )?(marketable )?equity securities|available[- ]for[- ]sale|held[- ]to[- ]maturity|\bcash\b', re.I)
+# Money lent or held under words CASHLIKE does not name: each stood on its own row, in no sum and no row to read, and the set's cash test
+# read PASS (2026-12-28: "Finance receivables, net", "Loan receivable - related party", "Installment contracts receivable", "Customer funds",
+# "Notes receivable from affiliates"). A row to read, never left out in silence. A loan's own costs and fees are no loan.
+LENT = re.compile(r"\b(notes?|loans?|mortgages?|financ(e|ing)|instal?lments?( (contracts?|accounts?|sales?|plans?))?)( and (other )?(notes?|loans?|accounts?))? receivables?\b|"
+                  r"\b(mortgage )?loans? (to|held (for|to))\b|\b(customer|client|merchant)s?['’]? funds\b(?! (payable|obligation|liabilit))", re.I)
+GOVERNMENT_PAPER = re.compile(r'\bgovernment( and agency| agency)? obligations?\b', re.I)      # bonds and bills under another name
 
 PREFERRED = re.compile(r'preferred (stock|shares|units)|preference shares', re.I)
 # A common-stock row whose parenthetical names preferred shares authorized but none issued (EX-20F in the selftest, a made-up
@@ -385,10 +391,15 @@ def asset_class(t):
     """Class of one asset-side text (a caption, or a tag read as words), or None if nothing in it is cash-like."""
     if os.environ.get('SBS_MUTANT') != 'software-is-cash':
         t = re.sub(r'\bmarketable software\b', 'software', t, flags=re.I)      # software made for sale, not a security
-    if not CASHLIKE.search(t):
+    lent = LENT.search(t) and os.environ.get('SBS_MUTANT') != 'money-lent-unread'
+    if REVIEW_FIRST.search(t) and os.environ.get('SBS_MUTANT') != 'policy-needs-cash':
+        return 'review'                                       # "Corporate-owned life insurance" says no word of cash
+    if GOVERNMENT_PAPER.search(t) and os.environ.get('SBS_MUTANT') != 'government-paper-unread':
+        return 'interest_bearing'
+    if not CASHLIKE.search(t) and not lent:
         return None
     if EXCLUDE.search(t):
-        return 'review' if MIXED.search(t) else 'excluded'
+        return 'review' if MIXED.search(t) or lent else 'excluded'
     if REVIEW_FIRST.search(t):
         return 'review'
     return 'interest_bearing' if STRONG.search(t) else 'review'
@@ -420,7 +431,7 @@ def classify(side, caption, tag, heading):
             return ('other', None)
         return ('hybrid', 'caption') if PREFERRED.search(PARENS.sub('', caption)) else ('other', None)
     f = asset_class if side == 'asset' else liability_class
-    if side == 'asset' and TRADE_RECEIVABLE.search(caption) and not re.search(r'\bnotes?\b', caption, re.I):
+    if side == 'asset' and TRADE_RECEIVABLE.search(caption) and not re.search(r'\bnotes?\b|\binstal?lments?\b', caption, re.I):
         return 'other', 'caption'                             # "Trade receivables" tagged AccountsAndNotesReceivable
     c, ct = f(caption), f(words(tag))
     if side == 'asset' and c in ('review', 'interest_bearing') and ct == 'excluded':
@@ -1694,6 +1705,16 @@ def selftest():
     expect('...a half nobody tagged, seen only in the total, is a row to read', own([debt, half, other], (5, None, 105)), [(105, 'review')])
     expect('...with no lease on the face, one half tagged and a larger total: the total', own([debt, other], (5, None, 105)), [(105, 'finance_lease')])
     expect('...both halves on the face: nothing', own([half, dict(half, tag='us-gaap:FinanceLeaseLiabilityNoncurrent', value=100.0)], (5, 100, 105)), [])
+    # money lent or held under a word CASHLIKE does not name: each read PASS on the set's cash test, its row in no sum and no row to read
+    expect('money lent under another name is a row to read', [classify('asset', c, 'ex:Row', None)[0] for c in (
+           'Finance receivables, net', 'Loan receivable - related party', 'Installment contracts receivable', 'Installment accounts receivable, net',
+           'Notes receivable from affiliates', 'Mortgage loans held for investment', 'Customer funds')], ['review'] * 7)
+    expect("...a customer's bill, a loan's own costs and what is owed to customers are none", [classify('asset', c, 'ex:Row', None)[0] for c in (
+           'Accounts receivable, net', 'Receivables from customers', 'Deferred loan costs, net', 'Customer funds payable')], ['other'] * 4)
+    expect('a life insurance policy with no word of cash is a row to read', classify('asset', 'Corporate-owned life insurance', 'us-gaap:LifeInsuranceCorporateOrBankOwnedAmount', None)[0], 'review')
+    expect('debt and equity securities in one row: a row to read; equity securities alone stay out', [classify('asset', c, 'ex:Row', None)[0] for c in (
+           'Marketable debt and equity securities', 'Marketable equity securities')], ['review', 'excluded'])
+    expect('government obligations are bonds and bills under another name', classify('asset', 'U.S. government obligations', 'ex:Row', None)[0], 'interest_bearing')
     # captions no debt filter names, each a silent pass before; what another rule has classed stays as it was
     expect('a loan under another name is a row to read', [classify('liability', c, 'ex:Row', None)[0] for c in (
            'Secured financing', 'Due to related party', 'Liability related to sale of future royalties', 'Floor plan payable')], ['review'] * 4)

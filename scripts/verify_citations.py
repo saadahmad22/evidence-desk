@@ -281,25 +281,32 @@ def selftest():
     ok += e_ok
     n_ok, n_n = selftest_no_poppler()
     s_ok, s_n = selftest_sec()
+    f_ok, f_n = selftest_files()
+    ok += f_ok
     ok += n_ok + s_ok
-    n = len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n + s_n
+    n = len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n + s_n + f_n
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 
 
 def read_pairs(files):
     pairs = []
+    # an object that names a url or a quote is a citation: one left empty is graded NOT-FOUND, never dropped unsaid
+    cited = lambda b: isinstance(b, dict) and ((b.get('url') and b.get('quote')) or (('url' in b or 'quote' in b) and MUT != 'empty-dropped'))
     for f in files:
-        doc = json.load(open(f))
-        for c in doc.get('citations', []):          # flat format: {id, tier, url, quote}
-            pairs.append((c['id'], c['tier'], c['url'], c['quote']))
+        with open(f, encoding='utf-8-sig') as fh:     # Notepad and Excel put a byte-order mark first
+            doc = json.load(fh)
+        if isinstance(doc, list):                    # the flat list on its own
+            doc = {'citations': doc}
+        for c in doc.get('citations', []):          # flat format: {id, tier, url, quote}; tier is a label and may be left out
+            pairs.append((c.get('id') or '?', c.get('tier') or '-', c.get('url') or '', c.get('quote') or ''))
         for r in doc.get('results', []):             # batch format: any {url, quote} object, keyed by its tier
             for k, b in r.items():
-                if k != 'secondary' and isinstance(b, dict) and b.get('url') and b.get('quote'):
-                    pairs.append((r['id'], k, b['url'], b['quote']))
+                if k != 'secondary' and cited(b):
+                    pairs.append((r.get('id') or '?', k, b.get('url') or '', b.get('quote') or ''))
             for b in r.get('secondary') or []:
-                if b.get('url') and b.get('quote'):
-                    pairs.append((r['id'], 'secondary', b['url'], b['quote']))
+                if cited(b):
+                    pairs.append((r.get('id') or '?', 'secondary', b.get('url') or '', b.get('quote') or ''))
     return pairs
 
 
@@ -309,12 +316,15 @@ def run(pairs, fetch=page_text, out=print):
     No citations at all is 1: nothing was verified, so nothing passed."""
     cache, tally, unreached = {}, {}, []
     for qid, kind, url, quote in pairs:
-        if url not in cache: cache[url] = fetch(url)
-        t = cache[url]
-        v, h, n = ('UNREACHABLE', 0, 0) if t is None else verdict(quote, t)
+        if not url or not any(ch.isalnum() for ch in str(quote)):
+            v, h, n = 'NOT-FOUND', 0, 0                  # no url or no quote: nothing to find, and nothing is fetched
+        else:
+            if url not in cache: cache[url] = fetch(url)
+            t = cache[url]
+            v, h, n = ('UNREACHABLE', 0, 0) if t is None else verdict(quote, t)
         tally[v] = tally.get(v, 0) + 1
         if v == 'UNREACHABLE': unreached.append(f'{qid} {url}')
-        out(f"{qid:4} {kind:12} {v:11} {h}/{n:<3} {url}")
+        out(f"{qid:4} {kind:12} {v:11} {h}/{n:<3} {url or '(no url)'}" + ('' if str(quote).strip() else ' (no quote)'))
     out(' '.join(['SUMMARY', str(len(pairs)), 'citations |', ' | '.join(f'{k} {v}' for k, v in sorted(tally.items())),
                   '| distinct URLs', str(len(cache))]))
     if SEC['refused']:
@@ -326,6 +336,47 @@ def run(pairs, fetch=page_text, out=print):
     if unreached:
         out(f'EXIT 3: {len(unreached)} UNREACHABLE, not passed, for a human: ' + '; '.join(unreached)); return 3
     out('EXIT 0: every citation VERIFIED'); return 0
+
+
+def selftest_files():
+    """The files a person writes: a bare list, a byte-order mark, no tier, a quote or url left empty, a mistyped index."""
+    import contextlib, io, tempfile
+    u, q = 'https://a.example/1', 'in principle the rule is as stated'
+    checks = []
+
+    def got(doc, mark='utf-8'):
+        with open(os.path.join(td, 'c.json'), 'w', encoding=mark) as fh:
+            fh.write(json.dumps(doc))
+        try:
+            pairs, said = read_pairs([os.path.join(td, 'c.json')]), []
+            rc = run(pairs, lambda _: PAGE, said.append)
+            return rc, len(pairs), '\n'.join(said)
+        except Exception as x:  # noqa: BLE001
+            return type(x).__name__, 0, ''
+    with tempfile.TemporaryDirectory() as td:
+        good = {'id': 'C1', 'tier': 'primary', 'url': u, 'quote': q}
+        checks.append(('a bare list is the citations', got([good])[:2] == (0, 1)))
+        checks.append(('a byte-order mark is read past', got({'citations': [good]}, 'utf-8-sig')[:2] == (0, 1)))
+        checks.append(('a citation with no tier is read', got([{k: v for k, v in good.items() if k != 'tier'}])[:2] == (0, 1)))
+        for what, two in (('an empty quote', {'url': u, 'quote': ''}), ('a null quote', {'url': u, 'quote': None}),
+                          ('no quote key', {'url': u}), ('an empty url', {'url': '', 'quote': q})):
+            for shape, doc in (('batch', {'results': [{'id': 'C1', 'primary': {'url': u, 'quote': q}}, {'id': 'C2', 'primary': two}]}),
+                               ('secondary', {'results': [{'id': 'C1', 'primary': {'url': u, 'quote': q}, 'secondary': [two]}]}),
+                               ('flat', [good, dict(two, id='C2')])):
+                rc, n, said = got(doc)
+                checks.append((f'{what} ({shape}) is counted and NOT-FOUND, exit 1', (rc, n) == (1, 2) and 'NOT-FOUND' in said))
+        err = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(err):
+                saved_pages(os.path.join(td, 'indx.json'))
+            rc = 0
+        except SystemExit as x:
+            rc = x.code
+        checks.append(('a --pages index that is not there: exit 2 and one line naming it', rc == 2 and 'indx.json' in err.getvalue()
+                       and err.getvalue().count('\n') == 1))
+    for label, good_ in checks:
+        print(f"  {'ok ' if good_ else 'BAD'} {label}")
+    return sum(g for _, g in checks), len(checks)
 
 
 def selftest_exits():
@@ -423,7 +474,10 @@ def selftest_sec():
 def saved_pages(index):
     """--pages INDEX.json: {url: file} beside the saved bodies of the pages a run fetched (the Messages-API runner keeps
     them by sha256). The quote is graded against the body that run fetched, offline; a url not in the index is UNREACHABLE."""
-    base, m = os.path.dirname(os.path.abspath(index)), (json.load(open(index)) if os.path.exists(index) else {})
+    if not os.path.isfile(index):                     # read as empty, every citation was "UNREACHABLE, for a human"
+        print(f'no such index file: {index!r} (--pages takes the index.json of a run; a path with a space needs quotes)', file=sys.stderr)
+        sys.exit(2)
+    base, m = os.path.dirname(os.path.abspath(index)), json.load(open(index, encoding='utf-8-sig'))
     def fetch(url):
         f = m.get(url)
         if not f:

@@ -29,6 +29,12 @@ D, F, A = 'dic-screen', 'fcna', 'aaoifi-ss21'
 # each mutant -> the checks that must catch it (the design's "Caught by" column)
 MUTANTS = {
     'loss-line-offsets': ['case:ex-net-dic'],
+    # duet 24b: a figure or word that cannot be read is held, never a pass
+    'b7-negative-revenue-passes': ['unread:negative-revenue'],
+    'main-activity-any-word': ['unread:main-activity-word', 'unread:main-activity-null', 'unread:main-activity-empty'],
+    'unknown-line-dropped': ['unread:line-name'],
+    'b4-book-over-total-passes': ['unread:non-liquid-over-total'],
+    'unread-funds-are-zero': ['unread:funds-null', 'unread:funds-absent'],
     'denominator-smaller-of': ['denom:larger-of'],
     'nonpositive-base-passes': ['case:ex-neg-dic'],
     'missing-window-hides-fail': ['case:ex-win1-dic', 'case:ex-win3-dic'],
@@ -313,6 +319,7 @@ def checks(ev, verbose=True):
                                         ['ethics-defence'], ('ethics-defence',), 2)
     res['denom:larger-of'] = denom_larger_of(ev)
     res.update(b7_checks(ev))
+    res.update(unread_checks(ev))
     res.update(open_beside_checks(ev))
     res.update(engine_gap_checks(ev))
     res.update(joint_checks(ev))
@@ -594,6 +601,56 @@ def engine_gap_checks(ev):
         out['gap:plain-' + key] = [] if got == [want] else [f'B4 read {got}, want {[want]}']
     got = one('B1', 'ratio', {'mcap': {'spot': 1000}, 'lines': {'loans': 200, 'lease_unspecified': 150}})
     out['gap:plain-lease-unsplit'] = [] if got == ['BORDERLINE'] else [f'B1 read {got}, want BORDERLINE']
+    return out
+
+
+def unread_checks(ev):
+    """Records holding a value the engine cannot read (duet 24b): each is held, with a line that names it; a FAIL read on
+    what is there stands. Every figure and company is invented."""
+    out = {}
+
+    def cs(block, v):
+        return ev.CSet('x', '0.1.0', 'x', [dict(v, block=block, set='x@0.1.0', status='defined')])
+
+    def one(key, block, value, co, want, says=''):
+        try:
+            r = ev.Ev({'x': cs(block, value)}, ('all', [('leaf', 'x')], False), blocks=[block]).run(co)
+            got = r['combined']
+            said = json.dumps(r, ensure_ascii=False)
+            errs = [] if got == want else [f'{got}, expected {want}']
+            errs += [] if says in said else [f'no line says {says!r}']
+        except Exception as x:  # noqa: BLE001
+            errs = [f'crashed: {type(x).__name__}: {x}']
+        out['unread:' + key] = errs
+
+    share = {'entries': {'act_gambling': {'test': 'revenue_share', 'share': {'numerator_classes': ['rev_gambling'],
+             'denominator': 'total_revenue', 'comparator': '>', 'threshold': 0.1}}}}
+    one('negative-revenue', 'B7', share, {'revenue': {'total': -50}, 'lines': {'rev_gambling': 100}}, 'ACTIVITY-UNRESOLVED')
+    one('share-deciding-digits', 'B7', share, {'revenue': {'total': 10000}, 'lines': {'rev_gambling': 1004}}, 'FAIL', '10.04%')
+    main = {'entries': {'act_alcohol': {'test': 'primary_purpose'}}}
+    for key, m in (('word', 'alcohol'), ('null', None), ('empty', [])):
+        one('main-activity-' + key, 'B7', main, {'main_activity': m}, 'ACTIVITY-UNRESOLVED', 'main_activity')
+    one('main-activity-id-fails', 'B7', main, {'main_activity': ['act_alcohol', 'beer']}, 'FAIL')
+    debt = {'numerator_lines': ['loans'], 'denominator': 'market_cap', 'comparator': '<=', 'threshold': 0.3}
+    co = {'mcap': {'spot': 1000}, 'lines': {'loans': 100}}
+    one('line-name', 'B1', debt, dict(co, lines={'long_term_debt': 400}), 'N/A·NOTFOUND', 'lines.long_term_debt')
+    one('line-name-fail-stands', 'B1', debt, dict(co, lines={'loans': 400, 'long_term_debt': 1}), 'FAIL', 'lines.long_term_debt')
+    one('line-text', 'B1', debt, dict(co, lines={'loans': '320'}), 'N/A·NOTFOUND', "lines.loans is '320'")
+    one('lines-not-object', 'B1', debt, dict(co, lines=[400]), 'N/A·NOTFOUND', 'lines is [400]')
+    one('lines-not-object-share', 'B7', share, {'revenue': {'total': 100, 'segments_reconcile': True}, 'lines': [40]},
+        'ACTIVITY-UNRESOLVED', 'lines is [40]')
+    one('mcap-number', 'B1', debt, dict(co, mcap=1000), 'N/A·NOTFOUND', 'mcap is 1000')
+    one('deciding-digits', 'B1', debt, dict(co, lines={'loans': 300.4}), 'FAIL', '30.04% against')
+    floor = {'comparator': '>=', 'threshold': 0.3, 'denominator': 'total_assets'}
+    one('non-liquid-over-total', 'B4', floor, {'total_assets': 1000, 'non_liquid': 1200}, 'N/A·NOTFOUND', 'not a base')
+    one('total-assets-zero', 'B4', floor, {'total_assets': 0, 'non_liquid': 0}, 'N/A·NOTFOUND', 'not a base')
+    homes = {'entries': {'act_sfr_mass_ownership': {'test': 'count', 'entity_scope': 'consolidated+controlled_funds',
+             'count': {'metric': 'count_sfr_homes_owned', 'comparator': '>=', 'threshold': 350}}}}
+    held = lambda **m: {'counts': {'count_sfr_homes_owned': m}}
+    one('funds-null', 'B7', homes, held(consolidated=300, controlled_funds=None), 'ACTIVITY-UNRESOLVED', 'controlled_funds')
+    one('funds-absent', 'B7', homes, held(consolidated=300), 'ACTIVITY-UNRESOLVED', 'controlled_funds')
+    one('funds-unread-over-already', 'B7', homes, held(consolidated=400), 'FAIL')
+    one('count-text', 'B7', homes, held(consolidated='300', controlled_funds=0), 'ACTIVITY-UNRESOLVED', 'consolidated is')
     return out
 
 

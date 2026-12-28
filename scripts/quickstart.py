@@ -52,7 +52,7 @@ import setup_check  # noqa: E402
 MUTANT = None
 OWN_MUTANTS = ('lock_first', 'plain_write', 'no_journal', 'foreign_replaced', 'identity_last', 'ascii_names', 'silent_drop', 'number_kept', 'handle_word', 'name_word', 'none_for_unasked',
                'one_date', 'note_twice', 'profile_unchecked', 'answers_open', 'engine_unsaid', 'part_left', 'questions_first', 'today_kept',
-               'selftest_unsaid', 'selftest_claimed', 'selftest_old', 'board_any_text', 'future_holding', 'any_digit', 'any_zone',
+               'selftest_unsaid', 'selftest_claimed', 'selftest_old', 'board_any_text', 'board_status_word', 'future_holding', 'any_digit', 'any_zone',
                'any_cron', 'upstream_asked', 'ticker_newline', 'control_chars', 'short_pattern', 'type_unchecked', 'header_unchecked',
                'draft_unsaved', 'draft_unread', 'draft_inside', 'draft_stays', 'draft_open', 'draft_today', 'about_ends', 'about_taken', 'date_ends', 'date_hidden', 'account_mark',
                'private_ends', 'private_unsaid')
@@ -77,6 +77,10 @@ TICKER = re.compile(r'[A-Z0-9][A-Z0-9.-]*')       # used with fullmatch: `$` wou
 NO_BOARD = re.compile(r"(?:(?:i|i'm|im|i am|we)\s+)?(?:(?:am|are)\s+)?(?:no|not|none|nope|nil|null|nothing|nobody|never|n\s*[./]\s*a|na|tbd|tbc|tba|"
                       r"unknown|unsure|uncertain|unclear|don'?t|do not|dunno|idk|can'?t|cannot|yes|maybe|skip|blank|"
                       r"pending|awaiting|to be|to follow|later|ask(?:ing)?|check(?:ing)?|will|self|myself|the fund|it)(?![^\W_])")
+# what a fact sheet says of the fund itself, and what it takes to be a body's name beside those words
+STATED = re.compile(r"\b(?:shari['’]?a(?:h)?|shariyah|halal|islamic|compliant|compliance|certified|certification|certificate|prospectus|fact ?sheet)\b")
+BODY = re.compile(r'\b(?:boards?|councils?|committees?|advis[a-z]*|scholars?|bureaux?|authority|institute|academy|consult[a-z]*|review|'
+                  r'services|group|llc|ltd|inc|sheikh|shaykh|mufti|dr)\b')
 # the answers' JSON types
 TYPES = {**dict.fromkeys(('profile', 'commit_name', 'commit_email', 'repo_url', 'timezone', 'today', 'holdings', 's_schedule'), str),
          **dict.fromkeys(('set', 'engine', 'goals', 'private'), (str, type(None))), **dict.fromkeys(('funds', 'leak_names'), list),
@@ -174,6 +178,8 @@ def parse_holdings(text):
         number = r'\d+(\.\d+)?' if MUTANT == 'any_digit' else EXACT       # \d is a digit of any script
         if len(c) == 4 and c[1] == '?' and MUTANT != 'about_ends':
             c[1], number = 'TBD', 'TBD'                                         # asked, and no exact number known
+        elif len(c) == 4 and not TICKER.fullmatch(c[0]) and TICKER.fullmatch(c[0].upper()):
+            raise Refuse(f'holdings line {n}: {c[0]!r} is not a ticker: capitals, digits, . and - (write {c[0].upper()})')
         elif len(c) == 4 and TICKER.fullmatch(c[0]) and not re.fullmatch(number, c[1]):
             raise Refuse(f'holdings line {n}: {c[1]!r} is not an exact share count. Ask once for the number on the statement; if there is none, '
                          f'write `?`: {c[0]} is screened all the same')
@@ -200,14 +206,16 @@ def day(v, what):
 
 
 def named_board(text):
-    """Is this a board's name? No letter, or a text that starts by saying no or not known, names none."""
+    """Is this a board's name? No letter, a text that starts by saying no or not known, or one that only states compliance
+    ("Shariah compliant", "halal", "see prospectus") with no word for a body, names none."""
     if MUTANT == 'board_any_text':
         return bool(text)
     s = unicodedata.normalize('NFKC', text or '').casefold()
     s = ''.join(c for c in s if unicodedata.category(c) != 'Cf')                # a zero-width mark hides no word
     s = re.sub(r'[’‘ʼ′´`]', "'", s)
     s = re.sub(r'^[\W_]+', '', s)
-    return any(c.isalpha() for c in s) and not NO_BOARD.match(s)
+    status = STATED.search(s) and not BODY.search(s) and MUTANT != 'board_status_word'
+    return any(c.isalpha() for c in s) and not NO_BOARD.match(s) and not status
 
 
 def ticker_ok(t):
@@ -283,6 +291,10 @@ def check_answers(a):
     if a['set'] is not None and a['set'] not in run_s.SET_VERSION and MUTANT != 'set_free':
         raise Refuse(f"set {a['set']!r}: the S job runs {sorted(run_s.SET_VERSION)} or none today; for another set run /onboard")
     if not isinstance(a['funds'], list) or not all(isinstance(f, dict) and ticker_ok(f.get('ticker')) for f in a['funds']):
+        low = [f['ticker'] for f in a['funds'] if isinstance(f, dict) and isinstance(f.get('ticker'), str)
+               and not ticker_ok(f['ticker']) and ticker_ok(f['ticker'].upper())] if isinstance(a['funds'], list) else []
+        if low:
+            raise Refuse(f'funds: {low[0]!r} is not a ticker: capitals, digits, . and - (write {low[0].upper()})')
         raise Refuse('funds: a list of {"ticker": .., "certifier": <named board, or null>}')
     for f in a['funds']:
         c = f.get('certifier')
@@ -523,7 +535,8 @@ def routines(a, fork):
 
 def leak_patterns(a, rows, fork=None):
     ticks = list(dict.fromkeys([r[0] for r in rows] + [f['ticker'] for f in a['funds']]))
-    names = [x for x in map(ere, identifying(a, fork)) if x]
+    # leak-sweep.sh refuses a line with a comma and a space (a list typed as one pattern): a name printed that way is written `,[ ]`
+    names = [x.replace(', ', ',[ ]') for x in map(ere, identifying(a, fork)) if x]
     # a name with an accent is stored in one of two spellings (é, or e and its mark): both are listed
     names = list(dict.fromkeys(y for x in names for y in (x, unicodedata.normalize('NFD', x))))
     body = ['[scope]', 'private_fork: true', '[tickers]']
@@ -1266,12 +1279,13 @@ def hardened(tmp, want):
         return [{'ticker': ticker, 'certifier': board}]
     unnamed = ('none', 'None.', 'NO!', 'not sure', 'Not certified', "I don't know", 'I don’t know.', "don't know", 'dont know', 'do not know',
                'n/a', 'N.A.', '?', '-', '123', 'TBD', 'unknown', 'UNSURE', 'no', '(none)', 'no\u200bne', 'I am not sure',
-               'pending', 'to be confirmed', 'self-certified', 'the fund says so', 'will ask')
+               'pending', 'to be confirmed', 'self-certified', 'the fund says so', 'will ask',
+               'Shariah compliant', 'halal', 'see prospectus', 'Sharia-compliant', 'per the fact sheet', 'AAOIFI compliant')
     for board in unnamed:
         f = taken(f'board {board!r}', funds=fund(board))
         want(not f or ('| EX-FND1 | TBD | UNRATED |' in f['LEDGER/screen_ledger.md'] and 'no named certifying board' in f['LEDGER/screen_ledger.md']),
              f'board {board!r} counts as a named certifying board')
-    for board in ('North Board', 'Noor Advisory', 'Nottingham Sharia Board', 'Invented Board', 'Unity Board', 'Itqan Advisory', 'Willow Board', 'Selfridge Council'):
+    for board in ('Invented Shariah Advisors LLC', 'Halal Review Bureau', 'North Board', 'Noor Advisory', 'Nottingham Sharia Board', 'Invented Board', 'Unity Board', 'Itqan Advisory', 'Willow Board', 'Selfridge Council'):
         want(certified(taken(board, funds=fund(board))), f'the board {board!r} does not count')
     for board in ('none', 'I don’t know', 'North Board'):
         feed = iter(['yes', 'Ex Person', 'experson@users.noreply.github.com', 'https://github.com/experson/d', 'yes', 'Europe/London',
@@ -1296,6 +1310,15 @@ def hardened(tmp, want):
         refused(f'the cron {c!r}', s_schedule=c)
     for c in ('15 13 * * 1-5', '*/15 0,12 1-31/2 JAN-dec sun', '0 6 * * MON'):
         taken(f'the cron {c!r}', s_schedule=c)
+    for what, kw in (('holdings', {'holdings': held(ticker='ex-aaa')}), ('funds', {'funds': fund('North Board', 'ex-fnd1')})):
+        try:
+            build(fresh(), _answers(**kw))
+            why = 'taken'
+        except Refuse as e:
+            why = str(e)
+        want('is not a ticker: capitals' in why, f'a ticker in small letters in {what}: {why[:100]!r}')
+    listed = build(fresh(), _answers(leak_names=['Ex, Holdings']))['.leak-patterns']
+    want('Ex,[ ]Holdings' in listed and ', ' not in listed.split('[names]')[1], f'a leak name with a comma is written as the sweep reads it: {listed!r}')
     want(not ticker_ok('EX-FND1\n') and ticker_ok('EX-FND1'), 'a ticker with a last newline is read as a ticker')
     refused('a fund ticker with a newline', funds=fund(None, 'EX-FND1\n'))
     for c in ('\r', '\u2028', '\u2029', '\x85', '\v', '\f', '\x00'):

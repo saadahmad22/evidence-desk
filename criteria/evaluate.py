@@ -45,6 +45,7 @@ Mutants (selftest only): EVALUATE_MUTANT=<name>, or the selftest's loop over MUT
 """
 import itertools
 import json
+import math
 import os
 import re
 import sys
@@ -665,6 +666,7 @@ class Ev:
                  removed=None):
         self.unscreened = []
         self.unapplied = []
+        self.bad = {}                          # what `readable` could not read in the record being run
         self.removed = dict(removed or {})     # {'<set>@<version>': (date, move_to)}: 5d (iii)
         self.overlays = dict(overlays or {})
         self.lists, self.today, self.ranked = lists or {}, today, tuple(ranked)
@@ -933,6 +935,8 @@ class Ev:
             # the denominator, like the basis, belongs to the set that supplies the threshold
             if self.val(vals['threshold'], b, 'denominator')[0] == 'market_value_plus_liabilities' and MUTANT != 'b4-market-read-as-book':
                 return self.floor_at_market(vals, co, c, t)
+            if (ta <= 0 or not 0 <= nl <= ta) and MUTANT != 'b4-book-over-total-passes':
+                return 'N/A·NOTFOUND', f'B4: non-liquid {nl} of total assets {ta}: not a base'
             r = nl / ta
             kind = 'non-liquid'
             # the basis belongs to the set that supplies the threshold: a floor never reads another set's basis (a waterfall's fill)
@@ -941,7 +945,7 @@ class Ev:
                 r, kind = 1 - r, 'liquid'
             ok = cmp(r, c, t)
             src = vals['threshold'][2]
-            return ('PASS' if ok else 'FAIL'), f'B4: {pct(r)} {kind} {c} {pct(t)} → {"PASS" if ok else "FAIL"} ({src})'
+            return ('PASS' if ok else 'FAIL'), f'B4: {pct(r, t)} {kind} {c} {pct(t)} → {"PASS" if ok else "FAIL"} ({src})'
         if b == 'B4':
             c, _ = self.val(vals['b4b_comparator'], b, 'b4b_comparator')
             fo, fi = self.val(vals['b4b_formula'], b, 'b4b_formula')
@@ -993,6 +997,31 @@ class Ev:
         return f'{sid}, your rule' if a == 'user' else sid
 
     def b7(self, act, e, co, sid, readings=False):
+        """`b7_read`, and a hold in place of any result but a FAIL where the test rests on a value that cannot be read: a
+        `main_activity` that is no reading, or `lines` the vocabulary lacks. The line names the value and what is wanted."""
+        r = self.b7_read(act, e, co, sid, readings)
+        if not r or r[0] == 'FAIL':
+            return r
+        t = e.get('test') or ('permitted' if e.get('rule') == 'permitted' else 'primary_purpose')
+        why = []
+        if t in ('any_tie', 'producer', 'primary_purpose', 'sole_purpose') and MUTANT != 'main-activity-any-word':
+            why = [f'main_activity {m!r} is not a reading: write "other", "unclear" or an activity id of criteria/blocks.json'
+                   for m in odd_main(co)]
+        revenue = any(str(x).startswith('rev') for x in unknown_lines(co))
+        if t in ('revenue_share', 'pooled_revenue_share') or t in ('primary_purpose', 'sole_purpose') and revenue:
+            why += self.line_problems(co)
+        if not why:
+            return r
+        name = (REG_ACTS.get(act) or {}).get('short', act)
+        return 'ACTIVITY-UNRESOLVED', f'B7: {name}: {"; ".join(why)} ({self.mark(sid)}); hold, never add', sid
+
+    def line_problems(self, co):
+        """What is wrong with the record's `lines` as a whole: each name the vocabulary lacks, or a value that is no object."""
+        out = [f'lines.{x} is not a line name of criteria/blocks.json: write the amount under the name listed there (unread, never zero)'
+               for x in unknown_lines(co)] if MUTANT != 'unknown-line-dropped' else []
+        return out + ([self.bad['lines']] if 'lines' in self.bad else [])
+
+    def b7_read(self, act, e, co, sid, readings=False):
         """One B7 entry: -> (label, basis[, carrier]). A share or count comparator states when the activity is excluded."""
         name = (REG_ACTS.get(act) or {}).get('short', act)
         t = e.get('test') or ('permitted' if e.get('rule') == 'permitted' else 'primary_purpose')
@@ -1027,7 +1056,7 @@ class Ev:
             if share is None:
                 return 'ACTIVITY-UNRESOLVED', f'B7: {name}: its revenue share cannot be sourced from this run ({src})', sid
             out = cmp(share, c, thr)
-            return ('FAIL' if out else 'PASS'), (f'B7: {name} {pct(share)} of revenue {c if out else NOT_CMP[c]} '
+            return ('FAIL' if out else 'PASS'), (f'B7: {name} {pct(share, thr)} of revenue {c if out else NOT_CMP[c]} '
                                                  f'{pct_short(thr)} → {"FAIL" if out else "PASS"} ({src})'), sid
         if t in ('primary_purpose', 'sole_purpose'):
             main = co.get('main_activity', MISSING)
@@ -1080,8 +1109,8 @@ class Ev:
         if any(c in lines and lines[c] is None for c in classes) and MUTANT != 'share-null-is-zero':
             return None                                      # looked for and not read: no zero, and no share
         d = denom(co, sh.get('denominator') or 'total_revenue', 'spot')
-        if not d:
-            return None
+        if not d or (d < 0 and MUTANT != 'b7-negative-revenue-passes'):
+            return None                                      # revenue of zero or below is not a base, as `b7_pooled` has it
         return sum(lines.get(c) or 0 for c in classes) / d
 
     def b7_pooled(self, name, e, co, src, sid):
@@ -1116,14 +1145,14 @@ class Ev:
             high = low
         missing = [ln for ln in named + maybe if unread(ln)] + [POOL_LINE] * (POOL_LINE in lines and unread(POOL_LINE))
         over = [cmp(low / d, c, thr) for d in dens]
-        shown = ' / '.join(dict.fromkeys(pct(x / d) for d in dens for x in (low, high)))
+        shown = ' / '.join(dict.fromkeys(pct(x / d, thr) for d in dens for x in (low, high)))
         limit = f'against the exclusion line {c} {pct_short(thr)}'
         if all(over) and not (MUTANT == 'pooled-unread-hides-fail' and missing):
-            return 'FAIL', f'B7: {name}: at least {pct(low / max(dens))} of revenue {limit} → FAIL ({src})', sid
+            return 'FAIL', f'B7: {name}: at least {pct(low / max(dens), thr)} of revenue {limit} → FAIL ({src})', sid
         if e.get('no_line'):
             self.unscreened.append(f'B7 {name} ({sid}: no line for {"; ".join(e["no_line"])}: unscreened on that axis)')
         if missing:
-            return 'ACTIVITY-UNRESOLVED', (f'B7: {name}: {pct(low / max(dens))} of revenue read so far {limit}; not read in this run: '
+            return 'ACTIVITY-UNRESOLVED', (f'B7: {name}: {pct(low / max(dens), thr)} of revenue read so far {limit}; not read in this run: '
                                            f'{", ".join(missing)} (an unread line is not zero) ({src})'), sid
         if any(over) or any(cmp(high / d, c, thr) for d in dens):
             return 'BORDERLINE', f'B7: {name}: {shown} of revenue {limit}: the readings disagree ({src})', sid
@@ -1143,33 +1172,46 @@ class Ev:
             return 'ACTIVITY-UNRESOLVED', f'B7: {name}: entity_scope {scope!r} is not one the vocabulary holds ({src}); hold, never add'
 
         def amount(metric):
+            """-> (count, what it counts, True when the scope counts the controlled funds and they were not read)."""
             m = (co.get('counts') or {}).get(metric)
-            if m is None:
-                return None, None
-            n, why = m.get('consolidated'), 'consolidated'
-            if n is None:
-                return None, None
+            if m is None or m.get('consolidated') is None:
+                return None, None, False
+            n, why = m['consolidated'], 'consolidated'
+            if scope == 'consolidated':
+                return n, why, False
+            funds = m.get('controlled_funds')
+            unread = funds is None and MUTANT != 'unread-funds-are-zero'
+            n += funds or 0
             if scope == 'consolidated+controlled_funds':
-                n, why = n + m.get('controlled_funds', 0), 'consolidated and its controlled funds'
+                return n, 'consolidated and its controlled funds', unread
             mt = re.fullmatch(LOOK, scope)
-            if mt:
-                lim = float(mt.group(1)) / 100
-                extra = [x for x in m.get('stakes') or [] if x.get('pct', 0) >= lim - 1e-12]
-                n = n + m.get('controlled_funds', 0) + sum(x['value'] for x in extra)
-                why = f'look-through at ≥ {mt.group(1)}%' + (f' ({len(extra)} stake{"s" if len(extra) > 1 else ""})' if extra else '')
-            return n, why
+            lim = float(mt.group(1)) / 100
+            extra = [x for x in m.get('stakes') or [] if x.get('pct', 0) >= lim - 1e-12]
+            n += sum(x['value'] for x in extra)
+            why = f'look-through at ≥ {mt.group(1)}%' + (f' ({len(extra)} stake{"s" if len(extra) > 1 else ""})' if extra else '')
+            return n, why, unread
 
-        n, why = amount(ct.get('metric'))
+        def held(metric):
+            return 'ACTIVITY-UNRESOLVED', (f'B7: {name}: {metric}.controlled_funds not read in this run: write the number the '
+                                           f'controlled funds hold, 0 if they hold none ({src})')
+
+        # what was read can already be over an at-least line: that hit stands whatever the funds hold
+        floor = ('>', '≥', '>=')
+        n, why, unread = amount(ct.get('metric'))
         if n is None:
             return 'ACTIVITY-UNRESOLVED', f'B7: {name}: {ct.get("metric")} not in this run\'s evidence ({src})'
         hit = cmp(n, c, thr)
+        if unread and not (hit and c in floor):
+            return held(ct.get('metric'))
         more = ''
         x = ct.get('extra')
         if hit and x and MUTANT != 'b7-count-extra-ignored':
-            n2, _ = amount(x.get('metric'))
+            n2, _, unread = amount(x.get('metric'))
             if n2 is None:
                 return 'ACTIVITY-UNRESOLVED', f'B7: {name}: {x.get("metric")} not in this run\'s evidence ({src})'
             hit = cmp(n2, x['comparator'], x['threshold'])
+            if unread and not (hit and x['comparator'] in floor):
+                return held(x.get('metric'))
             more = f' and {n2:,} {x.get("metric")} {x["comparator"] if hit else NOT_CMP[x["comparator"]]} {x["threshold"]:,}'
         return ('FAIL' if hit else 'PASS'), (f'B7: {name}: {n:,} {ct.get("metric")} ({why}) '
                                              f'{c if hit or more else NOT_CMP[c]} {thr:,}{more} → {"FAIL" if hit else "PASS"} ({src})')
@@ -1239,7 +1281,7 @@ class Ev:
         base = mv if MUTANT == 'b4-liabilities-dropped' else mv + li
         r = 1 - (ta - nl) / base
         lab = 'PASS' if cmp(r, c, t) else 'FAIL'
-        return lab, (f'B4: {pct(r)} not liquid at market value {c} {pct(t)} → {lab} ({vals["threshold"][2]}); '
+        return lab, (f'B4: {pct(r, t)} not liquid at market value {c} {pct(t)} → {lab} ({vals["threshold"][2]}); '
                      f'on book {pct(nl / ta)}, information only')
 
     def open_gap(self, b, vals, fields):
@@ -1260,7 +1302,16 @@ class Ev:
         """A ratio, then the lines it used: a line the run holds as null was looked for and not read, so it is not zero, and a
         PASS or a BORDERLINE that rests on it is N/A. A FAIL stands: a further amount only adds to it."""
         r = self.ratio(b, vals, co)
-        if not r or r[0] not in ('PASS', 'BORDERLINE') or MUTANT == 'null-line-is-zero':
+        if not r:
+            return r
+        if r[0].startswith('N/A') and self.bad:
+            return (r[0], '; '.join([r[1], *self.bad.values()])) + tuple(r[2:])
+        if r[0] not in ('PASS', 'BORDERLINE'):
+            return r
+        wrong = self.line_problems(co)
+        if wrong:
+            return 'N/A·NOTFOUND', f'{b}: ' + '; '.join(wrong)
+        if MUTANT == 'null-line-is-zero':
             return r
         num, _ = self.val(vals['numerator'], b, 'numerator')
         ol, oli = self.val(vals.get('open_lines'), b, 'open_lines')
@@ -1273,7 +1324,8 @@ class Ev:
             used += (ox.value or []) if ox.state != 'A' and ox.interim in ('both_readings', 'counted') else []
         lines = co.get('lines') or {}
         null = [l for l in used if l in lines and lines[l] is None]
-        return ('N/A·NOTFOUND', f'{b}: {", ".join(null)} not read in this run (null is not zero)') if null else r
+        said = [self.bad[f'lines.{l}'] for l in null if f'lines.{l}' in self.bad]
+        return ('N/A·NOTFOUND', '; '.join([f'{b}: {", ".join(null)} not read in this run (null is not zero)', *said])) if null else r
 
     def ratio(self, b, vals, co):
         g = self.open_gap(b, vals, ['comparator', 'threshold'])
@@ -1365,7 +1417,8 @@ class Ev:
         sup = vals['threshold'][2]
         rules = '; '.join(f'{cc} {pct(tt)} ({sid})' for cc, tt, sid in thr_checks)
         carrier = (failed_by[0] if failed_by else sup) if lab != 'PASS' else None
-        return lab, f'{b}: {" / ".join(pct(x) for x in shown)} against {rules} → {lab}', carrier
+        figures = ' / '.join(pct(x, *[tt for _, tt, _ in thr_checks]) for x in shown)
+        return lab, f'{b}: {figures} against {rules} → {lab}', carrier
 
     def parts_ratio(self, b, vals, co, block, readings, den, thr_checks):
         """A test of two parts over one denominator, comparator and threshold: two blocks as one (`joint_with`), or a block's
@@ -1408,7 +1461,9 @@ class Ev:
             total = x + y if MUTANT != 'joint-second-part-dropped' else x
             whole, part = over(total), over(x) + over(y)
             failed_by.extend(s for s in whole + part if s not in failed_by)
-            shown.append(f'{w} not above zero (sum {total:,})' if d <= 0 else f'sum {pct(total / d)} ({pct(x / d)} and {pct(y / d)})')
+            at = [t for _, t, _ in thr_checks]
+            shown.append(f'{w} not above zero (sum {total:,})' if d <= 0 else
+                         f'sum {pct(total / d, *at)} ({pct(x / d, *at)} and {pct(y / d, *at)})')
             # the parts decide alone only on the each reading; on the sum reading a part over the line puts the sum over too
             lab = 'FAIL' if part and (each or whole) else 'PASS' if not whole else 'BORDERLINE' if each else 'FAIL'
             if missing and lab != 'FAIL':
@@ -1417,18 +1472,23 @@ class Ev:
         lab = per_reading[0] if len(set(per_reading)) == 1 else \
             next((l for l in per_reading if l.startswith('N/A')), 'BORDERLINE')
         rules = '; '.join(f'{c} {pct(t)} ({s})' for c, t, s in thr_checks)
-        note = f'; {", ".join(missing)} not in this run' if missing else ''
+        below = [l for l in missing if lines.get(l) is not None]      # read, and written as a negative
+        absent = [l for l in missing if l not in below]
+        note = f'; {", ".join(absent)} not in this run' if absent else ''
+        note += ''.join(f'; {l} is written below zero ({lines[l]}): write an expense as a positive amount' for l in below)
         note += '; expenditures: interest only' if exp == ['exp_interest'] else ''
         carrier = (failed_by[0] if failed_by else vals['threshold'][2]) if lab != 'PASS' else None
         return lab, f'{name}: {" / ".join(dict.fromkeys(shown))} against {rules} → {lab}{note}', carrier
 
     # ---- one lead, the policy, DIFFERS
     def run(self, co):
+        raw = co
+        co, self.bad = readable(co)
         if not self.sets:
             if not self.overlays:
                 raise ValueError('no screening set and no overlay: nothing was opted in (DIC applies by default, row 3; '
                                  'the caller names it)')
-            return self.overlays_only(co)
+            return self.overlays_only(raw)
         leads = self.leads()
         lead_res = {}
         comps = {}
@@ -1484,7 +1544,10 @@ class Ev:
                'policy': canonical(self.tree, None if self.thr == 'unit' else self.thr)}
         if notices:
             out['notices'] = notices
-        return self.apply_overlays(out, co)
+        unread = sorted(self.bad.values()) + [x for x in self.line_problems(co) if x not in self.bad.values()]
+        if unread:
+            out['unread'] = unread
+        return self.apply_overlays(out, raw)
 
     def removed_notices(self, lead_res):
         """5d (iii) (a): a set pinned at a version central has removed keeps working, and each verdict line under it says so."""
@@ -1658,9 +1721,72 @@ def scope_ok(scope):
 OVERLAYS_ONLY = 'no screening set chosen: overlays only (no financial screen)'
 NOT_CMP = {'<': '≥', '≤': '>', '<=': '>', '>': '≤', '≥': '<', '>=': '<'}
 try:
-    REG_ACTS = json.loads((HERE / 'blocks.json').read_text()).get('activities') or {}
+    REG = json.loads((HERE / 'blocks.json').read_text())
 except (OSError, ValueError):
-    REG_ACTS = {}
+    REG = {}                                               # nothing is known: every line name and activity is held
+REG_ACTS = REG.get('activities') or {}
+LINE_NAMES = frozenset(REG.get('lines') or ())
+
+NUMBER_FIELDS = ('total_assets', 'non_liquid', 'intangibles', 'book_equity', 'book_equity_total', 'price', 'shares')
+# the record's objects: the keys in each that must be numbers (None: every key)
+PARTS = {'lines': None, 'mcap': None, 'revenue': ('total', 'other_income'), 'liabilities': ('total', 'long_term', 'current'),
+         'counts': (), 'activities': ()}
+
+
+def readable(co):
+    """-> (the record with every value that cannot be read as null, {field: one line saying what is wanted}). A null is
+    "looked for, not read" everywhere in this file, so such a value is held and never zero. The input is left alone."""
+    out, bad = dict(co), {}
+
+    def number(d, k, field):
+        v = d.get(k)
+        if v is None or (isinstance(v, (int, float)) and not isinstance(v, bool) and not (isinstance(v, float) and not math.isfinite(v))):
+            return
+        bad[field] = f'{field} is {v!r}, not a number: write a plain number such as 1200, or null if it was not read'
+        d[k] = None
+
+    def objects(d, field):
+        for k, v in list(d.items()):
+            if v is not None and not isinstance(v, dict):
+                bad[f'{field}.{k}'] = f'{field}.{k} is {v!r}, not an object of named values: write it as {{..}}, or leave it out'
+                del d[k]
+
+    for k in NUMBER_FIELDS:
+        number(out, k, k)
+    for part, keys in PARTS.items():
+        d = out.get(part)
+        if d is None:
+            continue
+        if not isinstance(d, dict):
+            wanted = '{"spot": .., "avg_36m_month_end": ..}, one value for each window' if part == 'mcap' else 'an object of named values'
+            bad[part] = f'{part} is {d!r}: write it as {wanted}'
+            out[part] = None
+            continue
+        out[part] = d = dict(d)
+        if part in ('counts', 'activities'):
+            objects(d, part)
+        for k in (list(d) if keys is None else keys):
+            number(d, k, f'{part}.{k}')
+    for name, m in list((out.get('counts') or {}).items()):
+        if m is not None:
+            out['counts'][name] = m = dict(m)
+            for k in ('consolidated', 'controlled_funds'):
+                number(m, k, f'counts.{name}.{k}')
+    return out, bad
+
+
+def unknown_lines(co):
+    lines = co.get('lines')
+    return sorted(str(x) for x in lines if x not in LINE_NAMES) if isinstance(lines, dict) else []
+
+
+def odd_main(co):
+    """The `main_activity` values that are no reading: anything but other, unclear and the activity ids (an empty list too)."""
+    if 'main_activity' not in co:
+        return []
+    if co['main_activity'] == []:
+        return [[]]
+    return [m for m in main_of(co) if not (isinstance(m, str) and (m in REG_ACTS or m in ('other', UNCLEAR)))]
 
 
 def pct_short(x):
@@ -1687,8 +1813,13 @@ def cmp(x, c, t):
             '>=': x >= t - eps}[c]
 
 
-def pct(x):
-    return f'{x * 100:.1f}%'
+def pct(x, *limits):
+    """x as a percentage to one decimal; more where one decimal would print it the same as a limit it is not equal to."""
+    for places in range(1, 13):
+        shown = f'{x * 100:.{places}f}'
+        if all(abs(x - t) <= 1e-12 or shown != f'{t * 100:.{places}f}' for t in limits):
+            break
+    return shown + '%'
 
 
 BOOK_DENS = ('book_equity', 'book_equity_total', 'book_equity_readings')      # a company's own equity: it can be at or below zero

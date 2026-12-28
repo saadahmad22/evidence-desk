@@ -13,6 +13,7 @@ The checks that read a session's own record (its interview log, its scheduler ca
 """
 import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
@@ -1043,6 +1044,12 @@ def selftest():
             rc_bad = main(argv)
         ok_cli = rc_clean == 0 and rc_bad == 1
         n_ok += ok_cli
+        said_gone = io.StringIO()
+        with contextlib.redirect_stdout(said_gone):
+            rc_gone = main([str(Path(tmp) / 'no-such-desk'), '--catalogue', str(cat.root)])
+        ok_gone = rc_gone == 2 and said_gone.getvalue().startswith('setup_check: no such folder') and said_gone.getvalue().count('\n') == 1
+        n_ok += ok_gone
+        print(f"  {'CAUGHT' if ok_gone else 'MISSED'} command line on a folder that is not there: one line, exit 2 (got {rc_gone})")
         print(f"  {'CAUGHT' if ok_cli else 'MISSED'} command line on a fork directory: clean exits {rc_clean}, a defect exits {rc_bad} (want 0 and 1)")
         said = no_private_number(_fork(_sub(files, '.leak-patterns', 'brokerone|', 'brokerone|Z00112233|')), cat, key)[1]
         ok_quiet = '00112233' not in said
@@ -1131,7 +1138,7 @@ def selftest():
         ok5 = r5 == [True, True, False]
         n_ok += ok5
         print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
-        total = 9 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
+        total = 10 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:
@@ -1143,6 +1150,9 @@ def main(argv):
         return selftest()
     if not argv or argv[0].startswith('-'):
         print(__doc__)
+        return 2
+    if not os.path.isdir(argv[0]):
+        print(f'setup_check: no such folder: {argv[0]!r} (a path with a space needs quotes); nothing was checked')
         return 2
     key = json.load(open(argv[argv.index('--key') + 1])).get('setup') if '--key' in argv else None
     cat = Catalogue(argv[argv.index('--catalogue') + 1] if '--catalogue' in argv else ROOT / 'criteria/sets')

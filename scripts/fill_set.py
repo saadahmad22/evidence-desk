@@ -6,7 +6,8 @@ usage: fill_set.py --set ID --date YYYY-MM-DD [--limit [ACTIVITY:]ANSWER ...] [-
        fill_set.py --set ID --show                what the set asks, and what is answered so far; writes nothing
        fill_set.py --selftest [--mutant NAME]     exit 0 only when every case behaves
 
-ANSWER, for a share of revenue: `5%` or `0.05` (a bare 5 is refused: 5% or 500%?). For a count: a whole number, `350`.
+ANSWER, for a share of revenue: `5%` or `0.05` (a bare 5 is refused: 5% or 500%? So is a bare 0.1 or more: 0.5% or 50%?).
+        For a count: a whole number with no point, `350` or `1,000`.
         For an activity whose rule has no number: `yes`, exclude it. Any activity: `leave-out` drops it, `open` keeps it held.
         ACTIVITY: may be left off when the set has one activity. Every activity still open needs an answer in the same command.
 --disposal alone takes every default (DESIGN.md row 4e); name a field to change it, for example `--disposal max_age_days:60`.
@@ -56,18 +57,20 @@ def part_of(entry):
 
 
 def number(part, text):
-    """The operator's words as the file's number. A bare `5` for a share is refused, never guessed."""
+    """The operator's words as the file's number. A bare `5` or `0.5` for a share is refused, never guessed, and so is a
+    count with a point: much of the world writes a thousand as 1.000."""
     t = text.strip()
     try:
         if part == 'share':
             v = Decimal(t[:-1].strip()) / 100 if t.endswith('%') else Decimal(t)
             if not v.is_finite() or not 0 <= v < 1:
                 raise Refused(f'{text!r}: a share of revenue is written like 5% or 0.05, from 0% to under 100%')
+            if not t.endswith('%') and v >= Decimal('0.1') and MUTANT != 'bare-decimal':
+                raise Refused(f'{text!r} is ambiguous, {v.normalize():f}% or {(v * 100).normalize():f}%: write the one you mean with its % sign')
             return float(v)
-        v = Decimal(t.replace(',', ''))
-        if not v.is_finite() or v != v.to_integral_value() or v < 0:
-            raise Refused(f'{text!r}: a count is a whole number')
-        return int(v)
+        if not re.fullmatch(r'[0-9]+|[0-9]{1,3}(,[0-9]{3})+', t):
+            raise Refused(f'{text!r}: a count is a whole number, written with no point: 1000 or 1,000, never 1.000')
+        return int(t.replace(',', ''))
     except InvalidOperation:
         raise Refused(f'{text!r} is not a number' + (' (write it like 5% or 0.05)' if part == 'share' else '')) from None
 
@@ -318,6 +321,16 @@ def selftest():
         ck(pairs(typed, '--limit') == {'act_tie': 'yes', 'act_sales': '5%'}, f'read as an activity and its answer: {typed[1]}')
     ck(pairs(['5%'], '--limit') == {None: '5%'}, 'read as the one activity\'s answer: 5%')
 
+    def num(part, text):
+        try:
+            return number(part, text)
+        except Refused:
+            return None
+    ck([num('share', x) for x in ('0.5%', '50%', '0.05', '.05', '0')] == [0.005, 0.5, 0.05, 0.05, 0.0], 'a share written with % or under 0.1 is read')
+    ck([num('share', x) for x in ('0.5', '0.1', '.5')] == [None] * 3, 'a bare decimal of 0.1 or more is refused: 0.5% or 50%?')
+    ck([num('count', x) for x in ('350', '1000', '1,000')] == [350, 1000, 1000], 'a count with no point is read')
+    ck([num('count', x) for x in ('1.000', '2.500', '1.0', '2,5', '1e3', '-1')] == [None] * 6, 'a count with a point, or a comma that does not part thousands, is refused')
+
     with tempfile.TemporaryDirectory() as td:
         central = Path(td) / 'central'
         for sid, acts in (('eth-one', ['act_sales']), ('eth-count', ['act_homes']), ('eth-tiers', ['act_tie', 'act_makes', 'act_sales'])):
@@ -421,7 +434,7 @@ def selftest():
     return 0 if ok else 1
 
 
-MUTANTS = ('no-mark', 'note-in-text', 'purification', 'old-digest', 'silent-tier', 'published-limit', 'no-colon')
+MUTANTS = ('no-mark', 'note-in-text', 'purification', 'old-digest', 'silent-tier', 'published-limit', 'no-colon', 'bare-decimal')
 
 if __name__ == '__main__':
     A = sys.argv[1:]

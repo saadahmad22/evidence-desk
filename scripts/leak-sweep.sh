@@ -17,10 +17,14 @@ set -u
 export LC_ALL=C
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; DIR="${1:-$ROOT}"; PF="$ROOT/.leak-patterns"
 [ -f "$PF" ] || { echo "NO .leak-patterns — cannot sweep. Copy .leak-patterns.example and fill it (or run /onboard)."; exit 3; }
+# Every read of the file goes through pf: an editor's UTF-8 byte-order mark before [scope] hid that header, so private_fork: true was lost.
+pf(){ awk 'NR==1{sub(/^\357\273\277/,"")}1' "$PF"; }
 # A section line that is not one of the four (a typo such as [Names], or a pattern that starts with "[") switched its lines off, CLEAN.
-b="$(sed -E 's/[[:space:]]+$//' "$PF" | grep -nE '^[[:space:]]*\[' | grep -vE '^[0-9]+:\[(scope|tickers|names|exempt)\]$' | head -1)"
+b="$(pf | sed -E 's/[[:space:]]+$//' | grep -nE '^[[:space:]]*\[' | grep -vE '^[0-9]+:\[(scope|tickers|names|exempt)\]$' | head -1)"
 [ -z "$b" ] || { echo "INVALID: line $b of .leak-patterns is not [scope], [tickers], [names] or [exempt]. A pattern cannot start with '[': write ([Jj]ane). Nothing was swept."; exit 3; }
-sec(){ awk -v s="[$1]" '{sub(/[[:space:]]+$/,"")} $0==s{f=1;next} /^\[/{f=0} f && !/^[[:space:]]*(#|$)/' "$PF"; }
+# A pattern indented under its header, as in an INI file, is the pattern: kept with its spaces it matched nothing, CLEAN. [scope] is
+# read as written: the push guards grep its line from the first column, and an indented one sweeps everything, the strict way.
+sec(){ pf | awk -v s="[$1]" '{sub(/[[:space:]]+$/,"")} $0==s{f=1;next} /^\[/{f=0} f && !/^[[:space:]]*(#|$)/{ if (s!="[scope]") sub(/^[[:space:]]+/,""); print }'; }
 # Every pattern is compiled before anything is swept. grep exits 2 on a regex it cannot compile, and that read as "no hits":
 # one bad [names] line (a phone number written +1555…, a stray parenthesis) switched its whole section off, and one bad
 # [exempt] line switched off the whole sweep — each printed CLEAN.
@@ -28,6 +32,11 @@ inv(){ grep -E -e "$1" </dev/null >/dev/null 2>&1; [ $? = 2 ]; }
 for s in tickers names; do
   while IFS= read -r l; do
     [ -n "$l" ] && inv "$l" && { echo "INVALID: the [$s] line '$l' in .leak-patterns is not an extended regex grep can compile — fix it. Nothing was swept."; exit 3; }
+    # A comma-separated line is one pattern, matching only the whole list as typed: every name in it swept CLEAN.
+    case "$l" in *,[[:space:]]*) echo "INVALID: the [$s] line '$l' in .leak-patterns holds a comma and a space, so it matches only that whole text: put each on its own line or part them with '|' (a name printed with a comma is written DOE,[ ]JANE). Nothing was swept."; exit 3;; esac
+    # [tickers] is case-sensitive and tickers are printed in capitals: a line typed in small letters matched none, CLEAN.
+    if [ "$s" = tickers ]; then x="$(printf '%s' "$l" | sed -E 's/\[:[a-z]+:\]//g; s/\\.//g')"
+      if [[ $x =~ [[:lower:]] ]] && ! [[ $x =~ [[:upper:]] ]]; then echo "INVALID: the [tickers] line '$l' in .leak-patterns has no capital letter, and no ticker is printed so: write it in capitals. Nothing was swept."; exit 3; fi; fi
   done <<EOF
 $(sec "$s")
 EOF
