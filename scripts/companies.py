@@ -17,7 +17,7 @@ What a computed result means (the table holds no full list of a company's lines,
   fail     even the SMALLEST amount the facts show is over the limit;
   pass     even the LARGEST amount the facts allow is within it (debt: all liabilities and tagged preferred stock;
            cash and securities: total assets less plant, goodwill, intangibles, inventory, leased assets and
-           trade receivables);
+           trade receivables, taken off only where tagged as accounts receivable: a wider receivables line may hold notes);
   unknown  anything between, or a fact not read. The business activity is never assessed. A standard that divides by
            market value is not computed: the table carries no price.
   companies.py --selftest [--mutant NAME]
@@ -96,7 +96,9 @@ class Standard:
             lines[self.line('B1', 'loans')] += debt
         money = None
         if high and assets is not None:
-            money = assets - sum(a(r[k]) or 0 for k in ('ppe', 'goodwill', 'intangibles', 'inventory', 'lease_rou', 'receivables'))
+            trade = r['receivables'].endswith('@AccountsReceivableNetCurrent') or MUTANT == 'any-receivables'
+            money = assets - sum(a(r[k]) or 0 for k in ('ppe', 'goodwill', 'intangibles', 'inventory', 'lease_rou',
+                                                        *(['receivables'] if trade else [])))
             lines[self.line('B2', 'deposits_interest_bearing', 'debt_securities')] += money
         elif not high:
             silent = self.blocks.get('B2', {}).get('silent_filing_default') == 'interest_earning'
@@ -236,7 +238,8 @@ def main(argv):
     if note:
         print(note)
     if a.cmd == 'show':
-        r = next((r for r in rows if r['ticker'] == a.ticker.upper()), None)
+        key = a.ticker.upper() if MUTANT == 'dot-class-unknown' else T.ticker_key(a.ticker)
+        r = next((r for r in rows if r['ticker'] in (a.ticker.upper(), key)), None)
         if r is None:
             print(f'{a.ticker}: not in the table (not on the SEC registrant list it was built from)')
             return 1
@@ -300,6 +303,12 @@ def selftest():
     expect('psx: debt over on the smallest amount', under.get('EX-BBB'), ('fail', 'debt'))
     expect('psx: liabilities alone never prove a fail', under.get('EX-DDD'), ('unknown', 'not_read'))
     expect('psx: nothing read', under.get('EX-FFF'), ('unknown', 'not_read'))
+    nearly = dict(clean, ppe='600@PropertyPlantAndEquipmentNet', goodwill='10@Goodwill')
+    cmda = Standard('cmda-maldives')
+    expect('trade receivables are taken off the most that can be cash',
+           cmda.apply(dict(nearly, receivables='380@AccountsReceivableNetCurrent'))[0], 'pass')
+    expect('a receivables line that may hold notes is not',
+           cmda.apply(dict(nearly, receivables='380@ReceivablesNetCurrent'))[0], 'unknown')
     st, why = Standard('islamicly').apply(rows[0])
     expect('a market-value standard is not computed', (st, 'no price' in why[0]), ('unknown', True))
     with tempfile_table(text) as p:
@@ -311,6 +320,13 @@ def selftest():
         expect('list --status fail', ('1 companies: 1 fail' in out, 'EX-AAA' in out), (True, False))
         expect('the notice is printed', T.NOTICE[0] in out, True)
         expect('the cash default is said', 'ALL cash is counted' in out, True)
+    share = dict(rows[0], ticker='EXAB-B')
+    head = '\t'.join(T.COLUMNS)
+    with tempfile_table(head + '\n' + '\t'.join(share[c] for c in T.COLUMNS) + '\n') as p:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = main(['show', 'exab.b', '--table', p])
+        expect('a share class typed with a dot is found', (code, 'EXAB-B' in buf.getvalue()), (0, True))
     if fails:
         for f in fails:
             print(' ', f)

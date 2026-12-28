@@ -135,6 +135,10 @@ NTASIS-Q12  B9 B9's share lending and share class, which no text read rules on
     status:   OPEN
     interim:  not lent; common shares only (caution, T4), as dic-screen's interims are
     cites:    NTASIS-C32
+NTASIS-Q13  B6 a status from an audited annual report is valid for at most 3 years from the date of the report, or until the next report, whichever is earlier
+    status:   OPEN
+    interim:  not applied by the engine, which does not read the report's date: the reader treats a status as lapsed once the report is 3 years old or a later report is out
+    cites:    NTASIS-C26
 ```
 <!-- set:nifty-tasis@0.1.0 END -->
 

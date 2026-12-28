@@ -2,7 +2,8 @@
 """The contribution terms, checked (DESIGN.md §5; rows 2 and 2a (a); §8.3 step 6). Standard library only.
 
   (1) CONTRIBUTING.md holds the condition of use, says it is not a licence condition and that no code checks it, and
-      holds the inbound sentence (contributions come in under MITNC-1.0) and the no-signature sentence;
+      holds the inbound sentence (contributions come in under MITNC-1.0) and the no-signature sentence; neither it nor
+      README.md lets anything contributed come in under another licence;
   (2) README.md states the same condition and that it is not a licence condition, and links CONTRIBUTING.md;
   (3) LICENSE is the MITNC-1.0 licence (its SPDX line is present) and carries no contribute-back duty;
   (4) nothing in the template asks for a signature: no sentence of CONTRIBUTING.md or README.md, no PR template line, CI
@@ -35,10 +36,19 @@ _ASK = r'\b(require[sd]?|requiring|need(s|ed)?|mandatory|necessary)\b'
 SIGN_RE = re.compile(r'signed-off-by|\bDCO\b|\bdco[-_]|cla[-_ ]?(assistant|bot|check)|contributor licen[cs]e agreement|'
                      r'git commit (-s|--signoff)\b|--signoff|must sign|'
                      + _WHAT + r'[^.]{0,60}' + _ASK + '|' + _ASK + r'[^.]{0,60}' + _WHAT, re.I)
+# a clause put as a verb (assigns copyright), or a CLA agreed to by an act (by opening a pull request you accept ...)
+ASSIGN = (r'\b(assign(s|ed|ing)?|transfer(s|red|ring)?|hands? over)\b[^.]{0,60}\b(copyright|right, title)|'
+          r'\bcopyright\b[^.]{0,80}\b(is|are|be|gets?)\s+(assigned|transferred)\b')
+SIGN_RE = re.compile(SIGN_RE.pattern + '|' + ASSIGN, re.I)
+# another inbound licence: a part that comes in under something else, or a licence named beside what is contributed
+OTHER_IN = re.compile(r'\b(comes? in|(is|are) (accepted|taken|received|licen[cs]ed|contributed))\b[^.]*?\bunder\s+'
+                      r'(?!(the )?MITNC-1\.0\b)', re.I)
+CONTRIBUTED = re.compile(r'\b(contribut\w+|pull requests?|patch(es)?)\b', re.I)
+OTHER_NAME = re.compile(r'\b(Apache|A?GPL|LGPL|BSD|MPL|MIT(?![\w-])(?!\s*\+)|CC[- ]BY|CC0|Unlicense|ISC|Creative Commons|public domain)\b')
 # where a requirement would live: PR templates, workflows, CI config, the hooks a contributor's push runs
 SIGN_PLACES = ('.github/**/*', 'scripts/git-hooks/*', '.claude/hooks/*', 'PULL_REQUEST_TEMPLATE*', 'docs/pull_request_template*')
 # CONTRIBUTING.md and README.md say what is NOT asked for, in these words; every other sentence in them is read for a demand.
-PROSE_RE = re.compile(SIGN_RE.pattern + r'|\bsign(s|ed|ing)?\b[^.]{0,80}\b(agreement|CLA|DCO|assignment|waiver)\b'
+PROSE_RE = re.compile(SIGN_RE.pattern + r'|\bCLAs?\b|\bcontributor agreement\b|\bsign(s|ed|ing)?\b[^.]{0,80}\b(agreement|CLA|DCO|assignment|waiver)\b'
                       r'|\b(agreement|CLA|DCO|assignment|waiver)\b[^.]{0,80}\bsign(s|ed|ing|ature)?\b|\bsigned?[- ]off\b', re.I)
 NOT_ASKED = (r'no contributor signs anything',
              r'there is no contributor licen[cs]e agreement, no copyright assignment and no DCO sign-off',
@@ -51,6 +61,13 @@ def demands(text):
     for p in NOT_ASKED:
         t = re.sub(p, ' ', t, flags=re.I)
     return [x.strip() for x in re.split(r'(?<=[.!?])\s+', t) if PROSE_RE.search(x)]
+
+
+def other_licences(text):
+    """The sentences that let something contributed come in under another licence than MITNC-1.0."""
+    t = ' '.join(text.replace('*', '').split())
+    return [x.strip() for x in re.split(r'(?<=[.!?])\s+', t)
+            if CONTRIBUTED.search(x) and (OTHER_IN.search(x) or OTHER_NAME.search(x))]
 
 
 def check(root):
@@ -79,6 +96,7 @@ def check(root):
         bad.append('(3) LICENSE carries a contribute-back duty: the condition lives in README.md and CONTRIBUTING.md only')
     for name, body in (('CONTRIBUTING.md', txt), ('README.md', rt)):
         bad += [f'(4) {name} asks for a signature: {x[:80]}' for x in demands(body)]
+        bad += [f'(1) {name} lets a contribution come in under another licence: {x[:80]}' for x in other_licences(body)]
     seen = set()
     for g in SIGN_PLACES:
         for f in root.glob(g):
@@ -143,6 +161,15 @@ def selftest():
                 (fx / f).unlink()
             else:
                 (fx / f).write_text(old)
+        for label, line, needle in (
+                ('a CLA accepted by opening a pull request', 'By opening a pull request you accept our CLA.', '(4)'),
+                ('copyright assigned, as a verb', 'Each contributor assigns copyright in the contribution to the maintainer.', '(4)'),
+                ('copyright is transferred', 'The copyright in a patch is transferred to the maintainer.', '(4)'),
+                ('a second inbound licence', 'Contributions to scripts/ come in under the Apache-2.0 licence.', '(1)'),
+                ('another licence in other words', 'Patches to docs/ are accepted under CC0.', '(1)')):
+            (fx / 'CONTRIBUTING.md').write_text((ROOT / 'CONTRIBUTING.md').read_text() + f'\n{line}\n')
+            t(f'mutant inbound: {label}', fx, False, needle)
+        shutil.copy(ROOT / 'CONTRIBUTING.md', fx / 'CONTRIBUTING.md')
         (fx / 'README.md').write_text('# x\n')
         t('README.md without the condition', fx, False, '(2)')
     print(f'selftest: {ok}/{n}')

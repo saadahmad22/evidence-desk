@@ -2,7 +2,7 @@
 
 A dated reading of public filings against a named standard. Not advice, and not a religious ruling. "unknown" means a fact
 was not read. A row is stale after the company's next filing; read it again at the latest 6 months after its date. `stale` = yes marks a
-sheet older than 6 months when the table was built.
+sheet older than 6 months when the table was built, or a reading of an older sheet than the facts.
 
 Every listed SEC registrant has a row, so that a reader with other criteria can start from the same facts. A row carries a
 reading only where one was made and can be published; a row without one says nothing about the company. The ratio reading
@@ -24,7 +24,8 @@ python3 scripts/company_facts_table.py build --input screened.tsv --out research
 python3 scripts/company_facts_table.py verify --table research/screened/companies.tsv --cache <the same folder>
 ```
 The input is a tab-separated file of readings; `scripts/fixtures/companies/screened.example.tsv` shows its columns on
-invented companies. Every ticker of SEC's registrant list gets a row, in the input or not.
+invented companies. Every ticker of SEC's registrant list gets a row, in the input or not. Two input rows for one ticker
+refuse the whole input, and `build` names every reading it does not show.
 
 ## What the columns are
 - **Facts** (SEC XBRL frames): all balance-sheet values of a row come from one accession and one date; revenue and interest
@@ -42,7 +43,8 @@ invented companies. Every ticker of SEC's registrant list gets a row, in the inp
   percentages): ratios against market value, as percentages only. No price is published. `<=x` is a ceiling: the ratio is
   at most x; a ceiling equal to an "under" limit does not prove the ratio under it.
   `>=x` is a floor: the ratio is at least x. It proves enough assets not liquid, or a ratio over its limit, and nothing else.
-- **A reading is shown only when** it names its sheet date, form and filing date; the form is not 20-F or 6-K (a depositary
+- **A reading is shown only when** it names its sheet date, form, filing date and screening date, in that order in time and
+  none after the build; the form is not 20-F or 6-K (a depositary
   ratio is not in the row); the filer's balance sheet at that date is tagged in US dollars and in no other currency; no
   market-value percentage is over 1,000 (above that, a unit, currency or share-count fault is likelier than the figure);
   and its status agrees with its figures.

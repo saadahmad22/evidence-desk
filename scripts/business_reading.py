@@ -52,7 +52,8 @@ import verify_citations  # noqa: E402  the match rule the run's own check applie
 MUTANT = None
 MUTANTS = ('no-folder', 'unclear', 'sheet', 'ruling', 'why', 'id', 'quote', 'main', 'quote-anywhere', 'contents-page', 'short-section', 'cut-at-mention', 'also-dropped', 'split-word', 'whole', 'no-accession',
            'words-uncovered', 'activity-unnamed', 'asked-dropped', 'plain-outside-mark',
-           'first-number-only', 'foreign-mention', 'foreign-cut-early', 'foreign-as-10k', 'foreign-runs-on', 'ligature', 'any-form', 'item-12')
+           'first-number-only', 'foreign-mention', 'foreign-cut-early', 'foreign-as-10k', 'foreign-runs-on', 'ligature', 'any-form', 'item-12',
+           'odd-words', 'quoted-mention')
 WHY = {'not_ours': "a customer's, supplier's, competitor's or partner's business, an end market the company sells ordinary goods into, or the market as a whole",
        'own_use': "the company's own insurance, loans, bank or benefits",
        'rule_or_risk': 'a law, a licence, a risk or a policy',
@@ -81,6 +82,23 @@ WORDS = {
     'act_weapons_controversial': r'cluster (?:munitions?|bombs?)|land ?mines?|depleted uranium|white phosphorus|biological weapons?|chemical weapons?',
     'act_firearms_civilian': r'firearms?|guns?|rifles?|pistols?|handguns?|revolvers?|shotguns?|silencers?|suppressors?',
 }
+# A trade's own words for its product, which the plain words above miss (24j). Each is one a company in another trade rarely uses of itself:
+# so not a bare `slots`, `deposits`, `assurance`, `premiums`, `protection plans` or `arms`.
+ODD = {
+    'act_banking_interest': r'net interest income|deposit[- ]taking|deposits from the public|thrifts? (?:holding|subsidiar(?:y|ies)|institutions?|banks?)|'
+                            r'savings (?:and loan|institutions?)|instal?lment (?:sales? )?contracts?|micro[- ]?(?:loans?|financ\w*|lending|lenders?|credit)',
+    'act_insurance_conventional': r'life assurance|policy ?holders?|(?:earned|written|insurance) premiums|premiums (?:earned|written)|property and casualty|'
+                                  r'underwrit(?:e|es|ing) (?:property|casualty|risks?|polic(?:y|ies))|extended warrant(?:y|ies)',
+    'act_alcohol': r'winemak\w*|vineyards?|malt beverages?|lagers?|ales?|stouts?|liqueurs?|cognacs?|mezcals?',
+    'act_gambling': r'igaming|pachinko|pachislots?|table games',
+    'act_pork': r'hams|prosciutto|salami|chorizo|charcuterie',
+    'act_tobacco': r'snus|snuff(?![ -]?out)',
+    'act_cannabis_recreational': r'marihuana',
+    'act_weapons_conventional': r'small arms|armaments?|howitzers?|grenades?',
+    'act_firearms_civilian': r'sporting arms|muzzle[- ]?loaders?',
+}
+PLAIN_WORDS = dict(WORDS)                                   # without ODD: what the self-test's planted fault reads with
+WORDS.update({k: f'{WORDS[k]}|{v}' for k, v in ODD.items()})
 # Every activity a set can name (criteria/blocks.json), in plain words: the reader sees them all, so "other" is an answer to a question asked.
 PLAIN = {
     'act_weapons_controversial': 'makes cluster munitions, land mines, or biological or chemical weapons, or parts made for them',
@@ -128,10 +146,12 @@ UNCLEAR_WORDS = 'the report does not say which of its lines of business is the m
 
 
 RX = {k: re.compile(rf'\b(?:{v})\b', re.I) for k, v in WORDS.items()}
+PLAIN_RX = {k: re.compile(rf'\b(?:{v})\b', re.I) for k, v in PLAIN_WORDS.items()}
 BLOCK = re.compile(r'</?(?:p|div|tr|li|h[1-6]|table|br|hr)\b[^>]*>', re.I)
 TITLE = r'(?:our|the|descriptionof|narrativedescriptionof)?business'          # a filing can print the word "Item" in a cell of its own: then the title is needed
 START = re.compile(rf'(?:parti)?(?:items?1(and2|2)?(?:{TITLE}.*)?|1{TITLE})$')
 END1 = re.compile(r'(?:partii?)?(?:items?(?:1a(?:riskfactors.*)?|1b(?:unresolved.*)?|1c(?:cyber.*)?)|1ariskfactors|1bunresolvedstaffcomments)$')
+TITLE1A = re.compile(r'(?:partii?)?(?:items?)?1a(?:riskfactors)?$')  # the heading with nothing behind its title
 END2 = re.compile(r'(?:partii?)?items?(?:2(?:descriptionof)?(?:our)?propert.*|2$|3legal.*)$')
 # A 20-F: from "Item 4. Information on the Company" to Item 4A or, where the report has none, Item 5. "4.A" is a part of Item 4, so 4A counts only with its title.
 START4 = re.compile(r'(?:parti)?items?4(?:and4a|and5)?information(?:on|about|regarding|concerning)')
@@ -208,7 +228,7 @@ def section(body):
         if not m:
             continue
         ends = (j for j in range(i + 1, len(heads)) if heads[j] and
-                (END1.match(heads[j]) or END2.match(heads[j]) and not (m.group(1) and 'item2' in heads[j].replace('items', 'item'))
+                (END1.match(heads[j]) and not mention(ls[j], heads[j]) or END2.match(heads[j]) and not (m.group(1) and 'item2' in heads[j].replace('items', 'item'))
                  or MUTANT == 'cut-at-mention' and re.search(r'\bitem 1a\b', ls[j], re.I)))
         end = next(ends, None)
         if end is None:
@@ -221,6 +241,12 @@ def section(body):
     if best is None or best[0] < LEAST and MUTANT not in ('short-section', 'contents-page'):
         return None
     return best
+
+
+def mention(line, head):
+    """"Item 1A, “Risk Factors,” describes ..." opens a sentence about Item 1A and ends nothing: it runs on past the title and either
+    quotes it or follows the number with a comma. A heading does neither."""
+    return MUTANT != 'quoted-mention' and not TITLE1A.match(head) and bool(re.search('["“”]|^\\W*items?\\s*1a\\s*,', line, re.I))
 
 
 def readable(s):
@@ -264,11 +290,12 @@ def build_sheet(body, url, ticker):
         raise Refused(f'N/A·SECTION: no accession number in the address, so the filing cannot be named: {url}')
     size, marked, after = got
     ls, listed = [plain(x) for x in marked], []
+    words = PLAIN_RX if MUTANT == 'odd-words' else RX
     for s, closed in sentences(marked):
         both = [readable(s), readable(closed)]
-        ids = [k for k, r in RX.items() if any(r.search(x) for x in both)]
+        ids = [k for k, r in words.items() if any(r.search(x) for x in both)]
         if ids:
-            listed.append({'n': len(listed) + 1, 'words': sorted({m.group(0).lower() for k in ids for m in RX[k].finditer(' '.join(both))}), 'asks': ids, 'text': s})
+            listed.append({'n': len(listed) + 1, 'words': sorted({m.group(0).lower() for k in ids for m in words[k].finditer(' '.join(both))}), 'asks': ids, 'text': s})
     named = {k: v for k, v in PLAIN.items() if not (MUTANT == 'activity-unnamed' and k == 'act_coal_thermal_mining')}
     mark = hashlib.sha256(json.dumps([url, ls, WORDS] + ([] if MUTANT == 'plain-outside-mark' else [named, OTHER, UNCLEAR_WORDS]), sort_keys=True).encode()).hexdigest()[:16]
     return {'ticker': ticker, 'url': url, 'sheet': mark, 'section': {'accession': '-'.join(acc.groups()) if acc else None, 'characters': size, 'first': ls[0][:120], 'next_heading': after[:120]},
@@ -508,6 +535,39 @@ def selftest_once():
         expect('a cannabis grower is listed', [x['asks'] for x in build_sheet(grow, url, 'EX-CUP')[0]['listed']][:1], [['act_cannabis_recreational']])
     except Refused as e:
         fails.append(f'the coal miner: {e}')
+    # a trade's own words (ODD): each sentence is listed for its activity alone, and the same letters in another trade's use are not
+    odd = [('act_alcohol', 'We are a winemaker with a vineyard of our own.'), ('act_alcohol', 'We make flavored malt beverages.'), ('act_alcohol', 'We brew lagers, ales and stouts.'),
+           ('act_alcohol', 'We make cognac, mezcal and liqueurs.'), ('act_gambling', 'We offer iGaming to adults.'), ('act_gambling', 'Our halls offer table games and pachinko.'),
+           ('act_banking_interest', 'Our thrift subsidiary lives on net interest income.'), ('act_banking_interest', 'We hold the retail installment contracts of our buyers.'),
+           ('act_banking_interest', 'We are a microfinance company.'), ('act_insurance_conventional', 'Our main business is life assurance.'),
+           ('act_insurance_conventional', 'We collect written premiums from policyholders.'), ('act_insurance_conventional', 'We sell extended warranties on appliances.'),
+           ('act_pork', 'We cure prosciutto, salami, chorizo and hams.'), ('act_tobacco', 'We make moist snuff and snus.'), ('act_cannabis_recreational', 'We grow marihuana.'),
+           ('act_weapons_conventional', 'We make small arms, armaments and howitzers.'), ('act_firearms_civilian', 'We make sporting arms and muzzleloaders.')]
+    for act, s in odd:
+        try:
+            got = [x['asks'] for x in build_sheet(made_page(cut=f'<p>{s}</p>'), url, 'EX-CUP')[0]['listed'] if x['text'] == s]
+            expect(f'listed by the trade\'s own word: {s}', got and act in got[0], True)
+        except Refused as e:
+            fails.append(f'{s}: {e}')
+    innocent = ['Each board has a slot for a memory card.', 'Customers pay deposits on their orders.', 'Our quality assurance team checks each cup.',
+                'Our premium products earn price premiums.', 'We keep an environmental protection plan.', 'We run thrift stores.', 'The chair has two arms.',
+                'Our foam can snuff out a small fire.', 'The fans are snuffed by the lid.']
+    try:
+        got = build_sheet(made_page(cut=''.join(f'<p>{s}</p>' for s in innocent)), url, 'EX-CUP')[0]['listed']
+        expect('the same letters in another trade are not listed', [x['text'] for x in got if x['text'] in innocent], [])
+    except Refused as e:
+        fails.append(f'the innocent sentences: {e}')
+    for line in ('Item 1A, “Risk Factors,” describes the risks of our business, and you should read it.', 'Item 1A, Risk Factors, describes the risks of our business.'):
+        try:
+            sheet, _ = build_sheet(made_page(cut=f'<p>{line}</p>'), url, 'EX-CUP')
+            expect(f'a paragraph that opens with a mention of Item 1A ends nothing: {line[:30]}', sheet['section']['next_heading'], 'Item 1A. Risk Factors')
+        except Refused as e:
+            fails.append(f'a mention of Item 1A: {e}')
+    quoted = made_page().replace('<p>Item 1A. Risk Factors</p>', '<p>Item 1A. “Risk Factors”</p>')
+    try:
+        expect('a heading whose title is in quotation marks still ends the section', build_sheet(quoted, url, 'EX-CUP')[0]['section']['next_heading'], 'Item 1A. “Risk Factors”')
+    except Refused as e:
+        fails.append(f'a quoted heading: {e}')
     # a set that tests the main business, or reads `described_lines`, treats an activity the reading does not name as not there: it needs words
     need = set()
     for f in (HERE.parent / 'criteria' / 'sets').glob('*/*/blocks.json'):

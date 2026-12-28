@@ -127,6 +127,7 @@ if [ -n "$top" ] && [ -f "$PF" ] && [ -f "$SW" ]; then
         o="$lsha"; n=0
         while [ "$(git cat-file -t "$o" 2>/dev/null)" = tag ]; do
           n=$((n+1)); git cat-file tag "$o" | sed '1,/^$/d' > "$t/_ref/$rn.tag-message-$n"
+          git cat-file tag "$o" | sed -n '1,/^$/s/^tagger \(.*\) [0-9]* [-+][0-9]*$/\1/p' | sed 's/ <[^>]*@users\.noreply\.github\.com>$//' >> "$t/_ref/$rn.tag-message-$n"
           o="$(git cat-file tag "$o" | sed -n '1s/^object //p')"
         done
         out="$(bash "$SW" "$t" 2>&1)"; rc=$?
@@ -148,7 +149,9 @@ if [ -n "$top" ] && [ -f "$PF" ] && [ -f "$SW" ]; then
         [ "$(git ls-tree "$c" -- "$f" | cut -c1-6)" = 160000 ] || unread="$unread '$f'"   # a submodule has no content here
       done < <(git -c core.quotePath=false diff-tree -z -m --no-commit-id -r --root --name-only --diff-filter=d "$c")
       # A public tree's commit messages are published with it: an X run's subject names its instrument. A private fork's are its own.
-      grep -qE '^private_fork:[[:space:]]*true' "$PF" || git log -1 --format=%B "$c" > "$t/.commit-message"
+      # Its author and committer go out with it too. A GitHub no-reply address is left out: it is the public handle's own.
+      grep -qE '^private_fork:[[:space:]]*true' "$PF" || { git log -1 --format=%B "$c" > "$t/.commit-message"
+        git log -1 --format='%an%n%ae%n%cn%n%ce' "$c" | grep -vE '(@users\.noreply\.github\.com|^noreply@github\.com)$' >> "$t/.commit-author"; }
       out="$(bash "$SW" "$t" 2>&1)"; rc=$?; rm -rf "$t"; tt="$t"; t=""
       if [ -n "$unread" ]; then
         echo "BLOCKED by the git pre-push hook (leaks): commit ${c:0:7} — could not read$unread, so it cannot be swept." >&2; bad=1; fi

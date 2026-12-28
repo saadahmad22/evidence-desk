@@ -135,12 +135,28 @@ def private_name(rel):
     return ''
 
 
+LICENCE = 'LicenseRef-MITNC-1.0'
+# a file's own licence line: the tag at the head of a line or comment, so a string that only quotes one is not read
+SPDX = re.compile(rb'^[ \t]*(?:#|//|/\*+|\*|<!--|;|--)?[ \t]*SPDX-License-Identifier:[ \t]*([^\r\n]*?)[ \t]*(?:\*/|-->)?[ \t]*\r?$', re.M)
+
+
 def content_gate(clone, rels):
-    """what a file says, whatever its name: a private key, or a map that its own export schema refuses (`position`, a note on a sale)"""
+    """what a file says, whatever its name: a private key, a licence that is not ours, or a map that its own export schema refuses
+    (`position`, a note on a sale)"""
     import export_schema
     for rel in rels:
         if re.search(rb'-----BEGIN [A-Z ]*PRIVATE KEY-----', (clone / rel).read_bytes()):
             raise Refused(1, f'{rel}: a private key')
+        for said in SPDX.findall((clone / rel).read_bytes()):
+            if said.decode('utf-8', 'replace') != LICENCE and MUTANT != 'licence-unread':
+                raise Refused(1, f'{rel}: its licence line says {said.decode("utf-8", "replace")!r}; a contribution comes in under {LICENCE}')
+        if Path(rel).name.casefold() == 'manifest.json' and MUTANT != 'licence-unread':
+            try:
+                mj = json.loads((clone / rel).read_text())
+            except ValueError:
+                mj = None                                  # private_above has read it already
+            if isinstance(mj, dict) and mj.get('licence', LICENCE) != LICENCE:
+                raise Refused(1, f'{rel}: licence {mj["licence"]!r}; a contribution comes in under {LICENCE}')
         if MUTANT == 'map-unread' or not rel.startswith('maps/') or not rel.endswith('.json'):
             continue
         try:
@@ -286,7 +302,7 @@ def install_hooks(clone):
         os.chmod(hd / d, 0o755)
 
 
-def sweep(clone, rels, pr_dir):
+def sweep(clone, rels, pr_dir, fork):
     """step 7: every exported file in full, and the PR title and body, with the clone's leak-sweep.sh"""
     with tempfile.TemporaryDirectory() as st:
         for rel in rels:
@@ -295,8 +311,9 @@ def sweep(clone, rels, pr_dir):
         for f in ('PR_TITLE.txt', 'PR_BODY.md'):
             shutil.copy(Path(pr_dir) / f, Path(st) / f)
         (Path(st) / 'COMMIT_AUTHOR.txt').write_text(git('config', 'user.name', cwd=clone) + '\n')   # published with the commit
+        # the key the fork's OPERATOR.md names is looked for too: neither the clone nor the staging folder holds that file
         r = subprocess.run(['bash', str(Path(clone) / 'scripts/leak-sweep.sh'), st], capture_output=True, text=True,
-                           cwd=st)
+                           cwd=st, env=dict(os.environ, LEAK_OPERATOR_MD='' if MUTANT == 'operator-unread' else str(Path(fork) / 'OPERATOR.md')))
         if r.returncode:
             hits = [l for l in r.stdout.splitlines() if l.startswith('./')][:5]
             raise Refused(3, f'leak-sweep.sh exit {r.returncode}: ' + ('; '.join(hits) or r.stdout.strip()[-200:]))
@@ -363,7 +380,7 @@ def export(fork, upstream, clone, title, body, modules=(), finding=None, yes_han
     pr.mkdir(exist_ok=True)
     (pr / 'PR_TITLE.txt').write_text(title + '\n')
     shutil.copy(body, pr / 'PR_BODY.md')
-    sweep(clone, dests, pr)
+    sweep(clone, dests, pr, fork)
     if finding:                                                                               # step 8
         k, sv = finding
         sid, ver = sv.split('@')
@@ -468,6 +485,10 @@ def selftest():
          'no-reply')
     case('an account suffix in a comment (gate 3)', w('modules/input/ex-notes/notes.py', '# paid from acct x4321\n'), M, 3,
          'acct')
+    os.environ['EXFIX_KEY'] = 'exk_' + 'EXAMPLEonly' * 3           # invented: the value the case below looks for
+    case('the value of the key the fork\'s OPERATOR.md names, in a module (gate 3)',
+         lambda fork: (w('OPERATOR.md', 'api_key_from: env:EXFIX_KEY\n')(fork),
+                       w('modules/input/ex-notes/notes.md', os.environ['EXFIX_KEY'] + '\n')(fork)), M, 3, 'notes.md')
     case('a commit author name the patterns list (gate 3)', lambda fork: (git('config', 'user.name', 'acct 4321', cwd=fork)), M, 3, 'COMMIT_AUTHOR')
     case('a private: true module (gate 1)', w('modules/input/ex-notes/manifest.json',
                                              json.dumps({"id": "input.ex-notes", "version": "0.1.0", "private": True})), M, 1,
@@ -535,6 +556,10 @@ def selftest():
     f0 = dict(good['companies'][0]['facts'][0], superseded='2099-01-01', superseded_by='my position 400 shares, sold')
     case('a map whose fact notes a sale (gate 1)', w(at, bad_map(facts=[f0] + good['companies'][0]['facts'][1:])), {'modules': [at]}, 1, 'export_schema')
     case('a private key under an ordinary name (gate 1)', w(f'{notes}/fixtures/k.txt', '-----BEGIN RSA ' + 'PRIVATE KEY-----\nx\n'), {'modules': [notes]}, 1, 'private key')
+    spdx = 'SPDX-License-' 'Identifier: '
+    case('a vendored file under another licence (gate 1)', w(f'{notes}/notes.py', f'# {spdx}GPL-3.0-only\nprint("ok")\n'), {'modules': [notes]}, 1, 'licence')
+    case('a file under our licence exports', w(f'{notes}/notes.py', f'# {spdx}LicenseRef-MITNC-1.0\nprint("ok")\n'), {'modules': [notes]}, None)
+    case('a manifest under another licence (gate 1)', w(f'{notes}/manifest.json', json.dumps({"id": "input.ex-notes", "version": "0.1.0", "licence": "MIT"})), {'modules': [notes]}, 1, 'licence')
     for rel in (f'{notes}/fixtures/portfolio.md', f'{notes}/prices.csv', f'{notes}/RUN_S-2026-01-02.md', f'{notes}/ledger-2026/x.md'):
         case(f'{rel} in the fork (gate 1)', w(rel, mine), {'modules': [notes]}, 1, 'private data')
 

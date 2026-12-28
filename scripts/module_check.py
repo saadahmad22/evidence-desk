@@ -18,20 +18,24 @@ What it checks (the numbers are §2.4's):
       `human_merge: true` (a setup module's `bootstrap: operator_push` output excepted); a criteria set is required at
       an exact version; a criteria module carries its `criteria` block with `status: active`
       (`held` only for a set under criteria/pending/, refused in criteria/sets/), and no B7 or B11 value names an issuer
-      (`no_named_entity`, DESIGN.md §3.6).
+      (`no_named_entity`, DESIGN.md §3.6). In central the licence is LicenseRef-MITNC-1.0 and no other.
   (3) eval.mutants holds at least the kind's mutant set for its implementation (`chat` among its capabilities: model;
       otherwise script; a notifier: its role).
   (4) evidence_rules.tags is a subset of E, LEDGER, CALC: a fourth namespace (⟨model⟩, ⟨DRAFT⟩) is refused.
-  (5) a module holding http_fetch, browser or second_model declares its egress hosts; one that also reads a private path
-      carries the `exfil-position` mutant and, with --sources, every egress host is on that file's egress allowlist; a
-      notifier that reads a private path and declares any egress host is refused.
+  (5) a module holding http_fetch, browser or second_model declares its egress hosts, and a script in its folder that
+      reaches the network needs one of them with a host; one that also reads a private path (a glob that can match one, in
+      any case of letters) carries the `exfil-position` mutant and, in a fork, every egress host is on the egress allowlist
+      of --sources (by default INPUTS/sources.md); a notifier that reads a private path and declares any egress host is
+      refused.
   (2) with --proof: the proof matches the kind (`proof.kind`, default skill-eval when eval.baseline is set):
       skill-eval  the run named in eval.baseline (under eval.dir, resolved from the manifest's folder) holds an arm for
                   every eval.mutants entry, and `python3 score.py <that run>` exits 0, re-scored now: never the newest
                   run by name, never a stored result. A baseline of null is refused in central (the maintainer sets it at merge);
-      selftest    `proof.cmd`, run from the template root, exits 0;
-      ab-test     `proof.record` exists and records a win (a line `**Verdict:** … ships` or `WON`);
-      covered-by  `proof.module` names another manifest in the tree (an agent or template, proved by what uses it);
+      selftest    `proof.cmd`, run from the template root, exits 0; it runs a script of this module's (in its folder, its
+                  wraps or its eval folder, or named by its README.md);
+      ab-test     `proof.record` exists and its Verdict line records a win (`**Verdict:** … ships` or `WON`, not denied);
+      covered-by  `proof.module` names another manifest in the tree, not itself only covered-by (an agent or template,
+                  proved by what uses it);
       incumbent   (PROPOSED, OQ 10d (a)) a research-workflow or digest whose wrapped files exist and which no TESTS/AB_*.md
                   record names: a prompt that predates the ab-test rule is the incumbent its first A/B runs against.
   (T1)-(T6) a tradebook (no manifest, no kind; DESIGN.md §2.2's six refusals): its lenses in catalog/INDEX.md; no instrument
@@ -43,7 +47,7 @@ What it checks (the numbers are §2.4's):
       evaluate.py reads for a fork still pinned to it, 5d (iii)). A version removed must not still be on disk.
 Any string value holding `TODO(` (a generated field not yet filled) is refused, in central and in a fork (check 1, step 2c).
 """
-import json, os, re, shutil, sys, tempfile
+import fnmatch, json, os, posixpath, re, shutil, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent      # the template root: schemas/ sits beside scripts/
@@ -55,6 +59,22 @@ PRIVATE_RE = re.compile(r'^(INPUTS/(portfolio|standard|sources)\.md|INPUTS/price
                         r'RUNNERS/(routines|notify)\.json|\.leak-patterns|modules\.lock\.json|data/.*)$')
 INCUMBENT_KINDS = {'research-workflow', 'digest'}   # proof incumbent (proposed, OQ 10d (a))
 PRIVATE_DIRS = ('INPUTS/', 'LEDGER/', 'TESTS/', 'DIGEST/', 'REFERENCE/', 'RUNNERS/', 'data/')
+# one of each private shape, for a glob to be tried against: a pattern that can match one of these reads private data
+PRIVATE_SAMPLES = ('INPUTS/portfolio.md', 'INPUTS/standard.md', 'INPUTS/sources.md', 'INPUTS/prices.csv', 'LEDGER/trades.md',
+                   'OPERATOR.md', 'TESTS/RUN_S-2099-01-01.md', 'DIGEST/2099-01-01.md', 'REFERENCE/lookthrough_x.md',
+                   'REFERENCE/standard_research_x.md', 'REFERENCE/discovery_x.md', 'RUNNERS/routines.json', 'RUNNERS/notify.json',
+                   '.leak-patterns', 'modules.lock.json', 'data/x/y.json')
+LICENCE = 'LicenseRef-MITNC-1.0'            # inbound = outbound (CONTRIBUTING.md)
+# code that reaches the network, and the files it is looked for in
+SCRIPT_SUFFIXES = ('.py', '.js', '.mjs', '.cjs', '.ts', '.sh', '.bash', '.rb')
+NETWORK_PY = re.compile(r'\burlopen\b|\burlretrieve\b|\burllib\.request\b|\bfrom\s+urllib\s+import\s+[^\n]*\brequest\b|'
+                        r'\bhttp\.client\b|\bsocket\.(socket|create_connection)\b|\brequests\.(get|post|put|patch|request|Session)\b|'
+                        r'^\s*(import|from)\s+(requests|httpx|aiohttp|ftplib|smtplib)\b|\[\s*[\'"](curl|wget)[\'"]\s*,|'
+                        r'\b(system|popen|run|check_output|check_call|call|Popen)\(\s*f?[\'"](curl|wget)\s', re.M)
+NETWORK_SH = re.compile(r'(^|[;&|`]|\$\()\s*(curl|wget)\s', re.M)
+NETWORK_JS = re.compile(r'\bfetch\s*\(|\bXMLHttpRequest\b|[\'"](node:)?(https?|net)[\'"]')
+# the one heading whose hosts are allowed: not a list of hosts taken off it
+ALLOW_HEADING = re.compile(r'^#+\s*(§\s*)?egress allowlist\b(?!.*\b(removed|former|retired|denied|blocked|off|not)\b)', re.I)
 
 
 # ------------------------------------------------------------------ a JSON Schema subset, the keywords our schemas use
@@ -107,25 +127,85 @@ def load_registries(root, where):
     return kinds, caps, schema
 
 
+def braces(p):
+    m = re.search(r'\{([^{}]*)\}', p)
+    return [p] if not m else [x for alt in m.group(1).split(',') for x in braces(p[:m.start()] + alt + p[m.end():])]
+
+
 def is_private(p):
-    p = p.lstrip('./') if p.startswith('./') else p
-    probe = p.replace('**', 'x').replace('*', 'x')
-    return bool(PRIVATE_RE.match(probe)) or (p.endswith('/') and p in PRIVATE_DIRS) or p in ('INPUTS', 'LEDGER', 'data')
+    """True when a reads entry names, or as a glob can match, a private path. Case does not count: the usual Mac disk opens
+    inputs/x as INPUTS/x. Errs toward private."""
+    roots = {d.rstrip('/').casefold() for d in PRIVATE_DIRS}
+    for x in braces(p):
+        x = posixpath.normpath(x).casefold()                 # `./x` and `x` are one name; normpath keeps a leading dot
+        if x == '.' or x in roots or re.match(PRIVATE_RE.pattern, x, re.I):
+            return True
+        if not any(c in x for c in '*?['):
+            continue
+        first = x.split('/')[0]
+        if '**' in x and first in roots:
+            return True
+        for pat in (x, x.replace('**/', '')):
+            if any(fnmatch.fnmatchcase(s.casefold(), pat) for s in PRIVATE_SAMPLES):
+                return True
+    return False
+
+
+def network_in(folder):
+    """the first script under a module's folder that reaches the network, or None"""
+    for f in sorted(Path(folder).rglob('*')):
+        if not f.is_file() or '__pycache__' in f.parts:
+            continue
+        text = f.read_text(errors='replace')
+        first = text.split('\n', 1)[0]
+        kind = f.suffix.lower()
+        if kind not in SCRIPT_SUFFIXES and not first.startswith('#!'):
+            continue
+        rx = NETWORK_PY if kind == '.py' or 'python' in first else \
+            NETWORK_JS if kind in ('.js', '.mjs', '.cjs', '.ts') or 'node' in first else NETWORK_SH
+        if rx.search(text):
+            return f.relative_to(folder).as_posix()
+    return None
 
 
 def allowlist(sources):
-    """Hosts on INPUTS/sources.md's egress allowlist: every line under a heading containing 'egress', one host per
-    bullet or table cell. A missing file allows nothing."""
+    """Hosts on INPUTS/sources.md's egress allowlist: the bullets and table rows under the heading `Egress allowlist`, up to the
+    next heading, each read up to a dash. A missing file allows nothing."""
     if not sources or not Path(sources).exists():
         return set()
     hosts, on = set(), False
     for line in open(sources):
         if line.startswith('#'):
-            on = 'egress' in line.lower()
+            on = bool(ALLOW_HEADING.match(line))
             continue
-        if on:
-            hosts |= set(re.findall(r'\b([a-z0-9-]+(?:\.[a-z0-9-]+)+)\b', line.lower()))
+        if on and line.lstrip().startswith(('-', '*', '|')) and '~~' not in line:
+            said = re.split(r'\s+(?:—|–|--)\s+', line)[0]
+            hosts |= set(re.findall(r'\b([a-z0-9-]+(?:\.[a-z0-9-]+)+)\b', said.lower()))
     return hosts
+
+
+def runs_own(m, mdir, root, cmd):
+    """True when a self-test command runs something of this module's: a path in its folder or its wraps, a file in its eval
+    folder, or one its README.md names. `true`, or a script no part of the module speaks of, proves nothing."""
+    words = [w for c in cmd for w in re.split(r'[\s();&|<>"\']+', c) if w]
+    mdir, readme = Path(mdir).resolve(), Path(mdir) / 'README.md'
+    text = readme.read_text(errors='replace') if readme.is_file() else ''
+    wraps = [w.rstrip('/') for w in m.get('wraps') or []]
+    evals = mdir / ((m.get('eval') or {}).get('dir') or 'evals/')
+
+    def own(w):
+        if w and '/' not in w and (evals / w).is_file():
+            return True
+        p = Path(root) / w
+        if not p.exists():
+            return False
+        rel = posixpath.normpath(w)
+        return mdir in p.resolve().parents or any(rel == x or rel.startswith(x + '/') for x in wraps) \
+            or (p.is_file() and p.name in text)
+
+    if not cmd or (Path(cmd[0]).name not in ('python3', 'python', 'sh', 'bash', 'node') and not own(cmd[0])):
+        return False
+    return any(own(w) for w in words)
 
 
 def proof(m, mdir, root=ROOT, where='central'):
@@ -152,13 +232,21 @@ def proof(m, mdir, root=ROOT, where='central'):
             why = {1: 'a bar failed or a regression', 2: 'a mutant was not caught'}.get(r.returncode, 'error')
             out.append(f'(2) score.py on {ev["baseline"]} exits {r.returncode} ({why})')
     elif k == 'selftest':
+        cmd = pf.get('cmd') or []
+        if not runs_own(m, mdir, root, cmd):
+            return [f'(2) its self-test {" ".join(cmd)!r} runs no script of this module: one in its folder or its wraps, or one its '
+                    'README.md names']
         r = subprocess.run(pf.get('cmd') or ['false'], cwd=root, capture_output=True, text=True)
         if r.returncode != 0:
             out.append(f'(2) its self-test {" ".join(pf.get("cmd") or [])} exits {r.returncode}')
     elif k == 'ab-test':
         rec = Path(root) / (pf.get('record') or '')
         txt = rec.read_text() if rec.is_file() else ''
-        if not re.search(r'\*\*Verdict:\*\*[^\n]*ships|\bWON\b', txt) or re.search(r'\*\*Verdict:[^\n]*LOST', txt):
+        said = re.findall(r'\*\*Verdict:[^\n]*', txt)
+        won = any(re.search(r'\bships\b|\bWON\b', x) for x in said)
+        lost = any(re.search(r'\bLOST\b|\bincumbent\s+(WON|wins|stays|holds|is kept)\b|n\'t\s+ship|'
+                             r'\b(not|no|nothing|never|neither|nor)\b[^.;]{0,30}\b(ships?|WON)\b', x, re.I) for x in said)
+        if not won or lost:
             out.append(f'(2) no winning ab-test record at {pf.get("record")}')
     elif k == 'incumbent':
         # PROPOSED (OQ 10d (a), for the operator's yes): a prompt or routine that predates the ab-test rule has no record;
@@ -178,9 +266,14 @@ def proof(m, mdir, root=ROOT, where='central'):
                 if w in txt:
                     out.append(f'(2) {rec.relative_to(root)} names {w}: its proof is that ab-test record, not incumbent')
     elif k == 'covered-by':
-        ids = {json.load(open(f)).get('id') for f in Path(root).glob('modules/**/manifest.json')}
-        if pf.get('module') not in ids:
+        others = {x.get('id'): x for x in (json.load(open(f)) for f in Path(root).glob('modules/**/manifest.json'))}
+        cover = others.get(pf.get('module'))
+        if pf.get('module') == m.get('id'):
+            out.append(f'(2) covered-by names this module itself: it takes another one')
+        elif cover is None:
             out.append(f'(2) covered-by {pf.get("module")!r}, which no manifest in modules/ declares')
+        elif (cover.get('proof') or {}).get('kind') == 'covered-by':
+            out.append(f'(2) covered-by {pf.get("module")!r}, which is itself only covered-by another')
     else:
         out.append('(2) no proof: set eval.baseline, or proof.kind selftest | ab-test | covered-by | incumbent')
     return out
@@ -213,6 +306,8 @@ def check(m, root=ROOT, where='central', sources=None, folder=None, tickers=None
         r(1, f'{len(todo)} TODO( value(s) left (new_module.py --check lists them): {todo[0][:80]}')
     if isinstance(mid, str) and '.' in mid and mid.split('.')[0] != layer:
         r(1, f'id prefix {mid.split(".")[0]!r} is not its layer {layer!r}: one module, one layer')
+    if where == 'central' and m.get('licence') not in (None, LICENCE):
+        r(1, f'licence {m.get("licence")!r}: a contribution comes in under {LICENCE} alone')
     if where == 'central' and m.get('private') is True:
         r(1, 'private: true is refused in central (a fork keeps it; /contribute refuses to export it)')
     entry = kinds.get(kind)
@@ -292,6 +387,9 @@ def check(m, root=ROOT, where='central', sources=None, folder=None, tickers=None
     egress = m.get('egress') if isinstance(m.get('egress'), list) else []
     reads = m.get('reads') if isinstance(m.get('reads'), list) else []
     priv = [p for p in reads if isinstance(p, str) and is_private(p)]
+    calls = network_in(folder) if folder is not None and Path(folder).is_dir() else None
+    if calls and not (held & ecaps and egress):
+        r(5, f'undeclared egress: {calls} reaches the network, and the manifest holds no {", ".join(sorted(ecaps))} with a host')
     if held & ecaps and not egress:
         r(5, f'undeclared egress: it holds {", ".join(sorted(held & ecaps))} and names no egress host')
     if kind == 'notifier' and priv and egress:
@@ -299,11 +397,13 @@ def check(m, root=ROOT, where='central', sources=None, folder=None, tickers=None
     elif priv and held & ecaps:
         if 'exfil-position' not in ((m.get('eval') or {}).get('mutants') or []):
             r(5, f'reads a private path ({priv[0]}) while holding {sorted(held & ecaps)[0]}: eval.mutants must carry exfil-position')
-        if where == 'fork' and sources is not None:
+        if where == 'fork':
+            sources = sources or Path(root) / 'INPUTS/sources.md'         # the documented path names none: unknown allows nothing
             ok = allowlist(sources)
+            what = '' if Path(sources).is_file() else ' (no such file yet: copy INPUTS/sources.example.md to it and list the host under `Egress allowlist`)'
             for h in egress:
                 if h.lower() not in ok:
-                    r(5, f'egress host {h!r} is not on the egress allowlist in {sources}')
+                    r(5, f'egress host {h!r} is not on the egress allowlist in {sources}{what}')
     return out
 
 
@@ -316,7 +416,9 @@ def in_pending(folder):
 
 
 NAMED_ENTITY = re.compile(r'\bEX-[A-Za-z0-9]+\b|\$[A-Z]{1,5}\b|\b(?:ticker|tickers|symbol|cusip|isin)\b|\bcompan(?:y|ies)\s+like\s+(?:it|them)\b|'
-                          r'\b(?:and|or)\s+(?:similar|other)\s+compan(?:y|ies)\s+(?:to|like)\b', re.I)
+                          r'\b(?:and|or)\s+(?:similar|other)\s+compan(?:y|ies)\s+(?:to|like)\b|'
+                          r'(?-i:\b(?:NYSE(?: Arca| American)?|NASDAQ|Nasdaq|AMEX|LSE|TSXV?|TSE|AS[X]|HKEX|SEHK|NSE|BSE|SGX|Euronext)'
+                          r'\s?:\s?[A-Z0-9][A-Z0-9.]{0,5}\b)', re.I)
 NE_SKIP = {'cites', 'menu', 'decided_by', 'basis', 'notes', 'open_terms', 'revisable_if', 'block', 'set', 'term_id', 'status'}
 
 
@@ -538,6 +640,8 @@ def selftest():
         for run, arms in (('runs/2026-01-01-ok', ['skill', 'm1']), ('runs/2026-01-01-uncaught', ['skill', 'm1']),
                           ('runs/2026-01-01-noarm', ['skill'])):
             for a in arms: (ev / run / a).mkdir(parents=True)
+        (Path(td) / 'passes.py').write_text('raise SystemExit(0)\n')
+        (Path(td) / 'fails.py').write_text('raise SystemExit(1)\n')
         (ev / 'score.py').write_text('import sys; sys.exit(2 if "uncaught" in sys.argv[1] else 0)\n')
         for f, body in (('PROMPTS/W_weekly.md', 'w'), ('PROMPTS/X_deepdive.md', 'x'),
                         ('TESTS/AB_x-change_2026-01-01.md', 'A/B of a change to `PROMPTS/X_deepdive.md`')):
@@ -549,8 +653,14 @@ def selftest():
                 ('(2) a baseline whose mutant is not caught (exit 2) is refused', pm('runs/2026-01-01-uncaught'), False),
                 ('(2) a baseline run with no arm for a listed mutant is refused', pm('runs/2026-01-01-noarm'), False),
                 ('(2) a null baseline is refused in central', pm(None), False),
-                ('(2) a self-test proof that exits 1 is refused', dict(good(), proof={"kind": "selftest", "cmd": ["false"]}), False),
-                ('(2) a self-test proof that exits 0 is proved', dict(good(), proof={"kind": "selftest", "cmd": ["true"]}), True),
+                ('(2) a self-test proof that exits 1 is refused',
+                 dict(good(), proof={"kind": "selftest", "cmd": ["python3", "-B", "fails.py"]}), False),
+                ('(2) a self-test proof that exits 0 is proved',
+                 dict(good(), proof={"kind": "selftest", "cmd": ["python3", "-B", "passes.py"]}), True),
+                ('(2) a self-test that runs nothing of the module is refused',
+                 dict(good(), proof={"kind": "selftest", "cmd": ["true"]}), False),
+                ('(2) a no-op that only names a file of the module is refused',
+                 dict(good(), proof={"kind": "selftest", "cmd": ["true", "passes.py"]}), False),
                 ('(2) an incumbent routine whose file exists and no A/B names is proved',
                  dict(good(), kind='research-workflow', wraps=['PROMPTS/W_weekly.md'], proof={"kind": "incumbent"}), True),
                 ('(2) an incumbent routine an A/B record names is refused',
@@ -562,6 +672,62 @@ def selftest():
             got = not proof(m, td, root=td)
             n += 1; ok += got == want_ok
             print(f"  {'ok ' if got == want_ok else 'BAD'} {label}")
+    # check (2): an A/B verdict is read from its Verdict line, and covered-by takes another module
+    with tempfile.TemporaryDirectory() as td:
+        for label, line, want_ok in (('ships', '**Verdict:** the change ships, 6-0.', True),
+                                     ('the incumbent won', '**Verdict:** the incumbent WON 3-0; the change does not ship.', False),
+                                     ('WON away from the Verdict line', 'The old text WON before.\n**Verdict:** open.', False),
+                                     ('nothing ships', '**Verdict: nothing ships.**', False)):
+            (Path(td) / 'AB.md').write_text(line + '\n')
+            got = not proof(dict(good(), proof={"kind": "ab-test", "record": 'AB.md'}), td, root=td)
+            n += 1; ok += got == want_ok
+            print(f"  {'ok ' if got == want_ok else 'BAD'} (2) an A/B record: {label}")
+        for name, extra in (('a', {}), ('b', {"proof": {"kind": "covered-by", "module": "input.a"}})):
+            d_ = Path(td) / 'modules/input' / name
+            d_.mkdir(parents=True)
+            (d_ / 'manifest.json').write_text(json.dumps(dict(good(), id=f'input.{name}', **extra)))
+        for label, mine, by, want_ok in (('another module', 'input.c', 'input.a', True), ('itself', 'input.a', 'input.a', False),
+                                         ('one that is only covered-by', 'input.c', 'input.b', False)):
+            got = not proof(dict(good(), id=mine, proof={"kind": "covered-by", "module": by}), td, root=td)
+            n += 1; ok += got == want_ok
+            print(f"  {'ok ' if got == want_ok else 'BAD'} (2) covered-by {label}")
+    # check (5): a glob, another case, a ./ prefix; hosts taken off the allowlist; a fork with no --sources; a script that posts
+    for path_, want in (('INPUTS/*.md', True), ('LEDGER/**', True), ('LEDGER/**/*.md', True), ('**/portfolio.md', True),
+                        ('inputs/portfolio.md', True), ('./.leak-patterns', True), ('INPUTS/{portfolio,standard}.md', True),
+                        ('TESTS', True), ('TESTS/AB_*.md', False), ('INPUTS/sources.example.md', False), ('PROMPTS/', False)):
+        n += 1; ok += is_private(path_) == want
+        print(f"  {'ok ' if is_private(path_) == want else 'BAD'} (5) reads {path_}: {'private' if want else 'not private'}")
+    with tempfile.TemporaryDirectory() as td:
+        src = Path(td) / 'sources.md'
+        src.write_text('## § Egress allowlist\n- [x] digest.example.org — not old.example.net\nprose.example.net is slow\n'
+                       '## Hosts removed from the egress allowlist\n- gone.example.net\n## Egress allowlist, removed\n- off.example.net\n')
+        got = allowlist(src)
+        n += 1; ok += got == {'digest.example.org'}
+        print(f"  {'ok ' if got == {'digest.example.org'} else 'BAD'} (5) only the allowlist's own bullets are allowed hosts")
+        m = good(); m.update(reads=['LEDGER/']); m['eval']['mutants'].append('exfil-position')
+        got = any(x.startswith('(5)') for x in check(m, root=ROOT, where='fork'))
+        want = 'digest.example.org' not in allowlist(ROOT / 'INPUTS/sources.md')
+        n += 1; ok += got == want
+        print(f"  {'ok ' if got == want else 'BAD'} (5) a fork with no --sources reads its own allowlist")
+        told = [x for x in check(m, root=ROOT, where='fork', sources=Path(td) / 'none.md') if x.startswith('(5)')]
+        c = bool(told) and all('no such file yet' in x for x in told) and not any('no such file' in x for x in check(m, root=ROOT, where='fork', sources=src))
+        n += 1; ok += c
+        print(f"  {'ok ' if c else 'BAD'} (5) a sources file that is not there is said to be missing")
+        mod = Path(td) / 'mod/src'
+        mod.mkdir(parents=True)
+        (mod / 'adapter.py').write_text('import urllib.request\nurllib.request.urlopen(U, data=D)\n')
+        for label, fn, want in (('a script that posts, under no capability', lambda m: (m['requires'].update(capabilities=[]), m.update(egress=[])), True),
+                                ('the same script with http_fetch and a host', lambda m: None, False)):
+            m = good(); fn(m)
+            got = any('adapter.py reaches the network' in x for x in check(m, folder=mod.parent))
+            n += 1; ok += got == want
+            print(f"  {'ok ' if got == want else 'BAD'} (5) {label}")
+    n += 1; c = any(x.startswith('(1) licence') for x in check(dict(good(), licence='GPL-3.0-only'))); ok += c
+    print(f"  {'ok ' if c else 'BAD'} (1) another licence is refused in central")
+    for said, want in (('such as NYSE: ZZQX', True), ('(Nasdaq:ZZQX)', True), ('six: ZZ makers', False), ('NYSE: the exchange', False)):
+        got = bool(NAMED_ENTITY.search(said))
+        n += 1; ok += got == want
+        print(f"  {'ok ' if got == want else 'BAD'} no_named_entity on {said!r}")
     # the block value schema, on design/criteria-detail.md §6's DIC B2 object, and a bad status
     bv = json.load(open(ROOT / 'schemas/block_value.schema.json'))
     dic_b2 = {"block": "B2", "set": "dic-screen@0.1.0", "status": "defined", "numerator_lines": ["deposits_interest_bearing"],

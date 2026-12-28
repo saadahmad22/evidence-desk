@@ -10,6 +10,8 @@ with exactly these fields (8c (i)(a)):
     tests         one entry per test the set runs: {block, test, status, value, comparator, threshold, inputs, term};
                   `inputs` are the sourced values the test reads, each {e_id, field, value, url, quote, as_of}, where
                   `field` is the dotted path criteria/evaluate.py reads (`mcap.spot`, `lines.rev_interest`, ...);
+                  a passing B1 or B2 needs a line of its numerator among the inputs, or a `term` saying what the filing shows
+                  instead; balance-sheet inputs carry one sheet date
                   a test the set cannot decide carries the set's own status (`N/A·NOT SOURCED`, an open term) instead
                   A set that tests the business (B7) has one row for it, {block: B7, test: main_business}, without comparator or
                   threshold; its inputs are `main_activity` and `described_lines`. With none, nobody read it and the row holds
@@ -43,11 +45,25 @@ TOP = ('company', 'set', 'tests', 'verdict', 'reasoning', 'case_for', 'case_agai
 TEST_FIELDS = {'block', 'test', 'status', 'value', 'comparator', 'threshold', 'inputs', 'term'}
 INPUT_FIELDS = {'e_id', 'field', 'value', 'url', 'quote', 'as_of'}
 # words a finding never carries: they place the reading inside someone's book (8c (i)(a) "book-relative words")
-BOOK_RE = re.compile(r"\b(my|our|we|i)\s+(hold|held|own|owned|bought|sold|book|portfolio|position|account|watchlist)\b|"
+BOOK_RE = re.compile(r"\b(my|our|we|i)\s+(\d[\d,]*\s+)?(holds?|holdings?|held|owns?|owned|bought|sold|book|portfolio|positions?|accounts?|watchlist|"
+                     r"shares|stake)\b|"
                      r"\b(portfolio|position size|overweight|underweight|rebalanc\w*|allocation|cost basis|"
                      r"core holding|watchlist|tax lot|trim(med)?|top[- ]up|add(ed)? to (the|my|our) )\b", re.I)
 RUN_RE = re.compile(r'\bRUN_[A-Z]+-\d{4}|\b[A-Z]-\d{4}-\d{2}-\d{2}-[a-z]', re.I)
 DATE_RE = re.compile(r'\b(19|20)\d{2}-\d{2}-\d{2}\b')
+MONTH = r'(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?'
+DAY = r'(\d{1,2})(?:st|nd|rd|th)?'
+YEAR = r'((?:19|20)\d\d)'
+# the other ways a date is written, each with the order of its (year, month, day) groups; two numbers are read both ways
+DATE_FORMS = [(re.compile(rf'\b{MONTH}\s+{DAY},?\s+{YEAR}\b', re.I), ((3, 1, 2),)),
+              (re.compile(rf'\b{DAY}[\s-]+(?:of\s+)?{MONTH},?[\s-]+{YEAR}\b', re.I), ((3, 2, 1),)),
+              (re.compile(rf'\b(\d{{1,2}})[/.-](\d{{1,2}})[/.-]{YEAR}\b'), ((3, 2, 1), (3, 1, 2))),
+              (re.compile(rf'\b{YEAR}[/.](\d{{1,2}})[/.](\d{{1,2}})\b'), ((1, 2, 3),))]
+# a maturity is a fact about the company, not the day of the run
+MATURITY_RE = re.compile(r'\b(due|matur\w*|expir\w*|through|until)\W+(?:\w+\W+)?$', re.I)
+# a quote that says the cash earns nothing
+NO_EARNING_RE = re.compile(r'non[\s-]?interest[\s-]?(bearing|earning)|\b(earn|bear|pay|carr)(s|ies)? no interest|\binterest[\s-]free|'
+                           r'\bwithout interest', re.I)
 SET_RE = re.compile(r'^([a-z0-9][a-z0-9+-]*)@(\d+\.\d+\.\d+)$')
 CITE_RE = re.compile(r'\bE\d+\b')
 TEST_CITE_RE = re.compile(r'\b(B\d+[a-z]?|E\d+)\b')
@@ -71,6 +87,36 @@ def strings(x):
         for v in x.values(): yield from strings(v)
     elif isinstance(x, list):
         for v in x: yield from strings(v)
+
+
+def own_words(x):
+    """every string the contributor wrote: all of them but the sources' addresses and quotes"""
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            if k not in ('url', 'quote'): yield from own_words(v)
+    elif isinstance(x, list):
+        for v in x: yield from own_words(v)
+
+
+def other_dates(text):
+    """(as written, the ISO dates it can mean) for every date in DATE_FORMS, a maturity left out"""
+    for rx, orders in DATE_FORMS:
+        for m in rx.finditer(text):
+            if MATURITY_RE.search(text[:m.start()]):
+                continue
+            iso = set()
+            for y, mo, d in orders:
+                month = m.group(mo)
+                month = int(month) if month.isdigit() else 'janfebmaraprmayjunjulaugsepoctnovdec'.index(month[:3].lower()) // 3 + 1
+                iso.add(f'{m.group(y)}-{month:02d}-{int(m.group(d)):02d}')
+            yield m.group(0), iso
+
+
+def balance_sheet(field):
+    return field in ('total_assets', 'non_liquid') or field.startswith(('liabilities.', 'part.')) or (
+        field.startswith('lines.') and not field.startswith('lines.rev_'))
 
 
 def map_companies(maps_dir):
@@ -179,7 +225,7 @@ def check(f, path=None, maps=None, root=None):
                 break
         if RUN_RE.search(s):
             bad.append(f'a run id: {RUN_RE.search(s).group(0)}')
-    for t in texts:
+    for t in texts + list(own_words(f['tests'])):
         m = BOOK_RE.search(t)
         if m:
             bad.append(f'book-relative words: "{m.group(0)}"')
@@ -190,16 +236,31 @@ def check(f, path=None, maps=None, root=None):
     elif f['as_of'] != in_dates[-1]:
         bad.append(f'as_of {f["as_of"]} is not the latest filing it rests on ({in_dates[-1]})')
     pkg_text = (cat[sid][ver] / 'blocks.json').read_text()
-    for s in texts + [str(t.get('term', '')) for t in f['tests']]:
+    for s in texts + list(own_words(f['tests'])):
         for d in DATE_RE.finditer(s):
             if d.group(0) not in in_dates and d.group(0) not in pkg_text:
                 bad.append(f'a date that is no filing\'s and not the set edition\'s (a run date?): {d.group(0)}')
+        for said, iso in other_dates(s):
+            if not iso & set(in_dates) and said not in pkg_text and not any(d in pkg_text for d in iso):
+                bad.append(f'a date that is no filing\'s and not the set edition\'s (a run date?): {said}')
     # every input sourced
     for t in f['tests']:
         for i in t.get('inputs') or []:
             gaps = [k for k in ('e_id', 'field', 'url', 'quote', 'as_of') if not i.get(k)]
             if gaps or 'value' not in i:
                 bad.append(f'{t.get("block")} input {i.get("e_id") or i.get("field")}: unsourced (missing {", ".join(gaps) or "value"})')
+    # one balance sheet, and cash counted as earning nothing only where a quote says so
+    sheet = sorted({str(i['as_of']) for t in f['tests'] for i in (t.get('inputs') or [])
+                    if i.get('as_of') and balance_sheet(str(i.get('field')))})
+    if len(sheet) > 1:
+        bad.append(f'balance-sheet inputs from two sheet dates ({", ".join(sheet)}): a finding reads one sheet')
+    values = {v['block']: v for v in json.loads(pkg_text)['values']}
+    if values.get('B2', {}).get('silent_filing_default') == 'interest_earning':
+        for t in f['tests']:
+            for i in t.get('inputs') or []:
+                if i.get('field') == 'lines.cash_non_earning' and i.get('value') and not NO_EARNING_RE.search(str(i.get('quote'))):
+                    bad.append(f'{i.get("e_id")}: cash typed as non-interest-earning and its quote does not say so: this set counts '
+                               'such cash as interest-earning (lines.deposits_interest_bearing)')
     # reasoning and the case for and against, narrow and cited
     words = len(f['reasoning'].split())
     if words > 150:
@@ -250,6 +311,15 @@ def check(f, path=None, maps=None, root=None):
             bad.append(f'{k[0]} {k[1]}: the set runs this test and the finding leaves it out')
         elif mine[k] != st:
             bad.append(f'{k[0]} {k[1]}: the finding says {mine[k]}, evaluate.py gives {st}')
+    # a PASS on a debt or deposit test with no line of it is silence read as zero: it takes a line, or a term that says why none
+    fields = {i.get('field') for t in f['tests'] for i in (t.get('inputs') or [])}
+    values = {v['block']: v for v in json.loads(pkg_text)['values']}
+    for t in f['tests']:
+        v = values.get(t.get('block'), {})
+        lines = list(v.get('numerator_lines') or []) + list((v.get('open_lines') or {}).get('lines') or [])
+        if t.get('block') in ('B1', 'B2') and t.get('test') == 'ratio' and got.get((t['block'], 'ratio')) == 'PASS' \
+                and not fields & {f'lines.{x}' for x in lines} and not str(t.get('term') or '').strip():
+            bad.append(f'{t["block"]} ratio: no line of the set\'s numerator is sourced and no `term` says what the filing shows instead')
     for k in mine:
         if k not in got:
             bad.append(f'{k[0]} {k[1]}: not a test {f["set"]} runs')
@@ -333,6 +403,24 @@ def selftest():
     case('a casino fails on its business, whatever its ratios', lambda f: biz(f)['inputs'][0].update(value='act_gambling'), False,
          needle='evaluate.py gives FAIL')
     case('...and said so, it passes', lambda f: (biz(f)['inputs'][0].update(value='act_gambling'), biz(f).update(status='FAIL'), f.update(verdict='FAIL')), True)
+    ratio = lambda f, b: next(t for t in f['tests'] if t['block'] == b and t['test'] == 'ratio')
+    def debt(f, as_of):
+        ratio(f, 'B1')['inputs'].append(dict(e_id='E20', field='lines.loans', value=100, url=ratio(f, 'B3')['inputs'][0]['url'],
+                                             quote='Bank loans 100', as_of=as_of))
+    case('no debt line and no word on why', lambda f: ratio(f, 'B1').pop('term'), False, needle='no line of the set')
+    case('no deposit line and no word on why', lambda f: ratio(f, 'B2').update(term=' '), False, needle='no line of the set')
+    case('a sourced debt line needs no term', lambda f: (ratio(f, 'B1').pop('term'), debt(f, '2099-01-31')), True)
+    case('debt from an older sheet than the rest', lambda f: debt(f, '2097-01-31'), False, needle='two sheet dates')
+    case('plain cash typed as non-interest-earning',
+         lambda f: next(i for t in f['tests'] for i in t['inputs'] if i['field'] == 'lines.cash_non_earning').update(
+             quote='Cash and cash equivalents 400'), False, needle='non-interest-earning')
+    case('a holding written in a term', lambda f: ratio(f, 'B1').update(term='my position: 40 shares'), False, needle='book-relative')
+    case('"my holdings" in the case for', lambda f: f['case_for'].append('One of my holdings (E1).'), False, needle='book-relative')
+    case('a run date written in words', lambda f: f.update(reasoning=f['reasoning'] + ' Checked on April 2, 2099 (B3).'),
+         False, needle='run date')
+    case('a run date written day first', lambda f: ratio(f, 'B1').update(term='none shown; seen 2/4/2099'), False, needle='run date')
+    case('a filing date in words and a maturity are no run date',
+         lambda f: ratio(f, 'B1').update(term='none shown at March 31, 2099; the notes due June 15, 2101 were repaid'), True)
     ok = 0
     for label, fn, want_ok, path, needle in cases:
         f = copy.deepcopy(good); fn(f)

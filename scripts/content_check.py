@@ -13,7 +13,9 @@ Exit: 0 passes · 1 refused (each refusal printed) · 2 usage error
 For the newest finding of each company under each set:
   age      refused once more than 6 months have passed since its `as_of`
   newer    refused when the registrant has a 10-K or 10-Q for a period after its `as_of`
-  annual   an annual figure (revenue.*, lines.rev_*) is refused past 15 months
+  annual   an annual figure (revenue.*, lines.rev_*) is refused past 15 months, or when a later 10-K up to `as_of` is filed
+  sheet    a balance-sheet figure older than the newest report up to `as_of` is refused
+  period   `as_of` is not after today, is the period of a report in the digest line, and is the latest input's `as_of`
   notice   the reasoning carries the sentence saying it is a dated reading, not advice and not a religious ruling
   value    every input's value is the sum of the figures its quote gives (percentages and years are not figures); for
            non_liquid and liabilities.total it may be the largest less the others, the largest being total_assets for
@@ -37,10 +39,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_universe import pick  # noqa: E402
 from write_content import NOTICE, cut_note  # noqa: E402
+from finding_check import balance_sheet  # noqa: E402
 
 MUTANT = ''
 MUTANTS = ('age', 'newer', 'annual', 'notice', 'value', 'any-figure', 'scale', 'order', 'unread', 'cut', 'caption', 'sign',
-           'columns', 'note-number', 'share-scale')
+           'columns', 'note-number', 'share-scale', 'sheet', 'period', 'old-annual')
 PERIODIC = ('10-K', '10-KT', '10-Q')
 NUMBER = re.compile(r'(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])|(?<=\$)\s*[—–](?!\w)|(?<=\s)[—–](?=\s+\$)')
 SCALE = {'thousand': 1000, 'million': 1000000, 'billion': 1000000000}
@@ -192,6 +195,15 @@ def check(root, digests, today, not_reached=()):
             bad.append(f'newer {who}: no digest line for CIK {ciks[t]}, so the newest report is not known')
         elif newer and MUTANT != 'newer':
             bad.append(f'newer {who}: a report for the period to {newer[-1]} is filed')
+        filed = {k: v['report'] for k, v in (d or {}).get('last', {}).items()}
+        known = [v for v in filed.values() if v <= f['as_of']]
+        newest = max(known) if known else ''
+        ten_k = max([v for k, v in filed.items() if k in ('10-K', '10-KT') and v <= f['as_of']], default='')
+        latest = max((i['as_of'] for x in f['tests'] for i in x.get('inputs') or []), default='')
+        if d is not None and not newer and MUTANT != 'period':
+            if f['as_of'] > today or f['as_of'] not in filed.values() or f['as_of'] != latest:
+                bad.append(f'period {who}: its as_of must be a filed report\'s period (the digest has {", ".join(sorted(filed.values())) or "none"}), '
+                           f'not after {today}, and the latest input\'s ({latest or "none"})')
         if NOTICE.format(as_of=f['as_of']) not in f['reasoning'] and MUTANT != 'notice':
             bad.append(f'notice {who}: the reasoning lacks the dated-reading sentence')
         seen = set()
@@ -204,6 +216,10 @@ def check(root, digests, today, not_reached=()):
             seen.add(key)
             if i['field'].startswith(('revenue.', 'lines.rev_')) and today > later(i['as_of'], 15) and MUTANT != 'annual':
                 bad.append(f'annual {who}: {i["field"]} is for the year to {i["as_of"]}, over 15 months old')
+            elif i['field'].startswith(('revenue.', 'lines.rev_')) and i['as_of'] < ten_k and MUTANT != 'old-annual':
+                bad.append(f'annual {who}: {i["field"]} is for the period to {i["as_of"]} and the 10-K to {ten_k} is filed')
+            if balance_sheet(i['field']) and i['as_of'] < newest and MUTANT != 'sheet':
+                bad.append(f'sheet {who}: {i["field"]} is from {i["as_of"]} and the report to {newest} is filed')
             allowed = allowed_scales(i['field'], i['quote'], said_in.get((t, i['url']), []))
             if not allowed:
                 if MUTANT != 'value':
@@ -255,6 +271,15 @@ def selftest():
         case('a newer 10-Q is filed', 'newer', dg=[dict(d, last={'10-Q': {'report': '2099-06-30'}}) for d in digests])
         case('no digest line for a company', 'newer', dg=digests[1:])
         case('an annual figure over 15 months old', 'annual', today='2100-04-01')
+        def dated(field, day):
+            return finding(lambda f: [i.update(as_of=day) for t in f['tests'] for i in t['inputs'] if i['field'] == field])
+        case('a balance-sheet figure from a superseded report', 'sheet', dated('lines.bonds', '2096-12-31'))
+        case('an annual figure older than the newest 10-K', 'annual', dated('revenue.total', '2098-03-31'))
+
+        def as_of(day):
+            return finding(lambda f: f.update(as_of=day, reasoning=f['reasoning'].replace(f['as_of'], day)))
+        case('an as_of no report is filed for', 'period', as_of('2099-06-30'), today='2099-08-01')
+        case('an as_of after today', 'period', today='2099-03-01')
         case('the dated-reading sentence removed', 'notice',
              finding(lambda f: f.update(reasoning=f['reasoning'].split('This is a dated')[0])))
         case('a value its quote does not give', 'value',

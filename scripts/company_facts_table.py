@@ -12,9 +12,11 @@ Two things per company, both dated:
 Input: a tab-separated file of readings: `ticker`, `status` (pass | fail | unknown), `screened_on`, `sheet_date`, `form`,
 `filed`, `par_rule` (pass | fail | empty) and the six percentage columns. Every ticker of SEC's registrant list gets a row,
 whether or not the input holds it, so that neither a missing row nor an empty reading says anything about a company.
+Two input rows for one ticker refuse the whole input; `build` names every reading it does not show.
 
 A reading is published only when all of this holds; otherwise the row reads like any row without one:
-  - its own sheet date (not after the build date), form and filing date are given;
+  - its own sheet date, form, filing date and screening date are given, in that order in time (sheet, filed, screened,
+    build date);
   - the form is not 20-F or 6-K (the listed unit may be a depositary share with a ratio the row does not carry);
   - the filer's balance sheet at that date is tagged in US dollars, the price currency, and in no other currency;
   - no market-value percentage is above 1,000 (a unit, currency or share-count fault is likelier than the figure);
@@ -43,7 +45,8 @@ NOTICE = [
     'Ratios against market value are read under dic-screen. A pass means those ratio tests passed: the business activity is not assessed.',
     '"unknown" means a fact was not read, never that the company passed or failed.',
     "Stale after the company's next filing; read it again at the latest 6 months after its date.",
-    '`stale` = yes: a sheet the row rests on was older than 6 months when the table was built.',
+    '`stale` = yes: a sheet the row rests on was older than 6 months when the table was built, or the reading is of an '
+    'older sheet than the facts.',
 ]
 NF = 'N/A·NOTFOUND'
 NR = 'N/A·NOT_READ'
@@ -89,7 +92,8 @@ NotesPayableRelatedPartiesClassifiedCurrent DebtAndCapitalLeaseObligations LongT
 LongTermDebtAndCapitalLeaseObligationsCurrent FinanceLeaseLiability FinanceLeaseLiabilityCurrent
 FinanceLeaseLiabilityNoncurrent FederalHomeLoanBankAdvancesLongTerm ShortTermBankLoansAndNotesPayable
 FederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchase CapitalLeaseObligations CapitalLeaseObligationsCurrent
-CapitalLeaseObligationsNoncurrent'''.split()
+CapitalLeaseObligationsNoncurrent ConvertibleSubordinatedDebt ConvertibleSubordinatedDebtCurrent
+ConvertibleSubordinatedDebtNoncurrent ShortTermNonBankLoansAndNotesPayable'''.split()
 # a lease tag says nothing of whether the combined debt tag counts it: (the whole, its current part, its noncurrent part)
 LEASES = [(n, n + 'Current', n + 'Noncurrent') for n in ('FinanceLeaseLiability', 'CapitalLeaseObligations')]
 BASE_DEBT = ('debt_combined', 'debt_noncurrent', 'debt_current_portion', 'long_term_debt', 'debt_current', 'short_term_borrowings')
@@ -258,7 +262,8 @@ def facts(cache, ciks, as_of):
                         got[x['cik']][col] = tagged(x['val'], tag)
     extra = {c: {} for c in anchor}
     for tag in OTHER_DEBT:
-        if MUTANT == 'tags-short' and tag.startswith(('FederalHomeLoanBankAdvancesL', 'ShortTermBankLoans', 'FederalFunds')):
+        if MUTANT == 'tags-short' and tag.startswith(('FederalHomeLoanBankAdvancesL', 'ShortTermBankLoans', 'FederalFunds',
+                                                  'ConvertibleSubordinated', 'ShortTermNonBank')):
             continue
         for per in inst:
             for x in frames(cache, tag, per):
@@ -404,7 +409,10 @@ def reading(src, cik, row, money, as_of):
         return none('no_figure')
     sheet, form, filed = (src.get(k) or '' for k in ('sheet_date', 'form', 'filed'))
     dated = re.compile(r'^\d{4}-\d\d-\d\d$')
-    if MUTANT != 'no-sheet-kept' and not (dated.match(sheet) and dated.match(filed) and sheet <= as_of.isoformat()
+    seen = src.get('screened_on') or ''
+    order = dated.match(seen) and sheet <= filed <= seen <= as_of.isoformat() if MUTANT != 'dates-unordered' else (
+        sheet <= as_of.isoformat())
+    if MUTANT != 'no-sheet-kept' and not (dated.match(sheet) and dated.match(filed) and order
                                          and re.match(r'^(10-K|10-Q|20-F|40-F|6-K)(/A)?$', form)):
         return none('no_sheet_or_filing')
     if form.split('/')[0] in DEPOSITARY_FORMS and MUTANT != 'depositary-kept':
@@ -443,6 +451,12 @@ def ticker_key(ticker):
     return re.sub(r'\.([AB])$', r'-\1', ticker.strip().upper())     # SEC writes a share class with a dash; a suffix is a market
 
 
+def doubled(rows):
+    """tickers the input holds more than one row for: which one stands is not a script's to choose"""
+    keys = [ticker_key(r['ticker']) for r in rows]
+    return sorted({k for k in keys if keys.count(k) > 1})
+
+
 def build(rows, cache, as_of, dropped=None):
     """rows (input dicts) -> the table's text. `dropped`, when given, collects {ticker: why its reading is not shown}."""
     reg = registrants(cache)
@@ -476,13 +490,21 @@ def build(rows, cache, as_of, dropped=None):
         if MUTANT == 'second-wording' and key in mine and row['reason'] == missing()['reason']:
             row['reason'] = 'no reading'
         row['stale'] = stale([row['sheet_date'], row['reading_sheet_date']], as_of)
+        older = re.match(r'^\d{4}-', row['reading_sheet_date']) and re.match(r'^\d{4}-', row['sheet_date'])
+        if older and row['reading_sheet_date'] < row['sheet_date'] and MUTANT != 'superseded-fresh':
+            row['stale'] = 'yes'                         # a newer sheet is in the facts: the reading is of the one before
         out.write('\t'.join(str(row[c]).replace('\t', ' ') for c in COLUMNS) + '\n')
+    if dropped is not None and MUTANT != 'unlisted-silent':
+        dropped.update({k: 'not_on_registrant_list' for k in mine if k not in reg})
     return out.getvalue()
 
 
 def check(rows, table_text, cache, as_of):
     """The table's own rules. Returns the list of faults; empty = it keeps them."""
     faults = []
+    twice = doubled(rows)
+    if twice and MUTANT != 'two-rows-kept':
+        faults.append('the input holds more than one reading for ' + ', '.join(twice))
     lines = [l for l in table_text.splitlines() if not l.startswith('#')]
     if lines[0].split('\t') != COLUMNS:
         faults.append('columns differ from the allowed list')
@@ -583,7 +605,8 @@ def selftest():
     for d in read_tsv(FIX / 'debt.example.tsv'):
         expect('debt: ' + d['case'], debt_case(d), d['want'])
     for tag in ('FederalHomeLoanBankAdvancesLongTerm', 'ShortTermBankLoansAndNotesPayable',
-                'FederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchase'):
+                'FederalFundsPurchasedAndSecuritiesSoldUnderAgreementsToRepurchase',
+                'ConvertibleSubordinatedDebtNoncurrent', 'ShortTermNonBankLoansAndNotesPayable'):
         with tempfile.TemporaryDirectory() as td:            # read from SEC's frames, not handed to the rule
             for name, val in (('Assets', 1000), ('LongTermDebtNoncurrent', 100), ('DebtCurrent', 20), (tag, 50)):
                 (Path(td) / f'frames_{name}_CY2026Q3I.json').write_text(json.dumps(
@@ -613,8 +636,30 @@ def selftest():
         for k in ('EX-CCC', 'EX-DDD', 'EX-EEE', 'EX-FFF', 'EX-HHH'):
             if k != 'EX-CCC':                            # CCC has figures: ceilings that prove nothing
                 expect(f'{k} is worded like every row without a reading', {c: t[k][c] for c in blank}, blank)
-        expect('why readings were not shown', dropped, {'EX-HHH': 'currency'})
+        expect('why readings were not shown', dropped, {'EX-HHH': 'currency', 'EXZZ.EX': 'not_on_registrant_list'})
         expect('a fresh sheet', t['EX-AAA']['stale'], 'no')
+    good = read_tsv(FIX / 'edges.example.tsv')[0]
+    for label, change in (('read before its filing', {'screened_on': '2026-10-01'}), ('filed after the build', {'filed': '2027-11-04'}),
+                          ('filed before its sheet', {'filed': '2026-09-01'}), ('read after the build', {'screened_on': '2026-12-21'}),
+                          ('no screening date', {'screened_on': ''})):
+        expect('dates: ' + label, edge_case(dict(good, **change)), ('unknown', 'no_sheet_or_filing'))
+    june = [dict(r, sheet_date='2026-06-30') if r['ticker'] == 'EX-AAA' else r for r in rows]
+    money = ({(1, '2026-06-30')}, set())
+    held = reading(june[0], 1, {'sheet_date': '2026-06-30'}, money, as_of)[0]['status']
+    expect('an earlier sheet is a reading of its own', held, 'pass')
+    with tempfile.TemporaryDirectory() as td:            # the facts have September, the reading June
+        for f in (FIX / 'cache').iterdir():
+            (Path(td) / f.name).write_bytes(f.read_bytes())
+        (Path(td) / 'frames_Assets_CY2026Q2I.json').write_text(json.dumps(
+            {'data': [{'cik': registrants(cache)['EX-AAA'][0], 'accn': 'a0', 'end': '2026-06-30', 'val': 990}]}))
+        late = build(june, Cache(td, True), as_of)
+        old_row = next(r for r in csv.DictReader([l for l in late.splitlines() if not l.startswith('#')], delimiter='\t',
+                                                 quoting=csv.QUOTE_NONE) if r['ticker'] == 'EX-AAA')
+        expect('a reading of the sheet before the facts is stale',
+               (old_row['reading_sheet_date'], old_row['sheet_date'], old_row['stale']), ('2026-06-30', '2026-09-30', 'yes'))
+    twice = rows + [dict(rows[0], ticker=' ex-aaa', screened_on='2026-12-10')]
+    expect('two readings for one ticker are refused',
+           check(twice, build(twice, cache, as_of), cache, as_of), ['the input holds more than one reading for EX-AAA'])
     both = ['Sep. 30, 2026 CNY (¥)', 'Sep. 30, 2026 USD ($)', 'Dec. 31, 2025 CNY (¥)']
     expect('two currencies: the dollar column', dollar_column(both, 0), 1)
     expect('one currency: the value column stands', (dollar_column(['Sep. 30, 2026', 'Dec. 31, 2025'], 1),
@@ -658,13 +703,16 @@ def main(argv):
     if a.cmd == 'build' and a.input and a.out and a.cache:
         rows = read_tsv(a.input)
         cache = Cache(a.cache, a.offline)
-        text = build(rows, cache, as_of)
+        dropped = {}
+        text = build(rows, cache, as_of, dropped)
         faults = check(rows, text, cache, as_of)
         if faults:
             print('REFUSED, nothing written: ' + '; '.join(faults))
             return 1
         Path(a.out).write_text(text, encoding='utf-8')
         n = sum(not l.startswith('#') for l in text.splitlines()) - 1
+        for why in sorted(set(dropped.values())):
+            print(f'reading not shown ({why}): ' + ', '.join(sorted(k for k in dropped if dropped[k] == why)))
         print(f'{a.out}: {n} companies from {len(rows)} input rows; the table keeps its rules')
         return 0
     if a.cmd == 'check' and a.input and a.table and a.cache:

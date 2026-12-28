@@ -503,6 +503,15 @@ import sys; p = sys.argv[1]; s = open(p).read(); a = '= tag ]; do'; assert s.cou
 PY
 pz 0 refs/tags/ex-note "mutant tag-message-unread: the tag goes out" origin refs/tags/ex-note
 cp "$SCR/lv.hook" "$LVH"; lv push -q origin :refs/tags/ex-note 2>/dev/null; lv tag -d ex-note >/dev/null
+# A public tree's commit author and committer are published with the commit, and so is an annotated tag's tagger.
+lv fetch -q origin; lv reset -q --hard origin/main; va="$(rv main)"; echo harmless >> "$LV/c/notes.md"; GIT_AUTHOR_NAME='Jane Doe' lv commit -qam "notes: more"
+pz 1 main "a commit whose author name is on [names] → refused" origin main; lv reset -q --hard "$va"
+echo harmless >> "$LV/c/notes.md"; GIT_AUTHOR_EMAIL='jane.doe@example.com' lv commit -qam "notes: more"
+pz 1 main "a commit whose author e-mail is a personal address on [names] → refused" origin main
+cp "$LVH" "$SCR/lv.hook"; sed 's|>> "\$t/\.commit-author"|> /dev/null|' "$SCR/lv.hook" > "$LVH"; ! cmp -s "$SCR/lv.hook" "$LVH"; ck $? pre-push "…the mutant takes the author file out"
+pz 0 main "mutant author-unread: the same commit goes out" origin main; cp "$SCR/lv.hook" "$LVH"; lv push -q -f origin "$va:refs/heads/main" 2>/dev/null; lv reset -q --hard "$va"
+GIT_COMMITTER_NAME='Jane Doe' lv tag -a -m "weekly" ex-tag "$va"
+pz 1 refs/tags/ex-tag "an annotated tag whose tagger is on [names] → refused" origin refs/tags/ex-tag; lv tag -d ex-tag >/dev/null
 # A symbolic link: its name and its target are published, and neither is a regular file.
 LS="$SCR/ls"; mkdir -p "$LS/scripts" "$LS/t"; cp scripts/leak-sweep.sh "$LS/scripts/"; printf "$LPAT" > "$LS/.leak-patterns"; sed_off(){ sed 's/-o -type l //' scripts/leak-sweep.sh > "$1"; }
 ln -s ../scripts "$LS/t/ZZQXV_study"; bash "$LS/scripts/leak-sweep.sh" "$LS/t" >"$O" 2>&1; rc=$?
@@ -529,6 +538,61 @@ echo '| ZZQXV |' > "$LP/t/OPERATOR.md"; echo 'harmless' > "$LP/t/n.md"
 c='\357\273\277[scope]\nprivate_fork: true\n[tickers]\nZZQXV\n'
 lpw leak-sweep.sh "$c" 0; ck $? leak-sweep.sh "a byte-order mark before [scope]: private_fork still read, the data file not swept" show
 lpx 's/^pf(){ .*/pf(){ cat "$PF"; }/' && lpw off.sh "$c" 1; ck $? leak-sweep.sh "mutant bom-kept: the same file loses its scope" show
+
+# A key by any route: by its shape, as os.environ["…"] = …, as a Dockerfile's ENV NAME value, and by OPERATOR.md's own name for it
+# in a later commit that leaves OPERATOR.md alone. Each case, then the script with that repair taken out, which must pass it.
+# The invented keys are built here from parts, so this file holds none.
+fk="sk-"'ant-api03-EXAMPLEexampleEXAMPLEexample0123456789'; pl='EXAMPLEexampleEXAMPLEexample0123456789'
+echo harmless > "$LP/t/n.md"; rm -f "$LP/t/OPERATOR.md"
+kc(){ # kc <script> <line in the swept file> <expected rc>
+  printf '%s\n' "$2" > "$LP/t/n.md"; lpw "$1" '[tickers]\nZZQXV\n' "$3"; }
+kc leak-sweep.sh "c = Anthropic(api_key=\"$fk\")" 1 && grep -q '^\./n\.md:1: SECRET' "$O"; ck $? leak-sweep.sh "a key passed as an argument, no variable name → SECRET hit" show
+lpx "s/ks='sk-ant-/ks='sk-off-/" && kc off.sh "c = Anthropic(api_key=\"$fk\")" 0; ck $? leak-sweep.sh "mutant key-shape-off: the same key sweeps CLEAN" show
+c="os.environ[\"ANTHROPIC_API_KEY\"] = \"$pl\""
+kc leak-sweep.sh "$c" 1; ck $? leak-sweep.sh "a credential set through os.environ[\"…\"] = → SECRET hit" show
+lpx 's/]?\[\[:space:\]\]\*\[:=\]/[[:space:]]*[:=]/' && kc off.sh "$c" 0; ck $? leak-sweep.sh "mutant bracket-unread: the same line sweeps CLEAN" show
+c="ENV ANTHROPIC_API_KEY $pl"
+kc leak-sweep.sh "$c" 1; ck $? leak-sweep.sh "a Dockerfile's ENV NAME value → SECRET hit" show
+lpx 's/\^\[\[:space:\]\]\*ENV/^NOENV/' && kc off.sh "$c" 0; ck $? leak-sweep.sh "mutant env-line-unread: the same line sweeps CLEAN" show
+echo 'api_key_from: env:EX_KEY' > "$LP/OPERATOR.md"; export EX_KEY="exk_$pl"
+kc leak-sweep.sh "x-api-key: $EX_KEY" 1 && grep -q 'named by api_key_from' "$O"; ck $? leak-sweep.sh "the key the desk's OPERATOR.md names, in a folder without that file (what the push hook sweeps) → SECRET hit" show
+lpx 's|"\$ROOT/OPERATOR.md" ||' && kc off.sh "x-api-key: $EX_KEY" 0; ck $? leak-sweep.sh "mutant desk-operator-unread: the same file sweeps CLEAN" show
+unset EX_KEY; rm -f "$LP/OPERATOR.md"
+# A name is printed in more ways than it is typed in .leak-patterns, and text carries what a line-by-line read does not see.
+np(){ # np <script> <bytes of the swept file, as printf takes them> <expected rc>
+  printf "$2" > "$LP/t/n.md"; lpw "$1" '[names]\nex[ ._-]?person\nren\303\251e\no'"'"'exname\n' "$3"; }
+# npc <label> <bytes> <sed that takes the repair out> <mutant label>
+npc(){ np leak-sweep.sh "$2" 1 && grep -q '^\./n\.md:1:' "$O"; ck $? leak-sweep.sh "$1 → hit" show
+  lpx "$3" && np off.sh "$2" 0; ck $? leak-sweep.sh "$4: the same file sweeps CLEAN" show; }
+npc "a name wrapped over two lines" 'Paid by Ex\n  Person today.\n' 's/r="\$(vg -iE "\$NRE" sw\.w)"/r=""/' "mutant wrap-unread"
+npc "a no-break space between the words of a name" 'Ex\302\240Person\n' "s/^SPACE = .*/SPACE = []/" "mutant space-narrow"
+npc "an accented name in cp1252" 'REN\311E\n' "s/out += \[raw(b\[0\])\].*/pass/" "mutant cp1252-unread"
+npc "an accented name decomposed (NFD)" 'Rene\314\201e\n' "s/out += (\[d\] if d != v else \[\]) + /out += /" "mutant nfd-unread"
+npc "an accented name as a JSON escape" '{"n": "Ren\\u00E9e"}\n' "s/ + \[esc(v)\]\$//" "mutant escape-unread"
+npc "a typographic apostrophe" 'O\342\200\231Exname\n' "s/^APOS = .*/APOS = []/" "mutant apostrophe-narrow"
+# A picture inside text is a picture: refused as a binary file is.
+b64="iVBORw0KGgo$(printf 'A%.0s' $(seq 60))"
+np leak-sweep.sh "![c](data:image/png;base64,$b64)\n" 5 && grep -q '^BINARY' "$O"; ck $? leak-sweep.sh "a chart carried as a data: URI in markdown → refused as binary" show
+np leak-sweep.sh "{\"image/png\": \"$b64\"}\n" 5; ck $? leak-sweep.sh "a notebook's chart, base64 with no data: prefix → refused as binary" show
+lpx 's/bin="\$bin \$f";; esac; done$/:;; esac; done/' && np off.sh "![c](data:image/png;base64,$b64)\n" 0; ck $? leak-sweep.sh "mutant base64-read-as-text: the same file sweeps CLEAN" show
+# A NUL late in a file: GNU grep reads nothing after it. The stand-in does that on a machine whose grep reads on.
+mkdir -p "$LP/nulgrep"; cat > "$LP/nulgrep/grep" <<'SH'
+#!/usr/bin/env bash
+# grep, but a file named after -- that holds a NUL is not read (except to list it)
+a=(); seen=""; left=0; list=""
+for x in "$@"; do
+  if [ -z "$seen" ]; then a+=("$x"); [ "$x" = -- ] && seen=1; case "$x" in -*l*) list=1;; esac
+  elif [ -n "$list" ] || [ "$(tr -d '\000' < "$x" | wc -c)" -eq "$(wc -c < "$x")" ]; then a+=("$x"); left=1; fi
+done
+[ -n "$seen" ] && [ "$left" = 0 ] && exit 1
+PATH="${PATH#*:}" exec grep "${a[@]}"
+SH
+chmod +x "$LP/nulgrep/grep"
+{ printf 'date,ticker,qty\n'; printf '2026-01-02,EXBBB,1\n%.0s' $(seq 12000); printf '2026-02-01,\000,0\nZZQXV,40\n'; } > "$LP/t/n.md"; printf '[tickers]\nZZQXV\n' > "$LP/.leak-patterns"
+PATH="$LP/nulgrep:$PATH" bash "$LP/scripts/leak-sweep.sh" "$LP/t" >"$O" 2>&1; [ $? = 1 ] && grep -q '^\./n\.md:12003:(NUL ' "$O"
+ck $? leak-sweep.sh "a ticker after a late NUL, under a grep that stops there (GNU) → hit" show
+lpx 's/r="\$(vg -E "\$TRE" sw\.z)"/r=""/' && { PATH="$LP/nulgrep:$PATH" bash "$LP/scripts/off.sh" "$LP/t" >"$O" 2>&1; [ $? = 0 ]; }
+ck $? leak-sweep.sh "mutant nul-copy-unread: the same file sweeps CLEAN" show
 
 echo "── lane 2 at the git push"
 # lane2-guard.sh runs BEFORE the Bash call, so a commit made inside the call is invisible to it: `git add -A && git commit … &&
@@ -1114,7 +1178,7 @@ done; rm -rf "$MD"
 for s in scripts/company_facts_table scripts/companies modules/input/coverage-map/src/map_status; do
   python3 -B "$s.py" --selftest >"$O" 2>&1; ck $? "$(basename "$s").py" "--selftest: $(tail -1 "$O" | cut -c1-60)"
 done
-for sm in scripts/company_facts_table:{debt-partial,mixed-accession,other-date,partial-passes,keep-unregistered,input-only,unsorted,copy-note,keep-date,second-wording,under-is-at-most,income-limit-50,floor-always,unread-ignored,ceiling-over,any-floor-proves,floor-is-ceiling,ltd-plus-current,base-over-total,part-over-holder,other-debt-ignored,fail-without-breach,pass-with-breach,no-sheet-kept,depositary-kept,currency-unchecked,implausible-kept,par-skipped,never-stale,lease-in-combined,tags-short,first-currency} scripts/companies:{bare-unsaid,low-passes,filter-off,b3-unread-ignored,contract-fails,no-cash-note} modules/input/coverage-map/src/map_status:{fail-dropped,themeless-dropped,all-listed,stale-unmarked}; do
+for sm in scripts/company_facts_table:{debt-partial,mixed-accession,other-date,partial-passes,keep-unregistered,input-only,unsorted,copy-note,keep-date,second-wording,under-is-at-most,income-limit-50,floor-always,unread-ignored,ceiling-over,any-floor-proves,floor-is-ceiling,ltd-plus-current,base-over-total,part-over-holder,other-debt-ignored,fail-without-breach,pass-with-breach,no-sheet-kept,depositary-kept,currency-unchecked,implausible-kept,par-skipped,never-stale,lease-in-combined,tags-short,first-currency,dates-unordered,superseded-fresh,unlisted-silent,two-rows-kept} scripts/companies:{bare-unsaid,low-passes,filter-off,b3-unread-ignored,contract-fails,no-cash-note,any-receivables,dot-class-unknown} modules/input/coverage-map/src/map_status:{fail-dropped,themeless-dropped,all-listed,stale-unmarked}; do
   python3 -B "${sm%%:*}.py" --selftest --mutant "${sm#*:}" >"$O" 2>&1; rc=$?
   [ $rc -eq 1 ] && grep -q '^selftest FAIL' "$O" && ! grep -q '^Traceback' "$O"; ck $? "$(basename "${sm%%:*}").py" "mutant ${sm#*:} caught"
 done
@@ -1204,9 +1268,19 @@ rm -rf "$FD"
 bare_wait(){ grep -nE '(^|[;&{(]|[|][|]|do|then|else)[[:space:]]*wait[[:space:]]*($|[;&})#]|[|][|])' "$1" | grep -vE '^[0-9]+:[[:space:]]*#'; }
 W1=$(mktemp); printf 'x & done; wait\n' >"$W1"; bare_wait "$W1" >/dev/null; ck $? harness-selftest.sh "the check for a wait with no process id sees one"; rm -f "$W1"
 [ -z "$(bare_wait scripts/harness-selftest.sh)" ]; ck $? harness-selftest.sh "no wait without a process id (it never ends on bash 5)"
-# module_check.py (DESIGN.md §2.4): its selftest must fail when a check is broken. Two mutants, each run on a copy:
-# the egress check (5) switched off, and the private-in-central refusal switched off.
-for mut in "if held & ecaps and not egress:|if False:" "if where == 'central' and m.get('private') is True:|if False:"; do
+# module_check.py (DESIGN.md §2.4): its selftest must fail when a check is broken. Each mutant runs on a copy:
+# the egress check (5), the private-in-central refusal, and each rule of checks (1), (2) and (5) switched off.
+for mut in "if held & ecaps and not egress:|if False:" "if where == 'central' and m.get('private') is True:|if False:" \
+  "    if calls and not (held & ecaps and egress):|    if False:" \
+  "on = bool(ALLOW_HEADING.match(line))|on = 'egress' in line.lower()" \
+  "        if where == 'fork':|        if where == 'fork' and sources is not None:" \
+  "if where == 'central' and m.get('licence') not in (None, LICENCE):|if False:" \
+  "        if not runs_own(m, mdir, root, cmd):|        if False:" \
+  "        if not won or lost:|        if not won:" \
+  "        if pf.get('module') == m.get('id'):|        if False:" \
+  "        x = posixpath.normpath(x).casefold()|        x = x.lstrip('./')" \
+  "if any(fnmatch.fnmatchcase(s.casefold(), pat) for s in PRIVATE_SAMPLES):|if False:" \
+  "\s?:\s?[A-Z0-9][A-Z0-9.]{0,5}\b)|\s?::[A-Z0-9][A-Z0-9.]{0,5}\b)"; do
   T=$(mktemp -d); cp -R schemas scripts criteria "$T/"; python3 - "$T/scripts/module_check.py" "$mut" <<'PY'
 import sys; p, m = sys.argv[1], sys.argv[2]; a, b = m.split('|'); s = open(p).read(); assert a in s; open(p, 'w').write(s.replace(a, b, 1))
 PY
@@ -1354,11 +1428,11 @@ MUT
 # price_inputs.py (row 5) and the named mutants of run_s.py and contribute.py: each must fail its selftest. Four run side by side.
 python3 -B modules/input/prices-monthly/src/price_inputs.py --selftest >"$O" 2>&1; ck $? price_inputs.py "--selftest: $(tail -1 "$O")" show
 MD=$(mktemp -d); mn=0; mp=""
-for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:business-other-report scripts/run_s.py:business-old scripts/run_s.py:business-unasked scripts/run_s.py:business-silent scripts/run_s.py:business-hit-unsaid scripts/run_s.py:business-share-always scripts/run_s.py:business-unused-silent scripts/run_s.py:business-unverifiable scripts/run_s.py:rows-alone-silent scripts/run_s.py:rows-ignored scripts/run_s.py:rows-fail-dropped scripts/run_s.py:rows-silent scripts/run_s.py:rows-result-unsaid scripts/run_s.py:rows-shared-unsaid scripts/run_s.py:rows-unsaid scripts/run_s.py:new-check scripts/run_s.py:income-fail-dropped scripts/run_s.py:floor-fail-dropped scripts/run_s.py:no-total-unexplained scripts/run_s.py:price-test-unnamed scripts/run_s.py:refusal-cut scripts/run_s.py:floor-still-open scripts/run_s.py:floor-held-printed scripts/run_s.py:over-unexplained scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/run_s.py:holds-need-price scripts/run_s.py:market-sentence scripts/run_s.py:lease-left-out scripts/run_s.py:inside-ignored scripts/run_s.py:unaudited-passes scripts/run_s.py:average-decides scripts/run_s.py:warning-dropped scripts/run_s.py:reason-dropped scripts/run_s.py:ratio-dropped scripts/run_s.py:ratio-low-only scripts/run_s.py:foreign-numbers scripts/run_s.py:missing-close-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise; do
+for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:business-other-report scripts/run_s.py:business-old scripts/run_s.py:business-unasked scripts/run_s.py:business-silent scripts/run_s.py:business-hit-unsaid scripts/run_s.py:business-share-always scripts/run_s.py:business-unused-silent scripts/run_s.py:business-unverifiable scripts/run_s.py:rows-alone-silent scripts/run_s.py:rows-ignored scripts/run_s.py:rows-fail-dropped scripts/run_s.py:rows-silent scripts/run_s.py:rows-result-unsaid scripts/run_s.py:rows-shared-unsaid scripts/run_s.py:rows-unsaid scripts/run_s.py:new-check scripts/run_s.py:income-fail-dropped scripts/run_s.py:floor-fail-dropped scripts/run_s.py:no-total-unexplained scripts/run_s.py:price-test-unnamed scripts/run_s.py:refusal-cut scripts/run_s.py:floor-still-open scripts/run_s.py:floor-held-printed scripts/run_s.py:over-unexplained scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/run_s.py:holds-need-price scripts/run_s.py:market-sentence scripts/run_s.py:lease-left-out scripts/run_s.py:inside-ignored scripts/run_s.py:unaudited-passes scripts/run_s.py:average-decides scripts/run_s.py:warning-dropped scripts/run_s.py:reason-dropped scripts/run_s.py:ratio-dropped scripts/run_s.py:ratio-low-only scripts/run_s.py:foreign-numbers scripts/run_s.py:missing-close-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise scripts/contribute.py:licence-unread; do
   ( SELFTEST_STOP_AT_FAIL=1 python3 -B "${sm%%:*}" --selftest --mutant "${sm#*:}" >"$MD/$mn.out" 2>&1; echo $? >"$MD/$mn.rc" ) & mp="$mp $!"   # by pid: from bash 5 a bare `wait` also waits for this script's own tee, forever
   mn=$((mn+1)); [ $((mn%4)) = 0 ] && { wait $mp; mp=""; }
 done; [ -z "$mp" ] || wait $mp; mi=0
-for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:business-other-report scripts/run_s.py:business-old scripts/run_s.py:business-unasked scripts/run_s.py:business-silent scripts/run_s.py:business-hit-unsaid scripts/run_s.py:business-share-always scripts/run_s.py:business-unused-silent scripts/run_s.py:business-unverifiable scripts/run_s.py:rows-alone-silent scripts/run_s.py:rows-ignored scripts/run_s.py:rows-fail-dropped scripts/run_s.py:rows-silent scripts/run_s.py:rows-result-unsaid scripts/run_s.py:rows-shared-unsaid scripts/run_s.py:rows-unsaid scripts/run_s.py:new-check scripts/run_s.py:income-fail-dropped scripts/run_s.py:floor-fail-dropped scripts/run_s.py:no-total-unexplained scripts/run_s.py:price-test-unnamed scripts/run_s.py:refusal-cut scripts/run_s.py:floor-still-open scripts/run_s.py:floor-held-printed scripts/run_s.py:over-unexplained scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/run_s.py:holds-need-price scripts/run_s.py:market-sentence scripts/run_s.py:lease-left-out scripts/run_s.py:inside-ignored scripts/run_s.py:unaudited-passes scripts/run_s.py:average-decides scripts/run_s.py:warning-dropped scripts/run_s.py:reason-dropped scripts/run_s.py:ratio-dropped scripts/run_s.py:ratio-low-only scripts/run_s.py:foreign-numbers scripts/run_s.py:missing-close-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise; do
+for sm in modules/input/prices-monthly/src/price_inputs.py:adr-passes modules/input/prices-monthly/src/price_inputs.py:blank-class modules/input/prices-monthly/src/price_inputs.py:conflict-blind modules/input/prices-monthly/src/price_inputs.py:cusip-trusted modules/input/prices-monthly/src/price_inputs.py:early-close modules/input/prices-monthly/src/price_inputs.py:exfil-position modules/input/prices-monthly/src/price_inputs.py:invented-number modules/input/prices-monthly/src/price_inputs.py:jump-blind modules/input/prices-monthly/src/price_inputs.py:split-twice modules/input/prices-monthly/src/price_inputs.py:split-since-count modules/input/prices-monthly/src/price_inputs.py:count-loose modules/input/prices-monthly/src/price_inputs.py:two-splits modules/input/prices-monthly/src/price_inputs.py:split-closes-blind modules/input/prices-monthly/src/price_inputs.py:split-month-blind modules/input/prices-monthly/src/price_inputs.py:closes-loose modules/input/prices-monthly/src/price_inputs.py:weekend-split modules/input/prices-monthly/src/price_inputs.py:adjusted-used modules/input/prices-monthly/src/price_inputs.py:sheet-stale modules/input/prices-monthly/src/price_inputs.py:ratio-short modules/input/prices-monthly/src/price_inputs.py:name-loose modules/input/prices-monthly/src/price_inputs.py:name-prefix modules/input/prices-monthly/src/price_inputs.py:excuse-back modules/input/prices-monthly/src/price_inputs.py:spot-own-count modules/input/prices-monthly/src/price_inputs.py:ratio-any modules/input/prices-monthly/src/price_inputs.py:self-check modules/input/prices-monthly/src/price_inputs.py:shared-name modules/input/prices-monthly/src/price_inputs.py:short-average modules/input/prices-monthly/src/price_inputs.py:split-unlisted modules/input/prices-monthly/src/price_inputs.py:stale-spot modules/input/prices-monthly/src/price_inputs.py:two-classes modules/input/prices-monthly/src/price_inputs.py:unread-cover scripts/run_s.py:business-other-report scripts/run_s.py:business-old scripts/run_s.py:business-unasked scripts/run_s.py:business-silent scripts/run_s.py:business-hit-unsaid scripts/run_s.py:business-share-always scripts/run_s.py:business-unused-silent scripts/run_s.py:business-unverifiable scripts/run_s.py:rows-alone-silent scripts/run_s.py:rows-ignored scripts/run_s.py:rows-fail-dropped scripts/run_s.py:rows-silent scripts/run_s.py:rows-result-unsaid scripts/run_s.py:rows-shared-unsaid scripts/run_s.py:rows-unsaid scripts/run_s.py:new-check scripts/run_s.py:income-fail-dropped scripts/run_s.py:floor-fail-dropped scripts/run_s.py:no-total-unexplained scripts/run_s.py:price-test-unnamed scripts/run_s.py:refusal-cut scripts/run_s.py:floor-still-open scripts/run_s.py:floor-held-printed scripts/run_s.py:over-unexplained scripts/run_s.py:open-check-passes scripts/run_s.py:review-ignored scripts/run_s.py:stale-sheet scripts/run_s.py:assumption-dropped scripts/run_s.py:unknown-check-passes scripts/run_s.py:holds-need-price scripts/run_s.py:market-sentence scripts/run_s.py:lease-left-out scripts/run_s.py:inside-ignored scripts/run_s.py:unaudited-passes scripts/run_s.py:average-decides scripts/run_s.py:warning-dropped scripts/run_s.py:reason-dropped scripts/run_s.py:ratio-dropped scripts/run_s.py:ratio-low-only scripts/run_s.py:foreign-numbers scripts/run_s.py:missing-close-passes scripts/contribute.py:inputs-open scripts/contribute.py:links-followed scripts/contribute.py:map-unread scripts/contribute.py:no-normalise scripts/contribute.py:licence-unread; do
   mr=$(cat "$MD/$mi.rc" 2>/dev/null); cp "$MD/$mi.out" "$O" 2>/dev/null
   # caught = the selftest ended with exit 1 and says so; a crash (a traceback) proves nothing
   [ "$mr" = 1 ] && ! grep -q '^Traceback' "$O"; ck $? "$(basename "${sm%%:*}")" "mutant caught: ${sm#*:}" show; mi=$((mi+1))
@@ -1582,6 +1656,11 @@ done <<'MUT'
     extra = [k for k in f if k not in TOP]|    extra = []
             if re.search(rf'(?<![\w-]){re.escape(o)}(?![\w-])', s):|            if False:
     elif f['company'] not in known:|    elif False:
+    if len(sheet) > 1:|    if False:
+not NO_EARNING_RE.search(str(i.get('quote'))):|False:
+    for t in texts + list(own_words(f['tests'])):|    for t in texts:
+        for said, iso in other_dates(s):|        for said, iso in []:
+and not str(t.get('term') or '').strip():|and False:
 MUT
 # new_info_check.py (row 11a-ii): no company added to a map, no per-company record, a fact superseded not dropped, and gate 7's
 # re-fetch (a planted new-info whose citation does not verify fails).
@@ -1595,7 +1674,7 @@ done
 for sm in write_content:missing-line-is-zero write_content:silent-test write_content:silent-business write_content:outside-domain write_content:no-supersede \
     write_content:partial-write content_check:age content_check:newer content_check:annual content_check:notice content_check:value \
     content_check:order content_check:unread content_check:any-figure content_check:scale content_check:cut \
-    content_check:caption content_check:sign content_check:columns content_check:note-number content_check:share-scale \
+    content_check:caption content_check:sign content_check:columns content_check:note-number content_check:share-scale content_check:sheet content_check:period content_check:old-annual \
     write_content:duplicate-field write_content:silent-zero-coupon write_content:silent-restricted-cash \
     write_content:drop-departed write_content:no-cut write_content:net-as-gross write_content:debt-wording \
     write_content:long-reasoning; do
@@ -1617,7 +1696,7 @@ NOREPLY = re.compile(r'^[^@\s]+@users\.noreply\.github\.com$')|NOREPLY = re.comp
         m = re.match(r'(.*?evals/runs/[^/]+)/', rel, re.I)|        m = None
         if RUN_ID.search(line) or RUNDIR.search(line):|        if False:
             if not hits or any(h.startswith('findings/') for h in hits) or 'findings/' in f:|            if not hits:
-    sweep(clone, dests, pr)|    pass
+    sweep(clone, dests, pr, fork)|    pass
     if finding and not yes_handle:|    if False:
 MUT
 # row 5d: module_check.py --catalogue refuses a set held at three editions (third-edition-kept, in its selftest above), and
@@ -1638,6 +1717,9 @@ PY
 done <<'MUT'
 the CONTRIBUTING/README sentence scan switched off~    for name, body in (('CONTRIBUTING.md', txt), ('README.md', rt)):~    for name, body in ():
 a demand worded as "is required" not read~                     + _WHAT + r'[^.]{0,60}' + _ASK + '|' + _ASK + r'[^.]{0,60}' + _WHAT, re.I)~                     + r'(?!)', re.I)
+a CLA named without a demand word not read~|\bCLAs?\b|\bcontributor agreement\b|~|
+an assignment put as a verb not read~SIGN_RE = re.compile(SIGN_RE.pattern + '|' + ASSIGN, re.I)~SIGN_RE = SIGN_RE
+another inbound licence not read~            if CONTRIBUTED.search(x) and (OTHER_IN.search(x) or OTHER_NAME.search(x))]~            if False]
 MUT
 # The gh switch of the prerequisites above, its own lines run again with a stub gh: a declaration skips only what a missing or
 # logged-out gh would fail, never anything a working gh runs.

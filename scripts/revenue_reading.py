@@ -16,7 +16,8 @@ The reading, one JSON object:
    "rows": [{"n": 1, "holds": [ids] or [], "part": true or false, "quote": "<the report's own words that say what this row is>"}, ...],
    "in_no_row": [ids]}                      a line of business the business reading names and no row shows, such as research that sells nothing
 `sheet` is the one of THIS script's sheet, not of the business reading's. `holds` names every activity of the sheet's `activities` whose sales
-are in the row, however small, and is [] where there is none: then leave `part` out. Where it names one, `part` says whether the row also holds
+are in the row, however small, and is [] where there is none: then leave `part` out.
+A row whose caption or tag holds a word of an activity (business_reading.py's word list) and is ruled [] needs "why", one of that script's WHY. Where it names one, `part` says whether the row also holds
 sales of something no `holds` id names, or whether you cannot tell: true. Customers do not decide it: ordinary software sold to a casino is not gambling. One answer for several rows: "n": [2, 3]. A negative row (sales between segments) needs no ruling.
 
 What the amounts mean: a row that is wholly one activity counts in full. A row that is partly one counts as nothing in the LOWER amount and in
@@ -33,6 +34,7 @@ Refused, each under its code:
   breakdown  no such breakdown
   row        a row with no ruling, two rulings, or a ruling on no row of the breakdown
   id         an activity that the sheet does not name, or one both held by a row and `in_no_row`
+  why        a row whose own caption or tag names an activity, said to hold nothing without a reason of the list
   part       `part` left out where the row holds an activity, or true where it holds none
   quote      a quote that is not on the page, or says too little (under six words)
   business   no checked business reading of the same report, or a line of business it names that no row is said to hold and `in_no_row` leaves out
@@ -56,7 +58,7 @@ import verify_citations  # noqa: E402
 
 MUTANT = None
 MUTANTS = ('any-sum', 'two-currencies', 'row-left-over', 'subtotal-kept', 'last-year', 'country-rows', 'quarter', 'sign-lost', 'scale-lost', 'sheet', 'row', 'id', 'part', 'quote', 'business-missing', 'business-other-report',
-           'business-unheard', 'part-is-whole', 'part-is-nothing', 'two-ids-whole', 'shared-dropped', 'shared-in-part', 'split-over', 'split-offset', 'split-one-way', 'offset-ignored', 'interest-zero', 'no-row-is-zero', 'unasked-zero', 'any-form')
+           'business-unheard', 'part-is-whole', 'part-is-nothing', 'two-ids-whole', 'named-row-empty', 'shared-dropped', 'shared-in-part', 'split-over', 'split-offset', 'split-one-way', 'offset-ignored', 'interest-zero', 'no-row-is-zero', 'unasked-zero', 'any-form')
 Refused = br.Refused
 TOTAL = re.compile(r'(?:us-gaap:(?:Revenues|RevenueFromContractWithCustomer(?:Ex|In)cludingAssessedTax|SalesRevenueNet|RegulatedAndUnregulatedOperatingRevenue)|'
                    r'ifrs-full:Revenue(?:FromContractsWithCustomers)?)$')      # not RevenuesNetOfInterestExpense: a bank's interest cost is taken off it
@@ -226,6 +228,11 @@ def check(sheet, text, reading, business):
                 bad.append(f'quote: {where}: under six words')
             elif verify_citations.verdict(q, text.lower())[0] != 'VERIFIED':
                 bad.append(f'quote: {where}: not on the page: {q[:80]!r}')
+        # a row whose own caption or tag says a word of an activity holds nothing only for a named reason, as a sentence does in business_reading
+        named = sorted(a for a, r in br.RX.items() if a in sheet['activities'] and r.search(br.readable(f'{x["caption"]} / {x["member"]}')))
+        why = rs[0].get('why')
+        if not ids and named and why not in br.WHY and not off('named-row-empty'):
+            bad.append(f'why: {where} names {", ".join(named)} and is said to hold nothing, without a reason of the list: {why!r}')
         classes = {c for i in ids for c in REG[i]['revenue_classes']}
         whole = part is False and (len(classes) == 1 or off('two-ids-whole')) or off('part-is-whole')
         for c in classes:                                    # two activities in one row: nobody said how much is which
@@ -234,7 +241,7 @@ def check(sheet, text, reading, business):
         if (part is False or off('shared-in-part')) and len(classes) > 1 and not whole and not off('shared-dropped'):
             shared[tuple(sorted(classes))] = shared.get(tuple(sorted(classes)), 0) + x['value']
         held |= set(ids)
-        kept.append({'n': x['n'], 'caption': x['caption'], 'member': x['member'], 'value': x['value'], 'printed': x['printed'], 'holds': ids, 'part': part if ids else False, 'quote': q})
+        kept.append({'n': x['n'], 'caption': x['caption'], 'member': x['member'], 'value': x['value'], 'printed': x['printed'], 'holds': ids, 'part': part if ids else False, 'quote': q, **({'why': why} if named and not ids else {})})
     if by and not off('row'):
         bad.append(f'row: no such row to rule on: {sorted(map(str, by))}')
     if not business or not isinstance(business.get('company'), dict):
@@ -338,6 +345,7 @@ def good(sheet):
     q = {'Taprooms': 'Our taprooms sell our own beer together with food and soft drinks', 'Events': 'Events are paid tours, classes and tastings held at our stores'}
     return {'ticker': 'EX-BRW', 'sheet': sheet['sheet'], 'breakdown': b['b'],
             'rows': [{'n': r['n'], 'holds': ['act_alcohol'] if r['caption'] == 'Taprooms' else [], **({'part': True} if r['caption'] == 'Taprooms' else {}),
+                      **({'why': 'other_meaning'} if r['caption'] == 'Home brewing kits' else {}),
                       'quote': q.get(r['caption'], 'We sell home brewing kits, malt and hops to people who brew at home')} for r in b['rows'] if r['value'] > 0]}
 
 
@@ -413,6 +421,8 @@ def selftest_once():
             refused(what, code, lambda: check(sheet, text, r, b))
         bets = business(company={'main_activity': 'other', 'described_lines': ['act_alcohol', 'act_gambling']})
         expect('a line of business no row shows: unread, never zero', check(sheet, text, dict(g, in_no_row=['act_gambling']), bets)['at_most']['rev_gambling'], None)
+        refused('a row named for an activity, said to hold nothing without a reason', 'why:', lambda: check(sheet, text, edit(0, why=None), business()))
+        refused('a row named for an activity, said to hold nothing for a reason of its own', 'why:', lambda: check(sheet, text, edit(0, why='small'), business()))
         refused('a row holds it, and yet no row does', 'id: in_no_row', lambda: check(sheet, text, dict(g, in_no_row=['act_alcohol']), business()))
         lend = business(company={'main_activity': 'other', 'described_lines': ['act_alcohol', 'act_banking_interest']})
         expect('a lending line: its interest stays unread, whatever the rows say', check(sheet, text, g, lend)['at_most']['rev_interest'], None)

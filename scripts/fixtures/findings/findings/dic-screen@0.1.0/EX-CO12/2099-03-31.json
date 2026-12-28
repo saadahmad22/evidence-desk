@@ -9,6 +9,7 @@
    "value": "0.0% / 0.0%",
    "comparator": "<",
    "threshold": 0.3,
+   "term": "the balance sheet read shows no borrowing or lease this set counts",
    "inputs": [
     {
      "e_id": "E1",
@@ -35,6 +36,7 @@
    "value": "0.0% / 0.0%",
    "comparator": "<",
    "threshold": 0.3,
+   "term": "no interest-bearing asset is reported; the cash is in non-interest-bearing accounts",
    "inputs": [
     {
      "e_id": "E1",
