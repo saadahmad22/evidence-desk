@@ -10,7 +10,7 @@ tags, not asserted. This counter is the derivation:
 |---|---|
 | `python3 scripts/audit_count.py REPORT.md` | counts the report's numeric cells from their tags and prints the counted `AUDIT` line, by section |
 | `python3 scripts/audit_count.py REPORT.md --write` | also writes `<REPORT minus .md>-audit.md` beside it, for a report whose audit is prose (never over an existing one) |
-| `python3 scripts/audit_count.py --check TESTS/` | re-derives every `AUDIT` line each `RUN_*.md` states (a line under a table from the part since the line before it, a whole-run line from the whole report), then tallies the runs in date order; exit 1 when any line differs from its own report |
+| `python3 scripts/audit_count.py --check TESTS/` | re-derives every `AUDIT` line each `RUN_*.md` states (a line under a table from the part since the line before it, a whole-run line from the whole report), then tallies the runs in date order; exit 1 when any line differs from its own report; it also refuses a weekly report (from 2026-12-27) that does not name, before its first section, every company it ends without a verdict on |
 | `python3 scripts/audit_count.py --selftest [--mutants]` | the proof below |
 
 `traced_share.py` reads each report's own figures and sums them across runs; this counter recounts them from the cells.
@@ -20,7 +20,7 @@ The template's `SUSPECT` figure and the counter's `untagged` are the same cells:
 `--selftest`: thirteen counting cases (each a way a count goes wrong); the fixture run logs in
 `scripts/fixtures/audit_count/` (three invented runs, seven `AUDIT` lines), each line re-derived exactly and the runs
 tallied in date order; five planted misstatements caught (a figure one too high, a rate the cells do not give, a line
-that does not add up, a whole-run line claiming more cells, an N/A figure one too low). `--mutants`: eleven copies, each
+that does not add up, a whole-run line claiming more cells, an N/A figure one too low); twelve first lines of a weekly report. `--mutants`: seventeen copies, each
 with one rule broken, and each must fail the self-test; `harness-selftest.sh` runs both.
 
 ## Its honest limits

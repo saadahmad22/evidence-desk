@@ -1,5 +1,8 @@
 # EXAMPLE — RUN W-2026-01-15 (weekly monitor)
 
+Every company held has been checked; `EEE`'s verdict is carried, it could not be screened again this run.
+Breach found: `DDD`, debt 48% of market value, over the limit.
+
 > **Every instrument, price, event and source in this file is invented.** `FND1`–`FND4` and `AAA`–`EEE` do not
 > exist. It is here so you can see the shape of a real run — the evidence log, the typed `N/A`s, the audit line,
 > the reconciliation block and the patch — **before** you run one.

@@ -140,11 +140,11 @@ this file lacks is a gap: add it here, never explain it differently in a skill.
 | `M7` | The monthly step that proposes a rebalance: current against target weights, specific trades, and what you are choosing not to do. | PROMPTS/M_monthly.md:64 |
 | `Q1`, `Q8` | `Q1` is the numbering of undefined terms in your standard (`Q1`, `Q2`, and so on); the allocation prompt's first step carries the same label. `Q8` is step 8 of the quarterly routine (`RUNNERS/routine_Q.md`), the step that applies your standing constraints in `INPUTS/portfolio.md` § Constraints. | .claude/skills/onboard/SKILL.md:481; PROMPTS/Q_allocation.md:11; RUNNERS/routine_Q.md:24; .claude/skills/onboard/SKILL.md:569 |
 | `T1`, `T2`, `T3`, `T4` | The four tiers of authority for deciding an undefined term, strongest first: the standard's own text, what it points to, the tradition it belongs to, and caution. | INPUTS/standard.example.md:83 |
-| `W1` | The weekly step that scans your literature source and states how many issues it expected and how many it opened. | PROMPTS/W_weekly.md:49 |
-| `W1b` | The weekly step that tests each theme's basket of stocks against your benchmarks since the theme was first seen. | PROMPTS/W_weekly.md:70 |
-| `W3` | The weekly step that explains every holding that moved up or down 5% or more in the week. | PROMPTS/W_weekly.md:119 |
-| `W4` | The weekly step that re-screens only the instruments whose trigger fired and carries every other verdict forward. | PROMPTS/W_weekly.md:134 |
-| `W7` | The weekly step that gives the verdict in three to five sentences: backdrop, biggest risk, biggest opportunity. | PROMPTS/W_weekly.md:193 |
+| `W1` | The weekly step that scans your literature source and states how many issues it expected and how many it opened. | PROMPTS/W_weekly.md:56 |
+| `W1b` | The weekly step that tests each theme's basket of stocks against your benchmarks since the theme was first seen. | PROMPTS/W_weekly.md:77 |
+| `W3` | The weekly step that explains every holding that moved up or down 5% or more in the week. | PROMPTS/W_weekly.md:126 |
+| `W4` | The weekly step that re-screens only the instruments whose trigger fired and carries every other verdict forward. | PROMPTS/W_weekly.md:141 |
+| `W7` | The weekly step that gives the verdict in three to five sentences: backdrop, biggest risk, biggest opportunity. | PROMPTS/W_weekly.md:209 |
 | `BRIEF FIRES` | The line in your operator file giving the day and time the weekly brief is sent. | OPERATOR.example.md:57 |
 | `READ ON` | The line in your operator file saying where you read the brief: email, phone or web. | OPERATOR.example.md:58 |
 | `BULK PLATFORM:` | The line in your operator file naming the service that does cheap, many-row work, or saying there is none. | OPERATOR.example.md:67 |

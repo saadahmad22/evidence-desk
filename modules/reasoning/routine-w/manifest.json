@@ -92,6 +92,7 @@
   "RUNNERS/routine_W.md"
  ],
  "proof": {
-  "kind": "incumbent"
+  "kind": "ab-test",
+  "record": "TESTS/AB_first_report_2026-12-27.md"
  }
 }

@@ -54,10 +54,10 @@ file is shown back and kept, never asked again.
 profile is `quick@…` → `QUICK.md` § Upgrade. **`/onboard change <topic>`** (one answer of a desk that is set up: the screen, holdings, sources, schedule, ...) → [`CHANGE.md`](CHANGE.md) and none of the groups below. Otherwise this file, from Group 0.
 
 **They did not say which** ("set this up for me") → first run `python3 scripts/quickstart.py --fork . --keep`: it lists kept answers → a short setup was
-begun and stopped; say so and go on in `QUICK.md`, asking nothing here. `nothing yet` → ask it before everything else, and before any file is written or any command of Group 0 is run,
+begun and stopped; say so and go on in `QUICK.md`, asking nothing here. `nothing yet`, and all they named is an activity that each of the three ready-made screens leaves out (alcohol, gambling, pork, adult entertainment, banks, insurers) → ask only this: *"Each of the three ready-made screens already leaves out a company whose main business is that (up to about 5% of its sales can pass), and it also limits the company's debt and the interest it earns. Do you want one of those, about ten questions, or only your own rules, about 45?"* Ready-made → `QUICK.md`; their own → this file, from Group 0. `nothing yet`, and they spoke of any other rule of their own ("my own rules", another activity such as tobacco or weapons, an amount such as "debt under a third") → do not ask: say *"Your own rules need the full setup, about 45 questions. The short one checks only with a ready-made screen."* and go on in this file, from Group 0. `nothing yet` otherwise → ask it before everything else, and before any file is written or any command of Group 0 is run,
 since the short setup does not start on a desk the full one has begun: *"Do you only want to check whether a few companies you own pass a screen,
-each time you start it yourself? Then the short setup will do: about ten questions. Or do you want more, such as written reasons before you buy, or
-runs that start by themselves? That is the full setup, about 45 questions. You can move from short to full later and lose no answer."* Short →
+one of three ready-made ones, each time you start it yourself? Then the short setup will do: about ten questions. Or do you want more, such as rules of your own,
+written reasons before you buy, or runs that start by themselves? That is the full setup, about 45 questions. You can move from short to full later and lose no answer."* Short →
 `QUICK.md`. Full, no preference, or they do not know → this file, from Group 0.
 
 ---
@@ -357,7 +357,7 @@ Delete every fictional row.
 8. **Which standard? Issuing body, a citable URL, its date, and when you last checked it hadn't changed.**
    → the header block. *Why:* an unattributed screen is not auditable. If the standard was reconstructed from a
    corpus rather than one document, say so and give the reconstruction date.
-9. **Every threshold, with its exact denominator, measurement date — and its numerator lines.** *"30% of
+9. **Every threshold, with its exact denominator, measurement date — and its numerator lines.** (Their own rules and no date named → the newest balance sheet filed, quarterly or annual; say so.) *"30% of
    what, measured when — and which balance-sheet lines are counted on top?"* Do leases count as
    interest-bearing debt? Do cash and equivalents count as interest-bearing assets? Spot market value, a
    trailing average and book assets give different verdicts; so do a narrow and a broad reading of the
@@ -517,7 +517,7 @@ Delete every fictional row.
     status the operator states (`FAIL` / `BORDERLINE` / `CONFLICT`, from `REFERENCE/categories.md`), ratios
     `—`, `Basis: operator-stated at onboarding <date>; ratios re-derived by the first W`; and for a sell, a line
     in `LEDGER/trades.md` (`SELL · <ticker> · <account> · compliance · operator-stated <date> · not yet
-    executed`). Those names go **first** in the W4 bootstrap order, ahead of the two-largest-by-weight rule.
+    executed`). Those names go **first** in the W4 reading order, ahead of every other.
     **None** → one line under the `screen_ledger.md` table: `operator knows of no failure and has no open
     compliance action (q.13b <date>)` — an answer that leaves no trace reads as a question never asked.
     An operator-stated **PASS** is written `UNRATED` with the belief in Basis (`operator believes PASS, <limb>
@@ -868,9 +868,9 @@ blocker is the first line of `OPERATOR.md` § Open.
 Do not hand over a repo that has never run. **If the Finish's push did not land, Then-steps commit only** — a
 plain push would carry the unpushed Lane 2 commits and be refused; the § Open BLOCKER covers the push, and the
 git-tracking ✗ count is re-printed with each commit.
-1. **Smoke run, non-compounding.** Spawn `run-executor` on `RUNNERS/routine_W.md` with the report path
-   `TESTS/RUN_W-<today>-onboard.md`. It writes that report and its `run_log.md` row — commit both (`onboard:
-   smoke run`) as the first entry of the record, push, and repeat the `pushed:` check. It does **not** write
+1. **Smoke run, non-compounding.** `run-executor` has no shell, so first run W4's script pass yourself, every `UNRATED` company in one command: `python3 scripts/sec_balance_sheet_screen.py <tickers> --out-dir ../sheets-<today>` (`SEC_USER_AGENT` not set → skip it and say so).
+   Then spawn `run-executor` on `RUNNERS/routine_W.md` with that folder and the report path `TESTS/RUN_W-<today>-onboard.md`. It writes that report and its `run_log.md` row — commit both (`onboard:
+   smoke run`) as the first entry of the record, push, and repeat the `pushed:` check. **Your message about it opens as the report does:** `Not checked yet: <names>. Nothing below says they are allowed.`, then each breach found; first run `python3 scripts/audit_count.py --check <report>`: an `UNSAID` line names a company the report hides, so correct its first line; a `DIFFERS` line is told to the operator as a wrong audit line. It does **not** write
    `last_run.md`, `signals.md` or any Lane 2 file and opens no PR; that is what non-compounding means. Read the
    audit line with the operator: sourced-rate ≥70%, E-count equals distinct URLs, typed N/As present. **A confident table with few fetches is
    the failure this system exists to prevent** — if that is what came back, the environment is wrong (egress,

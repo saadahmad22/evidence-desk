@@ -16,6 +16,13 @@ PRIOR_RUN_ID:  <from LAST_RUN, or NONE if first run>
 ```
 Resolve these to **absolute dates before Step 1.** Never carry the phrase "last week" into a search query — it silently means different things to different tools and is a top source of wrong-window data.
 
+**What was not checked is said first, by name, at any size of book.** The report's first line under its title, and the first line of
+any message about it, once W4 is done:
+`Not checked yet: <every held company whose status after this run is UNRATED, ACTIVITY-UNRESOLVED or N/A>. Nothing below says they are allowed.`
+None → `Every company held has been checked.` The next line names every breach found. While a name stands in the first line, never write
+that the book, or "all", passed or broke no rule: give the count (`2 of 12 checked`). `python3 scripts/audit_count.py --check <report>` refuses
+a report that leaves one out.
+
 ---
 
 ## W0 — SCORECARD (grade last week before you predict this week)
@@ -137,8 +144,17 @@ Triggers: **status is `UNRATED`** (never screened, or the screen changed: `_CORE
 or a >25% price move since the last screen (if market value is the denominator, price alone can flip a ratio).
 
 **Bootstrap rule — needed on first setup, and again for every new position:** while any holding is `UNRATED`,
-clear the **two largest by weight** each week until none remain. **A trigger-only design never starts**,
-because "never screened" is not an event that fires.
+do both steps each week until none remain. **A trigger-only design never starts**, because "never screened" is not an event that fires.
+1. **A script looks at every unrated operating company, before you read about any**, whatever the size of the book. It uses no model and takes
+   seconds: `python3 scripts/sec_balance_sheet_screen.py <every UNRATED ticker> --out-dir <a folder outside the project>`. No shell → read the
+   files in the folder you were given; none given → say so under the first line. **The company is the one the file names** (the SEC's own
+   ticker list), never the one a news search suggests. One row each, four a pass: company, form and date of the sheet, each figure the
+   standard limits, its share, the limit. A share over the limit on every reading → **a breach, reported in this run as found**, with its
+   figure and page: propose `FAIL`. All under → that test alone is met; the company stays `UNRATED` until its activity is read.
+2. **Then the reading, in this order:** companies with a breach in step 1; then those with every figure met and only the activity open; then
+   the rest; each group by weight. Read **two** a week; a book of four companies or fewer is read whole in its first run.
+
+Where leases are read both ways, write it in words: `debt 44.8% without rent contracts (leases), 48.8% with them`.
 
 **Two different procedures — do not confuse them:**
 - **Certified instruments** → record the certification (§C2.2). One pass, no ratios, `PASS-CERTIFIED`.
@@ -146,7 +162,7 @@ because "never screened" is not an event that fires.
 - **Operating companies** → the full ratio screen from `INPUTS/standard.md`, its determinations included
   (`_CORE` §C5 — a verdict resting on one names it).
 
-So the bootstrap queue is **the individual companies by weight**, not the whole book — the certified sleeve is
+So the bootstrap queue is **the individual companies**, not the whole book — the certified sleeve is
 one documentation pass, done once.
 
 | Ticker | Trigger | Ratio that moved | Old → New | Status change | Action |

@@ -36,10 +36,12 @@ Usage:  python3 scripts/audit_count.py REPORT.md            print the counted AU
                                                            re-derive every AUDIT line each report states (each line
                                                            under a table from the part since the line before it; a
                                                            whole-run line from the report), then tally the runs in
-                                                           date order; exit 1 when any line differs from its report
+                                                           date order; exit 1 when any line differs from its report,
+                                                           or when a weekly report leaves a company nobody checked out
+                                                           of its first lines (PROMPTS/W_weekly.md, from OPENING_SINCE)
         python3 scripts/audit_count.py --selftest [--mutants]
 """
-import os, re, sys
+import os, re, sys, tempfile
 
 TAG_ANGLE = re.compile(r'⟨([^⟩]*)⟩')
 TAG_SQUARE = re.compile(r'\[((?:E\d+[a-z]?)(?:\s*[,;/]\s*E\d+[a-z]?)*)\]')
@@ -365,6 +367,37 @@ def rederive(text):
     return out
 
 
+OPENING_SINCE = '2026-12-27'                               # the day the rule began; an older report is not judged by it
+OPEN_STATUS = r'(UNRATED|ACTIVITY-UNRESOLVED|N/A)'
+TICKER = re.compile(r'[A-Z0-9][A-Z0-9.\-]*')
+OPENING = re.compile(r'^[\s>*_`-]*Not checked yet:(.*)$', re.M)
+
+
+def unchecked(text):
+    """The companies a weekly report ends without a verdict on. The patch's `screen:` block speaks for each company it names, the Screen
+    column for the rest: two of six real runs left the unrated ones out of the patch, or in a comment there (2026-12-27)."""
+    st, col = {}, None
+    for l in text.splitlines():
+        cells = [re.sub(r'[*`]', '', c).strip() for c in l.strip().strip('|').split('|')] if l.lstrip().startswith('|') else []
+        if not cells:
+            col = None
+        elif 'Ticker' in cells and 'Screen' in cells:
+            col = (cells.index('Ticker'), cells.index('Screen'))
+        elif col and len(cells) > max(col) and TICKER.fullmatch(cells[col[0]]):
+            st[cells[col[0]]] = cells[col[1]]
+    m = re.search(r'^screen:[^\n]*\n((?:[ \t]+[^\n]*\n|[ \t]*\n)+)', text + '\n', re.M)
+    if m:
+        st.update(re.findall(r'^\s+["\']?([A-Z0-9][A-Z0-9.\-]*)["\']?\s*:\s*\{?\s*(?:status\s*:\s*)?["\']?([A-Z][A-Z/·-]*)', m.group(1), re.M))
+    return [t for t, s in st.items() if re.match(OPEN_STATUS, s)]
+
+
+def opening(text):
+    """The unchecked companies that a weekly report does not name before its first section."""
+    m = OPENING.search(re.split(r'^## ', text, maxsplit=1, flags=re.M)[0])
+    said = m.group(1) if m else ''
+    return [t for t in unchecked(text) if not re.search(r'(?<![\w.-])' + re.escape(t) + r'(?![\w-])', said)]
+
+
 def run_id(path):
     b = os.path.basename(path)
     return b[4:-3] if b.startswith('RUN_') and b.endswith('.md') else b
@@ -385,11 +418,16 @@ def reports(paths):
 
 def check_runs(paths):
     """Re-derive every AUDIT line of every report, then tally the runs in date order. -> (printed lines, exit code)."""
-    lines, bad, rows, tot = [], 0, [], {'cells': 0, 'traced': 0}
+    lines, bad, unsaid, rows, tot = [], 0, 0, [], {'cells': 0, 'traced': 0}
     for p in reports(paths):
         text = open(p, encoding='utf-8').read()
         rd = rederive(text)
         c = count(text)
+        day = re.match(r'W-(\d{4}-\d{2}-\d{2})', run_id(p))
+        left = opening(text) if day and day.group(1) >= OPENING_SINCE else []
+        if left:
+            unsaid += 1
+            lines.append(f'  UNSAID  {run_id(p)}: not checked, and not named in a first line `Not checked yet: ...`: {", ".join(left)}')
         for ln, whole, st, got, diffs in rd:
             bad += bool(diffs)
             lines.append(f'  {"DIFFERS" if diffs else "ok     "} {run_id(p)} L{ln}{" (whole run)" if whole else ""}: '
@@ -407,7 +445,9 @@ def check_runs(paths):
     lines.append(f'| all runs | {tot["cells"]} | {tot["traced"]} | {share:.1f}% | | {bad} |')
     lines.append(f'audit check: {bad} AUDIT line(s) differ from their own report' if bad else
                  'audit check: every AUDIT line re-derived exactly')
-    return lines, (1 if bad else 0)
+    if unsaid:
+        lines.append(f'audit check: {unsaid} weekly report(s) do not say first what was not checked')
+    return lines, (1 if bad or unsaid else 0)
 
 
 # ---------------------------------------------------------------- selftest: fixed cases, each a way the count goes wrong
@@ -469,7 +509,39 @@ MUTANTS = {  # each breaks one rule; the selftest must fail on every one
         ("        seg = lines if whole else lines[prev:i]", "        seg = lines[prev:i]"),
     'no-part-boundary (a table\'s line is checked against the report from its start)':
         ("        prev = i + 1\n", ""),
+    'opening-unread (a weekly report that hides an unrated company passes)':
+        ("        if left:\n", "        if False:\n"),
+    'opening-anywhere (the line may stand anywhere in the report)':
+        ("OPENING.search(re.split(r'^## ', text, maxsplit=1, flags=re.M)[0])", "OPENING.search(text)"),
+    'opening-one-is-enough (one name in the line stands for all)':
+        ("    return [t for t in unchecked(text) if not", "    return [] if said else [t for t in unchecked(text) if not"),
+    'opening-every-day (a report older than the rule is judged by it)':
+        ("if day and day.group(1) >= OPENING_SINCE else []", "if day else []"),
+    'opening-patch-only (a company the patch leaves out is not seen)':
+        ("            st[cells[col[0]]] = cells[col[1]]\n", "            pass\n"),
+    'opening-table-only (a verdict the patch gives is not seen)':
+        ("    if m:\n        st.update(", "    if False:\n        st.update("),
 }
+
+
+# (label, file name, what stands before the first section, the patch or table, exit code). Invented tickers.
+_PATCH = '## LEDGER PATCH\n```yaml\nscreen:\n  EX-A: { status: PASS, debt_mc: "3%" }\n  EX-B: { status: UNRATED }\n  EX-C: { status: UNRATED }\nadjustment: { period: 0 }\n```\n'
+_TABLE = '## W2\n| Ticker | Price | Screen |\n|---|---|---|\n| EX-A | N/A | PASS |\n| EX-B | N/A | **UNRATED** |\n| EX-C | N/A | N/A·NOFILING |\n'
+_BOTH = '**Not checked yet: EX-B, EX-C. Nothing below says they are allowed.**\n'
+OPENING_CASES = [
+    ('both named first', 'RUN_W-2027-01-04.md', _BOTH, _PATCH, 0),
+    ('no first line', 'RUN_W-2027-01-04.md', '2 passed your rules.\n', _PATCH, 1),
+    ('one left out', 'RUN_W-2027-01-04.md', 'Not checked yet: EX-B.\n', _PATCH, 1),
+    ('a longer name is not the name', 'RUN_W-2027-01-04.md', 'Not checked yet: EX-B, EX-CC.\n', _PATCH, 1),
+    ('said only below', 'RUN_W-2027-01-04.md', '', '## W4\n' + _BOTH + _PATCH, 1),
+    ('no patch: the table counts', 'RUN_W-2027-01-04-b.md', '', _TABLE, 1),
+    ('the patch leaves the unrated out', 'RUN_W-2027-01-04.md', '', _TABLE + '\n' + _PATCH.replace('  EX-B: { status: UNRATED }\n  EX-C: { status: UNRATED }\n', '  # EX-B EX-C: UNRATED, carried\n'), 1),
+    ('the patch settles what the table had open', 'RUN_W-2027-01-04.md', '', _TABLE + '\n' + _PATCH.replace('UNRATED', 'FAIL'), 0),
+    ('no patch, both named', 'RUN_W-2027-01-04-b.md', _BOTH, _TABLE, 0),
+    ('older than the rule', 'RUN_W-2026-01-19.md', '', _PATCH, 0),
+    ('another letter', 'RUN_D-2027-01-04.md', '', _PATCH, 0),
+    ('all checked', 'RUN_W-2027-01-04.md', 'Every company held has been checked.\n', _PATCH.replace('UNRATED', 'PASS'), 0),
+]
 
 
 def selftest():
@@ -516,12 +588,20 @@ def selftest():
     ok += good
     n += 1
     print(f"  {'ok ' if good else 'BAD'} a line without SUSPECT is checked on the figures it states")
+    with tempfile.TemporaryDirectory() as d:
+        for label, name, head, body, want in OPENING_CASES:
+            f = os.path.join(d, name)
+            open(f, 'w', encoding='utf-8').write('# RUN\n' + head + '\n' + body)
+            got = check_runs([f])[1]
+            ok += got == want
+            n += 1
+            print(f"  {'ok ' if got == want else 'BAD'} the first line: {label}")
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 
 
 def mutants(path):
-    import shutil, subprocess, tempfile
+    import shutil, subprocess
     src = open(path, encoding='utf-8').read()
     cut = src.index('# ' + '-' * 64 + ' selftest')         # patterns are matched in the code above the selftest only
     code, rest = src[:cut], src[cut:]
