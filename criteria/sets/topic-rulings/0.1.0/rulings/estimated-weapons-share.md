@@ -16,7 +16,7 @@ published.
 
 ## Reasoning
 1. A weapon is sinful in itself, so revenue from a part made only for a weapon is weapons revenue under B3; the 5% line it is tested against is DIC's and unchanged [TR-C37].
-2. A defence percentage alone is never a failing reason [TR-C36]. Only a weapon-dedicated share, established under (i) or (ii), is.
+2. A defence percentage alone is never a failing reason [TR-C36]. That a weapon-dedicated share, established under (i) or (ii), is one comes from the parent's B7 text, not from that fatwa.
 3. To DIC's jurists, mere opinion is a kind of doubt, even when one side leans; predominant belief is joined to certainty and rulings are built on it.
 4. DIC estimates unknown quantities on predominant belief [TR-C34] and accepts a reasonable estimate of impermissible earnings [TR-C35]. So "undisclosed" does not have to stop a screen.
 5. DIC applies predominance in the prohibitive direction. T2's text on undisclosed income asks for more effort with due care and caution: an estimate that the share is over the line is acted on; one that it is under is not enough to permit. Hence (ii) fails but never passes.

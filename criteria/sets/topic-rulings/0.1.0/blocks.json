@@ -114,7 +114,8 @@
     "TR-C30",
     "TR-C31",
     "TR-C32",
-    "TR-C33"
+    "TR-C33",
+    "TR-C131"
    ],
    "decided_by": {
     "ruling": "debt-like-items",
@@ -138,7 +139,8 @@
     "TR-C30",
     "TR-C31",
     "TR-C32",
-    "TR-C33"
+    "TR-C33",
+    "TR-C131"
    ],
    "decided_by": {
     "ruling": "debt-like-items",
@@ -162,7 +164,8 @@
     "TR-C30",
     "TR-C31",
     "TR-C32",
-    "TR-C33"
+    "TR-C33",
+    "TR-C131"
    ],
    "decided_by": {
     "ruling": "debt-like-items",
@@ -541,7 +544,10 @@
     "TR-C110",
     "TR-C111",
     "TR-C112",
-    "TR-C113"
+    "TR-C113",
+    "TR-C128",
+    "TR-C129",
+    "TR-C130"
    ],
    "decided_by": {
     "ruling": "pork-ingredient-foods",

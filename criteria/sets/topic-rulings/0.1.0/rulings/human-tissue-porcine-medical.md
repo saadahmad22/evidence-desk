@@ -48,6 +48,10 @@ alternative at all, for which a seller-side licence would then be argued.
 
 ## Not decided here
 - **A lawful product sold inside a separable porcine shell:** a carve-out would loosen the line. Interim: **counted whole**.
-- Bovine and other non-swine animal material from animals not slaughtered as dhabīḥa, and cell-line-derived biologics:
-  not decided here (see `cell-line-biologics` where it applies). Interim: unscreened by this ruling.
+- **Bovine and other non-swine animal material** from animals not slaughtered as dhabīḥa. DIC has not ruled on its sale. For counting
+  it: DIC judges gut sutures of bovine collagen together with a porcine sponge, as impermissible materials
+  (https://daruliftaa.us/fatwa/1821/, the page of [TR-C60]). Against: that page speaks of using them, not of selling them, and DIC
+  lets the pure parts of a drained animal be sold for uses other than eating (`carmine-istihala`, reasoning 3). Interim: unscreened
+  by this ruling.
+- Cell-line-derived biologics: not decided here (see `cell-line-biologics` where it applies). Interim: unscreened by this ruling.
 - A product for which no permissible alternative exists anywhere: interim counted, as above.

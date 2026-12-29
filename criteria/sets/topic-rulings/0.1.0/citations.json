@@ -50,7 +50,7 @@
     "on": "2026-11-20",
     "sha256": "247da14085ab5d66adc421a7ecb8573eb3ec3aff902e89c844975d99d0b660cc"
    },
-   "supports": "carmine-istihala: external cosmetics do not count",
+   "supports": "carmine-istihala: external cosmetics do not count (from slaughtered, drained, non-swine animals)",
    "ruling": "carmine-istihala"
   },
   {
@@ -63,7 +63,7 @@
     "on": "2026-11-20",
     "sha256": "df007406dd70384615cbb96de16f48331ae332c31ce82adcb5dffe164db90c70"
    },
-   "supports": "carmine-istihala: a pure, inedible thing may be bought and sold",
+   "supports": "carmine-istihala: a pure, inedible thing may be bought, sold and fed to animals",
    "ruling": "carmine-istihala"
   },
   {
@@ -297,7 +297,7 @@
     "on": "2026-11-20",
     "sha256": "7496f3fb92286ccfd01cd1266ebb9f4e46b79017bb3aa3408373470db96164ae"
    },
-   "supports": "contract-assets: receivables are a named class of liquid current assets",
+   "supports": "contract-assets: receivables are a named class of zakatable current assets (their liquidity INFERRED)",
    "ruling": "contract-assets"
   },
   {
@@ -466,7 +466,7 @@
     "on": "2026-11-20",
     "sha256": "600e4db5b8d3985489371b5c924c776c42fc92259cf7d3af05ba573f96148f31"
    },
-   "supports": "estimated-weapons-share: a defence percentage alone is never a failing reason; only a weapon-dedicated share is",
+   "supports": "estimated-weapons-share: a defence percentage alone is never a failing reason",
    "ruling": "estimated-weapons-share"
   },
   {
@@ -1337,7 +1337,7 @@
     "on": "2026-11-20",
     "sha256": "af2d367aef748c5c3fb3e8008d2b8a9af9d169b8d5b28ebd8df4f9d66a3acd35"
    },
-   "supports": "pork-ingredient-foods: selling an impermissible food is itself impermissible, whoever the buyer",
+   "supports": "pork-ingredient-foods: selling non-halal meat, or any impermissible food, is itself impermissible, whoever the buyer",
    "ruling": "pork-ingredient-foods"
   },
   {
@@ -1651,6 +1651,58 @@
    },
    "supports": "spinoff-screening-period: purification follows receipt of each dividend",
    "ruling": "spinoff-screening-period"
+  },
+  {
+   "id": "TR-C128",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/12/",
+   "quote": "if the gelatin is sourced specifically from their bones, then it will be permissible to consume.",
+   "reference": "https://daruliftaa.us/fatwa/12/",
+   "fetched": {
+    "on": "2026-12-29",
+    "sha256": "a6eb2735b8f3b4c6c73c45a668979be6ec942f8040d00da1c14cca5d5f00ca78"
+   },
+   "supports": "pork-ingredient-foods: bone gelatin of a non-swine animal does not count",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C129",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/926/",
+   "quote": "Although the by-products may be utilized for permissible purposes, the prime meat itself is sold for eventual human consumption.",
+   "reference": "https://daruliftaa.us/fatwa/926/",
+   "fetched": {
+    "on": "2026-12-29",
+    "sha256": "ed8e446aaac748cdfc02585bffbd75e99215fc0078bd68aeaaed132dae553452"
+   },
+   "supports": "pork-ingredient-foods: meat sold for people counts, whatever the by-products are sold for",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C130",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/1306/",
+   "quote": "It is not a salient feature of non-Muslims or openly sinful individuals.",
+   "reference": "https://daruliftaa.us/fatwa/1306/",
+   "fetched": {
+    "on": "2026-12-29",
+    "sha256": "189619c3943138f1c184f956950ebfe6b663d82a307bd64a86b2661573588bf2"
+   },
+   "supports": "pork-ingredient-foods: the solvent exception's fourth condition",
+   "ruling": "pork-ingredient-foods"
+  },
+  {
+   "id": "TR-C131",
+   "tier": "dic",
+   "url": "https://daruliftaa.us/fatwa/671/",
+   "quote": "this setup will not work if the dealership is also required to witness or otherwise sign the interest-bearing agreement",
+   "reference": "https://daruliftaa.us/fatwa/671/",
+   "fetched": {
+    "on": "2026-12-29",
+    "sha256": "048e28665fbcdd92e749979ebd0860906816aebcd0ff62c92ae423550491ca95"
+   },
+   "supports": "debt-like-items: C exclusion: the dealer's part in the loan ends it",
+   "ruling": "debt-like-items"
   }
  ]
 }
