@@ -15,7 +15,8 @@ What is counted (numbers in table cells and in tagged prose lines):
   - every typed `N/A` in those places, as a blank cell.
   Labels are masked first, never counted: dates, years, periods (Q3-2026, FY2025, 9M-2026, FY3/2027), ids (X5, T3, E12,
   RF-21, §5, Item 2, Note 7, L389), listing codes (1234.T), URLs and paths, and the tags themselves.
-  Not counted: the EVIDENCE LOG and AUDIT sections (they are the sources and the summary), and any line that is itself an
+  Not counted: the EVIDENCE LOG and AUDIT sections (they are the sources and the summary; a heading that only mentions
+  evidence or an audit is neither), and any line that is itself an
   AUDIT summary (counting it would count a subtotal of the cells as more cells).
 
 How each number is classed, by the tag that governs it:
@@ -27,7 +28,7 @@ How each number is classed, by the tag that governs it:
                untagged. A tag in the next sentence never reaches back.
   Classes: E-tagged (`⟨E12⟩`, `[E12]`, `⟨E1, E3⟩`, a bare E12: every E-id named must be in the report's own evidence
   log), CALC (`⟨CALC…⟩` or the word CALC; any E-id it names must resolve too), LEDGER (`⟨LEDGER:…⟩`), blank (typed N/A),
-  untagged (everything else: no tag, an E-id missing from the log, a WebSearch or batch id). Conservative by design:
+  untagged (everything else: no tag, an E-id missing from the log or logged as a FAILED fetch, a WebSearch or batch id). Conservative by design:
   anything it cannot classify is untagged, never traced.
 
 Usage:  python3 scripts/audit_count.py REPORT.md            print the counted AUDIT line and the breakdown
@@ -37,8 +38,11 @@ Usage:  python3 scripts/audit_count.py REPORT.md            print the counted AU
                                                            under a table from the part since the line before it; a
                                                            whole-run line from the report), then tally the runs in
                                                            date order; exit 1 when any line differs from its report,
-                                                           or when a weekly report leaves a company nobody checked out
-                                                           of its first lines (PROMPTS/W_weekly.md, from OPENING_SINCE)
+                                                           when a folder holds no report (subfolders are read), or
+                                                           when a weekly report (PROMPTS/W_weekly.md, from
+                                                           OPENING_SINCE) does not name in its first line under the
+                                                           title each company nobody checked, does not name each
+                                                           breach next, or says all passed while one is unchecked
         python3 scripts/audit_count.py --selftest [--mutants]
 """
 import os, re, sys, tempfile
@@ -50,8 +54,14 @@ TAG_BARE_E = re.compile(r'(?<![\w-])E\d+[a-z]?\b')
 EID = re.compile(r'\bE\d+[a-z]?\b')
 NUM = re.compile(r'[−+-]?[$¥€£]?\d[\d,]*(?:\.\d+)?')
 NA = re.compile(r'\bN/A\b')
-LOG_HEAD = re.compile(r'^\s*#{1,6}\s.*\b(EVIDENCE LOG|EVIDENCE)\b', re.I)
-AUDIT_HEAD = re.compile(r'^\s*#{1,6}\s*(?:\d+[.)]?\s*)?AUDIT\b', re.I)
+# a heading IS the log, or the audit, only when it says so; one that merely holds the word is an ordinary section
+LOG_HEAD = re.compile(r'^\s*#{1,6}[\s*_`]*(?:(?:(?:§\S+|[A-Z]?\d+[a-z]?)[.):]?\s*)?(?:[—–-]\s*)?'
+                      r'(?:(?:(?:THE|FULL|RUN|APPENDIX) )?EVIDENCE LOG\b|EVIDENCE\s*(?:$|[(\[:—–*]))'
+                      r'|[^\n]*?[—–:]\s*EVIDENCE LOG\b)', re.I)
+AUDIT_HEAD = re.compile(r'^\s*#{1,6}\s*(?:\d+[.)]?\s*)?AUDIT(?:\s+LINES?)?\s*(?:$|[(\[:—–*]|-\s)', re.I)
+QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”')
+FAILED = re.compile(r'\bFAILED\b|\bNOT[ _-]REACHED\b')            # a log row's own outcome, outside any quote
+FAILED_QUOTE = re.compile(r'\bquote\s*=\s*["“]?\s*FAILED\b')
 AUDIT_LINE = re.compile(r'^[\s>*_`-]*AUDIT\b')
 DEFINE = re.compile(r'^\s*(?:[-*+]\s*)?(?:\|\s*)?\[?(E\d+[a-z]?)\]?\s*(?:\||\]|:|\s)')
 
@@ -69,7 +79,8 @@ MASKS = [
     r'\b\d{3,4}[A-Z]?\.(?:T|HK|KS|TW)\b',
     r'§\s*\d+(?:\.\d+)?', r'\b[A-Z]{1,4}-\d+[a-z]?\b', r'\b[A-Z]{1,3}\d+[a-z]?\b',
     r'\b(?i:items?|notes?|parts?|clauses?|conditions?|articles?|ex|exhibit|sections?|rules?|steps?|batch|wave|claims?|'
-    r'page|agent|tier|class|layer|phase|pass|run|coordinator|level|tranche|series|round|fatwa|dic|asc|ias|ifrs)[\s-]?\d+[a-z]?(?:\.\d+)?\b',
+    r'page|agent|tier|class|layer|phase|pass|run|coordinator|tranche|series|round|fatwa|dic|asc|ias|ifrs)[\s-]?\d+[a-z]?(?:\.\d+)?\b',
+    r'\b(?i:level)[\s-]?\d+[a-z]?\b(?![.,]\d)',           # "level 2" is a label; "kill level 42.5" is a figure
     r'\bL\d+(?:-\d+)?\b',
 ]
 MASK = re.compile('|'.join(f'(?:{m})' for m in MASKS))
@@ -82,17 +93,23 @@ def blank_out(s, rx):
 
 
 def defined_ids(lines):
-    """E-ids the report's own evidence log defines: lines inside an EVIDENCE LOG section that open with the id."""
-    ids, inlog = set(), False
+    """E-ids the report's own evidence log defines: lines inside an EVIDENCE LOG section that open with the id. A row
+    (with its indented lines) that records a FAILED or NOT REACHED fetch holds no evidence and defines nothing."""
+    ids, bad, inlog, cur = set(), set(), False, None
     for l in lines:
         if re.match(r'^\s*#{1,6}\s', l):
-            inlog = bool(LOG_HEAD.match(l))
+            inlog, cur = bool(LOG_HEAD.match(l)), None
             continue
         if inlog:
             m = DEFINE.match(l)
             if m:
-                ids.add(m.group(1))
-    return ids
+                cur = m.group(1)
+                ids.add(cur)
+            elif not l[:1].isspace():
+                cur = None
+            if cur and (FAILED.search(QUOTED.sub(' ', l)) or FAILED_QUOTE.search(l)):
+                bad.add(cur)
+    return ids - bad
 
 
 def tags_in(s, ids):
@@ -316,10 +333,12 @@ def sidecar_path(report_path):
 
 
 # ---------------------------------------------------------------- re-deriving the stated AUDIT lines, and the tally
-STATED = re.compile(r'cells(?: requested)?\s*[:\s]\s*\d')
-WHOLE = re.compile(r'whole[- ]run|run[- ]level|run total|all tables', re.I)
+STATED = re.compile(r'cells(?: requested)?\s*[:=\s]\s*\d')
+WHOLE = re.compile(r'whole[- ]run|run[- ]level|run total|all tables|AUDIT RUN\b', re.I)
 FIELDS = [('cells', r'cells(?: requested)?'), ('E', r'E-tagged'), ('LEDGER', r'LEDGER'), ('CALC', r'CALC'),
           ('blank', r'(?:N/A|blank)'), ('untagged', r'(?:SUSPECT|untagged)')]
+BARE = {'E': r'E(?:-tagged)?'}                                  # without its colon the first field is also written `E 34`
+FIELD_START = r'(?:^|[|;,·—–:])[\s*_`]*'                        # so a number in a line's prose is not read as a figure
 
 
 def stated(line):
@@ -330,9 +349,12 @@ def stated(line):
     out = {}
     for k, rx in FIELDS:
         m = re.search(r'(?<![\w-])' + rx + r'\s*:\s*(\d[\d,]*)', line)
+        if not m:                                               # the colon left out: `cells 4 | E 4`
+            m = re.search((r'(?<![\w-])' if k == 'cells' else FIELD_START) + BARE.get(k, rx)
+                          + r'(?:\s*[:=]\s*|\s+)(\d[\d,]*)', line)
         if m:
             out[k] = int(m.group(1).replace(',', ''))
-    m = re.search(r'sourced-rate\s*:\s*(\d{1,3}(?:\.\d+)?)%', line)
+    m = re.search(r'sourced[-_ ]rate\s*[:=]?\s*\**(\d{1,3}(?:\.\d+)?)\s*%', line)
     if m:
         out['rate'] = m.group(1)
     return out if 'cells' in out else None
@@ -368,34 +390,180 @@ def rederive(text):
 
 
 OPENING_SINCE = '2026-12-27'                               # the day the rule began; an older report is not judged by it
-OPEN_STATUS = r'(UNRATED|ACTIVITY-UNRESOLVED|N/A)'
-TICKER = re.compile(r'[A-Z0-9][A-Z0-9.\-]*')
-OPENING = re.compile(r'^[\s>*_`-]*Not checked yet:(.*)$', re.M)
+OPEN_STATUS = r'(?:UNRATED|ACTIVITY[-_\s]*UNRESOLVED|N/A)'
+MARKS = r'[^A-Za-z0-9]*'                                    # what may stand before a status: `⚠️ UNRATED`
+TICKER = re.compile(r'[A-Z0-9][A-Z0-9./\-]*')
+COLUMN = re.compile(r'(?:screen|halal)(?:\s+(?:status|verdict|result))?(?:\s*\(.*\))?', re.I)
+MDLINK = re.compile(r'\[([^\]]*)\]\([^)]*\)')
+OPENING = re.compile(r'^[\s>*_`-]*Not checked yet:(.*)$')
+STAMP = re.compile(r'^[\s>*_`-]*LOW CONFIDENCE\b|^\s*<!--.*-->\s*$')     # §B8's stamp stands above everything
+SENT_END = re.compile(r'''[.!?;](?=["'*_)\]`]*(?:\s+["'*_(\[`]*[A-Z]|\s*$))''')
+PATCH_HEAD = re.compile(r'^([ \t]*)screen[ \t]*:[ \t]*(.*)$')
+NAME = r'''["']?(?<![\w./-])([A-Z0-9][A-Z0-9./\-]*)["']?[ \t]*:'''
+VALUE = r'''["']?((?i:ACTIVITY[ _-]+UNRESOLVED)|[A-Za-z][A-Za-z/·-]*)(?![\w/·-])(?!["']?[ \t]*:)'''
+STATUS_KEY = re.compile(r'''(?:^|[{,])[ \t]*["']?(?i:status)["']?[ \t]*:[ \t]*''' + VALUE)
+BARE_VALUE = re.compile(r'^[ \t]*\{?[ \t]*' + VALUE)
+FLOW_ENTRY = re.compile(NAME + r'[ \t]*(\{(?:[^{}]|\{[^{}]*\})*\}|[^,{}]*)')
+ALL_PASSED = re.compile(
+    r'(?<![\w-])(?<!not )(?:the (?:whole )?(?:book|portfolio)|everything|every (?:held )?(?:holding|company|position|name)(?: held)?|'
+    r'all(?: of)?(?: (?:the|your|our))?(?: \d+)?(?: other)?(?: held)?(?: (?:holdings?|companies|positions|names))?)'
+    r'[\s*_]+(?:(?:has|have) )?(?:passed|passes|pass|broke no rules?|breaks no rules?)\b', re.I)
+
+
+def is_open(s):
+    return re.match(MARKS + OPEN_STATUS, s, re.I) is not None
+
+
+def is_fail(s):
+    return re.match(MARKS + 'FAIL', s, re.I) is not None
+
+
+def status_of(rest, below, indent):
+    "(the status one patch entry gives, or None; how many of the lines below it are its own)"
+    own = []
+    for l in below:
+        if l.strip() and len(l) - len(l.lstrip()) <= indent:
+            break
+        own.append(l)
+    kids = [l for l in own if l.strip() and not l.lstrip().startswith('#')]
+    depth = len(kids[0]) - len(kids[0].lstrip()) if kids else 0
+    kids = [l.strip() for l in kids if len(l) - len(l.lstrip()) == depth]      # its own keys, not a grandchild's
+    rest = re.split(r'(?:^|\s)#', rest)[0].strip()
+    m = STATUS_KEY.search(rest) or next(filter(None, map(STATUS_KEY.search, kids)), None)
+    if m:
+        return m.group(1), len(own)
+    m = BARE_VALUE.match(rest if rest.strip('{ ') else (kids[0] if kids else ''))
+    return (m.group(1) if m else None), 0
+
+
+def patch_entries(text):
+    "[(ticker, status, settles)] from every `screen:` of the report. Only the first top-level block settles a company."
+    lines, out, first = text.splitlines(), [], True
+    for i, l in enumerate(lines):
+        h = PATCH_HEAD.match(l)
+        if not h:
+            continue
+        ind, rest = len(h.group(1)), h.group(2).strip()
+        if rest.startswith('{') and rest.count('{') == rest.count('}'):       # flow style: the whole map on one line
+            for m in FLOW_ENTRY.finditer(rest[1:]):
+                v = STATUS_KEY.search(m.group(2)) or BARE_VALUE.match(m.group(2))
+                if v:
+                    out.append((m.group(1), v.group(1), False))
+            continue
+        block = []
+        for b in lines[i + 1:]:
+            if b.strip() and len(b) - len(b.lstrip()) <= ind:
+                break
+            block.append(b)
+        settles, first = first and not ind and bool(block), first and not (not ind and block)
+        x = 0
+        while x < len(block):
+            m = re.match(r'^([ \t]+)' + NAME + r'(.*)$', block[x])
+            x += 1
+            if m:
+                v, used = status_of(m.group(3), block[x:], len(m.group(1)))
+                x += used
+                if v:
+                    out.append((m.group(2), v, settles))
+    return out
+
+
+def statuses(text):
+    "({company: status}, {companies with a breach}). The patch speaks over the tables; an open status wins over a table's other rows."
+    table, breach, cols = {}, set(), None
+    for l in text.splitlines():
+        cells = [re.sub(r'[*`]', '', MDLINK.sub(r'\1', c)).strip() for c in l.strip().strip('|').split('|')] if l.lstrip().startswith('|') else []
+        if not cells:
+            cols = None
+        elif 'Ticker' in cells and any(COLUMN.fullmatch(c) for c in cells):
+            cols = (cells.index('Ticker'), [i for i, c in enumerate(cells) if COLUMN.fullmatch(c)])
+        elif cols and len(cells) > cols[0] and cells[cols[0]] != 'N/A' and TICKER.fullmatch(cells[cols[0]]):
+            t = cells[cols[0]]
+            for i in cols[1]:
+                if i < len(cells):
+                    s = cells[i]
+                    if is_fail(s):
+                        breach.add(t)
+                    if t not in table or is_open(s) or (not is_open(table[t]) and not is_fail(table[t])):
+                        table[t] = s
+    patch, added = {}, {}
+    for t, v, settles in patch_entries(text):
+        loud = is_open(v) or is_fail(v)
+        if not (loud or v[0].isupper()):
+            continue
+        if settles:
+            if t not in patch or is_open(v) or not is_open(patch[t]):
+                patch[t] = v
+        elif loud and (t not in added or is_open(v)):
+            added[t] = v
+    breach = {t for t in breach if t not in patch} | {t for t, v in list(patch.items()) + list(added.items()) if is_fail(v)}
+    st = {**table, **patch}
+    st.update({t: v for t, v in added.items() if not is_open(st.get(t, ''))})
+    return st, breach
 
 
 def unchecked(text):
     """The companies a weekly report ends without a verdict on. The patch's `screen:` block speaks for each company it names, the Screen
-    column for the rest: two of six real runs left the unrated ones out of the patch, or in a comment there (2026-12-27)."""
-    st, col = {}, None
-    for l in text.splitlines():
-        cells = [re.sub(r'[*`]', '', c).strip() for c in l.strip().strip('|').split('|')] if l.lstrip().startswith('|') else []
-        if not cells:
-            col = None
-        elif 'Ticker' in cells and 'Screen' in cells:
-            col = (cells.index('Ticker'), cells.index('Screen'))
-        elif col and len(cells) > max(col) and TICKER.fullmatch(cells[col[0]]):
-            st[cells[col[0]]] = cells[col[1]]
-    m = re.search(r'^screen:[^\n]*\n((?:[ \t]+[^\n]*\n|[ \t]*\n)+)', text + '\n', re.M)
-    if m:
-        st.update(re.findall(r'^\s+["\']?([A-Z0-9][A-Z0-9.\-]*)["\']?\s*:\s*\{?\s*(?:status\s*:\s*)?["\']?([A-Z][A-Z/·-]*)', m.group(1), re.M))
-    return [t for t, s in st.items() if re.match(OPEN_STATUS, s)]
+    (or Halal) column for the rest: two of six real runs left the unrated ones out of the patch, or in a comment there (2026-12-27)."""
+    return [t for t, s in statuses(text)[0].items() if is_open(s)]
+
+
+def head_lines(text):
+    "(the first line under the title, the other lines that may name the breaches: its paragraph, or the next one)"
+    lines = text.splitlines()
+    t = next((i for i, l in enumerate(lines) if re.match(r'^#{1,6}\s', l)), None)
+    body = lines[t + 1:] if t is not None and lines[t].startswith('# ') else lines
+    i = 0
+    while i < len(body) and (not body[i].strip() or STAMP.match(body[i])):
+        i += 1
+    paras = []
+    while i < len(body) and len(paras) < 2 and not re.match(r'^\s*(?:#|```)', body[i]):
+        p = []
+        while i < len(body) and body[i].strip() and not re.match(r'^\s*(?:#|```)', body[i]):
+            p.append(body[i])
+            i += 1
+        paras.append(p)
+        while i < len(body) and not body[i].strip():
+            i += 1
+    if not paras:
+        return '', []
+    return paras[0][0], paras[0][1:] or (paras[1] if len(paras) > 1 else [])
+
+
+def named(t, s):
+    return re.search(r'(?<![\w.-])' + re.escape(t) + r'(?![\w-])', s) is not None
 
 
 def opening(text):
-    """The unchecked companies that a weekly report does not name before its first section."""
-    m = OPENING.search(re.split(r'^## ', text, maxsplit=1, flags=re.M)[0])
+    "The unchecked companies that the first line under the title does not name, up to the end of its first sentence."
+    m = OPENING.match(head_lines(text)[0])
     said = m.group(1) if m else ''
-    return [t for t in unchecked(text) if not re.search(r'(?<![\w.-])' + re.escape(t) + r'(?![\w-])', said)]
+    said = SENT_END.split(said, maxsplit=1)[0]
+    if re.match(MARKS + r'none\b', said, re.I):
+        said = ''
+    return [t for t in unchecked(text) if not named(t, said)]
+
+
+def breaches_unsaid(text):
+    "The companies with a breach that are not named after the first line's own sentence, in it or in the next line."
+    first, after = head_lines(text)
+    cut = SENT_END.search(first)
+    rest = '\n'.join([first[cut.end():] if cut else ''] + after)
+    return sorted(t for t in statuses(text)[1] if not named(t, rest))
+
+
+def all_passed(text):
+    "The words that say the whole book passed, while a company is unchecked (PROMPTS/W_weekly.md forbids them), or None."
+    if not unchecked(text):
+        return None
+    keep, inlog = [], False
+    for l in text.splitlines():
+        if re.match(r'^\s*#{1,6}\s', l):
+            inlog = bool(LOG_HEAD.match(l))
+        if not inlog:
+            keep.append(l)
+    m = ALL_PASSED.search('\n'.join(keep))
+    return ' '.join(m.group(0).split()) if m else None
 
 
 def run_id(path):
@@ -407,8 +575,8 @@ def reports(paths):
     out = []
     for p in paths:
         if os.path.isdir(p):
-            out += [os.path.join(p, f) for f in os.listdir(p) if f.startswith('RUN_') and f.endswith('.md')
-                    and not f.endswith('-audit.md')]
+            out += [os.path.join(d, f) for d, _, fs in os.walk(p) for f in fs       # dated subfolders too
+                    if f.startswith('RUN_') and f.endswith('.md') and not f.endswith('-audit.md')]
         else:
             out.append(p)
     key = lambda p: (re.search(r'\d{4}-\d{2}-\d{2}', run_id(p)).group(0) if re.search(r'\d{4}-\d{2}-\d{2}', run_id(p))
@@ -424,10 +592,17 @@ def check_runs(paths):
         rd = rederive(text)
         c = count(text)
         day = re.match(r'W-(\d{4}-\d{2}-\d{2})', run_id(p))
-        left = opening(text) if day and day.group(1) >= OPENING_SINCE else []
+        judged = bool(day) and day.group(1) >= OPENING_SINCE
+        left = opening(text) if judged else []
+        hid = breaches_unsaid(text) if judged else []
+        words = all_passed(text) if judged else None
         if left:
-            unsaid += 1
             lines.append(f'  UNSAID  {run_id(p)}: not checked, and not named in a first line `Not checked yet: ...`: {", ".join(left)}')
+        if hid:
+            lines.append(f'  UNSAID  {run_id(p)}: a breach, and not named in the line after the first: {", ".join(hid)}')
+        if words:
+            lines.append(f'  UNSAID  {run_id(p)}: says `{words}` while a company is not checked; give the count')
+        unsaid += bool(left or hid or words)
         for ln, whole, st, got, diffs in rd:
             bad += bool(diffs)
             lines.append(f'  {"DIFFERS" if diffs else "ok     "} {run_id(p)} L{ln}{" (whole run)" if whole else ""}: '
@@ -440,14 +615,17 @@ def check_runs(paths):
         tot['traced'] += tr
         rows.append(f'| {run_id(p)} | {c["cells"]} | {tr} | {rate(c):.1f}% | {len(rd)} | '
                     f'{sum(1 for r in rd if r[4])} |')
+    empty = [p for p in paths if os.path.isdir(p) and not reports([p])]          # nothing read is not a pass
     share = 100.0 * tot['traced'] / tot['cells'] if tot['cells'] else 0.0
     lines += ['', '| Run | cells | traced | sourced-rate | AUDIT lines | differing |', '|---|---|---|---|---|---|'] + rows
     lines.append(f'| all runs | {tot["cells"]} | {tot["traced"]} | {share:.1f}% | | {bad} |')
     lines.append(f'audit check: {bad} AUDIT line(s) differ from their own report' if bad else
                  'audit check: every AUDIT line re-derived exactly')
     if unsaid:
-        lines.append(f'audit check: {unsaid} weekly report(s) do not say first what was not checked')
-    return lines, (1 if bad or unsaid else 0)
+        lines.append(f'audit check: {unsaid} weekly report(s) do not say first what was not checked, or what broke')
+    for p in empty:
+        lines.append(f'audit check: no RUN_*.md report found in {p}')
+    return lines, (1 if bad or unsaid or empty else 0)
 
 
 # ---------------------------------------------------------------- selftest: fixed cases, each a way the count goes wrong
@@ -478,6 +656,27 @@ CASES = [  # (report text, expected (cells, E, LEDGER, CALC, blank, untagged))
      (2, 1, 0, 0, 0, 1)),                                         # a tagged bullet above a table is not its caption
     ("## X1\n- **Eight quarters** ⟨E1, E2⟩\n  of revenue, JPY bn:\n  | Q | Rev |\n  |---|---|\n  | a | 450.0 |\n" + LOG,
      (1, 1, 0, 0, 0, 0)),                                         # ... unless it ends in a colon: then it introduces the table
+    ("## W3 — Evidence the edge is real\n| A | B |\n|---|---|\n| x | 5 |\n" + LOG, (1, 0, 0, 0, 0, 1)),   # not the log
+    ("## X1\n- Sales $1M ⟨E7⟩.\n## 9. Evidence: what was fetched\n- [E7] https://x.example/c \"Sales 1\"\n", (1, 1, 0, 0, 0, 0)),
+    ("## Audit of last week's signals\n| A | B |\n|---|---|\n| x | 5 |\n" + LOG, (1, 0, 0, 0, 0, 1)),     # not the audit
+    ("## AUDIT — whole run\n| A | B |\n|---|---|\n| x | 5 |\n" + LOG, (0, 0, 0, 0, 0, 0)),
+    ("## X1\n- Debt $9M ⟨E7⟩.\n" + LOG + "- [E7] fetch https://x.example/c → HTTP 403 → FAILED, no quote\n",
+     (1, 0, 0, 0, 0, 1)),                                         # a failed fetch defines no id
+    ("## X1\n- Debt $9M ⟨E7⟩.\n" + LOG + "- [E7] https://x.example/c → NOT REACHED\n", (1, 0, 0, 0, 0, 1)),
+    ("## X1\n- Debt $9M ⟨E7⟩.\n" + LOG + "[E7] tool=fetch url=https://x.example/c\n      → FAILED: HTTP 403\n",
+     (1, 0, 0, 0, 0, 1)),                                         # ... on the row's indented line too
+    ("## X1\n- Debt $9M ⟨E7⟩.\n" + LOG + "- [E7] https://x.example/c quote=\"The merger FAILED. Debt 9\"\n",
+     (1, 1, 0, 0, 0, 0)),                                         # the word inside a quote is the source's, not the fetch's
+    ("## X1\n| A | B |\n|---|---|\n| x | kill level 42.5 |\n" + LOG, (1, 0, 0, 0, 0, 1)),   # a level is a figure
+    ("## X1\n| A | B |\n|---|---|\n| x | level 2 |\n" + LOG, (0, 0, 0, 0, 0, 0)),             # ... a numbered level is a label
+]
+# (label, AUDIT line under a table of one E-tagged cell, does it differ). The colon is optional; prose holds no figure.
+LINE_CASES = [
+    ('figures without colons are read', 'AUDIT — cells 4 | E 4 | LEDGER 0 | sourced-rate 100%', True),
+    ('... and pass when they are right', '**AUDIT — Q1: cells 1 | E 1 | LEDGER 0 | CALC 0 | N/A 0 | sourced-rate 100%.**', False),
+    ('a rate without its colon is compared', 'AUDIT — cells: 1 | E-tagged: 1 | sourced-rate 50%', True),
+    ('... and passes when it is right', 'AUDIT — cells: 1 | E-tagged: 1 | sourced rate 100%', False),
+    ("a number in the line's prose is not a figure", 'AUDIT — cells 1 | E/CALC 7 | see the CALC 2 rows and LEDGER 3 below', False),
 ]
 WANT_LINE = 'AUDIT (whole run) — cells: 2 | E-tagged: 1 | LEDGER: 0 | CALC: 1 | blank: 0 | untagged: 0 | sourced-rate: 100.0%'
 
@@ -510,17 +709,72 @@ MUTANTS = {  # each breaks one rule; the selftest must fail on every one
     'no-part-boundary (a table\'s line is checked against the report from its start)':
         ("        prev = i + 1\n", ""),
     'opening-unread (a weekly report that hides an unrated company passes)':
-        ("        if left:\n", "        if False:\n"),
+        ("        unsaid += bool(left or hid or words)", "        unsaid += bool(hid or words)"),
     'opening-anywhere (the line may stand anywhere in the report)':
-        ("OPENING.search(re.split(r'^## ', text, maxsplit=1, flags=re.M)[0])", "OPENING.search(text)"),
+        ("    m = OPENING.match(head_lines(text)[0])", "    m = re.search(OPENING.pattern, text, re.M)"),
     'opening-one-is-enough (one name in the line stands for all)':
         ("    return [t for t in unchecked(text) if not", "    return [] if said else [t for t in unchecked(text) if not"),
     'opening-every-day (a report older than the rule is judged by it)':
-        ("if day and day.group(1) >= OPENING_SINCE else []", "if day else []"),
+        ("day.group(1) >= OPENING_SINCE\n", "True\n"),
     'opening-patch-only (a company the patch leaves out is not seen)':
-        ("            st[cells[col[0]]] = cells[col[1]]\n", "            pass\n"),
+        ("                        table[t] = s\n", "                        pass\n"),
     'opening-table-only (a verdict the patch gives is not seen)':
-        ("    if m:\n        st.update(", "    if False:\n        st.update("),
+        ("    for t, v, settles in patch_entries(text):\n", "    for t, v, settles in []:\n"),
+    'colon-needed (a field written without its colon is not read)':
+        ("        if not m:                                               # the colon", "        if False:                                               # the colon"),
+    'rate-colon-needed (a rate written without its colon is not read)':
+        ("sourced[-_ ]rate\\s*[:=]?\\s*", "sourced-rate\\s*:\\s*"),
+    'prose-figure (a number anywhere in the line is a figure)':
+        ("(r'(?<![\\w-])' if k == 'cells' else FIELD_START)", "r'(?<![\\w-])'"),
+    'run-is-part (`AUDIT RUN` is checked as a part)':
+        ("|all tables|AUDIT RUN\\b'", "|all tables'"),
+    'evidence-word (a heading that holds the word is the log)':
+        ("LOG_HEAD = re.compile(", "LOG_HEAD = re.compile(r'^\\s*#{1,6}\\s.*\\bEVIDENCE\\b', re.I) or ("),
+    'audit-word (a heading that begins with the word is the audit)':
+        ("AUDIT_HEAD = re.compile(", "AUDIT_HEAD = re.compile(r'^\\s*#{1,6}\\s*AUDIT\\b', re.I) or ("),
+    'failed-defines (a failed fetch defines its id)':
+        ("    return ids - bad\n", "    return ids\n"),
+    'level-masked (a level with decimals is a label)':
+        ("[\\s-]?\\d+[a-z]?\\b(?![.,]\\d)',", "[\\s-]?\\d+[a-z]?(?:\\.\\d+)?\\b',"),
+    'last-row-wins (a later row settles an open one)':
+        ("if t not in table or is_open(s) or (not is_open(table[t]) and not is_fail(table[t])):", "if True:"),
+    'status-first-only (the patch status must be the first key)':
+        ("    m = STATUS_KEY.search(rest) or next(filter(None, map(STATUS_KEY.search, kids)), None)\n",
+         "    m = re.match(r'\\{?\\s*status\\s*:\\s*' + VALUE, rest)\n"),
+    'key-as-status (a key is read as the status)':
+        ("""(?![\\w/·-])(?!["']?[ \\t]*:)\'\'\'""", """(?![\\w/·-])\'\'\'"""),
+    'case-exact (a status is matched in capitals only)':
+        ("return re.match(MARKS + OPEN_STATUS, s, re.I) is not None", "return re.match(MARKS + OPEN_STATUS, s) is not None"),
+    'hyphen-exact (ACTIVITY UNRESOLVED needs its hyphen)':
+        ("ACTIVITY[-_\\s]*UNRESOLVED", "ACTIVITY-UNRESOLVED"),
+    'anchored (a mark before the status hides it)':
+        ("return re.match(MARKS + OPEN_STATUS, s, re.I) is not None", "return re.match(OPEN_STATUS, s, re.I) is not None"),
+    'screen-header-only (a Halal column is not read)':
+        ("COLUMN = re.compile(r'(?:screen|halal)", "COLUMN = re.compile(r'(?:screen)"),
+    'link-unread (a linked ticker skips its row)':
+        ("MDLINK.sub(r'\\1', c)", "c"),
+    'slash-unread (a ticker with a slash skips its row)':
+        ("TICKER = re.compile(r'[A-Z0-9][A-Z0-9./\\-]*')", "TICKER = re.compile(r'[A-Z0-9][A-Z0-9.\\-]*')"),
+    'nested-unread (an indented screen block is not read)':
+        ("        h = PATCH_HEAD.match(l)\n        if not h:", "        h = PATCH_HEAD.match(l)\n        if not h or h.group(1):"),
+    'nested-settles (any block settles a company)':
+        ("settles, first = first and not ind and bool(block), ", "settles, first = True, "),
+    'flow-unread (a one-line screen map is not read)':
+        ("            for m in FLOW_ENTRY.finditer(rest[1:]):\n", "            for m in []:\n"),
+    'title-preamble (the line may follow other text)':
+        ("    m = OPENING.match(head_lines(text)[0])", "    m = re.search(OPENING.pattern, re.split(r'^## ', text, maxsplit=1, flags=re.M)[0], re.M)"),
+    'stamp-refused (the low-confidence stamp counts as the first line)':
+        ("or STAMP.match(body[i])", ""),
+    'whole-line-said (every name in the line counts, after `none` too)':
+        ("    said = SENT_END.split(said, maxsplit=1)[0]\n    if re.match(MARKS + r'none\\b', said, re.I):\n        said = ''\n", ""),
+    'breach-unnamed (a breach need not be named)':
+        ("    return sorted(t for t in statuses(text)[1] if not named(t, rest))", "    return []"),
+    'all-passed-allowed (the words stand while one is unchecked)':
+        ("    m = ALL_PASSED.search(", "    m = None and ALL_PASSED.search("),
+    'flat-folder (subfolders are not read)':
+        ("for d, _, fs in os.walk(p) for f in fs", "for d, _, fs in [next(os.walk(p))] for f in fs"),
+    'empty-passes (a folder with no report passes)':
+        ("(1 if bad or unsaid or empty else 0)", "(1 if bad or unsaid else 0)"),
 }
 
 
@@ -536,11 +790,65 @@ OPENING_CASES = [
     ('said only below', 'RUN_W-2027-01-04.md', '', '## W4\n' + _BOTH + _PATCH, 1),
     ('no patch: the table counts', 'RUN_W-2027-01-04-b.md', '', _TABLE, 1),
     ('the patch leaves the unrated out', 'RUN_W-2027-01-04.md', '', _TABLE + '\n' + _PATCH.replace('  EX-B: { status: UNRATED }\n  EX-C: { status: UNRATED }\n', '  # EX-B EX-C: UNRATED, carried\n'), 1),
-    ('the patch settles what the table had open', 'RUN_W-2027-01-04.md', '', _TABLE + '\n' + _PATCH.replace('UNRATED', 'FAIL'), 0),
+    ('the patch settles what the table had open', 'RUN_W-2027-01-04.md', 'Every company held has been checked.\nBreaks a rule: EX-B, EX-C.\n', _TABLE + '\n' + _PATCH.replace('UNRATED', 'FAIL'), 0),
     ('no patch, both named', 'RUN_W-2027-01-04-b.md', _BOTH, _TABLE, 0),
     ('older than the rule', 'RUN_W-2026-01-19.md', '', _PATCH, 0),
     ('another letter', 'RUN_D-2027-01-04.md', '', _PATCH, 0),
     ('all checked', 'RUN_W-2027-01-04.md', 'Every company held has been checked.\n', _PATCH.replace('UNRATED', 'PASS'), 0),
+]
+_W = 'RUN_W-2027-01-04.md'
+_ONE = 'Not checked yet: EX-B. Nothing below says they are allowed.\n'
+_DONE = 'Every company held has been checked.\n'
+
+
+def _patch(*entries):
+    return '## LEDGER PATCH\n```yaml\nscreen:\n  EX-A: { status: PASS }\n' + ''.join(f'  {e}\n' for e in entries) + '```\n'
+
+
+def _tab(status, head='Screen', ticker='EX-B'):
+    return f'## W2\n| Ticker | {head} |\n|---|---|\n| EX-A | PASS |\n| {ticker} | {status} |\n'
+
+
+_OPEN = _patch('EX-B: { status: UNRATED }')
+_BAD = _patch('EX-B: { status: UNRATED }', 'EX-D: { status: FAIL }')
+OPENING_CASES += [
+    ("a later table's PASS does not settle an open row", _W, '', _tab('UNRATED') + _tab('PASS'), 1),
+    ('... the patch does', _W, _DONE, _tab('UNRATED') + _tab('PASS') + _patch('EX-B: { status: PASS }'), 0),
+    ('status is not the first key', _W, '', _patch('EX-B: { screened: 2026-12-01, status: UNRATED }'), 1),
+    ('... and settles the table', _W, _DONE, _tab('UNRATED') + _patch('EX-B: { screened: 2026-12-01, status: PASS }'), 0),
+    ('status is not the first line of a block entry', _W, '', _patch('EX-B:', '  screened: 2026-12-01', '  status: UNRATED'), 1),
+    ('a key is not a status', _W, '', _tab('UNRATED') + _patch('EX-B: { DIC: none, screened: 2026-12-01 }'), 1),
+    ('a title-case status', _W, '', _tab('Unrated'), 1),
+    ('n/a in small letters, in the patch', _W, '', _patch('EX-B: { status: n/a }'), 1),
+    ('a small-letter word that is not a status', _W, _ONE, _tab('UNRATED') + _patch('EX-B: carried'), 0),
+    ('ACTIVITY UNRESOLVED with a space', _W, '', _tab('ACTIVITY UNRESOLVED'), 1),
+    ('... in the patch', _W, '', _patch('EX-B: { status: ACTIVITY UNRESOLVED }'), 1),
+    ('a mark before the status', _W, '', _tab('⚠️ UNRATED'), 1),
+    ('a status that only remembers being unrated', _W, _DONE, _tab('✅ PASS (was UNRATED)'), 0),
+    ('the column is headed Halal', _W, '', _tab('UNRATED', 'Halal'), 1),
+    ('a column about the screen is not its status', _W, _DONE, _tab('n/a', 'Screen date'), 0),
+    ('the ticker is a link', _W, '', _tab('UNRATED', ticker='[EX-B](https://x.example/b)'), 1),
+    ('... named, it passes', _W, _ONE, _tab('UNRATED', ticker='[EX-B](https://x.example/b)'), 0),
+    ('a share class with a slash', _W, '', _tab('UNRATED', ticker='EX-B/A'), 1),
+    ('... named, it passes', _W, 'Not checked yet: EX-B/A.\n', _tab('UNRATED', ticker='EX-B/A'), 0),
+    ('a nested screen block', _W, '', '```yaml\nledger_patch:\n  screen:\n    EX-B: { status: UNRATED }\n```\n', 1),
+    ('a nested block settles nothing', _W, '', _tab('UNRATED') + '```yaml\ntests:\n  screen:\n    EX-B: PASS\n```\n', 1),
+    ('a flow-style screen map', _W, '', '```yaml\nscreen: { EX-A: { status: PASS }, EX-B: { status: UNRATED } }\n```\n', 1),
+    ('... with all passed', _W, _DONE, '```yaml\nscreen: { EX-A: { status: PASS }, EX-B: PASS }\n```\n', 0),
+    ('the line under a preamble', _W, '**Holdings are old.**\n' + _ONE, _OPEN, 1),
+    ("§B8's stamp may stand above it", _W, 'LOW CONFIDENCE — DO NOT ACT: fetch failed (E3)\n\n' + _ONE, _OPEN, 0),
+    ('the line under a ### section', _W, '', '### W2\nPrices.\n\n' + _ONE + _OPEN, 1),
+    ('a name after `none` is not named', _W, 'Not checked yet: none. EX-B is carried.\n', _OPEN, 1),
+    ('a name in the next sentence is not named', _W, 'Not checked yet: EX-C. EX-B is carried.\n', _OPEN, 1),
+    ('a dot inside the sentence does not end it', _W, 'Not checked yet: EX-C (no filing since Dec. 1), EX-B.\n', _OPEN, 0),
+    ('a breach left out of the next line', _W, _ONE + 'No new breach.\n', _BAD, 1),
+    ('the next line names it', _W, _ONE + 'Breaks a rule: EX-D.\n', _BAD, 0),
+    ('... or the next paragraph', _W, _ONE + '\nBreaks a rule: EX-D.\n', _BAD, 0),
+    ('... or the first line after its own sentence', _W, 'Not checked yet: EX-B. EX-D breaks a rule.\n', _BAD, 0),
+    ('a breach only a table shows', _W, _ONE, _tab('UNRATED') + '| EX-D | FAIL |\n', 1),
+    ('all passed while one is unchecked', _W, _ONE, '## W2\nAll holdings passed the screen.\n' + _OPEN, 1),
+    ('the count instead', _W, _ONE, '## W2\nNot all passed: 1 of 2 checked; all 6 price passes ran.\n' + _OPEN, 0),
+    ('all passed once all are checked', _W, _DONE, '## W2\nAll holdings passed.\n' + _patch('EX-B: { status: PASS }'), 0),
 ]
 
 
@@ -588,7 +896,31 @@ def selftest():
     ok += good
     n += 1
     print(f"  {'ok ' if good else 'BAD'} a line without SUSPECT is checked on the figures it states")
+    for label, line, differs in LINE_CASES:
+        rd = rederive('## X1\n| A | B |\n|---|---|\n| x | 5 ⟨E1⟩ |\n\n' + line + '\n' + LOG)
+        good = len(rd) == 1 and bool(rd[0][4]) == differs
+        ok += good
+        n += 1
+        print(f"  {'ok ' if good else 'BAD'} the AUDIT line: {label}")
+    rd = rederive('## X1\n| A | B |\n|---|---|\n| x | 5 ⟨E1⟩ |\n\nAUDIT — cells: 1\nAUDIT RUN — cells 1\n' + LOG)
+    good = [r[1] for r in rd] == [False, True] and not rd[1][4]
+    ok += good
+    n += 1
+    print(f"  {'ok ' if good else 'BAD'} the AUDIT line: `AUDIT RUN` is the whole run's")
     with tempfile.TemporaryDirectory() as d:
+        sub, none = os.path.join(d, 'runs'), os.path.join(d, 'none')
+        os.makedirs(os.path.join(sub, 'week'))
+        os.makedirs(none)
+        f = os.path.join(sub, 'week', _W)
+        for label, paths, head, want in [('a report in a subfolder is read', [sub], '', 1),
+                                         ('... and passes when it is right', [sub], _ONE, 0),
+                                         ('a folder with no report is not a pass', [none], _ONE, 1),
+                                         ('... even beside one that has a report', [sub, none], _ONE, 1)]:
+            open(f, 'w', encoding='utf-8').write('# RUN\n' + head + '\n' + _OPEN)
+            got = check_runs(paths)[1]
+            ok += got == want
+            n += 1
+            print(f"  {'ok ' if got == want else 'BAD'} the folder: {label}")
         for label, name, head, body, want in OPENING_CASES:
             f = os.path.join(d, name)
             open(f, 'w', encoding='utf-8').write('# RUN\n' + head + '\n' + body)

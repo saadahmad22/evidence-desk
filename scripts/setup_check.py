@@ -737,6 +737,16 @@ def hidden_note(fork):
             'and a scheduled run would not see them. In a PRIVATE copy delete that block (SETUP.md §1); in a public one keep it.')
 
 
+def example_note(fork):
+    """One line naming the filled ledgers that still hold an invented `EX-` name, else None. SETUP.md §1's loop drops table rows only, and a
+    first run acts on what is left (a live signal, a price). A note and never a failed check: the test desks are built of `EX-` names."""
+    kept = [p for p in fork.paths() if re.fullmatch(r'LEDGER/(?!CLAUDE\.md$)[^/]+(?<!\.template)\.md', p) and re.search(r'\bEX-', fork.read(p) or '')]
+    if not kept:
+        return None
+    return (f'NOTE {len(kept)} ledger file(s) still hold example lines (`EX-` names), and a first run would act on them: {", ".join(sorted(kept))}. '
+            'Empty them before the first run (SETUP.md §1).')
+
+
 def run(fork, cat, key=None):
     out = []
     for c in CHECKS:
@@ -1062,6 +1072,13 @@ def selftest():
         n_ok += ok_note
         print(f"  {'CAUGHT' if ok_note else 'MISSED'} hidden_note: a filled copy that still ignores its own files is told so; one without "
               f'the block, and the bare template, are not: {notes}')
+        # the ledgers as SETUP.md §1's loop leaves them: an invented name outside a table is named; the templates, CLAUDE.md and an emptied ledger are not
+        px = 'prices:\n  EX-AAA: { px: 1.00 }\n'
+        led = [example_note(Fork(f.get, lambda f=f: list(f))) for f in ({'LEDGER/last_run.md': px, 'LEDGER/last_run.template.md': px, 'LEDGER/CLAUDE.md': px},
+                                                                       {'LEDGER/last_run.md': 'prices: {}\n', 'LEDGER/last_run.template.md': px, 'LEDGER/CLAUDE.md': px})]
+        ok_led = bool(led[0]) and '1 ledger file(s)' in led[0] and 'LEDGER/last_run.md' in led[0] and led[1] is None
+        n_ok += ok_led
+        print(f"  {'CAUGHT' if ok_led else 'MISSED'} example_note: a filled ledger that keeps an invented name is named; templates and an emptied one are not")
         # the rules text: as printed today passes; the set changed since fails and names the command, and that command puts it right; the
         # fork's own package is read before central's; a file without a region is not judged
         fr = Path(tmp) / 'rules'
@@ -1138,7 +1155,7 @@ def selftest():
         ok5 = r5 == [True, True, False]
         n_ok += ok5
         print(f"  {'CAUGHT' if ok5 else 'MISSED'} screen_ledger_current: nothing to take back, the same screen, a new edition: {r5}")
-        total = 10 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
+        total = 11 + len(PLANTS) + len(EXTRA_PLANTS) + len(fills)
         print(f'setup_check selftest: {n_ok}/{total}' + (f'; checks with no plant: {missing}' if missing else ''))
         return 0 if n_ok == total and not missing else 1
     finally:
@@ -1162,9 +1179,9 @@ def main(argv):
     n = [r for _, r in res if r is not None]
     for name, r in res:
         print(f"{'n/a ' if r is None else ('ok  ' if r[0] else 'FAIL')} {name}" + (f': {r[1]}' if r else ': no key or not applicable'))
-    note = hidden_note(Fork.from_dir(argv[0]))
-    if note:
-        print(note)
+    for note in (hidden_note(Fork.from_dir(argv[0])), example_note(Fork.from_dir(argv[0]))):
+        if note:
+            print(note)
     passed = sum(bool(r[0]) for r in n)
     print(f'setup_check: {passed}/{len(n)}')
     return 0 if passed == len(n) else 1

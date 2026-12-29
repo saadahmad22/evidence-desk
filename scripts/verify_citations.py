@@ -13,6 +13,10 @@ verified, and an escaped '<' in a table cell ate the row): a citation is VERIFIE
 appears verbatim (case, punctuation and whitespace normalised) in the page's visible text, on whole words. Otherwise
 the quote is split into overlapping 6-word windows (step 3), matched on whole words too: PARTIAL if at least one
 appears, NOT-FOUND if none. Each rule is here because its absence passed a bad quote:
+  * a match may not start right after "non-", "not-", "no-", "un-" or "anti-" ("Non-interest-bearing" does not hold "Interest-bearing");
+    a number in parentheses is a loss, except one digit or a year; a minus may follow ">" or a quotation mark; a quote's currency sign
+    may not differ from the page's on the same word; an ellipsis may not leave out a not/no/never of a quoted part's own sentence;
+    "2,015.5" is one number; and text no reader sees (SCRIPT, STYLE in any case, display:none, ix:header) is not the page;
   * a third of the windows was once enough, and a splice passed: a sentence about one company, its name swapped for a
     pronoun, matched most of its windows and shipped as verified;
   * a bare substring test let a segment's first or last word match part of a longer one: "must not exceed 3" verified
@@ -105,11 +109,34 @@ def page_text(url):
 TAG = r'<[^>]+>' if os.environ.get('VC_MUTANT') == 'old-tag' else r'<(?=[A-Za-z/!?])[^>]*>'
 
 
+# An element styled display:none, and an inline-XBRL header: in the file, never on the page a reader sees.
+HIDDEN = re.compile(r"""<([a-z][\w:.-]*)\b[^<>]*?\sstyle\s*=\s*(?:"[^"<>]*?(?<![\w-])display\s*:\s*none[^"<>]*"|'[^'<>]*?(?<![\w-])display\s*:\s*none[^'<>]*')[^<>]*(?<!/)>""", re.I)
+
+
+def unhidden(body):
+    """body without its hidden elements. One that is never closed stays: where it ends is not known."""
+    body = re.sub(r'<ix:header\b.*?</ix:header\s*>', ' ', body, flags=re.S | re.I)
+    out, at = [], 0
+    for m in HIDDEN.finditer(body):
+        if m.start() < at:
+            continue
+        depth = 1
+        for t in re.compile(rf'<(/?){re.escape(m[1])}(?=[\s/>])[^<>]*?(/?)>', re.I).finditer(body, m.end()):
+            depth += -1 if t[1] else 0 if t[2] else 1
+            if not depth:
+                out.append(body[at:m.start()])
+                at = t.end()
+                break
+    return ' '.join(out + [body[at:]])
+
+
 def visible(body):
     """A page's visible text, lower-cased. Tags are stripped BEFORE entities are decoded: decoded first, an escaped '<'
     in the text ("Impure Revenue &lt;5%") opened a fake tag that ate every word up to the next '>', and a quote from a
     table cell came back PARTIAL. (Eating text can also join words that were never adjacent.)"""
-    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', body, flags=re.S)
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', body, flags=re.S if MUT == 'upper-script' else re.S | re.I)
+    if MUT != 'hidden-text':
+        t = unhidden(t)
     t = html.unescape(re.sub(TAG, ' ', t))
     return re.sub(r'\s+', ' ', t).lower()
 
@@ -123,23 +150,90 @@ def readable(body):
 
 
 MINUS, POINT = '\ue201', '\ue202'                        # inside a word of nz(): the sign and the decimal mark of a number
-WORD = re.compile(rf'{MINUS}?[^\W_]+(?:{POINT}[^\W_]+)*')
-MUT = os.environ.get('VC_MUTANT')                          # selftest only: one rule of nz() taken out at a time
+NEGATED, OPENS = '\ue203', '\ue204'                      # in front of a word of nz(): it follows "non-"; a sentence begins with it
+MONEY = '$€£¥₩₹'
+SIGNS = str.maketrans({c: f' {chr(0xe210 + i)} ' for i, c in enumerate(MONEY)})   # in front of a word: the currency sign before it
+MARKS = NEGATED + OPENS + ''.join(chr(0xe210 + i) for i in range(len(MONEY)))
+WORD = re.compile(rf'[{MARKS}]|{MINUS}?[^\W_]+(?:{POINT}[^\W_]+)*')
+MUT = os.environ.get('VC_MUTANT')                          # selftest only: one rule taken out at a time
+# a number alone in parentheses is a loss; one digit (a footnote) and a year are not
+LOSS = re.compile(rf'\(\s*([{MONEY}]?)\s*(?!\d(?![\d.,]))(?!(?:19|20)\d\d(?![\d.,]))((?:\d{{1,3}}(?:,\d{{3}})+|\d+)(?:\.\d+)?)\s*%?\s*(?:\)|$)')   # or a quote that stops before the ")"
+STOP = re.compile(r'[.!?]["\'”’)\]]*(?=\s)')
+SHORT = re.compile(r'(?:\b(?:[a-z]|inc|corp|co|ltd|no|vs|st|mr|mrs|ms|dr|approx))$')       # a full stop after these ends no sentence
+NOT = re.compile(r'(?<!\S)(?:not|never|cannot|nor|neither|no(?! \d)|\S*n t)(?!\S)')
 
 
 @functools.lru_cache(maxsize=16)                           # one page is read once, however many quotes it holds
 def nz(s):
     """The words of s, lower-cased, accents and ligatures taken apart (ā = a, ﬁ = fi). A number is ONE word with its sign and its
     decimal mark: read as "0" and "5", "0.5% of revenue" held the quote "5% of revenue", and "2,345,678" held "345,678".
-    A year and the footnote number printed after its full stop ("in 2023.1 The") stay two words."""
+    A year and the footnote number printed after its full stop ("in 2023.1 The") stay two words. A word may carry marks in front
+    (MARKS), which `words` takes off again."""
     s = s.lower()
-    if MUT != 'lost-sign':                                 # a minus right before a number and after a space
-        s = re.sub(r'(?<![^\s(])[-\u2212\u2013][$€£¥]?(?=\d)', f' {MINUS}', s)
+    s = STOP.sub(lambda m: m.group() if SHORT.search(s, max(0, m.start() - 8), m.start()) else m.group() + OPENS, s)
+    if MUT != 'hyphen-prefix':                             # "non-interest", any hyphen, or broken over a line
+        s = re.sub(r'(?<![^\W_])(non|not|no|un|anti)[-\u00ad\u2010-\u2013\u2212]\s*(?=[^\W\d_])', rf'\1 {NEGATED}', s)
+    if MUT != 'paren-loss':
+        s = LOSS.sub(rf' \1 {MINUS}\2 ', s)
+    if MUT != 'lost-sign':                                 # a minus right before a number and after a space, "(", ">" or a quotation mark
+        before = r'\s(' if MUT == 'xbrl-minus' else r'\s(>"\'“”‘’'
+        s = re.sub(rf'(?<![^{before}])[-\u2212\u2013]([{MONEY}]?)(?=\d)', rf' \1{MINUS}', s)
     if MUT != 'cut-number':
+        if MUT != 'year-comma':                            # before the thousands comma goes: "2,015.5" is no year and footnote
+            s = re.sub(rf'(?<![\d,{MONEY}])((?:19|20)\d\d)\.(?=\d{{1,2}}(?!\d))', r'\1 ', s)
         s = re.sub(r'(?<=\d),(?=\d{3}(?!\d))', '', s)
-        s = re.sub(r'(?<!\d)((?:19|20)\d\d)\.(?=\d{1,2}(?!\d))', r'\1 ', s)
+        if MUT == 'year-comma':
+            s = re.sub(r'(?<!\d)((?:19|20)\d\d)\.(?=\d{1,2}(?!\d))', r'\1 ', s)
         s = re.sub(r'(?<=\d)[.,](?=\d)', POINT, s)
-    return ' '.join(WORD.findall(''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))))
+    s = ''.join(c for c in unicodedata.normalize('NFKD', s) if not unicodedata.combining(c))
+    if MUT != 'currency':                                  # a sign after its number ("5 €") counts for the number too
+        s = re.sub(rf'({MINUS}?\d[\d{POINT}]*) ?([{MONEY}])(?!\s*\(?\s*[\d{MINUS}])', r'\2\1\2', s).translate(SIGNS)
+    out, held = [], ''
+    for w in WORD.findall(s):
+        if w in MARKS:
+            held += w
+        else:
+            out.append(held + w)
+            held = ''
+    return ' '.join(out)
+
+
+def words(s):
+    """[(word, its marks)] of s."""
+    return [(w.lstrip(MARKS), w[:len(w) - len(w.lstrip(MARKS))]) for w in nz(s).split()]
+
+
+@functools.lru_cache(maxsize=16)
+def indexed(text):
+    """The page's words: as one string, the word that begins at each place in it, and the words with their marks."""
+    W, at, n = words(text), {}, 0
+    for i, (w, _) in enumerate(W):
+        at[n] = i
+        n += len(w) + 1
+    return ' ' + ' '.join(w for w, _ in W) + ' ', at, W
+
+
+def found(seg, page):
+    """(first word, the word after the last) of every place where seg, a list from `words`, stands on the page: on whole words, not
+    right after "non-", and with no other currency sign than the quote's on any word."""
+    line, at, W = page
+    s = ' ' + ' '.join(w for w, _ in seg) + ' '
+    signs = lambda m: set(m) - {NEGATED, OPENS}
+    k = line.find(s)
+    while k >= 0:
+        i = at[k]
+        if NEGATED not in W[i][1] and all(not signs(q) or not signs(p) or signs(q) & signs(p)
+                                          for (_, q), (_, p) in zip(seg, W[i:i + len(seg)])):
+            yield i, i + len(seg)
+        k = line.find(s, k + 1)
+
+
+def drops_not(W, j, i):
+    """an ellipsis from before word j to before word i leaves out a "not" of the sentence it cuts: the one that goes on at j, or the
+    one that leads to i. A sentence left out whole says nothing here."""
+    opens = [k for k in range(j, min(i + 1, len(W))) if OPENS in W[k][1]]
+    head, tail = (W[j:opens[0]], W[opens[-1]:i]) if opens else (W[j:i], [])
+    return MUT != 'ellipsis-not' and any(NOT.search(' '.join(w for w, _ in part)) for part in (head, tail))
 
 
 # Arabic: a hamza or a madda makes another word (أن "that", إن "indeed"), and quote_scripts takes it off with the vowel marks. Each
@@ -160,18 +254,17 @@ def verdict(quote, text):
         if re.search('[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]', quote):
             quote, text = hamza(quote), hamza(text)
         return qs.verdict(quote, text)
-    on = lambda s, t: f' {s} ' in t                       # whole words: "exceed 3" is not in "exceed 33"
-    norm = f' {nz(text)} '
+    page = indexed(text)
     raw = re.split(r'\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…|\.\s\.\s\.', quote)
-    segs = [nz(s) for s in raw if nz(s)]
-    words = nz(quote).split()
-    wins = [' '.join(words[i:i + 6]) for i in range(0, max(1, len(words) - 5), 3)] if words else []
-    hits = sum(1 for w in wins if on(w, norm))
-    pos = 0
-    for s in segs:                                        # every segment, exactly, and in the page's order: two real
-        i = norm.find(f' {s} ', pos)
-        if i < 0: break
-        pos = i + 1 + len(s)
+    segs = [words(s) for s in raw if nz(s)]
+    W = words(quote)
+    wins = [W[i:i + 6] for i in range(0, max(1, len(W) - 5), 3)] if W else []
+    hits = sum(1 for w in wins if next(found(w, page), None))
+    ends = None                                            # every segment, exactly, and in the page's order: two real
+    for s in segs:                                         # ones once verified swapped round an ellipsis
+        ends = [j for i, j in found(s, page) if ends is None or any(e <= i and not drops_not(page[2], e, i) for e in reversed(ends))]
+        if not ends:
+            break
     else:
         if segs: return 'VERIFIED', hits, len(wins)
     return ('PARTIAL' if hits else 'NOT-FOUND'), hits, len(wins)
@@ -240,8 +333,44 @@ SELFTEST3 = [
 ]
 
 
+# one rule each: a quote that must not pass, then the honest twin that must. Invented text.
+TWINS = [
+    ('Non-interest-bearing deposits were 500 and anti\u2011dilutive shares, broken non\u2010 recurring income.',
+     ['interest-bearing deposits were 500', 'dilutive shares', 'recurring income'],
+     ['Non-interest-bearing deposits were 500', 'non interest bearing deposits', 'bearing deposits were 500', 'deposits were 500']),
+    ('a well - known lender - interest income was low. a long-term lease', [], ['interest income was low', 'term lease']),
+    ('net income (1,205) (35) $ (2,400) for the year (2025) see note (1) here', ['net income 1,205', '(1,205) 35', '2,400 for the year'],
+     ['net income (1,205) (35)', 'net income -1,205', '-$2,400 for the year', 'for the year 2025 see note 1 here', 'net income (1,205']),
+    ('<v>-205000</v> and "-12 units"', ['205000', '12 units'], ['-205000', '-12 units']),
+    ('total debt of €500 million and US$ 70 of cash, 9 £ in fees', ['total debt of $500 million', '€70 of cash', '$9 in fees'],
+     ['total debt of €500 million', 'total debt of 500 million', '$70 of cash', '£9 in fees', 'US $70']),
+    ('debt was 2,015.5 million. the year ended in 2023.1 the company sold it.', ['debt was 2,015'],
+     ['debt was 2,015.5 million', 'the year ended in 2023']),
+    ('the fund is not permitted to hold bonds. it isn\'t, in the u.s. market, a lender of cash. We hold shares. Others do not. Fees are low.',
+     ['the fund is … permitted to hold bonds', 'it … a lender of cash', 'others do … fees are low'],
+     ['the fund is not permitted … bonds', 'we hold shares … fees are low', 'bonds … we hold shares']),
+    ('the board does not approve loans. later: the board does approve loans.', [], ['the board does … approve loans']),
+]
+HIDDEN_PAGE = ('<SCRIPT>var a = "secret one";</SCRIPT><Style>.secret { }</Style><div style="color:red; display: none"><div>secret two</div>'
+               ' secret three</div><ix:header><ix:hidden>secret four</ix:hidden></ix:header><img style="display:none"><p style="display:block">shown five</p></div>')
+
+
+def selftest_twins():
+    checks = []
+    for page, bad, good in TWINS:
+        checks += [(f'refused: {q}', verdict(q, page.lower())[0] != 'VERIFIED') for q in bad]
+        checks += [(f'passes: {q}', verdict(q, page.lower())[0] == 'VERIFIED') for q in good]
+    seen = visible(HIDDEN_PAGE)
+    checks += [('upper-case SCRIPT and STYLE are not text', 'secret one' not in seen and '.secret' not in seen),
+               ('display:none and ix:header are not text', not any(f'secret {w}' in seen for w in ('two', 'three', 'four'))),
+               ('a shown element after them is still text', 'shown five' in seen)]
+    for label, good_ in checks:
+        print(f"  {'ok ' if good_ else 'BAD'} {label}")
+    return sum(g for _, g in checks), len(checks)
+
+
 def selftest():
-    ok = 0
+    ok, t_n = selftest_twins()
     for q, want in SELFTEST3:
         got = verdict(q, ARABIC)[0]
         ok += got == want or (want == 'PARTIAL' and got == 'NOT-FOUND')
@@ -284,7 +413,7 @@ def selftest():
     f_ok, f_n = selftest_files()
     ok += f_ok
     ok += n_ok + s_ok
-    n = len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n + s_n + f_n
+    n = t_n + len(SELFTEST3) + len(SELFTEST2) + len(SELFTEST) + 1 + len(checks) + e_n + n_n + s_n + f_n
     print(f'selftest: {ok}/{n}')
     return 0 if ok == n else 1
 
@@ -300,13 +429,13 @@ def read_pairs(files):
             doc = {'citations': doc}
         for c in doc.get('citations', []):          # flat format: {id, tier, url, quote}; tier is a label and may be left out
             pairs.append((c.get('id') or '?', c.get('tier') or '-', c.get('url') or '', c.get('quote') or ''))
-        for r in doc.get('results', []):             # batch format: any {url, quote} object, keyed by its tier
-            for k, b in r.items():
-                if k != 'secondary' and cited(b):
-                    pairs.append((r.get('id') or '?', k, b.get('url') or '', b.get('quote') or ''))
-            for b in r.get('secondary') or []:
-                if cited(b):
-                    pairs.append((r.get('id') or '?', 'secondary', b.get('url') or '', b.get('quote') or ''))
+        for r in doc.get('results', []):             # batch format: any {url, quote} object, or a list of them, keyed by its tier
+            if MUT != 'flat-row' and cited(r):       # a row flattened to {id, url, quote}
+                pairs.append((r.get('id') or '?', '-', r.get('url') or '', r.get('quote') or ''))
+            for k, v in r.items():
+                for b in v if isinstance(v, list) and (k == 'secondary' or MUT != 'tier-list') else [v]:
+                    if cited(b):
+                        pairs.append((r.get('id') or '?', k, b.get('url') or '', b.get('quote') or ''))
     return pairs
 
 
@@ -365,6 +494,13 @@ def selftest_files():
                                ('flat', [good, dict(two, id='C2')])):
                 rc, n, said = got(doc)
                 checks.append((f'{what} ({shape}) is counted and NOT-FOUND, exit 1', (rc, n) == (1, 2) and 'NOT-FOUND' in said))
+        row = {'id': 'C2', 'url': u, 'quote': 'no such words are there'}
+        for what, doc in (('a list under a tier', {'results': [{'id': 'C1', 'primary': [{'url': u, 'quote': q}, row]}]}),
+                          ('a flattened result row', {'results': [{'id': 'C1', 'primary': {'url': u, 'quote': q}}, row]})):
+            rc, n, _ = got(doc)
+            checks.append((f'{what} is read, and its invented quote exits 1', (rc, n) == (1, 2)))
+            rc, n, _ = got(json.loads(json.dumps(doc).replace(row['quote'], q)))
+            checks.append((f'{what} with a true quote exits 0', (rc, n) == (0, 2)))
         err = io.StringIO()
         try:
             with contextlib.redirect_stderr(err):

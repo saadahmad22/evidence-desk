@@ -13,11 +13,15 @@ Indented lines that follow continue the line above. A value with spaces is doubl
     item_fields, any of those);
   * names a kind (kind=) that no entry in schemas/kinds.json lists among its item kinds;
   * is kind analyst or social without claim=statement (any kind's required_values, in general);
-  * has an access other than public | licensed | paywalled, a url that is not a full http(s) URL, or an empty quote.
+  * has an access other than public | licensed | paywalled, a url that is not a full http(s) URL, or an empty quote;
+  * has a quote= that would be cut: opened by a quotation mark that does not close it, or with a double quote inside it that
+    is not written \\" ;
+  * holds "[E<n>] tool=" (or module=, kind=, url=) where it is not read, as in a table row: no evidence line is left out unsaid.
 A FAILED fetch (`→ FAILED: …`) carries no quote and is not a citation: it is skipped, never refused, since the gap it
-records is a typed N/A in the report. Lines in a fenced block or not, anywhere in the file, are read.
+records is a typed N/A in the report. Lines in a fenced block or not, anywhere in the file, are read, also as a bullet, a numbered
+item or in backticks.
 """
-import json, re, sys, tempfile
+import json, os, re, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +29,10 @@ BASE = ['module', 'kind', 'access', 'url', 'quote', 'as_of']
 ACCESS = {'public', 'licensed', 'paywalled'}
 START = re.compile(r'^\s*\[(E\d+[a-z]?)\]\s+(.*)$')
 PAIR = re.compile(r'([a-z_]+)=("(?:[^"\\]|\\.)*"|\S+)')
+# the same line as a bullet, a numbered item or in backticks: read only with its fields, so that a list of E-ids in prose is not
+WRAPPED = re.compile(r'^\s*(?:(?:[-*+]|\d+[.)])\s+)?(`?)\[(E\d+[a-z]?)\]\s+((?:tool|module|kind|url)=.*)$')
+UNREAD = re.compile(r'\[(E\d+[a-z]?)\][*_`]*\s+(?:tool|module|kind|url)=')
+MUT = os.environ.get('E2C_MUTANT')                         # selftest only: one rule taken out at a time
 
 
 def registry(root=ROOT):
@@ -36,18 +44,37 @@ def registry(root=ROOT):
     return by_item
 
 
-def elines(text):
-    """[(eid, body)] with continuation lines joined."""
+def elines(text, unread=None):
+    """[(eid, body)] with continuation lines joined. unread, a list, gets the E-id of every line that looks like evidence and is
+    neither read as a line of its own nor inside one."""
     out, cur = [], None
     for line in text.splitlines():
-        m = START.match(line)
-        if m:
-            cur = [m.group(1), m.group(2)]; out.append(cur)
+        m, w = START.match(line), None if MUT == 'wrapped-line' else WRAPPED.match(line)
+        if m or w:
+            cur = [m.group(1), m.group(2), ''] if m else [w.group(2), w.group(3), w.group(1)]; out.append(cur)
         elif cur and line.startswith((' ', '\t')) and line.strip() and not line.strip().startswith('```'):
             cur[1] += ' ' + line.strip()
         else:
             cur = None
-    return [tuple(x) for x in out]
+            if unread is not None and MUT != 'unread-line':
+                unread += UNREAD.findall(line)
+    # a line that opened with a backtick loses the one that closes it
+    return [(e, ''.join(body.rsplit('`', 1)) if tick else body) for e, body, tick in out]
+
+
+def miscut(body):
+    """why the quote= of this line would not be read whole, or None."""
+    m = next((m for m in PAIR.finditer(body) if m.group(1) == 'quote'), None)
+    if not m:
+        return None
+    v, rest = m.group(2), body[m.end():]
+    bare = len(v) > 1 and v[-1] == {"'": "'", '‘': '’', '“': '”', '«': '»'}.get(v[0])     # 'p:71.85', one word, is whole
+    if MUT != 'curly-quote' and (v[0] in "“”‘’„«'" and not bare or v[0] == '"' and (len(v) < 2 or v[-1] != '"')):
+        return 'opens with a quotation mark and is not closed by it'
+    # text glued to the closing quote, or one quotation mark left over before the arrow or the next field
+    if MUT != 'inner-quote' and v[0] == '"' and (rest[:1].strip() or re.split(r'→|\s[a-z_]+=', rest)[0].count('"') % 2):
+        return 'has a double quote inside it: write it \\"'
+    return None
 
 
 def fields(body):
@@ -61,9 +88,12 @@ def fields(body):
 def convert(text, by_item):
     """(citations, refusals)."""
     cites, bad = [], []
-    for eid, body in elines(text):
+    unread = []
+    for eid, body in elines(text, unread):
         if re.search(r'→\s*FAILED', body):
             continue
+        if why := miscut(body):
+            bad.append(f'{eid}: the quote {why}')
         f = fields(body)
         miss = [k for k in BASE if not f.get(k)]
         entry = by_item.get(f.get('kind'))
@@ -87,6 +117,7 @@ def convert(text, by_item):
         if not any(b.startswith(eid + ':') for b in bad):
             cites.append({'id': eid, 'tier': f['kind'], 'url': f['url'], 'quote': f['quote'],
                           'module': f['module'], 'access': f['access'], 'as_of': f['as_of']})
+    bad += [f'{eid}: an evidence line that is not read: start the line with [{eid}]' for eid in unread]
     return cites, bad
 
 
@@ -128,6 +159,19 @@ def selftest():
             .replace('claim=statement ', 'platform=ex-site posted_at=2026-01-09 '), 1),
         ('access outside public|licensed|paywalled', good.replace('access=public', 'access=leaked'), 1),
         ('a bare domain, not a full URL', good.replace('url=https://digest.example.org/item/7', 'url=digest.example.org'), 1),
+        ('bulleted, numbered and backticked lines are read', f'- {good}\n2. {good.replace("E12", "E13")}\n`' +
+            good.replace('E12', 'E14') + '`', 0),
+        ('a bulleted line with no as_of is refused', '- ' + good.replace(' as_of=2026-01-14', ''), 1),
+        ('a list of E-ids in prose is not evidence', good + '\n- [E12] shows the second plant', 0),
+        ('an E-line in a table row is refused, never left out', good + '\n| [E15] tool=fetch url=https://x.example.org/y |', 1),
+        ('a quote in curly quotes', good.replace('"EX-CO1 opened a second plant"', '“EX-CO1 opened a second plant”'), 1),
+        ('curly quotes inside straight ones pass', good.replace('a second plant"', 'a “second” plant"'), 0),
+        ('a single-quoted word is whole', good.replace('"EX-CO1 opened a second plant"', "'EX-CO1'"), 0),
+        ('two quoted passages on one line pass as before', good.replace('plant"', 'plant" · "a third"'), 0),
+        ('a quote that is never closed', good.replace('plant"', 'plant'), 1),
+        ('an unescaped inner quote', good.replace('a second', 'a "second"'), 1),
+        ('an unescaped inner quote after a space', good.replace('a second plant', 'a 5" wide plant'), 1),
+        ('an escaped inner quote passes', good.replace('a second', 'a \\"second\\"'), 0),
         ('one bad line refuses the whole file', good + '\n' + good.replace('[E12]', '[E15]').replace(' as_of=2026-01-14', ''), 1),
     ]
     ok = 0
@@ -139,6 +183,8 @@ def selftest():
             cites, bad = convert(text, reg)
             got = 1 if bad or not cites else 0
             wrote_ok = (want == 0) or not out.exists()
+            if 'are read' in label:
+                wrote_ok = [c['id'] for c in cites] == ['E12', 'E13', 'E14'] and cites[-1]['as_of'] == '2026-01-14'
             passed = got == want and wrote_ok
             ok += passed
             print(f"  {'ok ' if passed else 'BAD'} {label}: {'accepted' if not bad else bad[0][:90]}")

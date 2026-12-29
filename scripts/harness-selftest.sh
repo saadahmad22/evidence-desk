@@ -1246,8 +1246,11 @@ VC_MUTANT=lost-hamza python3 -B scripts/verify_citations.py --selftest >"$O" 2>&
 ck $? verify_citations.py "mutant caught: lost-hamza (an Arabic quote with a changed hamza would verify)"
 # verify_citations.py nz() (2026-12-25): a number is one word with its sign and decimal mark ("5% of revenue" verified against a page
 # that says "0.5% of revenue"). One rule out at a time must fail.
-for m in cut-number lost-sign no-pace asks-on xbrl-stripped empty-dropped; do
+for m in cut-number lost-sign no-pace asks-on xbrl-stripped empty-dropped hyphen-prefix paren-loss xbrl-minus ellipsis-not currency year-comma upper-script hidden-text tier-list flat-row; do
   VC_MUTANT=$m python3 -B scripts/verify_citations.py --selftest >"$O" 2>&1; [ $? != 0 ]; ck $? verify_citations.py "mutant caught: $m ($(tail -1 "$O"))"
+done
+for m in wrapped-line unread-line curly-quote inner-quote; do
+  E2C_MUTANT=$m python3 -B scripts/evidence_to_citations.py --selftest >"$O" 2>&1; [ $? != 0 ]; ck $? evidence_to_citations.py "mutant caught: $m ($(tail -1 "$O"))"
 done
 # quote_scripts.py (2026-12-25): quotes in Arabic, Japanese, Chinese, Korean, Russian, letter by letter. Its cases, then one rule out at a time.
 python3 -B scripts/quote_scripts.py --selftest >"$O" 2>&1; ck $? quote_scripts.py "--selftest: $(tail -1 "$O")"

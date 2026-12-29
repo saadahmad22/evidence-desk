@@ -81,7 +81,11 @@ these blocks, on purpose: interactive zsh hands them to the command as arguments
 In this public **template** the un-suffixed files (`INPUTS/portfolio.md`, `INPUTS/standard.md`, `INPUTS/sources.md`, `LEDGER/*.md`, `OPERATOR.md`, `.leak-patterns`) and the weekly briefs (`DIGEST/20*.md`) are gitignored so nobody's positions land here. **In your fork they must be committed** — the routines run from a clone of it and halt on a missing input — so **delete the block between `# --- template-only ignores ---` and `# --- end ---` in `.gitignore`** (`/onboard` Group A q.1b does this). Until you do, every file above is ignored and there is nothing to commit.
 **Read `INPUTS/CLAUDE.md` before editing them**; it is the guide to the only layer you should change. Empty the
 copied ledgers of their `EX-` example rows, keeping every heading and table header (Group 0b of
-`.claude/skills/onboard/SKILL.md` says field by field) — a first run acts on any row it finds.
+`.claude/skills/onboard/SKILL.md` says field by field) — a first run acts on any row it finds. The loop above removes the
+table rows only: signals, prices, theses and rules in other forms are still there. This must print nothing before the first run:
+```bash
+grep -lE '\bEX-' $(ls LEDGER/*.md | grep -vE '\.template\.md$|CLAUDE\.md$')
+```
 
 Then, in order:
 1. **`INPUTS/portfolio.md`** — your holdings, with a real `AS_OF`. Also fill § Constraints; nothing else knows
@@ -110,7 +114,8 @@ must print nothing. Never `git add -A`: it sweeps up whatever else is lying in t
 
 **Check the files before the first run:** `python3 scripts/setup_check.py .` runs every file-only check of the onboarding
 eval (the sets on `SETS:` are in the catalogue, the policy line passes `criteria/evaluate.py --check-policy`, the lock
-parses, the investment-case line is set). Every line must read `ok` or `n/a`.
+parses, the investment-case line is set). Every line must read `ok` or `n/a`. A `NOTE` line is not counted in the
+total, but act on it: it names the ledgers that still hold example lines.
 
 ## 2 · Do one manual run before you schedule anything (10 min)
 
@@ -276,7 +281,8 @@ a push (a commit message, a PR body, a report) is judged as one, and one that na
 - **leaks:** any push whose commits add text matching `.leak-patterns` — every version of every file each pushed
   commit adds or changes, so a leak a later commit deleted is still refused. File and folder names and the
   pushed branch or tag name are matched too (a private fork's own branch names are not). A ticker in lower case is matched in a
-  file name only between underscores (`abcd_study.md`, not `abcd-study.md`). Author, committer and tagger names and emails are not matched. Its limit: it sweeps with the
+  file name only between underscores (`abcd_study.md`, not `abcd-study.md`). A ticker of one to
+  three letters next to an underscore is not matched at all, in capitals or not (`net` would refuse `net_income`): do not name a file so. Author, committer and tagger names and emails are not matched. Its limit: it sweeps with the
   `.leak-patterns` in that clone, so a clone without one (the template itself, or a new clone of a fork that keeps
   it out of git) cannot be swept, and the hook says so on every push;
 - **routine scope:** any push — `main` or a branch — carrying a routine commit that wrote outside what that routine
