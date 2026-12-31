@@ -1,0 +1,792 @@
+{
+ "set": "msx-shariah@0.1.0",
+ "header": {
+  "standard": "Muscat Stock Exchange (MSX), MSX Shariah Services Guide: Shariah Index, Shares Purification & Zakat Services (undated; file created 2026-09-15), screening by IdealRatings on AAOIFI Shariah Standard No. 21",
+  "source": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+  "published": "undated; the file was created 2026-09-15",
+  "verified": "2026-12-30 (every quote from the saved copies as served that day; sha256 of each in citations.json)",
+  "reading": "the English guide https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf and the Arabic guide https://www.msx.om/MSMDOCS/downloads/ar_1701852937820_MSX%20Shariah%20%20Index%20rulebook%20A%20Updated.pdf; on 2026-12-30 the Shariah Index page still offered the rulebook and the list page stated the quarterly data basis; no later edition was seen, and the Exchange states none",
+  "label": "an exchange's screen (Muscat), IdealRatings on SS-21; prints publisher_scope",
+  "publisher_scope": "the publisher applies this screen to MSX-listed securities: every verdict line under this set on another company is the tool's reading applied outside that scope (core §6.2's line form)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "the MSX Shariah Services Guide, p2's standards table and p3's activities (English and Arabic)",
+   "rule": "the standard",
+   "where": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "hierarchy_cites": [
+    "MSX-C31",
+    "MSX-C32",
+    "MSX-C3",
+    "MSX-C33",
+    "MSX-C34"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "the guide's FAQ (pp6-10), which restates AAOIFI's conditions",
+   "rule": "where it differs from p2 the two readings are an open term",
+   "where": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "hierarchy_cites": [
+    "MSX-C6"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "MSX's Shariah Index page and List of Shariah Compliant Companies page",
+   "rule": "currency and data basis only",
+   "where": "https://www.msx.om/page.aspx?b1=Indices&b2=MSX-Indices&mi=9111&ti=MSX-Indices",
+   "hierarchy_cites": [
+    "MSX-C35",
+    "MSX-C36",
+    "MSX-C37"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "the guide declares no tradition beyond AAOIFI Standard 21"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the MSX Shariah Services Guide, or the Exchange naming another provider or standard",
+ "values": [
+  {
+   "block": "B1",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease",
+    "related_party_debt_interest_bearing",
+    "supply_chain_finance_conventional"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued"
+   ],
+   "open_lines": {
+    "term_id": "MSX-Q2",
+    "interim": "both readings: operating_lease and lease_unspecified counted and not counted, decided only where both agree",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "MSX-C1"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_12m_month_end",
+    "spot"
+   ],
+   "window_rule": "all_must_pass",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "interest-bearing loans, over the market value (12-month average, p2), must be under 30%",
+    "related-party interest-bearing debt and conventional supply-chain finance are loans at interest by the general words, so counted"
+   ],
+   "cites": [
+    "MSX-C1",
+    "MSX-C3",
+    "MSX-C6",
+    "MSX-C7",
+    "MSX-C13"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p2, financial standards; p9, FAQ"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "MSX-Q1",
+     "field": "sampling",
+     "term": "B1-B2's measure: p2 has the 12-month average market value, the FAQ the market value of the company's total shares with no window; the average's sampling and end date are not stated",
+     "interim": "the 12-month average on month-end values and the spot market value at the run's price date are computed, and a pass needs both (the design reads a disagreement BORDERLINE; the engine reads FAIL where either is over: never a pass); the 12-month average on daily values is the third reading of the design: the engine has no daily window, so the run computes it beside the verdict and holds the name BORDERLINE where it disagrees",
+     "cites": [
+      "MSX-C3",
+      "MSX-C6"
+     ]
+    },
+    {
+     "term_id": "MSX-Q1",
+     "field": "comparator",
+     "term": "p2 prints < and the Arabic FAQ \"does not reach\"; the English FAQ has \"should not exceed\"",
+     "interim": "< is applied: a ratio of exactly 30% is never a pass",
+     "cites": [
+      "MSX-C3",
+      "MSX-C6",
+      "MSX-C13"
+     ]
+    },
+    {
+     "term_id": "MSX-Q2",
+     "field": "numerator_lines",
+     "term": "B1's lines: \"interest-bearing loans\" (p2), amounts \"borrowed\" with usury (p9); leases are not treated",
+     "interim": "both readings: loans, bonds, convertibles, hybrid (where interest-bearing), finance_lease, related_party_debt_interest_bearing and supply_chain_finance_conventional counted; operating_lease and lease_unspecified computed in and out, decided only where both agree; islamic_financing and sukuk_issued out",
+     "cites": [
+      "MSX-C1",
+      "MSX-C7"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "deposits_interest_bearing",
+    "money_market_funds",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities"
+   ],
+   "excluded_lines": [
+    "cash_islamic_account",
+    "deposits_islamic"
+   ],
+   "open_lines": {
+    "term_id": "MSX-Q2",
+    "interim": "both readings: cash_non_earning (the line a run writes cash to when the filing does not say whether it earns), loans_and_notes_receivable, captive_finance_loans and the lessor lines counted and not counted, decided only where both agree",
+    "lines": [
+     "cash_non_earning",
+     "loans_and_notes_receivable",
+     "captive_finance_loans",
+     "lessor_net_investment_fixed_rent",
+     "fixed_price_instalment_receivable",
+     "mixed_financing_receivables"
+    ]
+   },
+   "open_lines_cites": [
+    "MSX-C2"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_12m_month_end",
+    "spot"
+   ],
+   "window_rule": "all_must_pass",
+   "comparator": "<",
+   "threshold": 0.3,
+   "on_breach": "exclude",
+   "notes": [
+    "investments bearing long or short-term interest, over the market value (12-month average, p2), must be under 30%",
+    "non-earning cash is not an investment bearing interest: a company the filing shows holding only non-earning cash is still computed both ways, because the registry has one line for stated non-earning cash and cash of unstated status",
+    "the FAQ's deposits-only numerator over the spot value is a narrower reading: where p2's lines fail and the FAQ's pass, the design reads BORDERLINE; the engine reads p2's lines (never a pass)",
+    "every pass on this test is held as BORDERLINE (MSX-Q6): the engine cannot test whether the company itself holds interest-bearing bonds or financially preferred shares"
+   ],
+   "cites": [
+    "MSX-C2",
+    "MSX-C3",
+    "MSX-C8",
+    "MSX-C5"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p2, financial standards; p9, FAQ"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "MSX-Q1",
+     "field": "sampling",
+     "term": "B1-B2's measure: p2 has the 12-month average market value, the FAQ the market value of the company's total shares with no window; the average's sampling and end date are not stated",
+     "interim": "the 12-month average on month-end values and the spot market value at the run's price date are computed, and a pass needs both (the design reads a disagreement BORDERLINE; the engine reads FAIL where either is over: never a pass); the 12-month average on daily values is the third reading of the design: the engine has no daily window, so the run computes it beside the verdict and holds the name BORDERLINE where it disagrees",
+     "cites": [
+      "MSX-C3",
+      "MSX-C8"
+     ]
+    },
+    {
+     "term_id": "MSX-Q1",
+     "field": "comparator",
+     "term": "p2 prints < and the Arabic FAQ \"does not reach\"; the English FAQ has \"should not exceed\"",
+     "interim": "< is applied: a ratio of exactly 30% is never a pass",
+     "cites": [
+      "MSX-C3",
+      "MSX-C6",
+      "MSX-C13"
+     ]
+    },
+    {
+     "term_id": "MSX-Q2",
+     "field": "numerator_lines",
+     "term": "B2's lines: \"investments bearing long and short-term interest\" (p2), amounts \"deposited\" with usury (p9); cash of unstated status and receivables are not treated",
+     "interim": "both readings: deposits_interest_bearing of any term, money_market_funds, government_securities, commercial_paper and debt_securities counted; cash whose interest status the filing does not give, loans_and_notes_receivable and the lessor lines computed in and out, decided only where both agree; cash_islamic_account and deposits_islamic out; the FAQ's deposits-only numerator cannot turn a pass",
+     "cites": [
+      "MSX-C2",
+      "MSX-C8"
+     ]
+    },
+    {
+     "term_id": "MSX-Q6",
+     "field": "numerator_lines",
+     "term": "p2's fourth standard, \"Investments in preferred shares and interest-bearing bonds: Not allowed\": the investor's investments or the company's",
+     "interim": "two readings: (a) the company's interest-bearing bonds count in B2, tolerated below 30%, and its preferred shares of others are not tested; (b) any interest-bearing bond or financially preferred share it holds fails it. A pass on (a) with a fail on (b) is BORDERLINE. Reading (b) is unscreened by the engine, so a pass on this test is held as BORDERLINE",
+     "cites": [
+      "MSX-C5"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_late_charges",
+    "rev_impermissible_activity",
+    "rev_weapons",
+    "rev_weapons_controversial",
+    "rev_weapons_nuclear",
+    "rev_defence_non_weapon",
+    "rev_firearms_civilian",
+    "rev_insurance_conventional",
+    "rev_lending_high_cost",
+    "rev_alcohol",
+    "rev_tobacco",
+    "rev_tobacco_retail",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_cinema_film",
+    "rev_music",
+    "rev_pork",
+    "gain_noncompliant_derivatives",
+    "income_other_unexplained"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_readings",
+   "comparator": "<",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "incidental non-compliant income, interest included (operating and non-operating), under 5% of the total income achieved",
+    "income from owning a prohibited item (dividends and equity-method profit from companies this set excludes) is written by the run under rev_impermissible_activity",
+    "a revenue line the filing does not disclose is counted by caution (the FAQ's own rule), under income_other_unexplained; B7 activity revenue counts here, cumulatively",
+    "the design reads exactly 5.00% as BORDERLINE; the engine applies <, so it reads FAIL there, never a pass"
+   ],
+   "cites": [
+    "MSX-C4",
+    "MSX-C3",
+    "MSX-C25",
+    "MSX-C14",
+    "MSX-C9",
+    "MSX-C10",
+    "MSX-C11",
+    "MSX-C24",
+    "MSX-C26"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p2, financial standards; p3; p8; p9, FAQ"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "MSX-Q3",
+     "field": "denominator",
+     "term": "\"total income achieved\" (p2) against \"total revenues\" (p9), neither defined",
+     "interim": "both readings: total revenue, and total revenue plus other income (interest included), decided only where both agree",
+     "cites": [
+      "MSX-C3",
+      "MSX-C9"
+     ]
+    },
+    {
+     "term_id": "MSX-Q3",
+     "field": "comparator",
+     "term": "< on p2 against \"should not exceed\" in the FAQ",
+     "interim": "< is applied, so a share of exactly 5.00% reads FAIL: never a pass",
+     "cites": [
+      "MSX-C3",
+      "MSX-C9"
+     ]
+    },
+    {
+     "term_id": "MSX-Q3",
+     "field": "numerator_lines",
+     "term": "which revenue is non-compliant; undisclosed revenue",
+     "interim": "counted: B7's activity revenue, rev_interest, rev_late_charges (by caution), income from owning a prohibited item, and undisclosed or unexplained revenue (by caution)",
+     "cites": [
+      "MSX-C4",
+      "MSX-C10",
+      "MSX-C11"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "msx-shariah@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_msx.md",
+    "quote": "The guide's four financial standards hold no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "the company's non-compliant revenue, interest included, divided by its number of shares, times the shares held",
+   "who_owes": "the shareholder at the end of the financial period, paid on the final statements; a holder who sold before owes nothing",
+   "gains": "not in the base",
+   "fund_held": {
+    "status": "defined",
+    "rule": "the institution that engages in the activities or manages them disposes; for any other fund held: N/A·NOT SOURCED",
+    "cites": [
+     "MSX-C20"
+    ]
+   },
+   "cites": [
+    "MSX-C15",
+    "MSX-C16",
+    "MSX-C17",
+    "MSX-C18",
+    "MSX-C19",
+    "MSX-C20",
+    "MSX-C14",
+    "MSX-C22"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p6, p7, p8"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "MSX-Q7",
+     "field": "holdings_date",
+     "term": "p8 has the year-end holder pay on the final statements; p5 and example 1 publish a quarterly per-share figure",
+     "interim": "owed by the holder at each fiscal year-end on that year's 10-K; the quarterly figure from each 10-Q printed as information; on an exit after removal, owed on the latest 10-Q",
+     "cites": [
+      "MSX-C16",
+      "MSX-C19",
+      "MSX-C22"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B6",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "sale_timing": {
+    "text": "reviewed quarterly, in March, June, September and December; no deadline for the exit is stated"
+   },
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "exit the investment and dispose of the prohibited income on the closest financial statements",
+    "cites": [
+     "MSX-C22"
+    ]
+   },
+   "notes": [
+    "no buffer is stated"
+   ],
+   "cites": [
+    "MSX-C21",
+    "MSX-C22"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p4; p8"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "test": "revenue_share",
+   "sectors": [
+    "forbidden financial services such as non-takaful insurance, mortgages and traditional banking services",
+    "investments bearing operating or non-operating interest (read by B3)",
+    "cinema",
+    "adult entertainment",
+    "arms and defense",
+    "gambling",
+    "hotels proven to be in violation of Shariah (MSX-Q5)",
+    "music",
+    "alcohol and tobacco",
+    "pork"
+   ],
+   "entries": {
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "text": "the company deals in traditional banking services, mortgages and other interest-based finance",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C24"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "text": "the company deals in non-takaful insurance",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C24"
+     ]
+    },
+    "act_lending_predatory": {
+     "test": "primary_purpose",
+     "text": "the company deals in interest-based lending (financial services \"such as\")",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C24"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "text": "the company deals in cinema",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "text": "the company deals in adult entertainment",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "text": "the company deals in arms and defense",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_weapons_controversial": {
+     "test": "primary_purpose",
+     "text": "the company deals in arms and defense",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_weapons_nuclear": {
+     "test": "primary_purpose",
+     "text": "the company deals in arms and defense",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_defence_non_weapon": {
+     "test": "primary_purpose",
+     "text": "the company deals in arms and defense (defence named)",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_firearms_civilian": {
+     "test": "primary_purpose",
+     "text": "the company deals in arms",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "text": "the company deals in gambling",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "text": "the company deals in music",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "text": "the company deals in alcohol",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "text": "the company deals in tobacco",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "text": "the company deals in pork",
+     "status": "open",
+     "term_id": "MSX-Q4",
+     "readings": [
+      "largest_segment",
+      "described_line"
+     ],
+     "interim": "both readings (§C5): a described line of business in the activity, and only where it is the largest segment; decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C26"
+     ]
+    }
+   },
+   "notes": [
+    "p3 excludes companies dealing in these; incidental revenue below the exclusion counts in B3 (under 5%, cumulative)",
+    "a company whose largest reported segment or a described line of business is a named activity is read on two readings",
+    "hotels: the guide counts only hotels proven to violate Shariah; the alcohol, gambling and adult-entertainment revenue of a hotel counts in B3; the hotel business as an excluded activity has no activity id and is unscreened (MSX-Q5)",
+    "entity scope: consolidated (not stated)"
+   ],
+   "cites": [
+    "MSX-C23",
+    "MSX-C24",
+    "MSX-C25",
+    "MSX-C26",
+    "MSX-C12",
+    "MSX-C3"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p3, prohibited commercial activities"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "MSX-Q4",
+     "field": "test",
+     "term": "p3 excludes \"dealing\" with no threshold; p2 tolerates incidental income under 5%; the FAQ's articles condition cannot be settled from a charter",
+     "interim": "revenue share cumulative with B3 (under 5%), and two readings of an excluded line of business, decided only where both agree",
+     "cites": [
+      "MSX-C23",
+      "MSX-C4",
+      "MSX-C12"
+     ]
+    },
+    {
+     "term_id": "MSX-Q5",
+     "field": "sectors",
+     "term": "the scope of the names: financial services \"such as\", \"arms and defense\", \"hotels proven to be in violation of Shariah\", \"alcohol and tobacco\", \"cinema\"",
+     "interim": "financial services: banking, mortgages, conventional insurance and interest-based lending; arms and defence with civilian firearms; alcohol, tobacco and cinema on every link of the chain; hotels where proven, and another activity the text does not name, are unscreened on that axis, never passed silently",
+     "cites": [
+      "MSX-C24",
+      "MSX-C26"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "msx-shariah@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_msx.md",
+    "quote": "The guide states no counterparty rule."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "msx-shariah@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "no financially preferred share (priority in profit or liquidation); a voting preference is allowed",
+     "cites": [
+      "MSX-C27",
+      "MSX-C28"
+     ]
+    },
+    {
+     "rule": "no preferred shares or interest-bearing bonds (read as the investor's: MSX-Q6)",
+     "cites": [
+      "MSX-C5"
+     ]
+    },
+    {
+     "rule": "no short selling, margin trading or forwards; same-day trading allowed; share lending: —",
+     "cites": [
+      "MSX-C29",
+      "MSX-C30"
+     ]
+    }
+   ],
+   "cites": [
+    "MSX-C27",
+    "MSX-C28",
+    "MSX-C5",
+    "MSX-C29",
+    "MSX-C30"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "p2; p9; p10"
+    ],
+    "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   }
+  },
+  {
+   "block": "B10",
+   "set": "msx-shariah@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_msx.md",
+    "quote": "The guide states no ceiling on cash plus receivables."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "msx-shariah@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_msx.md",
+    "quote": "MSX's quarterly list covers MSX-listed securities only; no published list is carried as a block."
+   }
+  }
+ ]
+}

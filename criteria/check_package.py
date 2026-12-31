@@ -27,6 +27,8 @@ What a package must hold (each refusal names its rule):
              (offline, only that shape is checked; verify_citations.py is the online proof)
              (a layer extending dic-screen may cite a DIC fatwa page REFERENCE does not list, as a publisher-page
              reference only: fetched.on and fetched.sha256 recorded, --online re-fetching it)
+  length     no quote is over 25 words (design/more-sets.md): cut it to the words that carry the value, with an ellipsis for what is
+             left out, and say the rest in `supports` in your own words
   rulings    every ruling named exists as rulings/<slug>.md; every from_repo / hierarchy_reference heading exists in its file
   lines      every line id is in criteria/blocks.json, every denominator and window is in its lists
   b5         b5_label_matches_framework: B5's label is `purification` on a religious set and `disposal` on any other; a
@@ -166,6 +168,14 @@ def joint_blocks_one_verdict(vals):
     return out
 
 
+QUOTE_MAX = 25
+
+
+def quote_words(q):
+    """The words of a quote: whatever stands between spaces and holds a letter or a digit (a bullet or an ellipsis is no word)."""
+    return sum(1 for w in str(q or '').split() if re.search(r'\w', w))
+
+
 def check(pkg):
     pkg = Path(pkg)
     out = []
@@ -194,6 +204,8 @@ def check(pkg):
     for c in cj.get('citations', []):
         if c.get('id') in cits:
             r('quotes', f'citation id {c.get("id")} used twice')
+        if quote_words(c.get('quote')) > QUOTE_MAX:
+            r('length', f'{c.get("id")}: a quote of {quote_words(c.get("quote"))} words; at most {QUOTE_MAX}')
         cits[c.get('id')] = c
     vals = {}
     layer = b.get('extends') or crit.get('extends')
@@ -573,6 +585,7 @@ def selftest():
     b7 = lambda b: next(v for v in b['values'] if v['block'] == 'B7')
     cases = [
         ('a quote not verbatim in its REFERENCE file', lambda b, c: c['citations'][0].update(quote=c['citations'][0]['quote'].replace('30%', '33%')), 'quotes'),
+        ('a quote of 26 words', lambda b, c: c['citations'][0].update(quote=' '.join(['word'] * 26)), 'length'),
         ('a URL the REFERENCE files never cite', lambda b, c: c['citations'][0].update(url='https://example.org/fatwa/1/'), 'quotes'),
         ('a threshold in no quote and no ruling', lambda b, c: b['values'][0].update(threshold=0.25), 'status'),
         ('a term_id with another set\'s prefix', lambda b, c: b['values'][1]['open_lines'].update(term_id='FCNA-Q1'), 'terms'),

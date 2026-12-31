@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.ojk-des",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "Otoritas Jasa Keuangan (OJK, Indonesia), POJK 8/2025 on the Sharia Securities List with PADK 40/PADK.04/2025: interest-based debt at most 45% of total assets (to fall to 33% in stages not yet set), interest and other non-halal income at most 5% of operating revenue plus other income, excluded activities read two ways; DSN-MUI's fatwa texts not fetched, so no purification rule is carried.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "ojk-b3-10"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2025-04+padk40-2025-12",
+  "term_prefix": "OJK",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/ojk-des/0.1.0/evals/eval.py"
+  ]
+ }
+}

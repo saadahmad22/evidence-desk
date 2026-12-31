@@ -1,11 +1,11 @@
 {
- "_note": "Every quote behind sec-srilanka@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/sec-srilanka/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind sec-srilanka@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/sec-srilanka/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "SECLK-C1",
    "tier": "publisher",
    "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
-   "quote": "The following method is reviewed and recommended to the SEC by the six accredited scholars as the most suitable technique to execute the screening for the Sri Lankan market.",
+   "quote": "method is reviewed and recommended to the SEC by the six accredited scholars as the most suitable technique to execute the screening",
    "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -187,7 +187,7 @@
    "id": "SECLK-C15",
    "tier": "publisher",
    "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
-   "quote": "If any such impermissible activity is known but does not constitute their core business, the accredited scholars of the SEC, may or may not consider such businesses to be excluded until their portion of income in the total revenue is proved.",
+   "quote": "impermissible activity … does not constitute their core business … may or may not consider such businesses to be excluded until their portion of income … is proved",
    "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -213,7 +213,7 @@
    "id": "SECLK-C17",
    "tier": "publisher",
    "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
-   "quote": "Impermissible Income includes income from gambling, income from interest based transactions, income from Gharar (Uncertainty) based transactions i.e. derivatives, insurance claim reimbursement from a conventional insurance company, any penalty charged on late payment in credit sale, income from casinos, addictive drugs, alcohol, dividend income from above mentioned businesses or companies which have been declared Shari’ah Non-Compliant",
+   "quote": "Impermissible Income includes income from gambling, income from interest based transactions … income from casinos, addictive drugs, alcohol, dividend income from above mentioned businesses",
    "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -304,7 +304,7 @@
    "id": "SECLK-C24",
    "tier": "publisher",
    "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
-   "quote": "Interest-bearing borrowings, in this case, is classified as any interest-bearing debt including Bonds, TFCs, Commercial Paper, Conventional Bank Loans, Finance Lease, Hire Purchase, issuing preference shares etc.",
+   "quote": "Interest-bearing borrowings … is classified as any interest-bearing debt including Bonds, TFCs, Commercial Paper, Conventional Bank Loans, Finance Lease, Hire Purchase, issuing preference shares",
    "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -343,7 +343,7 @@
    "id": "SECLK-C27",
    "tier": "publisher",
    "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
-   "quote": "Impermissible Investments, include investments in conventional mutual funds, conventional money market instruments, Commercial Paper, interest bearing bank deposits, Bonds, PIBs, FIB, T-Bills, CoIs, CoDs, TFCs, DSCs, NSS, derivatives etc.",
+   "quote": "Impermissible Investments, include investments in conventional mutual funds, conventional money market instruments, Commercial Paper, interest bearing bank deposits, Bonds, PIBs, FIB, T-Bills, CoIs, CoDs",
    "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -421,7 +421,7 @@
    "id": "SECLK-C33",
    "tier": "publisher",
    "url": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
-   "quote": "the accredited scholars by the SEC may look at any exceptions based on the nature of certain industries, that need to be considered specially for the service industry",
+   "quote": "accredited scholars by the SEC may look at any exceptions based on the nature of certain industries, that need to be considered specially",
    "reference": "https://www.sec.gov.lk/wp-content/uploads/2024/09/Directive-on-Whitelist-Indices.pdf",
    "fetched": {
     "on": "2026-12-21",

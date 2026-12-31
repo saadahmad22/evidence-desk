@@ -1,11 +1,11 @@
 {
- "_note": "Every quote behind sc-malaysia-sac@0.1.0's values, from the publisher's own texts, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/sc-malaysia-sac/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind sc-malaysia-sac@0.1.0's values, from the publisher's own texts, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/sc-malaysia-sac/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "SCMY-C1",
    "tier": "scmy",
    "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
-   "quote": "The SAC adopts a two-tier quantitative approach, which applies the single business activity benchmark and the financial ratio benchmarks, in determining the Shariah status of the listed securities.",
+   "quote": "applies the single business activity benchmark and the financial ratio benchmarks, in determining the Shariah status of the listed securities.",
    "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -57,7 +57,7 @@
    "id": "SCMY-C5",
    "tier": "scmy",
    "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
-   "quote": "tobacco, cigarette, electronic cigarettes and their related activities and products; interest income from conventional accounts and instruments (including interest income awarded arising from a court judgement or arbitrator, late payment charges and penalty charges); dividends from Shariah non-compliant investments; Shariah non-compliant entertainment; share trading; stockbroking business; cinema; rental received from Shariah non-compliant activities; and other activities deemed non-compliant according to Shariah principles as determined by the SAC.",
+   "quote": "interest income from conventional accounts and instruments (including interest income awarded arising from a court judgement or arbitrator, late payment charges and penalty charges)",
    "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -70,7 +70,7 @@
    "id": "SCMY-C6",
    "tier": "scmy",
    "url": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
-   "quote": "cash only includes cash and cash equivalent placed in conventional accounts and instruments, whereas cash placed in Islamic accounts and instruments is excluded from the calculation.",
+   "quote": "cash only includes cash and cash equivalent placed in conventional accounts and instruments, whereas cash placed in Islamic accounts and instruments is excluded",
    "reference": "https://www.sc.com.my/development/icm/shariah-compliant-securities/shariah-compliant-securities-screening-methodology",
    "fetched": {
     "on": "2026-12-21",

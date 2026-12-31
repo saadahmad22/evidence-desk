@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind nifty-tasis@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/nifty-tasis/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind nifty-tasis@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/nifty-tasis/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "NTASIS-C1",
@@ -187,7 +187,7 @@
    "id": "NTASIS-C14",
    "tier": "publisher",
    "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
-   "quote": "Companies involved in production or distribution of vulgar entertainment, such as film and other recreational activities where vulgarity, promiscuity is a part and parcel of the business undertaken / promoted",
+   "quote": "Companies involved in production or distribution of vulgar entertainment … where vulgarity, promiscuity is a part and parcel of the business",
    "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -243,7 +243,7 @@
    "id": "NTASIS-C18",
    "tier": "publisher",
    "url": "https://tasis.in/faqquestion/12/10/0/10",
-   "quote": "conventional life insurance, interest based banking, stock broking etc alcohol animation content provider asset mang. services auto finance services banking services diversified financial services exhibition of films hotels and restaurants",
+   "quote": "conventional life insurance, interest based banking, stock broking etc alcohol … auto finance services banking services diversified financial services exhibition of films hotels and restaurants",
    "reference": "https://tasis.in/faqquestion/12/10/0/10",
    "fetched": {
     "on": "2026-12-21",
@@ -257,7 +257,7 @@
    "id": "NTASIS-C19",
    "tier": "publisher",
    "url": "https://tasis.in/faqquestion/12/10/0/10",
-   "quote": "media-broadcasting media-content other asset financing services other fee based financial services other financial services other fund based financial services other recreational & allied services poultry & meat products production & distribution of films securities broking tobacco products tourism",
+   "quote": "media-broadcasting media-content … other fund based financial services other recreational & allied services poultry & meat products production & distribution of films securities broking tobacco products tourism",
    "reference": "https://tasis.in/faqquestion/12/10/0/10",
    "fetched": {
     "on": "2026-12-21",
@@ -285,7 +285,7 @@
    "id": "NTASIS-C21",
    "tier": "publisher",
    "url": "https://tasis.in/faqquestion/12/11/0/12",
-   "quote": "if the income from the non-compliant businesses along with that of the main company, exceeds 3% of the total income of the parent company ‘s income on consolidated basis",
+   "quote": "if the income from the non-compliant businesses along with that of the main company, exceeds 3% of the total income … on consolidated basis",
    "reference": "https://tasis.in/faqquestion/12/11/0/12",
    "fetched": {
     "on": "2026-12-21",
@@ -299,7 +299,7 @@
    "id": "NTASIS-C22",
    "tier": "publisher",
    "url": "https://tasis.in/faqquestion/11/23/0/81",
-   "quote": "this company has made a strategic investment in a non-compliant business whose income if added to the impure income will cross 3% of the total income",
+   "quote": "made a strategic investment in a non-compliant business whose income if added to the impure income will cross 3% of the total income",
    "reference": "https://tasis.in/faqquestion/11/23/0/81",
    "fetched": {
     "on": "2026-12-21",
@@ -506,7 +506,7 @@
    "id": "NTASIS-C37",
    "tier": "publisher",
    "url": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
-   "quote": "NSE Indices Limited has contracted with Taqwaa Advisory and Shariah Investment Solutions (TASIS) to provide the Shariah screens and filter the stocks based on these screens",
+   "quote": "NSE Indices Limited has contracted with Taqwaa Advisory and Shariah Investment Solutions (TASIS) to provide the Shariah screens and filter the stocks",
    "reference": "https://www.niftyindices.com/Methodology/Method_NIFTY_Equity_Indices.pdf",
    "fetched": {
     "on": "2026-12-21",

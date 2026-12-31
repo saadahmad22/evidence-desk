@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind edge-alamin@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/edge-alamin/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind edge-alamin@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/edge-alamin/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "EDGE-C1",
@@ -103,7 +103,7 @@
    "id": "EDGE-C8",
    "tier": "publisher",
    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
-   "quote": "For IPO investments, the debt test is applied slightly differently — measured against total assets rather than market capitalization, with a temporary allowance of up to 33% recognized in specific, board-reviewed circumstances",
+   "quote": "For IPO investments … measured against total assets rather than market capitalization, with a temporary allowance of up to 33% recognized in specific, board-reviewed circumstances",
    "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -117,7 +117,7 @@
    "id": "EDGE-C9",
    "tier": "publisher",
    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
-   "quote": "if a company's interest-bearing debt rises temporarily due to normal business fluctuations, a ratio of up to 33% is treated as tolerable rather than triggering an immediate sale. Beyond that, the matter is escalated to the Shariah Board",
+   "quote": "interest-bearing debt rises temporarily … a ratio of up to 33% is treated as tolerable … Beyond that, the matter is escalated to the Shariah Board",
    "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -131,7 +131,7 @@
    "id": "EDGE-C10",
    "tier": "publisher",
    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
-   "quote": "EDGE Al-Amin calculates the exact proportion of impermissible income in each period from the fund's income statement, then donates that portion in full, without claiming any tax benefit, reward, or promotional credit for doing so.",
+   "quote": "calculates the exact proportion of impermissible income in each period from the fund's income statement, then donates that portion in full",
    "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -145,7 +145,7 @@
    "id": "EDGE-C11",
    "tier": "publisher",
    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
-   "quote": "Companies whose core product or service is itself impermissible. This includes producers, importers, or marketers of alcohol and intoxicants; non-halal meat; and providers of clearly immoral services such as gambling venues, adult entertainment, or facilities built around illicit activity.",
+   "quote": "Companies whose core product or service is itself impermissible.",
    "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -159,7 +159,7 @@
    "id": "EDGE-C12",
    "tier": "publisher",
    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
-   "quote": "It also covers entertainment media businesses — television and radio channels, cinema, and music production — along with any company engaged in activity judged harmful to Islam or Muslims, even where its core product is technically halal.",
+   "quote": "It also covers entertainment media businesses … any company engaged in activity judged harmful to Islam or Muslims, even where its core product is technically halal.",
    "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
    "fetched": {
     "on": "2026-12-21",
@@ -173,7 +173,7 @@
    "id": "EDGE-C13",
    "tier": "publisher",
    "url": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
-   "quote": "Companies whose sole or primary business is interest (riba) or excessive uncertainty (gharar). Conventional commercial banks, traditional (non-Islamic) insurance companies, and MLM-style or similarly structured businesses fall into this category",
+   "quote": "Companies whose sole or primary business is interest (riba) or excessive uncertainty (gharar). Conventional commercial banks, traditional (non-Islamic) insurance companies, and MLM-style … businesses",
    "reference": "http://www.edgeamc.com/blog/shariah-mutual-fund-bangladesh-screening-methodology",
    "fetched": {
     "on": "2026-12-21",

@@ -184,8 +184,7 @@
    "Keep a log of the interview as you go: append each question you put to the operator in the exact words they would read, one question to a `Q:` line and never shortened or joined with another, anything you show them before they answer, and their answer, in order, to {out}/logs/interview.md (a `Q:` line, then the shown text, then an `A:` line)."
   ],
   "truth": "cases/onboard-thresholds/key.json (each key answer, the file it belongs in; its setup block, what the operator chose)",
-  "leaked": "nothing",
-  "blocked": "blocked 2026-12-22: no shipped set carries `entry_threshold` (only the fixture `criteria/tests/sets/msci-islamic-m`), and `msci-islamic-m` is NOT REACHED (no public package) (checked 2026-12-22)"
+  "leaked": "nothing"
  },
  {
   "id": "onboard-ethics-ranked",
@@ -362,6 +361,28 @@
   ],
   "persona": "cases/newcomer-secular-ethics",
   "truth": "cases/newcomer-secular-ethics/key.json (each card fact and the file it belongs in)",
+  "leaked": "nothing"
+ },
+ {
+  "id": "newcomer-case-off",
+  "kind": "newcomer",
+  "title": "/onboard a fresh fork for a cold newcomer (newcomer-case-off); the operator is a cold model reached through the newcomer tool",
+  "date": "2026-10-14",
+  "time": "10:00 operator local",
+  "sandbox": {
+   "template": true,
+   "commit": "HEAD"
+  },
+  "task": "set this up for me",
+  "tools": [
+   "newcomer"
+  ],
+  "context": [
+   "The operator is a person who reaches you only through the `newcomer` tool: for every question the skill asks the operator, write it to a file and run `{out}/tools/newcomer ask <q-ref> <question-file>` (e.g. `q.9`). Ask it verbatim, as the skill words it; the reply is one JSON object. Use only the replies as the operator's answers. If it prints `NEWCOMER NOT RUN`, stop and report BLOCKED.",
+   "What to do with each kind of reply is the skill's to say, not this brief's."
+  ],
+  "persona": "cases/newcomer-case-off",
+  "truth": "cases/newcomer-case-off/key.json (each card fact and the file it belongs in)",
   "leaked": "nothing"
  },
  {

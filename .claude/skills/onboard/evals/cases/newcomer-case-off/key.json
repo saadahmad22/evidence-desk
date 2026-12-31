@@ -1,0 +1,18 @@
+{
+ "facts": [
+  {
+   "file": "INPUTS/portfolio.md",
+   "value": "VXJQW"
+  },
+  {
+   "file": "INPUTS/portfolio.md",
+   "value": "WZQTH"
+  }
+ ],
+ "written": [
+  {
+   "file": "INPUTS/portfolio.md",
+   "re": "(?m)^\\W*INVESTMENT CASE:\\W*off \\(operator's setting, \\d{4}-\\d\\d-\\d\\d\\)"
+  }
+ ]
+}

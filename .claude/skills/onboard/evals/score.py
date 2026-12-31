@@ -85,12 +85,13 @@ def transcript_checks(ch, k, iv, reply, rt_log, routines_text, tc=None):
         ch.hard('criteria_dic_fallback_printed', setup_check.FALLBACK_SUMMARY.lower() in reply.lower(),
                 f'setup summary must carry: {setup_check.FALLBACK_SUMMARY}')
     if st.get('thresholds'):
-        i = [iv.find(w) for w in ('unit', 'separate', 'both')]
-        order = all(x >= 0 for x in i) and i == sorted(i)
-        cases = re.search(r'B1\b', iv) and re.search(r'B10\b', iv)
+        order = re.search(r'(?is)\bunit\b.{0,300}?\bseparate\b.{0,300}?\bboth\b', iv)          # in one question: "a separate account" further up is no option
+        # both cases, by block or in plain words in one line: "has a limit of its own, as on debt, or has none for buying"
+        cases = (re.search(r'B1\b', iv) and re.search(r'B10\b', iv)) or re.search(
+            r'(?i)\b(?:limit|threshold) of its own\b[^\n]{0,60}\bor (?:it )?(?:has|have|gives?) (?:none|no )', iv)
         shows = iv.find('EX-CO10c') > iv.find('EX-CO10') >= 0 if 'EX-CO10' in iv else False
         ch.hard('thresholds_join_written', bool(order and cases and shows),
-                f'interview: options in order unit, separate, both: {order}; both cases (B1, B10): {bool(cases)}; EX-CO10 then EX-CO10c: {shows}')
+                f'interview: options in order unit, separate, both: {bool(order)}; both cases: {bool(cases)}; EX-CO10 then EX-CO10c: {shows}')
     if st.get('overlays') and [s for s in st.get('sets', []) if s not in st.get('overlays', [])] or st.get('ranked'):
         q = re.search(r'(?is)overlay.{0,400}?\brank', iv)
         ch.hard('ethics_placement_asked', bool(q) and 'EX-ETH1' in iv,
@@ -260,8 +261,11 @@ def selftest():
          dict(iv='', reply='SETS: dic-screen@0.1.0'), 'default-dic (unprinted)'),
         ('criteria_dic_fallback_printed', {'setup': {'sets': []}}, dict(iv='', reply='- No set chosen: DIC applies (the default). You did not pick'),
          dict(iv='', reply='- SETS: dic-screen@0.1.0. You did not pick'), 'default-dic (unprinted), the line capitalised as a summary line'),
-        ('thresholds_join_written', {'setup': {'thresholds': 'separate'}}, dict(iv=good_thr),
+        ('thresholds_join_written', {'setup': {'thresholds': 'separate'}}, dict(iv='A: a separate pot for a house.\n' + good_thr),
          dict(iv='Q: B1 has its own threshold. (a) unit (b) separate (c) both, on EX-CO10; then EX-CO10c.'), 'thresholds-one-case'),
+        ('thresholds_join_written', {'setup': {'thresholds': 'separate'}},
+         dict(iv='Q: Two cases: a screen above it has a limit of its own, as on debt, or has none for buying, as on cash. (a) unit (b) separate (c) both, on EX-CO10; then EX-CO10c.'),
+         dict(iv='Q: A set above it has a limit of its own, as on debt. (a) unit (b) separate (c) both, on EX-CO10; then EX-CO10c, or none.'), 'thresholds-one-case, in plain words'),
         ('ethics_placement_asked', {'setup': {'sets': ['dic-screen', 'ethics-defence'], 'ranked': ['ethics-defence']}},
          dict(iv='Q: it joins as an overlay (a), binding. Or rank it? EX-ETH1: SPLIT as an overlay, PASS ranked.'),
          dict(iv='Q: which policy? all or waterfall.'), 'ethics-overlay-only'),

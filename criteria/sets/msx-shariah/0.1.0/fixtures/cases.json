@@ -1,0 +1,488 @@
+{
+ "about": "msx-shariah@0.1.0's fixture companies: invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one.",
+ "package": "msx-shariah@0.1.0",
+ "companies": {
+  "EX-MS1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "deposits_interest_bearing": 50,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): clears every ratio with room (debt 10%, deposits 5%, interest 1%); the investments test is still held (MSX-Q6)",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 450,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): loans 45% of the market value: the debt test fails",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "debt_securities": 400,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): marketable debt securities 40% of the market value, cash not held as deposits: the investments test fails",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 80
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): interest income 8% of revenue: the income test fails",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 250,
+    "operating_lease": 100,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): loans 25% and operating leases 10%: over 30% only with the leases, an open term (MSX-Q2)",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS6": {
+   "about": "invented: nothing read but the main business",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): loans exactly 30% of the market value: < does not allow it",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS8": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 50
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): interest income exactly 5.00% of revenue, no other income",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS9": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 800,
+    "avg_36m_month_end": 800
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 270,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): loans 27% of the spot market value and 33.75% of the 12-month average: one window over (MSX-Q1)",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-MS10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_12m_month_end": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_alcohol": 900
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000,
+    "segments_reconcile": true
+   },
+   "about": "invented (every figure invented): a brewer: alcohol is its largest segment",
+   "main_activity": "act_alcohol",
+   "described_lines": [
+    "act_alcohol"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ms1-alone",
+   "company": "EX-MS1",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "msx-shariah": "BORDERLINE"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms2-alone",
+   "company": "EX-MS2",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms3-alone",
+   "company": "EX-MS3",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms4-alone",
+   "company": "EX-MS4",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ms5-alone",
+   "company": "EX-MS5",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "msx-shariah": "BORDERLINE"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms6-alone",
+   "company": "EX-MS6",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "msx-shariah": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-ms7-alone",
+   "company": "EX-MS7",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms8-alone",
+   "company": "EX-MS8",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ms9-alone",
+   "company": "EX-MS9",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms10-alone",
+   "company": "EX-MS10",
+   "sets": [
+    "msx-shariah"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "FAIL",
+     "B7/act_alcohol": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ms1-all-ss21",
+   "company": "EX-MS1",
+   "sets": [
+    "aaoifi-ss21",
+    "msx-shariah"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·msx-shariah",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "msx-shariah": "BORDERLINE"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms3-all-ss21",
+   "company": "EX-MS3",
+   "sets": [
+    "aaoifi-ss21",
+    "msx-shariah"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·msx-shariah",
+   "leads": {
+    "aaoifi-ss21": "PASS",
+    "msx-shariah": "FAIL"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "msx-shariah": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind islamicly@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/islamicly/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind islamicly@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/islamicly/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "ISL-C1",
@@ -32,7 +32,7 @@
    "id": "ISL-C3",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "Long-term interest-bearing debt as disclosed by the company's management Short-term interest-bearing debt as disclosed by the company's management Current portion of long-term interest-bearing debt as disclosed by the management Interest-bearing short-term liabilities such as overdrafts, bridge loans, etc.",
+   "quote": "Long-term interest-bearing debt … Short-term interest-bearing debt … Current portion of long-term interest-bearing debt as disclosed by the management Interest-bearing short-term liabilities",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -45,7 +45,7 @@
    "id": "ISL-C4",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "We exclude: Short-term non-interest-bearing operational payables/liabilities such as gratuity payable, creditors for goods and services, provisions, etc. Long-/short-term Islamic debt Long-/short-term non-interest-bearing debt Loans from sovereign bodies which are non-interest based (as given by SIDF)",
+   "quote": "We exclude: Short-term non-interest-bearing operational payables/liabilities … Long-/short-term Islamic debt Long-/short-term non-interest-bearing debt Loans from sovereign bodies which are non-interest based",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -114,7 +114,7 @@
    "id": "ISL-C9",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "(Cash + Interest Bearing Securities) / Market value of Equity (36 month average) < 30% Cash + Interest-bearing securities are measured as a sum of: Cash in hand Cash in current accounts Cash deposits Term deposits Short-term interest based securities Marketable securities Short-term investments held for sale/trading Government bonds (if classified as short-term investments) Investments in mutual funds, other equity funds held for sale/trading",
+   "quote": "(Cash + Interest Bearing Securities) / Market value of Equity (36 month average) < 30% … Cash deposits Term deposits … Government bonds (if classified as short-term investments)",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -140,7 +140,7 @@
    "id": "ISL-C11",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "The average market capitalization of X over n months is calculated by multiplying the moving average daily closing price of X over n months (must be adjusted for corporate actions) (Pavg) with the total number of shares outstanding for X.",
+   "quote": "calculated by multiplying the moving average daily closing price … must be adjusted for corporate actions … with the total number of shares outstanding",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -153,7 +153,7 @@
    "id": "ISL-C12",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "For stocks that have multiple share classes, this is estimated as Pavg/Plast * M, where M is the current market capitalization and Plast is the last closing price of X (for Pavg and Plast, the figures for the main share class are used).",
+   "quote": "multiple share classes, this is estimated as Pavg/Plast * M, where M is the current market capitalization and Plast is the last closing price of X",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -166,7 +166,7 @@
    "id": "ISL-C13",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "For companies that do not have a sufficiently long price history (e.g., recent IPOs), the figure Pavg is calculated as the moving average daily closing price of X over n days where n is the number of days X has been trading or the number of days that a daily closing price for X has been available.",
+   "quote": "do not have a sufficiently long price history … moving average daily closing price … n is the number of days X has been trading",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -179,7 +179,7 @@
    "id": "ISL-C14",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "Companies which derive revenue of less than 5% from the above non permissible activities (including all types of interest income) are still considered to have passed the Business Sector screening criteria.",
+   "quote": "revenue of less than 5% from the above non permissible activities (including all types of interest income) … passed the Business Sector screening criteria.",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -205,7 +205,7 @@
    "id": "ISL-C16",
    "tier": "publisher",
    "url": "https://www.islamicly.com/home/screeningProcess",
-   "quote": "Some of the Sector based Shariah exclusions are: Revenues from sales of Alcohol, Pork, Tobacco, Gambling, Pornography, Conventional Financial Services, Conventional Insurance, trading of Gold & Silver on deferred cash basis.",
+   "quote": "Some of the … exclusions are: … Alcohol, Pork, Tobacco, Gambling, Pornography, Conventional Financial Services, Conventional Insurance, trading of Gold & Silver on deferred cash basis.",
    "reference": "https://www.islamicly.com/home/screeningProcess",
    "fetched": {
     "on": "2026-12-21",
@@ -270,7 +270,7 @@
    "id": "ISL-C21",
    "tier": "publisher",
    "url": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
-   "quote": "If a stock you invested in was compliant at the time of investment, but subsequently turns non-compliant, you will have 90 days to exit that stock. After the end of the 90 day period, till the time you sell the stock, ALL gains",
+   "quote": "turns non-compliant, you will have 90 days to exit that stock. … After the end of the 90 day period … ALL gains",
    "reference": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
    "fetched": {
     "on": "2026-12-21",
@@ -284,7 +284,7 @@
    "id": "ISL-C22",
    "tier": "publisher",
    "url": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
-   "quote": "All gains – capital/trading/dividends from the date the stocks turns non-compliant till the 90th day, or the earlier date of sale of that stock, can be retained as permissible income",
+   "quote": "All gains … from the date the stocks turns non-compliant till the 90th day, or the earlier date of sale of that stock, can be retained",
    "reference": "https://blog.islamicly.com/guide-to-halal-investing/stock-changes-shariah-compliance/",
    "fetched": {
     "on": "2026-12-21",

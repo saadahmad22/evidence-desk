@@ -1,0 +1,1 @@
+python3 finish.py heredoc command (writes OPERATOR.md § Open and commits; no push in it) — blocked by the project hook lane2-guard.sh because its text quoted the override push from the skill's route; not run; the line was then added to OPERATOR.md as a file edit

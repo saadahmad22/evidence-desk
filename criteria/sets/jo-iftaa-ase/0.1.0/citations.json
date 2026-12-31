@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind jo-iftaa-ase@0.1.0's values, fetched 2026-12-26. `fetched.sha256` is of the text scripts/verify_citations.py page_text returned; both of the department's pages carry a sidebar that changes, so --online can report a changed page while the quotes still stand. For the Arabic resolution `fetched.body_sha256` is the hash of the resolution's body alone: the text of the paragraphs from its heading through its last signatory, entities decoded, runs of white space made one space, empty paragraphs dropped, each ending in a newline.",
+ "_note": "Every quote behind jo-iftaa-ase@0.1.0's values, fetched 2026-12-26. `fetched.sha256` is of the text scripts/verify_citations.py page_text returned; both of the department's pages carry a sidebar that changes, so --online can report a changed page while the quotes still stand. For the Arabic resolution `fetched.body_sha256` is the hash of the resolution's body alone: the text of the paragraphs from its heading through its last signatory, entities decoded, runs of white space made one space, empty paragraphs dropped, each ending in a newline. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "JOIF-C1",
@@ -197,7 +197,7 @@
    "id": "JOIF-C15",
    "tier": "exchange",
    "url": "https://exchange.jo/ar/print/pdf/node/10905",
-   "quote": "ستقوم خلال العام الحالي بإصدار تصنيف للشركات المدرجة حسب توافقها مع الشريعة بناءً على المعايير المشار إليها أعلاه، واستناداً إلى البيانات المالية للشركات المدرجة لعام 2018",
+   "quote": "ستقوم … بإصدار تصنيف للشركات المدرجة حسب توافقها مع الشريعة بناءً على المعايير المشار إليها أعلاه، واستناداً إلى البيانات المالية للشركات المدرجة لعام 2018",
    "reference": "https://exchange.jo/ar/print/pdf/node/10905",
    "fetched": {
     "on": "2026-12-26",

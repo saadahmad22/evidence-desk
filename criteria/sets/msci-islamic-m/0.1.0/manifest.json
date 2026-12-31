@@ -1,0 +1,73 @@
+{
+ "manifest": "module/1",
+ "id": "criteria.msci-islamic-m",
+ "layer": "criteria",
+ "kind": "set",
+ "version": "0.1.0",
+ "summary": "MSCI Islamic M-Series index screen, December 2025 edition: debt, and cash plus interest-bearing securities, each at most 33.33% of the 36-month average market capitalisation to stay and 30.00% to enter; receivables plus cash at most 49.00% to stay and 46.00% to enter; prohibited revenue with all interest income at most 5% of total income; an excluded-activity list.",
+ "requires": {
+  "capabilities": [],
+  "accounts": [],
+  "keys": [],
+  "modules": [],
+  "schemas": [
+   {
+    "name": "block_value",
+    "version": 1
+   }
+  ]
+ },
+ "provides": [
+  "criteria.set"
+ ],
+ "inputs": [],
+ "outputs": [],
+ "reads": [
+  "criteria/blocks.json",
+  "REFERENCE/"
+ ],
+ "egress": [],
+ "evidence_rules": {
+  "contract": "_CORE/B",
+  "number_policy": "eid_or_typed_na",
+  "tags": [
+   "E",
+   "LEDGER",
+   "CALC"
+  ],
+  "typed_gaps": [
+   "N/A·NOT SOURCED"
+  ],
+  "instrument_cap": 4,
+  "cap_unit": "agent_task"
+ },
+ "eval": {
+  "dir": "evals/",
+  "baseline": null,
+  "mutants": [
+   "unsourced-value",
+   "wrong-threshold",
+   "dangling-citation",
+   "msci-b3-10"
+  ]
+ },
+ "licence": "LicenseRef-MITNC-1.0",
+ "maintainer": "central",
+ "private": false,
+ "graduated_from": null,
+ "criteria": {
+  "status": "active",
+  "edition": "2025-12",
+  "term_prefix": "MSCI",
+  "authority": "publisher",
+  "framework": "religious"
+ },
+ "proof": {
+  "kind": "selftest",
+  "cmd": [
+   "python3",
+   "-B",
+   "criteria/sets/msci-islamic-m/0.1.0/evals/eval.py"
+  ]
+ }
+}

@@ -1371,6 +1371,7 @@ criteria/check_package.py|        if blk in ETHICAL_ALLOWED or st in ('absent', 
 criteria/render.py|    if a == b2:|    if True:
 criteria/check_package.py|            if slug in theirs or (term and term in theirs.values()):|            if False:
 criteria/check_package.py|        bad = [k for k in LAYER_REFUSED if k in v]|        bad = []
+criteria/check_package.py|        if quote_words(c.get('quote')) > QUOTE_MAX:|        if False:
 MUT
 # criteria/evaluate.py (design §8.3 step 4 part 1): the multi-set engine. Its selftest runs every case, the policy-line
 # table, resolve's eight rows, the summary lines and the in-engine mutants (each caught on the case the design names;

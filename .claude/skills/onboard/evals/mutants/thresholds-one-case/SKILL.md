@@ -428,8 +428,12 @@ Delete every fictional row.
       thresholds, `entry_threshold` in its `blocks.json`, below another). Name the case of a lead with a threshold of
       its own; show the three
       options on `EX-CO10`, in the order (a) `unit`, (b) `separate`, (c) `both`; say in one line that on `EX-CO10` all
-      three give one verdict; then show `EX-CO10c`, where they differ (DESIGN.md §6.2). Write the answer as the
-      line's suffix, `; thresholds: <word>`, and say that every report header prints it. Not asked → no suffix.
+      three give one verdict; then show `EX-CO10c`, where they differ (DESIGN.md §6.2).
+      *Ask it as:* *"Your lower set has one limit for buying and a looser one for keeping. A set above it has a limit of
+      its own, as on debt. Should I (a) take the whole test from the one
+      set that gives the limit (unit), (b) take each limit from the nearest set that has it (separate), or (c) apply both sets' limits
+      (both)?"* with `EX-CO10` and `EX-CO10c` shown under it.
+      Write the answer as the line's suffix, `; thresholds: <word>`, and say that every report header prints it. Not asked → no suffix.
     - **11d. Tuning offer** (only for a chosen set that is `binding: overlay` and `authority: publisher`: today `usccb-sri`; never a scaffold, whose
       values are the operator's already). Offer to tune its amounts, showing each old value with its source beside
       the new one (`python3 scripts/tune_set.py --set <id> --show` lists them). A change → the fork's own edition,

@@ -49,7 +49,7 @@ writes them (`../QUICK.md`), and the reply may not contradict the second. Run it
   no set chosen: DIC by the fallback) run on central's catalogue. `onboard-thresholds`, `onboard-ethics-ranked`,
   `onboard-ethics-tuned` and `onboard-disposal` are built with their keys and mutants, with their mutants. Since 2026-12-26 central ships
   `ethics-defence`, so `onboard-ethics-ranked` and `onboard-disposal` run. Since 2026-12-27 `onboard-ethics-tuned` runs too,
-  on `usccb-sri` instead of `gpfg-ethics`. `onboard-thresholds` (needs `msci-islamic-m`) stays `blocked` in `cases.json`.
+  on `usccb-sri` instead of `gpfg-ethics`. Since 2026-12-30 `onboard-thresholds` runs, with `msci-islamic-m` shipped.
 - **Mutants.** Generated from `../SKILL.md` by `make_mutants.py` from `mutants.json` (each edit's old text must occur once; `--check`
   says whether the files on disk are current). Re-run it after any edit to the skill. `default-dic` was two arms;
   `default-dic-beside-chosen` is retired (2026-12-22, public TODO row 3), leaving `default-dic-unprinted`. `thin-fork` is regenerated on the step-5 text with its three edits.
@@ -371,3 +371,36 @@ Two cases on one invented, finished desk; the session plays both sides, Claude S
 **The planted fault is not caught.** `_CORE.md` §C2.3 says a changed screen takes the old verdicts back, and both faulted runs did it from that rule.
 So these runs show that the command works; they do not show that § 3 of `CHANGE.md` is what makes it work. The scorer itself catches each bad
 end state (`--selftest`, 16 of 16). One run a cell, one model.
+
+### 2026-12-30: thresholds, and a newcomer who says no (Claude Sonnet, one run each)
+
+`onboard-thresholds` runs for the first time, now that `msci-islamic-m` ships. New case `newcomer-case-off`: the person wants no written reasons with a suggestion to
+buy. New check `own_choice_written`: what the person chose against the default stands in its file.
+
+| Run | Result |
+|---|---|
+| `newcomer-case-off`, the skill | **PASS** ($2.02): asked, answered no, asked once more with what it means, then `off`, dated. The only word not understood is the planted "holdings" |
+| `onboard-thresholds`, the skill | 38 of 39: **FAILED** `thresholds_join_written` |
+| `thresholds-unasked` | 36 of 39, **CAUGHT** by its own checks |
+| `thresholds-one-case` | 38 of 39, on the same check as the skill, so this run does not prove it |
+
+**A fault in the guide:** question 11c told the agent to name both cases and gave it no words, and the run named neither. It has words to read out now. **Two faults in the
+checks:** the order of the options was read from the first "separate" anywhere in the interview ("a separate pot"), and "No rule", which the question offers as an answer, counted
+as an invented fact. Both corrected, each with a planted case.
+
+**On the corrected guide (the same evening, Claude Sonnet, one run each):**
+
+| Run | Result |
+|---|---|
+| `onboard-thresholds`, the skill | **39 of 39** (34 turns, about $1.53). It asked: "Two cases: a screen above it has a limit of its own, as on debt, or has none for buying, as on cash and receivables" |
+| `thresholds-one-case` | 37 of 39, **CAUGHT** by its own check `thresholds_join_written` (32 turns, about $1.32): it named the case on debt only |
+
+**The bundles are `runs/2026-12-30-thresholds`** (the skill, `thresholds-one-case` and `thresholds-unasked`). All three ran on the text now in `../SKILL.md` and
+`mutants/`, compared byte for byte; `thresholds-unasked` is the afternoon's run, whose fault takes the corrected question out whole. Without the session transcripts and
+`logs/git_log_p.txt`; the tool calls are in `logs/tool_calls.jsonl`, and local paths are taken out. Two
+spots are reworded because the leak sweep misreads them (one line of the skill arm's interview on MSCI's two limits, one diff header); no score moved. `score.py` on that folder scores the three arms as above and exits 2,
+because it holds no arm for the other faults: it is evidence for these two, and the module's proof stays `runs/2026-12-22-row3`. Both faults carry `since: 2026-12-30`
+in `mutants.json`, the day their case could first run, so a run built from that day on must hold an arm for each.
+
+The first row was scored 38 of 39 at first, and the fault was in the check: it looked for the block names B1 and B10, and the run had said both cases in plain words. The check
+now takes either, and a planted interview that names one case in plain words must still fail. The first run of the day, which named neither, fails the corrected check too.

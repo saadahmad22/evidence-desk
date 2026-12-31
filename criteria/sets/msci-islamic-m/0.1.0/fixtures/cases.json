@@ -1,0 +1,938 @@
+{
+ "about": "msci-islamic-m@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. A case with held true is a company already held (the stay thresholds); held false is a new purchase (the entry thresholds). Each case's result is what criteria/evaluate.py computes; criteria/fixture_bar.py refuses a stale one.",
+ "package": "msci-islamic-m@0.1.0",
+ "companies": {
+  "EX-MS1": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): clears all four ratios with room: debt, cash and receivables plus cash at 10%, 10% and 20%, interest 0.5% of total income"
+  },
+  "EX-MS2": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 3400,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): debt 34% of the average market capitalisation: over both lines of B1"
+  },
+  "EX-MS3": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 3200,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): debt 32%: over the 30.00% entry line, under the 33.33% stay line"
+  },
+  "EX-MS4": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 3400,
+    "receivables": 100,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): cash 34%: over both lines of B2; receivables plus cash 35%"
+  },
+  "EX-MS5": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 3150,
+    "receivables": 100,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): cash 31.5%: between the two lines of B2"
+  },
+  "EX-MS6": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 4000,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): receivables plus cash 50%: over both lines of B10"
+  },
+  "EX-MS7": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 3700,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): receivables plus cash 47%: between the two lines of B10"
+  },
+  "EX-MS8": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50,
+    "rev_music": 550
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [
+    "act_music"
+   ],
+   "about": "invented (every figure invented): music revenue 550 and interest 50 are 6% of total income 10000: over the 5% line"
+  },
+  "EX-MS9": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 3000,
+    "cash_non_earning": 3000,
+    "receivables": 1600,
+    "rev_interest": 500
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): debt 30.00%, cash 30.00%, receivables plus cash 46.00% and prohibited revenue 5.00%: at every entry limit"
+  },
+  "EX-MS10": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 3333,
+    "cash_non_earning": 3333,
+    "receivables": 1567,
+    "rev_interest": 50
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): debt 33.33%, cash 33.33% and receivables plus cash 49.00%: at every stay limit"
+  },
+  "EX-MS11": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 2800,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50,
+    "operating_lease": 500
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): loans 28% and an operating lease 5%: 33% with the lease, 28% without (MSCI-Q1)"
+  },
+  "EX-MS12": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50,
+    "rev_music": 100
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [
+    "act_music"
+   ],
+   "about": "invented (every figure invented): a small music line, 1% of revenue, beside another main business (MSCI-Q4)"
+  },
+  "EX-MS13": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50,
+    "rev_insurance_conventional": 9000
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "act_insurance_conventional",
+   "described_lines": [
+    "act_insurance_conventional"
+   ],
+   "about": "invented (every figure invented): a conventional insurer: its main business is excluded"
+  },
+  "EX-MS14": {
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): no market value, balance sheet or revenue read"
+  },
+  "EX-MS15": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 0,
+    "receivables": 100,
+    "rev_interest": 50,
+    "cash_islamic_account": 3400
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): Islamic-account cash 34% of the average market capitalisation: B2 turns on the country (MSCI-Q2)"
+  },
+  "EX-MS16": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 2000,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50,
+    "related_party_debt_interest_bearing": 800,
+    "supply_chain_finance_conventional": 600
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): loans 20%, related-party debt 8% and supplier finance 6%: 34% of total debt, over only when every debt line is counted"
+  },
+  "EX-MS17": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 2000,
+    "receivables": 100,
+    "rev_interest": 50,
+    "money_market_funds": 1400
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): cash 20% and money market funds 14%: 34% of cash and interest-bearing securities"
+  },
+  "EX-MS18": {
+   "shares": 1000,
+   "price": 10.0,
+   "mcap": {
+    "spot": 10000,
+    "avg_36m_month_end": 10000
+   },
+   "total_assets": 12000,
+   "lines": {
+    "loans": 1000,
+    "cash_non_earning": 1000,
+    "receivables": 1000,
+    "rev_interest": 50,
+    "rev_lending_high_cost": 3000
+   },
+   "revenue": {
+    "total": 9900,
+    "other_income": 100
+   },
+   "main_activity": "other",
+   "described_lines": [],
+   "about": "invented (every figure invented): a lender: high-interest lending revenue 3000 of total income 10000, over the 5% line"
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-ms1-new",
+   "company": "EX-MS1",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms2-new",
+   "company": "EX-MS2",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms3-new",
+   "company": "EX-MS3",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms4-new",
+   "company": "EX-MS4",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms5-new",
+   "company": "EX-MS5",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms6-new",
+   "company": "EX-MS6",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ms7-new",
+   "company": "EX-MS7",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ms8-new",
+   "company": "EX-MS8",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_music": "ACTIVITY-UNRESOLVED",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms9-new",
+   "company": "EX-MS9",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms10-new",
+   "company": "EX-MS10",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-ms11-new",
+   "company": "EX-MS11",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "BORDERLINE",
+   "leads": {
+    "msci-islamic-m": "BORDERLINE"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "BORDERLINE",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms12-new",
+   "company": "EX-MS12",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "msci-islamic-m": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_music": "ACTIVITY-UNRESOLVED",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms13-new",
+   "company": "EX-MS13",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_insurance_conventional": "FAIL",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms14-new",
+   "company": "EX-MS14",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "msci-islamic-m": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B2/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND",
+     "B10/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-ms15-new",
+   "company": "EX-MS15",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "BORDERLINE",
+   "leads": {
+    "msci-islamic-m": "BORDERLINE"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "BORDERLINE",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms16-new",
+   "company": "EX-MS16",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms17-new",
+   "company": "EX-MS17",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "FAIL",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms18-new",
+   "company": "EX-MS18",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": false,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms2-held",
+   "company": "EX-MS2",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": true,
+   "combined": "FAIL",
+   "leads": {
+    "msci-islamic-m": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms3-held",
+   "company": "EX-MS3",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": true,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms5-held",
+   "company": "EX-MS5",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": true,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms7-held",
+   "company": "EX-MS7",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": true,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms10-held",
+   "company": "EX-MS10",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": true,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms11-held",
+   "company": "EX-MS11",
+   "sets": [
+    "msci-islamic-m"
+   ],
+   "policy": "single",
+   "held": true,
+   "combined": "PASS",
+   "leads": {
+    "msci-islamic-m": "PASS"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-ms3-held-beside-aaoifi",
+   "company": "EX-MS3",
+   "sets": [
+    "msci-islamic-m",
+    "aaoifi-ss21"
+   ],
+   "policy": "all",
+   "held": true,
+   "combined": "SPLIT·aaoifi-ss21",
+   "leads": {
+    "msci-islamic-m": "PASS",
+    "aaoifi-ss21": "FAIL"
+   },
+   "tests": {
+    "msci-islamic-m": {
+     "B1/ratio": "PASS",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B10/ratio": "PASS"
+    },
+    "aaoifi-ss21": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "N/A·NOTFOUND"
+    }
+   }
+  }
+ ]
+}

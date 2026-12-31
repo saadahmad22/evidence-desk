@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind fcna@0.1.0's values: URL + verbatim pair from the Council fatwa of 2024-10-27, each taken from the REFERENCE file named in `reference`, which already cites that page. Only the fatwa's own Opinion section is FCNA's ruling (REFERENCE/fcna_ruleset_2026-09-02.md §1.2-§1.3); its description of AAOIFI's exception is not quoted for any value. Run: python3 scripts/verify_citations.py criteria/sets/fcna/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind fcna@0.1.0's values: URL + verbatim pair from the Council fatwa of 2024-10-27, each taken from the REFERENCE file named in `reference`, which already cites that page. Only the fatwa's own Opinion section is FCNA's ruling (REFERENCE/fcna_ruleset_2026-09-02.md §1.2-§1.3); its description of AAOIFI's exception is not quoted for any value. Run: python3 scripts/verify_citations.py criteria/sets/fcna/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {"id": "FCNA-C1", "tier": "fcna", "url": "https://fiqhcouncil.org/investing-in-stocks/",
    "quote": "The company's interest-bearing loans must be less than 30% of the company's market value.",
@@ -17,10 +17,10 @@
    "quote": "Transactions should be limited to common shares only, and not preferred shares.",
    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "supports": "B9: common shares only"},
   {"id": "FCNA-C6", "tier": "fcna", "url": "https://fiqhcouncil.org/investing-in-stocks/",
-   "quote": "Transactions should be limited to spot trading of the actual shares only. Contracts for Differences (CFDs), margin trading, short selling, futures, forwards, options, and other derivatives are not permissible.",
+   "quote": "limited to spot trading of the actual shares only. … (CFDs), margin trading, short selling, futures, forwards, options, and other derivatives are not permissible.",
    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "supports": "B9: spot only; no CFDs, margin, short selling or derivatives"},
   {"id": "FCNA-C7", "tier": "fcna", "url": "https://fiqhcouncil.org/investing-in-stocks/",
-   "quote": "our council has determined that purification is required by whoever owned the share at any time during the financial period, prorating and disposing of the unlawful revenue per share based on the number of days of ownership.",
+   "quote": "purification is required by whoever owned the share … during the financial period … unlawful revenue per share based on the number of days of ownership.",
    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "supports": "B5: unlawful revenue per share, pro rata by days owned, owed by any holder in the period"},
   {"id": "FCNA-C8", "tier": "fcna", "url": "https://fiqhcouncil.org/investing-in-stocks/",
    "quote": "The latest available financial statements of the company should be used to apply these rulings.",
@@ -32,10 +32,10 @@
    "quote": "However, if all the assets of the company become debts, then the rulings of selling debts must be adhered to.",
    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "supports": "B4 absent: liquidity is handled qualitatively, at an absolute limit, not by a floor"},
   {"id": "FCNA-C11", "tier": "fcna", "url": "https://fiqhcouncil.org/investing-in-stocks/",
-   "quote": "The default ruling of dealing in the shares of mixed companies is prohibition, as decided by the International Islamic Fiqh Academy and the Islamic Fiqh Council of the Muslim World League.",
+   "quote": "The default ruling of dealing in the shares of mixed companies is prohibition, as decided by the International Islamic Fiqh Academy … Islamic Fiqh Council",
    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "supports": "hierarchy: what the fatwa cites (T2)"},
   {"id": "FCNA-C12", "tier": "fcna", "url": "https://fiqhcouncil.org/investing-in-stocks/",
-   "quote": "Common shares participate in both profit and loss and are permissible. Preferred shares participate only in profit and do not bear loss, and they are impermissible.",
+   "quote": "Common shares … are permissible. Preferred shares participate only in profit and do not bear loss, and they are impermissible.",
    "reference": "REFERENCE/fcna_ruleset_2026-09-02.md", "supports": "B9: why common shares only"}
  ]
 }

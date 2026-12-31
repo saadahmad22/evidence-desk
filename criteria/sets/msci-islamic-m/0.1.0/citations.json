@@ -1,0 +1,439 @@
+{
+ "_note": "Every quote behind msci-islamic-m@0.1.0's values, from MSCI's methodology read 2026-12-30. MSCI limits reuse of its text: quotes are short and only what a block cites. `fetched.sha256` is of the text scripts/verify_citations.py makes of the PDF; `file_sha256` is of the PDF. Run: python3 scripts/verify_citations.py criteria/sets/msci-islamic-m/0.1.0/citations.json.",
+ "citations": [
+  {
+   "id": "MSCI-C1",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "index uses Average Market Capitalization as the",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "the set screens the M-Series (p. 3, section 1)"
+  },
+  {
+   "id": "MSCI-C2",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "Existing constituents of the MSCI Islamic M-Series Indexes will be retained if all three financial ratios do not exceed",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "the stay test: at or below the Financial Ratio Threshold (p. 8, section 2.2.2)"
+  },
+  {
+   "id": "MSCI-C3",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "will be deemed compliant with financial ratio screening if all three financial ratios do not exceed the Entry Buffer thresholds",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "the entry test for a security not already a constituent (p. 7, section 2.2.2)"
+  },
+  {
+   "id": "MSCI-C4",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "Total Debt 30.00% 33.33% Sum of a company’s cash and interest-bearing securities 30.00% 33.33%",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B1 and B2: entry 30.00%, stay 33.33% (p. 8, M-Series table)"
+  },
+  {
+   "id": "MSCI-C5",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "accounts receivables and cash 46.00% 49.00%",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B10: entry 46.00%, stay 49.00% (p. 8, M-Series table)"
+  },
+  {
+   "id": "MSCI-C6",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "Sharia compliant debt and Sharia compliant instruments will be excluded from Total Debt",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "compliant debt and instruments leave the B1 and B2 numerators (p. 6, section 2.2)"
+  },
+  {
+   "id": "MSCI-C7",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "applied to the following countries: Gulf Cooperation Council (GCC) Countries (Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and United Arab Emirates)",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "the exclusion is by country; the list goes on: Bangladesh, Egypt, Indonesia, Malaysia, Pakistan, Turkey (p. 6)"
+  },
+  {
+   "id": "MSCI-C8",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "market capitalization of the last 36 months prior to the rebalancing",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "the denominator: the average of month-end market capitalisation over 36 months (p. 6)"
+  },
+  {
+   "id": "MSCI-C9",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "fewer than 36 months of available data, the calculation includes the months where the data is available",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "a shorter history is averaged over the months there are (p. 6)"
+  },
+  {
+   "id": "MSCI-C10",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "directly active in, or derive more than 5% of their revenue",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B7: direct activity; B3: more than 5% of revenue, cumulatively (p. 4, section 2.1)"
+  },
+  {
+   "id": "MSCI-C11",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "(Sum of Revenue from prohibited activities including Interest Income) / (Total Income)",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B3: the ratio (p. 4, footnote 4)"
+  },
+  {
+   "id": "MSCI-C12",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "Total Income is defined as Total Earnings including Revenue and Interest Income. Interest Income includes both operating and non-operating Interest Income",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B3: the denominator, and all interest income counted (p. 4, footnote 4)"
+  },
+  {
+   "id": "MSCI-C13",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "distillers, vintners and producers of alcoholic beverages",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "alcohol (p. 4)"
+  },
+  {
+   "id": "MSCI-C14",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "cigarettes and other tobacco products manufacturers and retailers",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "tobacco, makers and retailers (p. 4)"
+  },
+  {
+   "id": "MSCI-C15",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "manufacture and retail of cannabis or cannabis related products except those used for medical or pharmaceutical purpose",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "cannabis, medical and pharmaceutical use excepted (p. 4)"
+  },
+  {
+   "id": "MSCI-C16",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "companies involved in the manufacture and retail of pork products",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "pork (p. 4)"
+  },
+  {
+   "id": "MSCI-C17",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "commercial banks involved in retail banking, corporate lending, investment banking",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "conventional financial services: banking (p. 4)"
+  },
+  {
+   "id": "MSCI-C18",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "providers of financial services, including insurance, capital markets and specialized finance",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "conventional financial services: insurance and the rest (p. 4)"
+  },
+  {
+   "id": "MSCI-C19",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "manufacturers of military aerospace and defense equipment, parts or products, including defense electronics and space equipment",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "defence and weapons (p. 5)"
+  },
+  {
+   "id": "MSCI-C20",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "owners and operators of casinos and gaming facilities",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "gambling (p. 5)"
+  },
+  {
+   "id": "MSCI-C21",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "producers and distributors of music and musical instruments",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "music (p. 5)"
+  },
+  {
+   "id": "MSCI-C22",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "Companies operating hotels in predominantly Islamic countries that offer Sharia compliant activities are not",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "hotels are excluded, with this exception (p. 5, footnote 7)"
+  },
+  {
+   "id": "MSCI-C23",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "companies engaged in the production, distribution and screening of movies and television shows",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "cinema and broadcasting (p. 5)"
+  },
+  {
+   "id": "MSCI-C24",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "owners and operators of adult entertainment products and activities",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "adult entertainment (p. 5)"
+  },
+  {
+   "id": "MSCI-C25",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "Islamic Financial Institutions (as defined in Appendix 3) will not be subject to the Business Activity Screening",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "an exemption this package does not take (p. 4; the sentence goes on to the ratio screen)"
+  },
+  {
+   "id": "MSCI-C26",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "financial ratios described in the following sections are considered non-compliant",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "a security without enough information is non-compliant (p. 4)"
+  },
+  {
+   "id": "MSCI-C27",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "this proportion must be deducted from the dividend paid out to shareholders and given to charity",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B5: who gives what (p. 8, section 2.3)"
+  },
+  {
+   "id": "MSCI-C28",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "(Total Income – (Revenue from prohibited activities + Interest Income)) / (Total Income)",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B5: the dividend adjustment factor (p. 8)"
+  },
+  {
+   "id": "MSCI-C29",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "The “dividend adjustment factor” is updated quarterly as part of the Business Activity Screening",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B5: the factor is renewed each quarter (p. 8)"
+  },
+  {
+   "id": "MSCI-C30",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "on a quarterly basis at the Quarterly Index Review",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "B6: every security is reassessed each quarter (p. 9, section 3.1)"
+  },
+  {
+   "id": "MSCI-C31",
+   "tier": "publisher",
+   "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "quote": "MSCI generally uses the most recent available data from company filings",
+   "reference": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "2563b1504b261a7f15287f851ea834b65622981308fa9104dbc91ef633d8a6ac",
+    "via": "scripts/verify_citations.py page_text (pdftotext)",
+    "file_sha256": "c2fb7c764e5964ebd8f4534f385d18373c376733bf83610402bb6b3746d4eefb"
+   },
+   "supports": "the statements used at a review (p. 9, section 3.1.1)"
+  }
+ ]
+}

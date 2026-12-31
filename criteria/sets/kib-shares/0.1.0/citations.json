@@ -1,11 +1,11 @@
 {
- "_note": "Every quote behind kib-shares@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/kib-shares/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind kib-shares@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/kib-shares/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "KIB-C1",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": "ونح ـوه‪.‬‬ ‫ً ـا قصي ـرَ األج ـل‪%33 ،‬‬ ‫ً ـا طوي ـلَ األج ـل أم قرض‬ ‫ـي المبل ـغ المقت ـرض بالرب ـا؛ س ـواء أكان قرض‬ ‫‪ -2‬أال يبل ـغ إجمال ُّ‬ ‫مـن القيمـة السـوقية (‪ )market cap‬لمجمـوع أسـهم الشـركة‪ ،‬علمً ـا بـأن االقتـراضَ بالربـا حـرامٌ مهمـا كان‬ ‫مبلغـه",
+   "quote": "األج ـل‪%33 … المبل ـغ المقت ـرض بالرب ـا؛ … أال يبل ـغ إجمال ُّ‬ ‫مـن القيمـة السـوقية (‪ )market cap‬لمجمـوع أسـهم الشـركة‪ … االقتـراضَ بالربـا حـرامٌ مهمـا كان‬ ‫مبلغـه",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -18,7 +18,7 @@
    "id": "KIB-C2",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": "أال يبل ـغ إجمال ـي المبل ـغ الم ـودع بالرب ـا؛ س ـواء أكان ـت م ـدة اإلي ـداع قصي ـرة أو متوس ـطة أو طويل ـة‪%33 ،‬‬ ‫مــن القيمــة الســوقية (‪ )market cap‬لمجمــوع أســهم الشــركة‪ .‬علمً ــا بــأن اإليــداعَ بالربــا حــرامٌ مهمــا كان‬ ‫مبلغ ـه",
+   "quote": "أال يبل ـغ إجمال ـي المبل ـغ الم ـودع بالرب ـا؛ … طويل ـة‪%33 … ‫مــن القيمــة الســوقية (‪ )market cap‬لمجمــوع أســهم الشــركة‪",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -31,7 +31,7 @@
    "id": "KIB-C3",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": " -4‬أن ال يتجــاوز مقــدار اإليــراد الناتــج مــن عنصــر محــرم نســبة ‪ %5‬مــن إجمالــي إيــرادات الشــركة؛ ســواء‬ ‫أكان هـذا اإليـراد ناتجً ـا عـن ممارسـة نشـاط محـرم أم عـن تملـك لمحـرم‪ .‬وإذا لـم يتـم اإلفصـاح عـن بعـض‬ ‫اإلي ـرادات‪ ،‬فيجته ـد ف ـي معرفته ـا ويراع ـى جان ـب االحتي ـاط",
+   "quote": "ال يتجــاوز مقــدار اإليــراد الناتــج مــن عنصــر محــرم نســبة ‪ %5‬مــن إجمالــي إيــرادات الشــركة؛ … .‬وإذا لـم يتـم اإلفصـاح عـن بعـض‬ ‫اإلي ـرادات‪ … االحتي ـاط",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -57,7 +57,7 @@
    "id": "KIB-C5",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": " -6‬يج ـب التخل ـص مم ـا يخ ـص الس ـهم م ـن اإلي ـراد المح ـرم ال ـذي خال ـط عوائ ـد تل ـك األس ـهم‪ ،‬عل ـى أن يت ـم‬ ‫تجنيبهـا إلـى صنـدوق الخيـرات‪ ،‬ويكـون إنفاقهـا فـي أوجـه البـر",
+   "quote": "-6‬يج ـب التخل ـص مم ـا يخ ـص الس ـهم م ـن اإلي ـراد المح ـرم … ‫تجنيبهـا إلـى صنـدوق الخيـرات‪ ،‬ويكـون إنفاقهـا فـي أوجـه البـر",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -70,7 +70,7 @@
    "id": "KIB-C6",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": "‫ت ـم إق ـرار إط ـاق اس ـم (صن ـدوق الخي ـرات) عل ـى األم ـوال المجنب ـة المتحصل ـة مم ـا يل ـي‪( :‬غرام ـات التأخي ـر‪،‬‬ ‫والفوائ ـد‪ ،‬والكس ـب غي ـر المش ـروع)‪.‬‬ ‫يتم التعامل مع أموال (صندوق الخيرات) وفق اآلتي‪:‬‬ ‫ال يكــون التصــرف بأمــوال صنــدوق الخيــرات بمــا يعــود علــى البنــك أو موظفيــه أو عمالئــه بنفــع",
+   "quote": "‫ال يكــون التصــرف بأمــوال صنــدوق الخيــرات بمــا يعــود علــى البنــك أو موظفيــه أو عمالئــه بنفــع",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -96,7 +96,7 @@
    "id": "KIB-C8",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": "ضوابط االستثمار في األسهم المتوافقة (قرار رقم ‪)2011/05‬‬ ‫السؤال‪:‬‬ ‫م ـا الحك ـم الش ـرعي ف ـي االس ـتثمار بأس ـهم الش ـركات المتوافق ـة م ـع أح ـكام الش ـريعة اإلس ـامية؟ وذل ـك‬ ‫به ـدف توزي ـع مخاط ـر االس ـتثمار واالس ـتفادة م ـن جن ـي أرب ـاح تتناس ـب وتل ـك المخاط ـر‪.‬‬ ‫الجواب‪:‬‬ ‫بعد المناقشة قررت الهيئة الشرعية اآلتـي‪:‬‬ ‫األص ـل حرم ـة المس ـاهمة والتعام ـل (االس ـتثمار أو المتاج ـرة) ف ـي أس ـهم ش ـركات تتعام ـل أحيانً ـا بالرب ـا أو‬ ‫نحـوه مـن المحرمـات‪ ،‬مـع كـون أصـل نشـاطها مباحً ـا",
+   "quote": "‫األص ـل حرم ـة المس ـاهمة … ف ـي أس ـهم ش ـركات تتعام ـل أحيانً ـا بالرب ـا … ،‬مـع كـون أصـل نشـاطها مباحً ـا",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -135,7 +135,7 @@
    "id": "KIB-C11",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": "2014/15‬‬ ‫السؤال‪:‬‬ ‫ما حكم استخدام المؤشر (‪ )msci‬اإلسالمي لغرض شراء أسهم استثمارات؟‬ ‫الجواب‪:‬‬ ‫بعد المناقشة قررت الهيئة الشرعية اآلتـي‪:‬‬ ‫ال مانــع مــن دخــول البنــك فــي أســهم اســتثمارات خاضعــة لمؤشــرات إســامية معتمــدة مــن هيئــات",
+   "quote": "2014/15‬‬ … ‫الجواب‪:‬‬ ‫بعد المناقشة قررت الهيئة الشرعية اآلتـي‪:‬‬ ‫ال مانــع مــن دخــول البنــك فــي أســهم اســتثمارات خاضعــة لمؤشــرات إســامية معتمــدة مــن هيئــات",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -161,7 +161,7 @@
    "id": "KIB-C13",
    "tier": "publisher",
    "url": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
-   "quote": "2023/22‬‬ ‫حكم استبدال نقاط ‪ kib reward‬بالذهب والفضة واشتراكات تطبيقات األغاني‪:‬‬ … ‫الجواب‪:‬‬ ‫بعد المناقشة قررت هيئة الرقابة الشرعية اآلتي‪:‬‬ … ‫‪\u0007.2‬اسـتبدال النقـاط ‪ kib reward‬فـي اشـتراكات تطبيقـات األغانـي (مثـال تطبيـق أنغامـي) غيـر جائـزة",
+   "quote": "2023/22‬‬ … ‫‪\u0007.2‬اسـتبدال النقـاط ‪ kib reward‬فـي اشـتراكات تطبيقـات األغانـي (مثـال تطبيـق أنغامـي) غيـر جائـزة",
    "reference": "https://www.kib.com.kw/dam/jcr:88db2f32-61a8-49a9-a855-bf5e6aff1325/KIB%20FATWA%20BOOKLET%2018x25-June%202024.pdf",
    "fetched": {
     "on": "2026-12-21",

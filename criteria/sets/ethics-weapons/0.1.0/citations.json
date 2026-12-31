@@ -1,5 +1,5 @@
 {
- "_note": "Menu citations of ethics-weapons@0.1.0, fetched 2026-12-21.",
+ "_note": "Menu citations of ethics-weapons@0.1.0, fetched 2026-12-21. Quotes cut to 25 words or fewer on 2026-12-30: '\u2026' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "WPN-C1",
@@ -31,7 +31,7 @@
    "id": "WPN-C3",
    "tier": "usccb",
    "url": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
-   "quote": "The USCCB will not invest in firms that derive any revenue from the production of weapons inconsistent with Catholic teaching on war (e.g., biological and chemical weapons, landmines, nuclear weapons, weapons of mass destruction, etc.).",
+   "quote": "The USCCB will not invest in firms that derive any revenue from the production of weapons inconsistent with Catholic teaching on war",
    "reference": "https://www.usccb.org/resources/Socially%20Responsible%20Investment%20Guidelines%2011-18-26%20final.pdf",
    "fetched": {
     "on": "2026-12-27",

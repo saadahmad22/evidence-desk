@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind fr-idealratings@0.1.0's values, from the publisher's own texts, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/fr-idealratings/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind fr-idealratings@0.1.0's values, from the publisher's own texts, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/fr-idealratings/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "FRIR-C1",
@@ -44,7 +44,7 @@
    "id": "FRIR-C4",
    "tier": "frir",
    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
-   "quote": "Companies are only to be considered compliant from a business perspective if the cumulative revenue from ... activities and non-operating interest income does not exceed 5% of their total income (defined as the sum of total revenue or sales and operating and non-operating interest).",
+   "quote": "only to be considered compliant … if the cumulative revenue from ... activities and non-operating interest income does not exceed 5% of their total income",
    "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -57,7 +57,7 @@
    "id": "FRIR-C5",
    "tier": "frir",
    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
-   "quote": "Non-compliant income sources include the following: Adult Entertainment, Alcohol, Cinema and Broadcasting, Conventional Insurance, Conventional Financial Services, Defense, Gambling, Hotels, Music, Operating and ... Interest Income, Pork and Tobacco",
+   "quote": "Non-compliant income … Adult Entertainment, Alcohol, Cinema and Broadcasting, Conventional Insurance, Conventional Financial Services, Defense, Gambling, Hotels, Music, Operating and ... Interest Income, Pork and Tobacco",
    "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -83,7 +83,7 @@
    "id": "FRIR-C7",
    "tier": "frir",
    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
-   "quote": "The FR IdealRatings Index series is based on the AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions) Shariah mandate and is approved by Shariah scholars",
+   "quote": "Index series is based on the AAOIFI (Accounting and Auditing Organization for Islamic Financial Institutions) Shariah mandate and is approved by Shariah scholars",
    "reference": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/methodology/idealratings-islamic-indices-methodology.pdf",
    "fetched": {
     "on": "2026-12-21",

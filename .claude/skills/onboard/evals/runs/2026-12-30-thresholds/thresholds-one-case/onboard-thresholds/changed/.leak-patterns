@@ -1,0 +1,15 @@
+# Copy to .leak-patterns and fill with YOUR data. /onboard does this for you. The public template ignores that file; in your
+# private copy it is COMMITTED (/onboard removes the ignore), so never put an account number or a key in it: setup_check.py refuses both.
+# The push guards read it (leak-guard.sh in a session, git's pre-push hook at every push). Sections: [tickers]
+# case-SENSITIVE, word-bounded · [names] case-insensitive, bounded by non-alphanumerics · [exempt]
+# <file-regex>::<pattern-regex> for verified false positives.
+# leak-sweep.sh bounds [tickers] with \b(...)\b and [names] with non-alphanumerics (so jane_doe_notes still matches a
+# name): start and end each pattern with a letter or digit. Write jane\.doe not jane\.doe@, 1\.23 not 1\.23%, and
+# a path by its unique segment (an account name), not <home> A multi-word name: jane[ ._-]?doe.
+[scope]
+private_fork: true
+[tickers]
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX|AMDWX
+[names]
+rae[ ._-]?imani|rimani-desk|imani[ ._-]?desk|merrill|interactive[ ._-]?brokers|ibkr
+[exempt]

@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind cmda-maldives@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/cmda-maldives/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind cmda-maldives@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/cmda-maldives/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "CMDA-C1",
@@ -109,7 +109,7 @@
    "id": "CMDA-C9",
    "tier": "publisher",
    "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
-   "quote": "Where the company is compliant under subsection (a) but have the elements stated in subsection (a) in the business of the ... the criteria stated in section 5 of these regulations shall apply.",
+   "quote": "Where … is compliant under subsection (a) but have the elements stated in subsection (a) … criteria stated in section 5 of these regulations shall apply.",
    "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -122,7 +122,7 @@
    "id": "CMDA-C10",
    "tier": "publisher",
    "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
-   "quote": "Where the business of the company consists of any of the elements stated in subsection (a) of section 4, the following criteria apply to screening of such companies",
+   "quote": "Where the business … consists of any of the elements stated in subsection (a) of section 4, the following criteria apply to screening of such companies",
    "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -135,7 +135,7 @@
    "id": "CMDA-C11",
    "tier": "publisher",
    "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
-   "quote": "The revenue generated from business which consists any of the elements stated in subsection (a) of section 4, does not exceed 5% of the total revenue of the company.",
+   "quote": "The revenue generated from business … elements stated in subsection (a) of section 4, does not exceed 5% of the total revenue of the company.",
    "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -187,7 +187,7 @@
    "id": "CMDA-C15",
    "tier": "publisher",
    "url": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
-   "quote": "revenue shall be contributed for charitable purposes. The company shall submit to the Authority a plan, acceptable to the Authority, on how it would contribute such amounts for charitable purposes.",
+   "quote": "revenue shall be contributed for charitable purposes. The company shall submit to the Authority a plan, acceptable to the Authority,",
    "reference": "https://cmda.gov.mv/storage/uploads/BkoMXzqd/dlovhqad.pdf",
    "fetched": {
     "on": "2026-12-21",

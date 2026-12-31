@@ -1,0 +1,761 @@
+{
+ "set": "msci-islamic-m@0.1.0",
+ "header": {
+  "standard": "MSCI Islamic Index Series Methodology, December 2025: the business activity screen and the financial ratio screen of the Islamic M-Series",
+  "source": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+  "published": "2025-12 (December 2025 edition)",
+  "verified": "2026-12-30 (every quote from the saved copy of the publisher's PDF; sha256 in citations.json). The publisher's methodology index page answered with a browser challenge that day and a web search showed no newer edition: currency is not confirmed for 2026-12-30; the design's read of 2026-11-15 found this edition served as the latest",
+  "reading": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf, read on 2026-12-30",
+  "label": "an index provider's screen"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "MSCI Islamic Index Series Methodology, December 2025, sections 2 and 3, M-Series",
+   "rule": "the standard",
+   "where": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+   "hierarchy_cites": [
+    "MSCI-C1",
+    "MSCI-C2",
+    "MSCI-C3"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "N/A·NOT SOURCED",
+   "rule": "the committee of MSCI's Sharia advisors approved the methodology; no separate ruling of theirs was read"
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED",
+   "rule": "no tradition is declared in the text"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "a later edition of the methodology",
+ "values": [
+  {
+   "block": "B1",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease",
+    "related_party_debt_interest_bearing",
+    "supply_chain_finance_conventional"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.3333,
+   "entry_threshold": 0.3,
+   "on_breach": "exclude",
+   "open_lines": {
+    "term_id": "MSCI-Q1",
+    "interim": "both readings: operating_lease, lease_unspecified, islamic_financing and sukuk_issued counted and not counted, decided only where both agree (leases MSCI-Q1; compliant debt MSCI-Q2)",
+    "lines": [
+     "operating_lease",
+     "lease_unspecified",
+     "islamic_financing",
+     "sukuk_issued"
+    ]
+   },
+   "open_lines_cites": [
+    "MSCI-C4",
+    "MSCI-C6"
+   ],
+   "open_terms": [
+    {
+     "term_id": "MSCI-Q1",
+     "field": "open_lines",
+     "term": "\"Total Debt\": the text lists no lines; whether a lease is debt",
+     "interim": "both readings: leases counted and not counted",
+     "cites": [
+      "MSCI-C4"
+     ]
+    },
+    {
+     "term_id": "MSCI-Q2",
+     "field": "open_lines",
+     "term": "the text excludes Sharia compliant debt and instruments only for companies of the listed countries; the engine reads no country",
+     "interim": "both readings: a compliant line counted and not counted, decided only where both agree; the country is read by hand",
+     "cites": [
+      "MSCI-C6",
+      "MSCI-C7"
+     ]
+    }
+   ],
+   "notes": [
+    "\"Total Debt\" is a general word: every debt line of the registry is counted",
+    "a PASS at entry needs 30.00%, a held name 33.33%"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.2 and 2.2.2"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   },
+   "cites": [
+    "MSCI-C4",
+    "MSCI-C1",
+    "MSCI-C2",
+    "MSCI-C3",
+    "MSCI-C8",
+    "MSCI-C9"
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "government_securities",
+    "commercial_paper",
+    "debt_securities",
+    "money_market_funds"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.3333,
+   "entry_threshold": 0.3,
+   "on_breach": "exclude",
+   "excluded_lines": [
+    "equity_securities",
+    "equity_method"
+   ],
+   "open_lines": {
+    "term_id": "MSCI-Q2",
+    "interim": "both readings: a compliant line counted and not counted, decided only where both agree; the country is read by hand",
+    "lines": [
+     "deposits_islamic",
+     "cash_islamic_account",
+     "sukuk_held"
+    ]
+   },
+   "open_lines_cites": [
+    "MSCI-C6",
+    "MSCI-C7"
+   ],
+   "open_terms": [
+    {
+     "term_id": "MSCI-Q2",
+     "field": "open_lines",
+     "term": "the text excludes Sharia compliant debt and instruments only for companies of the listed countries; the engine reads no country",
+     "interim": "both readings: a compliant line counted and not counted, decided only where both agree; the country is read by hand",
+     "cites": [
+      "MSCI-C6",
+      "MSCI-C7"
+     ]
+    }
+   ],
+   "notes": [
+    "\"cash and interest-bearing securities\": all cash counted",
+    "loans, notes and lease receivables are neither cash nor securities: not counted here"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.2 and 2.2.2"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   },
+   "cites": [
+    "MSCI-C4",
+    "MSCI-C1",
+    "MSCI-C2",
+    "MSCI-C3",
+    "MSCI-C8",
+    "MSCI-C9"
+   ]
+  },
+  {
+   "block": "B3",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_impermissible_activity",
+    "rev_alcohol",
+    "rev_tobacco",
+    "rev_tobacco_retail",
+    "rev_cannabis_recreational",
+    "rev_pork",
+    "rev_insurance_conventional",
+    "rev_lending_high_cost",
+    "rev_weapons",
+    "rev_weapons_controversial",
+    "rev_weapons_nuclear",
+    "rev_defence_non_weapon",
+    "rev_gambling",
+    "rev_music",
+    "rev_cinema_film",
+    "rev_adult_entertainment"
+   ],
+   "denominator": "total_income",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "interest_income": "counted",
+   "on_breach": "exclude",
+   "open_lines": {
+    "term_id": "MSCI-Q8",
+    "interim": "both readings: civilian firearms counted and not counted, decided only where both agree",
+    "lines": [
+     "rev_firearms_civilian"
+    ]
+   },
+   "open_lines_cites": [
+    "MSCI-C19"
+   ],
+   "open_terms": [
+    {
+     "term_id": "MSCI-Q8",
+     "field": "open_lines",
+     "term": "\"Defense / Weapons\" names military equipment; civilian firearms are under the heading and not in the words",
+     "interim": "both readings",
+     "cites": [
+      "MSCI-C19"
+     ]
+    }
+   ],
+   "notes": [
+    "prohibited revenue including all interest income, over total income; excluded above 5%",
+    "other_income must hold the interest and other earnings that revenue leaves out",
+    "hotels, and financial services other than banking, insurance and high-interest lending (rev_lending_high_cost), have no line of their own: they go in rev_impermissible_activity"
+   ],
+   "cites": [
+    "MSCI-C10",
+    "MSCI-C11",
+    "MSCI-C12",
+    "MSCI-C13",
+    "MSCI-C14",
+    "MSCI-C15",
+    "MSCI-C16",
+    "MSCI-C17",
+    "MSCI-C18",
+    "MSCI-C19",
+    "MSCI-C20",
+    "MSCI-C21",
+    "MSCI-C22",
+    "MSCI-C23",
+    "MSCI-C24"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.1, footnote 4"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   }
+  },
+  {
+   "block": "B4",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_msci_2026-12-30.md",
+    "quote": "The methodology states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "label": "purification",
+   "attribution": "revenue_share",
+   "base": "dividends x (revenue from prohibited activities + interest income) / total income: one less the dividend adjustment factor",
+   "who_owes": "the shareholder, from the dividend received",
+   "gains": "not named in the text: printed, the amount OPEN, never zero (MSCI-Q6)",
+   "fund_held": {
+    "status": "defined",
+    "rule": "the index applies the dividend adjustment factor to all reinvested dividends, constituent by constituent, updated quarterly",
+    "cites": [
+     "MSCI-C28",
+     "MSCI-C29"
+    ]
+   },
+   "open_terms": [
+    {
+     "term_id": "MSCI-Q6",
+     "field": "gains",
+     "term": "B5 on gains: the text names dividends only",
+     "interim": "dividends computed; gains `OPEN`",
+     "cites": [
+      "MSCI-C27"
+     ]
+    }
+   ],
+   "cites": [
+    "MSCI-C27",
+    "MSCI-C28",
+    "MSCI-C29"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.3"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   }
+  },
+  {
+   "block": "B6",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "buffer": "two thresholds: enter at 30.00% (B1, B2) and 46.00% (B10), stay at 33.33% and 49.00%; no consecutive-review grace in the M-Series",
+   "sale_timing": {
+    "text": "the index reassesses quarterly: a constituent over the stay threshold at a review leaves at that review; no other deadline is stated"
+   },
+   "at_purchase": {
+    "rule": "entry_threshold",
+    "text": "a security not already held must be at or below the Entry Buffer on all three ratios"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "notes": [
+    "an index text: what a holder owes on a sale is not stated",
+    "the main series has an exit buffer; the M-Series text states none"
+   ],
+   "cites": [
+    "MSCI-C2",
+    "MSCI-C3",
+    "MSCI-C30",
+    "MSCI-C31"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.2.2 and 3.1"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "alcohol",
+    "tobacco and non-medical cannabis",
+    "pork",
+    "conventional financial services",
+    "defence and weapons",
+    "gambling",
+    "music",
+    "hotels",
+    "cinema and broadcasting",
+    "adult entertainment"
+   ],
+   "entries": {
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "producers of alcoholic beverages, bars and pubs",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C13",
+      "MSCI-C10"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "tobacco makers and retailers",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C14",
+      "MSCI-C10"
+     ]
+    },
+    "act_cannabis_recreational": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "cannabis makers and retailers, medical and pharmaceutical use excepted",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C15",
+      "MSCI-C10"
+     ],
+     "exceptions": [
+      {
+       "id": "medical_or_pharmaceutical",
+       "text": "cannabis for medical or pharmaceutical use",
+       "cites": [
+        "MSCI-C15"
+       ]
+      }
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "makers and retailers of pork products",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C16",
+      "MSCI-C10"
+     ]
+    },
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "conventional banks and financial services",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C17",
+      "MSCI-C10"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "conventional insurance and insurance brokers",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C18",
+      "MSCI-C10"
+     ]
+    },
+    "act_weapons_conventional": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "makers of military equipment and parts",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C19",
+      "MSCI-C10"
+     ]
+    },
+    "act_weapons_controversial": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "makers of military equipment and parts",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C19",
+      "MSCI-C10"
+     ]
+    },
+    "act_weapons_nuclear": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "makers of military equipment and parts",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C19",
+      "MSCI-C10"
+     ]
+    },
+    "act_defence_non_weapon": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "defence electronics and space equipment",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C19",
+      "MSCI-C10"
+     ]
+    },
+    "act_gambling": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "casinos, gaming, lottery and betting",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C20",
+      "MSCI-C10"
+     ]
+    },
+    "act_music": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "music, musical instruments and radio",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C21",
+      "MSCI-C10"
+     ]
+    },
+    "act_cinema_film": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "films, television, cable and satellite",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C23",
+      "MSCI-C10"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "MSCI-Q4",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "text": "adult entertainment and dating services",
+     "readings": [
+      "largest_segment",
+      "over_half",
+      "described_line"
+     ],
+     "cites": [
+      "MSCI-C24",
+      "MSCI-C10"
+     ]
+    }
+   },
+   "no_id": [
+    "hotels",
+    "conventional financial services other than banking and insurance"
+   ],
+   "notes": [
+    "MSCI reads business involvement from its own data provider; a verdict here is read from the filing",
+    "Islamic Financial Institutions are not exempted here (MSCI-Q7); hotels in predominantly Islamic countries with compliant activities are excepted by the text and read by hand"
+   ],
+   "cites": [
+    "MSCI-C10",
+    "MSCI-C25",
+    "MSCI-C22",
+    "MSCI-C26"
+   ],
+   "open_terms": [
+    {
+     "term_id": "MSCI-Q4",
+     "field": "entries",
+     "term": "\"directly active in\" beside \"more than 5%\": whether any line of business of the kind excludes, or only a main one",
+     "interim": "both readings (§C5): a line of business of that kind, and the main business (the largest segment; more than half of revenue); decided only where all agree",
+     "cites": [
+      "MSCI-C10"
+     ]
+    },
+    {
+     "term_id": "MSCI-Q7",
+     "field": "sectors",
+     "term": "the exemption of an Islamic Financial Institution from both screens",
+     "interim": "the exemption is not taken: every screen runs on every company, stricter than the text for such an institution",
+     "cites": [
+      "MSCI-C25"
+     ]
+    }
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.1"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   }
+  },
+  {
+   "block": "B8",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_msci_2026-12-30.md",
+    "quote": "The methodology states no counterparty test."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_msci_2026-12-30.md",
+    "quote": "The methodology states no investor conduct rule."
+   }
+  },
+  {
+   "block": "B10",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "receivables",
+    "cash_non_earning",
+    "deposits_interest_bearing",
+    "deposits_islamic",
+    "cash_islamic_account",
+    "lessor_net_investment_fixed_rent",
+    "fixed_price_instalment_receivable",
+    "mixed_financing_receivables"
+   ],
+   "denominator": "market_cap",
+   "windows": [
+    "avg_36m_month_end"
+   ],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.49,
+   "entry_threshold": 0.46,
+   "on_breach": "exclude",
+   "open_lines": {
+    "term_id": "MSCI-Q5",
+    "interim": "both readings: money_market_funds, commercial_paper and government_securities counted as cash and not counted, decided only where both agree",
+    "lines": [
+     "money_market_funds",
+     "commercial_paper",
+     "government_securities"
+    ]
+   },
+   "open_lines_cites": [
+    "MSCI-C5"
+   ],
+   "open_terms": [
+    {
+     "term_id": "MSCI-Q3",
+     "field": "numerator_lines",
+     "term": "\"accounts receivables\": whether a lease or instalment receivable is one",
+     "interim": "counted",
+     "cites": [
+      "MSCI-C5"
+     ]
+    },
+    {
+     "term_id": "MSCI-Q5",
+     "field": "open_lines",
+     "term": "\"cash\": whether short-term securities held as cash equivalents are cash",
+     "interim": "both readings: counted and not counted",
+     "cites": [
+      "MSCI-C5"
+     ]
+    }
+   ],
+   "notes": [
+    "the exclusion of compliant instruments names the B1 and B2 ratios only, so Islamic-account cash counts here"
+   ],
+   "threshold_decided_by": {
+    "ruling": "b10-print",
+    "tier": "T1",
+    "source": "the M-Series table prints 49.00%"
+   },
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "2.2.2"
+    ],
+    "url": "https://www.msci.com/indexes/documents/methodology/2_MSCI_Islamic_Index_Series_Methodology_20251211.pdf",
+    "label": "VERIFIED (publisher's document, read 2026-12-30)"
+   },
+   "cites": [
+    "MSCI-C5",
+    "MSCI-C6",
+    "MSCI-C1",
+    "MSCI-C2",
+    "MSCI-C3",
+    "MSCI-C8",
+    "MSCI-C9"
+   ]
+  },
+  {
+   "block": "B11",
+   "set": "msci-islamic-m@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_msci_2026-12-30.md",
+    "quote": "The methodology holds no published list by reference."
+   }
+  }
+ ]
+}

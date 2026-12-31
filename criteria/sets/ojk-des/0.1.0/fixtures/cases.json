@@ -1,0 +1,525 @@
+{
+ "about": "ojk-des@0.1.0's fixture companies (DESIGN.md §2.1 fixtures/, §8.3 step 11's bar, P5): invented EX- names, every figure invented. Each case's combined, leads and tests are what criteria/evaluate.py computes on the packages under criteria/sets/; criteria/fixture_bar.py refuses a stale one and counts the bar (five companies alone, one SPLIT, one all-N/A).",
+ "package": "ojk-des@0.1.0",
+ "companies": {
+  "EX-OJ1": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 200,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): clears both ratios with room and names no excluded activity: debt 20% of total assets, interest income 1% of revenue",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ2": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 300,
+    "bonds": 100,
+    "derivative_liabilities": 60,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest-based debt 46% of total assets, derivative liabilities among it: B1 fails its 45%",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ3": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 40,
+    "rev_services_to_noncompliant": 20
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest income 40 and disclosed revenue from financial-services customers 20 on revenue 1000: 6% fails B3",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ4": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 450,
+    "rev_interest": 45
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 900
+   },
+   "about": "invented (every figure invented): at both limits exactly: debt 45% of total assets and non-halal income 45 of 900 revenue plus 0 other, 5%: passes (does not exceed)",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ5": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 30,
+    "income_other_unexplained": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): interest 3% of revenue, 6% with other income the filing does not explain: OJK-Q9 splits, BORDERLINE",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ6": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 10,
+    "rev_alcohol": 30
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a described line of business sells alcoholic drink but is not the largest segment: OJK-Q2's two readings disagree",
+   "main_activity": "other",
+   "described_lines": [
+    "act_alcohol"
+   ]
+  },
+  "EX-OJ7": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 10,
+    "rev_gambling": 700
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): gambling is the main business and a described line: B7 fails on both readings",
+   "main_activity": "act_gambling",
+   "described_lines": [
+    "act_gambling"
+   ]
+  },
+  "EX-OJ8": {
+   "about": "invented (every figure invented): no figure in the run at all: every ojk-des test is N/A",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ9": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 400,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): debt 40% of total assets and of market value: passes ojk-des (45%) and fails aaoifi-ss21 (30%), a SPLIT",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ10": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "finance_lease": 100,
+    "operating_lease": 400,
+    "lease_unspecified": 300,
+    "rev_interest": 10
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): operating leases are out, a lease the filing does not class counts (OJK-Q3): 50% with it, B1 fails",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ11": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 10,
+    "rev_lending_high_cost": 300
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): a lender: high-interest lending revenue 300 on revenue 1000, over the 5% line: B3 fails",
+   "main_activity": "other",
+   "described_lines": []
+  },
+  "EX-OJ12": {
+   "shares": 100,
+   "price": 10.0,
+   "mcap": {
+    "spot": 1000,
+    "avg_36m_month_end": 1000
+   },
+   "total_assets": 1000,
+   "non_liquid": 500,
+   "lines": {
+    "loans": 100,
+    "rev_interest": 10,
+    "rev_cannabis_recreational": 300
+   },
+   "liabilities": {
+    "total": 400
+   },
+   "revenue": {
+    "total": 1000
+   },
+   "about": "invented (every figure invented): recreational cannabis revenue 30% of revenue: OJK-Q9 splits, BORDERLINE",
+   "main_activity": "other",
+   "described_lines": []
+  }
+ },
+ "cases": [
+  {
+   "id": "ex-oj1-alone",
+   "company": "EX-OJ1",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ojk-des": "PASS"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-oj2-alone",
+   "company": "EX-OJ2",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ojk-des": "FAIL"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-oj3-alone",
+   "company": "EX-OJ3",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ojk-des": "FAIL"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-oj4-alone",
+   "company": "EX-OJ4",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ojk-des": "PASS"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-oj5-alone",
+   "company": "EX-OJ5",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "ojk-des": "BORDERLINE"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-oj6-alone",
+   "company": "EX-OJ6",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "ACTIVITY-UNRESOLVED",
+   "leads": {
+    "ojk-des": "ACTIVITY-UNRESOLVED"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B7/act_alcohol": "ACTIVITY-UNRESOLVED"
+    }
+   }
+  },
+  {
+   "id": "ex-oj7-alone",
+   "company": "EX-OJ7",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ojk-des": "FAIL"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "FAIL",
+     "B7/act_gambling": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-oj8-alone",
+   "company": "EX-OJ8",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "N/A·NOTFOUND",
+   "leads": {
+    "ojk-des": "N/A·NOTFOUND"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "N/A·NOTFOUND",
+     "B3/ratio": "N/A·NOTFOUND"
+    }
+   }
+  },
+  {
+   "id": "ex-oj9-alone",
+   "company": "EX-OJ9",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "PASS",
+   "leads": {
+    "ojk-des": "PASS"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-oj10-alone",
+   "company": "EX-OJ10",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ojk-des": "FAIL"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "FAIL",
+     "B3/ratio": "PASS"
+    }
+   }
+  },
+  {
+   "id": "ex-oj11-alone",
+   "company": "EX-OJ11",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "FAIL",
+   "leads": {
+    "ojk-des": "FAIL"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "FAIL"
+    }
+   }
+  },
+  {
+   "id": "ex-oj12-alone",
+   "company": "EX-OJ12",
+   "sets": [
+    "ojk-des"
+   ],
+   "policy": "single",
+   "combined": "BORDERLINE",
+   "leads": {
+    "ojk-des": "BORDERLINE"
+   },
+   "tests": {
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "BORDERLINE"
+    }
+   }
+  },
+  {
+   "id": "ex-oj9-all-ss21-ojk",
+   "company": "EX-OJ9",
+   "sets": [
+    "aaoifi-ss21",
+    "ojk-des"
+   ],
+   "policy": "all",
+   "combined": "SPLIT·aaoifi-ss21",
+   "leads": {
+    "aaoifi-ss21": "FAIL",
+    "ojk-des": "PASS"
+   },
+   "tests": {
+    "aaoifi-ss21": {
+     "B1/ratio": "FAIL",
+     "B2/ratio": "PASS",
+     "B3/ratio": "PASS",
+     "B4/floor": "PASS"
+    },
+    "ojk-des": {
+     "B1/ratio": "PASS",
+     "B3/ratio": "PASS"
+    }
+   }
+  }
+ ]
+}

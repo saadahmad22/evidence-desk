@@ -1,0 +1,557 @@
+{
+ "_note": "Every quote behind msx-shariah@0.1.0's values, from the Muscat Stock Exchange's own guide and pages, read 2026-12-30 from saved copies; `fetched.sha256` is of the text scripts/verify_citations.py reads from the file, `file_sha256` of the file as served. `page` is the guide's printed page number.",
+ "citations": [
+  {
+   "id": "MSX-C1",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "The value of interest-bearing loans",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1's numerator",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 2
+  },
+  {
+   "id": "MSX-C2",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "The value of investments bearing long and short-term interest",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B2's numerator",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 2
+  },
+  {
+   "id": "MSX-C3",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "<30% of the average market value for 12 months <30% of the average market value for 12 months <5% of the total income achieved",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B1, B2 < 30% of the 12-month average; B3 < 5%",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 2
+  },
+  {
+   "id": "MSX-C4",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Gross income from incidental non-Shariah compliant activities",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B3's numerator",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 2
+  },
+  {
+   "id": "MSX-C5",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Investments in preferred shares and interest-bearing bonds",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the fourth standard (B9, MSX-Q6)",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 2
+  },
+  {
+   "id": "MSX-C6",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "should not exceed 30% of the market value of the company's total shares, knowing that borrowing with usury is forbidden regardless of the amount.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the FAQ's debt condition (MSX-Q1)",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C7",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "The total amount borrowed with usury, whether it is a long-term or short-term loan",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the FAQ's debt numerator",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C8",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "The total amount deposited with usury, whether the deposit period is short, medium, or long",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the FAQ's deposit numerator (MSX-Q2)",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C9",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "The amount of revenue resulting from a prohibited item should not exceed 5% of the company’s total revenues",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the FAQ's income condition (MSX-Q3)",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C10",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "whether this revenue results from practicing a prohibited activity or from owning a prohibited item.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "income from owning a prohibited item counts",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C11",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "If some revenues are not disclosed, an effort should be made to find them out and reserve should be taken into account.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "undisclosed revenue counted by caution",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C12",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "The company's articles of association do not state among its objectives engaging in usury or dealing with prohibitions such as pork",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the FAQ's articles condition (MSX-Q4)",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C13",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/ar_1701852937820_MSX%20Shariah%20%20Index%20rulebook%20A%20Updated.pdf",
+   "quote": "ألا يبلغ إجمالي المبلغ المقترض بالربا",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/ar_1701852937820_MSX%20Shariah%20%20Index%20rulebook%20A%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "c6f5c39db6357e28da792935c8c6e8d90a02582feb9be28f931a77688566fad2",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the Arabic FAQ's debt condition: 'does not reach'",
+   "file_sha256": "8c26ee5c4a1dc00eee36c4a51d7a2de6a6baca22f52904bede3f2377eacd7109",
+   "page": 9
+  },
+  {
+   "id": "MSX-C14",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Prohibited income - whether it results from forbidden activity or ownership, or from interest - must be disposed of",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "interest income is prohibited income",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 8
+  },
+  {
+   "id": "MSX-C15",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "dividing the total revenue from Shariah non-compliant activities of the company in which the investor holds shares by the number of shares",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the per-share base",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 6
+  },
+  {
+   "id": "MSX-C16",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "must be disposed of by whoever owns the shares, whether investor or trader, at the end of the financial period.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: who owes, and when",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 8
+  },
+  {
+   "id": "MSX-C17",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "those who sold the shares before the end of the audited financial period are not obligated to dispose of such income.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: a seller before the period end owes nothing",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 8
+  },
+  {
+   "id": "MSX-C18",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "whether distributed as profits or not, and whether the company made a profit or incurred a loss.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: owed with or without a dividend or a profit",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 8
+  },
+  {
+   "id": "MSX-C19",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "for companies listed on the Muscat Stock Exchange, the final financial period is typically aligned with a single",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: the period (MSX-Q7)",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 8
+  },
+  {
+   "id": "MSX-C20",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "lies with the institution if it engages in such activities for itself or manages them.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B5: a managing institution disposes",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 7
+  },
+  {
+   "id": "MSX-C21",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Quarterly (March, June, September, and December)",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: the review cycle",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 4
+  },
+  {
+   "id": "MSX-C22",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "the shareholder is required to exit the investment and dispose of the prohibited income based on the closest financial statements",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B6: the exit and what it owes",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 8
+  },
+  {
+   "id": "MSX-C23",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Dealing in the prohibited activities described below is considered a violation of shariah compatibility standards",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the activity screen",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 3
+  },
+  {
+   "id": "MSX-C24",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Forbidden financial services such as non-takaful insurance, mortgages, and traditional banking services",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: financial services",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 3
+  },
+  {
+   "id": "MSX-C25",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Investments that bear operating or non-operating interest",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7 and B3: interest",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 3
+  },
+  {
+   "id": "MSX-C26",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Cinema Adult entertainment Arms and defense Gambling Hotels proven to be in violation of Shariah Music Alcohol and tobacco Pork",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B7: the other named activities",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 3
+  },
+  {
+   "id": "MSX-C27",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "they give the holder the right to a priority share of the profit before other shareholders or they have precedence",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: a financially preferred share is not permissible",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 10
+  },
+  {
+   "id": "MSX-C28",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "If the privilege relates to administrative matters (such as voting rights), then dealing is permissible.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: a voting preference is allowed",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 10
+  },
+  {
+   "id": "MSX-C29",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "if they violate Shariah, such as short selling, margin trading, and deferred payment sale (Forward), it is not permissible.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: conduct",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 9
+  },
+  {
+   "id": "MSX-C30",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "it is permissible to purchase and sell Shariah-compliant shares on the same day.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "B9: same-day trading",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 10
+  },
+  {
+   "id": "MSX-C31",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Muscat Stock Exchange has entered into an agreement with IdealRatings Inc. to identify companies",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "who screens",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 1
+  },
+  {
+   "id": "MSX-C32",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "specifically Shariah Standard No. (21) related to securities.",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "the standard screened on",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 1
+  },
+  {
+   "id": "MSX-C33",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Companies listed in : Regular market Parallel market",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "publisher_scope: the index's companies are MSX-listed",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 4
+  },
+  {
+   "id": "MSX-C34",
+   "tier": "publisher",
+   "url": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "quote": "Target companies listed in: : Regular Market (RM) Parallel Market (PM) Alternative Investment Market (AIM) Listed Funds",
+   "reference": "https://www.msx.om/MSMDOCS/downloads/en_1701852937802_MSX%20Shariah%20%20Index%20rulebook%20E%20Updated.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "0d1d07e390fd0dd10ae0caf8f44f94a58e9775c969458254a3a7b6534148b3ba",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "publisher_scope: purification data covers MSX markets",
+   "file_sha256": "cdfe6f347b80eeedfe261e5ce78a21372e5ebda32259bb3519332d9f84112503",
+   "page": 5
+  },
+  {
+   "id": "MSX-C35",
+   "tier": "publisher",
+   "url": "https://www.msx.om/page.aspx?b1=Indices&b2=MSX-Indices&mi=9111&ti=MSX-Indices",
+   "quote": "MSX has contracted with Ideal Ratings to perform the Shariah compliant screening test",
+   "reference": "https://www.msx.om/page.aspx?b1=Indices&b2=MSX-Indices&mi=9111&ti=MSX-Indices",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "440049512d07db4638f2b3ad74fdacd6ced71900df0f2dc27251bfad20c44a24",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "currency: the Shariah Index page on 2026-12-30",
+   "file_sha256": "f8a2fc08e7859ad15670feafe04d279e0b6816f43dd6675819e69fb5284a547d"
+  },
+  {
+   "id": "MSX-C36",
+   "tier": "publisher",
+   "url": "https://www.msx.om/page.aspx?b1=Indices&b2=MSX-Indices&mi=9111&ti=MSX-Indices",
+   "quote": "Shariah Index Rulebook",
+   "reference": "https://www.msx.om/page.aspx?b1=Indices&b2=MSX-Indices&mi=9111&ti=MSX-Indices",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "440049512d07db4638f2b3ad74fdacd6ced71900df0f2dc27251bfad20c44a24",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "currency: the page still offers the rulebook (its link is the English PDF above)",
+   "file_sha256": "f8a2fc08e7859ad15670feafe04d279e0b6816f43dd6675819e69fb5284a547d"
+  },
+  {
+   "id": "MSX-C37",
+   "tier": "publisher",
+   "url": "https://www.msx.om/ShariahCompliant.aspx",
+   "quote": "The data presented is based on the latest available quarterly financial statements disclosed by each company individually.",
+   "reference": "https://www.msx.om/ShariahCompliant.aspx",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "6f85705b426a8d4e2f73126e3d58c2999e9493f5c30b01fabc6cb159195e3370",
+    "via": "scripts/verify_citations.py page_text (pdftotext)"
+   },
+   "supports": "data basis",
+   "file_sha256": "f57d721b67967748d75d81dd4e47c5273454787c47a9c12618564c2075e0ea96"
+  }
+ ]
+}

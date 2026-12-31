@@ -63,6 +63,7 @@ WHY = {'not_ours': "a customer's, supplier's, competitor's or partner's business
 WORDS = {
     'act_banking_interest': r'banks?|banking|lending|lenders?|loans?|mortgages?|consumer finance|financial services|captive finance|credit cards?|'
                             r'finance (?:arm|company|subsidiar(?:y|ies)|segment|receivables)|financing (?:arm|subsidiar(?:y|ies)|segment|receivables|solutions)',
+    'act_lending_predatory': r'pay ?day|title (?:loans?|lending)|pawn\w*|instal?lment (?:loans?|lending|lenders?)|sub-?prime|cash advances?|rent[- ]to[- ]own|high[- ]interest',
     'act_insurance_conventional': r'insurance|insurers?|reinsur\w+|annuit(?:y|ies)|warrant(?:y|ies) contracts?|service contracts?',
     'act_alcohol': r'alcohol(?:ic)?|wines?|winer(?:y|ies)|beers?|brew(?:er|ers|ery|eries|ing)|distill(?:er|ers|ery|eries)|distilled|spirits|liquors?|vodka|'
                    r'whiske?ys?|bourbon|tequila|rum|gin|brandy|champagne|cocktails?|sake|seltzers?|ciders?|taverns?|pubs?',

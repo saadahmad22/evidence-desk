@@ -1,0 +1,12 @@
+# Operator's own leak patterns (private fork, committed). No account numbers or keys here.
+[scope]
+private_fork: true
+[tickers]
+VQZXJ|XKQVZ|ZJQVX|AMANX|AMAGX|AMDWX
+[names]
+rae[ ._-]?imani
+rimani[ ._-]?desk
+imani[ ._-]?desk
+merrill
+interactive[ ._-]?brokers
+[exempt]

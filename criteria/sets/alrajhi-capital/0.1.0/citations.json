@@ -1,11 +1,11 @@
 {
- "_note": "Every quote behind alrajhi-capital@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/alrajhi-capital/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind alrajhi-capital@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/alrajhi-capital/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "ALRC-C1",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "The total amount borrowed on a usurious basis—whether a long-term or short-term loan—must not exceed 33% of the Enterprise Value (EV), unless it is less than the total assets",
+   "quote": "The total amount borrowed on a usurious basis … must not exceed 33% of the Enterprise Value (EV), unless it is less than the total assets",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -19,7 +19,7 @@
    "id": "ALRC-C2",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/shariah-group/about-us-guidelines",
-   "quote": "ألا يتجاوز إجمالي المبلغ المقترض بالربا – سواء أكان قرضاً طويل الأجل أم قرضاً قصير الأجل- (33٪) من إجمالي القيمة المؤسسية (EV) ما لم تقل عن إجمالي الموجودات",
+   "quote": "ألا يتجاوز إجمالي المبلغ المقترض بالربا … قرضاً طويل الأجل أم قرضاً قصير الأجل- (33٪) من إجمالي القيمة المؤسسية (EV) ما لم تقل عن إجمالي الموجودات",
    "reference": "https://alrajhi-capital.sa/shariah-group/about-us-guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -33,7 +33,7 @@
    "id": "ALRC-C3",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "The revenue derived from a prohibited element must not exceed 5% of the company's total revenue, whether that revenue results from interest-bearing investments, prohibited dealings, ownership of prohibited assets, or any other source",
+   "quote": "The revenue derived from a prohibited element must not exceed 5% of the company's total revenue, … interest-bearing investments, prohibited dealings, ownership of prohibited assets,",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -75,7 +75,7 @@
    "id": "ALRC-C6",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "Investment and trading are strictly prohibited for companies involved in illicit activities such as trading in wine, tobacco, pork, gambling, interest-based banking activities, illicit media, interest-bearing bonds, or those primarily involved in debt-related businesses",
+   "quote": "trading are strictly prohibited for companies involved in illicit activities such as trading in wine, tobacco, pork, gambling, interest-based banking activities, illicit media, interest-bearing bonds,",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -89,7 +89,7 @@
    "id": "ALRC-C7",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "Trading in Type Two companies' shares is allowed only if needed; if there are joint-stock companies that avoid all prohibited dealings & meet the requirement, they should be used",
+   "quote": "Trading in Type Two companies' shares is allowed only if needed;",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -117,7 +117,7 @@
    "id": "ALRC-C9",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "If a company's situation changes to the extent that the previous criteria no longer apply to them, the client must dispose of its shares once the capital originally invested has been recovered (no deduction from the sale price is required). If the capital has not yet been recovered, the client may wait until it is",
+   "quote": "previous criteria no longer apply to them, the client must dispose of its shares once the capital originally invested has been recovered",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -131,7 +131,7 @@
    "id": "ALRC-C10",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "The company's activities and the allocated percentage for entry permits in investment and trading are reflected in the most recent financial statements issued for that purpose—whether annual, quarterly, or monthly—and regardless of whether they are audited or unaudited",
+   "quote": "are reflected in the most recent financial statements issued for that purpose—whether annual, quarterly, or monthly—and regardless of whether they are audited or unaudited",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -145,7 +145,7 @@
    "id": "ALRC-C11",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
-   "quote": "The trader (client) must calculate and exclude any prohibited element from profits ,by spending on charitable works based on what the company discloses in its financial statements—whether the company made a profit or loss, distributed dividends or not",
+   "quote": "(client) must calculate and exclude any prohibited element … ,by spending on charitable works … statements—whether the company made a profit or loss, distributed dividends or not",
    "reference": "https://alrajhi-capital.sa/en/about%20us/shariah%20group/about%20us%20guidelines",
    "fetched": {
     "on": "2026-12-21",
@@ -187,7 +187,7 @@
    "id": "ALRC-C14",
    "tier": "publisher",
    "url": "https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf",
-   "quote": "يجب التخلص على من كان مالكا للأسهم حين صدور القوائم المالية النهائية، سواء كانت ربعية أو سنوية وزعت الشركة أرباحا أم لم توزع، وذلك في حالتي الاستثمار والمتاجرة. … فلا يلزم التخلص على من باع الأسهم قبل صدور تلك القوائم؛ … .٢يتم احتساب ما يجب على المتعامل التخلص منه: بقسمة مجموع الكسب المحرم للأوراق المالية على عدد تلك الأوراق، فيخرج ما يخص كل ورقة مالية منها، ثم يضرب الناتج بعدد الأوراق المالية المملوكة لذلك المتعامل،",
+   "quote": "يجب التخلص على من كان مالكا للأسهم حين صدور القوائم المالية النهائية، سواء كانت ربعية أو سنوية وزعت الشركة أرباحا أم لم توزع،",
    "reference": "https://alrajhi-capital.sa/-/media/Feature/AlRajhiCapital/PDFs/Shariah-groups/Shariah-Regulations/AR/6-The-Mechanism-for-Calculating-The-Prohibited-Income-AR.pdf",
    "fetched": {
     "on": "2026-12-21",

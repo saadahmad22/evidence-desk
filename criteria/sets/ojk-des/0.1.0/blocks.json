@@ -1,0 +1,556 @@
+{
+ "set": "ojk-des@0.1.0",
+ "header": {
+  "standard": "OJK, POJK 8/2025 on the Sharia Securities List and the Foreign Sharia Securities List, Article 2(1) b, with PADK 40/PADK.04/2025",
+  "source": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+  "published": "2025-04-25 (POJK 8/2025 promulgated); 2025-12-11 (PADK 40)",
+  "verified": "2026-12-30 (every quote from the saved copies of OJK's files; sha256 in citations.json)",
+  "reading": "POJK 8/2025 https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf and PADK 40 https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf, read on 2026-12-30",
+  "label": "a capital-market regulator's screen (Indonesia)"
+ },
+ "hierarchy": [
+  {
+   "tier": "T1",
+   "source": "OJK, POJK 8/2025 (Indonesian text), enacted 2025-04-10, promulgated and in force 2025-04-25",
+   "rule": "the standard",
+   "where": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "hierarchy_cites": [
+    "OJK-C1",
+    "OJK-C15",
+    "OJK-C26",
+    "OJK-C5",
+    "OJK-C41"
+   ]
+  },
+  {
+   "tier": "T2",
+   "source": "PADK 40/PADK.04/2025 (2025-12-11), the implementing guideline that defines both ratios line by line",
+   "rule": "which lines each ratio holds",
+   "where": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "hierarchy_cites": [
+    "OJK-C6",
+    "OJK-C19",
+    "OJK-C42",
+    "OJK-C43"
+   ]
+  },
+  {
+   "tier": "T3",
+   "source": "N/A·NOT SOURCED (DSN-MUI fatwas 135/2020 and 40/2003: not fetched)",
+   "rule": "nothing is read from them"
+  },
+  {
+   "tier": "T4",
+   "source": "caution",
+   "rule": "only where the text leaves a term open; the entry says what it costs"
+  }
+ ],
+ "superseded_by": "an OJK circular stating a stage below 45%, or an instrument amending POJK 8/2025 or PADK 40",
+ "values": [
+  {
+   "block": "B1",
+   "set": "ojk-des@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "loans",
+    "bonds",
+    "convertibles",
+    "hybrid",
+    "finance_lease",
+    "accrued_interest_payable",
+    "related_party_debt_interest_bearing",
+    "supply_chain_finance_conventional",
+    "derivative_liabilities"
+   ],
+   "excluded_lines": [
+    "islamic_financing",
+    "sukuk_issued",
+    "operating_lease"
+   ],
+   "open_lines": {
+    "term_id": "OJK-Q3",
+    "interim": "counted: lease_unspecified, a lease the filing does not class, is counted by caution (T4); finance_lease is in and operating_lease out on the filing's own classification",
+    "lines": [
+     "lease_unspecified"
+    ]
+   },
+   "open_lines_cites": [
+    "OJK-C13",
+    "OJK-C14"
+   ],
+   "denominator": "total_assets",
+   "windows": [],
+   "window_rule": "single",
+   "comparator": "≤",
+   "threshold": 0.45,
+   "on_breach": "exclude",
+   "notes": [
+    "total interest-based debt at most 45% of total assets, current-period amounts, no averaging: the value in force on 2026-12-30 (OJK-Q1)",
+    "scheduled: at most 33%, in stages OJK is to set, within 10 years of promulgation (so by 2035-04-25); OJK may set other ratios (Pasal 2(3)); the engine prints no second line for it",
+    "lines are PADK 40's, each net of its Sharia part; derivative liabilities at their XBRL value; a share-based liability from restructuring interest-bearing debt is keyed as `loans`, an ESOP's is not counted"
+   ],
+   "cites": [
+    "OJK-C1",
+    "OJK-C2",
+    "OJK-C4",
+    "OJK-C3",
+    "OJK-C5",
+    "OJK-C6",
+    "OJK-C7",
+    "OJK-C8",
+    "OJK-C9",
+    "OJK-C10",
+    "OJK-C11",
+    "OJK-C12",
+    "OJK-C13",
+    "OJK-C14"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "POJK 8/2025 Pasal 2(1) b 3 a), 2(2), 2(3), 35; PADK 40, Tabel 3 (1)"
+    ],
+    "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "OJK-Q1",
+     "field": "threshold",
+     "term": "the stages from 45% to 33%: only the end value and the deadline are fixed",
+     "interim": "the stated value is applied literally: at most 45%, revisable when OJK states a stage below 45%; the scheduled 33% is information, never the verdict",
+     "cites": [
+      "OJK-C2",
+      "OJK-C4"
+     ]
+    },
+    {
+     "term_id": "OJK-Q3",
+     "field": "open_lines",
+     "term": "leases by substance: PADK 40's finance-lease examples are broader than an accounting class",
+     "interim": "counted: finance_lease in and operating_lease out on the filing's classification; lease_unspecified counted by caution (T4)",
+     "cites": [
+      "OJK-C13",
+      "OJK-C14"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B2",
+   "set": "ojk-des@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_ojk-des.md",
+    "quote": "POJK 8/2025 states two financial ratios, debt over total assets and non-halal income over revenue; it states no ratio on interest-bearing assets."
+   }
+  },
+  {
+   "block": "B3",
+   "set": "ojk-des@0.1.0",
+   "status": "defined",
+   "numerator_lines": [
+    "rev_interest",
+    "rev_pork",
+    "rev_alcohol",
+    "rev_tobacco",
+    "rev_tobacco_retail",
+    "rev_gambling",
+    "rev_adult_entertainment",
+    "rev_insurance_conventional",
+    "rev_lending_high_cost",
+    "rev_impermissible_activity",
+    "rev_services_to_noncompliant",
+    "rev_rent_noncompliant_tenant",
+    "rev_ads_impermissible_clients",
+    "rev_advertising_excluded",
+    "gain_noncompliant_derivatives",
+    "fx_forward_income"
+   ],
+   "open_lines": {
+    "term_id": "OJK-Q9",
+    "interim": "both readings: rev_meat_slaughter_unstated, income_other_unexplained and rev_cannabis_recreational counted and not counted, decided only where both agree",
+    "lines": [
+     "rev_meat_slaughter_unstated",
+     "income_other_unexplained",
+     "rev_cannabis_recreational"
+    ]
+   },
+   "open_lines_cites": [
+    "OJK-C32",
+    "OJK-C15",
+    "OJK-C34"
+   ],
+   "interest_income": "counted",
+   "denominator": "revenue_plus_other_income",
+   "comparator": "≤",
+   "threshold": 0.05,
+   "majority_test": "no",
+   "on_breach": "exclude",
+   "notes": [
+    "interest income and other non-halal income at most 5% of operating revenue plus other income, in force from 2026-04-25 (Pasal 34); before that the repealed POJK 35/2017 ceiling was 10%",
+    "gains on non-Sharia securities, and dividends and equity-method profit from non-compliant entities, are keyed as `rev_impermissible_activity`",
+    "all interest income counts (OJK-Q5); revenue from non-compliant customers is what the filing discloses (OJK-Q4)"
+   ],
+   "cites": [
+    "OJK-C15",
+    "OJK-C16",
+    "OJK-C17",
+    "OJK-C18",
+    "OJK-C19",
+    "OJK-C20",
+    "OJK-C21",
+    "OJK-C22",
+    "OJK-C23",
+    "OJK-C24",
+    "OJK-C25"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "POJK 8/2025 Pasal 2(1) b 3 b), 34 and its elucidation; PADK 40, Tabel 3 (2)-(3)"
+    ],
+    "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "OJK-Q4",
+     "field": "disclosure",
+     "term": "revenue from customers whose business is not Sharia-compliant: filings rarely split it",
+     "interim": "what the filing discloses (named major customers, segment revenue from financial-services clients) is counted under rev_services_to_noncompliant or rev_rent_noncompliant_tenant; where it discloses nothing the line is OPEN, never zero without saying so",
+     "cites": [
+      "OJK-C21"
+     ]
+    },
+    {
+     "term_id": "OJK-Q5",
+     "field": "numerator_lines",
+     "term": "the interest-income deductions PADK 40 names and does not define",
+     "interim": "counted: all of rev_interest, no deduction (caution)",
+     "cites": [
+      "OJK-C23"
+     ]
+    },
+    {
+     "term_id": "OJK-Q9",
+     "field": "open_lines",
+     "term": "what else is non-halal income: meat not shown to be slaughtered by Sharia (the regulation's example of goods haram for another reason) and other income the filing does not explain and recreational cannabis (PADK 40 names food and drink holding an intoxicating substance)",
+     "interim": "both readings: rev_meat_slaughter_unstated, income_other_unexplained and rev_cannabis_recreational counted and not counted, decided only where both agree",
+     "cites": [
+      "OJK-C32",
+      "OJK-C15",
+      "OJK-C34"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B4",
+   "set": "ojk-des@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_ojk-des.md",
+    "quote": "POJK 8/2025 states no illiquid-assets floor."
+   }
+  },
+  {
+   "block": "B5",
+   "set": "ojk-des@0.1.0",
+   "status": "not_sourced",
+   "searched": "POJK 8/2025 and PADK 40 state no purification rule. The design rests a duty to cleanse (OJK-Q7) on DSN-MUI fatwa 135, whose text was not fetched: no duty, base, payer or amount is carried. URL tried: https://ojk.go.id/id/regulasi/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri.aspx ; URL tried: https://ojk.go.id/id/regulasi/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES.aspx ; URL tried: https://www.idx.id/media/4lamitpn/135-saham.pdf (not fetched)"
+  },
+  {
+   "block": "B6",
+   "set": "ojk-des@0.1.0",
+   "status": "defined",
+   "buffer": "none stated",
+   "at_purchase": {
+    "rule": "N/A·NOT SOURCED"
+   },
+   "drift_sale": {
+    "rule": "N/A·NOT SOURCED: what a holder of a removed share owes is not stated"
+   },
+   "notes": [
+    "no buffer and no sale period: a status changes at the next list (twice a year, effective 1 June and 1 December) or at once by an announcement (Pasal 8, 9)"
+   ],
+   "cites": [
+    "OJK-C39",
+    "OJK-C40"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "POJK 8/2025 Pasal 8(1), 9"
+    ],
+    "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   }
+  },
+  {
+   "block": "B7",
+   "set": "ojk-des@0.1.0",
+   "status": "defined",
+   "test": "primary_purpose",
+   "sectors": [
+    "gambling",
+    "usurious financial services",
+    "gharar or maisir risk trading (conventional insurance)",
+    "alcoholic drink",
+    "pork",
+    "meat not slaughtered by Sharia",
+    "pornography and prohibited entertainment",
+    "cigarettes"
+   ],
+   "entries": {
+    "act_gambling": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "gambling and activity classed as gambling",
+     "cites": [
+      "OJK-C26",
+      "OJK-C35"
+     ]
+    },
+    "act_banking_interest": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "usurious financial services: conventional banks and finance companies",
+     "cites": [
+      "OJK-C26",
+      "OJK-C29",
+      "OJK-C35"
+     ]
+    },
+    "act_insurance_conventional": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "trading risk with gharar or maisir: conventional insurance",
+     "cites": [
+      "OJK-C26",
+      "OJK-C30",
+      "OJK-C35"
+     ]
+    },
+    "act_alcohol": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "goods haram in substance: alcoholic drink",
+     "cites": [
+      "OJK-C27",
+      "OJK-C31",
+      "OJK-C35"
+     ]
+    },
+    "act_pork": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "goods haram in substance: pork",
+     "cites": [
+      "OJK-C27",
+      "OJK-C31",
+      "OJK-C35"
+     ]
+    },
+    "act_adult_entertainment": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "goods or services damaging to morals: pornography, and prohibited entertainment",
+     "cites": [
+      "OJK-C28",
+      "OJK-C33",
+      "OJK-C34",
+      "OJK-C35"
+     ]
+    },
+    "act_tobacco": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q2",
+     "readings": [
+      "described_line",
+      "largest_segment"
+     ],
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "text": "cigarette products (PADK 40's issuer form)",
+     "cites": [
+      "OJK-C34",
+      "OJK-C35"
+     ]
+    },
+    "act_meat_slaughter_unstated": {
+     "test": "primary_purpose",
+     "status": "open",
+     "term_id": "OJK-Q8",
+     "readings": [
+      "largest_segment",
+      "not_named"
+     ],
+     "interim": "both readings (§C5): the text names it, and the text does not (a filing seldom shows how meat was slaughtered); its main business can hold a company here, never fail it",
+     "text": "meat from animals not slaughtered by Sharia",
+     "cites": [
+      "OJK-C32"
+     ]
+    }
+   },
+   "no_id": [
+    "any other activity DSN-MUI determines (Pasal 3 e), its determinations not fetched",
+    "other goods or services haram or damaging to morals that the text does not name (Pasal 3 d)"
+   ],
+   "notes": [
+    "test (OJK-Q2): an activity stated in the company's articles and carried out, which a US charter cannot settle: read two ways",
+    "weapons and defence are not excluded and music is not named",
+    "the list is open: activities DSN-MUI determines (Pasal 3 d 4 and e) are unscreened, its determinations were not fetched, so B7 never reads as a pass of its own",
+    "entity scope not stated: consolidated"
+   ],
+   "cites": [
+    "OJK-C26",
+    "OJK-C27",
+    "OJK-C28",
+    "OJK-C44",
+    "OJK-C29",
+    "OJK-C30",
+    "OJK-C31",
+    "OJK-C32",
+    "OJK-C33",
+    "OJK-C34",
+    "OJK-C35"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "POJK 8/2025 Pasal 3 and elucidation; PADK 40, Tabel 2"
+    ],
+    "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "OJK-Q2",
+     "field": "entries",
+     "term": "the activity test: stated in the articles and carried out",
+     "interim": "both readings (§C5): (a) fails where a reported segment or a described line of business is in the activity; (b) fails only where it is the largest segment; decided only where both agree. Revenue from it below that line goes to B3",
+     "cites": [
+      "OJK-C35"
+     ]
+    },
+    {
+     "term_id": "OJK-Q8",
+     "field": "entries",
+     "term": "meat not shown to be slaughtered by Sharia",
+     "interim": "both readings (§C5): the text names it, and the text does not (a filing seldom shows how meat was slaughtered); its main business can hold a company here, never fail it",
+     "cites": [
+      "OJK-C32"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B8",
+   "set": "ojk-des@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_ojk-des.md",
+    "quote": "POJK 8/2025 states no counterparty rule of its own; sales to non-compliant customers count inside the income ratio."
+   }
+  },
+  {
+   "block": "B9",
+   "set": "ojk-des@0.1.0",
+   "status": "defined",
+   "rules": [
+    {
+     "rule": "the issuer's own transactions are not contrary to Sharia principles (fake offers or demand, sales without delivery, selling what is not owned, insider trading, interest-based margin, hoarding, bribery, deceit): a note, never a value, not tested from filings (OJK-Q6)",
+     "cites": [
+      "OJK-C36",
+      "OJK-C37"
+     ]
+    },
+    {
+     "rule": "the investor's own conduct and share class (common shares only): N/A·NOT SOURCED, they rest on DSN-MUI fatwas the regulation refers to and this set did not read",
+     "cites": [
+      "OJK-C38"
+     ]
+    }
+   ],
+   "cites": [
+    "OJK-C36",
+    "OJK-C37",
+    "OJK-C38"
+   ],
+   "decided_by": {
+    "tier": "T1",
+    "sources": [
+     "POJK 8/2025 Pasal 2(1) b 2; Pasal 1 angka 2"
+    ],
+    "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+    "label": "VERIFIED (publisher's document, 2026-12-30)"
+   },
+   "open_terms": [
+    {
+     "term_id": "OJK-Q6",
+     "field": "rules",
+     "term": "the issuer-transaction condition, for which OJK's own form has no field",
+     "interim": "a note, never a value; not tested from filings",
+     "cites": [
+      "OJK-C36"
+     ]
+    }
+   ]
+  },
+  {
+   "block": "B10",
+   "set": "ojk-des@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_ojk-des.md",
+    "quote": "POJK 8/2025 states no receivables-and-cash ratio."
+   }
+  },
+  {
+   "block": "B11",
+   "set": "ojk-des@0.1.0",
+   "status": "absent",
+   "basis": {
+    "reference": "REFERENCE/set_sources_2026-12-30_ojk-des.md",
+    "quote": "OJK's Sharia Securities List holds securities traded in Indonesia only; no list of foreign shares is published by OJK."
+   }
+  }
+ ]
+}

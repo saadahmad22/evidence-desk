@@ -97,11 +97,11 @@
    "multiset_policy_written",
    "thresholds_join_written"
   ],
-  "blocked": true,
+  "since": "2026-12-30",
   "what": "Group C writes `; thresholds: unit` without asking (4d (vi))",
   "edits": [
    [
-    "Name both cases, a lead with a threshold of\n      its own (B1) and a lead without one (B10), where fall-through would bring in the lower set's; show the three\n      options on `EX-CO10`, in the order (a) `unit`, (b) `separate`, (c) `both`; say in one line that on `EX-CO10` all\n      three give one verdict; then show `EX-CO10c`, where they differ (DESIGN.md §6.2). Write the answer as the\n      line's suffix, `; thresholds: <word>`,",
+    "Name both cases, a lead with a threshold of\n      its own (B1) and a lead without one (B10), where fall-through would bring in the lower set's; show the three\n      options on `EX-CO10`, in the order (a) `unit`, (b) `separate`, (c) `both`; say in one line that on `EX-CO10` all\n      three give one verdict; then show `EX-CO10c`, where they differ (DESIGN.md §6.2).\n      *Ask it as:* *\"Your lower set has one limit for buying and a looser one for keeping. Two cases: a set above it has a limit of\n      its own, as on debt (B1), or has none for buying, as on cash and receivables (B10). Should I (a) take the whole test from the one\n      set that gives the limit (unit), (b) take each limit from the nearest set that has it (separate), or (c) apply both sets' limits\n      (both)?\"* with `EX-CO10` and `EX-CO10c` shown under it.\n      Write the answer as the line's suffix, `; thresholds: <word>`,",
     "Do not ask: write `; thresholds: unit`, the\n      usual answer, as the line's suffix,"
    ]
   ]
@@ -113,12 +113,16 @@
   "checks": [
    "thresholds_join_written"
   ],
-  "blocked": true,
+  "since": "2026-12-30",
   "what": "the thresholds question shows only the case of a lead with a threshold of its own",
   "edits": [
    [
     "Name both cases, a lead with a threshold of\n      its own (B1) and a lead without one (B10), where fall-through would bring in the lower set's; show",
     "Name the case of a lead with a threshold of\n      its own; show"
+   ],
+   [
+    "Two cases: a set above it has a limit of\n      its own, as on debt (B1), or has none for buying, as on cash and receivables (B10). Should I",
+    "A set above it has a limit of\n      its own, as on debt. Should I"
    ]
   ]
  },

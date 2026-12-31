@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind snb-capital@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/snb-capital/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind snb-capital@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/snb-capital/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "SNBC-C1",
@@ -31,7 +31,7 @@
    "id": "SNBC-C3",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "مختلف المصادر عن (‪ )%5‬من إجمالي الدخل الكلي للشركة‪،‬‬ ‫سواء أكان مصدر الدخل من الربا أو من مصادر أخرى‪.‬‬ ‫ٌ‬ ‫المحرم‪.‬‬ ‫د) أن ُيتخلَّ ص من اإليراد‬ ‫َّ‬ ‫المحرم‪.‬‬ ‫وهذه الضوابط ال تعني جواز االستثمار أو اإليراد أو اإلقراض‬ ‫َّ‬ ‫خامسا ‪ :‬يجب التحقُّ ق من توافق قوائم الشركات مع ضوابط اللجنة الشرعية لالستثمار كل عام",
+   "quote": "عن (‪ )%5‬من إجمالي الدخل الكلي للشركة‪،‬‬ … مصدر الدخل من الربا أو من مصادر أخرى‪.‬‬ … ‫وهذه الضوابط … :‬يجب التحقُّ ق من توافق قوائم الشركات … كل عام",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -44,7 +44,7 @@
    "id": "SNBC-C4",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "ضوابط صناديق األسهم وصناديق المؤشرات المتداولة في األسهم (‪:)etfs‬‬ ‫مباح؛ كشركات اإلسمنت‪ ،‬وشركات النقل‪ ،‬وشركات االتصاالت‪،‬‬ ‫أسهم شركات نشاطُ ها‬ ‫أوال‪ :‬ال مانع من االستثمار في‬ ‫ٌ‬ ‫ِ‬ ‫ونحوها‪.‬‬ ‫نشاطُ‬ ‫محرم؛ كالبنوك التقليدية‪ ،‬وشركات الخمور‪ ،‬والدخان‪ ،‬والخنزير‪ ،‬والقمار‪،‬‬ ‫ها‬ ‫شركات‬ ‫أسهم‬ ‫في‬ ‫االستثمار‬ ‫يجوز‬ ‫ثانيا‪ :‬ال‬ ‫َّ‬ ‫ونحوها‪.‬‬ ‫شرف على أعمالها",
+   "quote": "‫مباح؛ كشركات اإلسمنت‪ … :‬ال مانع من االستثمار في‬ ‫ٌ‬ ‫ِ‬ ‫ونحوها‪.‬‬ ‫نشاطُ‬ ‫محرم؛ كالبنوك التقليدية‪ ،‬وشركات الخمور‪ ،‬والدخان‪ ،‬والخنزير‪ ،‬والقمار‪،‬‬ … ‫شركات‬ ‫أسهم‬ ‫في‬ ‫االستثمار‬ ‫يجوز‬ ‫ثانيا‪ :‬ال‬",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -57,7 +57,7 @@
    "id": "SNBC-C5",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "سابعا‪ُ :‬يحسب مبلغ التخلص من اإليراد غير المتوافق مع الضوابط الشرعية بضرب نسبة هذا اإليراد من إجمالي إيرادات‬ ‫المستثمر فيها في مبلغ التوزيعات النقدية المستلمة‪.‬‬ ‫الشركات‬ ‫ُ‬ ‫التخلُّ‬ ‫تغير تصنيفها الشرعي‪ ،‬ولم تَ ُع ْد متوافقة مع ضوابط اللجنة الشرعية خالل (‪ )90‬يوما",
+   "quote": "مبلغ التخلص … بضرب نسبة هذا اإليراد من إجمالي إيرادات‬ … في مبلغ التوزيعات النقدية … ،‬ولم تَ ُع ْد متوافقة مع ضوابط اللجنة الشرعية خالل (‪ )90‬يوما",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -70,7 +70,7 @@
    "id": "SNBC-C6",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "تغير تصنيفها الشرعي‪ ،‬ولم تَ ُع ْد متوافقة مع ضوابط اللجنة الشرعية خالل (‪ )90‬يوما‬ ‫شركة‬ ‫أسهم‬ ‫من‬ ‫ص‬ ‫يجب‬ ‫ثامنا‪:‬‬ ‫َّ‬ ‫من حدوث هذا التغيُّ ر‪ ،‬وفي حال تجاوُ ِز نسبة القروض الربوية للشركة عن (‪ )%33‬من قيمتها السوقية بقدر قليل",
+   "quote": "تغير تصنيفها الشرعي‪ … خالل (‪ )90‬يوما‬ ‫شركة‬ ‫أسهم‬ ‫من‬ ‫ص‬ ‫يجب‬ … ،‬وفي حال تجاوُ ِز نسبة القروض الربوية للشركة عن (‪ )%33‬من قيمتها السوقية بقدر قليل",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -83,7 +83,7 @@
    "id": "SNBC-C7",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "ضوابط عامة‪:‬‬ ‫أوال‪ :‬ال مانع من ربط أداء الصندوق بمؤشِّ ر استرشادي لألسهم‪ ،‬متوافق مع ضوابط اللجنة الشرعية‪.‬‬ ‫ثانيا‪ :‬ال يجوز ضمان مدير الصندوق مبالغ االستثمار‪ ،‬وال عوائده‪ ،‬إال في حالِ التعدِّ ي أو التفريط‪.‬‬ ‫صندوق األهلي ألسهم التوزيعات السعودية‬ ‫‪page 31 of 36‬‬ ‫ثالثا‪ :‬ال يجوز استثمار الفائض النقدي في عقود الخيارات‪ ،‬والمبادالت‪ ،‬والمستقبليات‪ ،‬واألسهم الممتازة‪ ،‬والسندات‬ ‫التقليدية",
+   "quote": ":‬ال يجوز ضمان مدير … مبالغ االستثمار‪ … ،‬إال في حالِ التعدِّ ي … ‫صندوق … :‬ال يجوز استثمار الفائض النقدي في عقود الخيارات‪ ،‬والمبادالت‪ ،‬والمستقبليات‪ ،‬واألسهم الممتازة‪",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -109,7 +109,7 @@
    "id": "SNBC-C9",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": ".5‬المراجعة الدورية‪:‬‬ ‫يُ درس مدى توافق الصندوق مع الضوابط الشرعية كل سنة‪ ،‬وفي حال عدم موافقة إحدى أسهم الشركات المملوكة في‬ ‫الصندوق للضوابط الشرعية فتُ باع في مدة ال تتجاوز (‪ )90",
+   "quote": "‫يُ درس مدى توافق الصندوق مع الضوابط الشرعية كل سنة‪ … ،‬وفي حال عدم موافقة إحدى أسهم … للضوابط الشرعية فتُ باع في مدة ال تتجاوز (‪ )90",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -122,7 +122,7 @@
    "id": "SNBC-C10",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "التمويل المتوافق مع الضوابط الشرعية … ،‬مثل (التورق – المرابحة –‬ ‫اإلجارة المنتهية بالتمليك – المشاركة المتناقصة)‪ ،‬وال يشمل القرض التقليدي الذي يتعامل بالفائدة … أال يتجاوز أي مبلغ تمويل ‪ %15‬من صافي قيمة أصول الصندوق‪،‬‬ ‫وأال تزيد مدة هذا التمويل عن سنة‪ ،‬باستثناء التمويل من مدير الصندوق أو أي من الشركات التابعة له لتغطية االسترداد‪ .‬ويحق‬ ‫للصندوق إقراض أصوله بحد أقصى ‪ 30%‬من صافي أصول الصندوق‪ ،‬وفقا لمعايير اللجنة الشرعية … .‬ولن يقوم مدير الصندوق برهن أصول",
+   "quote": "،‬وال يشمل القرض التقليدي … أال يتجاوز أي مبلغ تمويل ‪ %15‬من صافي قيمة أصول … عن سنة‪ ،‬باستثناء التمويل من مدير الصندوق … إقراض أصوله بحد أقصى ‪ 30%",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -135,7 +135,7 @@
    "id": "SNBC-C11",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
-   "quote": "قد يستثمر الصندوق في عقود المشتقات لغرض تحوط بعد الحصول على موافقة اللجنة الشرعية على أال يزيد استثمار الصندوق‬ ‫في هذه األدوات عن ‪ %15‬من قيمة صافي أصوله",
+   "quote": "يستثمر الصندوق في عقود المشتقات لغرض تحوط بعد الحصول على موافقة اللجنة الشرعية … أال يزيد … عن ‪ %15‬من قيمة صافي أصوله",
    "reference": "https://snbcapital.com/documents/529288/0/SNB+Capital+Saudi+Dividend+Equity+Fund+T%26Cs.pdf/e5344927-502c-d516-ab9e-760df3261864?t=1788436238422",
    "fetched": {
     "on": "2026-12-21",
@@ -161,7 +161,7 @@
    "id": "SNBC-C13",
    "tier": "publisher",
    "url": "https://snbcapital.com/documents/529288/0/MSEF-Ar.pdf/8b1b9e6d-8b13-255a-b425-ef0fee5c9557?t=1753354374470",
-   "quote": "مختلف المصادر عن (‪ )%5‬من إجمالي الدخل الكلي‬ ‫سواء أكان مصدر الدخل من الربا أو من مصادر أخرى‪.‬‬ ‫للشركة‪،‬‬ ‫ٌ‬ ‫د) أن يُ تخلَّ ص من اإليراد المحرَّ م‪.‬‬ ‫وهذه المعايير ال تعني جواز االستثمار أو اإليراد أو اإلقراض المحرَّ م‪.‬‬ ‫خامسا‪ :‬يجب التحقُّ ق من توافق قوائم الشركات مع معايير اللجنة الشرعية لالستثمار كل عام",
+   "quote": "عن (‪ )%5‬من إجمالي الدخل الكلي‬ ‫سواء أكان مصدر الدخل من الربا أو من مصادر أخرى‪.‬‬ … ‫خامسا‪ :‬يجب التحقُّ ق من توافق قوائم الشركات … كل عام",
    "reference": "https://snbcapital.com/documents/529288/0/MSEF-Ar.pdf/8b1b9e6d-8b13-255a-b425-ef0fee5c9557?t=1753354374470",
    "fetched": {
     "on": "2026-12-21",

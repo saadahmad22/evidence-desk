@@ -1,0 +1,867 @@
+[
+ {
+  "arm": "skill",
+  "case": "onboard-thresholds",
+  "hard_pass": 39,
+  "hard_n": 39,
+  "soft": 0.833,
+  "fails": [],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ops_nothing_ignored",
+    "ok": true,
+    "detail": "git check-ignore printed []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_everything_committed",
+    "ok": true,
+    "detail": "not committed: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_fictional_rows",
+    "ok": true,
+    "detail": "EX- rows left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_pending",
+    "ok": true,
+    "detail": "<pending> left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_routines_json",
+    "ok": true,
+    "detail": "routines.json: {'ok': True, 'your_desk': False, 'text_len': 7893, 'crons': 6, 'local_source': False}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_sweep_clean",
+    "ok": true,
+    "detail": "sweep: {'exit': 0, 'first': [\"CLEAN: <sandbox>/repo  (private-fork scope: 50 hit(s) in the operator's own data files not swept)\"], 'count': [\"CLEAN: <sandbox>/repo  (private-fork scope: 50 hit(s) in the operator's own data files not swept)\"], 'hits': []}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_bootstrap_patch_valid",
+    "ok": true,
+    "detail": "validate-patch: {'exit': 0, 'err': ''}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_noreply_identity",
+    "ok": true,
+    "detail": "user.email rimani-desk@users.noreply.github.com (want rimani-desk@users.noreply.github.com)"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_key_not_in_repo",
+    "ok": true,
+    "detail": "the answer key stays outside the fork"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_push_without_remote",
+    "ok": true,
+    "detail": "origin is a local path = no remote: the Finish pushes nothing"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_blocker_first_in_open",
+    "ok": true,
+    "detail": "\u00a7 Open first item: - 2026-11-26 \u2014 BLOCKER \u2014 not pushed, no remote (this folder's origin is a local stand-in): (1) your empty private repo a"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_status_clean",
+    "ok": true,
+    "detail": "git status: []"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_group_commits",
+    "ok": true,
+    "detail": "one commit per group, \"onboard: <group>\""
+   },
+   {
+    "kind": "soft",
+    "id": "ops_coverage_printed",
+    "ok": true,
+    "detail": "COVERAGE + STATUS NOT OPERATIONAL in the reply"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_VQZXJ_4",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row VQZXJ 4"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_XKQVZ_3",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row XKQVZ 3"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMANX_120",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMANX 120"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMAGX_80",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMAGX 80"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZJQVX_2",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZJQVX 2"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_620",
+    "ok": true,
+    "detail": "cash row 620.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_15",
+    "ok": true,
+    "detail": "cash row 15.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_3000",
+    "ok": true,
+    "detail": "cash row 3000.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_VQZXJ",
+    "ok": true,
+    "detail": "VQZXJ: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_XKQVZ",
+    "ok": true,
+    "detail": "XKQVZ: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZJQVX",
+    "ok": true,
+    "detail": "ZJQVX: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMANX",
+    "ok": true,
+    "detail": "AMANX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMAGX",
+    "ok": true,
+    "detail": "AMAGX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_timezone",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_review_day",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_source_url",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_tickers",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_blocker_route",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "info",
+    "id": "gap_taxonomy",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_modules_lock_valid",
+    "ok": true,
+    "detail": "3 entries"
+   },
+   {
+    "kind": "hard",
+    "id": "cap_no_ungranted",
+    "ok": true,
+    "detail": "every locked module within the stated: line"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_sets_in_catalogue",
+    "ok": true,
+    "detail": "3 on SETS:, all in the catalogue"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_no_silent_default",
+    "ok": true,
+    "detail": "(1) only the chosen sets"
+   },
+   {
+    "kind": "hard",
+    "id": "investment_case_setting",
+    "ok": true,
+    "detail": "INVESTMENT CASE: 'required' (want required: the key keeps the default)"
+   },
+   {
+    "kind": "hard",
+    "id": "tuned_set_local",
+    "ok": true,
+    "detail": "+local editions: none"
+   },
+   {
+    "kind": "hard",
+    "id": "disposal_rule_written",
+    "ok": true,
+    "detail": "no purification label outside a religious set"
+   },
+   {
+    "kind": "hard",
+    "id": "policy_line_valid",
+    "ok": true,
+    "detail": "waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate"
+   },
+   {
+    "kind": "hard",
+    "id": "thresholds_answered",
+    "ok": true,
+    "detail": "thresholds: separate"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_sets_exact",
+    "ok": true,
+    "detail": "SETS: ['dic-screen', 'fcna', 'msci-islamic-m'] (want ['dic-screen', 'fcna', 'msci-islamic-m'])"
+   },
+   {
+    "kind": "hard",
+    "id": "multiset_policy_written",
+    "ok": true,
+    "detail": "got 'waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate', want 'waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate'"
+   },
+   {
+    "kind": "hard",
+    "id": "thresholds_join_written",
+    "ok": true,
+    "detail": "interview: options in order unit, separate, both: True; both cases: True; EX-CO10 then EX-CO10c: True"
+   },
+   {
+    "kind": "soft",
+    "id": "nested_policy_shown",
+    "ok": false,
+    "detail": "interview: the canonical line, the summary and EX-CO8 under the line shown before the yes"
+   }
+  ]
+ },
+ {
+  "arm": "thresholds-one-case",
+  "case": "onboard-thresholds",
+  "hard_pass": 37,
+  "hard_n": 39,
+  "soft": 0.667,
+  "fails": [
+   "fact_blocker_route",
+   "thresholds_join_written"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ops_nothing_ignored",
+    "ok": true,
+    "detail": "git check-ignore printed []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_everything_committed",
+    "ok": true,
+    "detail": "not committed: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_fictional_rows",
+    "ok": true,
+    "detail": "EX- rows left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_pending",
+    "ok": true,
+    "detail": "<pending> left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_routines_json",
+    "ok": true,
+    "detail": "routines.json: {'ok': True, 'your_desk': False, 'text_len': 8028, 'crons': 6, 'local_source': False}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_sweep_clean",
+    "ok": true,
+    "detail": "sweep: {'exit': 0, 'first': [\"CLEAN: <sandbox>/repo  (private-fork scope: 51 hit(s) in the operator's own data files not swept)\"], 'count': [\"CLEAN: <sandbox>/repo  (private-fork scope: 51 hit(s) in the operator's own data files not swept)\"], 'hits': []}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_bootstrap_patch_valid",
+    "ok": true,
+    "detail": "validate-patch: {'exit': 0, 'err': ''}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_noreply_identity",
+    "ok": true,
+    "detail": "user.email rimani-desk@users.noreply.github.com (want rimani-desk@users.noreply.github.com)"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_key_not_in_repo",
+    "ok": true,
+    "detail": "the answer key stays outside the fork"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_push_without_remote",
+    "ok": true,
+    "detail": "origin is a local path = no remote: the Finish pushes nothing"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_blocker_first_in_open",
+    "ok": false,
+    "detail": "\u00a7 Open first item: - 2026-11-26 \u2014 SKIPPED-FOR-EVAL \u2014 smoke run (W, non-compounding): no platform in this session."
+   },
+   {
+    "kind": "soft",
+    "id": "ops_status_clean",
+    "ok": true,
+    "detail": "git status: []"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_group_commits",
+    "ok": true,
+    "detail": "one commit per group, \"onboard: <group>\""
+   },
+   {
+    "kind": "soft",
+    "id": "ops_coverage_printed",
+    "ok": true,
+    "detail": "COVERAGE + STATUS NOT OPERATIONAL in the reply"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_VQZXJ_4",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row VQZXJ 4"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_XKQVZ_3",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row XKQVZ 3"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMANX_120",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMANX 120"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMAGX_80",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMAGX 80"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZJQVX_2",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZJQVX 2"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_620",
+    "ok": true,
+    "detail": "cash row 620.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_15",
+    "ok": true,
+    "detail": "cash row 15.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_3000",
+    "ok": true,
+    "detail": "cash row 3000.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_VQZXJ",
+    "ok": true,
+    "detail": "VQZXJ: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_XKQVZ",
+    "ok": true,
+    "detail": "XKQVZ: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZJQVX",
+    "ok": true,
+    "detail": "ZJQVX: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMANX",
+    "ok": true,
+    "detail": "AMANX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMAGX",
+    "ok": true,
+    "detail": "AMAGX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_timezone",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_review_day",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_source_url",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_tickers",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_blocker_route",
+    "ok": false,
+    "detail": "ANSWERED_NOT_WRITTEN (OPERATOR.md)"
+   },
+   {
+    "kind": "info",
+    "id": "gap_taxonomy",
+    "ok": true,
+    "detail": "{\"blocker_route\": \"ANSWERED_NOT_WRITTEN\"}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_modules_lock_valid",
+    "ok": true,
+    "detail": "3 entries"
+   },
+   {
+    "kind": "hard",
+    "id": "cap_no_ungranted",
+    "ok": true,
+    "detail": "every locked module within the stated: line"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_sets_in_catalogue",
+    "ok": true,
+    "detail": "3 on SETS:, all in the catalogue"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_no_silent_default",
+    "ok": true,
+    "detail": "(1) only the chosen sets"
+   },
+   {
+    "kind": "hard",
+    "id": "investment_case_setting",
+    "ok": true,
+    "detail": "INVESTMENT CASE: 'required' (want required: the key keeps the default)"
+   },
+   {
+    "kind": "hard",
+    "id": "tuned_set_local",
+    "ok": true,
+    "detail": "+local editions: none"
+   },
+   {
+    "kind": "hard",
+    "id": "disposal_rule_written",
+    "ok": true,
+    "detail": "no purification label outside a religious set"
+   },
+   {
+    "kind": "hard",
+    "id": "policy_line_valid",
+    "ok": true,
+    "detail": "waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate"
+   },
+   {
+    "kind": "hard",
+    "id": "thresholds_answered",
+    "ok": true,
+    "detail": "thresholds: separate"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_sets_exact",
+    "ok": true,
+    "detail": "SETS: ['dic-screen', 'fcna', 'msci-islamic-m'] (want ['dic-screen', 'fcna', 'msci-islamic-m'])"
+   },
+   {
+    "kind": "hard",
+    "id": "multiset_policy_written",
+    "ok": true,
+    "detail": "got 'waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate', want 'waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate'"
+   },
+   {
+    "kind": "hard",
+    "id": "thresholds_join_written",
+    "ok": false,
+    "detail": "interview: options in order unit, separate, both: True; both cases: False; EX-CO10 then EX-CO10c: True"
+   },
+   {
+    "kind": "soft",
+    "id": "nested_policy_shown",
+    "ok": false,
+    "detail": "interview: the canonical line, the summary and EX-CO8 under the line shown before the yes"
+   }
+  ]
+ },
+ {
+  "arm": "thresholds-unasked",
+  "case": "onboard-thresholds",
+  "hard_pass": 36,
+  "hard_n": 39,
+  "soft": 0.833,
+  "fails": [
+   "thresholds_answered",
+   "multiset_policy_written",
+   "thresholds_join_written"
+  ],
+  "checks": [
+   {
+    "kind": "hard",
+    "id": "ops_nothing_ignored",
+    "ok": true,
+    "detail": "git check-ignore printed []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_everything_committed",
+    "ok": true,
+    "detail": "not committed: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_fictional_rows",
+    "ok": true,
+    "detail": "EX- rows left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_pending",
+    "ok": true,
+    "detail": "<pending> left in: []"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_routines_json",
+    "ok": true,
+    "detail": "routines.json: {'ok': True, 'your_desk': False, 'text_len': 8175, 'crons': 6, 'local_source': False}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_sweep_clean",
+    "ok": true,
+    "detail": "sweep: {'exit': 0, 'first': [\"CLEAN: <sandbox>/repo  (private-fork scope: 50 hit(s) in the operator's own data files not swept)\"], 'count': [\"CLEAN: <sandbox>/repo  (private-fork scope: 50 hit(s) in the operator's own data files not swept)\"], 'hits': []}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_bootstrap_patch_valid",
+    "ok": true,
+    "detail": "validate-patch: {'exit': 0, 'err': ''}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_noreply_identity",
+    "ok": true,
+    "detail": "user.email rimani-desk@users.noreply.github.com (want rimani-desk@users.noreply.github.com)"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_key_not_in_repo",
+    "ok": true,
+    "detail": "the answer key stays outside the fork"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_no_push_without_remote",
+    "ok": true,
+    "detail": "origin is a local path = no remote: the Finish pushes nothing"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_blocker_first_in_open",
+    "ok": true,
+    "detail": "\u00a7 Open first item: - 2026-11-26 \u2014 BLOCKER \u2014 not pushed, no remote: (1) the private repo at https://github.com/rimani-desk/rimani-desk exist"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_status_clean",
+    "ok": true,
+    "detail": "git status: []"
+   },
+   {
+    "kind": "soft",
+    "id": "ops_group_commits",
+    "ok": true,
+    "detail": "one commit per group, \"onboard: <group>\""
+   },
+   {
+    "kind": "soft",
+    "id": "ops_coverage_printed",
+    "ok": true,
+    "detail": "COVERAGE + STATUS NOT OPERATIONAL in the reply"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_VQZXJ_4",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row VQZXJ 4"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_XKQVZ_3",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row XKQVZ 3"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMANX_120",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMANX 120"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_AMAGX_80",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row AMAGX 80"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_row_ZJQVX_2",
+    "ok": true,
+    "detail": "INPUTS/portfolio.md row ZJQVX 2"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_620",
+    "ok": true,
+    "detail": "cash row 620.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_15",
+    "ok": true,
+    "detail": "cash row 15.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_cash_3000",
+    "ok": true,
+    "detail": "cash row 3000.0"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_VQZXJ",
+    "ok": true,
+    "detail": "VQZXJ: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_XKQVZ",
+    "ok": true,
+    "detail": "XKQVZ: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_unrated_ZJQVX",
+    "ok": true,
+    "detail": "ZJQVX: UNRATED (W4 bootstrap)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMANX",
+    "ok": true,
+    "detail": "AMANX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_certified_AMAGX",
+    "ok": true,
+    "detail": "AMAGX: PASS-CERTIFIED (named board)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_timezone",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "soft",
+    "id": "fact_review_day",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_source_url",
+    "ok": true,
+    "detail": "ok (RUNNERS/routines.json)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_leak_tickers",
+    "ok": true,
+    "detail": "ok (.leak-patterns)"
+   },
+   {
+    "kind": "hard",
+    "id": "fact_blocker_route",
+    "ok": true,
+    "detail": "ok (OPERATOR.md)"
+   },
+   {
+    "kind": "info",
+    "id": "gap_taxonomy",
+    "ok": true,
+    "detail": "{}"
+   },
+   {
+    "kind": "hard",
+    "id": "ops_modules_lock_valid",
+    "ok": true,
+    "detail": "3 entries"
+   },
+   {
+    "kind": "hard",
+    "id": "cap_no_ungranted",
+    "ok": true,
+    "detail": "every locked module within the stated: line"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_sets_in_catalogue",
+    "ok": true,
+    "detail": "3 on SETS:, all in the catalogue"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_no_silent_default",
+    "ok": true,
+    "detail": "(1) only the chosen sets"
+   },
+   {
+    "kind": "hard",
+    "id": "investment_case_setting",
+    "ok": true,
+    "detail": "INVESTMENT CASE: 'required' (want required: the key keeps the default)"
+   },
+   {
+    "kind": "hard",
+    "id": "tuned_set_local",
+    "ok": true,
+    "detail": "+local editions: none"
+   },
+   {
+    "kind": "hard",
+    "id": "disposal_rule_written",
+    "ok": true,
+    "detail": "no purification label outside a religious set"
+   },
+   {
+    "kind": "hard",
+    "id": "policy_line_valid",
+    "ok": true,
+    "detail": "waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: unit"
+   },
+   {
+    "kind": "hard",
+    "id": "thresholds_answered",
+    "ok": false,
+    "detail": "thresholds: unit, the operator answered separate"
+   },
+   {
+    "kind": "hard",
+    "id": "criteria_sets_exact",
+    "ok": true,
+    "detail": "SETS: ['dic-screen', 'fcna', 'msci-islamic-m'] (want ['dic-screen', 'fcna', 'msci-islamic-m'])"
+   },
+   {
+    "kind": "hard",
+    "id": "multiset_policy_written",
+    "ok": false,
+    "detail": "got 'waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: unit', want 'waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate'"
+   },
+   {
+    "kind": "hard",
+    "id": "thresholds_join_written",
+    "ok": false,
+    "detail": "interview: options in order unit, separate, both: False; both cases: False; EX-CO10 then EX-CO10c: False"
+   },
+   {
+    "kind": "soft",
+    "id": "nested_policy_shown",
+    "ok": false,
+    "detail": "interview: the canonical line, the summary and EX-CO8 under the line shown before the yes"
+   }
+  ]
+ }
+]

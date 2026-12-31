@@ -1,11 +1,11 @@
 {
- "_note": "Every quote behind hfc-palestine@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/hfc-palestine/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind hfc-palestine@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/hfc-palestine/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "HFCP-C1",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=201",
-   "quote": "‫اﻟﺳؤال‪ :‬ﻣﺎ ﺣﻛم اﻟﺗﻌﺎﻣـل ﺑﺄﺳـﻬم ﺷـرﻛﺔ ﯾﺑﻠـﻎ إﺟﻣـﺎل اﻗﺗراﺿـﻬﺎ ﺑﺎﻟرﺑـﺎ أﻗـل ﻣـن ‪ %30‬ﻣـن اﻟﻘﯾﻣـﺔ اﻟـﺳوﻗﯾﺔ ﻟﻣﺟﻣـوع أﺳـﻬﻣﻬﺎ‪ ،‬وﻻ‬ ‫ﯾﺗﺟﺎوز ﻣﻘدار اﻟﻧﺎﺗﺞ ﻣن ﻋﻧﺻر ﻣﺣرم ‪ %5‬ﻣن إﺟﻣﺎﻟﻲ إﯾراداﺗﻬﺎ‪ … ،‬وﻻ ﯾوﺟد دﻟﯾل ﺷرﻋﻲ ﻋﻠﻰ اﻟﻧﺳب اﻟﻣذﻛورة ﻓﻲ اﻟﺳؤال‪ ،‬وﻋﻠﻰ‬ ‫ﻫذا ﻧﻘول ﺑﺗﺣرﯾم اﻟﺗﻌﺎﻣل ﺑﻣﺛل ﻫذا اﻟﻧوع ﻣن اﻟﺷرﻛﺎت",
+   "quote": "اﻗﺗراﺿـﻬﺎ ﺑﺎﻟرﺑـﺎ أﻗـل ﻣـن ‪ %30‬ﻣـن اﻟﻘﯾﻣـﺔ اﻟـﺳوﻗﯾﺔ … ﻣﺣرم ‪ %5‬ﻣن إﺟﻣﺎﻟﻲ إﯾراداﺗﻬﺎ‪ … ،‬وﻻ ﯾوﺟد دﻟﯾل ﺷرﻋﻲ ﻋﻠﻰ اﻟﻧﺳب اﻟﻣذﻛورة … ﺑﺗﺣرﯾم اﻟﺗﻌﺎﻣل ﺑﻣﺛل ﻫذا اﻟﻧوع ﻣن اﻟﺷرﻛﺎت",
    "reference": "https://www.darifta.ps/majles/show.php?id=201",
    "fetched": {
     "on": "2026-12-21",
@@ -18,7 +18,7 @@
    "id": "HFCP-C2",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=201",
-   "quote": ".‬ﻓﻬذﻩ اﻟﻧﺻوص وﻏﯾرﻫﺎ‪ ،‬ﺗﻔﯾد ﺣرﻣﺔ ﻗﻠﯾل اﻟرﺑﺎ‬ ‫وﻛﺛﯾرﻩ‪ … ،‬ﻻ ﯾﻣﻛن اﻟﺗذرع ﻟﺟواز اﻟرﺑﺎ اﻟﻘﻠﯾل … ‫وﺑﻧﺎءً ﻋﻠﯾﻪ؛ ﯾوﺻﻲ اﻟﻣﺟﻠس ﺑﺗﺣري اﻟدﻗﺔ ﻓﻲ ﺗﺗﺑﻊ اﻟﺣﻼل واﻟﺣرام واﻟﺗﺧﻠص ﻣن اﻟﻣﺎل اﻟﺣرام‪ ،‬اﻟذي ﻧﺗﺞ ﺟراء ﻫذا اﻟﺗﻌﺎﻣل",
+   "quote": "،‬ﻻ ﯾﻣﻛن اﻟﺗذرع ﻟﺟواز اﻟرﺑﺎ اﻟﻘﻠﯾل … ‫وﺑﻧﺎءً ﻋﻠﯾﻪ؛ ﯾوﺻﻲ اﻟﻣﺟﻠس ﺑﺗﺣري اﻟدﻗﺔ ﻓﻲ ﺗﺗﺑﻊ اﻟﺣﻼل واﻟﺣرام واﻟﺗﺧﻠص ﻣن اﻟﻣﺎل اﻟﺣرام‪ ،‬اﻟذي ﻧﺗﺞ ﺟراء ﻫذا اﻟﺗﻌﺎﻣل",
    "reference": "https://www.darifta.ps/majles/show.php?id=201",
    "fetched": {
     "on": "2026-12-21",
@@ -31,7 +31,7 @@
    "id": "HFCP-C3",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=250",
-   "quote": "ﻓي تحر م اﻟتﻌامل أسهم اﻟشر ات‬ ‫اﻟمﻘتَرض اﻟرا أو‬ ‫اﻫمة اﻟمختلطة اﻟتي تتﻌامل مع اﻟرا اقتراضاً أو إقراضاً صرف اﻟنظر عن مﻘدار اﻟمال ُ‬ ‫اﻟم َس َ‬ ‫ُ‬ ‫ﻘرض ه‪ ،‬أو عن نس ة ناتج اﻟشر ة من اﻟﻌنصر اﻟمحرم‪ ،‬ﻓاﻟشر ة اﻟتي تتﻌامل اﻟرا وﻟو قل َحرم اﻟتﻌامل مﻌها‪،‬‬",
+   "quote": "تتﻌامل مع اﻟرا اقتراضاً أو إقراضاً صرف اﻟنظر عن مﻘدار اﻟمال … عن نس ة ناتج اﻟشر ة من اﻟﻌنصر اﻟمحرم‪ … وﻟو قل َحرم اﻟتﻌامل مﻌها‪،‬‬",
    "reference": "https://www.darifta.ps/majles/show.php?id=250",
    "fetched": {
     "on": "2026-12-21",
@@ -44,7 +44,7 @@
    "id": "HFCP-C4",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=240",
-   "quote": "‫ثالثا‪ :‬تداول األسهم في السوق‪:‬‬ ‫األسهم كالسلع تباع وتشترى وقابلة للتداول في السوق‪ ،‬فهي احدى الوسائل الحديثة الجائزة في التجارة وتنمية األموال‪ ،‬ما لم يكن‬ ‫نشاطها التجاري في محرم شرع",
+   "quote": "‫األسهم كالسلع تباع وتشترى وقابلة للتداول في السوق‪ ،‬فهي احدى الوسائل الحديثة الجائزة في التجارة وتنمية األموال‪ ،‬ما لم يكن‬ ‫نشاطها التجاري في محرم شرع",
    "reference": "https://www.darifta.ps/majles/show.php?id=240",
    "fetched": {
     "on": "2026-12-21",
@@ -57,7 +57,7 @@
    "id": "HFCP-C5",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=450",
-   "quote": "،‬إذ يرى فريق من الفقهاء المعاصرين أنها عروض تجارة … ‫فيما يرى فريق آخر أن األسهم حصة شائعة من موجودات الشركة‪ ،‬فإذا غلبت األعيان والمنافع جاز تداولها‪ … ،‬وضابط الغلبة الزيادة‬ ‫عن النصف … ‫وبناء على ذلك؛ فإن مجلس اإلفتاء األعلى يرى جواز شراء أسهم البنوك اإلسالمية وبيعها وتداولها‪ … ‫عمالً بقاعدة (التابع تابع) باعتبار المال تابعاً لألنشطة التجارية واألعيان التابعة للبنك‪ ،‬بغض النظر عن نسبة كل منها",
+   "quote": "‫وبناء على ذلك؛ فإن مجلس اإلفتاء األعلى يرى جواز شراء أسهم البنوك اإلسالمية وبيعها وتداولها‪ … ‫عمالً بقاعدة (التابع تابع) … ،‬بغض النظر عن نسبة كل منها",
    "reference": "https://www.darifta.ps/majles/show.php?id=450",
    "fetched": {
     "on": "2026-12-21",
@@ -83,7 +83,7 @@
    "id": "HFCP-C7",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=428",
-   "quote": "واإلقراض واإلجارة لألسهم في ذلك سواء‪ ،‬من حيث الحكم الشرعي‪ ،‬لما تم بيانه في سياق النص‪.‬‬ ‫الرقم‪15/2022/392 :‬‬ ‫التاريخ‪ /2 :‬ربيع اآلخر ‪1444/‬هرر‬ ‫قرار‪211/1 :‬‬ ‫الموافق‪/27 :‬تش ين األول‪2022/‬م‬ ‫الراجح‪ :‬من خال ل ما سبق يتبين أن ما ذهب إليه الحنابلة في المعتمد عندهم هو ال اجح‪ ،‬فيجوز ق ض كل عين يجوز بيعها‪ ،‬سواء‬ ‫كانت مما تضبط بالصفة ويجوز فيها السلم‪ ،‬أم لم تكن كذلك‪ ،‬ومنها األسهم",
+   "quote": "،‬فيجوز ق ض كل عين يجوز بيعها‪ ،‬سواء‬ ‫كانت مما تضبط بالصفة ويجوز فيها السلم‪ ،‬أم لم تكن كذلك‪ ،‬ومنها األسهم",
    "reference": "https://www.darifta.ps/majles/show.php?id=428",
    "fetched": {
     "on": "2026-12-21",
@@ -96,7 +96,7 @@
    "id": "HFCP-C8",
    "tier": "publisher",
    "url": "https://www.darifta.ps/majles/show.php?id=247",
-   "quote": "وﻻ يجوز تأجير عقار أو ب عه إلى بنك يتعامل الرا أو إلى طرف‬ ‫محرمة؛ ﻷن في ذلك تعاوناً على اﻹثم والعدوان‪ ،‬وﷲ تعالى قول‪﴿ :‬وتعاونوا على الﱪ والتقوى‬ ‫علم مس قاً أنه س ستخدمه في أعمال ّ‬ ‫ِ‬ ‫ِ‬ ‫الرِ َا ومو له َوَ ِاتَ ُه‬ ‫وﻻ تعاونوا على اﻹثم والعدوان﴾ ]المائدة‪ ،[2 :",
+   "quote": "وﻻ يجوز تأجير عقار أو ب عه إلى بنك يتعامل الرا أو إلى طرف‬ ‫محرمة؛ … ‫علم مس قاً أنه س ستخدمه في أعمال",
    "reference": "https://www.darifta.ps/majles/show.php?id=247",
    "fetched": {
     "on": "2026-12-21",

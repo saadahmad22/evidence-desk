@@ -1,0 +1,711 @@
+{
+ "_note": "Every quote behind ojk-des@0.1.0's values, sliced from the saved copies of OJK's own files, read 2026-12-30. `fetched.sha256` is of the text scripts/verify_citations.py makes of the file, `fetched.sha256_of_file` of the file as served. `page` is the PDF page. POJK 8/2025's Indonesian text governs. Offline check: verify_citations.py --pages over the saved files.",
+ "citations": [
+  {
+   "id": "OJK-C1",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "total utang berbasis bunga dibandingkan dengan total aset tidak melebihi 45% (empat puluh lima persen)",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 2(1) b 3 a): B1: total interest-based debt over total assets does not exceed 45%",
+   "where": "Pasal 2(1) b 3 a)",
+   "page": 4
+  },
+  {
+   "id": "OJK-C2",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "akan disesuaikan menjadi tidak melebihi 33% (tiga puluh tiga persen) yang diterapkan secara bertahap dengan tahapan yang ditetapkan oleh Otoritas Jasa Keuangan.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 2(2): B1: the 45% is to be adjusted to at most 33%, applied in stages OJK sets",
+   "where": "Pasal 2(2)",
+   "page": 5
+  },
+  {
+   "id": "OJK-C3",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "dapat menetapkan rasio keuangan yang berbeda dengan rasio keuangan sebagaimana dimaksud dalam Pasal 2 ayat (1)",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 2(3): B1 and B3: OJK may set ratios different from those of Pasal 2(1)",
+   "where": "Pasal 2(3)",
+   "page": 5
+  },
+  {
+   "id": "OJK-C4",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "diberlakukan dalam jangka waktu paling lambat 10 (sepuluh) tahun sejak Peraturan Otoritas Jasa Keuangan ini diundangkan.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 35: B1: the 33% applies within at most 10 years of promulgation",
+   "where": "Pasal 35",
+   "page": 18
+  },
+  {
+   "id": "OJK-C5",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/Abstrak%20POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "diundangkan pada tanggal 25 April 2025 dan ditetapkan pada tanggal 10 April 2025.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/Abstrak%20POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "1fcb08703fb833b1164bafa67e73222941942eece3a9ac3624b96dc49c28c3cd",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "2c897b6fc6b5d0fda20cf9ccddaa8d15fd0257e9b0c236f58b7f4db45353004a"
+   },
+   "supports": "abstract, Catatan: dates: promulgated 2025-04-25, enacted 2025-04-10",
+   "where": "abstract, Catatan",
+   "page": 2
+  },
+  {
+   "id": "OJK-C6",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Liabilitas keuangan derivatif jangka pendek Liabilitas non keuangan jangka pendek lainnya yang dikenakan bunga",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (1): B1 lines: derivative financial liabilities and interest-bearing liabilities",
+   "where": "Lampiran, Tabel 3 (1)",
+   "page": 15
+  },
+  {
+   "id": "OJK-C7",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Utang Pihak berelasi jangka pendek yang dikenakan bunga Utang pemegang saham jangka pendek yang dikenakan bunga",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (1): B1 lines: interest-bearing related-party and shareholder debt",
+   "where": "Lampiran, Tabel 3 (1)",
+   "page": 15
+  },
+  {
+   "id": "OJK-C8",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Utang usaha kepada lembaga keuangan konvensional dan/atau kepada Pihak lainnya yang dikenakan bunga.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (2): B1 lines: conventional supply-chain finance and interest-bearing trade payables",
+   "where": "Lampiran, Penjelasan Tabel 3 (2)",
+   "page": 32
+  },
+  {
+   "id": "OJK-C9",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Obligasi konversi Liabilitas yang Dikenakan Bunga Liabilitas Jangka Pendek",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (1): B1 lines: convertible bonds and interest-bearing liabilities",
+   "where": "Lampiran, Tabel 3 (1)",
+   "page": 17
+  },
+  {
+   "id": "OJK-C10",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Beban akrual Beban akrual jangka jangka pendek pendek (khusus utang bunga dan premi asuransi non syariah)",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (1): B1 lines: accrued interest",
+   "where": "Lampiran, Tabel 3 (1)",
+   "page": 18
+  },
+  {
+   "id": "OJK-C11",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "restrukturisasi utang berbunga, maka dianggap sebagai liabilitas pembayaran berbasis saham yang dikenakan bunga.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (2): B1 lines: a share-based liability from restructuring interest-bearing debt is interest-bearing",
+   "where": "Lampiran, Penjelasan Tabel 3 (2)",
+   "page": 22
+  },
+  {
+   "id": "OJK-C12",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "utang obligasi dikurangi liabilitas jangka panjang yang jatuh tempo dalam satu tahun atas utang sukuk (jika ada).",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (2): B1 lines: bonds, from which sukuk are deducted",
+   "where": "Lampiran, Penjelasan Tabel 3 (2)",
+   "page": 27
+  },
+  {
+   "id": "OJK-C13",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Jika secara substansi (legal) merupakan sewa operasi, maka tidak",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (2): B1: a lease that is in substance an operating lease is not interest-based debt",
+   "where": "Lampiran, Penjelasan Tabel 3 (2)",
+   "page": 25
+  },
+  {
+   "id": "OJK-C14",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "sewa kendaraan, pembiayaan mobil, alat berat, dan mesin, serta sewa yang diperoleh dari lembaga jasa keuangan konvensional.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (2): B1: examples of leases that are in substance finance leases",
+   "where": "Lampiran, Penjelasan Tabel 3 (2)",
+   "page": 26
+  },
+  {
+   "id": "OJK-C15",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "total pendapatan bunga dan pendapatan tidak halal lainnya dibandingkan dengan total pendapatan usaha dan pendapatan lain-lain tidak melebihi 5% (lima persen)",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 2(1) b 3 b): B3: interest income and other non-halal income over operating revenue plus other income does not exceed 5%",
+   "where": "Pasal 2(1) b 3 b)",
+   "page": 4
+  },
+  {
+   "id": "OJK-C16",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "mulai berlaku setelah 1 (satu) tahun terhitung sejak tanggal Peraturan Otoritas Jasa Keuangan ini diundangkan.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 34: B3: the income ratio takes effect one year after promulgation, so from 2026-04-25",
+   "where": "Pasal 34",
+   "page": 18
+  },
+  {
+   "id": "OJK-C17",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "dari sebelumnya tidak tidak melebihi 10% (sepuluh persen) menjadi tidak melebihi 5% (lima persen)",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan, Umum: B3: the repealed ceiling was 10%, lowered to 5%",
+   "where": "Penjelasan, Umum",
+   "page": 21,
+   "not_current": [
+    "10%"
+   ]
+  },
+  {
+   "id": "OJK-C18",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "Pendapatan tidak halal lainnya, antara lain pendapatan yang berasal dari: 1) penjualan makanan yang mengandung babi; 2) penjualan minuman beralkohol; dan 3) penjualan rokok.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 2(1) b 3 b): B3: other non-halal income includes sales of pork food, alcoholic drink and cigarettes",
+   "where": "Penjelasan Pasal 2(1) b 3 b)",
+   "page": 22
+  },
+  {
+   "id": "OJK-C19",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Saham (non Indeks saham syariah Indonesia / non ISSI) Obligasi Reksa dana dan produk investasi lainnya (non syariah) Deposito (non syariah)",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (2): B3 lines: income from unlisted shares, bonds, non-Sharia funds and deposits",
+   "where": "Lampiran, Tabel 3 (2)",
+   "page": 19
+  },
+  {
+   "id": "OJK-C20",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "iklan/media terkait industri perbankan, asuransi dan perusahaan pembiayaan non syariah.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (3): B3 lines: advertising income from conventional finance (and, in the rows beside, cigarette, liquor and pork clients)",
+   "where": "Lampiran, Penjelasan Tabel 3 (3)",
+   "page": 37
+  },
+  {
+   "id": "OJK-C21",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "penyewaan gedung, penjualan gedung, penjualan elektronik dan produk lainnya kepada perusahaan yang kegiatan usahanya tidak memenuhi Prinsip Syariah",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (3): B3 lines: revenue from customers whose business is not Sharia-compliant, rent among it",
+   "where": "Lampiran, Penjelasan Tabel 3 (3)",
+   "page": 38
+  },
+  {
+   "id": "OJK-C22",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "industri hiburan dan penyewaan tempat hiburan (diskotik, tv kabel yang menayangkan pornografi).",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (3): B3 lines: prohibited entertainment and venue rental",
+   "where": "Lampiran, Penjelasan Tabel 3 (3)",
+   "page": 38
+  },
+  {
+   "id": "OJK-C23",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "pendapatan syariah berupa imbal hasil) pendapatan bagi hasil, serta pendapatan keuangan yang menggunakan akad syariah.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (3) b: B3: Sharia returns are deducted from finance income",
+   "where": "Lampiran, Penjelasan Tabel 3 (3) b",
+   "page": 39
+  },
+  {
+   "id": "OJK-C24",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "dividen dari entitas yang kegiatan usahanya non halal",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (2) b: B3 lines: dividends from entities with non-halal business",
+   "where": "Lampiran, Tabel 3 (2) b",
+   "page": 20
+  },
+  {
+   "id": "OJK-C25",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "perubahan nilai wajar efek Keuntungan dari transaksi perdagangan efek yang telah direalisasi Keuntungan atas instrumen keuangan derivatif",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 3 (2) b: B3 lines: non-halal gains on securities (fair value and realised) and on derivatives",
+   "where": "Lampiran, Tabel 3 (2) b",
+   "page": 21
+  },
+  {
+   "id": "OJK-C26",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "a. perjudian dan kegiatan lain yang tergolong judi; b. jasa keuangan ribawi; c. jual beli risiko yang mengandung unsur ketidakpastian (gharar) dan/atau judi (maisir);",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 3 a-c: B7: gambling, usurious financial services, gharar or maisir risk trading",
+   "where": "Pasal 3 a-c",
+   "page": 5
+  },
+  {
+   "id": "OJK-C27",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "barang atau jasa haram zatnya (haram li-dzatihi); 2. barang atau jasa haram bukan karena zatnya",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 3 d 1-2: B7: goods or services haram in substance or for another reason",
+   "where": "Pasal 3 d 1-2",
+   "page": 5
+  },
+  {
+   "id": "OJK-C28",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "barang atau jasa yang merusak moral dan bersifat mudarat; dan/atau",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 3 d 3: B7: goods or services damaging to morals",
+   "where": "Pasal 3 d 3",
+   "page": 5
+  },
+  {
+   "id": "OJK-C29",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "bank konvensional (berbasis bunga) dan perusahaan pembiayaan konvensional (berbasis bunga).",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 3 b: B7: usurious finance: conventional banks and finance companies",
+   "where": "Penjelasan Pasal 3 b",
+   "page": 22
+  },
+  {
+   "id": "OJK-C30",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "antara lain asuransi konvensional.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 3 c: B7: gharar or maisir: conventional insurance",
+   "where": "Penjelasan Pasal 3 c",
+   "page": 22
+  },
+  {
+   "id": "OJK-C31",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "antara lain minuman beralkohol, daging babi.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 3 d 1: B7: haram in substance: alcoholic drink, pork",
+   "where": "Penjelasan Pasal 3 d 1",
+   "page": 23
+  },
+  {
+   "id": "OJK-C32",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "antara lain daging sapi yang proses pemotongannya tidak sesuai dengan prinsip syariah.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 3 d 2: B7: haram for another reason: beef not slaughtered by Sharia",
+   "where": "Penjelasan Pasal 3 d 2",
+   "page": 23
+  },
+  {
+   "id": "OJK-C33",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "antara lain pornografi dan pornoaksi.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 3 d 3: B7: damaging to morals: pornography",
+   "where": "Penjelasan Pasal 3 d 3",
+   "page": 23
+  },
+  {
+   "id": "OJK-C34",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "produk yang mengandung babi; makanan dan minuman yang mengandung zat yang memabukkan; makanan yang terbuat dari darah; produk rokok; atau hiburan yang dilarang menurut Islam",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Tabel 2: B7: the issuer form asks about pork, intoxicants, blood, cigarette products and prohibited entertainment",
+   "where": "Lampiran, Tabel 2",
+   "page": 12
+  },
+  {
+   "id": "OJK-C35",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "adalah kegiatan usaha yang tercantum dalam anggaran dasar perusahaan terbuka dan telah dijalankan.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 2(1) b 1: B7 test: an activity stated in the articles and carried out",
+   "where": "Penjelasan Pasal 2(1) b 1",
+   "page": 21
+  },
+  {
+   "id": "OJK-C36",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "tidak melakukan transaksi yang bertentangan dengan Prinsip Syariah di Pasar Modal; dan",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 2(1) b 2: B9: the issuer does not carry out transactions contrary to Sharia principles",
+   "where": "Pasal 2(1) b 2",
+   "page": 4
+  },
+  {
+   "id": "OJK-C37",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "Contoh transaksi yang bertentangan dengan Prinsip Syariah di Pasar Modal antara lain: a. perdagangan atau transaksi dengan penawaran dan/atau permintaan palsu;",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Penjelasan Pasal 2(1) b 2: B9: examples of such transactions, fake offer or demand first",
+   "where": "Penjelasan Pasal 2(1) b 2",
+   "page": 21
+  },
+  {
+   "id": "OJK-C38",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "berdasarkan fatwa Dewan Syariah Nasional - Majelis Ulama Indonesia, sepanjang fatwa dimaksud tidak bertentangan",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 1 angka 2: B9: the Sharia principles are those of DSN-MUI's fatwas, insofar as not contrary to OJK rules",
+   "where": "Pasal 1 angka 2",
+   "page": 2
+  },
+  {
+   "id": "OJK-C39",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "menetapkan Daftar Efek Syariah secara berkala 2 (dua) kali dalam 1 (satu) tahun:",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 8(1): B6: OJK sets the list twice a year",
+   "where": "Pasal 8(1)",
+   "page": 6
+  },
+  {
+   "id": "OJK-C40",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "mengumumkan bahwa Efek Syariah tertentu dalam Daftar Efek Syariah tidak lagi memenuhi",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 9 b: B6: OJK may announce at any time that a security no longer meets the criteria",
+   "where": "Pasal 9 b",
+   "page": 7
+  },
+  {
+   "id": "OJK-C41",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "saham syariah diseleksi berdasarkan kriteria sebagaimana dimaksud dalam Pasal 2 huruf b.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 16 b: route for a foreign share: a PPDES that selects for itself applies Pasal 2 letter b",
+   "where": "Pasal 16 b",
+   "page": 9
+  },
+  {
+   "id": "OJK-C42",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "quote": "Untuk DES Periode 1 Tahun 2026 mengacu pada informasi periode berjalan dalam laporan keuangan tahunan 2025.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES/PADK%2040-PADK04-2025%20Pedoman%20Penyampaian%20Informasi%20oleh%20Emiten%20atau%20Perusahaan%20Publik%20dalam%20rangka%20Penyusunan%20DES%20dan%20Pedoman%20Bagi%20Pihak%20Penerbitan%20DES.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "dfcb2acfb0b2e3d0a7e2e340a15ca3caf5af4157e0b46e816f3b4410cd654478",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6fd99eb030609c381dd65b8bc5f153703c22056a70d41c9fd439751e275b3246"
+   },
+   "supports": "Lampiran, Penjelasan Tabel 3 (1): data basis: the first list uses the prior year's annual statements",
+   "where": "Lampiran, Penjelasan Tabel 3 (1)",
+   "page": 21
+  },
+  {
+   "id": "OJK-C43",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES.aspx",
+   "quote": "mulai berlaku pada tanggal ditetapkan. peraturan anggota dewan komisioner ditetapkan pada tanggal 11 desember 2025.",
+   "reference": "https://ojk.go.id/id/regulasi/Pages/PADK-40-PADK04-2025-Pedoman-Penyampaian-Informasi-oleh-Emiten-atau-Perusahaan-Publik-dalam-rangka-Penyusunan-DES.aspx",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "986da329efdf9906faf79b010c5142026ceae908e9c8521547c1911a42f93acc",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "7de9be41213ead7f3999b053762aedb83c4914a8f669410aad4a05b2421ac3cf"
+   },
+   "supports": "OJK's page, Catatan: currency: OJK's page for PADK 40: in force from its date of enactment, 2025-12-11",
+   "where": "OJK's page, Catatan"
+  },
+  {
+   "id": "OJK-C44",
+   "tier": "publisher",
+   "url": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "quote": "melakukan kegiatan lain yang bertentangan dengan Prinsip Syariah di Pasar Modal berdasarkan ketetapan dari Dewan Syariah Nasional - Majelis Ulama Indonesia.",
+   "reference": "https://ojk.go.id/id/regulasi/Documents/Pages/POJK-8-Tahun-2025-Penerbitan-Daftar-Efek-Syariah-dan-Daftar-Efek-Syariah-Luar-Negeri/POJK%208%20Tahun%202025%20Penerbitan%20Daftar%20Efek%20Syariah%20dan%20Daftar%20Efek%20Syariah%20Luar%20Negeri.pdf",
+   "fetched": {
+    "on": "2026-12-30",
+    "sha256": "b1014dbf803cfedfc8ea6e98cb7b4b20f500f80fea6aa96a6edaed7d0084e689",
+    "via": "saved copy of the file as served, text made as scripts/verify_citations.py makes it",
+    "sha256_of_file": "6791504be80e28ca4e08b816597e5cbbd9e9cbe96556dbbcc65215b0a487849a"
+   },
+   "supports": "Pasal 3 e: B7: the list is open: any other activity DSN-MUI determines",
+   "where": "Pasal 3 e",
+   "page": 5
+  }
+ ]
+}

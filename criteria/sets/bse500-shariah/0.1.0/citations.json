@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind bse500-shariah@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bse500-shariah/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind bse500-shariah@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bse500-shariah/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "BSESH-C1",
@@ -31,7 +31,7 @@
    "id": "BSESH-C3",
    "tier": "publisher",
    "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
-   "quote": "non-permissible revenue includes all forms of revenue or income from non-permissible business activities (e.g., alcohol sales, gambling revenue, etc.) and also includes all forms of interest income",
+   "quote": "non-permissible revenue includes all forms of revenue or income from non-permissible business activities … and also includes all forms of interest income",
    "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -83,7 +83,7 @@
    "id": "BSESH-C7",
    "tier": "publisher",
    "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
-   "quote": "companies involved in following activities as their core business are excluded: alcohol, conventional financial services, gambling, non-halal food, pork, tobacco, vulgar entertainment, narcotics are prohibited. companies involved in production, distribution, consumption, trading, advertising, marketing of these activities will be excluded",
+   "quote": "core business are excluded: alcohol, conventional financial services, gambling, non-halal food, pork, tobacco, vulgar entertainment, narcotics … production, distribution, consumption, trading, advertising, marketing of these activities",
    "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -96,7 +96,7 @@
    "id": "BSESH-C8",
    "tier": "publisher",
    "url": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
-   "quote": "latest audited financial statement is reviewed to assess the company’s involvement in any shariah non-compliant activities. companies that are found to be involved in business non-compliant activities are removed",
+   "quote": "latest audited financial statement is reviewed to assess the company’s involvement in any shariah non-compliant activities.",
    "reference": "https://www.bseindices.com/Downloads/BSE_500_Shariah_Methodology.pdf",
    "fetched": {
     "on": "2026-12-21",

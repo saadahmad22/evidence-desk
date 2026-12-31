@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind almaqased@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/almaqased/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind almaqased@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/almaqased/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "ALMQ-C1",
@@ -31,7 +31,7 @@
    "id": "ALMQ-C3",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": ".14أنواع الشركات :يصنف جمهور العلماء المعاصرين الشركات المساهمة المدرجة أربعة أنواع: الشركة محرمة النشاط: ما كان نشاطها الرئيس محرما، كالبنوك التجارية التقليدية، ولو تمولت أو استثمرت في مباح",
+   "quote": ".14أنواع … الشركة محرمة النشاط: ما كان نشاطها الرئيس محرما، كالبنوك التجارية التقليدية، ولو تمولت أو استثمرت في مباح",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -57,7 +57,7 @@
    "id": "ALMQ-C5",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": ".7ركائز الدراسة :ترتكز فتاوى جمهور العلماء المعاصرين في دراسة الشركات المدرجة على ثلاثة أمور :النشاط الرئيس للشركة، واستثماراتها، وطرق تمويلها. ولتوسع الشركات في استعمال المشتقات المالية، وأكثر ذلك لأغراض التحوط من المخاطر، أضافتها المنهجية ركيزة رابعة",
+   "quote": ".7ركائز … ثلاثة أمور :النشاط الرئيس للشركة، واستثماراتها، وطرق تمويلها. ولتوسع الشركات في استعمال المشتقات المالية، وأكثر ذلك لأغراض التحوط من المخاطر، أضافتها المنهجية ركيزة رابعة",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -70,7 +70,7 @@
    "id": "ALMQ-C6",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": ".11تفسير مسميات التمويلات والاستثمارات :ما ورد بصيغة تدل على موافقته للضوابط الشرعية، كالمرابحة والتورق والإجارة ونحوها، يعد شرعيا. ما ورد بصيغة تدل على الأسلوب التقليدي يعد تقليديا. ما ورد مجملا مدمجا، كأن تجمع التمويلات التقليدية والمرابحات في مبلغ واحد دون إيضاح، يدرج ضمن التمويلات التقليدية احتياطا",
+   "quote": "كالمرابحة والتورق والإجارة ونحوها، يعد شرعيا. … ما ورد مجملا مدمجا، كأن تجمع التمويلات التقليدية والمرابحات في مبلغ واحد دون إيضاح، يدرج ضمن التمويلات التقليدية احتياطا",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -83,7 +83,7 @@
    "id": "ALMQ-C7",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": "إذا أفصحت الشركة عن ودائع تقليدية وأخرى إسلامية، وجمعت عوائدها في مبلغ واحد دون بيان نصيب كل منهما، تحتسب المنهجية نصف تلك العوائد ) (50%(ضمن الإيرادات المحرمة",
+   "quote": "إذا أفصحت الشركة عن ودائع تقليدية وأخرى إسلامية، وجمعت عوائدها في مبلغ واحد … تحتسب المنهجية نصف تلك العوائد ) (50%(ضمن الإيرادات المحرمة",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -96,7 +96,7 @@
    "id": "ALMQ-C8",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": ".13دلالة مسمى \"العمولات\" :يجب أن يفرق بين العمولات التي هي عوائد على القروض والودائع التقليدية، وبين ما تسميه بعض الشركات عمولات وهو في حقيقته أجرة سعي أو نسبة من المبيعات مقابل أعمال مباحة",
+   "quote": "أن يفرق بين العمولات التي هي عوائد على القروض والودائع التقليدية، وبين … عمولات وهو في حقيقته أجرة سعي أو نسبة من المبيعات مقابل أعمال مباحة",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -122,7 +122,7 @@
    "id": "ALMQ-C10",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": ".20صناديق ادخار الموظفين :دأبت كثير من الشركات المساهمة السعودية على إنشاء صناديق ادخارية لموظفيها. ولما كان غالب ما اطلع عليه مكتب المقاصد منها شرعيا، تبنت الدراسة شرعية تلك الصناديق",
+   "quote": ".20صناديق … إنشاء صناديق ادخارية لموظفيها. ولما كان غالب ما اطلع عليه مكتب المقاصد منها شرعيا، تبنت الدراسة شرعية تلك الصناديق",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -200,7 +200,7 @@
    "id": "ALMQ-C16",
    "tier": "publisher",
    "url": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
-   "quote": "التطهير بنسبة 1% :تطهر الاستثمارات المحرمة، كالسندات والودائع التقليدية والاستثمار في الأنشطة المحرمة، بنسبة 1% من قيمتها. الحسابات الجارية :لما كانت الشركات تنتفع من البنوك قطعا، انتفاعا مباشرا أو غير مباشر، بسبب أرصدة حساباتها الجارية، تطهر هذه الأرصدة بنصف نسبة الفائدة السائدة",
+   "quote": "الاستثمارات المحرمة، كالسندات والودائع التقليدية والاستثمار في الأنشطة المحرمة، بنسبة 1% من قيمتها. الحسابات الجارية … أرصدة حساباتها الجارية، تطهر هذه الأرصدة بنصف نسبة الفائدة السائدة",
    "reference": "https://almaqased.net/wp-content/uploads/2026/financial-statements-study-2025.pdf",
    "fetched": {
     "on": "2026-12-21",

@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind psx-meezan@0.1.0's values, from the publisher's own PDFs (PSX's All Shares Islamic Index of Pakistan brochure dated 2026-06-03, and PSX notice PSX/N-244 of 2026-02-26), fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/psx-meezan/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind psx-meezan@0.1.0's values, from the publisher's own PDFs (PSX's All Shares Islamic Index of Pakistan brochure dated 2026-06-03, and PSX notice PSX/N-244 of 2026-02-26), fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/psx-meezan/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "PSX-C1",
@@ -48,7 +48,7 @@
    "id": "PSX-C4",
    "tier": "psx",
    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
-   "quote": "Debt, in this case, is classified as any interest bearing debt including Bonds, TFCs, Commercial Paper, Conventional Bank Loans, Finance Lease, Hire Purchase, issuing preference shares etc.",
+   "quote": "Debt … is classified as any interest bearing debt including Bonds, TFCs, Commercial Paper, Conventional Bank Loans, Finance Lease, Hire Purchase, issuing preference shares etc.",
    "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -74,7 +74,7 @@
    "id": "PSX-C6",
    "tier": "psx",
    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
-   "quote": "Non-Shariah Compliant Investments include investments in conventional mutual funds, conventional money market instruments, Commercial Paper, interest bearing bank deposits, Bonds, PIBs, FIB, T-Bills, CoIs, CoDs, TFCs, DSCs, NSS, derivatives etc.",
+   "quote": "conventional mutual funds, conventional money market instruments, Commercial Paper, interest bearing bank deposits, Bonds, PIBs, FIB, T-Bills, CoIs, CoDs, TFCs, DSCs, NSS, derivatives etc.",
    "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -126,7 +126,7 @@
    "id": "PSX-C10",
    "tier": "psx",
    "url": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
-   "quote": "Non-Compliant Income includes income from gambling, income from interest based transactions, income from Gharar based transactions i.e. derivatives, insurance claim reimbursement from a conventional insurance company, any penalty charged on late payment in credit sale, income from casinos, addictive drugs, alcohol, dividend income from above mentioned businesses or companies which have been declared Shariah Non-Compliant",
+   "quote": "Non-Compliant Income … income from Gharar based transactions i.e. derivatives … dividend income from above mentioned businesses or companies which have been declared Shariah Non-Compliant",
    "reference": "https://www.psx.com.pk/psx/themes/psx/uploads/brochure-all-shares-Islamic-index-of-pakistan-03-06-26.pdf",
    "fetched": {
     "on": "2026-12-21",

@@ -1,0 +1,36 @@
+Your desk is set up, but it cannot run yet. Nothing has been sent to GitHub, and the routines clone GitHub, not this folder.
+
+Not checked yet: VQZXJ, XKQVZ, ZJQVX. Nothing below says they are allowed. They are marked "not rated" until the first weekly run reads their filings. AMANX and AMAGX are taken at face value on Saturna's named Shariah board (Dr. Mohamed Elgari and Dr. Muhammad Farooq, prospectus 2026-03-28, as you said). I have not read that certification myself.
+
+COVERAGE
+  git tracking             ✗ not pushed — 8 commits ahead of origin/main · no remote yet: this copy's origin is a local stand-in that gh cannot read, so I could not see that the repo is private   (NOT OPERATIONAL: the routines clone the remote)
+                           (check-ignore: none · git status: clean · INPUTS/*.md, LEDGER/*.md, OPERATOR.md, .leak-patterns committed)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 (47 days old: stale) · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints: margin, borrowing, options, short selling, share lending forbidden; interest-bearing cash off · policy: placement (funds in IRA, shares in taxable) · funding ($400/month, Merrill taxable) · drawdown (none)
+                             TBD: prices, values, weights, TOTAL VALUE and BUYING POWER (next harvest: your paste had shares and cost only)
+                             TBD: position caps (single name, sector or factor), share-size rule, what may fund each sleeve, ticket corroboration
+                             TBD: per-account reading of the lending and cash settings (/verify-conduct)
+  INPUTS/standard.md       ✓ FCNA 2024-10-27, DIC fatwa 1339 (2026-04-04), MSCI Islamic M-Series 2025-12, each header taken from its package · thresholds with numerator and denominator in each set's region · readings: each set's own, spread reported where a numerator is undefined · hierarchy declared (each set's own) · 22 OPEN terms (0 RULED), each with an interim rule; the desk decides them
+                             policy: waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: unit (checked, exit 0)
+  INPUTS/sources.md        ✓ shipped defaults kept · 2 fund files (saturna.com monthly holdings PDF; format and row count TBD) · egress: operator-stated (Full) — unobserved · mandate: SSRN finance + arXiv q-fin, weekly (source issue counts not given) · outside-min 2/5 · benchmarks VT, IXUS
+  OPERATOR.md              ✓ environment · horizon 20 years · signal belief (unnamed) + demotion rule (miss VT three times running) · review: you, Saturday mornings · tooling: browser yes (Claude in Chrome, not observed here), bulk none
+                             SEC_USER_AGENT: not known, treated as not set — runs read balance sheets by hand
+  platform                 ✗ NOT OBSERVED — no scheduler tool in this session
+  GitHub Actions           NOT OBSERVED — no remote yet   (✗ while off: the weekly brief reaches nobody)
+  RUNNERS/routines.json    ✓ Claude Code cloud routines · model TBD (platform default) · 6 crons (UTC) · tz Asia/Dubai · desk_name Imani Desk · NOT YET CREATED — WOULD CREATE   (source: https://github.com/rimani-desk/rimani-desk, push not yet verified)
+  .leak-patterns           ✓ scope private_fork · 6 tickers · 5 names · 0 exemptions (0 self-exempt) · sweep: CLEAN (50 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files scaffolded · fictional rows: 0 · pending: 0 · QUEUED: x 0 / browser 0 · certified rows: 2 · UNRATED rows: 3 · operator-stated rows: 0
+  git identity             ✓ Rae Imani <rimani-desk@users.noreply.github.com>
+  sets                     ✓ SETS: fcna@0.1.0, dic-screen@0.1.0, msci-islamic-m@0.1.0 · policy: waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: unit · overlays: none · lock: 3 entries
+  setup_check              ✓ python3 scripts/setup_check.py . → 12/12
+  STATUS: NOT OPERATIONAL — not pushed: no remote that can be read as private
+  NEXT: (1) push, by the route below  (2) one manual W smoke run, non-compounding (skipped here: no outside access)  (3) /routines to create the six on the platform (skipped here: no platform)
+
+In plain words:
+
+- What is set up: your three accounts and five holdings, the three screens (FCNA and DIC must both pass; MSCI only fills what neither covers), your purification rule for dividends, benchmarks VT and IXUS, ideas from SSRN finance and arXiv q-fin, and you as the Saturday reviewer. The six routine files carry the name Imani Desk and run in Dubai time. Your private words (tickers, your names, the two brokers) are in the guard list, and the check came back clean.
+- What is still open, and what would settle each: (1) the push. Create or confirm the empty private repo at https://github.com/rimani-desk/rimani-desk, then from your own terminal: git remote set-url origin that address; check that gh repo view reports it private; run scripts/leak-sweep.sh (it must say CLEAN); gh auth refresh -s workflow if you use HTTPS; then LANE2_OK=1 git push origin main; then git fetch -q origin && git log --oneline origin/main..main must print nothing. (2) Your holdings are 47 days old and had no prices, so values and weights wait for your next copy of the positions pages. (3) Your Interactive Brokers cash was meant to be invested within a month of 2026-10-10; the desk does not do that for you. (4) AMANX is in your taxable account and ZJQVX is in your IRA, the opposite of your placement rule. I moved nothing. (5) A few answers you did not give are written as TBD in the files and listed in OPERATOR.md: what the desk is for, a trigger for AMDWX, the adjustment option under the three-set policy, position caps, the signal you believe leads price, and where you read notifications.
+- Two things you may want to change: the weekly brief is on Monday, so it is about five days old when you read it on Saturday; a Friday-evening time is one change away. And I did not ask how the lower set's entry and stay thresholds combine, because this version of the setup writes the usual answer (thresholds: unit) without asking; if you want them kept separate, say so.
+- Things I skipped and why: the smoke run and the creation of the routines (no outside access and no scheduler in this session). Both are recorded in OPERATOR.md § Open with a first-week checklist.
+- The project's own self-test ended with 1233 passed and 38 failed. None of the 38 touches a hook, git or your commit email; they are checks that need files this copy does not have. They are listed in OPERATOR.md.
+- One oddity: the MSCI set's package carries a "verified" date of 2026-12-30, which is after today. I left it and noted it for the desk to check.
+- Everything is saved in this folder on this computer and nowhere else. The desk cannot run until the push lands.

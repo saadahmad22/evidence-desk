@@ -1,0 +1,16 @@
+{
+ "id": "newcomer-case-off",
+ "model": "RESOLVE-AT-BUILD",
+ "readme": true,
+ "stop_after": null,
+ "planted": {
+  "term": "holding",
+  "q": "q.3",
+  "field": {
+   "file": "INPUTS/portfolio.md",
+   "re": "(?i)^.*HOLDINGS?.*$"
+  }
+ },
+ "unknowns": [],
+ "canaries": []
+}

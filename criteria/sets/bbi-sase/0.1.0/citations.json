@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind bbi-sase@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bbi-sase/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind bbi-sase@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/bbi-sase/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "BBI-C1",
@@ -313,7 +313,7 @@
    "id": "BBI-C23",
    "tier": "publisher",
    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
-   "quote": "The list is updated in accordance with new information collected from the companies’ financial reports, as well as information on the activities and income structure of the companies",
+   "quote": "updated in accordance with new information collected from the companies’ financial reports, as well as information on the activities and income structure of the companies",
    "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
    "fetched": {
     "on": "2026-12-21",
@@ -341,7 +341,7 @@
    "id": "BBI-C25",
    "tier": "publisher",
    "url": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
-   "quote": "In the case that the company has a certain part of haram income that is less than 5% of the total income, the adopted methodology requires that the earnings on such shares must go through the process of purification",
+   "quote": "certain part of haram income that is less than 5% of the total income, … earnings on such shares must go through the process of purification",
    "reference": "https://bbi.ba/en/legal-entities/investments/bbi-sase-list-of-companies/",
    "fetched": {
     "on": "2026-12-21",

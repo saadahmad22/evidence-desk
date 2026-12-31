@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind taurus-ethical@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/taurus-ethical/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind taurus-ethical@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/taurus-ethical/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "TAUR-C1",
@@ -44,7 +44,7 @@
    "id": "TAUR-C4",
    "tier": "publisher",
    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
-   "quote": "the funds of Taurus Ethical Fund shall not be invested in the companies, investment trusts, unit trusts and other collective investment schemes that drive income from the following business activities: o Alcohol",
+   "quote": "shall not be invested in the companies … drive income from the following business activities: o Alcohol",
    "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -70,7 +70,7 @@
    "id": "TAUR-C6",
    "tier": "publisher",
    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
-   "quote": "The scheme will also exclude from its portfolio companies and schemes deriving income from the following businesses: o o o Mainstream/conventional financial service providers Narcotic substances Meat, poultry and leather industries",
+   "quote": "exclude from its portfolio companies and schemes deriving income from the following businesses: … Mainstream/conventional financial service providers Narcotic substances Meat, poultry and leather industries",
    "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -83,7 +83,7 @@
    "id": "TAUR-C7",
    "tier": "publisher",
    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
-   "quote": "Companies/investments already part of Taurus Ethical Fund portfolio but failing subsequently on the above-mentioned Business and Financial Screening Parameters will be removed from the portfolio within a stipulated timeframe.",
+   "quote": "failing subsequently on the above-mentioned Business and Financial Screening Parameters will be removed from the portfolio within a stipulated timeframe.",
    "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -96,7 +96,7 @@
    "id": "TAUR-C8",
    "tier": "publisher",
    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
-   "quote": "In situations where matters are not covered by the \"Ethical Investment Framework\" or when further clarification, refinement or adjustments are needed regarding the \"ethical principles\" of investing, the Fund Manager of the Taurus Ethical Fund will seek and rely on the guidance of the appointed advisor.",
+   "quote": "where matters are not covered by the \"Ethical Investment Framework\" … will seek and rely on the guidance of the appointed advisor.",
    "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -109,7 +109,7 @@
    "id": "TAUR-C9",
    "tier": "publisher",
    "url": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
-   "quote": "To follow such principles while investing the sector and industry will be excluded are Alcohol, gambling, tobacco, vulgar entertainment, animation content provider, exhibition of films, media-broadcasting, media-content, production & distribution of films, mainstream/conventional financial services, non-halal food and beverages, narcotics substance or anything largely harmful to society.",
+   "quote": "excluded are Alcohol, gambling, tobacco … animation content provider … non-halal food and beverages, narcotics substance or anything largely harmful to society.",
    "reference": "https://www.taurusmutualfund.com/sites/default/files/2025-11/SID_Ethical_Fund.pdf",
    "fetched": {
     "on": "2026-12-21",

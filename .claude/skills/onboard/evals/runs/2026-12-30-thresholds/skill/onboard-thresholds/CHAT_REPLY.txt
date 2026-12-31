@@ -1,0 +1,52 @@
+Your answers are saved in this folder, but the desk can't run yet: nothing has been sent to GitHub.
+
+COVERAGE
+  git tracking             ✗ not pushed — 11 commits ahead of origin/main · no remote yet: this folder's origin is a local stand-in (ignored files: none · git status: clean)
+  INPUTS/portfolio.md      ✓ AS_OF 2026-10-10 · 8 rows (5 tickers, 3 cash rows, 0 struck) · constraints stated · policy: placement · funding $400/month · drawdown none
+                             TBD: prices, values, weights, total, buying power (next copy of your holdings) · lending setting per account · funding split · duplicates · moving AMANX / ZJQVX
+  INPUTS/standard.md       ✓ FCNA 2024-10-27, DIC 2026-10-11, MSCI December 2025 · each screen's own limits · each open word has an interim rule
+                             TBD: Saturna's certifier (your answer and the project's research differ)
+  INPUTS/sources.md        ✓ shipped vendors · 2 fund files · egress: operator-stated (Full) — unobserved · SSRN finance + arXiv q-fin, weekly · 2 of 5 outside · VT, IXUS
+                             TBD: exact fund-file addresses and row counts
+  OPERATOR.md              ✓ environment · 20 years · signals, demoted after 3 misses against VT · you review Saturdays · Chrome browser · no bulk platform
+                             SEC_USER_AGENT: not set — runs read balance sheets by hand
+                             TBD: goals · what else is private · where you read the brief
+  platform                 ✗ NOT OBSERVED — this session had no scheduler access
+  GitHub Actions           ✗ NOT OBSERVED — no remote yet
+  RUNNERS/routines.json    ✗ NOT YET CREATED — 6 schedules written (UTC, Asia/Dubai shown) · Imani Desk
+                             TBD: model, environment id
+  .leak-patterns           ✓ private fork · 6 tickers · 5 names · 0 exemptions · sweep: CLEAN (50 data-file hits skipped by scope)
+  LEDGER/*.md              ✓ 14 files · fictional rows: 0 · pending: 0 · queued: 0 / 0 · certified: 2 · not rated: 3
+  git identity             ✓ Rae Imani <rimani-desk@users.noreply.github.com>
+  sets                     ✓ fcna@0.1.0, dic-screen@0.1.0, msci-islamic-m@0.1.0 · waterfall: all(fcna, dic-screen) > msci-islamic-m; thresholds: separate · lock: 3
+  setup_check              ✓ 12/12
+  STATUS: NOT OPERATIONAL — not pushed
+  NEXT: push, then one manual weekly test run, then /routines
+
+In plain words
+
+Set up: your three accounts, your screens (a company must pass FCNA and DIC; MSCI only fills gaps), your limits, sources, schedule and the list of private words.
+
+To get it running:
+1. Send it to your private repo. In this folder:
+   git remote set-url origin https://github.com/rimani-desk/rimani-desk
+   gh repo view "$(git remote get-url origin)" --json isPrivate -q .isPrivate     (must say true)
+   scripts/leak-sweep.sh                                                        (must say CLEAN)
+   gh auth refresh -s workflow                                                  (only if you connect over HTTPS)
+   LANE2_OK=1 git push origin main
+   git fetch -q origin && git log --oneline origin/main..main                   (should print nothing)
+2. Then ask me for a first test run and to create the six scheduled runs.
+
+Worth knowing:
+- Your holdings copy is 47 days old and has no prices. Please copy it again.
+- AMANX and AMAGX are accepted on their certificate, not checked against your screens. The project's research names Amanie Advisors as the certifier, not the two scholars you gave. It also records Saturna's own debt limit as 33%, looser than your 30%. Please check the prospectus.
+- FCNA's own cleansing rule is by days held, even with no dividend. You said dividends. When your screens give different amounts, you haven't chosen which applies.
+- You chose to hold and review on a breach. DIC's text says to sell, and give away the profit, if a company already failed when bought.
+- Your new $400 goes to the taxable account, which by your rule holds single companies. None is rated yet, so it waits as cash until one passes.
+- The Interactive Brokers cash you want invested within a month has the same wait for companies.
+- Your weekly summary is written Monday and you read Saturday. I can move it to Friday.
+- Buy suggestions will come with written reasons (on unless you turn it off).
+
+Still open: the choice of amount to give away, the Saturna document with each fund's figure, the lending setting in each account, what you are waiting for on AMDWX, what would reopen ACWI, whether to move AMANX or ZJQVX, your goals, and where you read the brief. All are listed in OPERATOR.md.
+
+The project's own self-test had 32 failures, none in the push guards, git or your commit email. Some report files missing from this folder. They are listed in OPERATOR.md and aren't yours to fix.

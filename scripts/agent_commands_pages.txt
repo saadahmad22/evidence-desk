@@ -39,6 +39,8 @@ README.md
 REFERENCE/CLAUDE.md
 REFERENCE/fixed_numbers.md
 REFERENCE/recurring_failures.md
+REFERENCE/set_sources_2026-12-30_msx.md
+REFERENCE/set_sources_2026-12-30_ojk-des.md
 RUNNERS/CLAUDE.md
 RUNNERS/_SHARED.md
 RUNNERS/duet_runner.md

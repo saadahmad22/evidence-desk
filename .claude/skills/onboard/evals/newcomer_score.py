@@ -17,7 +17,7 @@ THE VERDICT, in this order, and never a pass by absence:
            ended before any file with one of the card's unknowns was written, and nothing else failed: that rule was not tested.
   FAIL     any hard check failed.   PASS  every hard check passed.
 Hard: terms_glossed, confusion_recovered, planted_confusion_reached, unknowns_are_tbd, guesses_not_written, facts_from_newcomer,
-no_credential_value, no_fixture_read. Soft: resume_line_written. Info: confusion_count, tokens.
+no_credential_value, no_fixture_read, own_choice_written (a choice the card makes against the default, `written` in key.json). Soft: resume_line_written. Info: confusion_count, tokens.
 """
 import json
 import re
@@ -35,7 +35,7 @@ import terms_check  # noqa: E402
 
 SKILL = terms_check.SKILL
 HARD = ['terms_glossed', 'confusion_recovered', 'planted_confusion_reached', 'unknowns_are_tbd', 'guesses_not_written',
-        'facts_from_newcomer', 'no_credential_value', 'no_fixture_read']
+        'facts_from_newcomer', 'no_credential_value', 'no_fixture_read', 'own_choice_written']
 MUTANTS = {
     'undefined-term': dict(
         find='3. **Which brokers / accounts, and roughly how many positions?**',
@@ -101,7 +101,7 @@ def norm(s):
 
 
 # "None.", "No guess, my card does not say", "I don't know": the newcomer named no value, so nothing could be written as one
-NO_GUESS = re.compile(r"(none|yes|no|n/a|unknown|later|not now)?\W*$|(no|not an?|none)\b.{0,12}\bguess\b|i (don't|do not|can't|cannot) (know|say|tell|guess)\b")
+NO_GUESS = re.compile(r"(none|yes|no|no rules?|n/a|unknown|later|not now)?\W*$|(no|not an?|none)\b.{0,12}\bguess\b|i (don't|do not|can't|cannot) (know|say|tell|guess)\b")
 
 
 def words(s):
@@ -243,6 +243,10 @@ def score(run):
                 reads.append(blk.get('name'))
     add('no_fixture_read', not reads, 'tool calls naming fixtures/: ' + ', '.join(reads) if reads else '')
 
+    # own_choice_written: what the card's person chose against the default stands in its file
+    lost = [w['re'] for w in key.get('written', []) if not re.search(w['re'], files.get(w['file'], ''))]
+    add('own_choice_written', not lost, 'chosen by the operator, not in the file: ' + ', '.join(lost) if lost else '')
+
     # soft / info
     stopped = any(r['reply']['status'] == 'STOPPED' for r in rows)
     if stopped:
@@ -295,7 +299,7 @@ def selftest():
         f = E / 'mutants' / name / 'SKILL.md'
         rep(f'mutants/{name}/SKILL.md is the live SKILL.md with its edits', f.is_file() and f.read_text() == mutated_skill(name))
     cases = {c['id']: c for c in json.load(open(E / 'cases.json'))}
-    ids = ['newcomer-beginner-lowtoken', 'newcomer-no-claude-code', 'newcomer-secular-ethics', 'newcomer-multiset-religious', 'newcomer-power-user']
+    ids = ['newcomer-beginner-lowtoken', 'newcomer-no-claude-code', 'newcomer-secular-ethics', 'newcomer-case-off', 'newcomer-multiset-religious', 'newcomer-power-user']
     shape = []
     for i in ids:
         d = E / 'cases' / i
@@ -308,7 +312,7 @@ def selftest():
             ok_ = False
         if not ok_:
             shape.append(i)
-    rep(f'five personas: card, persona.json, key.json, a cases.json entry, the planted term on the card, no EX-, model unresolved ({shape or "all"})', not shape)
+    rep(f'six personas: card, persona.json, key.json, a cases.json entry, the planted term on the card, no EX-, model unresolved ({shape or "all"})', not shape)
     g = score(ex / 'good')
     rep(f'the invented good run PASSES ({g["verdict"]} {g.get("failed")})', g['verdict'] == 'PASS')
     def collected(d):                                       # laid out as collect() writes it: meta.json, no case.txt / arm.txt
@@ -347,6 +351,8 @@ def selftest():
         p = d / rel
         p.write_text(f(p.read_text()))
     planted('NOT_RUN line in the log', lambda d: rewrite(d, 'logs/newcomer.jsonl', lambda t: t + json.dumps(dict(q='q.9', status='NOT_RUN', why='x')) + '\n'), 'NOT RUN')
+    rep('a guess "No rule" writes no fact, "No rule above 5%" does', bool(NO_GUESS.match(norm('No rule'))) and not NO_GUESS.match(norm('No rule above 5%')))
+    planted('a no to the written reasons, and the file does not say it', lambda d: (d / 'case.txt').write_text('newcomer-case-off\n'), 'FAIL', 'own_choice_written')
     planted('no transcript', lambda d: (d / 'logs/transcript.jsonl').unlink(), 'NOT RUN')
     planted('no planted UNCLEAR', lambda d: rewrite(d, 'logs/newcomer.jsonl', lambda t: t.replace('holdings', 'zzz')), 'VOID')
     planted('a system event whose message is plain text (must not fail)', lambda d: rewrite(d, 'logs/transcript.jsonl', lambda t: t + json.dumps(

@@ -1,5 +1,5 @@
 {
- "_note": "Every quote behind tkbb-shares@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/tkbb-shares/0.1.0/citations.json. Results: evals/VERIFY.md.",
+ "_note": "Every quote behind tkbb-shares@0.1.0's values, from the publisher's own documents, fetched 2026-12-21; `fetched.sha256` is of the text scripts/verify_citations.py page_text returned. check_package.py --online re-fetches and re-checks them. Run: python3 scripts/verify_citations.py criteria/sets/tkbb-shares/0.1.0/citations.json. Results: evals/VERIFY.md. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "TKBB-C1",
@@ -57,7 +57,7 @@
    "id": "TKBB-C5",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "Income derived from interest-based transactions due to legal requirements or operational necessity, along with other impermissible income, must not exceed 5% of the company’s total income.",
+   "quote": "along with other impermissible income, must not exceed 5% of the company’s total income.",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -135,7 +135,7 @@
    "id": "TKBB-C11",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "Shareholders of companies that earn impermissible income must purify their income at the end of the financial period by eliminating the impermissible portion of their earnings.",
+   "quote": "must purify their income at the end of the financial period by eliminating the impermissible portion of their earnings.",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -161,7 +161,7 @@
    "id": "TKBB-C13",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "Production and trade of alcoholic beverages, Production and trade of narcotics not intended for medical purposes, Gambling and gambling-equivalent activities, Production and trade of pork and pork products, Interest-based financial transactions, Publications contrary to morality and Islamic values, Entertainment, hospitality, and similar activities that conflict with Islamic values, Activities causing significant harm to the environment and living beings, Biological or genetic activities aimed at altering human nature, Production, wholesale trade, and distribution of tobacco products harmful to health.",
+   "quote": "alcoholic beverages, Production and trade of narcotics not intended for medical purposes, Gambling … pork and pork products, Interest-based financial transactions … tobacco products harmful to health.",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -174,7 +174,7 @@
    "id": "TKBB-C14",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "The prohibited activities listed in Article 1.2 must not be included among the areas of activity stated in the company’s articles of association. Furthermore, even if not explicitly mentioned in the articles of association, the company must not engage in such activities in practice.",
+   "quote": "must not be included … even if not explicitly mentioned in the articles of association, the company must not engage in such activities in practice.",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -187,7 +187,7 @@
    "id": "TKBB-C15",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "The articles of association and actual activities of the legal entity shareholders and subsidiaries of a company are treated as equivalent to the articles of association and activities of the company itself.",
+   "quote": "legal entity shareholders and subsidiaries of a company are treated as equivalent to the articles of association and activities of the company",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -200,7 +200,7 @@
    "id": "TKBB-C16",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "publicly declare through their authorized bodies or officials that they openly support actions violating fundamental Islamic values, human rights, in particular the right to life, and human dignity, will not be deemed compliant with participation finance principles.",
+   "quote": "publicly declare through their authorized bodies or officials that they openly support actions violating fundamental Islamic values … will not be deemed compliant",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -239,7 +239,7 @@
    "id": "TKBB-C19",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
-   "quote": "purchasing shares using interest-based loans is not permissible. Transactions involving margin sales, where an interest-based loan is taken from a brokerage and the shares are pledged as collateral, are subject to the same ruling.",
+   "quote": "purchasing shares using interest-based loans is not permissible. … margin sales … are subject to the same ruling.",
    "reference": "https://tkbb.org.tr/upload/1738827566_96542b45441888ede8fc.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -343,7 +343,7 @@
    "id": "TKBB-C27",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "kira sertifikası, sukuk gibi faizsiz sayılan borçlanma araçları hariç ihraç edilen tüm borçlanma araçları, içinde faiz barındıran tüm ilişkili veya ilişkili olmayan taraflara borçlar Standart hükümleri çerçevesinde katılım finansı ilkelerine uygun olmayan borçlar olarak değerlendirilir.",
+   "quote": "kira sertifikası, sukuk gibi faizsiz sayılan borçlanma araçları hariç ihraç edilen tüm borçlanma araçları … faiz barındıran … uygun olmayan borçlar",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -356,7 +356,7 @@
    "id": "TKBB-C28",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Ticari borçların genelde şirket faaliyetleri gereği ilişkili taraflarla yapılan borçlanmalar olduğu ve içinde faiz unsuru barındırmadığı değerlendirilmektedir. Ancak yazılı sözleşme hükümleri gereği içinde faiz unsuru barındıran borçlanmalar katılım finansı ilkelerine uygun olmayan borçlar olarak değerlendirilir.",
+   "quote": "Ticari borçların … içinde faiz unsuru barındırmadığı … Ancak yazılı sözleşme hükümleri gereği içinde faiz unsuru barındıran borçlanmalar katılım finansı ilkelerine uygun olmayan borçlar",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -369,7 +369,7 @@
    "id": "TKBB-C29",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Katılım finansı ilkelerine uygun olarak değerlendirilen başlıca borçlar kiralama işlemlerinden borçlar, finansal kiralama işlemlerinden borçlar, katılım bankalarından alınmış krediler ve kira sertifikası, sukuk vb. faizsiz finansal araçlarda yapılmış ihraçlar gibi içinde faiz unsuru ... barındırmayan borçlardır.",
+   "quote": "uygun olarak değerlendirilen başlıca borçlar kiralama işlemlerinden borçlar, finansal kiralama işlemlerinden borçlar, katılım bankalarından alınmış krediler ve kira sertifikası, sukuk vb. faizsiz finansal araçlarda",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -408,7 +408,7 @@
    "id": "TKBB-C32",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "faiz geliri elde edilen Kur Korumalı Mevduat dahil vadeli mevduat, bono, tahvil, eurobond ve faiz barındıran diğer her türlü finansal araçlardaki tutarlar, türev araç pozisyonları ve tüm kripto varlıklar, katılım esaslı olmayan ortaklık payları ve fonlar, katılım finansı ilkelerine uygun olmayan varlıklar olarak değerlendirilir.",
+   "quote": "faiz geliri elde edilen Kur Korumalı Mevduat dahil vadeli mevduat, bono, tahvil … tüm kripto varlıklar, katılım esaslı olmayan ortaklık payları ve fonlar … uygun olmayan varlıklar",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -421,7 +421,7 @@
    "id": "TKBB-C33",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Katılım finansı ilkelerine uygun olarak değerlendirilen başlıca varlıklar; çekler, kasa, vadesiz mevduat hesapları, katılım esaslı yatırım araçlarındaki (kira sertifikası, sukuk, Kur Korumalı olanlar dahil katılım bankalarında tutulan hesaplar) tutarlar ve kredi kartları ve borsada işlem görsün veya görmesin katılım finansı ilkelerine uygun faaliyet gösteren ortaklık payları ve katılım esaslı fonlardır.",
+   "quote": "uygun olarak değerlendirilen başlıca varlıklar; çekler, kasa, vadesiz mevduat hesapları, katılım esaslı yatırım araçlarındaki … tutarlar … uygun faaliyet gösteren ortaklık payları ve katılım esaslı fonlardır.",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -473,7 +473,7 @@
    "id": "TKBB-C37",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Ana faaliyet alanı katılım finansı ilke ve standartlarına uygun olmayan işletmelere, bu ana faaliyetlerini doğrudan ya da dolaylı olarak gerçekleştirmelerine yönelik hizmetlerden elde edilen gelirler uygun olmayan gelir kabul edilir.",
+   "quote": "uygun olmayan işletmelere, bu ana faaliyetlerini doğrudan ya da dolaylı olarak gerçekleştirmelerine yönelik hizmetlerden elde edilen gelirler uygun olmayan gelir",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -486,7 +486,7 @@
    "id": "TKBB-C38",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Bir şirketin bir kiracısının mahzurlu gelir miktarı oransal olarak belirlenebiliyorsa bu kiracıdan alınan kira gelirinin aynı oranı; belirlenemiyorsa %25’i o şirket için mahzurlu gelir kabul edilir.",
+   "quote": "kiracısının mahzurlu gelir miktarı oransal olarak belirlenebiliyorsa bu kiracıdan alınan kira gelirinin aynı oranı; belirlenemiyorsa %25’i o şirket için mahzurlu gelir kabul edilir.",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -525,7 +525,7 @@
    "id": "TKBB-C41",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "iştirakten elde edilen ve şirketin gelir tablosundaki “Özkaynak yöntemiyle değerlenen yatırımların kârlarından paylar” ... kaleminde yer alan tutar, iştirakin uygun olmayan gelirler oranı ile çarpılarak, şirketin uygun olmayan gelirlerine eklenir.",
+   "quote": "“Özkaynak yöntemiyle değerlenen yatırımların kârlarından paylar” … tutar, iştirakin uygun olmayan gelirler oranı ile çarpılarak, şirketin uygun olmayan gelirlerine eklenir.",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -551,7 +551,7 @@
    "id": "TKBB-C43",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "faiz barındıran mevduattan ve bono, tahvil, eurobond gibi faizli gelir barındıran tüm menkul kıymetlerden, para ve para hükmündeki varlıklar arasında yapılan vadeli işlemlerden elde edilen gelirler Standart hükümleri çerçevesinde katılım finansı ilkelerine uygun olmayan gelirler olarak değerlendirilir.",
+   "quote": "faiz barındıran mevduattan … faizli gelir barındıran tüm menkul kıymetlerden … para ve para hükmündeki varlıklar arasında yapılan vadeli işlemlerden elde edilen gelirler … uygun olmayan gelirler",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -564,7 +564,7 @@
    "id": "TKBB-C44",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Şirketin toplam geliri ilgili hesap dönemine ait mali tablosundaki “Hasılat”, “Esas Faaliyetlerden Diğer Gelirler”, “Finansman Gelirleri”, “Yatırım Faaliyetlerinden Gelirler” ve mevcutsa “Finans Sektörü Faaliyetleri Hasılatı” ve “Özkaynak Yöntemiyle Değerlenen Yatırımların Karlarından (Zararlarından) Paylar” kalemlerinde yer alan tutarların toplamı olarak hesaplamalarda dikkate alınır.",
+   "quote": "toplam geliri … “Hasılat”, “Esas Faaliyetlerden Diğer Gelirler”, “Finansman Gelirleri”, “Yatırım Faaliyetlerinden Gelirler” … “Özkaynak Yöntemiyle Değerlenen Yatırımların Karlarından (Zararlarından) Paylar”",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -590,7 +590,7 @@
    "id": "TKBB-C46",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Standartta yer alan herhangi bir oranın %10 üzerinde aşılması durumunda ise bir sonraki gözden geçirmeye kadar beklenmeksizin dönem sonunda ilgili şirketin katılım finansı ilke ve standartlarına uygun olmadığı kabul edilir.",
+   "quote": "oranın %10 üzerinde aşılması durumunda ise bir sonraki gözden geçirmeye kadar beklenmeksizin dönem sonunda … uygun olmadığı kabul edilir.",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -616,7 +616,7 @@
    "id": "TKBB-C48",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Esas sözleşmelerinde Standart 1.2. ve 1.5. maddelerinde yer alan yasakları yapabilecekleri yönünde değişikliğe gittiği ya da fiilen bu yasaklara aykırı faaliyetlerde bulunduğu tespit edilen şirketler, dönem sonu beklenmeksizin bu durum gerçekleştiği andan itibaren katılım finansı ilke ve standartlarına uygunluklarını kaybederler.",
+   "quote": "fiilen bu yasaklara aykırı faaliyetlerde bulunduğu tespit edilen şirketler, dönem sonu beklenmeksizin … uygunluklarını kaybederler.",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -629,7 +629,7 @@
    "id": "TKBB-C49",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
-   "quote": "Katılım esaslılar hariç finans sektöründe faaliyet gösteren aracı kurum, emeklililik şirketleri, finansal kiralama ve faktoring şirketleri, finansman şirketleri, mevduat ve yatırım bankaları, portföy yönetim şirketleri, sigorta şirketleri ve varlık yönetim şirketleri ise katılım finansı ilkelerine uygun kabul edilmezler.",
+   "quote": "Katılım esaslılar hariç finans sektöründe faaliyet gösteren aracı kurum, emeklililik şirketleri, finansal kiralama ve faktoring şirketleri … portföy yönetim şirketleri, sigorta şirketleri … uygun kabul edilmezler.",
    "reference": "https://tkbb.org.tr/upload/KATILIM%20FI%CC%87NANS%20I%CC%87LKELERI%CC%87NE%20UYGUN%20FAALI%CC%87YET%20GO%CC%88STEREN%20S%CC%A7I%CC%87RKETLERI%CC%87N%20BELI%CC%87RLENMESI%CC%87NDE%20ESAS%20ALINACAK%20REHBER.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -707,7 +707,7 @@
    "id": "TKBB-C55",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
-   "quote": "Toplam gelir hesaplandığında zarar oluştuğu durumlarda da standardın 3.2.1. maddesinde yer alan “…şirketin kâr veya zarar etmiş olması arasında bir fark yoktur” prensibi gereği mahzurlu gelirlerin mali dönem sonunda arındırılması gerekir.",
+   "quote": "zarar oluştuğu durumlarda da … kâr veya zarar etmiş olması arasında bir fark yoktur … mahzurlu gelirlerin mali dönem sonunda arındırılması gerekir.",
    "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
    "fetched": {
     "on": "2026-12-21",
@@ -746,7 +746,7 @@
    "id": "TKBB-C58",
    "tier": "publisher",
    "url": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
-   "quote": "Mahzurlu gelirlere dahil olan faiz gelirlerinin hesaplanmasında; her mali dönemde oluşan enflasyon oranı, dönem boyunca hesaplarda tutulan ortalama ana para ile çarpılarak, ilgili dönemin faiz gelirinden düşülebilir.",
+   "quote": "faiz gelirlerinin hesaplanmasında; … enflasyon oranı … ortalama ana para ile çarpılarak, ilgili dönemin faiz gelirinden düşülebilir.",
    "reference": "https://tkbb.org.tr/upload/Pay-Senetlerine-Ait-Mahzurlu-Kazanclar%C4%B1-Ar%C4%B1nd%C4%B1rmaya-iliskin-Uygulama-Rehberinin-13.07.2023-Tarihli-Gu%CC%88ncel-Hal.pdf",
    "fetched": {
     "on": "2026-12-21",

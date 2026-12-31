@@ -1,11 +1,11 @@
 {
- "_note": "Every quote behind topic-rulings@0.1.0: a Darul Iftaa Chicago page, its quote verbatim on the page fetched on fetched.on (sha256 of the page text). Run: python3 scripts/verify_citations.py criteria/sets/topic-rulings/0.1.0/citations.json; check_package.py --online re-fetches each page.",
+ "_note": "Every quote behind topic-rulings@0.1.0: a Darul Iftaa Chicago page, its quote verbatim on the page fetched on fetched.on (sha256 of the page text). Run: python3 scripts/verify_citations.py criteria/sets/topic-rulings/0.1.0/citations.json; check_package.py --online re-fetches each page. Quotes cut to 25 words or fewer on 2026-12-30: '…' marks what is left out, and `supports` gives the rest of the clause in the tool's own words.",
  "citations": [
   {
    "id": "TR-C1",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1040/",
-   "quote": "Since it is obtained directly from the insect’s body, and insects are not permissible to consume, any food or drink colored with cochineal dye will be impermissible.",
+   "quote": "insects are not permissible to consume, any food or drink colored with cochineal dye will be impermissible.",
    "reference": "https://daruliftaa.us/fatwa/1040/",
    "fetched": {
     "on": "2026-11-20",
@@ -109,7 +109,7 @@
    "id": "TR-C9",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/279/",
-   "quote": "For istiḥāla to take place, it must result in a transformation of a substance’s nature and properties to the extent that it no longer retains its original characteristics",
+   "quote": "it must result in a transformation of a substance’s nature and properties to the extent that it no longer retains its original characteristics",
    "reference": "https://daruliftaa.us/fatwa/279/",
    "fetched": {
     "on": "2026-11-20",
@@ -122,7 +122,7 @@
    "id": "TR-C10",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/327/",
-   "quote": "they do not undergo a complete change in their nature and properties to the extent that they are regarded as a completely different substance, as required for istiḥāla.",
+   "quote": "do not undergo a complete change in their nature and properties … regarded as a completely different substance, as required for istiḥāla.",
    "reference": "https://daruliftaa.us/fatwa/327/",
    "fetched": {
     "on": "2026-11-20",
@@ -161,7 +161,7 @@
    "id": "TR-C13",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1695/",
-   "quote": "in cases where no feasible alternative treatment exists and a qualified Muslim physician advises the use of such medication, its use would be permissible out of medical necessity",
+   "quote": "where no feasible alternative treatment exists and a qualified Muslim physician advises … its use would be permissible out of medical necessity",
    "reference": "https://daruliftaa.us/fatwa/1695/",
    "fetched": {
     "on": "2026-11-20",
@@ -174,7 +174,7 @@
    "id": "TR-C14",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/47/",
-   "quote": "Since hamsters are not permissible for consumption under Islamic law, it follows that the proteins derived from hamster cells and used in medication would also be impermissible.",
+   "quote": "hamsters are not permissible for consumption … proteins derived from hamster cells and used in medication would also be impermissible.",
    "reference": "https://daruliftaa.us/fatwa/47/",
    "fetched": {
     "on": "2026-11-20",
@@ -213,7 +213,7 @@
    "id": "TR-C17",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "Where the connection is merely ancillary and the item or service possesses independent lawful utility, the subsequent sin is attributed to the one who chooses to employ it impermissibly",
+   "quote": "Where the connection is merely ancillary … possesses independent lawful utility … sin is attributed to the one who chooses to employ it impermissibly",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
@@ -330,7 +330,7 @@
    "id": "TR-C26",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1226/",
-   "quote": "In principle, it is not permissible to enter into a contract that contains clauses stipulating that one will receive interest, whether unconditionally or contingent on certain circumstances.",
+   "quote": "In principle … not permissible to enter into a contract that contains clauses stipulating that one will receive interest, whether unconditionally or contingent on certain circumstances.",
    "reference": "https://daruliftaa.us/fatwa/1226/",
    "fetched": {
     "on": "2026-11-20",
@@ -486,7 +486,7 @@
    "id": "TR-C38",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/220/",
-   "quote": "it will be permissible to work in such a position provided the company does not supply aircrafts to any countries that are actively attacking Muslim lands",
+   "quote": "permissible to work in such a position provided the company does not supply aircrafts to any countries that are actively attacking Muslim lands",
    "reference": "https://daruliftaa.us/fatwa/220/",
    "fetched": {
     "on": "2026-11-20",
@@ -499,7 +499,7 @@
    "id": "TR-C39",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/220/",
-   "quote": "It is permissible to invest in a company whose primary business is in defense contracts, assuming no other prohibitive elements, such as its assistance in attacking Muslim lands.",
+   "quote": "permissible to invest in a company … defense contracts, assuming no other prohibitive elements, such as its assistance in attacking Muslim lands.",
    "reference": "https://daruliftaa.us/fatwa/220/",
    "fetched": {
     "on": "2026-11-20",
@@ -512,7 +512,7 @@
    "id": "TR-C40",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1201/",
-   "quote": "Companies who actively enable oppression, such as by manufacturing weapons for or supplying weapons to genocidal regimes, are considered as engaging in prohibited activity and earning haram income.",
+   "quote": "actively enable oppression, such as by manufacturing weapons for or supplying weapons to genocidal regimes … engaging in prohibited activity and earning haram income.",
    "reference": "https://daruliftaa.us/fatwa/1201/",
    "fetched": {
     "on": "2026-11-20",
@@ -525,7 +525,7 @@
    "id": "TR-C41",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1201/",
-   "quote": "If a company is not actively enabling oppression but is sympathetic or politically supportive of oppressive regimes, then one should avoid investing in them, even if the income is not haram",
+   "quote": "If a company is not actively enabling oppression but is sympathetic or politically supportive of oppressive regimes, then one should avoid investing in them",
    "reference": "https://daruliftaa.us/fatwa/1201/",
    "fetched": {
     "on": "2026-11-20",
@@ -538,7 +538,7 @@
    "id": "TR-C42",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "Where the connection is merely ancillary and the item or service possesses independent lawful utility, the subsequent sin is attributed to the one who chooses to employ it impermissibly",
+   "quote": "Where the connection is merely ancillary … possesses independent lawful utility … sin is attributed to the one who chooses to employ it impermissibly",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
@@ -564,7 +564,7 @@
    "id": "TR-C44",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/619/",
-   "quote": "such spending is considered fiʿl fāʿil mukhtār (a deliberate act of the one carrying it out); the actions of the management of the company are not associated to the investor",
+   "quote": "fiʿl fāʿil mukhtār (a deliberate act of the one carrying it out) … actions of the management of the company are not associated to the investor",
    "reference": "https://daruliftaa.us/fatwa/619/",
    "fetched": {
     "on": "2026-11-20",
@@ -590,7 +590,7 @@
    "id": "TR-C46",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/909/",
-   "quote": "If a person creates such a platform where businesses can independently advertise themselves, such as a blog with a paid membership to post, it will be permissible.",
+   "quote": "If a person creates such a platform where businesses can independently advertise themselves … it will be permissible.",
    "reference": "https://daruliftaa.us/fatwa/909/",
    "fetched": {
     "on": "2026-11-20",
@@ -616,7 +616,7 @@
    "id": "TR-C48",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "jurists permitted a Muslim to lease property to a non-Muslim regardless of the intended use of the property, as the act of leasing is, in itself, permissible.",
+   "quote": "permitted a Muslim to lease property to a non-Muslim regardless of the intended use of the property … the act of leasing is, in itself, permissible.",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
@@ -629,7 +629,7 @@
    "id": "TR-C49",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/74/",
-   "quote": "have a job where they will commit impermissible acts or facilitate others to commit them, such as giving loans with interest, issuing bonds, selling pork, advertising products with haram ingredients",
+   "quote": "a job where they will commit impermissible acts or facilitate others to commit them … advertising products with haram ingredients",
    "reference": "https://daruliftaa.us/fatwa/74/",
    "fetched": {
     "on": "2026-11-20",
@@ -694,7 +694,7 @@
    "id": "TR-C54",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/157/",
-   "quote": "if an expert Muslim doctor informs one that there is a medical necessity to use this product and there is no viable alternative, it will be permissible to use this product.",
+   "quote": "if an expert Muslim doctor informs one that there is a medical necessity … there is no viable alternative, it will be permissible",
    "reference": "https://daruliftaa.us/fatwa/157/",
    "fetched": {
     "on": "2026-11-20",
@@ -785,7 +785,7 @@
    "id": "TR-C61",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "Where the connection is merely ancillary and the item or service possesses independent lawful utility, the subsequent sin is attributed to the one who chooses to employ it impermissibly",
+   "quote": "Where the connection is merely ancillary … possesses independent lawful utility … sin is attributed to the one who chooses to employ it impermissibly",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
@@ -798,7 +798,7 @@
    "id": "TR-C62",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1220/",
-   "quote": "it is permissible for Muslim doctors to prescribe standard medical treatment containing impermissible aspects, provided the patient has a medical necessity for it and there is no alternative halal treatment they can prescribe.",
+   "quote": "permissible for Muslim doctors to prescribe … impermissible aspects, provided the patient has a medical necessity for it and there is no alternative halal treatment",
    "reference": "https://daruliftaa.us/fatwa/1220/",
    "fetched": {
     "on": "2026-11-20",
@@ -824,7 +824,7 @@
    "id": "TR-C64",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1232/",
-   "quote": "regardless of how the leasing company calculates the lease amount and what they factor in, and irrespective of how the conventional finance system interprets it, the contract remains the same from a Sharʿī perspective",
+   "quote": "regardless of how the leasing company calculates the lease amount … the contract remains the same from a Sharʿī perspective",
    "reference": "https://daruliftaa.us/fatwa/1232/",
    "fetched": {
     "on": "2026-11-20",
@@ -863,7 +863,7 @@
    "id": "TR-C67",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/715/",
-   "quote": "Since the markup is incorporated into the agreed sale price and is not variable or contingent on payment timing, it does not constitute ribāʾ, but rather a legitimate increase in price.",
+   "quote": "markup is incorporated into the agreed sale price and is not variable or contingent on payment timing, it does not constitute ribāʾ",
    "reference": "https://daruliftaa.us/fatwa/715/",
    "fetched": {
     "on": "2026-11-20",
@@ -876,7 +876,7 @@
    "id": "TR-C68",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1502/",
-   "quote": "the client will either end up paying a fee for delaying payment, or will receive a refund for unearned finance charges. This concept is indicative of riba (interest)",
+   "quote": "either end up paying a fee for delaying payment, or will receive a refund for unearned finance charges. … indicative of riba (interest)",
    "reference": "https://daruliftaa.us/fatwa/1502/",
    "fetched": {
     "on": "2026-11-20",
@@ -1019,7 +1019,7 @@
    "id": "TR-C79",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1226/",
-   "quote": "In principle, it is not permissible to enter into a contract that contains clauses stipulating that one will receive interest, whether unconditionally or contingent on certain circumstances.",
+   "quote": "In principle … not permissible to enter into a contract that contains clauses stipulating that one will receive interest, whether unconditionally or contingent on certain circumstances.",
    "reference": "https://daruliftaa.us/fatwa/1226/",
    "fetched": {
     "on": "2026-11-20",
@@ -1058,7 +1058,7 @@
    "id": "TR-C82",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "the sale of musical instruments and chess sets impermissible (though the sale itself remained valid), as the nature of the item being sold is such that its primary use is the impermissible activity itself",
+   "quote": "musical instruments and chess sets impermissible … the nature of the item being sold is such that its primary use is the impermissible activity itself",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
@@ -1071,7 +1071,7 @@
    "id": "TR-C83",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "selling a phone to someone who may use it for impermissible purposes such as listening to music or viewing unlawful content, would all fall into this latter category and would therefore be permissible",
+   "quote": "selling a phone to someone who may use it for impermissible purposes such as listening to music … would therefore be permissible",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
@@ -1149,7 +1149,7 @@
    "id": "TR-C89",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/909/",
-   "quote": "If a person creates such a platform where businesses can independently advertise themselves, such as a blog with a paid membership to post, it will be permissible.",
+   "quote": "If a person creates such a platform where businesses can independently advertise themselves … it will be permissible.",
    "reference": "https://daruliftaa.us/fatwa/909/",
    "fetched": {
     "on": "2026-11-20",
@@ -1357,7 +1357,7 @@
    "id": "TR-C105",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1040/",
-   "quote": "Since it is obtained directly from the insect’s body, and insects are not permissible to consume, any food or drink colored with cochineal dye will be impermissible.",
+   "quote": "insects are not permissible to consume, any food or drink colored with cochineal dye will be impermissible.",
    "reference": "https://daruliftaa.us/fatwa/1040/",
    "fetched": {
     "on": "2026-11-20",
@@ -1409,7 +1409,7 @@
    "id": "TR-C109",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/447/",
-   "quote": "It would be impermissible, however, to add alcohol directly to the dish for the purpose of flavor, as when beer is added to the batter used to fry fish.",
+   "quote": "It would be impermissible, however, to add alcohol directly to the dish for the purpose of flavor, as when beer is added",
    "reference": "https://daruliftaa.us/fatwa/447/",
    "fetched": {
     "on": "2026-11-20",
@@ -1422,7 +1422,7 @@
    "id": "TR-C110",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1306/",
-   "quote": "when ethyl alcohol is not derived from dates or grapes and is used primarily as a solvent in non-alcoholic food items, its consumption will be permissible.",
+   "quote": "when ethyl alcohol is not derived from dates or grapes and is used primarily as a solvent in non-alcoholic food items … will be permissible.",
    "reference": "https://daruliftaa.us/fatwa/1306/",
    "fetched": {
     "on": "2026-11-20",
@@ -1461,7 +1461,7 @@
    "id": "TR-C113",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1833/",
-   "quote": "if the intention is to consume another dish that happens to have imitation crab as an ingredient, and the imitation crab itself is not the desired food, then consuming that dish is permissible",
+   "quote": "if the intention is to consume another dish … and the imitation crab itself is not the desired food … is permissible",
    "reference": "https://daruliftaa.us/fatwa/1833/",
    "fetched": {
     "on": "2026-11-20",
@@ -1474,7 +1474,7 @@
    "id": "TR-C114",
    "tier": "dic",
    "url": "https://daruliftaa.us/fatwa/1738/",
-   "quote": "selling raw materials to someone who intends to manufacture musical instruments or chess sets, or selling grapes to someone who intends to produce wine, is permissible",
+   "quote": "selling raw materials to someone who intends to manufacture musical instruments … selling grapes to someone who intends to produce wine, is permissible",
    "reference": "https://daruliftaa.us/fatwa/1738/",
    "fetched": {
     "on": "2026-11-20",
